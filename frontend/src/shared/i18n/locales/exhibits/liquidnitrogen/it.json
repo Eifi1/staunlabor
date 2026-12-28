@@ -1,0 +1,198 @@
+{
+  "experiments": {
+    "liquidnitrogen": {
+      "at": {
+        "dip": "L’azoto liquido bolle già a −196 °C. Per lui un fiore a 20 °C è ciò che per l’acqua è una piastra a oltre 300 °C: appena vi entra, tutto ribolle.",
+        "page": "Qui un fiore viene immerso a testa in giù in un bicchiere di azoto liquido. Le bolle sono azoto che il suo calore trasforma in gas. Ciò che è gelato diventa bianco. Accanto cresce il gas che si forma, in scala con il litro di liquido."
+      },
+      "view_flower": "Un fiore a testa in giù in un bicchiere di azoto che bolle; accanto, un cubo per un litro di liquido e uno per il gas formato finora",
+      "view_chart": "Grafico: temperatura di petali e stelo nel tempo; entrambe si fermano a 0 °C finché l’acqua non è gelata, i petali molto meno a lungo",
+      "view_volume": "Tre cubi nella stessa scala: un litro di azoto liquido, il suo gas a −196 °C e lo stesso gas a 20 °C; sotto, il calore dei due passi",
+      "play": {
+        "title": "L’immersione",
+        "hint": "Lasci scorrere il tempo. Poi renda i petali più spessi o lo stelo più sottile e guardi che cosa gela per primo fino in fondo.",
+        "flowers": "Fiori nel bicchiere",
+        "seconds": "Tempo dall’immersione",
+        "petal_mm": "Spessore dei petali",
+        "stem_mm": "Spessore dello stelo",
+        "litres": "Azoto nel bicchiere",
+        "room_m3": "Volume della stanza",
+        "room_hint": "Per l’ossigeno che resta se tutto l’azoto bolle via e nessuno arieggia.",
+        "caption": "A sinistra il fiore; le bolle salgono finché cede calore. A destra, nella stessa scala, un litro di liquido e il gas che il fiore ha prodotto finora, a 20 °C. Bicchiere, fiore e bolle sono disegnati liberamente.",
+        "chart_caption": "Temperatura in °C. A 0 °C resta ferma mentre l’acqua gela: lì sta quasi metà del calore. L’asse del tempo è dilatato all’inizio.",
+        "time_s": "{{n}} s",
+        "status": {
+          "start": "Il fiore è appena stato immerso ed è ancora a {{warm}} °C. Che cosa gela per primo fino in fondo, i petali o lo stelo?",
+          "wet": "Dopo {{time}}: è gelato il {{petals}} % dell’acqua dei petali e il {{stem}} % di quella dello stelo. Tutt’intorno bolle l’azoto.",
+          "petals": "Dopo {{time}}: i petali sono gelati fino in fondo, a {{petals_c}} °C. Nello stelo è gelato solo il {{stem}} % dell’acqua.",
+          "stem": "Dopo {{time}}: lo stelo è gelato fino in fondo, a {{stem_c}} °C. Nei petali è gelato solo il {{petals}} % dell’acqua.",
+          "frozen": "Dopo {{time}}: tutto è gelato fino in fondo, i petali a {{petals_c}} °C, lo stelo a {{stem_c}} °C. Bolle ancora finché tutto non è freddo come l’azoto.",
+          "done": "Dopo {{time}}: tutto è freddo come l’azoto, {{cold}} °C, e il ribollire cessa. Sono bolliti {{boiled}} ml, che come gas a 20 °C sono {{gas}} l."
+        },
+        "tiles": {
+          "petals": "Petali gelati fino in fondo dopo",
+          "stem": "Stelo gelato fino in fondo dopo",
+          "boiled": "Azoto bollito finora",
+          "gas": "Gas che ne è nato, a 20 °C",
+          "all": "Tutto l’azoto come gas, a 20 °C",
+          "oxygen": "Ossigeno nella stanza se tutto bolle via"
+        },
+        "low": "sotto il 19,5 %: aria pericolosa"
+      },
+      "scene": {
+        "petals": "Petali",
+        "stem": "Stelo",
+        "liquid": "1 l liquido",
+        "gas": "Gas: {{n}} l"
+      },
+      "chart": {
+        "axis_x": "Tempo in secondi"
+      },
+      "volume": {
+        "liquid": "liquido",
+        "gas": "gas",
+        "litres": "{{n}} l",
+        "boiling": "Calore per farlo bollire",
+        "warming": "Calore da −196 a 20 °C",
+        "caption": "Un litro di azoto come cubo di 10 cm di spigolo, il suo gas appena bollito e a 20 °C. La barra ripartisce il calore che l’azoto assorbe lungo il percorso."
+      },
+      "model": {
+        "intro": "Che cosa succede al fiore? È fatto soprattutto d’acqua, e questa diventa ghiaccio, fino in fondo e molto più freddo che in un congelatore. I petali morbidi diventano rigidi e fragili; un fiore gelato così, sbattuto sul tavolo, va in frantumi come il vetro. Il suo calore passa all’azoto e lo fa bollire.",
+        "heat": "A sinistra il calore assorbito dall’azoto bollito, a destra quello che cede il fiore: raffreddandosi fino a 0 °C, gelando e raffreddandosi come ghiaccio. Per chilogrammo sono 84, 334 e 274 kJ. Così ogni grammo di fiore costa 3,5 g di azoto.",
+        "film": "Eppure all’inizio l’azoto quasi non tocca il fiore. Quello che si avvicina bolle subito e lo avvolge in uno strato di gas. Tutto il calore deve attraversarlo. Per la stessa ragione l’azoto versato su un tavolo scorre via in gocce invece di bagnarlo.",
+        "thin": "Perché i petali sono tanto più veloci? Sono sottili e cedono calore da entrambi i lati. Con 0,3 mm di spessore, dietro ogni centimetro quadrato di superficie ci sono solo 0,15 mm d’acqua; nello stelo di 5 mm sono 1,25 mm.",
+        "link_leidenfrost": "Come l’acqua galleggia sul proprio vapore sopra una piastra calda lo mostra"
+      },
+      "computed": {
+        "flower": "Il fiore è calcolato come acqua: 8 g di petali e 10 cm di stelo immerso, 10 g in tutto. Queste misure sono supposte, come lo spessore di 0,3 mm dei petali. Si suppone anche che le bolle, salendo, restituiscano al liquido il calore in più e sfuggano a −196 °C. Se arrivano su più calde, ne bolle via meno.",
+        "film": "Tanto calore lascia passare lo strato di gas per metro quadrato e grado; Z e N sono le due righe sotto. Per i petali C = 0,425, e X è la lunghezza con cui lo strato si rompe in bolle, 1,1 mm. Per lo stelo C = 0,62, e X è il suo spessore.",
+        "step": "Ecco quanto in fretta si raffredda il fiore. V/A è metà dello spessore per un petalo, un quarto per lo stelo rotondo. Dal calore Q segue la temperatura; il percorso da 20 a −196 °C è sommato in 81 passi.",
+        "oxygen": "In questo calcolo il gas si mescola subito all’aria della stanza e ne spinge fuori altrettanta dalle fessure. Se un litro bolle via in 30 m³, resta il 20,5 % di ossigeno; in uno sgabuzzino di 5 m³ solo il 18,2 %.",
+        "danger": "L’azoto non ha odore, e nessuno si accorge che scaccia l’ossigeno. L’autorità americana per la sicurezza sul lavoro OSHA considera pericolosa l’aria negli spazi confinati con meno del 19,5 % di ossigeno. Inoltre il gas freddo è pesante e si raccoglie sul pavimento; lì può esserci molto meno ossigeno di quanto dica questo calcolo.",
+        "measured": "Un rapporto dell’Università del Michigan del 1970 misurò su una parete verticale in azoto liquido 126 W/(m²·K), media di tre altezze; per i petali la formula dà 127 con la stessa differenza. Le istruzioni per la dimostrazione con un fiore prevedono al massimo dieci secondi finché il ribollire cessa. Nel modello i petali sono freddi come l’azoto dopo 8,2 s con gli 0,3 mm supposti, dopo 11 con 0,4 mm; lo stelo spesso ne richiede 69.",
+        "left_out": "Non è calcolato che verso la fine lo strato di gas si strappa e l’azoto tocca il fiore, per cui in realtà il finale è più rapido. Né che l’interno di uno stelo spesso resta più caldo della sua pelle. Né che la linfa gela un po’ sotto 0 °C. Né che l’azoto nel bicchiere bolle via anche senza fiore, perché entra calore dalla parete."
+      },
+      "sweet": {
+        "trick": "In questo calcolo un fiore fa bollire solo 43 ml di azoto, eppure ne nascono 30 l di gas. Il litro intero diventa 692 l: un cubo di 88 cm di spigolo invece di 10.",
+        "ratio": "La stessa massa occupa come gas tanto più spazio quanto meno è densa: 806 kg/m³ da liquida, solo 1,16 come gas a 20 °C.",
+        "halves": "Ciò avviene in due passi. Bollendo, il litro diventa 175 volte tanto, ma quel gas è ancora a −196 °C. Solo scaldandosi fino a 20 °C si dilata ancora di quasi quattro volte. E per questo assorbe più calore che bollendo: 227 invece di 199 kJ per chilogrammo.",
+        "wasted": "In questo calcolo, quindi, chi immerge un fiore come qui lascia inutilizzata più di metà del freddo: il gas sfugge gelido prima di poter assorbire molto calore.",
+        "closed": "In un recipiente chiuso ermeticamente il gas non ha posto, e la pressione sale finché qualcosa cede. In un’università del Texas i dispositivi di sicurezza di un serbatoio di azoto erano stati sigillati. Nel 2006 scoppiò e spostò le pareti del laboratorio di 10-20 cm dalle fondamenta.",
+        "link_dryice": "Un’altra sostanza fredda, che diventa gas senza mai essere liquida:",
+        "link_thermos": "Perché l’azoto si conserva a lungo in una bottiglia a doppia parete:"
+      },
+      "symbols": {
+        "mN": "massa dell’azoto che bolle via",
+        "L": "calore per far bollire l’azoto: 199 178",
+        "m": "massa del fiore",
+        "cW": "capacità termica dell’acqua: 4184",
+        "cE": "capacità termica del ghiaccio, 866 a 100 K, 2097 a 0 °C",
+        "S": "calore liberato dal gelo: 333 550",
+        "T0": "temperatura del fiore all’inizio",
+        "TS": "punto di congelamento dell’acqua",
+        "TN": "punto di ebollizione dell’azoto",
+        "VG": "volume del gas a 20 °C",
+        "VF": "volume del liquido",
+        "rhoF": "densità del liquido: 806",
+        "rhoG": "densità del gas a 20 °C: 1,165",
+        "h": "trasmissione di calore attraverso lo strato di gas",
+        "C": "numero per la forma: 0,425 o 0,62",
+        "Z": "numeratore, la riga di mezzo",
+        "N": "denominatore, la riga in basso",
+        "k": "conducibilità termica del gas nello strato",
+        "rhoD": "densità del gas nello strato",
+        "g": "accelerazione di gravità: 9,81",
+        "cD": "capacità termica del gas nello strato",
+        "dT": "di quanto il fiore è più caldo dell’azoto",
+        "X": "lunghezza: delle bolle o spessore dello stelo",
+        "mu": "viscosità del gas nello strato",
+        "rhoW": "densità dell’acqua: 1000",
+        "VA": "volume diviso per superficie",
+        "Q": "calore ceduto per chilogrammo di fiore",
+        "t": "tempo dall’immersione",
+        "o": "quota di ossigeno nella stanza",
+        "VR": "volume della stanza",
+        "T": "temperatura del fiore"
+      }
+    },
+    "checks": {
+      "cases": {
+        "liquidnitrogen": {
+          "ratio": {
+            "title": "Da un litro: 694 litri di gas",
+            "setting": "Un litro di azoto, un fiore, 30 m³.",
+            "reads": "Quanti litri di gas a 20 °C dà tutto l’azoto.",
+            "why": "Controlla il rapporto fra le due densità. La pagina usa quelle del NIST e ottiene 692; Wikipedia dà 694. È ammesso mezzo per cento."
+          },
+          "film": {
+            "title": "Strato di gas: 126 W/(m²·K)",
+            "setting": "Petali di 0,3 mm dopo 2,9 s, 175 K più caldi dell’azoto.",
+            "reads": "Quanto in fretta si raffreddano allora i petali, per metro quadrato e grado.",
+            "why": "Controlla la formula dello strato di gas con una misura: nel 1970 Suryanarayana e Merte trovarono 133, 119 e 124 a tre altezze di una parete verticale. È ammesso il 10 %, perché la formula vale per una superficie orizzontale."
+          },
+          "ice": {
+            "title": "Dall’acqua al ghiaccio a 100 K: 673 kJ/kg",
+            "setting": "Petali di 0,3 mm dopo 6,8 s.",
+            "reads": "Il calore che cede un chilogrammo di fiore da 20 °C a 100 K, cioè −173 °C.",
+            "why": "Controlla il calore di congelamento e la capacità termica del ghiaccio con l’entalpia del ghiaccio della IAPWS. È ammesso mezzo per cento, perché la pagina prende la capacità termica come una retta.",
+            "step": "A 100 K e 100 MPa sono −483,5 kJ/kg. Per la pressione se ne tolgono 105,8: −589,3. Più 4,184 · 20 = 83,7 per l’acqua: 673 kJ/kg."
+          },
+          "petal": {
+            "title": "Petali gelati fino in fondo: dopo 2,5 s",
+            "setting": "Petali di 0,3 mm.",
+            "reads": "Quando tutta l’acqua dei petali è gelata.",
+            "why": "Controlla i tempi della pagina con un secondo calcolo. È ammesso l’1 %. Questo tempo non è stato misurato.",
+            "step": "Ogni 0,2 ms si ricalcola il flusso di calore e lo si toglie da quello che manca fino al ghiaccio: 83,7 + 333,6 = 417 kJ/kg."
+          },
+          "flower": {
+            "title": "Un fiore fa bollire 43 ml",
+            "setting": "Un fiore, stelo di 5 mm, dopo 90 s.",
+            "reads": "Quanto azoto è bollito quando il fiore è freddo come lui.",
+            "why": "Controlla il bilancio termico di tutto il fiore. Gli 8 g di petali e i 10 cm di stelo sono supposti. È ammesso l’1 %.",
+            "step": "9,96 g · (83,7 + 589,3 + 17,9) kJ/kg = 6,88 kJ. A 200 kJ/kg sono 34,4 g di azoto, divisi per 0,806 g/ml: 42,7 ml."
+          },
+          "oxygen": {
+            "title": "Un litro in 10 m³: resta il 19,5 % di ossigeno",
+            "setting": "Un litro di azoto, una stanza di 10 m³.",
+            "reads": "L’ossigeno nella stanza quando tutto è bollito via.",
+            "why": "Controlla la diluizione nella stanza. È ammesso l’uno per mille, per coprire la differenza fra 692 e 694 l.",
+            "step": "694 l entrano in mille porzioni, e ognuna spinge fuori altrettanta miscela: 20,95 % · (1 − 0,0000694)¹⁰⁰⁰ = 19,55 %."
+          }
+        }
+      },
+      "symbols": {
+        "liquidnitrogen_VG": "volume del gas a 20 °C",
+        "liquidnitrogen_VF": "volume del liquido",
+        "liquidnitrogen_rhoF": "densità del liquido: 806",
+        "liquidnitrogen_rhoG": "densità del gas a 20 °C: 1,165",
+        "liquidnitrogen_h": "trasmissione di calore attraverso lo strato di gas",
+        "liquidnitrogen_C": "numero per la forma: 0,425 o 0,62",
+        "liquidnitrogen_Z": "numeratore, la riga di mezzo",
+        "liquidnitrogen_N": "denominatore, la riga in basso",
+        "liquidnitrogen_k": "conducibilità termica del gas nello strato",
+        "liquidnitrogen_rhoD": "densità del gas nello strato",
+        "liquidnitrogen_g": "accelerazione di gravità: 9,81",
+        "liquidnitrogen_L": "calore per far bollire l’azoto: 199 178",
+        "liquidnitrogen_cD": "capacità termica del gas nello strato",
+        "liquidnitrogen_dT": "di quanto il fiore è più caldo dell’azoto",
+        "liquidnitrogen_X": "lunghezza: delle bolle o spessore dello stelo",
+        "liquidnitrogen_mu": "viscosità del gas nello strato",
+        "liquidnitrogen_Q": "calore ceduto per chilogrammo di fiore",
+        "liquidnitrogen_cW": "capacità termica dell’acqua: 4184",
+        "liquidnitrogen_T0": "temperatura del fiore all’inizio",
+        "liquidnitrogen_TS": "punto di congelamento dell’acqua",
+        "liquidnitrogen_S": "calore liberato dal gelo: 333 550",
+        "liquidnitrogen_cE": "capacità termica del ghiaccio, 866 a 100 K, 2097 a 0 °C",
+        "liquidnitrogen_T": "temperatura del fiore",
+        "liquidnitrogen_rhoW": "densità dell’acqua: 1000",
+        "liquidnitrogen_VA": "volume diviso per superficie",
+        "liquidnitrogen_t": "tempo dall’immersione",
+        "liquidnitrogen_mN": "massa dell’azoto che bolle via",
+        "liquidnitrogen_m": "massa del fiore",
+        "liquidnitrogen_TN": "punto di ebollizione dell’azoto",
+        "liquidnitrogen_o": "quota di ossigeno nella stanza",
+        "liquidnitrogen_VR": "volume della stanza"
+      }
+    }
+  }
+}

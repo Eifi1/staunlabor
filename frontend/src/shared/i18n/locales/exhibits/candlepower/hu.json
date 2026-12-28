@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "candlepower": {
+      "at": {
+        "see": "Balra egy ember, jobbra régi, 100 W-os villanykörték. Annyi világít, amennyi együtt ugyanakkora teljesítményt használ, mint ő éppen. A halványan világító körte a 100 W egy részét jelenti.",
+        "set": "Indítsa el a napot, vagy tolja el az időt. Alatta az egész napot látja, legalul pedig egy emberekkel teli termet, amint fűt."
+      },
+      "view_day": "Egy ember és annyi villanykörte, amennyi ugyanakkora teljesítményt használ; alatta a teljesítménye a nap folyamán",
+      "view_hall": "Emberekkel teli terem és annyi hősugárzó, amennyi ugyanannyi hőt ad",
+      "activities": {
+        "sleep": "alvás",
+        "still": "nyugodt ülés",
+        "desk": "íróasztalnál",
+        "house": "házimunka",
+        "walk": "gyaloglás",
+        "run": "kocogás"
+      },
+      "scene": {
+        "hours": "a nap órája",
+        "people": "Emberek a teremben: {{people}}",
+        "heaters": "2 kW-os hősugárzók: {{heaters}}"
+      },
+      "play": {
+        "title": "Egy nap wattban",
+        "hint": "Indítsa el a napot, és figyelje a villanykörtéket. Azután állítsa be, ki az, és mit csinál.",
+        "caption": "Alul a teljesítmény a nap folyamán: a beállított időig élénk, utána halvány. A szaggatott vonal az egész nap átlaga.",
+        "hall_caption": "Minden pont egy, a fent beállítotthoz hasonló, nyugodtan ülő ember.",
+        "sit": "Ülés",
+        "jog": "Kocogás",
+        "sex": "Egyenlet",
+        "sexes": {
+          "female": "Nők",
+          "male": "Férfiak"
+        },
+        "age": "Életkor években",
+        "ages": {
+          "18": "18–30",
+          "30": "30–60",
+          "60": "60-tól"
+        },
+        "mass": "Tömeg",
+        "hour": "Napszak",
+        "hour_hint": "A sorrend rögzített: alvás 23-tól 7 óráig, pihenés 21 órától. A közte lévő, be nem osztott órák az íróasztalnál telnek.",
+        "house_h": "Házimunka naponta",
+        "walk_h": "Gyaloglás naponta",
+        "run_h": "Kocogás naponta",
+        "run_hint": "A jelentés hosszútávfutásra adott átlagával. Aki gyorsabban fut, többet használ.",
+        "people": "Emberek a teremben",
+        "people_hint": "Mindenki olyan, mint a fent beállított ember, és nyugodtan ül.",
+        "status": "{{time}}, {{what}}: {{watts}} W. 100 W-os villanykörték: {{bulbs}}.",
+        "tiles": {
+          "rest": "Teljes nyugalomban",
+          "mean": "A nap átlaga",
+          "so_far": "Éjfél óta",
+          "day": "Egész nap",
+          "kcal": "Egész nap, kilokalória",
+          "bread": "Egész nap, kenyérben"
+        }
+      },
+      "model": {
+        "intro": "A watt azt méri, milyen gyorsan fogy az energia: egy joule másodpercenként. Annak is folyton energia kell, aki semmit sem csinál: a szívnek, az agynak, a májnak és a körülbelül 37 °C-os testhőmérséklethez. Ez az ételből származik.",
+        "rest": "Átlagosan ennyi kell a testnek teljes nyugalomban, ébren, éhgyomorra és melegben. A tömeggel nő; a két szám a nemtől és az életkortól függ. Egy 30 és 60 év közötti, 70 kg-os férfinál 81 W, egy 60 kg-os nőnél 65 W.",
+        "spread": "Az egyenlet sok emberen végzett mérésből ered, és csoportokra érvényes. Egy-egy ilyen korú férfinál jellemzően 8 W-ot téved. Nem mondja meg, mennyit egyen valaki.",
+        "activity": "Aki csinál valamit, annak ennek a többszöröse kell. A FAO, a WHO és az ENSZ Egyeteme jelentése nyugodt ülésre 1,2-szeres, irodai munkára 1,5, házimunkára 2,8, gyaloglásra 3,2 szorzót ad. Hosszútávfutásra férfiaknál 6,34, nőknél 6,55 áll benne.",
+        "heat": "Szinte mind hővé válik, mint a villanykörténél, amely kevesebb mint 5 %-ot alakít látható fénnyé. Kivétel a máson végzett munka: hosszabb kerékpározáskor az izmok által használt energiának átlagosan mintegy 25 %-a jut a pedálokra."
+      },
+      "computed": {
+        "intro": "A napban nyolc óra alvás és este két nyugodt óra van. A házimunkát, a gyaloglást és a kocogást Ön állítja be, a többi az íróasztalé. Ezt a felosztást az oldal választotta.",
+        "day": "A nap energiája a szakaszok összege, mindegyik a maga teljesítményével és hosszával. A kezdőértékekkel 11,5 MJ vagy 2753 kilokalória. Kenyérben ez 1038 g, 100 g-ra 1110 kJ-t számolva.",
+        "hall": "Egy teremben a teljesítmények összeadódnak. 200, a kezdetben beállítotthoz hasonló, nyugodtan ülő ember 19,5 kW-ot ad le. Ez majdnem tíz 2 kW-os hősugárzó.",
+        "air": "Nem mind melegíti azonnal a levegőt: egy része a bőr és a lélegzet vízgőzével távozik. Egy régebbi klímatechnikai táblázat ülő férfira 100 W-tal számol, 22 °C-os helyiségben 72 W érezhető hővel és 28 W-tal a gőzben.",
+        "left_out": "Kimaradt, amit a hideg, a hőség, a betegség és a várandósság változtat, amibe az emésztés kerül, és hogy a test kocogás után egy ideig még többet használ. A gyerekeknek saját egyenleteik vannak. A rajz ugrásai a valóságban nincsenek: a testnek percek kellenek az átálláshoz."
+      },
+      "sweet": {
+        "answer": "Ebben a modellben egy 30 és 60 év közötti, 70 kg-os férfi nyugodtan ülve 97 W-ot használ, szinte pontosan egy régi 100 wattos körtényit. Egy 60 kg-os nő 77 W-ot. Alvás közben a férfi 81 W-ot, kocogva 515 W-ot, valamivel több mint öt körtényit. Az oldal egész napjára átlagolva ez 133 W.",
+        "label": "Így lesz minden ételadatból teljesítmény: egy nap energiája osztva 86 400 másodperccel. Napi 2000 kilokalória 97 W, megint nagyjából egy villanykörte.",
+        "skin": "Miért lesz a körte égetően forró, az ember pedig nem? Az ember sokkal nagyobb felületen adja le a hőt. 97 W 1,8 m² bőrön négyzetméterenként 54 W. Egy 6 cm átmérőjű, körte nagyságú gömbnél 100 W négyzetméterenként mintegy 160-szor ennyi.",
+        "station": "Hasznosítják is: Stockholmban a főpályaudvaron járó emberek testmelege segít fűteni egy épületet az út túloldalán.",
+        "links": "Mennyi jut belőle a pedálokra, mi van az ételben, és miért kell a kis állatoknak olyan sok:"
+      },
+      "symbols": {
+        "P0": "a teljesítmény teljes nyugalomban, az alapanyagcsere",
+        "a": "amennyit egy-egy kilogramm naponta hozzátesz; 30–60 éves férfiaknál 48 000",
+        "m": "az ember tömege",
+        "b": "a napi rész, amely nem függ a tömegtől; ugyanezeknél a férfiaknál 3,653 millió",
+        "td": "egy nap hossza, 86 400 másodperc",
+        "P": "a teljesítmény ahhoz, amit az ember éppen csinál",
+        "f": "az alapanyagcsere többszöröse, amennyi egy tevékenységhez kell",
+        "E": "egy egész nap energiája",
+        "Pi": "a teljesítmény a nap egy szakaszában",
+        "ti": "ennek a szakasznak a hossza",
+        "PH": "a teremben lévő összes ember hőteljesítménye",
+        "N": "az emberek száma",
+        "mean": "az egész nap átlagos teljesítménye",
+        "q": "a felület egy négyzetméterére jutó teljesítmény",
+        "A": "a felület; egy átlagos ember bőre 1,8"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "candlepower_P0": "a teljesítmény teljes nyugalomban, az alapanyagcsere",
+        "candlepower_a": "amennyit egy-egy kilogramm naponta hozzátesz; 30–60 éves férfiaknál 48 000",
+        "candlepower_m": "az ember tömege",
+        "candlepower_b": "a napi rész, amely nem függ a tömegtől; ugyanezeknél a férfiaknál 3,653 millió",
+        "candlepower_td": "egy nap hossza, 86 400 másodperc",
+        "candlepower_P": "a teljesítmény ahhoz, amit az ember éppen csinál",
+        "candlepower_f": "az alapanyagcsere többszöröse, amennyi egy tevékenységhez kell",
+        "candlepower_ti": "ennek a szakasznak a hossza",
+        "candlepower_PH": "a teremben lévő összes ember hőteljesítménye",
+        "candlepower_N": "az emberek száma",
+        "candlepower_mean": "az egész nap átlagos teljesítménye",
+        "candlepower_E0": "egy teljes nyugalomban töltött nap energiája",
+        "candlepower_fi": "az alapanyagcsere többszöröse a nap egy szakaszában"
+      },
+      "cases": {
+        "candlepower": {
+          "women": {
+            "title": "55 kg-os nők nyugalomban: napi 5,40 MJ",
+            "setting": "Egyenlet 30–60 éves nőkre, 55 kg.",
+            "reads": "Az energia, amennyi a testnek teljes nyugalomban egy napra kell.",
+            "why": "Az egyenletet a jelentés saját példáján ellenőrzi. Az kerekít; az oldal 5,408-at számol."
+          },
+          "men": {
+            "title": "70 kg-os fiatal férfiak nyugalomban: napi 7,30 MJ",
+            "setting": "Egyenlet 18–30 éves férfiakra, 70 kg.",
+            "reads": "Az energia, amennyi a testnek teljes nyugalomban egy napra kell.",
+            "why": "A táblázat egy másik sorát ellenőrzi, más nemre és korra. Az oldal 7,306-ot számol."
+          },
+          "eighty": {
+            "title": "Egy ember nyugalomban: mintegy 80 W",
+            "setting": "70 kg-os, 30–60 éves férfi.",
+            "reads": "A teljesítmény teljes nyugalomban.",
+            "why": "A napi megajoule wattra váltását ellenőrzi. A forrás kerek számot ad, és nem mondja, kire; az oldal 81,2 W-ot számol."
+          },
+          "seated": {
+            "title": "Egy férfi a moziban: 100 W",
+            "setting": "Ugyanez a férfi 22 órakor, nyugodtan ülve.",
+            "reads": "A teljesítménye ebben az időpontban.",
+            "why": "Egy másik szakma számával vet össze: a klímatechnika régebbi szabványok szerint így számol. A táblázat nem mondja, mekkora tömegre; az oldal 97,4 W-ot számol."
+          },
+          "day": {
+            "title": "Az egész nap átlaga: 133,3 W",
+            "setting": "A kezdő nap: 3 h házimunka, 1 h gyaloglás, fél óra kocogás.",
+            "reads": "A nap átlagos teljesítménye.",
+            "why": "Azt ellenőrzi, hogy a nap egyik szakasza sem marad ki, és nem is számít kétszer.",
+            "step": "Órák szorozva a szorzóval: 8 · 1 + 2 · 1,2 + 9,5 · 1,5 + 3 · 2,8 + 1 · 3,2 + 0,5 · 6,34 = 39,42. Osztva 24-gyel 1,6425. Szorozva a nyugalmi 81,17 W-tal 133,3 W."
+          },
+          "hall": {
+            "title": "200 ember a teremben: 19,5 kW",
+            "setting": "200, 70 kg-os, 30–60 éves, nyugodtan ülő férfi.",
+            "reads": "Az együttes hőteljesítményük.",
+            "why": "Azt ellenőrzi, hogy a teremben mindenki nyugodtan ül, akkor is, ha a fenti ember mást csinál.",
+            "step": "Nyugalomban 0,048 · 70 + 3,653 = 7,013 MJ naponta, osztva 86 400 s-mal 81,17 W. Szorozva az ülés 1,2-szeresével és 200-zal 19 481 W."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "experiments": {
+    "cutdiamond": {
+      "at": {
+        "stone": "Un brillante visto di lato e tagliato a metà: in alto una tavola piatta, ai lati due facce inclinate e, sotto, due più ripide che si uniscono in una punta. Una lampada lontana lo illumina dall’alto.",
+        "page": "Cambi l’angolo delle facce inferiori e guardi dove va la luce. Faccia oscillare la lampada. Poi sostituisca il diamante con il vetro."
+      },
+      "view_stone": "Una pietra tagliata in sezione; i raggi di luce entrano dall’alto, vengono rimandati dalle facce ed escono colorati",
+      "view_curve": "Grafico: la parte della luce che esce dall’alto secondo l’angolo delle facce inferiori; per il diamante è alta tra 33 e 43 gradi, poi cala rapidamente",
+      "curve": {
+        "up": "Esce dall’alto, in % della luce",
+        "axis": "Angolo delle facce inferiori in gradi",
+        "tolkowsky": "Tolkowsky"
+      },
+      "stones": {
+        "diamond": "Diamante",
+        "zirconia": "Zirconia cubica",
+        "glass": "Vetro crown"
+      },
+      "play": {
+        "title": "Tagliare la pietra",
+        "hint": "Renda le facce inferiori prima piatte, poi ripide. Cerchi la zona in cui sfugge meno luce dal basso.",
+        "pavilion": "Angolo delle facce inferiori",
+        "pavilion_hint": "Misurato dall’orizzontale. Tacca a 40,75°: la scelta di Marcel Tolkowsky nel 1919.",
+        "lamp": "Lampada rispetto alla verticale",
+        "lamp_hint": "0° è esattamente dall’alto. Un segno meno vuol dire che la lampada sta a sinistra.",
+        "stone": "La pietra è di",
+        "caption": "In grigio la luce bianca; la linea spessa è il raggio segnato. I numeri dicono con quale inclinazione incontra una faccia le prime due volte; 0° sarebbe di fronte. Fuori, tre linee stanno per rosso, giallo e viola: più sono pallide, meno luce c’è. Sono disegnati 13 dei raggi calcolati.",
+        "curve_caption": "Qui contano insieme tutte le lampade fino a 20° dalla verticale, ovunque stia la Sua. Il punto è il Suo angolo. I denti nascono dal fatto che la sezione ha solo cinque facce.",
+        "tiles": {
+          "critical": "Tutta rimandata da",
+          "first": "Primo impatto",
+          "second": "Secondo impatto",
+          "out": "Il raggio esce a",
+          "spread": "Distanza tra rosso e viola",
+          "height": "Altezza della pietra, sulla larghezza"
+        },
+        "status": {
+          "front": "Dall’alto esce il {{front}}% della luce, dal basso si perde il {{bottom}}% e la superficie rimanda subito il {{gloss}}%. Il raggio segnato perde più luce in un colpo solo in alto: {{share}}% all’impatto {{hit}}.",
+          "bottom": "Dall’alto esce il {{front}}% della luce, dal basso si perde il {{bottom}}% e la superficie rimanda subito il {{gloss}}%. Il raggio segnato perde più luce in un colpo solo in basso: {{share}}% all’impatto {{hit}}."
+        }
+      },
+      "model": {
+        "limit": "Passando dalla pietra all’aria, la luce si allontana dalla perpendicolare alla faccia. Se arriva troppo inclinata, non resta alcun angolo con cui possa uscire. Allora viene rimandata tutta. Lo stesso trattiene la luce in un getto d’acqua:",
+        "critical": "Da questo angolo con la perpendicolare alla faccia in poi, tutta la luce resta dentro. Più un materiale devia la luce, più è piccolo: 24,4° nel diamante, 27,7° nella zirconia cubica, 41,1° nel vetro crown.",
+        "twice": "Prendiamo luce che viene esattamente dall’alto. Attraversa dritta la tavola e incontra una delle facce inferiori, poi di solito quella opposta:",
+        "angles": "A 40,75° sono 40,75° e 57,75°, entrambi ben sopra 24,4°: il diamante non lascia uscire nulla. Oltre 51,9° il secondo angolo scende sotto 24,4° e la luce sfugge lì.",
+        "back": "Dopo due impatti la luce torna verso l’alto. Se passa per la tavola, uscendo viene deviata:",
+        "leaves": "Vale tra 38,9° e 45°; con facce inferiori un po’ più piatte anche la tavola rimanda la luce. A 40,75° arriva a 17° ed esce a 45°. Era l’uscita che cercava Tolkowsky: la riteneva il miglior equilibrio tra molta luce e molto colore.",
+        "fire": "Il diamante devia la luce viola più di quella rossa. Perciò i colori lasciano la pietra in direzioni un po’ diverse. È il suo «fuoco». Con luce esattamente dall’alto e 40,75°, il rosso e il viola del raggio segnato distano 1,05°, nella zirconia cubica addirittura 1,30°. Come il vetro separa i colori:"
+      },
+      "computed": {
+        "section": "Si calcola la sezione che Tolkowsky disegnò nel 1919: la tavola è larga il 53% della pietra, le facce superiori sono inclinate di 34,5°, senza bordo e con la punta aguzza.",
+        "follow": "Su ogni faccia superiore illuminata cadono 40 raggi paralleli. Ognuno è seguito di faccia in faccia finché ne resta al massimo un decimillesimo, per non più di 60 impatti. Quanta luce rimanda una faccia dipende da come la luce oscilla:",
+        "fresnel": "Sono le parti rimandate per la luce che oscilla perpendicolarmente al piano del disegno e per quella che oscilla nel piano. Il resto esce. All’ingresso vale lo stesso con 1/n al posto di n: di fronte alla tavola il diamante rimanda subito il 17%, il vetro crown il 4%.",
+        "colours": "Ogni raggio disegnato è calcolato per tre colori: rosso a 686,7 nm, giallo a 589,3 nm e viola a 430,8 nm.",
+        "cauchy": "B è scelto in modo che il rosso e il viola differiscano del valore noto: 0,044 nel diamante, 0,060 nella zirconia cubica, 0,019 nel vetro crown.",
+        "curve": "Per la curva ci sono undici lampade ugualmente luminose da 20° a sinistra a 20° a destra, una ogni 4°. Questa scelta è un’ipotesi.",
+        "left_out": "Un vero brillante ha 57 o 58 facce, e la luce esce dal piano della sezione. Non sono calcolati nemmeno il bordo della pietra, la luce di lato o dal basso, quella che la pietra assorbe, lo sporco e il grasso sulle facce inferiori e la testa di chi guarda, che toglie luce."
+      },
+      "sweet": {
+        "answer": "Che cosa fa scintillare il diamante? La luce che entra dall’alto viene rimandata in basso ed esce di nuovo dall’alto, divisa nei suoi colori. Riesce perché il diamante rimanda tutta la luce già da 24,4° e perché le facce inferiori hanno l’inclinazione giusta. Quando si muove la pietra o la lampada, la luce prende altre strade e i lampi saltano.",
+        "window": "Per lampade vicine alla verticale, in questo modello esce dall’alto in media il 71% a 40,75°. A 30° è il 50%, a 50° ancora il 43%, a 55° solo il 22%. Troppo piatto, a 30°: la luce inclinata di 15° incontra la prima faccia a 23,9° ed esce in gran parte. Troppo ripido, a 52°: la luce dall’alto supera la prima faccia, ma incontra la seconda a 24,0°.",
+        "glass": "Il vetro trattiene la luce solo da 41,1°. Con lo stesso taglio esce dall’alto in media solo il 45%. Illuminato esattamente dall’alto tiene ancora il passo: 67% contro il 75% del diamante. Con la lampada inclinata di 20° è il 25% contro il 64%.",
+        "real": "Nella realtà il limite è meno netto. Se arriva la stessa luce da tutte le direzioni dall’alto, il modello dà il 45% a 40,75° e il 34% a 50°. E non esiste un solo angolo migliore: facce inferiori un po’ troppo ripide si compensano a volte con facce superiori più piatte.",
+        "link_hard": "Perché lo stesso carbonio è una volta duro e limpido, un’altra tenero e grigio:"
+      },
+      "symbols": {
+        "critical": "angolo da cui tutta la luce viene rimandata",
+        "n": "indice di rifrazione della pietra",
+        "first": "angolo al primo impatto, con la perpendicolare alla faccia",
+        "second": "angolo al secondo impatto, con la perpendicolare alla faccia",
+        "alpha": "angolo delle facce inferiori",
+        "out": "angolo fuori, con la perpendicolare alla faccia",
+        "Rs": "parte rimandata, oscillazione perpendicolare al piano del disegno",
+        "Rp": "parte rimandata, oscillazione nel piano del disegno",
+        "theta": "angolo nella pietra, con la perpendicolare alla faccia",
+        "nl": "indice di rifrazione alla lunghezza d’onda λ",
+        "nD": "indice di rifrazione per la luce gialla",
+        "B": "quanto l’indice dipende dal colore",
+        "lambda": "lunghezza d’onda della luce",
+        "lambdaD": "lunghezza d’onda della luce gialla, 589,3"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cutdiamond": {
+          "critical": {
+            "title": "Tutta rimandata da 24° 26′",
+            "setting": "Diamante, 40,75°, lampada esattamente sopra.",
+            "reads": "L’angolo da cui tutta la luce viene rimandata.",
+            "why": "Verifica l’indice di rifrazione e l’angolo limite. Tolkowsky arrotondò al minuto d’arco."
+          },
+          "height": {
+            "title": "Altezza della pietra: 59,3% della larghezza",
+            "setting": "Diamante, 40,75°, lampada esattamente sopra.",
+            "reads": "L’altezza della pietra.",
+            "why": "Verifica la forma della sezione. Il valore di Tolkowsky è la somma di due parti arrotondate."
+          },
+          "second": {
+            "title": "Il secondo impatto: 57,75°",
+            "setting": "Diamante, 40,75°, lampada esattamente sopra.",
+            "reads": "L’angolo al secondo impatto.",
+            "why": "Verifica il rimando della prima faccia. Tolkowsky misura l’angolo con la faccia, 32,25°, la pagina quello che manca all’angolo retto."
+          },
+          "leaving": {
+            "title": "Uscita a 45°",
+            "setting": "Diamante, 40,75°, lampada esattamente sopra.",
+            "reads": "L’angolo a cui esce il raggio.",
+            "why": "Verifica tutto il percorso fino all’uscita. Tolkowsky arrotondò a 17° l’angolo nella pietra."
+          },
+          "leak": {
+            "title": "Qui comincia la fuga: lampada a 42,75°",
+            "setting": "Diamante, 40,75°, lampada 42,75° a destra.",
+            "reads": "L’angolo al primo impatto; è uguale a quello da cui tutta la luce viene rimandata.",
+            "why": "Verifica la rifrazione all’ingresso. Con la lampada ancora più inclinata, la luce sfugge già dalla prima faccia."
+          },
+          "spread": {
+            "title": "Rosso e viola: distanti 1,05°",
+            "setting": "Diamante, 40,75°, lampada esattamente sopra.",
+            "reads": "Quanto distano rosso e viola.",
+            "why": "Verifica i colori dall’indice di rifrazione all’uscita.",
+            "step": "I due colori arrivano alla tavola a 17°. Il viola, con indice 2,451, esce a 45,8°, il rosso, con 2,407, a 44,7°. Senza arrotondare, li separano 1,05°."
+          }
+        }
+      },
+      "symbols": {
+        "cutdiamond_critical": "angolo da cui tutta la luce viene rimandata",
+        "cutdiamond_n": "indice di rifrazione della pietra",
+        "cutdiamond_alpha": "angolo delle facce inferiori",
+        "cutdiamond_out": "angolo fuori, con la perpendicolare alla faccia",
+        "cutdiamond_first": "angolo al primo impatto, con la perpendicolare alla faccia",
+        "cutdiamond_second": "angolo al secondo impatto, con la perpendicolare alla faccia",
+        "cutdiamond_h": "altezza della pietra, in parti della larghezza",
+        "cutdiamond_t": "larghezza della tavola, in parti di quella della pietra, 0,53",
+        "cutdiamond_beta": "angolo delle facce superiori inclinate, 34,5",
+        "cutdiamond_phi": "angolo della lampada con la verticale",
+        "cutdiamond_delta": "angolo tra rosso e viola",
+        "cutdiamond_nv": "indice di rifrazione per il viola, 2,451",
+        "cutdiamond_nr": "indice di rifrazione per il rosso, 2,407"
+      }
+    }
+  }
+}

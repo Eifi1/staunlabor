@@ -1,0 +1,193 @@
+{
+  "experiments": {
+    "liquefaction": {
+      "at": {
+        "niigata": "On 16 June 1964 the earth shook off Niigata in Japan. In the Kawagishi-cho quarter whole blocks of flats tilted severely and yet stayed remarkably intact. It was not the houses that had failed but the sand beneath them.",
+        "page": "You see a cut through the top 12 m of the ground: a house on it, an empty shaft in the sand, ground water below. The bluer the sand, the more of the load the water carries. Below the thick line the grains carry nothing any more: there the sand is soup. Where the soup does not reach all the way down, a second line marks its lower edge."
+      },
+      "view_scene": "A cut through the ground: a house on wet sand and an empty shaft in it; as the sand turns to soup, the house leans and the shaft rises",
+      "view_chart": "Chart: the load at every depth, shared between water and grains; during the earthquake the water’s part grows",
+      "view_grains": "Two boxes of sand in water: on the left grain lies on grain, on the right the grains float apart",
+      "scene": {
+        "water": "ground water",
+        "soup": "soup",
+        "shaft": "empty shaft",
+        "cycle": "Cycle {{n}} of {{whole}}"
+      },
+      "chart": {
+        "grains": "grains carry",
+        "water": "water carries",
+        "before": "water before the quake",
+        "depth": "Depth in m",
+        "pressure": "Pressure in kPa"
+      },
+      "grains": {
+        "before": "Before: grain on grain",
+        "soup": "Soup: the water carries",
+        "caption": "Schematic. The black lines show the load going down from grain to grain. In the soup the grains no longer press on one another."
+      },
+      "play": {
+        "title": "Make the earth quake",
+        "hint": "Start the earthquake at the place of 1964. Then compare with the Old Town, or lower the ground water.",
+        "places": {
+          "kawagishi": "Kawagishi-cho, 1964",
+          "old_town": "Old Town, 1964"
+        },
+        "blows": "Density of the sand, in blows",
+        "blows_hint": "The blows a standard probe needs for 30 cm: 6.8 in Kawagishi-cho, 22.7 at the place in the Old Town.",
+        "water_m": "Depth of the ground water",
+        "water_m_hint": "What lies above it does not turn to soup.",
+        "magnitude": "Magnitude",
+        "magnitude_hint": "Here it mainly sets how long the shaking lasts.",
+        "accel_g": "Strongest jolt",
+        "accel_g_hint": "Acceleration at the surface; 1 g is that of gravity.",
+        "depth_m": "Depth looked at",
+        "depth_m_hint": "The figures are for this depth; it is dashed in the drawings.",
+        "caption": "Shaft and depths are to scale, the house is drawn smaller. How far it leans is not computed: it tilts the more, the more of the top 8 m is soup. The swaying is exaggerated.",
+        "chart_caption": "Blue is the load the water carries, sand-coloured that of the grains. Where the blue reaches the edge at some depth, the sand there is soup.",
+        "tiles": {
+          "grains": "Grains carry",
+          "water": "Water carries",
+          "cycles_to": "Cycles until soup",
+          "cycles": "Cycles of the earthquake",
+          "safety": "Safety (below 1: soup)",
+          "rise": "Shaft stands out by",
+          "dry": "above the ground water"
+        },
+        "status": {
+          "rest": "Before the earthquake: at a depth of {{depth}} m the grains carry {{grains}} kPa and the water {{water}} kPa.",
+          "shaking": "Cycle {{n}} of {{whole}}: at a depth of {{depth}} m the water has taken {{share}} % of their load from the grains.",
+          "soup": "Cycle {{n}} of {{whole}}: from a depth of {{top}} m down the sand is soup.",
+          "band": "Cycle {{n}} of {{whole}}: between {{top}} and {{foot}} m down the sand is soup.",
+          "shaft": "The empty shaft stands {{rise}} m out of the ground.",
+          "dry": "A depth of {{depth}} m lies above the ground water. There is no water there that could take the load from the grains.",
+          "held": "The earthquake is over and the ground has held. At a depth of {{depth}} m the water has taken {{share}} % of their load from the grains."
+        }
+      },
+      "model": {
+        "intro": "Sand gives support because its grains press on one another and therefore rub. If there is water between them, it carries part of the load. The grains carry only the rest, and only that rest gives support:",
+        "effective": "Above the load on the grains, below the whole load from the weight of the ground on top. In Kawagishi-cho it is 71 kPa at a depth of 3.8 m. Before the earthquake the grains carry 54 of it and the water 18 kPa; all three figures are rounded.",
+        "shaken": "Loosely packed sand moves closer together when shaken. For that the water between the grains would have to leave, but it cannot get out so fast. So the grains press on the water instead of on one another. With every cycle more of the load passes to the water:",
+        "share": "r is the share the water has taken from the grains. The first half takes 62 % of the cycles, the second only 38 %. The curve comes from laboratory tests on sand; for other soils it runs differently.",
+        "after": "At r = 1 the grains no longer press on one another. The sand then behaves like a thick liquid: that is how solid ground becomes liquid without anything melting. Later the pressure drives water and sand upwards and leaves small sand volcanoes at the surface. The model does not compute that.",
+        "floats": "In the soup the same holds as in water: what is heavy sinks in, what is light floats up. In the Chūetsu earthquake of 2004 in Japan a sewer manhole rose through the road surface. The shaft here is 3 m deep and weighs 12 kN per cubic metre on average. That is assumed: more than water at 9.8, less than wet sand at 19.6.",
+        "shaft": "Under the shaft’s foot the soup presses as hard as the whole load at that depth. It rises until this pressure just bears its weight. With ground water at 0.5 m it ends up standing 1.1 m out in this model. Its foot never gets higher than the soup; so in Kawagishi-cho it is 0.9 m.",
+        "link_archimedes": "Why light things float:",
+        "link_quicksand": "The same state without an earthquake:"
+      },
+      "computed": {
+        "intro": "How many cycles the sand withstands is estimated by engineers with formulas drawn from observations at 230 places after real earthquakes and from laboratory tests. First the shear:",
+        "shear": "S compares the shear stress of one cycle with the load on the grains. In Kawagishi-cho S is 0.136 at a depth of 3.8 m. When the ground water stands high, the grains carry little and S is large. r_d has a formula of its own: there it is 0.98 at 3.8 m and 0.88 at 12 m.",
+        "strength": "R is the shear the sand withstands for 15 cycles. It follows from the probe’s blows: 0.097 at 6.8 blows and two and a half times as much at 22.7. The curve is drawn cautiously between the places where the ground turned liquid and those where it did not.",
+        "length": "A stronger earthquake lasts longer. Converted into even cycles, magnitude 5.5 counts here as 3, magnitude 7.5 as 15 and magnitude 9 as 49 cycles. Among real earthquakes of around magnitude 7.5 this number varies by a factor of two to three.",
+        "cycles": "With less shear the sand holds out much longer. K corrects for the load on top and is at most 1.1. This gives 6.4 cycles at a depth of 3.8 m in Kawagishi-cho and 42 at a depth of 7 m at the place in the Old Town.",
+        "safety": "The same as a single number, the way engineers use it: below 1 the sand turns liquid before the earthquake is over. Kawagishi-cho comes to 0.73, the place in the Old Town to 1.4.",
+        "assumed": "The sand is assumed to be equally dense at every depth. In Kawagishi-cho it was denser from about 7 m down, so there the model’s soup probably reaches too deep. The ground is computed without the load of the house.",
+        "left_out": "Not computed: water flowing between the layers, the settling afterwards, the friction on the shaft, and that liquid ground passes the shaking on less well. This page does not judge any real building ground.",
+        "link_quake": "What the earthquake does to the houses themselves:"
+      },
+      "sweet": {
+        "trick": "The ground does not get wetter. Not a drop of water is added. The same water merely carries, all at once, what the grains carried before, and water can be pushed aside.",
+        "loose": "So it matters how densely the sand is packed. One place in Niigata’s Old Town counts as not having liquefied in the same earthquake: no trace of it at the surface is known. The sand there was denser: 22.7 blows instead of 6.8. In the model it would have withstood 42 cycles at a depth of 7 m, and the earthquake counts as only 16.",
+        "long": "Duration counts too. Set the magnitude in Kawagishi-cho to 5.5 and leave the strongest jolt as it is: after 3 cycles it is over. At a depth of 3.8 m the water has taken only 38 % of their load from the grains, and in the model the ground holds."
+      },
+      "symbols": {
+        "grains": "load carried by the grains",
+        "grains0": "load on the grains before the earthquake",
+        "load": "whole load of the ground above",
+        "u": "pressure of the water between the grains",
+        "g1": "weight of the sand above the ground water, 18.1",
+        "g2": "weight of the wet sand below it, 19.6",
+        "d": "depth of the ground water",
+        "z": "depth looked at",
+        "r": "share of the grains’ load taken over by the water",
+        "q": "auxiliary quantity",
+        "N": "cycles so far",
+        "NL": "cycles until the sand is soup",
+        "zs": "depth at which the shaft’s foot comes to rest",
+        "gs": "mean weight of the shaft, 12",
+        "h": "height of the shaft, 3",
+        "e": "how far the shaft stands out",
+        "S": "shear from one cycle",
+        "a": "strongest jolt, as a share of gravity",
+        "rd": "share of the jolt that reaches this depth",
+        "R": "shear the sand withstands for 15 cycles",
+        "B": "the probe’s blows for 30 cm",
+        "k": "factor for the earthquake’s length",
+        "M": "magnitude",
+        "n": "even cycles of the earthquake",
+        "K": "factor for the load on top, at most 1.1",
+        "p0": "pressure of the air, 101.3",
+        "F": "safety; below 1 the sand turns liquid"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "liquefaction_grains0": "load on the grains before the earthquake",
+        "liquefaction_load": "whole load of the ground above",
+        "liquefaction_u": "pressure of the water between the grains",
+        "liquefaction_g1": "weight of the sand above the ground water, 18.1",
+        "liquefaction_g2": "weight of the wet sand below it, 19.6",
+        "liquefaction_d": "depth of the ground water",
+        "liquefaction_z": "depth looked at",
+        "liquefaction_r": "share of the grains’ load taken over by the water",
+        "liquefaction_q": "auxiliary quantity",
+        "liquefaction_N": "cycles so far",
+        "liquefaction_NL": "cycles until the sand is soup",
+        "liquefaction_zs": "depth at which the shaft’s foot comes to rest",
+        "liquefaction_gs": "mean weight of the shaft, 12",
+        "liquefaction_h": "height of the shaft, 3",
+        "liquefaction_e": "how far the shaft stands out",
+        "liquefaction_S": "shear from one cycle",
+        "liquefaction_a": "strongest jolt, as a share of gravity",
+        "liquefaction_rd": "share of the jolt that reaches this depth",
+        "liquefaction_R": "shear the sand withstands for 15 cycles",
+        "liquefaction_k": "factor for the earthquake’s length",
+        "liquefaction_K": "factor for the load on top, at most 1.1",
+        "liquefaction_F": "safety; below 1 the sand turns liquid"
+      },
+      "cases": {
+        "liquefaction": {
+          "grains": {
+            "title": "Load on the grains: 53 kPa",
+            "setting": "Kawagishi-cho, a depth of 3.8 m, before the earthquake.",
+            "reads": "What the grains carry.",
+            "why": "Tests the weight of the ground and the pressure of the water. The table rounds to whole kPa and to 0.1 m; so a deviation of 2 % is allowed."
+          },
+          "shear": {
+            "title": "Shear at Kawagishi-cho: 0.136",
+            "setting": "Kawagishi-cho, a depth of 3.8 m, before the earthquake.",
+            "reads": "The number S; on the page it is part of the safety.",
+            "why": "Tests how hard one cycle shears the sand. The table gives the value for this place."
+          },
+          "old_town": {
+            "title": "Shear in the Old Town: 0.179",
+            "setting": "Old Town, a depth of 7 m, before the earthquake.",
+            "reads": "The number S; on the page it is part of the safety.",
+            "why": "Tests the same formula deeper in the ground and with higher ground water. The table’s ground is slightly lighter there than the model’s; so a deviation of 2 % is allowed. Then start the earthquake: the sand holds."
+          },
+          "safety": {
+            "title": "Safety at Kawagishi-cho: 0.73",
+            "setting": "Kawagishi-cho, a depth of 3.8 m, before the earthquake.",
+            "reads": "The safety; below 1 the sand turns liquid.",
+            "why": "Tests the whole chain up to the number of cycles. The table’s three factors are rounded; so a deviation of 1 % is allowed.",
+            "step": "At 6.8 blows the curve gives R = 0.097. Times 0.97 for the length and 1.05 for the load, both from the table, divided by 0.136: that makes 0.73."
+          },
+          "half": {
+            "title": "Half the load after 62 % of the cycles",
+            "setting": "Kawagishi-cho, a depth of 3.8 m, after 3.9 of 6.4 cycles.",
+            "reads": "The share r: the grains carry 27 instead of 54 kPa.",
+            "why": "Tests the curve at its middle. There q is exactly one half, the arcsine is zero and r is exactly one half."
+          },
+          "shaft": {
+            "title": "How far the empty shaft rises: 1.125 m",
+            "setting": "Kawagishi-cho, but with ground water at 0.5 m, at the end of the earthquake.",
+            "reads": "How far the shaft stands out of the ground.",
+            "why": "Tests the buoyancy in the soup. This shaft has not been measured; its weight is assumed.",
+            "step": "The shaft presses with 12 · 3 = 36 kPa. The half metre above the ground water gives 9.05 kPa, and wet sand gives the other 26.95 kPa after a further 1.375 m. So the foot stands at a depth of 1.875 m, and 1.125 m stand out."
+          }
+        }
+      }
+    }
+  }
+}

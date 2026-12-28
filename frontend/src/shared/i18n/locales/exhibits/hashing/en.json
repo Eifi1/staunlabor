@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "hashing": {
+      "at": {
+        "task": "You have been sent a file: a contract, a program, a photo. Is it still exactly as it was when it was sent? Comparing everything character by character is tedious, and often the original is not at hand.",
+        "page": "That is why files have fingerprints: a procedure turns a text of any length into a number of always 256 bits, that is 256 noughts and ones. Change a single letter below and see what is left of the fingerprint."
+      },
+      "view_prints": "Two squares of 256 cells each, the fingerprints of the two texts, and a third that shows the cells in which they differ",
+      "view_course": "Chart: in how many bits the two fingerprints differ after every round, with a dashed line at half of them",
+      "view_trail": "Two panels with a row for every round: the bits in which the new words A and E of the two texts differ",
+      "view_search": "Chart: how many tries it takes on average until a short fingerprint turns up a second time, depending on its length",
+      "play": {
+        "title": "Change a letter",
+        "hint": "Write texts of your own or pick a change. The fingerprint is made in 64 rounds; you can let them pass one by one.",
+        "text": "Text 1",
+        "text_hint": "At most {{most}} bytes. A letter without an accent takes one, a ü two, a Chinese character three.",
+        "changed": "Text 2",
+        "change": "Text 2 is text 1 with …",
+        "changes": {
+          "letter": "another last letter",
+          "swap": "two letters swapped",
+          "stop": "a full stop at the end",
+          "none": "no change"
+        },
+        "rounds": "Rounds done",
+        "rounds_hint": "After 64 rounds the fingerprint is finished. Before that you look into the calculation as it runs.",
+        "caption_prints": "Every cell is a bit, filled for a one. On the right the cells are filled in which the two fingerprints differ.",
+        "hex_first": "Fingerprint of text 1, as it is written down",
+        "hex_second": "Fingerprint of text 2; bold: not as in the other",
+        "caption_course": "How many bits differ after every round. Dashed: half of them, 128 of 256.",
+        "status": {
+          "same": "The same text twice, the same fingerprint twice.",
+          "none": "After round {{round}} of 64 the changed place has not had its turn yet: no difference.",
+          "some": "After round {{round}} of 64 the two differ in {{bits}} of 256 bits.",
+          "full": "Finished: {{bits}} of 256 bits are different, that is {{share}}%. The texts are not the same."
+        },
+        "tiles": {
+          "bits": "Different bits",
+          "share": "Share",
+          "first_sum": "Letter sum of text 1",
+          "second_sum": "Letter sum of text 2"
+        }
+      },
+      "search": {
+        "title": "Look for a double",
+        "hint": "Cut the fingerprint down to its first bits. Then another text with the same one is soon found. The page tries the texts “1”, “2”, “3” and so on, one after another.",
+        "caption": "Lines: so many tries it takes on average. Dots: so many it took here. The scale on the left goes in steps of ten times.",
+        "short": "Length in bits",
+        "short_hint": "One bit more doubles the number of possible fingerprints. The whole one has 256 bits.",
+        "own": "Short fingerprint of text 1:",
+        "match": "The number {{number}} has the same one. That is how many tries it took; on average it would be {{mean}}.",
+        "twins": "Any matching pair comes much sooner: the numbers {{one}} and {{other}} agree, after {{other}} tries. On average it would be {{mean}}."
+      },
+      "chart": {
+        "first": "Text 1",
+        "second": "Text 2",
+        "apart": "Difference",
+        "bits": "Different bits",
+        "rounds": "Rounds done",
+        "word_a": "new word A",
+        "word_e": "new word E",
+        "tries": "Tries",
+        "match": "same as text 1",
+        "twins": "any pair",
+        "short": "Length of the fingerprint in bits"
+      },
+      "model": {
+        "intro": "The page uses SHA-256, a published procedure of the American standards agency NIST. There is no secret in it: anybody can work out the fingerprint of a text and gets the same one.",
+        "words": "The text is written as a string of bits and stretched to 64 words of 32 bits, one for each round. Beside it stand eight more words, a to h, which begin with fixed numbers. In every round each moves on by one place, and two are worked out anew:",
+        "round": "The sums overflow: whatever goes beyond 32 bits is dropped. So every round brings in one word of the text and mixes it with all that came before.",
+        "turns": "Turning and combining spreads one changed bit over three places.",
+        "spread": "An example: “Staunlabor” and “Staunlabos” differ in a single bit. It has its turn in round 3, after which 3 bits are different. After round 4 there are 21, after round 5 there are 61, after round 7 already 127. The number grows no further, it hovers around half.",
+        "half": "More difference than half would be a pattern again: if all bits were reversed, one would know everything. If every bit is like the toss of a coin, 128 are different on average, and mostly the number is off by no more than about 8.",
+        "exist": "Doubles must exist, since there are more texts than fingerprints. The only question is how long one has to search. One either wants a text for a given fingerprint:",
+        "match": "With 12 bits that is 4096 tries.",
+        "twins": "Or any pair will do. Then every new text counts against all the earlier ones, and it goes much faster: with 12 bits after 81 tries on average.",
+        "whole": "The whole fingerprint has 2²⁵⁶ possibilities, a number with 78 digits. Suppose somebody tries a million million texts a second: the first pair would take more than 10¹⁹ years on average, a number with 20 digits.",
+        "older": "This holds as long as there is nothing better than trying. For the older procedure SHA-1 a shortcut was found: in 2017 researchers presented two different files with the same fingerprint. According to Wikipedia no such attack is known against the full SHA-256.",
+        "link_birthday": "Why any pair comes so much sooner is shown by"
+      },
+      "computed": {
+        "block": "A text of at most 55 bytes fits into one block of 64 bytes, together with an end mark and its length. Longer files are worked in block after block; this page keeps to one, so that the whole calculation can be seen.",
+        "look": "At the end the fixed starting numbers are added to the eight words. The page does so after every earlier round as well. These stages are our way of looking into the calculation; only the last one is a SHA-256 fingerprint.",
+        "count": "This is how the page counts the bits that differ after r rounds.",
+        "search": "For the search the page really works out one fingerprint after another. The averages assume that every fingerprint is as if drawn by lot.",
+        "left_out": "Not shown: files of several blocks, the deliberately slow procedures for passwords, and digital signatures."
+      },
+      "sweet": {
+        "answer": "You see it by the fingerprint: work it out anew and compare it with the one noted earlier. If it is different, the file was changed. If it is the same, so is the file, for all practical purposes, and you did not need the original for that.",
+        "trick": "The trick is the avalanche. At first a changed bit sits in two new words only. Every round builds the next ones from them, and after a few rounds the difference is everywhere. So a small change does not look like a small one, and nobody can feel his way towards a fingerprint he would like to have.",
+        "caption": "The avalanche for your two texts, one row a round, down to the round chosen: filled where the bits of the new words differ.",
+        "sweep": "Is that just chance with this one change? The page has flipped each of the {{flips}} bits of text 1, one at a time. Every time between {{low}} and {{high}} bits of the fingerprint were different, {{mean}} on average.",
+        "trust": "One condition remains: the fingerprint noted must come from a place you trust. Whoever replaces the file and the fingerprint beside it goes unnoticed.",
+        "passwords": "Passwords too are stored as fingerprints, so that a stolen list does not give them away at once. But SHA-256 alone is too fast for that: too many passwords could be tried. One takes procedures that are slow on purpose and mixes a random number of its own into every password.",
+        "link_barcode": "The sum of the letters is the simplest check, but it does not notice when two letters change places: “Staunlabor” and “Staunlabro” both have 1051. A check digit that notices much of this is shown by",
+        "link_blockchain": "Fingerprints that hold each other fast are found here:"
+      },
+      "symbols": {
+        "words": "the eight words before the round, 32 bits each",
+        "fresh": "the two new words",
+        "wt": "word of the text whose turn it is in round t",
+        "kt": "fixed number of round t, from the cube root of a prime",
+        "ch": "choice: where e has a one, the bit of f counts, otherwise that of g",
+        "maj": "majority: the bit that stands in a, b and c at least twice",
+        "sums": "sums on the way",
+        "turned": "the word a, turned to the right by n places; what drops out on the right comes in again on the left",
+        "xor": "either-or: a one where the bits are different",
+        "nbar": "mean number of different bits",
+        "s": "usual deviation from it",
+        "n1": "tries on average until a text has the given fingerprint",
+        "n2": "tries on average until two texts agree",
+        "b": "length of the fingerprint in bits",
+        "nr": "number of different bits after r rounds",
+        "xy": "word number i of text 1 and of text 2 after r rounds",
+        "hi": "fixed starting number, from the root of a prime",
+        "ones": "counts the ones of a word"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hashing": {
+          "abc": {
+            "title": "The standards agency’s example: “abc”",
+            "setting": "Text 1 is “abc”, all 64 rounds.",
+            "reads": "The first eight characters of text 1’s fingerprint, ba7816bf, read as a number.",
+            "why": "Checks the whole calculation: NIST has published the fingerprint of “abc”. A single mistake in 64 rounds, and nothing would fit any more."
+          },
+          "empty": {
+            "title": "Even nothing has a fingerprint",
+            "setting": "Text 1 is empty, all 64 rounds.",
+            "reads": "The first eight characters of text 1’s fingerprint, e3b0c442, read as a number.",
+            "why": "Checks the end mark and the length: for an empty text the block consists of nothing else."
+          },
+          "halfway": {
+            "title": "In the middle of it: after round 32",
+            "setting": "Text 1 is “abc”, 32 rounds.",
+            "reads": "The first eight characters of text 1’s fingerprint at round 32, ddbd225c, read as a number.",
+            "why": "Checks the slider of the rounds: NIST has published every stage on the way as well.",
+            "step": "NIST gives the word A after round 32 as 73b33bf5. As at the end, the starting number 6a09e667 is added; that makes ddbd225c."
+          },
+          "half": {
+            "title": "Half of all bits: 128",
+            "setting": "Text 1 is “Staunlabor”, each of its 80 bits flipped once.",
+            "reads": "The average in the part about the trick.",
+            "why": "Checks the avalanche: with a good procedure every bit changes with a probability of one half. The mean of 80 counts may be off by 1.4%.",
+            "step": "256 bits, each different with the probability ½: on average 256 · ½ = 128."
+          },
+          "match": {
+            "title": "A double of text 1: 4096 tries",
+            "setting": "The fingerprint cut to 12 bits.",
+            "reads": "The average in the first sentence below the slider for the length.",
+            "why": "Checks the upper line in the chart.",
+            "step": "Every try hits with the probability 2⁻¹². Until the first hit it takes the inverse of that on average: 4096."
+          },
+          "twins": {
+            "title": "Any pair: 81 tries",
+            "setting": "The fingerprint cut to 12 bits.",
+            "reads": "The average in the second sentence below the slider for the length.",
+            "why": "Checks the lower line in the chart, the birthday problem with 4096 days in a year.",
+            "step": "The page adds up the sum term by term; here stands the mathematician Ramanujan’s series for it, with M = 4096. It gives 80.88."
+          }
+        }
+      },
+      "symbols": {
+        "hashing_f0": "the first 32 bits of the fingerprint",
+        "hashing_f32": "the same after 32 rounds",
+        "hashing_h0": "fixed starting number, 6a09e667",
+        "hashing_a32": "word A after round 32",
+        "hashing_nbar": "mean number of different bits",
+        "hashing_n1": "tries on average until a text has a given fingerprint",
+        "hashing_n2": "tries on average until any two agree",
+        "hashing_b": "length of the fingerprint in bits, here 12",
+        "hashing_m": "number of possible fingerprints"
+      }
+    }
+  }
+}

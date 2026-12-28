@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "valleyfog": {
+      "at": {
+        "valley": "Egy völgy ősszel, keresztben elvágva, alján egy faluval, 600 m-rel fölötte egy menedékházzal. Kék az a levegő, amely hidegebb, mint este volt: minél kékebb, annál hidegebb. Szürke a köd. A szaggatott vonal a fedő: odáig fölfelé melegszik, fölötte ismét hűl a levegő.",
+        "page": "Hagyja elvonulni a három éjszakát és a három napot, másodpercenként két órát. Figyelje a hőmérsékletet a faluban és a menedékháznál. Azután állítsa be a decembert."
+      },
+      "view_scene": "Egy völgy metszete: lent hideg levegő és köd a falu fölött, följebb a lejtőn egy menedékház",
+      "view_profile": "Grafikon: a levegő hőmérséklete és harmatpontja a völgy aljától 1000 m magasságig",
+      "view_days": "Grafikon: milyen magasra ér a hideg levegő és a köd három éjszakán és napon át",
+      "scene": {
+        "night": "{{number}}. éjszaka, {{h}} órával napnyugta után",
+        "day": "{{number}}. nap, {{h}} órával napkelte után"
+      },
+      "chart": {
+        "now": "Hőmérséklet most",
+        "evening": "Hőmérséklet az első estén",
+        "dew": "Harmatpont: alatta köd van",
+        "celsius": "°C",
+        "lid": "A hideg levegő fedője, m az alj fölött",
+        "fog": "Köd",
+        "night": "Éjszaka",
+        "hours": "Óra az első napnyugta után"
+      },
+      "play": {
+        "title": "Három éjszaka a völgyben",
+        "hint": "Indítsa el az órát. Azután vesse össze az októbert és a decembert, és tegye a völgyet alul keskennyé vagy szélessé.",
+        "caption": "A magasságok méretarányosak, a völgy szélessége, a házak, a nap és a hold szabadon rajzoltak. A peremek fölött semmit sem számolunk.",
+        "profile_caption": "A pontok a falu és a menedékház. A szürke részen a levegő hidegebb, mint az esti harmatpontja: ott van köd.",
+        "days_caption": "A függőleges vonal mutatja, hol tart az óra.",
+        "month": "Hónap",
+        "gap": "Az esti levegő ennyivel van a harmatpontja fölött",
+        "gap_hint": "Ennyit kell hűlnie a völgy alján a levegőnek, hogy köd képződjön. Kis szám: nedves levegő.",
+        "albedo": "A köd által visszavert napfény",
+        "albedo_hint": "Sűrű ködnél Roland Stull tankönyve szerint 60–90 %.",
+        "floor": "A völgy aljának szélessége",
+        "floor_hint": "A peremek közötti szélességhez képest. A 100 % síkságot jelent, nem völgyet.",
+        "hours": "Az első napnyugta óta eltelt idő",
+        "tiles": {
+          "night": "Az éjszaka hossza",
+          "lid": "A fedő az első napkeltekor",
+          "floor": "A faluban az első napkeltekor",
+          "plain": "Ugyanez síkságon",
+          "loss": "Ennyi hőt veszít a talaj 24 h alatt",
+          "sun": "Egy derült nap napsütése"
+        },
+        "status": {
+          "none": "Nincs hideg levegő a völgyben: a faluban {{floor}} °C, a menedékháznál {{hut}} °C van.",
+          "pool": "A hideg levegő {{lid}} m magasan áll a völgyben, köd nélkül. A faluban {{floor}} °C, a menedékháznál {{hut}} °C van.",
+          "fog_day": "A faluban szürke az idő és {{floor}} °C van, a menedékháznál süt a nap, {{hut}} °C mellett. A köd {{fog}} m magasra ér.",
+          "fog_night": "A köd {{fog}} m magasra ér. A faluban {{floor}} °C, a menedékháznál a csillagok alatt {{hut}} °C van.",
+          "hut_in_fog": "A köd {{fog}} m magasra ér, a menedékház is benne van. A faluban {{floor}} °C, a menedékháznál {{hut}} °C van."
+        },
+        "first_fog": {
+          "none": "Ebben a három napban nem képződik köd.",
+          "stays": "Az első köd {{from}} órával az első napnyugta után jön, és a három nap végéig marad.",
+          "gone": "Az első köd {{from}} órával az első napnyugta után jön, és ugyanazon napnyugta után {{until}} órával már nincs ott."
+        }
+      },
+      "model": {
+        "night": "Egy szokásos estén fent hidegebb van, mint lent. Derült éjszakán a talaj hőt ad le az égnek, és vele hűl a hozzá érő levegő is. A hideg levegő nehezebb a melegnél. Lefolyik a lejtőkön, és a völgyben marad.",
+        "tub": "A völgy úgy telik meg, mint egy kád. A följebb lévő levegőnek nem hiányzik hője, olyan marad, amilyen este volt. Így megfordul a sorrend: a falutól fölfelé eleinte egyre melegebb van. A szakemberek ezt inverziónak, megfordulásnak nevezik.",
+        "profile": "A hőmérséklet z magasságban, amíg z a h fedő alatt van. A modellben ott 100 méterenként 1,5 °C-kal melegebb, a fedő fölött 100 méterenként 0,65 °C-kal hidegebb van. Az első októberi éjszaka végén a faluban 1,1 °C, a fedőnél, 410 m magasan 7,3 °C, a menedékháznál 6,1 °C van.",
+        "lid": "Miért nem keveredik el? A nehéz levegő már lent van. Ha megemelik, könnyebb levegőbe kerül, és visszasüllyed. Ezért marad a füst és a kipufogógáz is a fedő alatt.",
+        "fog": "Eddig a magasságig ér a köd, de sohasem a fedő fölé. Köd ott képződik, ahol a levegő a harmatpontja alá hűl: ekkor már nem tudja megtartani az összes vízgőzt, és az cseppecskékké válik. Októberben ez a modellben az első éjszaka végén 288 m.",
+        "sun": "Nappal a napnak kell visszaadnia a hőt. A köd védekezik: fehér, és itt a fény háromnegyedét visszaveri. A modellben októberben a maradék elég, és 4,7 órával napkelte után a köd eltűnik. Decemberben egy derült nap fényéből négyzetméterenként csak 1,8 MJ-t enged át, a talaj viszont 24 h alatt 2,1 MJ-t veszít. Így a modellben a köd éjszakáról éjszakára nő, 320 m-ről 366 m-re, majd 408 m-re.",
+        "link_mountain": "Miért hűl máskor fölfelé a levegő:"
+      },
+      "computed": {
+        "start": "Azzal a hővel számolunk, amely este óta hiányzik a levegőből. Ez dönti el, milyen magasan áll a hideg levegő:",
+        "deficit": "Balra a hiányzó hő a völgy peremei között, négyzetméterenként. Az első sor a lehűlés, rétegről rétegre összeadva; fent szélesebb a völgy, ezért van két tag. A második sor hozzáadódik: a cseppecskékké váló gőz hőt ad le, és az éjszakának ennyivel többet kell elvinnie.",
+        "halving": "A h fedőt keressük egy ismert hőhöz. Az oldal ehhez újra meg újra megfelezi az alj és a perem közötti magasságot, amíg ki nem jön a számítás.",
+        "balance": "Így változik a hiányzó hő egy ködös napon. A talaj mindig ugyanannyit veszít, nappal is. A második tag napkeltétől napnyugtáig számít: ez a fény, amelyet a köd átenged. A számítás tizedórás lépésekben halad; köd nélkül a talaj még 23 %-ot ver vissza.",
+        "assumed": "Feltevés: az első estén 10 °C van a faluban, a veszteség 24 W/m² Stull tankönyvének egyik példája szerint, a fedő alatt annyira melegszik fölfelé a levegő, amennyire az Egyesült Államok nyugati völgyeiben mérték, és az ég felhőtlen az északi 47. fokon. Az átengedett fény minden hője a levegőé lesz; a valóságban egy része a talajba megy és a szárítására fordítódik.",
+        "left_out": "Nem számoljuk: a szelet, főleg a bise-t, a Svájci-fennsík hideg északkeleti szelét; a völgy fölött átvonuló vagy anticiklonban leszálló meleg levegőt; a hegyek árnyékát; a havat; és azt, hogy a vastag köd felülről hűl, elkeveredik, és magasköddé emelkedhet. Hogy milyen sűrű a köd, a modell nem mondja meg.",
+        "link_cloudform": "Hol éri el a levegő a harmatpontját, ha emelkedik, és nem marad veszteg:"
+      },
+      "sweet": {
+        "trick": "A trükk az alakban van. Síkságon ugyanaz a hideg sok levegőn oszlik el. A völgyben oda folyik össze, ahol kevés a hely. Ugyanaz az októberi éjszaka, amely a falut 1,1 °C-ra hűti, a modellben egy síkságot csak 3,9 °C-ra hűtene.",
+        "shape": "December megmutatja, milyen szoros a nap és a köd küzdelme: ha a köd a fénynek 75 helyett csak 70 %-át veri vissza, a modellben már az első délutánon eltűnik. Itt kis különbségek döntenek egy egész napról.",
+        "real": "Az igazi köd több mindennek engedelmeskedik, mint ez a modell. Ha anticiklon van az Alpok fölött, a MeteoSwiss szerint a felső határa 800 és 900 m tengerszint feletti magasság között áll be, a bise pedig följebb emeli. Egy nagy amerikai medencében télen főleg a fölötte lévő meleg légtömegek építették fel a fedőt, nem egyes derült éjszakák. 2025. december 28-án egy léggömb Payerne fölött a leghidegebb ponton −6 °C-ot, néhány száz méterrel följebb +8 °C-ot mért.",
+        "link_foehn": "Hogyan melegíti a völgyet a hegyeken átkelő szél:"
+      },
+      "symbols": {
+        "Tz": "hőmérséklet z magasságban",
+        "z": "magasság a völgy alja fölött",
+        "T0": "esti hőmérséklet a völgy alján, 10",
+        "a": "a hőmérséklet esti csökkenése a magassággal, 0,0065",
+        "h": "a fedő magassága a völgy alja fölött",
+        "k": "ennyivel van hidegebb az estinél minden méterrel a fedő alatt, 0,0217",
+        "zN": "a köd felső határa a völgy alja fölött",
+        "dT": "az esti levegő távolsága a harmatpontjától",
+        "b": "a harmatpont csökkenése a magassággal, 0,0018",
+        "Q": "a levegőből hiányzó hő, négyzetméterenként",
+        "rho": "a levegő sűrűsége, 1,2",
+        "cp": "a levegő hőkapacitása, 1003,5",
+        "f": "a völgy aljának szélessége a peremek közötti szélességhez képest",
+        "H": "a peremek magassága a völgy alja fölött, 1000",
+        "L": "a gőz által kicsapódáskor leadott hő, 2 501 000",
+        "W": "a kicsapódott víz, négyzetméterenként",
+        "Qt": "a hiányzó hő a t időpontban",
+        "t": "a napnyugta óta eltelt idő",
+        "q": "a talaj hővesztesége, 24",
+        "A": "a fény aránya, amelyet a köd visszaver",
+        "S": "egy derült nap naphője",
+        "ta": "a napkelte ideje",
+        "D": "a nappal hossza"
+      }
+    },
+    "checks": {
+      "cases": {
+        "valleyfog": {
+          "sunlight": {
+            "title": "Napsütés a levegő fölött: 32,2 MJ/m²",
+            "setting": "A FAO példája: szeptember 3., déli 20. fok. Maga az oldal az északi 47. fokkal számol.",
+            "reads": "Az oldalon a hónap értéke áll, a tiszta levegőn áthaladva: egy derült nap napsütése.",
+            "why": "Azt ellenőrzi, mennyi hőt hozhat a nap egy nap alatt. A FAO, az ENSZ mezőgazdasági szervezete lépésről lépésre kiszámolja."
+          },
+          "daylight": {
+            "title": "A nappal hossza: 11,7 h",
+            "setting": "Ugyanaz a példa: szeptember 3., déli 20. fok.",
+            "reads": "Az oldalon az éjszaka hossza áll; a nappal és az éjszaka együtt 24 h.",
+            "why": "Azt ellenőrzi, milyen hosszú a nappal és az éjszaka. Ettől függ, ki győz, a nap vagy a köd."
+          },
+          "clears": {
+            "title": "A köd 17,9 h elteltével eltűnik",
+            "setting": "Stull példája: 12 h nappal, köd a napnyugta utáni 3. órától, 60 % visszaverve. Az oldal csak a 60 %-ot állítja be.",
+            "reads": "Mikor tűnik el az első köd. Az oldalon más idő jön ki, mert más a nappal, a napsütés és a kezdet.",
+            "why": "A veszteség és a napsütés mérlegét ellenőrzi: 17,9 h elteltével a nap annyit adott, amennyit a talaj veszített."
+          },
+          "rises": {
+            "title": "A fedő alatt 100 méterenként 1,52 K-nel melegebb van",
+            "setting": "Október, az első napkeltekor.",
+            "reads": "A hőmérséklet emelkedése a fedő alatt.",
+            "why": "Azt ellenőrzi, hogy a hideg levegő tavában fölfelé valóban melegszik a levegő, és nem csak kevésbé hideg a vártnál.",
+            "step": "Azt a hőmérsékletet mérték, amely akkor volna, ha a levegőt azonos magasságba vinnék: méterenként 0,020–0,035 K-nel nő, itt 0,025-del. Emeléskor a levegő méterenként 9,80665/1003,5 = 0,00977 K-t hűl. Marad méterenként 0,01523 K."
+          },
+          "plain": {
+            "title": "Hideg levegő száraz síkságon: 322 m magas",
+            "setting": "December, a völgy alja 100 %, a harmatpont 10 K-nel lejjebb, az első napkeltekor.",
+            "reads": "A fedő az első napkeltekor.",
+            "why": "A felezést ellenőrzi: lejtők és köd nélkül a magasság kézzel is kiszámolható.",
+            "step": "Az éjszaka 15,67 h hosszú. 24,08 W/m² mellett a végén 1,359 MJ/m² hiányzik. Ennek a kétszerese osztva 1,2 · 1003,5 · 0,02173 értékével, majd ebből gyökvonás: 322,3 m."
+          },
+          "pool": {
+            "title": "Egy 400 m mély hideglevegő-tónak 1,093 MJ/m² hiányzik",
+            "setting": "Október, 4 K-nel a harmatpont fölött, a völgy alja 30 %, 12,6 h a napnyugta után.",
+            "reads": "A rajzon a fedő ekkor 400 m-en áll.",
+            "why": "Az összeget ellenőrzi lejtővel és köddel, más úton.",
+            "step": "Centiméterről centiméterre összeadva: az egyes rétegekből hiányzó hő, hozzá a bennük kicsapódott gőz hője, szorozva a szélességükkel. Az oldal az elsőt képlettel, a másodikat 20 szakaszban számolja."
+          }
+        }
+      },
+      "symbols": {
+        "valleyfog_phi": "földrajzi szélesség, délen negatív",
+        "valleyfog_delta": "a nap magassága az égi egyenlítő fölött, szögben",
+        "valleyfog_omega": "a nap nappali ívének fele, szögben",
+        "valleyfog_Q": "a levegőből hiányzó hő, négyzetméterenként",
+        "valleyfog_h": "a fedő magassága a talaj fölött",
+        "valleyfog_k": "ennyivel van hidegebb az estinél minden méterrel a fedő alatt, 0,0217",
+        "valleyfog_rho": "a levegő sűrűsége, 1,2",
+        "valleyfog_cp": "a levegő hőkapacitása, 1003,5",
+        "valleyfog_Ra": "a nap hője egy nap alatt, a levegő fölött",
+        "valleyfog_G": "a nap hője egy perc alatt, 0,0820",
+        "valleyfog_d": "a naptól mért távolság hatása, közel 1",
+        "valleyfog_D": "a nappal hossza",
+        "valleyfog_t": "a napnyugta utáni keresett idő",
+        "valleyfog_t0": "az időpont, amikor a köd képződik",
+        "valleyfog_ta": "a napkelte ideje",
+        "valleyfog_q": "a talaj vesztesége mint lehűlés szorozva magassággal, 0,02",
+        "valleyfog_A": "a fény aránya, amelyet a köd visszaver",
+        "valleyfog_S": "a nap aznapi hője, ugyanígy kifejezve",
+        "valleyfog_rise": "a hőmérséklet növekedése a magassággal",
+        "valleyfog_gamma": "az azonos magasságra átszámított hőmérséklet növekedése, 0,025",
+        "valleyfog_g": "nehézségi gyorsulás, 9,80665",
+        "valleyfog_z": "magasság a völgy alja fölött",
+        "valleyfog_L": "a gőz által kicsapódáskor leadott hő, 2 501 000",
+        "valleyfog_w": "egy köbméterben kicsapódott víz",
+        "valleyfog_b": "a völgy szélessége z magasságban a peremek közötti szélességhez képest"
+      }
+    }
+  }
+}

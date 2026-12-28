@@ -1,0 +1,127 @@
+{
+  "experiments": {
+    "percolate": {
+      "view_layer": "A layer of grains and pores cut open, with water above it that enters the pores",
+      "view_chart": "Share of layers that let water through, of wet pores, and the outflow, against the share of pores",
+      "at": {
+        "layer": "A layer of small cells, cut open: for each one chance decides whether it is a grain or a pore. Water stands on top and presses in. It moves only from pore to pore, across a shared side, sideways and up again too.",
+        "try": "At 59% pores the water gets stuck in this layer. Add a few more pores and see what arrives at the bottom."
+      },
+      "key": {
+        "grain": "grain",
+        "dry": "dry pore",
+        "still": "water standing still",
+        "flow": "water flowing",
+        "caption": "The darker the blue, the more flows through the pore, compared with the strongest spot in the layer. While the water is still advancing, all wet pores are light."
+      },
+      "chart": {
+        "percent": "{{value}}%",
+        "axis": "share of pores",
+        "through": "layers that let water through",
+        "wet": "wet pores, of all pores",
+        "outflow": "outflow, compared with a layer without grains",
+        "caption": "Averages of 40 drawn layers of 24 × 24 cells each. Vertical line: the threshold of an endless layer, 59.3%."
+      },
+      "play": {
+        "title": "Put water on the layer",
+        "hint": "Change the share of pores, let the water in afresh or draw another layer. How many pores does it take until something arrives at the bottom?",
+        "again": "New layer",
+        "open": "Share of pores",
+        "open_hint": "More pores leave every earlier pore in place.",
+        "side": "Cells per side",
+        "side_hint": "Small layers let water through, or hold it back, more often than the share of pores would suggest.",
+        "pores_tile": "Pores, of all cells",
+        "wet_tile": "Wet, of all pores",
+        "flowing_tile": "With water flowing, of all pores",
+        "outflow_tile": "Outflow, compared with a layer without grains",
+        "status": {
+          "dry": "The water stands on the layer.",
+          "soaking": "Step {{step}}. Wet pores: {{wet}}.",
+          "shut": "There is no pore in the top row. No water gets in.",
+          "stuck": "The water gets stuck. Wet pores: {{wet}} of {{pores}}. Lowest wet row: {{depth}} of {{side}}.",
+          "through": "The water gets through. Wet pores: {{wet}} of {{pores}}. Water flows through: {{flowing}}. The outflow is {{outflow}}% of what it would be without grains."
+        }
+      },
+      "sweet": {
+        "answer": "In a small layer chance decides at 59%. Only in an endless layer does the limit become sharp: below 59.3% pores every way ends at grains in this model, above it one leads through. The layer at the start was picked so that it holds at 59% and leaks at 60%.",
+        "trickle": "And then it does not gush, it trickles. At 60% in this layer 656 of 960 pores are wet, but water flows through only 351. In the other 305 it stands still, because they lie in dead ends. At the bottom 2.3% of what would come without grains comes out.",
+        "average": "On average over the 40 layers of the chart it is similar. At 60% pores 23 of them let water through, yet the outflow is only 4.0%. At 70% all of them do, and the outflow rises to 20.3%, at 80% to 43.5%.",
+        "mesh": "This was measured with electric current instead of water. In 1974 B. P. Watson and P. L. Leath reported how well a wire mesh with 137 × 137 crossings still conducts when crossings are removed. Their threshold lay at 41.3 ± 0.5% removed, that is 58.7% remaining, just below the model’s 59.3%.",
+        "space": "Soil and rock have three dimensions, and there water has more ways round a grain. In a model made of cubes instead of squares the threshold lies at only 31.2% pores."
+      },
+      "model": {
+        "intro": "Each cell is a pore with the probability p, whatever its neighbours are. A pore gets wet when a chain of pores joins it to the water above. If a chain reaches the bottom row, water flows through. Pressure drives it: 1 above the layer and 0 below.",
+        "balance": "A channel joins two neighbouring pores. The more the two pressures differ, the more flows through it. Nothing gathers in a pore: what flows in flows out. The sum runs over all neighbouring pores; at the top and bottom edges the water outside counts too.",
+        "outflow": "The outflow, compared with the same layer without a single grain. There L columns stand side by side, each with L + 1 channels in a row.",
+        "rise": "This is how the outflow of a very large layer grows just above the threshold. Grassberger’s computations give t ≈ 1.31; on the wire mesh 1.38 ± 0.12 was measured. Because t is larger than 1, the curve starts flat.",
+        "left_out": "Left out: the third dimension, capillary forces, trapped air, the water’s weight, pores of different widths, and grains that swell or are washed along.",
+        "forest_link": "The same threshold, but there it burns:"
+      },
+      "symbols": {
+        "Pi": "pressure in pore i, from 0 to 1",
+        "Pj": "pressure in a neighbouring pore j, from 0 to 1",
+        "A": "outflow, as a share of the layer without grains",
+        "Q": "outflow of the layer, if a channel lets through 1 at a pressure difference of 1",
+        "Q0": "the same outflow without grains",
+        "L": "cells per side",
+        "p": "share of pores: the probability that a cell is a pore",
+        "pc": "threshold of the endless layer, 0.592746",
+        "t": "exponent of the outflow"
+      },
+      "computed": {
+        "draws": "The layer comes from a random generator with a seed (Mulberry32): a cell is a pore if its random number lies below p. With each step the water advances from every wet pore to its neighbours. The steps are not a time in seconds.",
+        "solve": "For the flow there is one linear equation per pore, up to 3600 at 60 × 60 cells, solved by elimination. No differential equation is involved: what is shown is the state it settles into.",
+        "sources": "The thresholds are in the Wikipedia articles “Percolation theory” and “Percolation threshold”. The same lattice with current instead of water was computed by P. Grassberger in 1998, up to 4096 cells per side."
+      }
+    },
+    "checks": {
+      "cases": {
+        "percolate": {
+          "mesh": {
+            "title": "One grain in ten cells",
+            "setting": "20 layers of 40 × 40 cells with 90% pores, from the starting layer on. The button sets the first.",
+            "reads": "Watson and Leath give an approximation for the conductivity of their mesh that agrees with the measurement except near the threshold.",
+            "why": "Checks the flow against a formula that fitted a real wire mesh: 0.6978 instead of 0.7015. The mean of 20 layers strays by about 1%; 3% is allowed."
+          },
+          "span": {
+            "title": "How often does it get through at the threshold?",
+            "setting": "1000 layers of 16 × 16 cells with 59.2746% pores, from the starting layer on. The button sets the first.",
+            "reads": "Grassberger drew 152.9 million such layers. A share of 0.518070 let the current through.",
+            "why": "Checks the chance and the ways: 541 of the 1000 layers let water through. Such a share strays by about 3%; 9% is allowed."
+          },
+          "carrying": {
+            "title": "Through how many pores does it flow?",
+            "setting": "The same 1000 layers; only those that let water through are counted. The button sets the first.",
+            "reads": "In the layers that let the current through Grassberger counted 82.7607 cells on average that carry a current when a voltage is applied between top and bottom.",
+            "why": "Checks which pores lie in dead ends: on average water flows through 81.9 of 256 cells. The mean strays by about 1.3%; 4% is allowed."
+          },
+          "ring": {
+            "title": "Round one grain",
+            "setting": "A layer of 3 × 3 cells of which only the middle one is a grain.",
+            "reads": "At top and bottom the lattice is joined to a bar each, left and right it is open.",
+            "why": "Checks the equations by hand: 16/21, that is 76.2% of the outflow without the grain.",
+            "step": "Left and right are alike, and halfway down the pressure is 1/2. The balances give 11/14 in the upper corners and 6/7 between them. So 2 · 3/14 + 1/7 = 4/7 flows in at the top; without the grain it would be 3/4."
+          },
+          "cross": {
+            "title": "A straight way with two dead ends",
+            "setting": "A layer of 3 × 3 cells: only the middle column and the middle row are pores.",
+            "reads": "At top and bottom the lattice is joined to a bar each. Only cells joined to both by two separate paths carry a current.",
+            "why": "Checks that dead ends add nothing: five pores are wet, water flows through three, and the outflow is one third.",
+            "step": "The way has four channels in a row and lets 1/4 through. Without grains there are three such ways, so 3/4."
+          }
+        }
+      },
+      "symbols": {
+        "percolate_A": "outflow, as a share of the layer without grains",
+        "percolate_L": "cells per side",
+        "percolate_p": "share of pores: the probability that a cell is a pore",
+        "percolate_Q": "outflow of the layer, if a channel lets through 1 at a pressure difference of 1",
+        "percolate_Q0": "the same outflow without grains",
+        "percolate_pc": "threshold of the endless layer, 0.592746",
+        "percolate_x": "share of grains, 1 − p",
+        "percolate_R": "share of layers that let water through",
+        "percolate_N": "cells with something flowing through them, on average over the layers that let water through"
+      }
+    }
+  }
+}

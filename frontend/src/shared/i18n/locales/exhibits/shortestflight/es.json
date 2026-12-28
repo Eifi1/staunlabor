@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "shortestflight": {
+      "at": {
+        "globe": "Ante usted hay un globo terráqueo. Hay un alfiler clavado en Zúrich y otro en Tokio, y entre ellos corre un hilo. A medio camino lo sujeta su dedo. Al lado hay un mapamundi en el que se ve el mismo hilo.",
+        "you": "Deslice el dedo hacia el norte o hacia el sur y busque el punto en el que el hilo es más corto. Mire después el mapa: ¿en qué se ha convertido allí el camino más corto?"
+      },
+      "view_flight": "A la izquierda un mapamundi, a la derecha un globo; en ambos, el mismo hilo entre dos ciudades, un anillo que lo sujeta y, en línea discontinua, la recta del mapa",
+      "view_chart": "Un gráfico: la longitud del hilo según la latitud a la que lo sujeta el dedo, una curva con un solo punto más bajo",
+      "towns": {
+        "zurich": "Zúrich",
+        "tokyo": "Tokio",
+        "san_francisco": "San Francisco",
+        "new_york": "Nueva York",
+        "sydney": "Sídney",
+        "valparaiso": "Valparaíso",
+        "shanghai": "Shanghái",
+        "a": "A",
+        "b": "B"
+      },
+      "scene": {
+        "map": "Mapa",
+        "globe": "Globo"
+      },
+      "play": {
+        "title": "Tensar el hilo",
+        "hint": "El hilo de color es el mismo en el mapa y en el globo. El anillo es su dedo: tire de él hacia arriba o hacia abajo, en el mapa o en el globo.",
+        "start": "De",
+        "goal": "A",
+        "tighten": "Tensar el hilo",
+        "to_line": "Recta del mapa",
+        "caption": "El globo se ve desde justo encima de la mitad del camino más corto. En línea discontinua, en ambas imágenes, la línea que es recta en el mapa: el camino que mantiene siempre el mismo rumbo.",
+        "finger": "Latitud del dedo",
+        "finger_hint": "A qué distancia al norte (más) o al sur (menos) del ecuador sujeta el dedo el hilo. Se queda en el meridiano situado a medio camino entre las dos longitudes.",
+        "string": "Su hilo",
+        "great": "Camino más corto",
+        "line": "Recta del mapa",
+        "furthest": "Camino más corto: latitud más alejada del ecuador",
+        "leave": "Camino más corto: rumbo de salida",
+        "arrive": "Camino más corto: rumbo de llegada",
+        "course": "Recta del mapa: rumbo",
+        "status": {
+          "tight": "{{start}}–{{goal}}: el hilo está tenso y mide {{km}} km. En la esfera no hay camino más corto.",
+          "slack": "{{start}}–{{goal}}: su hilo mide {{km}} km, {{more}} km más de lo necesario.",
+          "line": "La recta del mapa mide {{extra}} km más que el camino más corto.",
+          "line_same": "Aquí la recta del mapa mide prácticamente lo mismo que el camino más corto."
+        }
+      },
+      "chart": {
+        "km": "Longitud del hilo, km",
+        "lat": "Latitud del dedo, norte",
+        "on_line": "Recta del mapa: {{km}} km",
+        "tight": "tenso: {{km}} km"
+      },
+      "sweet": {
+        "trick": "La curva no es tal. Visto desde justo encima, el hilo tenso está recto, y lo que se curva es la línea que en el mapa era recta. El mapa engaña porque estira el norte y el sur: a 60° de latitud, el mapa de Mercator dibuja cada kilómetro el doble de largo que en el ecuador. Por eso un camino por el extremo norte parece largo y es corto.",
+        "caption": "Cuánto mide el hilo de Zúrich a Tokio según la latitud a la que lo sujeta el dedo. En el punto más bajo está tenso.",
+        "why": "Por eso los aviones vuelan haciendo esas curvas: son los caminos más cortos. De Zúrich a Tokio son 9595 km. La recta del mapa mediría 10 988 km, es decir, 1393 km o cerca de un 15 % más.",
+        "greenland": "¿Y Groenlandia? El camino más corto a Tokio no pasa por ella, sino por Siberia, hasta 65,8° norte. El que sí pasa por Groenlandia es el camino más corto de Zúrich a San Francisco. Aun así, hay vuelos a Tokio por Groenlandia. En la Guerra Fría, la Unión Soviética estaba cerrada para la mayoría, y muchas compañías volaban por Anchorage, en Alaska, y repostaban allí. Desde Zúrich serían 13 296 km. También hoy muchas compañías no pueden volar sobre Rusia, y por eso una ruta de Londres a Tokio vuelve a pasar por Groenlandia."
+      },
+      "model": {
+        "intro": "La Tierra es aquí una esfera de 6371 km de radio. Un hilo tenso sobre ella sigue un círculo máximo: un círculo cuyo centro es el centro de la Tierra. Si se corta la Tierra a lo largo del hilo, el corte pasa por su centro.",
+        "great": "Esta es la longitud del camino más corto. Primero se obtiene el ángulo entre las dos ciudades visto desde el centro de la Tierra. Multiplicado por el radio terrestre, da la distancia.",
+        "line": "Esta es la longitud de la recta del mapa. El mapa de Mercator dibuja cada latitud a una altura y. De las dos alturas sale el rumbo β, que es el mismo en todo el camino, y de él la longitud. Esta línea se llama loxodromia.",
+        "numbers": "Hacia el este o el oeste exactos, a lo largo de un paralelo, la fracción se vuelve cero entre cero. Entonces la línea mide simplemente R · cos φ · Δλ.",
+        "course": "En el camino más corto el rumbo cambia sin cesar, salvo en el ecuador y a lo largo de un meridiano. Pero este producto se mantiene. Cuanto más cerca del polo, menor es cos φ y más apunta el rumbo al este o al oeste. Donde apunta exactamente al este o al oeste, el camino está en su punto más alejado del ecuador.",
+        "course_numbers": "De Zúrich a Tokio se sale con rumbo 37°, hacia el nordeste, y se llega con 150°, desde el nornoroeste. La recta del mapa mantiene 97° todo el tiempo. El rumbo se cuenta desde el norte en el sentido de las agujas del reloj: 90° es el este, 180° el sur.",
+        "when": "No toda curva ahorra mucho. De Zúrich a Nueva York son 302 km. De Tokio a Sídney es menos de 1 km, porque el camino va casi exactamente hacia el sur. En el ecuador y a lo largo de los meridianos las dos líneas son la misma. Se ahorra mucho lejos del ecuador y en caminos largos hacia el este o el oeste: a 60° de latitud, un cuarto de vuelta a la Tierra es un 8,7 % más largo por la recta del mapa.",
+        "real": "Los vuelos reales siguen el hilo solo de forma aproximada. Evitan los espacios aéreos cerrados y aprovechan el viento: entre Tokio y Los Ángeles, por ejemplo, conviene volar hacia el este con la corriente en chorro, aunque el camino sea más largo, y hacia el oeste más bien por el círculo máximo.",
+        "map": "Por qué ningún mapa plano puede mostrar bien todos los caminos se explica aquí:"
+      },
+      "computed": {
+        "string": "Su dedo divide el hilo en dos trozos. Cada uno está tenso y es un trozo de su propio círculo máximo. La página calcula los dos ángulos y los suma.",
+        "length": "Así de largo es el hilo, de la salida al dedo y del dedo a la meta.",
+        "best": "Aquí el hilo está tenso: a esta latitud el círculo máximo cruza el meridiano del dedo. Entre Zúrich y Tokio son 65,7°. El botón «Tensar el hilo» lleva el dedo hasta allí.",
+        "way": "Así encuentra la página cada punto de un trozo de hilo. Las flechas van del centro de la Tierra a los dos extremos y se mezclan de modo que la nueva flecha termine otra vez en la superficie.",
+        "left_out": "Las ciudades son sus aeropuertos; solo Valparaíso y Shanghái están donde las sitúa el ejemplo de la fuente. Falta el achatamiento de la Tierra: la fuente indica que las distancias sobre la esfera se desvían menos de un 1 %. Faltan también el viento, las rutas aéreas, los espacios aéreos cerrados y la altura de vuelo. Las costas proceden de los datos de dominio público de Natural Earth y son bastas."
+      },
+      "symbols": {
+        "d": "longitud del camino más corto",
+        "c": "ángulo entre las dos ciudades visto desde el centro de la Tierra",
+        "phi12": "latitudes de la salida y la meta",
+        "dlam": "diferencia de las dos longitudes",
+        "R": "radio de la Tierra, 6371 km",
+        "phi": "latitud",
+        "l": "longitud de la recta del mapa",
+        "alpha1": "rumbo de salida, desde el norte en sentido horario",
+        "L": "longitud del hilo",
+        "c12": "ángulos de los dos trozos de hilo vistos desde el centro de la Tierra",
+        "y": "altura de una latitud en el mapa de Mercator, en radios de la Tierra dibujada",
+        "beta": "rumbo de la recta, respecto al norte",
+        "alpha": "rumbo en ese lugar, desde el norte en sentido horario",
+        "phi1": "latitud de la salida",
+        "phimax": "latitud a la que el círculo entero está más lejos del ecuador",
+        "phim": "latitud a la que el dedo toca el hilo tenso",
+        "p": "flecha del centro de la Tierra a un punto del hilo, de un radio terrestre de largo",
+        "s": "fracción del trozo ya recorrida, de 0 a 1",
+        "ab": "flechas del centro de la Tierra a los dos extremos del trozo"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "shortestflight_d": "longitud del camino más corto",
+        "shortestflight_c": "ángulo entre las dos ciudades visto desde el centro de la Tierra",
+        "shortestflight_phi12": "latitudes de la salida y la meta",
+        "shortestflight_dlam": "diferencia de las dos longitudes",
+        "shortestflight_R": "radio de la Tierra, 6371 km",
+        "shortestflight_phi": "latitud",
+        "shortestflight_l": "longitud de la recta del mapa",
+        "shortestflight_alpha1": "rumbo de salida, desde el norte en sentido horario",
+        "shortestflight_L": "longitud del hilo",
+        "shortestflight_c12": "ángulos de los dos trozos de hilo vistos desde el centro de la Tierra",
+        "shortestflight_z": "parte del rumbo hacia el este",
+        "shortestflight_n": "parte del rumbo hacia el norte",
+        "shortestflight_alpha0": "rumbo con el que el círculo cruza el ecuador",
+        "shortestflight_sigma": "recorrido por el círculo desde el ecuador, como ángulo",
+        "shortestflight_phif": "latitud del dedo, 60°"
+      },
+      "cases": {
+        "shortestflight": {
+          "distance": {
+            "title": "Casi media vuelta a la Tierra",
+            "setting": "De Valparaíso a Shanghái.",
+            "reads": "168,56° · π / 180° · 6371 km = 18 743 km.",
+            "why": "Comprueba el camino más corto con el ejemplo resuelto de la fuente."
+          },
+          "course": {
+            "title": "El rumbo de salida",
+            "setting": "De Valparaíso a Shanghái.",
+            "reads": "360° − 94,41° = 265,59°, casi exactamente al oeste.",
+            "why": "Comprueba en qué dirección sale el hilo tenso. La fuente cuenta hacia el oeste en negativo; la página, desde el norte en sentido horario."
+          },
+          "sixty_great": {
+            "title": "Un cuarto de vuelta a 60° norte, tenso",
+            "setting": "De A, a 60° norte y 0° de longitud, a B, a 60° norte y 90° este.",
+            "reads": "2485 millas náuticas · 1,852 km = 4602 km. La página tiene 4605 km.",
+            "why": "Comprueba el camino más corto entre dos lugares de la misma latitud. La Tierra de la fuente es algo más pequeña, por eso se permite un 0,1 %."
+          },
+          "sixty_line": {
+            "title": "El mismo cuarto, recto en el mapa",
+            "setting": "De A, a 60° norte y 0° de longitud, a B, a 60° norte y 90° este.",
+            "reads": "2700 millas náuticas · 1,852 km = 5000 km. La página tiene 5004 km.",
+            "why": "Comprueba la recta del mapa, aquí el propio paralelo. Es un 8,7 % más larga que el camino más corto. La fuente escribe 8,5 %, pero sus propias longitudes dan 8,7 %."
+          },
+          "furthest": {
+            "title": "El punto de giro en el sur",
+            "setting": "De Valparaíso a Shanghái.",
+            "reads": "sin φ = −cos 56,74° = −0,5484, luego φ = −33,26°.",
+            "why": "Comprueba la latitud más alejada del ecuador. Desde Valparaíso el camino va primero un poco más hacia el sur.",
+            "step": "La fuente cuenta el recorrido por el círculo desde el ecuador: empieza en σ = −96,76° y acaba en 71,8°. Entre ambos está −90°, el punto más al sur. Allí se aplica la fórmula de la fuente."
+          },
+          "string": {
+            "title": "El hilo con un quiebro",
+            "setting": "De Zúrich a Tokio, el dedo a 60° norte.",
+            "reads": "4348 km + 5315 km = 9663 km.",
+            "why": "Comprueba con una segunda fórmula la longitud del hilo cuando el dedo lo sujeta.",
+            "step": "La fuente da el ángulo entre dos lugares. Aquí se calcula dos veces, de Zúrich al dedo y del dedo a Tokio, cada vez con la mitad de la diferencia de longitudes, 65,92°. La página misma usa otra fórmula."
+          }
+        }
+      }
+    }
+  }
+}

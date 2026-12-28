@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "basaltcolumns": {
+      "at": {
+        "task": "At the Giant’s Causeway in Northern Ireland some 40,000 basalt columns stand side by side, most of them with six corners. Nobody carved them: the lava cooled, shrank and cracked. Yet on a fresh lava lake the cracks mostly meet at right angles, as in dried mud. So where do the six corners come from?",
+        "page": "Here you look down on the cracks. They begin at the foot of the lava flow and grow step by step upwards into the hot rock. The picture shows the cut where their tips are at the moment; the number in each piece counts its corners. Below it stands a single column, pulled out."
+      },
+      "view_ground": "The cracks from above: 48 pieces, each with its number of corners, the six-cornered ones coloured",
+      "view_column": "A single column from the ground to the tips of the cracks, with a scale of height beside it",
+      "view_chart": "Chart: the corners of a piece on average, from the ground to the top, and dashed the neighbours on average",
+      "corners": "{{corners}} corners",
+      "play": {
+        "title": "Let the cracks grow",
+        "hint": "Let the cracks climb, or drag the slider for the steps. Tap a piece to pull out its column.",
+        "again": "New ground",
+        "next_column": "Another column",
+        "material": "What cracks",
+        "materials": {
+          "lava": "Basalt lava",
+          "starch": "Starch paste"
+        },
+        "striae": "Steps of the cracks",
+        "striae_hint": "The cracks grow in jerks. In basalt every step leaves a band on the columns.",
+        "width": "Column width",
+        "width_hint": "The diameter of a circle of the same area. In reality the pace of cooling sets the width; here you choose the width, and the pace follows from it.",
+        "caption_ground": "Coloured: pieces with six corners. Outlined: the column in the next picture. An angle below 150° counts as a corner. What sticks out on one side comes back in on the opposite one.",
+        "caption_column": "The outlined column, the ground at the bottom, the tips of the cracks at the top. The height is squeezed to about a fifth, and there are five steps between two fine lines.",
+        "caption_starch": "For starch the picture is upside down: the paste dries from the top, and the cracks grow downwards.",
+        "caption_chart": "From the first picture on, a piece has six neighbours on average. The corners catch up on the way to the top.",
+        "status": {
+          "ground": "At the ground all cracks meet at right angles: each of the {{pieces}} pieces has four corners.",
+          "lava": "{{height}} m above the ground: a piece has {{corners}} corners on average. Exactly six are found on {{six}} of {{pieces}} pieces.",
+          "starch": "{{height}} mm deep in the paste: a piece has {{corners}} corners on average. Exactly six are found on {{six}} of {{pieces}} pieces."
+        },
+        "tiles": {
+          "y_share": "Angles between 105° and 135°",
+          "stria": "Height of one step",
+          "speed": "Way of the cracks in a day",
+          "days": "Time taken so far",
+          "hours": "Time taken so far"
+        }
+      },
+      "chart": {
+        "axis_y": "Number on average",
+        "neighbours": "Neighbours",
+        "corners": "Corners",
+        "axis_x": "Height, in column widths"
+      },
+      "model": {
+        "tension": "Cooling basalt wants to shrink but is held by the rock beside it. So it comes under tension until it cracks. A crack relieves the tension mainly across itself, much less along itself.",
+        "tee": "That is why a later crack bends until it meets an earlier one at right angles, and ends there. The junction looks like a T. This is how the ground is broken in the model: six cracks run right through, all others end on a crack.",
+        "euler": "Three stretches of crack meet at every junction, and every stretch separates two neighbours. Euler’s formula turns this into six neighbours on average, whether the cracks stand at right angles or not. The zero holds for ground without an edge; with many pieces an edge hardly changes the mean.",
+        "corners": "There are two junctions for every piece. At a T only two of the three pieces have a corner, while the edge of the third runs straight past: 2 · 2 = 4 corners. At a star with three similar angles all three have one: 2 · 3 = 6.",
+        "climb": "Every step of the cracks follows the one before, but not exactly. Which crack is first to arrive at a junction keeps changing. In the long run none of the three comes first, and the junction moves until the angles are equal, 120° each. This is how the physicist Lucas Goehring explains it. He measured this shifting on cracks in clay that he wetted and dried again and again.",
+        "width": "How wide the columns become depends on the pace. If the cold moves into the lava slowly, the layer under tension is thick and the cracks stand far apart. If it moves in fast, the columns are narrow.",
+        "speed": "Pace times the radius of the column, divided by the thermal diffusivity, gives about the same number for narrow and wide columns: 0.3 ± 0.1 for basalt columns by the Columbia River. For columns 50 cm wide this means 6.7 cm a day.",
+        "kilauea": "The lava lake Kilauea Iki in Hawaii shows how rough the rule is: there the front moved 0.6 cm a day, and columns in the area have radii of 1 to 2 m. For these the calculation gives 1.7 to 0.8 cm a day.",
+        "starch": "Wet corn starch cracks into the same kind of columns as it dries, only here it is dryness that moves in, not cold. In an experiment the columns were about 2 mm wide and the cracks advanced 1.6 cm a day. With the number 0.2, which comes from the same experiment and is good only to a factor of two, the calculation gives 1.8 cm.",
+        "link_voronoi": "Another net with straight borders, built around points, is shown by"
+      },
+      "computed": {
+        "start": "The ground is a square without an edge. Six cracks run through, 24 stand between them, and 24 more each split the largest piece; where exactly is drawn by lot. Then every junction is moved 130 times.",
+        "drift": "Every junction moves to where its three cracks point together. With three equal angles the three directions cancel. The second term is a brake: it works against large pieces growing and small ones shrinking.",
+        "height": "A step is 0.14 side lengths high, as measured on columns by the Columbia River. After 130 steps the cracks stand about ten column widths high: 5.0 m for columns 50 cm wide, reached after 74 days.",
+        "ours": "The law for the shifting is our own; the sources describe direction and cause but give no formula. Its pace is chosen so that the net is in order after five to ten column widths, as in lava and starch, and the brake so that the areas at the top vary about as much as at the Giant’s Causeway: around 31% on average over many grounds, against 32%.",
+        "left_out": "Left out are the tension itself, cracks that stop, columns that merge or begin anew, and junctions that swap places. Near the ground lava cools faster and the steps are lower; in the model pace and step are the same everywhere. In real lava the pieces differ greatly in size at first and even out; here they are of similar size from the ground up."
+      },
+      "sweet": {
+        "answer": "The lava does not aim at hexagons. Right after the first cracks, all at right angles, a piece already has six neighbours on average, as many as a brick in a wall. You just cannot see it: where a crack ends on the edge of a piece, that edge runs straight on.",
+        "count": "As the cracks grow on, every junction gets three similar angles. The straight edge bends there, and every neighbour gets a side of its own. It does not take much: on the ground the page starts with, a junction shifts by 0.16 column widths on average and by 0.26 at most. At the top every piece there has as many corners as neighbours, and 26 of the 48 pieces have exactly six.",
+        "real": "In nature, too, they never all become hexagons. At the Giant’s Causeway 70% of the angles lie between 105° and 135°, at the top of the model around 80%, a little more or less from ground to ground: it mostly turns out tidier than the stone. In columns about 20 cm wide in Hawaii the change from T to star took about 1 m, that is five widths.",
+        "link_honeycomb": "Why bees build hexagons is shown by"
+      },
+      "symbols": {
+        "V": "number of junctions",
+        "E": "number of stretches of crack between the junctions",
+        "F": "number of pieces",
+        "n": "neighbours of a piece, on average",
+        "e": "corners of a piece, on average",
+        "t": "share of the junctions that are a T",
+        "v": "speed of the crack tips",
+        "Pe": "Péclet number, 0.3 in lava",
+        "kappa": "thermal diffusivity of basalt, 6.5 · 10⁻⁷",
+        "b": "column width",
+        "dx": "shift of a junction in one step",
+        "u": "directions of the three cracks, each of length 1",
+        "Ai": "area of piece i at the junction; the mean area is 1",
+        "grad": "shift by which this area grows fastest",
+        "h": "height of the crack tips above the ground",
+        "k": "number of steps",
+        "w": "side of the hexagon with the area of the column"
+      }
+    },
+    "checks": {
+      "cases": {
+        "basaltcolumns": {
+          "tees": {
+            "title": "At the ground: four corners",
+            "setting": "The ground before the first step.",
+            "reads": "The corners of all 48 pieces, on average.",
+            "why": "Checks that cracks at right angles make pieces with four corners although each has six neighbours on average.",
+            "step": "By Euler’s formula, three cracks at every junction make two junctions for each piece. At a T two of the three pieces have a corner. That makes 2 · 2 = 4."
+          },
+          "neighbours": {
+            "title": "From the start: six neighbours",
+            "setting": "The ground before the first step.",
+            "reads": "The neighbours of all 48 pieces, on average; the dashed line in the chart.",
+            "why": "Checks the net against Euler’s formula: where always three cracks meet, a piece has exactly six neighbours on average."
+          },
+          "causeway": {
+            "title": "At the top: angles as at the Giant’s Causeway",
+            "setting": "Basalt lava, columns 50 cm wide, after 130 steps.",
+            "reads": "Of all angles at the junctions, the share between 105° and 135°.",
+            "why": "Compares the model with the stone. It turns out tidier: it lacks what disturbs the columns in nature."
+          },
+          "speed": {
+            "title": "For columns 50 cm wide: 6.7 cm a day",
+            "setting": "Basalt lava, columns 50 cm wide.",
+            "reads": "The pace of the cracks from the width of the columns.",
+            "why": "Checks the link between width and pace.",
+            "step": "Pe = v·R/κ, solved for the speed: 0.3 · 6.5 · 10⁻⁷ m²/s divided by 0.25 m is 7.8 · 10⁻⁷ m/s. Times 86,400 s in a day that is 6.7 cm."
+          },
+          "height": {
+            "title": "130 steps: about 10 m high",
+            "setting": "Basalt lava, columns 1 m wide, after 130 steps.",
+            "reads": "The height from the number of steps and the side of the hexagon.",
+            "why": "Checks the height of the steps: on average a band on the column is 0.14 side lengths high.",
+            "step": "A hexagon with the area of a circle 1 m across has a side of 0.55 m. Of that, 0.14 is 7.7 cm, and 130 times as much is 10.0 m."
+          },
+          "starch": {
+            "title": "In starch: 1.6 cm a day measured",
+            "setting": "Starch paste, columns 1.9 mm wide, after 130 steps.",
+            "reads": "The pace of the cracks from the area of the columns.",
+            "why": "Compares the calculation with an experiment in corn starch: 0.18 µm a second for columns of 2.9 mm². The Péclet number is good only to a factor of two."
+          }
+        }
+      },
+      "symbols": {
+        "basaltcolumns_e": "corners of a piece, on average",
+        "basaltcolumns_n": "neighbours of a piece, on average",
+        "basaltcolumns_E": "number of stretches of crack between the junctions",
+        "basaltcolumns_F": "number of pieces",
+        "basaltcolumns_y": "share of the angles between 105° and 135°",
+        "basaltcolumns_Ny": "number of angles between 105° and 135°",
+        "basaltcolumns_N": "number of all angles",
+        "basaltcolumns_v": "way of the cracks in a day",
+        "basaltcolumns_Pe": "Péclet number: 0.3 in lava, 0.2 in starch",
+        "basaltcolumns_kappa": "thermal diffusivity of basalt, 6.5 · 10⁻⁷",
+        "basaltcolumns_b": "column width",
+        "basaltcolumns_h": "height after 130 steps",
+        "basaltcolumns_w": "side of the hexagon with the area of the column",
+        "basaltcolumns_D": "how fast water spreads in drying starch, 10⁻⁹",
+        "basaltcolumns_A": "area of a column, 2.9 · 10⁻⁶"
+      }
+    }
+  }
+}

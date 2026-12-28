@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "airhockeyspin": {
+      "at": {
+        "table": "Zwei gleiche Scheiben liegen auf einem Tisch, aus dem Luft strömt. Sie schweben darauf und gleiten fast ohne Reibung. Jede ist 50 g schwer, 90 mm breit und trägt quer über die Mitte eine gerade Leiste. Gegen diese Leiste schlägt ein Hammer: bei der einen Scheibe genau in der Mitte, bei der anderen daneben.",
+        "guess": "Die zweite Scheibe fliegt und dreht sich zugleich. Ist sie deshalb langsamer? Raten Sie, bevor Sie die Hämmer loslassen."
+      },
+      "view_scene": "Zwei gleiche Körper von oben auf zwei Bahnen; der obere wird in der Mitte getroffen, der untere daneben",
+      "view_energy": "Die Energie der beiden Hämmer als Balken, aufgeteilt in Flug, Drehung, Rest im Hammer und Wärme",
+      "view_chart": "Tempo des Flugs je nach Stelle des Schlags, bei gleichem Stoss und bei gleichem Schlag mit drei Hämmern",
+      "scene": {
+        "middle": "Mitte getroffen",
+        "beside": "{{offset}} neben der Mitte"
+      },
+      "play": {
+        "title": "Einmal in die Mitte, einmal daneben",
+        "hint": "Starten Sie die Hämmer. Stellen Sie danach von «gleicher Stoss» auf «gleicher Schlag» um: Jetzt bleibt der untere Körper zurück.",
+        "caption": "Zeitlupe: Der obere Körper braucht im Bild immer {{seconds}} Sekunden; unten links steht die wahre Zeit. Das Tempo der Hämmer vor dem Schlag ist nur angedeutet. Der grosse Punkt ist die getroffene Stelle, der kleine die Mitte.",
+        "way": "Für beide gleich",
+        "ways": {
+          "push": "gleicher Stoss",
+          "swing": "gleicher Schlag"
+        },
+        "shape": "Körper",
+        "shapes": {
+          "disc": "Scheibe",
+          "bar": "Stab"
+        },
+        "offset_mm": "Abstand von der Mitte",
+        "offset_mm_hint": "So weit neben der Mitte trifft der Hammer den unteren Körper. Ganz aussen sind es 45 mm.",
+        "hammer_g": "Masse des Hammers",
+        "hammer_g_hint": "Die Körper wiegen 50 g. Ein sehr leichter Hammer gibt fast überall gleich viel Stoss ab.",
+        "speed_cm_s": "Tempo des Hammers",
+        "speed_cm_s_hint": "So schnell kommt der obere Hammer. Bei «gleicher Stoss» kommt der untere schneller, bei «gleicher Schlag» gleich schnell.",
+        "bounce": "Stosszahl",
+        "bounce_hint": "Wie gut der Hammer zurückfedert: 1 heisst ohne Verlust, 0 heisst, er federt gar nicht.",
+        "tiles": {
+          "push_middle": "Impuls in der Mitte",
+          "push_beside": "Impuls daneben",
+          "hammer": "Unterer Hammer",
+          "spot": "Getroffene Stelle unten",
+          "turns": "Drehungen auf 60 cm",
+          "answers": "Unten wirkt beim Stoss wie"
+        },
+        "status": {
+          "ready_push": "Beide Körper bekommen denselben Stoss, der untere {{offset}} neben der Mitte. Welcher ist zuerst {{way}} weit?",
+          "ready_swing": "Beide Hämmer sind gleich schnell, der untere trifft {{offset}} neben der Mitte. Welcher Körper ist zuerst {{way}} weit?",
+          "centre": "Auch der untere Körper wurde in der Mitte getroffen. Beide fliegen mit {{speed}}, und keiner dreht sich.",
+          "push": "Beide fliegen gleich schnell, mit {{speed}}. Der untere dreht sich auf {{way}} noch {{turns}}-mal dazu. Sein Hammer musste dafür mit {{faster}} kommen statt mit {{swing}}.",
+          "push_alike": "Beide fliegen gleich schnell, mit {{speed}}. Der untere dreht sich auf {{way}} noch {{turns}}-mal dazu. Sein Hammer musste dafür kaum schneller sein.",
+          "swing": "Gleicher Schlag, aber weniger Stoss: Der untere Körper fliegt mit {{slower}}, der obere mit {{speed}}. Dafür dreht sich der untere auf {{way}} {{turns}}-mal.",
+          "swing_alike": "Der untere Körper fliegt fast genau so schnell wie der obere, mit {{slower}}, und dreht sich auf {{way}} {{turns}}-mal."
+        }
+      },
+      "energy": {
+        "middle": "Oberer Hammer: {{energy}}",
+        "beside": "Unterer Hammer: {{energy}}",
+        "flight": "Flug des Körpers",
+        "spin": "Drehung des Körpers",
+        "kept": "bleibt im Hammer",
+        "heat": "Wärme und Schall",
+        "caption": "Wohin die Energie jedes Hammers geht. Ein längerer Balken heisst: Der Hammer brachte mehr mit."
+      },
+      "chart": {
+        "push": "gleicher Stoss",
+        "swing": "Hammer von {{mass}}",
+        "axis": "Abstand von der Mitte, mm",
+        "caption": "Tempo des Flugs, verglichen mit einem Treffer in die Mitte, für die Scheibe. Bei gleichem Stoss ist die Stelle egal. Die drei anderen Linien zeigen den gleichen Schlag. Beim gleichen Schlag verliert ein schwerer Hammer aussen am meisten."
+      },
+      "sweet": {
+        "answer": "Nein, bei gleichem Stoss nicht. Wie schnell die Mitte eines Körpers davonfliegt, hängt nur davon ab, wie viel Impuls er bekommt, und nicht davon, wo. Trifft der Stoss neben die Mitte, kommt die Drehung einfach dazu.",
+        "source": "Umsonst ist sie nicht. Am Anfang steckt in der Drehung eine Energie von 14.2 mJ, zusätzlich zu den 16 mJ des Flugs. Sie kommt vom Hammer. Neben der Mitte weicht die getroffene Stelle schneller aus, mit 151 statt 80 cm/s. Um trotzdem gleich viel Stoss abzugeben, muss der Hammer schneller kommen: mit 119 statt 75 cm/s.",
+        "swing": "Wer dagegen beide Male gleich zuschlägt, sieht die zweite Scheibe tatsächlich zurückbleiben. Weil sie dem Hammer aussen leichter ausweicht, nimmt sie ihm weniger Impuls ab. Mit dem Hammer von 100 g und 30 mm neben der Mitte erreicht sie noch 63 % des Tempos, mit 500 g noch 55 %.",
+        "bullet": "Daher kommt ein bekanntes Rätsel: Eine Gewehrkugel bleibt in einem Holzklotz stecken, den sie von unten trifft. Im Versuch steigt der Klotz gleich hoch, ob sie ihn in der Mitte trifft oder daneben, obwohl er sich im zweiten Fall dreht. In diesem Modell ist die Kugel ein sehr leichter Hammer, der nicht federt. Mit 2 g gibt er auch 30 mm neben der Mitte fast den ganzen Impuls ab: Die Scheibe erreicht 97 % des Tempos, und der gemeinsame Schwerpunkt von Scheibe und Kugel fliegt genau gleich schnell. Die Energie der Drehung fehlt bei der Wärme: 93 statt 96 % der Energie der Kugel.",
+        "to_sweetspot": "Wo man einen Schläger treffen muss, damit der Griff ruhig bleibt:",
+        "to_baton": "Ein Stab, der sich dreht, während seine Mitte ruhig ihrer Bahn folgt:",
+        "to_deadball": "Warum ein Ball, der zurückspringt, stärker stösst:"
+      },
+      "model": {
+        "push_intro": "Ein Stoss wird mit dem Impuls gemessen: Kraft mal Dauer. Er tut zwei Dinge, die einander nicht stören.",
+        "push": "Links der Flug der Mitte: Der Abstand b kommt darin nicht vor. Rechts die Drehung: Sie wächst mit dem Abstand und ist null bei einem Treffer in die Mitte.",
+        "energy_intro": "Der Impuls ist in beiden Fällen gleich, die Energie nicht. Der Hammer schiebt die getroffene Stelle vor sich her, und die ist neben der Mitte schneller.",
+        "energy": "Die Energie des Körpers ist der halbe Impuls mal das Tempo der getroffenen Stelle. Sie teilt sich in Flug und Drehung. Am Rand der Scheibe getroffen, steckt in der Drehung 2-mal so viel wie im Flug, am Ende des Stabs 3-mal so viel.",
+        "hammer_intro": "Wie viel Stoss gibt ein Hammer ab? Er spürt an der getroffenen Stelle nicht den ganzen Körper, sondern eine kleinere Masse.",
+        "hammer": "Oben diese kleinere Masse: am Anfang 26.5 statt 50 g. Darunter der Impuls. Je weiter aussen, desto kleiner wird er bei gleichem Tempo des Hammers.",
+        "light": "Ist der Hammer viel leichter als der Körper, entscheidet fast nur 1/M, und die Stelle des Treffers spielt kaum eine Rolle.",
+        "left_out": "Im Modell fehlen Reibung und Luftwiderstand, der Schlag dauert keine Zeit, und nichts verbiegt sich. Nach dem ersten Schlag wird der Hammer weggenommen; ein schwerer würde sonst nachlaufen. Die Leiste ist als gewichtslos gerechnet. Nötig ist sie, weil ein glatter Stoss auf den Rand einer runden Scheibe immer zu ihrer Mitte zeigt: Ohne Leiste könnte nur Reibung sie drehen."
+      },
+      "computed": {
+        "closed": "Hier braucht es keine kleinen Zeitschritte: Nach dem Schlag bleiben Tempo und Drehung gleich, und alles folgt aus Formeln.",
+        "inertia": "Wie schwer sich ein Körper drehen lässt: (a) die Scheibe, (b) der Stab. Beim Stab liegt die Masse im Schnitt näher an der Mitte.",
+        "heat": "Was als Wärme und Schall verloren geht. Bei der Stosszahl 1 ist es null.",
+        "turns": "Wie oft sich der Körper auf 60 cm dreht, hängt nur von seiner Form und der getroffenen Stelle ab. Ein härterer Schlag macht Flug und Drehung im gleichen Mass schneller."
+      },
+      "symbols": {
+        "v": "Geschwindigkeit der Mitte nach dem Stoss",
+        "J": "Impuls, den der Körper bekommt",
+        "m": "Masse des Körpers",
+        "omega": "Drehgeschwindigkeit nach dem Stoss",
+        "b": "Abstand der getroffenen Stelle von der Mitte",
+        "I": "Trägheitsmoment des Körpers um seine Mitte",
+        "E": "Energie des Körpers nach dem Stoss",
+        "mb": "Masse, die der Hammer an dieser Stelle spürt",
+        "e": "Stosszahl: Tempo des Auseinandergehens durch Tempo des Hammers vorher",
+        "u": "Geschwindigkeit des Hammers vor dem Schlag",
+        "M": "Masse des Hammers",
+        "B": "Breite der Scheibe oder Länge des Stabs",
+        "W": "Energie, die als Wärme und Schall verloren geht"
+      }
+    },
+    "checks": {
+      "cases": {
+        "airhockeyspin": {
+          "same": {
+            "title": "Am Ende getroffen, gleich schnell",
+            "setting": "Stab, gleicher Stoss, 45 mm neben der Mitte.",
+            "reads": "Der Hammer in der Mitte gibt 40 mN·s ab. Geteilt durch 50 g sind das 80 cm/s, und der Abstand b kommt nicht vor.",
+            "why": "Prüft den Kern der Seite: Die Mitte fliegt gleich schnell, auch wenn der Stoss ganz aussen trifft."
+          },
+          "three": {
+            "title": "Dreimal so viel Energie in der Drehung",
+            "setting": "Stab, gleicher Stoss, 45 mm neben der Mitte.",
+            "reads": "Die Energie der Drehung durch die Energie des Flugs, für einen Stoss am Ende eines Stabs.",
+            "why": "Prüft, dass die Energie der Drehung dazukommt und nicht vom Flug abgeht."
+          },
+          "disc": {
+            "title": "Wie weit sich die Scheibe dreht",
+            "setting": "Scheibe, gleicher Stoss, 45 mm neben der Mitte; Weg 60 cm.",
+            "reads": "Der Winkel im Bogenmass ist 2-mal der Weg durch den Radius von 45 mm, hier in Grad umgerechnet.",
+            "why": "Prüft die Drehung auf dem Weg an einem Versuch auf dem Lufttisch. Dort zieht ein Faden am Rand, statt dass ein Hammer schlägt; das Verhältnis ist dasselbe."
+          },
+          "lump": {
+            "title": "Am Ende wirkt der Stab viermal leichter",
+            "setting": "Stab, 45 mm neben der Mitte.",
+            "reads": "Für den Stab ist m·b² am Ende 3-mal so gross wie I. Von 50 g bleiben 12.5 g.",
+            "why": "Prüft die Masse, die der Hammer spürt, an einer Seite über Schwerter."
+          },
+          "still": {
+            "title": "Das andere Ende bleibt stehen",
+            "setting": "Stab, gleicher Stoss, 15 mm neben der Mitte, einem Sechstel der Länge.",
+            "reads": "Am fernen Ende heben sich Flug und Drehung im ersten Augenblick gerade auf.",
+            "why": "Prüft Flug und Drehung zusammen am Stossmittelpunkt des Stabs."
+          },
+          "ball": {
+            "title": "Ein Ball trifft einen Stab",
+            "setting": "Stab, gleicher Schlag, 15 mm neben der Mitte; Hammer 10 g, 120 cm/s, Stosszahl 0.6.",
+            "reads": "Das Tempo des Stabs aus Impuls, Drehimpuls und Stosszahl.",
+            "why": "Prüft den gleichen Schlag an einer Übungsaufgabe. Dort sind Stab und Ball hundertmal schwerer und der Ball zehnmal schneller; die Verhältnisse sind dieselben.",
+            "step": "Die drei Gleichungen der Quelle sind nach dem Tempo des Stabs aufgelöst: 3.03 m/s in der Aufgabe, ein Zehntel davon hier. Das Lösungsblatt der Quelle nennt 3.09 m/s; es verrechnet sich dreimal (0.6 statt 6, ein falsches Vorzeichen, ein Bruch verkehrt herum), darum gilt hier das Ergebnis der Gleichungen."
+          }
+        }
+      },
+      "symbols": {
+        "airhockeyspin_v": "Geschwindigkeit der Mitte nach dem Stoss",
+        "airhockeyspin_m": "Masse des Körpers",
+        "airhockeyspin_B": "Länge des Stabs",
+        "airhockeyspin_b": "Abstand der getroffenen Stelle von der Mitte",
+        "airhockeyspin_M": "Masse des Hammers",
+        "airhockeyspin_u": "Geschwindigkeit des Hammers vor dem Schlag in die Mitte",
+        "airhockeyspin_e": "Stosszahl",
+        "airhockeyspin_J": "Impuls, den der Körper bekommt",
+        "airhockeyspin_Er": "Energie der Drehung",
+        "airhockeyspin_Ev": "Energie des Flugs",
+        "airhockeyspin_phi": "Winkel, um den sich die Scheibe dreht",
+        "airhockeyspin_s": "Weg der Mitte",
+        "airhockeyspin_R": "Radius der Scheibe",
+        "airhockeyspin_mb": "Masse, die der Hammer an dieser Stelle spürt",
+        "airhockeyspin_I": "Trägheitsmoment des Körpers um seine Mitte",
+        "airhockeyspin_omega": "Drehgeschwindigkeit nach dem Stoss"
+      }
+    }
+  }
+}

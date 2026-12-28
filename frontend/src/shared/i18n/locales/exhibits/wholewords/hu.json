@@ -1,0 +1,192 @@
+{
+  "experiments": {
+    "wholewords": {
+      "view_trial": "Sötét kártya négy hellyel, alatta a jó válaszok aránya három fajtánál",
+      "view_net": "A modell: alul a képernyő, fölötte a betűk, legfelül az aktív szavak",
+      "view_curve": "Mennyire aktív az E betű az ütemek során, a mutatott szövegben és egyedül",
+      "view_push": "Milyen erősen serkenti vagy gátolja öt betűsor a READ szót",
+      "push_title": "Lökés a READ szónak, ütemenként",
+      "net": {
+        "words": "Most aktív szavak",
+        "no_word": "egy szó sem",
+        "letters": "Betűk, mindegyik a helyén",
+        "screen": "A képernyőn",
+        "mask": "A képernyőn: a maszk",
+        "up": "szavakat serkentenek",
+        "back": "a szavak segítenek",
+        "no_back": "a visszaút zárva",
+        "not_reached": "nem jut el a szavakhoz"
+      },
+      "chart": {
+        "active": "Mennyire aktív az {{letter}} (1 = teljesen)",
+        "in_text": "ebben: {{text}}",
+        "alone": "egyedül, jelek között",
+        "cycles": "ütem a felvillanás óta"
+      },
+      "at": {
+        "flash": "Négy betű vagy jel felvillan, majd azonnal vonalminta, a maszk takarja el őket. Ezután egy hely keretet kap, és Ön két betű közül kiválasztja, melyik állt ott. Hol szó villan fel, hol a betűi összekeverve, hol egyetlen betű jelek között.",
+        "private": "A válaszai ezen az oldalon maradnak: semmit nem tárolunk és semmit nem küldünk el. Ez kísérlet, nem az Ön vizsgája. Semmi sem villan fel, amíg el nem indítja, utána is legfeljebb körülbelül két másodpercenként, és bármikor leállíthatja.",
+        "model": "Alatta az olvasás egyik modelljét látja munka közben. Angol szavakat ismer. A sávok azt mutatják, milyen erősen „gondol” éppen az egyes betűkre és szavakra."
+      },
+      "run": {
+        "title": "Melyik betű állt ott?",
+        "hint": "Nézzen a keresztre. A felvillanás után válassza ki azt a betűt, amely a keretezett helyen állt. Ha semmit sem látott, tippeljen.",
+        "start": "Indítás",
+        "stop": "Leállítás",
+        "wipe": "Válaszok törlése",
+        "offer": "A két választható betű",
+        "offer_first": "Első betű, mindjárt",
+        "offer_second": "Második betű, mindjárt",
+        "progress": "{{n}} / {{all}}",
+        "length": "A következő felvillanás körülbelül {{ms}} ms-ig tart.",
+        "caption": "Sávok: milyen gyakran volt igaza. A vak tippelés a felét adja. Az alatta lévő vonal azt mutatja, hol lehet a valódi aránya.",
+        "kinds": {
+          "word": "Szóban",
+          "jumble": "Összekeverve",
+          "alone": "Egyedül jelek közt"
+        },
+        "status": {
+          "idle": "Kész. Egy menet 24 felvillanásból áll, és valamivel több mint egy percig tart.",
+          "look": "Nézze a kártyát.",
+          "ask": "Melyik betű állt a keretben?",
+          "right": "Helyes: {{letter}}. Ez volt: {{text}}.",
+          "wrong": "{{letter}} volt, ebben: {{text}}.",
+          "late": "A képernyő túl sokáig mutatta a képet. Ez nem számít.",
+          "few": "Még túl kevés felvillanás számít ahhoz, hogy bármit mondjunk. Csináljon még egy menetet.",
+          "found": "Szóban {{word}} / {{word_all}} volt jó, egyedül, jelek között {{alone}} / {{alone_all}}.",
+          "clear": "Ez egyértelmű: a szó segít Önnek.",
+          "reversed": "Önnél fordítva van, mint a vizsgálatokban.",
+          "open": "Ez még lehet véletlen. A további menetek hozzáadódnak."
+        }
+      },
+      "play": {
+        "title": "Egy modell, amely olvas",
+        "hint": "A vonalak betűket serkentenek, a betűk szavakat, az aktív szavak pedig megtámasztják a betűiket. Aztán jön a maszk, és mindent letöröl. Indítsa el.",
+        "kind": "Mi villan fel",
+        "kinds": {
+          "word": "Szó: READ",
+          "near": "Majdnem szó: YEAD",
+          "jumble": "Összekeverve: AEDR",
+          "alone": "Egyedül: #E##"
+        },
+        "mask_at": "Maszk ennyi ütem után",
+        "mask_hint": "Az ütem a modell egy számítási lépése, nem mért idő.",
+        "feedback": "Milyen erősen segítik a szavak a betűiket",
+        "feedback_hint": "A 0,30 a szerzők értéke. 0-nál egyetlen betű sem kap semmit a szavaktól.",
+        "right_tile": "Helyes választás",
+        "alone_tile": "Helyes, ha egyedül van",
+        "cycle_tile": "Ütem",
+        "active_tile": "{{letter}} aktív",
+        "asked": "A kérdés a második hely: {{letter}} vagy {{other}}? Aki semmit sem tud, az esetek 50 %-ában eltalálja.",
+        "caption_net": "Sávok: mennyire aktív az egyes betű és szó. Legfeljebb négy szó látszik. A visszaút olyan széles, amennyire a szavak segítenek.",
+        "caption_curve": "A szürke mezőben a maszk van a képernyőn. A pont az a pillanat, amelyet a fenti rajz mutat.",
+        "status": {
+          "helps": "Ebben: {{text}} a modell az {{letter}} betűt az esetek {{here}} %-ában választja helyesen, az egyedül álló {{letter}} betűt csak {{alone}} %-ában.",
+          "hardly": "Itt nincs látható különbség: a modell az {{letter}} betűt ebben: {{text}}, és az egyedül álló {{letter}} betűt is egyformán gyakran találja el, az esetek {{alone}} %-ában.",
+          "no_back": "A szavak már nem segítenek vissza. Az előny eltűnt: a modell az {{letter}} betűt ebben: {{text}} az esetek {{here}} %-ában választja helyesen, éppúgy, mint egyedül.",
+          "alone": "Jelek között az {{letter}} magára marad. Egy szó sem segít neki, és a modell az esetek {{alone}} %-ában választja helyesen."
+        }
+      },
+      "model": {
+        "intro": "James McClelland és David Rumelhart 1981-ben mutatta be ezt a modellt. Minden helyen minden betűnek és minden ismert szónak van egy sejtje. Ez többé vagy kevésbé aktív, és minden ütemben mind egyszerre hatnak egymásra. Csak az aktív sejtek hatnak. A számok a szerzőkéi.",
+        "words": "A szót a megfelelő helyen álló betűk serkentik, a többiek gátolják, és minden más aktív szó fékezi.",
+        "letters": "A betűt a hozzá illő vonalak serkentik, a rosszak erősen gátolják, és megtámasztják azok az aktív szavak, amelyekben ezen a helyen áll. Ez az utolsó rész a visszaút. Minden helyen 14 vonal lehetséges. Egy vonal akkor illik, ha a képernyőn és a betűben is megvan, vagy mindkettőből hiányzik.",
+        "change": "Így változik minden sejt egy ütemben: a lökés annál kevésbé hat, minél közelebb van a sejt a határához, és egy kis rész elvész. A határok: 1 és −0,2.",
+        "average": "A modell nem a pillanatot jelenti, hanem egy lomha átlagot. Ezért nem elég rövid időre felvillanni.",
+        "choice": "Minél magasabb az átlag, annál valószínűbb, hogy a betűt megnevezi. Ha egyik sem a két felkínált közül, a véletlen dönt. A modell a legkedvezőbb pillanatban olvas le.",
+        "numbers": "Ha a maszk 15 ütem után jön, a READ E betűje addig 0,76-ra emelkedett, az egyedül álló E 0,45-ra. Az esetek 80 %-ában választja helyesen, egyedül 68 %-ában. Visszaút nélkül a szóban is 68 %. Ebben a modellben tehát az egész előny a szavaktól jön vissza.",
+        "near": "A YEAD nem szó, mégis majdnem ugyanannyit segít az E betűnek: ez is 80 %. Hét ismert szó osztozik vele három betűn, például a HEAD és a YEAR, és együtt támasztják meg. Az összekevert AEDR esetén még mindig 73 %."
+      },
+      "computed": {
+        "measured": "James Johnston és James McClelland mérte meg 1973-ban: világos írással és maszkkal a résztvevőik szóban az esetek 80 %-ában, jelek között 65 %-ában választottak helyesen. Ha az írás halvány volt, és csak üres mező követte, a 15 pontnyi előnyből 5 maradt. A közzétett modell 81 és 66 %-ot adott.",
+        "ours": "Az itteni modell újraépítés. A szerzők 1179 szava nincs kinyomtatva a cikkükben; itt 766 gyakori angol szó áll, mind egyformán ismerős. 48 szó átlagában a szóban az esetek 79 %-ában, egyedül 68 %-ában választ helyesen. A 11 pontnyi előny tehát kisebb, mint a szerzőké. A maszk itt egy ütem alatt töröl, náluk ez többe telik.",
+        "yours": "A kísérlet igazítja az időtartamot: jó válasz után a következő felvillanás 17 ms-mal rövidebb, rossz után 51 ms-mal hosszabb. Így ott áll be, ahol Ön az esetek körülbelül 75 %-ában jól válaszol, a három fajtát együtt véve. Három menet alatt minden szópár minden fajtában egyszer szerepel. Egy 15 pontos előny csak fajtánként mintegy 130 felvillanás után válik egyértelművé; egy menetben 8 van.",
+        "left_out": "Hiányzik: milyen gyakori egy szó, a hangzása és az értelme, a hosszabb szavak, a csak félig látott vonalak, és az, hová néz a szem. A méréseknek is vannak határaik. Randi Starrfelt és kollégái 2013-ban azt találták, hogy az egyes szavakat gyorsabban dolgozzuk fel, mint az egyes betűket; ha több jelent meg egyszerre, fordítva volt."
+      },
+      "sweet": {
+        "answer": "Ez a modell így magyarázza: a betűk együtt felébresztenek egy szót, a szó pedig ébren tartja a betűit. Erősebbek, amikor a maszk jön, ezért több marad meg belőlük. Az egyedül álló betűnek nincs, aki segítsen.",
+        "guess": "Ez nem puszta találgatás. Gerald Reicher 1969-ben két olyan betűt kínált fel, amelyek mindegyike szót ad, mint itt a READ és a ROAD. Aki csak angolul tud, abból még nem tudja, melyik állt ott. Ez az oldal is így kérdez.",
+        "shape": "Egész szavakat olvasunk tehát betűk helyett? Ebben a modellben nem: mind a négy betűt elolvassa, csak egyszerre, és a szó belőlük áll össze.",
+        "caption": "Jobbra a READ szó serkentést kap, balra gátlást. Csak a helyükön álló betűk számítanak.",
+        "limit": "Itt ér véget a modell. A RAED két felcserélt betűvel ugyanolyan idegen neki, mint a ROUD két rossz betűvel: mindkettő 0,06-dal löki a READ szót, maga a szó 0,28-dal. Az emberekkel másképp van. Számukra a felcserélt betűs szó közelebb marad a helyeshez: lassabban ismerik fel, hogy nem szó, mint ha a betűket kicserélték.",
+        "cambridge": "Ezért olvasható az a szöveg is, amely 2003 szeptembere óta kering a neten: egy cambridge-i kutatás szerint mindegy a betűk sorrendje, ha az első és az utolsó a helyén van. Matt Davis nyelvkutató Cambridge-ben dolgozik, és nem tudott ott ilyen kutatásról. A sorrend pedig nem mindegy: a szavak belsejében felcserélt betűkkel a résztvevők 11 %-kal lassabban olvastak.",
+        "crowding": "A szomszédok árthatnak is, a látómező szélén:",
+        "attentionblink": "Ami takarást kap, egy gyors sorban is elvész:"
+      },
+      "symbols": {
+        "nw": "egy szó lökése",
+        "fits": "a szóba a helyükön beillő aktív betűk összege",
+        "misses": "a többi aktív betű összege",
+        "others": "az összes többi aktív szó összege",
+        "nb": "egy betű lökése",
+        "strokes_with": "az illeszkedő vonalak száma (mindkettőben megvan vagy mindkettőből hiányzik) a 14-ből",
+        "strokes_against": "a rossz vonalak száma",
+        "rho": "a visszaút erőssége, a csúszka",
+        "own": "az e helyen e betűt tartalmazó aktív szavak összege",
+        "a": "mennyire aktív egy sejt, −0,2 és 1 között",
+        "next": "ugyanaz a sejt egy ütemmel később",
+        "n": "lökés, szónak vagy betűnek",
+        "r": "nyugalmi érték: betűknél 0, szavaknál −0,025",
+        "mean": "egy betű lomha átlaga",
+        "mean_next": "ugyanaz az átlag egy ütemmel később",
+        "Pk": "azon esetek aránya, amelyekben a k betűt nevezi meg; az összeg mind a 26-ra fut",
+        "Pr": "ugyanez a helyes betűre",
+        "Pf": "ugyanez a két felkínált közül a rosszra",
+        "C": "a helyes választások aránya"
+      }
+    },
+    "checks": {
+      "cases": {
+        "wholewords": {
+          "in_words": {
+            "title": "Szóban: 81 % a cikkben",
+            "setting": "Maszk 15 ütem után, visszaút 0,30, 48 szó átlaga. Ezek egyikét, a READ szót állítja be.",
+            "reads": "A közzétett modell az esetek 81 %-ában választott helyesen, az emberek 80 %-ában.",
+            "why": "Az egész felépítést a szerzők számításán ellenőrzi. Az újraépítés 2 %-kal alacsonyabb; kevesebb és más szót ismer, 3 % megengedett."
+          },
+          "by_itself": {
+            "title": "Egyedül jelek között: 66 % a cikkben",
+            "setting": "Ugyanaz a 48 betű egyedül, maszk 15 ütem után. Az E betűt állítja be.",
+            "reads": "A közzétett modell 66 %-ot ért el, az emberek 65 %-ot.",
+            "why": "A vonalakat, a maszkot és a leolvasást ellenőrzi a szavak nélkül. Az újraépítés 3 %-kal magasabb, 4 % megengedett: mások a betűk, és a maszk gyorsabban töröl."
+          },
+          "near": {
+            "title": "Majdnem szó: 78 % a cikkben",
+            "setting": "YEAD, maszk 15 ütem után, visszaút 0,30.",
+            "reads": "A kiejthető álszavak majdnem úgy segítenek, mint a szavak: 78 % a szerzők modelljében és az embereknél is.",
+            "why": "Azt ellenőrzi, hogy a hasonló szavak együtt segítenek. Itt egyetlen álszó áll sok átlagával szemben; 3 %-kal magasabb, 4 % megengedett."
+          },
+          "settles": {
+            "title": "Sietség nélkül: az E 0,8 felé emelkedik",
+            "setting": "READ, 40 ütem maszk nélkül, visszaút 0,30.",
+            "reads": "A szerzők példájában a WORK K betűje 0,8 felé emelkedik.",
+            "why": "Azt ellenőrzi, hol jut együtt nyugalomba a betű és a szó. A forrás egy tizedesjegyet és más szót ad; 2 % megengedett."
+          },
+          "by_hand": {
+            "title": "Kézzel: egyetlen betű",
+            "setting": "E jelek között, 15 ütem a maszkig.",
+            "reads": "Mind a 14 vonal illik: hat megvan, nyolc joggal hiányzik. Egy szó sem segít. Sosem lesz több 0,5-nél; 15 ütem után 0,448.",
+            "why": "A modell ütemét ellenőrzi, kerekítésig pontosan.",
+            "step": "A vonalak 14-szer 0,005-öt adnak, vagyis 0,07-ot. A forrás szerint ez az 1-ig hiányzó részre hat, és a meglévőnek 0,07 része elvész. Együtt: 0,07 meg a régi érték 0,86-szorosa. 0-ról indulva ez n ütem után 0,5-ször (1 − 0,86 az n-ediken)."
+          },
+          "no_way_back": {
+            "title": "Zárt visszaút: a szó nem segít többé",
+            "setting": "READ, 15 ütem a maszkig, visszaút 0.",
+            "reads": "A szóbeli E pontosan úgy emelkedik, mint az egyedül álló, 0,448-ig.",
+            "why": "Azt ellenőrzi, hogy az előny csak a visszaúton jut el, és semmi más nem ér a szótól a betűhöz.",
+            "step": "A forrás szerint az előny a szavak visszahatásán alapul. Ha ez 0, a betűnek csak a vonalai maradnak, és ugyanaz a számítás érvényes, mint az egyedül álló betűre: 0,5-ször (1 − 0,86 a 15-ödiken)."
+          }
+        }
+      },
+      "symbols": {
+        "wholewords_mean": "a helyes választások aránya, 48 szó átlaga",
+        "wholewords_C": "a helyes választások aránya",
+        "wholewords_x": "a cikk értéke",
+        "wholewords_a": "mennyire aktív a kérdezett betű",
+        "wholewords_an": "ugyanez n ütem után",
+        "wholewords_n": "az ütemek száma",
+        "wholewords_rho": "a visszaút erőssége"
+      }
+    }
+  }
+}

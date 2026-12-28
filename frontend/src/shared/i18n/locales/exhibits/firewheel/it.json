@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "firewheel": {
+      "at": {
+        "wheel": "Un’asta di legno gira su un perno al centro. A ogni estremità c’è un piccolo razzo che soffia di traverso all’asta, tutti e due nello stesso senso di rotazione. Ecco una girandola semplice, qui come modello di calcolo e non come istruzioni di costruzione.",
+        "watch": "I razzi spingono sempre con la stessa forza. Eppure la ruota accelera in modo evidente solo nei primi secondi. Che cosa la trattiene?"
+      },
+      "view_wheel": "La girandola vista di fronte: un’asta con due razzi, le loro scintille e scie di luce",
+      "view_run": "I giri al secondo dall’accensione in poi",
+      "view_balance": "Il momento di uno e di due razzi contro quello di aria e attrito, per ogni velocità di rotazione",
+      "scene": {
+        "turns": "{{turns}} giri/s",
+        "rim": "bordo {{speed}} km/h"
+      },
+      "chart": {
+        "time": "tempo dopo l’accensione, s",
+        "turns": "giri al secondo",
+        "caption": "Tutta la corsa; il punto è questo istante. Con lo sfondo, il tempo in cui i razzi bruciano. Tratteggiata, se la ruota ci si avvicina: la velocità alla quale aria e attrito la trattengono."
+      },
+      "balance": {
+        "torque": "momento, mN·m",
+        "one": "un razzo",
+        "two": "due razzi",
+        "against": "aria e attrito",
+        "caption": "In orizzontale il momento dei razzi, uguale a ogni velocità. In salita quello di aria e attrito. Dove le linee si incontrano, la ruota non accelera più."
+      },
+      "play": {
+        "title": "Accendere e guardare",
+        "hint": "Faccia fallire un razzo, o tolga l’aria. Ogni impostazione vale per tutta la corsa dall’accensione in poi.",
+        "caption": "In giallo la scia di luce che un razzo traccia in un ventesimo di secondo: a 10 giri al secondo due scie si chiudono in un anello. Il disegno gira {{slower}} volte più lentamente della ruota, e al massimo una volta al secondo. Grandezza e scintille non sono in scala.",
+        "second": "Il secondo razzo brucia",
+        "second_hint": "Spento, gira con la ruota senza bruciare",
+        "air": "Aria",
+        "air_hint": "Disattivata, la ruota gira nel vuoto",
+        "thrust_n": "Spinta di un razzo",
+        "thrust_n_hint": "Più spinta richiede qui anche più polvere",
+        "burn_s": "Durata della combustione",
+        "burn_s_hint": "Per questo tempo i razzi spingono, sempre uguale",
+        "radius_m": "Distanza dal perno a un razzo",
+        "radius_m_hint": "Metà della lunghezza dell’asta",
+        "bar_mm": "Spessore dell’asta",
+        "bar_mm_hint": "A 0 l’asta non ha né peso né resistenza dell’aria",
+        "friction_mnm": "Attrito sul perno",
+        "friction_mnm_hint": "Uguale a ogni velocità",
+        "push": "I razzi spingono",
+        "drag": "L’aria frena",
+        "pin": "L’attrito frena",
+        "top": "Velocità massima",
+        "out": "Quando i razzi si spengono",
+        "work": "Potenza dei razzi in quel momento",
+        "powder": "Polvere in un razzo",
+        "status": {
+          "ready": "I razzi si stanno accendendo; la ruota è ancora ferma.",
+          "stuck": "Dopo {{time}} s: la ruota è ferma. La spinta non vince l’attrito sul perno.",
+          "stuck_out": "I razzi sono spenti e la ruota non ha mai girato: l’attrito sul perno era troppo grande.",
+          "faster": "Dopo {{time}} s: {{turns}} giri al secondo, {{speed}} km/h al bordo. La ruota accelera.",
+          "held": "Dopo {{time}} s: {{turns}} giri al secondo, {{speed}} km/h al bordo. Aria e attrito ora frenano quasi quanto spingono i razzi.",
+          "held_air": "Dopo {{time}} s: {{turns}} giri al secondo, {{speed}} km/h al bordo. L’aria ora frena quasi quanto spingono i razzi.",
+          "airless": "Dopo {{time}} s: {{turns}} giri al secondo, {{speed}} km/h al bordo. Nessuna aria la frena; la ruota accelera finché i razzi bruciano.",
+          "slower": "Dopo {{time}} s: {{turns}} giri al secondo, {{speed}} km/h al bordo. I razzi sono spenti, la ruota rallenta.",
+          "free": "Dopo {{time}} s: {{turns}} giri al secondo, {{speed}} km/h al bordo. I razzi sono spenti e niente frena la ruota.",
+          "stands": "Dopo {{time}} s la ruota è di nuovo ferma."
+        }
+      },
+      "model": {
+        "push": "Un razzo espelle gas all’indietro e viene perciò spinto in avanti. All’estremità dell’asta questa spinta agisce come momento: spinta per distanza dal perno. Due razzi da 0,3 N ciascuno a 30 cm danno insieme 0,18 N·m, cioè 180 mN·m.",
+        "balance": "Ciò che attrito e aria lasciano del momento dei razzi fa accelerare la ruota. Il momento d’inerzia I diminuisce mentre la polvere brucia.",
+        "air": "La resistenza dell’aria cresce con il quadrato della velocità. I due razzi sono proprio al bordo; lungo l’asta ogni pezzo ha una velocità diversa. Tutti i pezzi sommati danno la seconda parte, con il quarto.",
+        "bar": "Qui circa tre quarti del momento dell’aria spettano all’asta spessa 10 mm. Se non avesse né resistenza dell’aria né peso, la ruota arriverebbe a 21,6 giri al secondo.",
+        "gas": "Il gas esce da un razzo che si muove già con il bordo e ne porta via lo slancio. Perciò nell’equazione compare solo la spinta, uguale a ogni velocità.",
+        "vacuum": "Senza aria né attrito, e con un’asta senza peso, il bordo diventa veloce come un razzo che vola diritto. È l’equazione del razzo."
+      },
+      "computed": {
+        "solved": "Poiché spinta e attrito restano uguali, l’equazione si risolve esattamente, senza passi di tempo. Al posto del tempo si conta s: ogni pezzetto di tempo diviso per il momento d’inerzia in quell’istante.",
+        "course": "Così la ruota accelera finché i razzi bruciano e c’è aria. Poi frenano solo aria e attrito; anche per questo c’è una formula, con l’arcotangente.",
+        "figures": "Per i razzi di una girandola non si è trovata alcuna misura. Si usano perciò i valori di un motore per razzomodelli collaudato, a polvere nera: un impulso di 8,82 N·s da 10,8 g di polvere, cioè gas a 817 m/s; un bossolo di 9,4 g, 18 mm di diametro. Sono scelte nostre la spinta di 0,3 N, gli 8 s di combustione, l’asta di legno, l’attrito e il coefficiente di resistenza 1,15 per asta e razzi. Con due motori così (4,74 N, 1,86 s) questa ruota arriverebbe nel modello a 44 giri al secondo.",
+        "left_out": "Non si tiene conto del fatto che una spinta reale oscilla, che i razzi volano in un’aria che hanno già trascinato, che la resistenza aumenta molto vicino alla velocità del suono, né di come un solo razzo strattona il perno. Il modello non dice nemmeno se asta e razzi reggono."
+      },
+      "sweet": {
+        "answer": "Fino a quando l’aria frena quanto spingono i razzi. La loro spinta è uguale a ogni velocità, ma la resistenza dell’aria cresce con il quadrato della velocità. Questa ruota arriva così a 10,9 giri al secondo, 74 km/h al bordo. Già dopo 2 s ne ha più di nove decimi. In questo modello una ruota più pesante ci metterebbe solo più tempo, purché i razzi brucino abbastanza a lungo.",
+        "top": "Alla velocità massima i due lati sono uguali. La massa della ruota non vi compare. Ma l’attrito al perno è qui un valore fisso; con una ruota più pesante sarebbe in realtà maggiore, e la velocità un po’ minore.",
+        "half": "Se brucia un solo razzo, il momento si dimezza, ma la velocità no: restano 7,6 giri al secondo, poco più di due terzi. Viceversa, per raddoppiare la velocità serve circa il quadruplo della spinta.",
+        "size": "Una ruota grande il doppio, con gli stessi razzi e un’asta altrettanto spessa, arriva solo a 4,1 giri al secondo e a 56 km/h al bordo, perché c’è più asta esposta al vento. La girandola più grande misurava 32 m secondo Guinness; nel 2011, a Malta, fece quattro giri.",
+        "work": "Raggiunta la velocità massima, tutta la potenza che i razzi danno alla ruota, qui 12 W, finisce nell’aria e nell’attrito. Senza aria, allo spegnersi dei razzi la ruota sarebbe a 84 giri al secondo, 570 km/h al bordo.",
+        "to_sprinkler": "In un irrigatore l’acqua arriva dal centro, e la spinta cala quanto più in fretta gira. La girandola porta la sua polvere al bordo:",
+        "to_rocketequation": "Lo stesso calcolo per un razzo che vola diritto:",
+        "to_fireworks": "Un altro fuoco d’artificio modellato dall’aria:"
+      },
+      "symbols": {
+        "I": "momento d’inerzia della ruota in questo istante",
+        "omega": "velocità angolare della ruota",
+        "t": "tempo dopo l’accensione",
+        "n": "numero di razzi che bruciano",
+        "F": "spinta di un razzo",
+        "R": "distanza dei razzi dal perno",
+        "MZ": "momento dell’attrito sul perno",
+        "k": "freno dell’aria: il suo momento diviso per ω²",
+        "rho": "densità dell’aria",
+        "C": "coefficiente di resistenza di asta e razzi",
+        "A": "area frontale di un razzo",
+        "d": "spessore dell’asta",
+        "v": "velocità del bordo",
+        "u": "velocità del gas, vista dal razzo",
+        "m0": "massa di un razzo con la polvere",
+        "m1": "massa di un razzo esaurito",
+        "omegamax": "velocità angolare massima",
+        "s": "tempo diviso per il momento d’inerzia",
+        "q": "gas espulso da un razzo al secondo",
+        "I0": "momento d’inerzia all’accensione"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "firewheel_n": "numero di razzi che bruciano",
+        "firewheel_F": "spinta di un razzo",
+        "firewheel_R": "distanza dei razzi dal perno",
+        "firewheel_C": "coefficiente di resistenza di asta e razzi",
+        "firewheel_A": "area frontale di un razzo",
+        "firewheel_rho": "densità dell’aria",
+        "firewheel_u": "velocità del gas, vista dal razzo",
+        "firewheel_m0": "massa di un razzo con la polvere",
+        "firewheel_m1": "massa di un razzo esaurito",
+        "firewheel_d": "spessore dell’asta",
+        "firewheel_v": "velocità del bordo",
+        "firewheel_MZ": "momento dell’attrito sul perno",
+        "firewheel_M": "momento dei razzi",
+        "firewheel_q": "rapporto fra le velocità di rotazione massime",
+        "firewheel_omega1": "velocità angolare massima con un razzo",
+        "firewheel_omega2": "velocità angolare massima con due razzi",
+        "firewheel_omega": "velocità angolare quando i razzi si spengono",
+        "firewheel_t": "tempo dall’accensione all’arresto",
+        "firewheel_tB": "durata della combustione"
+      },
+      "cases": {
+        "firewheel": {
+          "torque": {
+            "title": "Il momento di due motori a razzo",
+            "setting": "Due motori da 4,74 N ciascuno, a 30 cm dal perno; asta senza peso né resistenza dell’aria, nessun attrito.",
+            "reads": "Il momento è la spinta per la distanza, una volta per ogni razzo.",
+            "why": "Verifica la spinta della ruota. La spinta è quella di un motore per razzomodelli collaudato."
+          },
+          "air": {
+            "title": "Trattenuto dall’aria: 164 m/s",
+            "setting": "Gli stessi due motori sulla stessa asta, in aria di 1,2 kg/m³.",
+            "reads": "Alla velocità massima la resistenza di ogni razzo è pari alla sua spinta.",
+            "why": "Verifica la risposta di questa pagina con la formula nota della resistenza dell’aria. La distanza dal perno scompare."
+          },
+          "vacuum": {
+            "title": "Senza aria: l’equazione del razzo",
+            "setting": "Gli stessi due motori, senza aria né attrito; si confronta la velocità del bordo quando si spengono.",
+            "reads": "Il bordo diventa veloce come il razzo in volo libero: velocità del gas per il logaritmo del rapporto delle masse.",
+            "why": "Verifica che la ruota si alleggerisce mentre la polvere brucia. Spinta per durata è un po’ arrotondata nella scheda di prova, perciò è ammesso lo 0,1 %."
+          },
+          "one": {
+            "title": "Un razzo invece di due: il 71 % della velocità",
+            "setting": "La ruota della pagina, senza attrito; brucia un solo razzo.",
+            "reads": "Il rapporto fra le velocità massime è la radice del rapporto fra i momenti.",
+            "why": "Verifica che metà spinta non significa metà velocità.",
+            "step": "Il momento dell’aria è k·ω². La ruota è trattenuta dove eguaglia quello dei razzi; se questo si dimezza, si dimezza ω², e ω scende a 1/√2."
+          },
+          "bar": {
+            "title": "Anche l’asta frena: metà velocità",
+            "setting": "Una ruota senza attrito, asta spessa 10 mm, distanza 30,5 cm; confrontata con la stessa ruota senza la resistenza dell’asta.",
+            "reads": "Un quarto dell’area di mezza asta conta come se fosse tutto al bordo.",
+            "why": "Verifica come si somma la resistenza dell’aria lungo l’asta.",
+            "step": "Un pezzo alla distanza r frena con r², il suo braccio è r: insieme r³. Sommato da 0 a R dà R⁴/4. La distanza è scelta in modo che questa parte sia tre volte quella di un razzo: freno quadruplo, metà velocità."
+          },
+          "coast": {
+            "title": "Fino all’arresto: 71 s",
+            "setting": "Due motori da 4,74 N e 1,86 s, senza aria, 50 mN·m di attrito; asta senza peso.",
+            "reads": "Alla durata della combustione si aggiunge il tempo in cui l’attrito toglie tutto il momento angolare.",
+            "why": "Verifica il rallentamento: il momento della forza dice quanto in fretta cambia il momento angolare.",
+            "step": "Durante la combustione l’attrito toglie una parte fissa della spinta, 0,05 su 2,844 N·m; di tanto si riduce la velocità dell’equazione del razzo. Poi il momento angolare cala di 0,05 N·m·s ogni secondo."
+          }
+        }
+      }
+    }
+  }
+}

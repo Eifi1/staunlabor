@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "perioddoubling": {
+      "at": {
+        "task": "Auf einer Wiese leben Insekten, jedes nur einen Sommer lang. Sind es wenige, schlüpfen im nächsten Jahr mehr. Sind es zu viele, fressen sie sich das Futter weg, und im nächsten Jahr sind es weniger. Was wird daraus auf die Dauer?",
+        "page": "Hier gibt es einen einzigen Knopf: wie stark sich die Insekten vermehren. Drehen Sie ihn langsam auf. Zuerst sind alle Jahre gleich, dann wechseln sich zwei Zahlen ab, dann vier, dann acht. Kurz danach ist es mit der Ordnung vorbei."
+      },
+      "view_tree": "Diagramm: für jede Stellung des Knopfs die Zahlen, bei denen die Insekten auf die Dauer landen; eine Linie, die sich in zwei, vier und mehr Äste gabelt und dann zu einer Wolke wird",
+      "view_years": "Diagramm: wie viele Insekten es in jedem der ersten sechzig Jahre gibt, ein Punkt pro Jahr",
+      "play": {
+        "title": "Am Knopf drehen",
+        "hint": "Ziehen Sie die farbige Linie im oberen Bild, tippen Sie daneben oder nehmen Sie den Regler. Sie können den Knopf auch von selbst drehen lassen.",
+        "part": "Ausschnitt",
+        "parts": {
+          "whole": "Alles",
+          "forks": "Gabelungen",
+          "window": "Fenster",
+          "branch": "Ein Ast davon"
+        },
+        "growth": "Wachstumsfaktor r",
+        "growth_hint": "So viele Insekten schlüpfen im nächsten Jahr für jedes, das heute lebt, solange Platz und Futter im Überfluss da sind. In einem Ausschnitt lässt sich der Knopf feiner drehen.",
+        "caption_tree": "Über jeder Stellung des Knopfs stehen die Zahlen, die nach langer Zeit noch vorkommen. Punkte auf der Linie: der Takt, den der Knopf gerade gibt.",
+        "caption_forks": "Hier sind die Gabelungen auseinandergezogen; jede folgt schneller auf die vorige.",
+        "caption_window": "Mitten im Chaos taucht ein Dreiertakt auf und gabelt sich selbst wieder.",
+        "caption_branch": "Der mittlere der drei Äste, vergrössert: Er gleicht dem ganzen Bild, auf den Kopf gestellt. Die beiden anderen Äste liegen ausserhalb.",
+        "caption_years": "Jeder Punkt ist ein Jahr, vom Start mit 20 % an. Farbig hinterlegt: ein Takt, wenn er höchstens 30 Jahre lang ist. Nahe bei einer Gabelung dauert es länger als sechzig Jahre, bis er sich einstellt.",
+        "status": {
+          "one": "Auf die Dauer gleichen sich die Jahre: immer {{high}} % des Höchstwerts.",
+          "two": "Zweiertakt: Auf ein Jahr mit {{high}} % folgt eines mit {{low}} %, immer abwechselnd.",
+          "many": "Takt von {{beat}} Jahren: Dann kommen dieselben Zahlen wieder, zwischen {{low}} % und {{high}} %.",
+          "long": "Kein Takt von höchstens {{beat}} Jahren. Kleine Unterschiede schrumpfen aber, das spricht für einen längeren.",
+          "none": "Kein Takt von höchstens {{beat}} Jahren: Die Zahlen springen zwischen {{low}} % und {{high}} %, und kleine Unterschiede wachsen."
+        },
+        "tiles": {
+          "beat": "Takt in Jahren",
+          "spread": "Kleiner Unterschied, pro Jahr mal",
+          "low": "Kleinste Zahl auf die Dauer",
+          "high": "Grösste Zahl auf die Dauer"
+        }
+      },
+      "chart": {
+        "settled": "Insekten auf die Dauer, in % des Höchstwerts",
+        "growth": "Wachstumsfaktor r",
+        "share": "Insekten, in % des Höchstwerts",
+        "years": "Jahre seit dem Start"
+      },
+      "model": {
+        "intro": "Gerechnet wird mit einem Anteil: 100 % sind so viele Insekten, dass sie alles kahl fressen und im Jahr darauf keines mehr schlüpft. Eine einzige Regel macht aus der Zahl dieses Jahres die Zahl des nächsten. Sie heisst logistische Abbildung.",
+        "map": "Die Zahl von heute wird mit dem Wachstumsfaktor malgenommen und dann mit dem Anteil, der noch frei ist. Ein Beispiel mit r = 2.8: Aus 20 % werden 2.8 · 0.2 · 0.8 = 44.8 %, im Jahr darauf 69.2 %, dann 59.6 %.",
+        "brake": "In diesen drei Jahren schiesst die Zahl schon über das Ziel hinaus und fällt wieder zurück. Das Ziel ist die Zahl, die sich selbst ergibt.",
+        "rest": "Bei diesem Anteil sind im nächsten Jahr gleich viele Insekten da. Für r = 2.8 sind es 64.3 %.",
+        "slope": "Und wenn es ein wenig mehr sind? Dann ist die Abweichung im nächsten Jahr m-mal so gross. Das Minus heisst: Auf zu viele folgen zu wenige. Bis r = 3 wird die Abweichung dabei kleiner. Darüber wächst sie, und die Zahl kommt nicht mehr zur Ruhe.",
+        "pair": "Weglaufen kann sie aber auch nicht, denn bei vielen Insekten bremst das Futter. So bleibt sie zwischen zwei Werten hängen, die sich abwechseln. Für r = 3.2 sind das 51.3 % und 79.9 %.",
+        "on": "Bei r = 3.4495 geht es diesen zwei Werten gleich: Jeder spaltet sich in zwei. Bei r = 3.5 lautet der Takt 38.3, 82.7, 50.1 und 87.5 %, dann von vorn. Es folgen acht, sechzehn, zweiunddreissig, in immer kürzeren Abständen. Bei r = 3.57 sind alle Verdopplungen durch.",
+        "windows": "Dahinter ist es meist chaotisch, aber nicht überall. Ab r = 3.8284 gibt es plötzlich einen Dreiertakt, der sich zu sechs und zwölf verdoppelt. Wir haben den Knopf von 3.57 bis 4 auf 431 Stellungen geprüft: Bei 41 davon fand die Seite einen Takt von höchstens 64 Jahren.",
+        "insects": "Gibt es das auf einer echten Wiese? Der Biologe Robert May hat die Regel 1976 bekannt gemacht. Er berichtet auch von einem Vergleich mit 24 Beständen aus der Natur, gerechnet mit einer verwandten Formel: Sie lagen eher im ruhigen Bereich. Schwankungen und Chaos zeigten eher Bestände im Labor. Er mahnt selbst zur Vorsicht mit diesem Ergebnis.",
+        "tap": "Auch ein tropfender Wasserhahn kennt solche Takte. In einem Versuch lief ein Behälter in rund zweieinhalb Tagen leer, und 1.17 Millionen Tropfen wurden gezählt. Es gab gleichmässiges Tropfen, Zweiertakte, Vierertakte und Chaos, aber nicht schön der Reihe nach wie hier: Der Hahn sprang mehrmals zu einfacheren Takten zurück. Ob das am Hahn liegt oder an Störungen von aussen, lässt der Versuch offen.",
+        "link_yeast": "Wächst eine Menge laufend statt Jahr für Jahr, schiesst sie nicht über das Ziel hinaus. Das zeigt"
+      },
+      "computed": {
+        "settle": "Für jede Stellung des Knopfs rechnet die Seite zuerst 10 000 Jahre, damit der Anfang vergessen ist. Dann sucht sie eine Zahl, die nach einem, zwei, drei Jahren und so weiter bis 64 genau wiederkommt, mit dem Näherungsverfahren von Newton.",
+        "cycle": "Ein Takt zählt nur, wenn er Abweichungen nicht wachsen lässt: Die Steigungen aller seiner Jahre, malgenommen, müssen zwischen −1 und 1 liegen. Nur zählen, wann sich Zahlen wiederholen, ginge schief, denn nahe bei einer Gabelung kommen sie fast nie ganz zur Ruhe.",
+        "spread": "Gibt es keinen Takt, mittelt die Seite über 1000 Jahre, mit welchem Faktor ein winziger Unterschied pro Jahr malgenommen wird. Unter 1 verschwindet er, über 1 wächst er. Bei r = 4 verdoppelt er sich im Mittel jedes Jahr.",
+        "tree": "Das obere Bild besteht aus 308 Spalten. In jeder stehen die Zahlen von 1000 Jahren, dunkler, wo mehr davon hinfallen.",
+        "left_out": "Nicht gerechnet: Wetter, Feinde, Jahre mit mehr oder weniger Futter und mehrere Generationen in einem Sommer. Auch halbe Insekten kommen vor, denn der Anteil darf jede Zahl sein. Im Chaos wächst sogar der Rundungsfehler des Computers: Nach etwa fünfzig Jahren ist der gezeichnete Verlauf einer von vielen möglichen.",
+        "euler": "Dieselbe Regel taucht auf, wenn man gebremstes Wachstum in Zeitschritten rechnet, mit dem Verfahren von Euler. Ein Zeitschritt der Länge h entspricht dem Knopf auf r = 1 + h: Sind die Schritte zu gross, beginnt auch dort eine ruhige Lösung zu schaukeln, und schuld ist nur das Rechnen."
+      },
+      "sweet": {
+        "trick": "An der Regel ändert sich nie etwas, und kein Zufall kommt hinein. Der Knopf macht nur das Überschiessen stärker. Zuerst klingt es ab, dann bleibt es als Zweiertakt stehen. Schaut man nur jedes zweite Jahr hin, sieht man wieder eine einzige ruhige Zahl, und die Geschichte beginnt von vorn, kleiner und schneller.",
+        "stages": "So folgt Gabelung auf Gabelung. Wie viel schneller? Die Seite hat ausgerechnet, wo jeder Takt beginnt und wie weit man drehen muss, bis er sich verdoppelt:",
+        "table": {
+          "caption": "Die Stufen auf dem Weg ins Chaos",
+          "beat": "Takt",
+          "from": "beginnt bei r",
+          "length": "Länge der Stufe",
+          "shorter": "so viel kürzer"
+        },
+        "delta": "Jede Stufe ist rund 4.67-mal kürzer als die vorige, und dieses Verhältnis nähert sich einer festen Zahl, der Feigenbaum-Konstante. Darum haben unendlich viele Verdopplungen auf einem kurzen Stück Platz, und danach ist von dieser Folge kein Takt mehr übrig. Es beginnt das Chaos, mit einzelnen Fenstern darin, in denen wieder ein Takt gilt.",
+        "everywhere": "Das Erstaunliche: Die Zahl hängt nicht an unseren Insekten. Sie kommt bei jeder Regel aus einer grossen Familie heraus, deren Kurve einen einzigen, oben runden Buckel hat. Mitchell Feigenbaum, nach dem sie heisst, hat das in den 1970er-Jahren beschrieben.",
+        "again": "Wählen Sie den Ausschnitt «Ein Ast davon»: Mitten im Chaos steckt das ganze Bild noch einmal, klein und auf dem Kopf.",
+        "link_chaos": "Im Chaos hilft auch genaues Messen wenig: Bei r = 4 wird im Modell aus einem Millionstel Unterschied nach 17 Jahren mehr als ein Zehntel. Zwei fast gleiche Starts zum Zuschauen bietet"
+      },
+      "symbols": {
+        "xn": "Anteil der Insekten im Jahr n, eine Zahl zwischen 0 und 1",
+        "xnext": "Anteil im Jahr danach",
+        "r": "Wachstumsfaktor, der Knopf",
+        "xstar": "Anteil, der sich nicht mehr ändert",
+        "m": "Faktor, mit dem eine kleine Abweichung in einem Jahr malgenommen wird",
+        "xpm": "die beiden Anteile, die sich abwechseln",
+        "mp": "Faktor für eine kleine Abweichung über einen ganzen Takt",
+        "xs": "die Anteile im Takt, der Reihe nach",
+        "p": "Länge des Takts in Jahren",
+        "q": "Faktor für eine kleine Abweichung, im Mittel pro Jahr",
+        "N": "Zahl der Jahre, über die gemittelt wird, hier 1000",
+        "delta": "Feigenbaum-Konstante",
+        "rk": "Wachstumsfaktor bei der Gabelung Nummer k",
+        "k": "Nummer der Gabelung"
+      }
+    },
+    "checks": {
+      "cases": {
+        "perioddoubling": {
+          "first": {
+            "title": "Zwei Jahre von Hand: 69.24 %",
+            "setting": "Wachstumsfaktor 2.8, Start mit 20 %.",
+            "reads": "Der dritte Punkt im unteren Bild, zwei Jahre nach dem Start.",
+            "why": "Prüft die Regel selbst: 2.8 · 0.2 · 0.8 = 0.448, dann 2.8 · 0.448 · 0.552 = 0.6924."
+          },
+          "pair": {
+            "title": "Der Zweiertakt: 51.30 %",
+            "setting": "Wachstumsfaktor 3.2.",
+            "reads": "Die kleinste Zahl auf die Dauer.",
+            "why": "Prüft, wo die Jahre landen: Für zwei Werte, die sich abwechseln, gibt es eine Formel."
+          },
+          "fork": {
+            "title": "Von zwei auf vier: r = 3.4495",
+            "setting": "Wachstumsfaktor 3.4495, knapp hinter der Gabelung.",
+            "reads": "Wo der Vierertakt beginnt, in der Tabelle beim Trick.",
+            "why": "Prüft die Suche nach den Gabelungen: Die zweite liegt genau bei 1 + √6."
+          },
+          "ratio": {
+            "title": "Die Feigenbaum-Konstante: 4.669",
+            "setting": "Wachstumsfaktor 3.5698, nahe am Ende der Gabelungen.",
+            "reads": "Die letzte Zahl der Tabelle beim Trick.",
+            "why": "Prüft das Tempo der Verdopplungen: Das Verhältnis der letzten beiden Stufen liegt schon ganz nahe am bekannten Grenzwert."
+          },
+          "window": {
+            "title": "Der Dreiertakt mitten im Chaos: ab 3.8284",
+            "setting": "Wachstumsfaktor 3.8285, die erste Stellung im Fenster.",
+            "reads": "Der Takt in Jahren.",
+            "why": "Prüft die Suche nach dem Takt dort, wo ringsum Chaos ist: Das Fenster beginnt genau bei 1 + √8."
+          },
+          "chaos": {
+            "title": "Ein Unterschied verdoppelt sich: Faktor 2",
+            "setting": "Wachstumsfaktor 4, der Knopf am Anschlag.",
+            "reads": "Womit ein kleiner Unterschied pro Jahr malgenommen wird.",
+            "why": "Prüft das Mass für das Chaos an der einen Stelle, wo man es genau kennt. Die Seite mittelt über 1000 Jahre, darum bleibt eine winzige Abweichung."
+          }
+        }
+      },
+      "symbols": {
+        "perioddoubling_r": "Wachstumsfaktor",
+        "perioddoubling_xn": "Insekten im Jahr n, Anteil am Höchstwert",
+        "perioddoubling_xm": "kleinerer der beiden Werte",
+        "perioddoubling_r2": "Wachstumsfaktor bei der zweiten Gabelung",
+        "perioddoubling_delta": "Feigenbaum-Konstante",
+        "perioddoubling_rk": "Wachstumsfaktor bei der Gabelung Nummer k",
+        "perioddoubling_r3": "Wachstumsfaktor am Anfang des Fensters",
+        "perioddoubling_q": "Faktor für einen kleinen Unterschied, im Mittel pro Jahr",
+        "perioddoubling_lambda": "Ljapunow-Exponent, der Logarithmus dieses Faktors"
+      }
+    }
+  }
+}

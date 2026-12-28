@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "treerings": {
+      "at": {
+        "beam": "In una vecchia casa c’è una trave. I suoi anelli si possono contare, ma dicono solo per quanto tempo l’albero è cresciuto, non quando. Il quando sta nel disegno: un anno buono lascia un anello largo, uno cattivo un anello stretto, e questo in molti alberi di una regione insieme.",
+        "page": "Qui ci sono cinque legni. Il legno 1 viene da un albero vivo, con il campione preso nell’inverno dopo il 2025: il suo ultimo anello è quindi cresciuto nel 2025. Quando siano cresciuti gli altri lo rivela solo il loro disegno. Li faccia scorrere uno dopo l’altro lungo il calendario finché gli anelli combaciano. Questi legni li ha fatti crescere il computer; non sono misure."
+      },
+      "view_match": "Il legno in mano con i suoi anelli e, sotto, le larghezze dei suoi anelli sopra quelle del calendario",
+      "view_calendar": "Il valore t in ogni posto del calendario e, sotto, i legni come barre sopra gli anni",
+      "view_chain": "Quattro tavole, ognuna risale di mezza lunghezza più della precedente",
+      "match": {
+        "wood": "Legno {{wood}}",
+        "last": "ultimo anello {{year}}",
+        "calendar": "calendario finora",
+        "hand": "legno in mano"
+      },
+      "whole": {
+        "axis": "t, se l’ultimo anello è cresciuto in questo anno",
+        "caption": "Sopra: quanto bene combacia il legno in ogni posto; tratteggiato, t = 3,5. Sotto: i legni fissati come barre piene, tratteggiato il legno in mano."
+      },
+      "trick": {
+        "today": "oggi",
+        "back": "sempre più indietro",
+        "caption": "Nessuna tavola deve essere vecchia. Dove due stanno una sopra l’altra, entrambe hanno vissuto gli stessi anni; lì i loro disegni combaciano."
+      },
+      "play": {
+        "title": "Accostare legno a legno",
+        "hint": "Lasci scorrere il legno lungo il calendario con ▶, oppure lo sposti Lei. Quando combacia, lo fissi; poi arriva il prossimo, più antico.",
+        "caption": "In alto il legno in mano, ogni anello spesso come è cresciuto. Sotto, le larghezze degli anelli, ognuna confrontata con le vicine: se le due linee salgono e scendono insieme, gli anni sono giusti.",
+        "to_best": "Al posto migliore",
+        "fix": "Fissare qui",
+        "undo": "Togliere l’ultimo legno",
+        "another": "Altri alberi",
+        "again": "Ripartire dall’albero vivo",
+        "lag": "Spostato indietro di",
+        "lag_hint": "L’ultimo anello di questo legno sarebbe cresciuto tanti anni prima del 2025. Si prova ogni posto con almeno 30 anni in comune.",
+        "years": "anni",
+        "rings": "Anelli per legno",
+        "rings_hint": "Più anelli ci sono, più ogni legno risale indietro. Una modifica ricomincia il calendario.",
+        "overlap": "Anni in comune",
+        "overlap_hint": "Tanti anni ogni legno condivide in realtà con il precedente. Meno sono, più facilmente inganna il caso.",
+        "share": "Quota del tempo atmosferico",
+        "share_hint": "Quanto degli alti e bassi degli anelli è comune a tutti gli alberi. Il resto è la sorte di ogni albero.",
+        "calendar_years": "Calendario finora, anni",
+        "t": "t in questo posto",
+        "r": "Concordanza r",
+        "chance_one": "Altrettanto bene in un posto sbagliato",
+        "chance_any": "Altrettanto bene in uno qualsiasi",
+        "status": {
+          "lies": "Legno {{wood}}, ultimo anello {{year}}: {{compared}} anni confrontati, t = {{t}}.",
+          "best": "In nessun posto combacia meglio.",
+          "weak": "In nessun posto combacia meglio, ma t è sotto 3,5: non ci si può fidare.",
+          "chance": "È 3,5 o più, eppure in un altro posto combacia meglio.",
+          "none": "È sotto 3,5, e in un altro posto combacia meglio.",
+          "done": "Tutti e cinque i legni sono al loro posto. Secondo il Suo calendario l’anello più antico del legno 5 è cresciuto nel {{year}}.",
+          "right": "È giusto, e anche gli altri legni sono al posto giusto.",
+          "wrong": "Legni nel posto sbagliato: {{wrong}} su {{of}}. In realtà questo anello è cresciuto nel {{truth}}."
+        }
+      },
+      "model": {
+        "intro": "Un albero giovane fa anelli larghi, uno vecchio anelli stretti. Questo andamento lento non dice nulla del tempo che ha fatto. Perciò non conta la larghezza in sé, ma se un anello è più largo o più stretto dei suoi vicini.",
+        "index": "Ogni larghezza è divisa per la media dei cinque anelli di cui occupa il centro, e si prende il logaritmo della percentuale. Così lo descrissero M. G. L. Baillie e J. R. Pilcher a Belfast nel 1973. I due anelli a ogni estremità si perdono.",
+        "slide": "Poi il legno viene spostato anno per anno lungo il calendario. In ogni posto il numero r dice quanto bene le due serie salgono e scendono insieme: 1 vuol dire esattamente uguali, 0 nessun legame.",
+        "t": "Lo stesso r pesa di più se si confrontano più anni. È questo che ne fa t. Da t = 3,5 in su il programma del 1973 segnalava un posto.",
+        "example": "Con i legni dell’inizio, il legno 2 combacia meglio se il suo ultimo anello è cresciuto nel 1965: 56 anni confrontati, r = 0,61, t = 5,60. Accostato a filo dell’albero vivo arriva solo a t = 0,33.",
+        "many": "Chi cerca in molti posti trova più facilmente una concordanza dovuta al caso. p vale per un posto sbagliato, P perché accada da qualche parte tra M posti sbagliati.",
+        "chance": "In questo modello un singolo posto sbagliato con 56 anni raggiunge t = 3,5 nello 0,26 % dei casi, uno qualsiasi di 91 già nel 21 %. In 12 000 posti con 100 anni ciascuno, perfino t = 5 comparirebbe per caso con il 34 %, t = 6 con l’1,6 %.",
+        "forests": "Cento volte il computer ha fatto crescere altri alberi e ha messo ogni legno nel suo posto migliore. Con 60 anni in comune l’intera catena era giusta 76 volte, con 30 solo 12 volte, con 90 ogni volta.",
+        "real": "Nemmeno gli specialisti si fidano di un solo t. Il laboratorio di Oxford scrive che i valori sopra 3,5 sono considerati significativi, ma che false concordanze con 4 e 5 sono frequenti. Vuole perciò vedere più valori di 5, 6 o oltre da calendari indipendenti, e confronta le curve anche a occhio.",
+        "felled": "Così si data l’ultimo anello rimasto. Se all’esterno c’è la corteccia, è l’anno del taglio. Se manca l’alburno esterno, bisogna stimare: per vecchi legnami da costruzione in quercia del nord dell’Inghilterra lo stesso laboratorio calcola da 12 a 45 anelli di alburno (per il 95 % dei legni)."
+      },
+      "computed": {
+        "grown": "I cinque legni crescono da numeri casuali. Per ogni anno il computer estrae un tempo atmosferico che li tocca tutti, e per ogni anello qualcosa che vive solo quell’albero.",
+        "width": "La larghezza di un albero di quell’età, per una variazione casuale. ρ è la quota del tempo atmosferico. Nel posto giusto è all’incirca anche l’r di due singoli legni.",
+        "calendar": "Il calendario è la media di tutti i legni già fissati, anno per anno. Se uno è nel posto sbagliato, il calendario trasmette l’errore.",
+        "student": "Quanto spesso il caso raggiunge un t sta nelle tavole della distribuzione di Student. Ma il confronto con gli anelli vicini lega anni successivi; perciò nei posti sbagliati t qui si disperde 1,20 volte più che nella tavola, e la pagina ne tiene conto. Considera i posti indipendenti, il che è vero solo all’incirca.",
+        "left_out": "Tralasciati: tempo che dura più anni, alburno e corteccia, anelli mancanti e doppi, alberi di altre specie e regioni, danni da insetti. Un calendario vero, inoltre, poggia ogni anno su molti alberi, non su uno o due."
+      },
+      "sweet": {
+        "answer": "La trave non si conta, si accosta. Il suo disegno di anelli larghi e stretti combacia solo con il suo tempo. Di un albero vivo si conosce l’anno dell’ultimo anello. Una trave che condivide anni con lui risale più indietro, e la prossima ancora di più.",
+        "length": "Tanti anni coprono n legni di R anelli ciascuno, se ognuno condivide O anni con il precedente.",
+        "long": "Cinque legni come all’inizio danno 360 anni. Le querce e i pini dell’Università di Hohenheim danno un calendario di 12 460 anni che si aggancia al presente. Con i legni di questa pagina, 120 anelli e 60 anni in comune, sarebbe una catena di 207.",
+        "zurich": "La parte più antica del calendario europeo poggia anche su ritrovamenti di Zurigo: 253 ceppi di pino usciti dal suolo. Gli alberi vissero da 41 a 506 anni e crebbero alla fine dell’ultima glaciazione.",
+        "links": "Che cosa rivela lo stesso albero con il carbonio, perché molti tentativi portano successi dovuti al caso e come l’acqua sale nell’albero:"
+      },
+      "symbols": {
+        "x": "valore dell’anello i che si confronta",
+        "w": "larghezza dell’anello",
+        "m": "media dei cinque anelli attorno",
+        "k": "distanza dall’anello i, in anelli",
+        "t": "peso della concordanza",
+        "r": "concordanza, da −1 a 1",
+        "N": "numero di anni confrontati",
+        "P": "probabilità per un posto qualsiasi",
+        "p": "probabilità per un posto",
+        "M": "numero di posti",
+        "g": "larghezza propria dell’età dell’albero",
+        "z": "la variazione casuale",
+        "rho": "quota del tempo atmosferico, da 0 a 1",
+        "a": "tempo dell’anno, uguale per tutti gli alberi",
+        "b": "ciò che vive solo quest’albero",
+        "L": "lunghezza del calendario",
+        "R": "anelli per legno",
+        "n": "numero di legni",
+        "O": "anni in comune",
+        "years": "anni"
+      }
+    },
+    "checks": {
+      "cases": {
+        "treerings": {
+          "table": {
+            "title": "Una riga della tavola: 0,05 %",
+            "setting": "t = 3,390 con 100 gradi di libertà, cioè 102 anni confrontati. Si imposta l’inizio.",
+            "reads": "Wikipedia, tavola della distribuzione di Student: con 100 gradi di libertà t sta sotto 3,390 nel 99,95 % dei casi, quindi sopra nello 0,05 %.",
+            "why": "Verifica come la pagina ricava da t una probabilità. È ammesso lo 0,3 %, perché la tavola arrotonda t a tre decimali."
+          },
+          "hundred": {
+            "title": "Cento tentativi: 99,4 %",
+            "setting": "100 tentativi indipendenti, ognuno riesce per caso con il 5 %. Si imposta l’inizio.",
+            "reads": "Wikipedia: con 100 test indipendenti al 5 % ciascuno, la probabilità di almeno un falso successo è circa del 99,4 %.",
+            "why": "Verifica il passaggio da un posto a molti. È ammesso lo 0,05 %, perché la fonte arrotonda."
+          },
+          "slope": {
+            "title": "Lo stesso t per un’altra via: 5,60",
+            "setting": "I legni dell’inizio, il legno 2 nel suo posto giusto, 60 anni indietro.",
+            "reads": "Baillie e Pilcher: ogni larghezza diventa una percentuale della media di cinque anelli, di cui si prende il logaritmo; allora t = r · √(N − 2)/√(1 − r²).",
+            "why": "Verifica insieme la conversione delle larghezze, la corrispondenza degli anni e t. È ammesso 10⁻⁹.",
+            "step": "Per ogni anno comune si riporta il valore di un legno contro quello dell’altro e si traccia la retta migliore. La sua pendenza, divisa per il suo errore standard, è esattamente questo t."
+          },
+          "spread": {
+            "title": "I posti sbagliati si disperdono 1,20 volte di più",
+            "setting": "60 boschi senza tempo in comune, ogni posto del legno 2; se ne imposta uno.",
+            "reads": "Baillie e Pilcher: ogni larghezza è confrontata con la media dei cinque anelli di cui occupa il centro.",
+            "why": "Verifica quanto varia t nei posti sbagliati. È ammesso il 4 %: i boschi sono solo 60, e anche la distribuzione di Student è un po’ più larga di 1.",
+            "step": "Se a una serie casuale si toglie la media di cinque, gli anni a distanza 1, 2, 3 e 4 restano legati con −0,3, −0,35, 0,1 e 0,05. Confrontando due serie così, la dispersione cresce a √(1 + 2 · somma dei quadrati) = √1,45 = 1,204."
+          },
+          "right": {
+            "title": "Nel posto giusto: t = 5,4 in media contro 5,5",
+            "setting": "60 boschi con il 60 % di tempo in comune, il legno 2 nel suo posto giusto; si imposta quello dell’inizio.",
+            "reads": "Baillie e Pilcher: t = r · √(N − 2)/√(1 − r²), con N anni confrontati.",
+            "why": "Verifica se gli alberi hanno in comune quanto dice il cursore. È ammesso l’8 %: un singolo t varia di più di 1, e se ne fa la media di 60.",
+            "step": "Se il tempo fa il 60 % della variazione e il caso proprio il 40 %, due alberi vanno insieme con r = 0,6. Di 60 anni comuni ne restano 56 da confrontare: 0,6 · √54/0,8 = 5,51."
+          },
+          "oldest": {
+            "title": "L’anello più antico: 1666",
+            "setting": "I legni dell’inizio, ognuno messo nel suo posto migliore.",
+            "reads": "Wikipedia: se combaciano i disegni di alberi successivi che si sovrappongono, se ne possono costruire lunghi calendari.",
+            "why": "Verifica tutta la catena: se la ricerca mettesse anche solo l’ultimo legno un anno fuori posto, ne uscirebbe un altro anno.",
+            "step": "Ogni legno ha 120 anelli e ne condivide 60 con il precedente, quindi risale 60 anni più indietro. L’ultimo anello del quinto è cresciuto 4 · 60 = 240 anni prima del 2025, il primo 119 anni prima ancora: 1666."
+          }
+        }
+      },
+      "symbols": {
+        "treerings_t": "peso della concordanza",
+        "treerings_N": "numero di anni confrontati",
+        "treerings_p": "probabilità per un posto",
+        "treerings_P": "probabilità di almeno un successo",
+        "treerings_b": "pendenza della retta migliore",
+        "treerings_sb": "errore standard della pendenza",
+        "treerings_e": "distanza del punto i dalla retta",
+        "treerings_x": "valore di uno dei legni nell’anno i",
+        "treerings_xmean": "media di questi valori",
+        "treerings_sigma": "dispersione di t nei posti sbagliati",
+        "treerings_rho": "quota del tempo atmosferico",
+        "treerings_J": "anno dell’anello più antico",
+        "treerings_R": "anelli per legno",
+        "treerings_O": "anni in comune"
+      }
+    }
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "password": {
+      "at": {
+        "blocks": "Three passwords lie one above the other, cut into their pieces: words drawn by lot, characters drawn by lot, and what many people choose of their own accord. The wider a block, the more work it makes for someone who has to guess.",
+        "thief": "Add a word or a character, and read on the right how long the thief needs. You can also set how fast the thief guesses.",
+        "private": "This page asks for no password and sends nothing. Those shown, too, are only fixed examples."
+      },
+      "view": "Three passwords as rows of blocks, below them how far a thief gets in a second, a day and a year",
+      "rows": {
+        "words": "Words drawn by lot",
+        "characters": "Characters drawn by lot",
+        "habit": "The usual habit"
+      },
+      "examples": {
+        "words": "comb fog cup bird letter lamp boat zebra",
+        "habit": "Summer"
+      },
+      "marks": {
+        "million": "1 million years",
+        "universe": "Age of the universe"
+      },
+      "time": {
+        "under": "less than 1 second",
+        "millions": "{{number}} million years",
+        "billions": "{{number}} billion years",
+        "years": "{{number}} years"
+      },
+      "status": {
+        "times": "On average the words take {{words}}, the characters {{characters}}.",
+        "words": "The words make {{ratio}} times as much work.",
+        "characters": "The characters make {{ratio}} times as much work.",
+        "even": "Both make practically the same amount of work."
+      },
+      "play": {
+        "title": "Let the thief guess",
+        "hint": "First take a word away, then add one. After that, switch to the slow method bcrypt.",
+        "more": "One word more",
+        "caption": "Each block is one piece of the password. The narrow strip in the habit stands for a capital or a small letter at the start. Dashed: how far the thief gets on average in that time.",
+        "words": "Number of words",
+        "words_hint": "Each word is drawn from a list of 7776, for instance with five dice.",
+        "length": "Number of characters",
+        "kind": "Characters drawn from",
+        "digits": "Digits in the habit",
+        "digits_hint": "The habit: a word, a capital or a small letter at its start, then digits, and a special sign at the end.",
+        "rate": "Guesses per second",
+        "rate_hint": "How fast the thief tries passwords against a stolen list. The buttons set values measured on one graphics card of 2022, for bcrypt with 32 rounds.",
+        "method": "One graphics card against"
+      },
+      "kinds": {
+        "digits": "digits (10)",
+        "lower": "small letters (26)",
+        "lower_digits": "small letters and digits (36)",
+        "letters_digits": "letters and digits (62)",
+        "all": "all characters of an English keyboard (94)"
+      },
+      "methods": {
+        "bcrypt": "bcrypt",
+        "sha256": "SHA-256",
+        "md5": "MD5"
+      },
+      "tiles": {
+        "words": "Words",
+        "characters": "Characters",
+        "habit": "Habit"
+      },
+      "pieces": {
+        "view": "Six bars: by what one more piece multiplies the thief’s work",
+        "capital": "Capital or small at the start",
+        "digit": "A digit",
+        "letter": "A small letter",
+        "sign": "A special sign",
+        "character": "Any of the 94 characters",
+        "word": "A word from the list",
+        "caption": "By what a piece drawn by lot multiplies the work. Equal lengths of bar mean equal multiplications."
+      },
+      "model": {
+        "intro": "A thief who has to guess tries all the possibilities. We assume that the recipe is known: the thief knows that there are five words, and has the list. Only the draw is unknown. Then all that counts is how many passwords the recipe can give.",
+        "count": "Each piece is drawn from equally many possibilities, so each piece multiplies. Eight characters out of 94 give 6 quadrillion passwords, five words out of 7776 give 28 quintillion.",
+        "bits": "Such numbers are unwieldy. So one counts how often the work doubles, and calls that bits. A word brings 12.9 bits, a character out of 94 brings 6.6. That is how wide the blocks are drawn.",
+        "time_intro": "How long this takes depends on the thief, who has a stolen list with the fingerprints of the passwords instead of the passwords, and compares every guess with it.",
+        "time": "On average the right one comes after half of all possibilities. With the method SHA-256 and one graphics card that is 1.6 days for eight characters out of 94 and 20 years for five words.",
+        "habit_intro": "And if you think up the password yourself? Many people take a word, perhaps give it a capital, and add a digit and a special sign. The thief knows this habit too.",
+        "habit": "One word of 7776, capital or small, the digits and one of 32 special signs: with one digit, 5 million possibilities or 22.2 bits. It looks as long as eight characters drawn by lot, and in this model, against SHA-256, it is guessed in less than a second."
+      },
+      "computed": {
+        "intro": "Nothing is simulated here, only counted and divided. The times hold on average; the thief may also be lucky sooner.",
+        "rates": "The three speeds were measured in 2022 by the security specialist Sam Croley on an RTX 4090 graphics card: 164 billion guesses per second against MD5, 22 billion against SHA-256, but only 184,000 against bcrypt. That method is slow on purpose: it works in many rounds, was measured with 32, and with more it takes longer accordingly. With 32 rounds the same eight characters would hold for 525 years instead of 1.6 days. With more or newer cards it goes faster accordingly.",
+        "hashing": "What such a fingerprint is can be seen in:",
+        "people": "That every word in the habit is equally likely is our assumption, and it flatters the habit. Real people have favourites, and the thief starts with those. In 2012 Joseph Bonneau analysed almost 70 million real passwords without seeing them. Against such a thief he estimates them at only about 20 bits.",
+        "login": "Someone who guesses at the login page itself does not get that far. The American standards institute NIST allows at most 100 failed attempts in a row there. The habit with one digit would be hit that way in one case out of 50,000, if every word really were equally likely.",
+        "left_out": "Left out is everything against which length does not help: if you type your password into a fake page, even eight words are no use. The same holds if you use it in two places and one of them loses it in readable form. NIST also writes that rules such as “at least one digit and one special sign” bring less than was once thought."
+      },
+      "sweet": {
+        "answer": "A password is not strong because it looks complicated. It is strong if it was drawn by lot from very many equally likely ones. Then the thief may know the recipe and even the word list.",
+        "pieces": "Each piece drawn by lot multiplies the work. A special sign at the end makes it 32 times as large, a word 7776 times.",
+        "longer": "That is why length beats variety: twelve small letters drawn by lot make 16 times as much work as eight out of all 94 characters. And two words are worth exactly as much as five characters out of small letters and digits. Four words are not quite enough against eight characters out of 94; five make 4664 times as much work.",
+        "lot": "This holds only if the draw really decides. A line from a song has five words too, but there are far fewer songs than draws.",
+        "entropy": "How one measures how much there is in a message is shown by:",
+        "lock": "And what it is like to try a lock all the way through:"
+      },
+      "symbols": {
+        "Z": "the number of passwords the recipe can give",
+        "N": "from how many possibilities a piece is drawn: 94 characters or 7776 words",
+        "L": "the number of pieces",
+        "H": "the strength: how often the work doubles",
+        "t": "how long the thief takes on average",
+        "v": "the guesses per second",
+        "d": "the number of digits in the habit"
+      }
+    },
+    "checks": {
+      "cases": {
+        "password": {
+          "letters": {
+            "title": "Ten small letters: 47.0 bits",
+            "setting": "Ten characters drawn from 26 small letters.",
+            "reads": "The strength of the characters drawn.",
+            "why": "Checks whether the bits this page reckons in are right. The source gives one decimal."
+          },
+          "five_words": {
+            "title": "Five words: 64.6 bits",
+            "setting": "Five words drawn from 7776.",
+            "reads": "The strength of the words drawn.",
+            "why": "Checks the value that the inventor of the dice method Diceware gives himself."
+          },
+          "alphanumeric": {
+            "title": "Eight letters and digits: 252 days",
+            "setting": "Eight characters out of 62, ten million guesses per second.",
+            "reads": "How long it takes to try them all: twice the average time.",
+            "why": "Checks the way from the possibilities to the time against a calculation from 2012. It gives whole days."
+          },
+          "habit": {
+            "title": "The usual habit: about 20 bits",
+            "setting": "The habit with one digit.",
+            "reads": "The strength of the habit.",
+            "why": "Compares our assumed habit with an estimate from almost 70 million real passwords. It comes to 22.2 bits, so it is rather too favourable."
+          },
+          "four_words": {
+            "title": "Four words against eight characters: 0.6",
+            "setting": "Four words out of 7776, eight characters out of 94.",
+            "reads": "How much work the words make, measured against the characters.",
+            "why": "Checks why the title says five words and not four. The source calls the two about the same; the calculation gives the characters a small lead.",
+            "step": "7776 is 6⁵, so four words are 6²⁰ or 3.66 quadrillion. Eight characters are 94⁸ or 6.10 quadrillion. Divided, that is 0.60."
+          },
+          "six_words": {
+            "title": "Six words against SHA-256: 159,000 years",
+            "setting": "Six words, one graphics card of 2022.",
+            "reads": "How long the thief takes on average.",
+            "why": "Checks the average time with the measured speed that is set at the start of the page.",
+            "step": "7776⁶ is 2.21·10²³ passwords. Half of them divided by 21.98 billion per second is 5.03·10¹² seconds, and a year has 31.6 million seconds."
+          }
+        }
+      },
+      "symbols": {
+        "password_H": "the strength: how often the work doubles",
+        "password_T": "the time for all possibilities",
+        "password_Z": "the number of passwords the recipe can give",
+        "password_q": "how much work the words make, measured against the characters",
+        "password_t": "how long the thief takes on average"
+      }
+    }
+  }
+}

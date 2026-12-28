@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "pegboard": {
+      "at": {
+        "board": "Egy táblán 9-szer 9 szög áll négyzetrácsban. Néhányuk köré gumiszalag feszül. Mekkora területet zár körül? A mérték a négy szomszédos szög közötti négyzet.",
+        "you": "Itt Ön szögről szögre húzza a szalagot, és számol: hány szög van belül, hány a szalagnál? Ezután kis háromszögekre vághatja a területet, vagy minden szögnek odaadhatja a maga körcikkét. Mindkét kép megmutatja, miért elég számolni."
+      },
+      "views": {
+        "nails": "Szöges tábla: gumiszalag néhány szög körül, a belső szögek kitöltve, a szalagnál lévők gyűrűként",
+        "halves": "Szöges tábla: a gumiszalagon belüli terület háromszögekre vágva, szögek csak a csúcsaikon vannak",
+        "turns": "Szöges tábla: minden belső szög körül egész korong, a szalagnál lévő szögeknél csak az a cikk, amely a területbe esik"
+      },
+      "play": {
+        "title": "A szalag kifeszítése",
+        "hint": "Húzzon egy számozott sarkot egy másik szögre, vagy húzzon ki új sarkot a szalag közepéből; egy szalagnak legfeljebb 20 sarka lehet. Az a sarok, amelyet egyenesre húz, elengedéskor eltűnik.",
+        "shapes": "Kezdés ezzel az alakkal",
+        "shape": {
+          "fish": "Hal",
+          "star": "Csillag",
+          "splinter": "Szilánk",
+          "frame": "Keret",
+          "round": "Kerek alak"
+        },
+        "look": "A területbe rajzolva",
+        "looks": {
+          "nails": "Szögek",
+          "halves": "Háromszögek",
+          "turns": "Körcikkek"
+        },
+        "corner": "Sarok száma",
+        "corner_hint": "Ezt a sarkot az alatta lévő két csúszkával mozgathatja. A szalag nem érhet önmagához, és a lyuknak a külső szalagon belül kell maradnia: ahol ez nem teljesülne, ott a sarok a helyén marad.",
+        "column": "Az oszlopa, balról",
+        "row": "A sora, alulról",
+        "again": "Alak sorsolása",
+        "caption": {
+          "nails": "Kitöltve: a belső szögek. Gyűrűk: a szalagnál lévő szögek, azok is, amelyek mellett csak elhalad. Számozott körök: a sarkai, ezek is a szalagnál lévőkhöz számítanak.",
+          "halves": "Minden háromszögnek csak a csúcsain van szög, belül és az oldalain nincs. Bármennyire különbözőnek látszanak, mindegyik fél négyzetnyi.",
+          "turns": "Az egész korong egész négyzetet ér, a fél korong fél négyzetet. Az összes cikk együtt adja a területet."
+        },
+        "circle": "Szaggatottan: a 4 sugarú kör. 50,3 négyzetet zár körül, a benne lévő összes szög köré feszített szalag csak 42-t.",
+        "status": {
+          "nails": "Belül {{inside}}, a szalagnál {{band}}: {{inside}} + {{half}} − 1 = {{area}} négyzet.",
+          "hole": "Belül {{inside}}, a két szalagnál {{band}}: {{inside}} + {{half}} − 1 + 1 = {{area}} négyzet. A lyuk visszaadja az egyet.",
+          "halves": "A kis háromszögek száma: {{triangles}}. Mindegyik fél négyzetnyi, ez együtt {{area}}.",
+          "turns": "Egész korongok: {{inside}}. A szalagnál lévő {{band}} szög cikkeivel együtt ez {{area}} korong, annyi, ahány négyzet."
+        },
+        "tiles": {
+          "inside": "Szögek belül",
+          "on_band": "Szögek a szalagnál",
+          "counted": "Terület, számlálva",
+          "measured": "Terület, a sarkokból számítva"
+        }
+      },
+      "model": {
+        "intro": "A szalag itt sokszög, amelynek sarkai szögeken ülnek, és amely sehol sem ér önmagához. Több nem kell, az alakja szabad. A mérték a négy szög közötti négyzet.",
+        "rule": "A szabály: számolja meg a belső szögeket, adja hozzá a szalagnál lévők felét, és vonjon le 1-et.",
+        "fish": "A kezdeti halnál 23 szög van belül és 14 a szalagnál. Ez 23 + 7 − 1 = 29 négyzet.",
+        "cut": "Hogy ez miért igaz, azt a feldarabolás mutatja. Egyenes vonalakkal kötjük össze a szögeket úgy, hogy ne keresztezzék egymást, amíg több már nem fér el. Olyan háromszögek maradnak, amelyeknek csak a csúcsain van szög.",
+        "half": "E háromszögek mindegyike pontosan fél négyzetnyi. A terület tehát fele a háromszögek számának.",
+        "why": "Ez a szilánkra is igaz, amely 10,6 szögtávolság hosszú. Ha egy ilyen háromszöget összeillesztünk a 180°-kal elforgatott másával, paralelogrammát kapunk. Ezzel az egész rács hézag nélkül kirakható, és minden szögre egy jut. De minden szögre egy négyzet is jut: a paralelogramma és a négyzet egyforma nagy, a háromszög ennek a fele.",
+        "link_voronoi": "Más módot arra, hogy minden pont megkapja a maga földdarabját, itt talál:",
+        "hole": "Lyukkal a szabály megváltozik. A lyuk egy második szalag az elsőn belül, és a két szalagnál lévő szögek együtt számítanak a peremhez.",
+        "holes": "Minden lyuk egyet hozzáad. Egy lyuknál tehát a két egyes kiejti egymást.",
+        "frame": "A keretnél 12 szög van a területen és 32 a két szalagnál: 12 + 16 − 1 + 1 = 28. Próbaképpen: a nagy négyzet 36, a lyuk 8.",
+        "pick": "Georg Pick 1899-ben írta le a szabályt. A szöges, gumiszalagos táblákat, a geotáblákat Caleb Gattegno vezette be az oktatásba az 1950-es években."
+      },
+      "computed": {
+        "count": "Az oldal végigmegy mind a 81 szögen: a szalagnál van? Ha nem, belül van? Ehhez megszámolja, hányszor keresztezi a szalagot a szögtől jobbra húzott vonal. Ha a szám páratlan, a szög belül van.",
+        "shoelace": "Ellenőrzésül másodszor is kiszámítja a területet, egyetlen szög megszámolása nélkül, csak a sarkok oszlopából és sorából. Ez a képlet olyan sarkokra is érvényes, amelyek nem szögön ülnek. Ha van lyuk, annak a területét le kell vonni.",
+        "both": "A két út mindig ugyanahhoz a számhoz vezet. Ezt mutatja a tábla melletti utolsó két érték, bármit tesz is Ön a szalaggal.",
+        "lines": "A háromszögekhez az oldal először a legrövidebb vonalakat veszi. Más sorrendben a feldarabolás másképp nézne ki, de ugyanannyi háromszög lenne.",
+        "band": "A szalag itt a szögek közepén átmenő vonal. A valódi vastag, és vastag szögek külső oldalán fut, ezért valamivel többet zár körül. És a szabályhoz szögön ülő sarkok kellenek: körnél a számlálás csak becslést ad. Az egy szög köré rajzolt 4 sugarú körben 49 szög áll, a peremén lévőkkel együtt; a területe 50,3.",
+        "solid": "A térbeli testekre nincs ilyen szabály. John Reeve ezt 1957-ben olyan négylapú testekkel mutatta meg, amelyeknek csak a négy csúcsa rácspont, és mégis tetszőlegesen nagyra nőnek.",
+        "link_needle": "Hogy számlálással még a π számhoz is közelebb jutunk, azt itt látja:"
+      },
+      "sweet": {
+        "turn": "Mennyit ér egy szög? Képzelje el, hogy rajta áll, és egyszer körbefordul. Belül mindenütt területet lát maga körül, ez egy egész fordulat. A szalag egyenes oldalán ez fél fordulat, egy saroknál pedig annak a saroknak a nyílásszöge.",
+        "sum": "Ha az összes látószöget összeadjuk, és elosztjuk 360°-kal, a területet kapjuk.",
+        "triangle": "Az ok a kis háromszögekben van: egy háromszög három belső szöge együtt 180°, vagyis fél fordulat, a háromszög pedig fél négyzetnyi. A fél fordulat és a fél négyzet minden háromszögben összetartozik, tehát az egész területen is.",
+        "band": "Most már az is világos, honnan jön az 1. Ha a szalagnál minden szög fél fordulatot érne, a számuk fele jönne ki. A szalagnak azonban egyszer teljesen körbe kell érnie, és ehhez a sarkainál együtt éppen egy egész fordulat hiányzik.",
+        "hole": "Egy lyuk körül fordítva van: a sarkai fél fordulatnál több területet látnak, együtt éppen egy egész fordulattal többet. Ezért ad hozzá minden lyuk egyet.",
+        "caption": "A hal a körcikkekkel: 23 egész korong, és a szalagnál lévő 14 szögnél együtt hat."
+      },
+      "symbols": {
+        "A": "terület, a négy szög közötti négyzetekben",
+        "i": "a belső szögek száma",
+        "b": "a szalagnál lévő szögek száma, lyuk esetén mindkét szalagnál",
+        "T": "a kis háromszögek száma",
+        "h": "a lyukak száma",
+        "xk": "a k-adik sarok oszlopa és sora; az utolsó után újra az első jön",
+        "p": "egy szög belül vagy a szalagnál",
+        "alpha": "az a látószög, amely alatt a p szög a területet látja"
+      }
+    },
+    "checks": {
+      "cases": {
+        "pegboard": {
+          "fish": {
+            "title": "A hal: 29 négyzet",
+            "setting": "Hal, a szögek megrajzolva.",
+            "reads": "A terület: 23 szög belül, 14 a szalagnál.",
+            "why": "A szabályt a sarkokból számított területtel veti össze, amely nem számol szögeket."
+          },
+          "splinter": {
+            "title": "A szilánk: fél négyzet",
+            "setting": "Szilánk, a háromszögek megrajzolva.",
+            "reads": "Egy olyan háromszög területe, amelynek csak a csúcsain van szög.",
+            "why": "Azt ellenőrzi, hogy az ilyen háromszög akkor is fél négyzetnyi, ha hosszú és vékony."
+          },
+          "star": {
+            "title": "A csillag: 32 háromszög",
+            "setting": "Csillag, a háromszögek megrajzolva.",
+            "reads": "A kis háromszögek száma 16 négyzetnyi területnél: a középső négyzet 4, a négy ág mindegyike 3.",
+            "why": "A feldarabolást ellenőrzi: egyetlen háromszög sem hiányzik, és egyik sincs meg kétszer."
+          },
+          "frame": {
+            "title": "A keret: 28 négyzet a lyuk ellenére",
+            "setting": "Keret, a szögek megrajzolva.",
+            "reads": "A két szalag közötti terület: 12 szög belül, 32 a szalagoknál, egy lyuk.",
+            "why": "A lyukas szabályt a két szalag sarkaiból számított területtel veti össze."
+          },
+          "round": {
+            "title": "A kerek alak: 42 korong",
+            "setting": "Kerek alak, a körcikkek megrajzolva.",
+            "reads": "Az összes körcikk együtt: 37 egész korong és a tizenkét sarok nyílásszöge.",
+            "why": "A megrajzolt nyílásszögeket ellenőrzi: együtt a területet kell adniuk.",
+            "step": "Egy n sarkú sokszög belső szögei együtt (n − 2) · 180°. Ez (n − 2)/2 fordulat, tizenkét saroknál öt. 37 + 5 = 42."
+          },
+          "hole": {
+            "title": "A keret körcikkekben: 28 korong",
+            "setting": "Keret, a körcikkek megrajzolva.",
+            "reads": "Az összes körcikk együtt: 12 egész korong, 24 szög a külső szalagnál és 8 a lyuknál.",
+            "why": "Azt ellenőrzi, hogy a lyuk éppen annyit ad hozzá, amennyi a külső szalagnál hiányzik.",
+            "step": "A külső szalagnál a látószögek 24/2 − 1 = 11 fordulatot adnak. A lyuknál a szalag másik oldala számít: 8/2 − 1 helyett 8 − (8/2 − 1) = 8/2 + 1 = 5. Együtt 12 + 11 + 5 = 28."
+          }
+        }
+      },
+      "symbols": {
+        "pegboard_A": "terület, a négy szög közötti négyzetekben",
+        "pegboard_i": "a belső szögek száma",
+        "pegboard_b": "a szalagnál lévő szögek száma, lyuk esetén mindkét szalagnál",
+        "pegboard_h": "a lyukak száma",
+        "pegboard_T": "a kis háromszögek száma",
+        "pegboard_n": "a sarkok száma; a szalag minden szögénél van egy",
+        "pegboard_b1": "a külső szalagnál lévő szögek száma",
+        "pegboard_b2": "a lyuk peremén lévő szögek száma"
+      }
+    }
+  }
+}

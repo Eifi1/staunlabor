@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "paperplane": {
+      "at": {
+        "strip": "Une bande de papier à copier, de 5 cm de profondeur et 15 cm de large, lancée à plat : elle fait la culbute et tombe en tournoyant.",
+        "clip": "Un petit trombone sur le bord avant fait du même papier un avion. Trop léger, l’avion se cabre ou passe sur le dos ; trop lourd, il pique.",
+        "picture": "En haut, vous voyez le lancer de côté, la bande très agrandie. En dessous, la bande est immobile, et vous voyez où l’air la soulève à cet instant et où se trouve son centre de masse."
+      },
+      "view_scene": "Le lancer vu de côté : la personne qui lance, la trajectoire et la bande de papier en vol",
+      "view_wing": "La bande de papier vue de côté, avec le point où agit la portance, le centre de masse et la direction du vent relatif",
+      "view_trick": "Le point où agit la portance selon l’angle d’attaque, et le centre de masse pour trois poids",
+      "wing": {
+        "wind": "vent relatif",
+        "lift": "portance",
+        "mass": "centre de masse",
+        "caption": "La bande maintenue immobile, son bord avant à droite. La flèche montre où et de quel côté l’air pousse, pas avec quelle force. S’il pousse vers le haut en avant du centre de masse, il lève le nez ; en arrière, il l’abaisse. À droite, l’angle d’attaque : d’où vient l’air, mesuré depuis la bande."
+      },
+      "trick": {
+        "axis_place": "distance au bord avant, % de la profondeur de l’aile",
+        "axis_wind": "angle d’attaque",
+        "without": "sans trombone",
+        "lift": "ici agit la portance",
+        "caption": "La courbe montre où agit la portance, les lignes horizontales où se trouve le centre de masse : sans trombone, avec 0,5 g et avec 1,0 g. Au point, les deux se rejoignent, et là l’avion plane. En pointillé, l’angle autour duquel l’écoulement décroche."
+      },
+      "play": {
+        "title": "Lancer et regarder",
+        "hint": "Réglez le trombone et lancez. Les deux derniers vols restent dans l’image, en tirets, pour comparer.",
+        "throw": "Lancer",
+        "caption": "Vue de côté, la trajectoire à l’échelle, la bande très agrandie. Elle est lâchée à 2 m du sol. Le point sur le bord avant est le trombone.",
+        "throws": {
+          "bare": "Sans trombone",
+          "right": "Avec 0,5 g",
+          "heavy": "Avec 1 g",
+          "loop": "0,5 g, lancé fort"
+        },
+        "clip_g": "Trombone au nez",
+        "clip_g_hint": "La bande seule pèse 0,59 g.",
+        "speed_m_s": "Vitesse du lancer",
+        "speed_m_s_hint": "2 m/s, c’est un lancer doux.",
+        "launch_deg": "Direction du lancer",
+        "launch_deg_hint": "0° : à l’horizontale ; au-dessus : vers le haut.",
+        "mass": "Centre de masse derrière le bord avant",
+        "wind": "Angle d’attaque à l’équilibre",
+        "ratio": "Finesse à l’équilibre",
+        "steady": "Vitesse à l’équilibre",
+        "status": {
+          "ready": "Prêt à lancer. Le centre de masse est à {{mass}} % de la profondeur de l’aile derrière le bord avant.",
+          "ahead": "Angle d’attaque {{angle}}° : la portance agit en avant du centre de masse, à {{share}} % de la profondeur de l’aile.",
+          "back": "Angle d’attaque {{angle}}° : la portance agit en arrière du centre de masse, à {{share}} % de la profondeur de l’aile.",
+          "level": "Angle d’attaque {{angle}}° : la portance agit juste au centre de masse.",
+          "tumble": "Il fait la culbute, tours complets : {{turns}}.",
+          "over": "Il passe sur le dos.",
+          "dive": "Il pique et touche vite le sol.",
+          "stall": "Il se cabre : à un angle d’attaque allant jusqu’à {{angle}}°, l’écoulement décroche.",
+          "glide": "Il plane sans que l’écoulement décroche.",
+          "before": "Posé après {{time}} s, {{reach}} m plus loin devant.",
+          "behind": "Posé après {{time}} s, {{reach}} m plus loin derrière."
+        }
+      },
+      "model": {
+        "intro": "L’avion est ici une bande de papier plate et rigide, avec un poids sur le bord avant. C’est ainsi que H. Li, T. Goodwill, Z. J. Wang et L. Ristroph l’ont fait voler et calculé en 2022. Deux points décident : le centre de masse, autour duquel il tourne, et le point où l’air agit dans l’ensemble, appelé ici « portance » pour faire court.",
+        "mass": "Où se trouve le centre de masse : la feuille seule l’a en son milieu. Le trombone est une demi-profondeur d’aile plus en avant et le tire vers lui. r se compte depuis le milieu, en profondeurs d’aile.",
+        "lift": "Où agit la portance, aux petits angles d’attaque, toujours depuis le milieu : plus l’angle est petit, plus c’est en avant. Les nombres sont ajustés à des couples mesurés.",
+        "balance": "À l’équilibre, les deux points se confondent et rien ne fait tourner l’avion. Cela fixe l’angle, et l’angle fixe la finesse : tant de mètres vers l’avant pour chaque mètre de hauteur.",
+        "numbers": "Avec 0,5 g, le centre de masse est à 27 % de la profondeur de l’aile derrière le bord avant. La portance l’y rejoint à 7,8° ; l’avion avance de 3,8 m pour chaque mètre de hauteur, à 1,8 m/s. Lancé doucement et à l’horizontale, il se pose dans le modèle après 4,3 s et 7,7 m. À partir de 0,88 g, le centre de masse est si loin en avant que la portance ne le rattrape à aucun angle : il ne reste que la chute verticale.",
+        "modes": "Dans l’expérience, la bande sans poids faisait la culbute. Avec le centre de masse à 36 % du bord avant, elle volait de façon agitée, par bonds ; à 26 %, elle planait ; à 19 %, elle piquait. Dans le modèle aussi, elle fait la culbute sans trombone, plane à 26 % et pique à 19 %. Mais à 36 %, elle se retrouve ici sur le dos ou fait la culbute, au lieu de continuer par bonds. Il y a aussi un équilibre sans trombone, en tombant à plat à 90°, mais la bande ne le garde pas.",
+        "waves": "Qui lance un peu plus fort que la vitesse de plané voit des vagues : l’avion rapide monte, ralentit, descend et redevient rapide. Lancé à 3 m/s, l’avion avec 0,5 g bascule sur le dos dans le modèle et revient ainsi en arrière ; il atterrit 5,6 m derrière la main. C’est possible parce qu’une plaque plane vole aussi bien sur le dos ; un avion plié n’est pas pareil dessus et dessous. À 5 m/s, il fait d’abord un looping entier.",
+        "wave": "Ce que dure une vague si l’angle d’attaque ne change pas, si la vague est petite et si rien ne freine : la portance croît avec le carré de la vitesse et ramène l’avion sur sa trajectoire. Pour l’avion avec 0,5 g, cela donne 0,8 s ; le calcul complet, où l’angle oscille aussi, donne 0,7 s."
+      },
+      "computed": {
+        "steps": "La page calcule le vol par pas de 2 ms selon Runge et Kutta : lieu, inclinaison et leur changement, à partir du poids, de la portance, de la traînée et de l’air que la bande entraîne.",
+        "turning": "Ce qui fait tourner l’avion : la force de l’air en travers de la bande fois sa distance au centre de masse, moins ce que l’air freine la rotation.",
+        "fitted": "La portance, la traînée et leur point d’action sont des courbes que les chercheurs ont ajustées à des mesures dans un canal hydraulique ; seul le frottement sans incidence, de coefficient 0,1, vient d’expériences plus anciennes. Autour de 14°, elles passent de l’écoulement attaché à l’écoulement décroché.",
+        "kinds": "Les mots sous les curseurs suivent des limites fixes : culbute dès un tour complet, sur le dos dès 150°, piqué si le sol est touché en moins de 1,3 s, cabré si l’angle d’attaque dépasse 14°, sinon plané. Sans trombone, le lieu d’arrivée tient à des riens du lancer ; une vraie bande tombe chaque fois ailleurs.",
+        "left_out": "Est laissé de côté tout ce qui est latéral, roulis et virages, et aussi la flexion du papier, les bouts de l’aile, le pli et le corps d’un avion plié, et la traînée du trombone. Il compte comme un point sur le bord avant ; un vrai s’étend vers l’arrière et doit donc être plus lourd. Robert Stengel juge à peine possible de lancer bien au-delà de 5 m/s sans que le papier se déforme."
+      },
+      "sweet": {
+        "answer": "En plané, l’air n’agit pas au milieu de l’aile, mais à un quart environ derrière le bord avant. Si le centre de masse est plus en arrière, l’air lève le nez jusqu’à ce que l’écoulement décroche. Le nez lourd ramène le centre de masse en avant, là où l’air porte.",
+        "moves": "Le vol est stable parce que la portance se déplace. Si une secousse lève le nez, l’angle grandit et la portance glisse vers l’arrière : elle rabaisse le nez. Si le nez descend, elle glisse vers l’avant et le lève. C’est pourquoi cet avion n’a pas besoin d’empennage.",
+        "folded": "Un avion plié se passe souvent de trombone : il y a plus de couches de papier à l’avant. Les graines de la liane Alsomitra macrocarpa planent aussi de cette façon, le centre de masse près du quart, de 3 à 4 m en avant pour chaque mètre de hauteur.",
+        "wing": "Pourquoi l’air soulève une aile, c’est ce que montre :"
+      },
+      "symbols": {
+        "r": "centre de masse, en profondeurs d’aile en avant du milieu",
+        "p": "point où agit la portance, en profondeurs d’aile en avant du milieu",
+        "clip": "masse du trombone",
+        "paper": "masse du papier, 0,59 g",
+        "alpha": "angle d’attaque, entre la bande et le vent relatif",
+        "G": "finesse",
+        "cA": "coefficient de portance",
+        "cW": "coefficient de traînée",
+        "T": "durée d’une vague",
+        "v": "vitesse à l’équilibre",
+        "g": "accélération de la pesanteur, 9,81 m/s²",
+        "I": "moment d’inertie, avec l’air entraîné",
+        "omega": "changement de la vitesse de rotation",
+        "F": "force de l’air en travers de la bande",
+        "chord": "profondeur de l’aile, 5,08 cm",
+        "MD": "couple de freinage de l’air"
+      }
+    },
+    "checks": {
+      "cases": {
+        "paperplane": {
+          "best": {
+            "title": "La meilleure finesse : 3,8",
+            "setting": "Trombone de 0,46 g, le meilleur poids dans le modèle.",
+            "reads": "Li et ses collègues : leurs plaques planaient le mieux avec le centre de masse à un quart environ derrière le bord avant, et les meilleures finesses se situaient entre 3 et 4.",
+            "why": "Vérifie la finesse du modèle contre le milieu des mesures, 3,5. L’écart admis est de 10 %, ce qui reste entre 3 et 4. On a mesuré avec des plaques dans l’eau ; à l’équilibre, la finesse du modèle ne dépend pas de ce dans quoi on plane."
+          },
+          "edge": {
+            "title": "À partir d’ici, seulement le piqué : 0,30 en avant du milieu",
+            "setting": "Trombone de 0,88 g ; le centre de masse est à 0,30 profondeur d’aile en avant du milieu.",
+            "reads": "Li et ses collègues : avec le pivot à environ 0,3 profondeur en avant du milieu, la position sans angle d’attaque devient stable. Un avion en papier à 0,24 planait, un autre à 0,31 piquait.",
+            "why": "Vérifie le point le plus avancé où agit la portance : 0,299. L’écart admis est de 1 %. La formule a été ajustée aux mêmes mesures ; le cas vérifie surtout qu’elle est bien reprise."
+          },
+          "quarter": {
+            "title": "Un trombone aussi lourd que le papier : un quart",
+            "setting": "Trombone de 0,59 g, autant que la bande.",
+            "reads": "Li et ses collègues : la bande pèse 0,59 g, le poids ajouté est sur le bord avant. Ce qui a son centre de masse près du quart plane le mieux.",
+            "why": "Vérifie le centre de masse contre le calcul à la main : 0,25. L’écart admis est de 10⁻⁹.",
+            "step": "Le centre de deux masses égales est à mi-chemin entre elles. L’une est au milieu de la bande, l’autre une demi-profondeur d’aile en avant : donc un quart en avant."
+          },
+          "dive": {
+            "title": "La vitesse du piqué : 5,8 m/s",
+            "setting": "Trombone de 1 g.",
+            "reads": "Li et ses collègues : sans angle d’attaque, il reste un coefficient de frottement de 0,1. La bande mesure 5,1 cm sur 15 cm et pèse 0,59 g.",
+            "why": "Vérifie la vitesse finale de la chute verticale. L’écart admis est de 0,6 % : dans le modèle, l’écoulement attaché passe en douceur à l’écoulement décroché, et même à 0° il manque un centième du frottement.",
+            "step": "À la vitesse finale, la traînée égale le poids : ½·ϱ·v²·A·0,1 = m·g. Avec 1,59 g, 1,2 kg/m³ et 5,08 cm sur 15,24 cm, cela fait 5,79 m/s. Depuis 2 m de haut, elle n’est pas atteinte."
+          },
+          "slope": {
+            "title": "La flèche de Stengel : 11° vers le bas",
+            "setting": "Finesse 5,2, celle d’une flèche pliée dans une feuille entière. C’est l’avion de la page qui est réglé.",
+            "reads": "Stengel : à un angle d’attaque de 9,3°, la finesse de la flèche en papier est la meilleure, 5,2. Elle descend alors en planant à 11° et 3,7 m/s.",
+            "why": "Vérifie le lien entre finesse et pente : 10,9°. L’écart admis est de 2 %, la source donne deux chiffres."
+          },
+          "wave": {
+            "title": "La flèche de Stengel : une vague en 1,7 s",
+            "setting": "Vitesse de plané 3,7 m/s, celle de la flèche pliée. C’est l’avion de la page qui est réglé.",
+            "reads": "Stengel : lancée avec un mauvais angle, la flèche oscille autour de sa trajectoire. Une oscillation dure 1,7 s, et la vague est presque un sinus.",
+            "why": "Vérifie la formule de la durée d’une vague, que cette page établit, contre le calcul pas à pas de Stengel : 1,68 s. L’écart admis est de 2 %."
+          }
+        }
+      },
+      "symbols": {
+        "paperplane_G": "finesse",
+        "paperplane_alpha": "angle d’attaque",
+        "paperplane_p": "point où agit la portance, en profondeurs d’aile en avant du milieu",
+        "paperplane_v": "vitesse",
+        "paperplane_g": "accélération de la pesanteur",
+        "paperplane_cA": "coefficient de portance",
+        "paperplane_cW": "coefficient de traînée",
+        "paperplane_r": "centre de masse, en profondeurs d’aile en avant du milieu",
+        "paperplane_mK": "masse du trombone",
+        "paperplane_mP": "masse du papier",
+        "paperplane_m": "masse du papier et du trombone",
+        "paperplane_rho": "masse volumique de l’air",
+        "paperplane_A": "surface de la bande",
+        "paperplane_c0": "coefficient de frottement sans angle d’attaque, 0,1",
+        "paperplane_gamma": "pente de la trajectoire",
+        "paperplane_T": "durée d’une vague"
+      }
+    }
+  }
+}

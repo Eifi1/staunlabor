@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "basaltcolumns": {
+      "at": {
+        "task": "Am Giant’s Causeway in Nordirland stehen rund 40 000 Basaltsäulen dicht an dicht, die meisten mit sechs Ecken. Niemand hat sie gemeisselt: Die Lava kühlte ab, zog sich zusammen und riss. Auf einem frischen Lavasee treffen die Risse aber meist rechtwinklig aufeinander, wie in trockenem Schlamm. Woher kommen dann die sechs Ecken?",
+        "page": "Hier sehen Sie von oben auf die Risse. Sie beginnen am Boden des Lavastroms und wachsen Schritt um Schritt nach oben ins heisse Gestein. Das Bild zeigt den Schnitt dort, wo ihre Spitzen gerade stehen; die Zahl in jedem Stück zählt seine Ecken. Darunter steht eine einzelne Säule, herausgezogen."
+      },
+      "view_ground": "Die Risse von oben: 48 Stücke, in jedem die Zahl seiner Ecken, die Stücke mit sechs Ecken eingefärbt",
+      "view_column": "Eine einzelne Säule vom Boden bis zu den Rissspitzen, daneben eine Höhenskala",
+      "view_chart": "Diagramm: die Ecken eines Stücks im Mittel, vom Boden bis nach oben, dazu gestrichelt die Nachbarn im Mittel",
+      "corners": "{{corners}} Ecken",
+      "play": {
+        "title": "Risse wachsen lassen",
+        "hint": "Lassen Sie die Risse steigen, oder ziehen Sie am Regler für die Schritte. Tippen Sie auf ein Stück, um seine Säule herauszuziehen.",
+        "again": "Neuer Boden",
+        "next_column": "Andere Säule",
+        "material": "Was reisst",
+        "materials": {
+          "lava": "Basaltlava",
+          "starch": "Stärkebrei"
+        },
+        "striae": "Rissschritte",
+        "striae_hint": "Die Risse wachsen ruckweise. Im Basalt hinterlässt jeder Schritt ein Band auf den Säulen.",
+        "width": "Säulenbreite",
+        "width_hint": "Der Durchmesser eines Kreises mit gleicher Fläche. In Wirklichkeit bestimmt das Tempo der Abkühlung die Breite; hier wählen Sie die Breite, und das Tempo folgt daraus.",
+        "caption_ground": "Eingefärbt: Stücke mit sechs Ecken. Umrandet: die Säule im nächsten Bild. Als Ecke zählt ein Winkel unter 150°. Was auf einer Seite hinausragt, kommt gegenüber wieder herein.",
+        "caption_column": "Die umrandete Säule, unten der Boden, oben die Rissspitzen. Die Höhe ist auf rund ein Fünftel gestaucht, zwischen zwei feinen Linien liegen fünf Schritte.",
+        "caption_starch": "Bei Stärke steht das Bild auf dem Kopf: Der Brei trocknet von oben, und die Risse wachsen nach unten.",
+        "caption_chart": "Nachbarn hat ein Stück vom ersten Bild an im Mittel sechs. Die Ecken holen auf dem Weg nach oben auf.",
+        "status": {
+          "ground": "Am Boden treffen alle Risse rechtwinklig aufeinander: Jedes der {{pieces}} Stücke hat vier Ecken.",
+          "lava": "{{height}} m über dem Boden: Ein Stück hat im Mittel {{corners}} Ecken. Genau sechs haben {{six}} von {{pieces}} Stücken.",
+          "starch": "{{height}} mm tief im Brei: Ein Stück hat im Mittel {{corners}} Ecken. Genau sechs haben {{six}} von {{pieces}} Stücken."
+        },
+        "tiles": {
+          "y_share": "Winkel zwischen 105° und 135°",
+          "stria": "Höhe eines Schritts",
+          "speed": "Weg der Risse an einem Tag",
+          "days": "Dauer bis hierher",
+          "hours": "Dauer bis hierher"
+        }
+      },
+      "chart": {
+        "axis_y": "Anzahl im Mittel",
+        "neighbours": "Nachbarn",
+        "corners": "Ecken",
+        "axis_x": "Höhe, in Säulenbreiten"
+      },
+      "model": {
+        "tension": "Abkühlender Basalt will schrumpfen, hängt aber am Gestein daneben fest. So baut sich Zug auf, bis er reisst. Ein Riss löst die Spannung vor allem quer zu sich, längs viel weniger.",
+        "tee": "Ein späterer Riss biegt deshalb so ab, dass er rechtwinklig auf einen früheren trifft, und endet dort. Die Einmündung sieht aus wie ein T. So ist der Boden im Modell zerbrochen: Sechs Risse laufen ganz durch, alle anderen enden an einem Riss.",
+        "euler": "An jeder Einmündung treffen sich drei Rissstücke, und jedes Rissstück trennt zwei Nachbarn. Eulers Formel macht daraus im Mittel sechs Nachbarn, ob die Risse nun rechtwinklig stehen oder nicht. Die Null gilt für einen Boden ohne Rand; bei vielen Stücken ändert ein Rand das Mittel kaum.",
+        "corners": "Auf jedes Stück kommen zwei Einmündungen. An einem T haben nur zwei der drei Stücke eine Ecke, am dritten läuft der Rand gerade vorbei: 2 · 2 = 4 Ecken. An einem Stern mit drei ähnlichen Winkeln haben alle drei eine: 2 · 3 = 6.",
+        "climb": "Jeder Schritt der Risse folgt dem vorigen, aber nicht genau. Welcher Riss zuerst an einer Einmündung ankommt, wechselt dabei immer wieder. Auf die Dauer hat keiner der drei Vorrang, und die Einmündung rückt, bis die Winkel gleich sind, je 120°. So erklärt es der Physiker Lucas Goehring. An Rissen in Ton, den er immer wieder nässte und trocknete, hat er dieses Rücken gemessen.",
+        "width": "Wie breit die Säulen werden, hängt am Tempo. Dringt die Kälte langsam in die Lava vor, ist die Schicht dick, in der die Spannung steckt, und die Risse stehen weit auseinander. Dringt sie schnell vor, werden die Säulen schmal.",
+        "speed": "Tempo mal Radius der Säule, geteilt durch die Temperaturleitfähigkeit, ergibt bei schmalen und breiten Säulen etwa dieselbe Zahl: 0.3 ± 0.1 an Basaltsäulen am Columbia River. Für 50 cm breite Säulen heisst das 6.7 cm am Tag.",
+        "kilauea": "Wie grob die Regel ist, zeigt der Lavasee Kilauea Iki auf Hawaii: Dort rückte die Front 0.6 cm am Tag vor, und Säulen in der Gegend haben 1 bis 2 m Radius. Die Rechnung ergibt für sie 1.7 bis 0.8 cm am Tag.",
+        "starch": "Nasse Maisstärke reisst beim Trocknen in gleiche Säulen, nur dringt hier Trockenheit vor statt Kälte. Im Versuch waren die Säulen rund 2 mm breit, und die Risse kamen 1.6 cm am Tag voran. Mit der Kennzahl 0.2, die aus demselben Versuch stammt und nur auf den Faktor zwei genau ist, ergibt die Rechnung 1.8 cm.",
+        "link_voronoi": "Ein anderes Netz mit geraden Grenzen, gebaut um Punkte herum, zeigt"
+      },
+      "computed": {
+        "start": "Der Boden ist ein Quadrat ohne Rand. Sechs Risse laufen durch, 24 stehen dazwischen, und 24 weitere teilen das jeweils grösste Stück; wo genau, entscheidet das Los. Dann wird jede Einmündung 130-mal verschoben.",
+        "drift": "Jede Einmündung rückt dorthin, wohin ihre drei Risse zusammen zeigen. Bei drei gleichen Winkeln heben sich die drei Richtungen auf. Das zweite Glied bremst: Es wirkt dagegen, dass grosse Stücke wachsen und kleine schrumpfen.",
+        "height": "Ein Schritt ist 0.14 Seitenlängen hoch, wie an Säulen am Columbia River gemessen. Nach 130 Schritten stehen die Risse rund zehn Säulenbreiten hoch, bei 50 cm breiten Säulen also 5.0 m, und das nach 74 Tagen.",
+        "ours": "Das Gesetz für das Rücken ist unser eigenes; die Quellen beschreiben Richtung und Ursache, keine Formel. Sein Tempo ist so gewählt, dass das Netz wie in Lava und Stärke nach fünf bis zehn Säulenbreiten geordnet ist, und die Bremse so, dass die Flächen oben ähnlich stark streuen wie am Giant’s Causeway: im Mittel über viele Böden rund 31 % gegen 32 %.",
+        "left_out": "Weggelassen sind die Spannung selbst, Risse, die aufhören, Säulen, die sich vereinen oder neu beginnen, und Einmündungen, die den Platz tauschen. Nahe am Boden kühlt Lava schneller, und die Schritte sind niedriger; im Modell sind Tempo und Schritt überall gleich. In echter Lava sind die Stücke zuerst sehr verschieden gross und gleichen sich an; hier sind sie schon am Boden ähnlich gross."
+      },
+      "sweet": {
+        "answer": "Die Lava zielt nicht auf Sechsecke. Schon nach den ersten, rechtwinkligen Rissen hat ein Stück im Mittel sechs Nachbarn, so viele wie ein Backstein in der Mauer. Man sieht es den Stücken nur nicht an: Wo ein Riss an ihrem Rand endet, läuft dieser gerade weiter.",
+        "count": "Beim Weiterwachsen bekommt jede Einmündung drei ähnliche Winkel. Der gerade Rand knickt dort ein, und jeder Nachbar bekommt seine eigene Seite. Viel braucht es dafür nicht: Beim Boden, mit dem die Seite beginnt, verschiebt sich eine Einmündung im Mittel um 0.16 Säulenbreiten, höchstens um 0.26. Oben hat dort jedes Stück so viele Ecken wie Nachbarn, 26 der 48 Stücke genau sechs.",
+        "real": "Lauter Sechsecke werden es auch in der Natur nicht. Am Giant’s Causeway liegen 70 % der Winkel zwischen 105° und 135°, im Modell oben rund 80 %, je nach Boden etwas mehr oder weniger: Es wird meist ordentlicher als der Stein. An rund 20 cm breiten Säulen auf Hawaii dauerte der Wandel vom T zum Stern etwa 1 m, also fünf Breiten.",
+        "link_honeycomb": "Warum Bienen Sechsecke bauen, zeigt"
+      },
+      "symbols": {
+        "V": "Zahl der Einmündungen",
+        "E": "Zahl der Rissstücke zwischen den Einmündungen",
+        "F": "Zahl der Stücke",
+        "n": "Nachbarn eines Stücks im Mittel",
+        "e": "Ecken eines Stücks im Mittel",
+        "t": "Anteil der Einmündungen, die ein T sind",
+        "v": "Tempo der Rissspitzen",
+        "Pe": "Péclet-Zahl, 0.3 in Lava",
+        "kappa": "Temperaturleitfähigkeit von Basalt, 6.5 · 10⁻⁷",
+        "b": "Säulenbreite",
+        "dx": "Verschiebung einer Einmündung in einem Schritt",
+        "u": "Richtungen der drei Risse, je mit der Länge 1",
+        "Ai": "Fläche des Stücks i an der Einmündung; die mittlere Fläche ist 1",
+        "grad": "Verschiebung, bei der diese Fläche am schnellsten wächst",
+        "h": "Höhe der Rissspitzen über dem Boden",
+        "k": "Zahl der Schritte",
+        "w": "Seite des Sechsecks mit der Fläche der Säule"
+      }
+    },
+    "checks": {
+      "cases": {
+        "basaltcolumns": {
+          "tees": {
+            "title": "Am Boden: vier Ecken",
+            "setting": "Der Boden vor dem ersten Schritt.",
+            "reads": "Die Ecken aller 48 Stücke, im Mittel.",
+            "why": "Prüft, dass rechtwinklige Risse Stücke mit vier Ecken ergeben, obwohl jedes im Mittel sechs Nachbarn hat.",
+            "step": "Drei Risse an jeder Einmündung ergeben nach Eulers Formel zwei Einmündungen je Stück. An einem T haben zwei der drei Stücke eine Ecke. Das sind 2 · 2 = 4."
+          },
+          "neighbours": {
+            "title": "Von Anfang an: sechs Nachbarn",
+            "setting": "Der Boden vor dem ersten Schritt.",
+            "reads": "Die Nachbarn aller 48 Stücke, im Mittel; im Diagramm die gestrichelte Linie.",
+            "why": "Prüft das Netz an Eulers Formel: Wo sich immer drei Risse treffen, hat ein Stück im Mittel genau sechs Nachbarn."
+          },
+          "causeway": {
+            "title": "Oben: Winkel wie am Giant’s Causeway",
+            "setting": "Basaltlava, 50 cm breite Säulen, nach 130 Schritten.",
+            "reads": "Von allen Winkeln an den Einmündungen der Anteil, der zwischen 105° und 135° liegt.",
+            "why": "Vergleicht das Modell mit dem Stein. Es wird ordentlicher: Was die Säulen in der Natur stört, fehlt ihm."
+          },
+          "speed": {
+            "title": "Für 50 cm breite Säulen: 6.7 cm am Tag",
+            "setting": "Basaltlava, 50 cm breite Säulen.",
+            "reads": "Das Tempo der Risse aus der Breite der Säulen.",
+            "why": "Prüft den Zusammenhang zwischen Breite und Tempo.",
+            "step": "Pe = v·R/κ, nach dem Tempo aufgelöst: 0.3 · 6.5 · 10⁻⁷ m²/s geteilt durch 0.25 m sind 7.8 · 10⁻⁷ m/s. Mal 86 400 s am Tag sind das 6.7 cm."
+          },
+          "height": {
+            "title": "130 Schritte: rund 10 m hoch",
+            "setting": "Basaltlava, 1 m breite Säulen, nach 130 Schritten.",
+            "reads": "Die Höhe aus der Zahl der Schritte und der Seite des Sechsecks.",
+            "why": "Prüft die Höhe der Schritte: Im Mittel ist ein Band auf der Säule 0.14 Seitenlängen hoch.",
+            "step": "Ein Sechseck mit der Fläche eines Kreises von 1 m Durchmesser hat die Seite 0.55 m. 0.14 davon sind 7.7 cm, und 130-mal so viel sind 10.0 m."
+          },
+          "starch": {
+            "title": "In Stärke: 1.6 cm am Tag gemessen",
+            "setting": "Stärkebrei, 1.9 mm breite Säulen, nach 130 Schritten.",
+            "reads": "Das Tempo der Risse aus der Fläche der Säulen.",
+            "why": "Vergleicht die Rechnung mit einem Versuch in Maisstärke: 0.18 µm in der Sekunde bei Säulen von 2.9 mm². Die Kennzahl gilt nur auf den Faktor zwei genau."
+          }
+        }
+      },
+      "symbols": {
+        "basaltcolumns_e": "Ecken eines Stücks im Mittel",
+        "basaltcolumns_n": "Nachbarn eines Stücks im Mittel",
+        "basaltcolumns_E": "Zahl der Rissstücke zwischen den Einmündungen",
+        "basaltcolumns_F": "Zahl der Stücke",
+        "basaltcolumns_y": "Anteil der Winkel zwischen 105° und 135°",
+        "basaltcolumns_Ny": "Zahl der Winkel zwischen 105° und 135°",
+        "basaltcolumns_N": "Zahl aller Winkel",
+        "basaltcolumns_v": "Weg der Risse an einem Tag",
+        "basaltcolumns_Pe": "Péclet-Zahl: 0.3 in Lava, 0.2 in Stärke",
+        "basaltcolumns_kappa": "Temperaturleitfähigkeit von Basalt, 6.5 · 10⁻⁷",
+        "basaltcolumns_b": "Säulenbreite",
+        "basaltcolumns_h": "Höhe nach 130 Schritten",
+        "basaltcolumns_w": "Seite des Sechsecks mit der Fläche der Säule",
+        "basaltcolumns_D": "Wie schnell sich Wasser in trocknender Stärke verteilt, 10⁻⁹",
+        "basaltcolumns_A": "Fläche einer Säule, 2.9 · 10⁻⁶"
+      }
+    }
+  }
+}

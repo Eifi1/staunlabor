@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "triplepoint": {
+      "view_scene": "Une coupelle d’eau sous une cloche de verre avec une pompe et, à côté, un diagramme de température et de pression",
+      "view_halt": "Température au cours du temps pour trois essais qui s’arrêtent tous à 0,01 °C",
+      "scene": {
+        "pump": "Pompe",
+        "ice": "Glace",
+        "liquid": "Eau",
+        "vapour": "Vapeur",
+        "share_ice": "Glace",
+        "share_liquid": "Eau liquide",
+        "share_vapour": "Partie en vapeur"
+      },
+      "at": {
+        "jar": "Sous une cloche de verre se trouve une coupelle d’eau. Une pompe aspire l’air. Peu après, l’eau bouillonne, bien que personne ne la chauffe.",
+        "ice": "L’eau qui bout devient de plus en plus froide. Puis de la glace pousse dessus, et dessous l’eau continue de bouillir. Fermez la vanne et regardez ce que fait la température.",
+        "model": "Tout est calculé ici : les courbes d’après des mesures, le déroulement d’après la chaleur que la vapeur emporte."
+      },
+      "play": {
+        "title": "Vider la cloche",
+        "hint": "Laissez tourner la pompe jusqu’à ce qu’il y ait de la glace, puis fermez la vanne. Le point du diagramme montre où en est l’eau.",
+        "caption": "À gauche, la cloche ; les points figurent l’air, puis la vapeur, bien plus rare que dessiné. Le temps passe 30 fois plus vite. À droite, le chemin de l’eau ; l’anneau est le point triple. Chaque nombre de l’axe des pressions vaut dix fois celui du dessous.",
+        "close": "Fermer la vanne",
+        "open": "Ouvrir la vanne",
+        "halfway": "À moitié gelée",
+        "leak": "Chaleur de la pièce",
+        "leak_hint": "La chaleur qui entre dans la coupelle par degré d’écart avec la pièce à 20 °C. Une valeur choisie.",
+        "water": "Eau",
+        "water_hint": "De l’eau neuve, et la cloche est de nouveau pleine d’air. 10 g font environ deux cuillères à café.",
+        "start": "Température au départ",
+        "start_hint": "L’eau tiède bout déjà à une pression plus haute. La cloche est ensuite de nouveau pleine d’air.",
+        "pressure_tile": "Pression dans la cloche",
+        "celsius_tile": "Température de l’eau",
+        "boils_tile": "À cette pression l’eau bout à",
+        "pump_tile": "Chaleur emportée par la vapeur",
+        "room_tile": "Chaleur de la pièce",
+        "gone_tile": "Pompée en vapeur",
+        "status": {
+          "air_open": "La pompe aspire de l’air. L’eau bouillira dès que la pression sera descendue à {{at}} mbar.",
+          "air_closed": "La vanne est fermée et il reste de l’air dans la cloche. Rien ne bout.",
+          "boils": "L’eau bout. La vapeur emporte de la chaleur, donc l’eau se refroidit.",
+          "boils_warm": "L’eau bout mais ne gèle pas : à 0,01 °C, la pièce apporterait plus de chaleur que la pompe n’en retire.",
+          "liquid_closed": "La vanne est fermée et l’ébullition cesse. Seule la chaleur de la pièce change encore la température.",
+          "three_freezes": "L’eau bout et gèle à la fois. La température reste à 0,01 °C.",
+          "three_melts": "L’eau bout et la glace fond : la pièce apporte plus de chaleur que la pompe n’en retire. La température reste à 0,01 °C.",
+          "three_closed": "La vanne est fermée. La glace fond lentement et, tant qu’il en reste, la température demeure à 0,01 °C.",
+          "three_rest": "La vanne est fermée et aucune chaleur n’entre : glace, eau et vapeur restent côte à côte telles quelles.",
+          "ice_open": "Toute l’eau est gelée. La glace devient maintenant directement de la vapeur, sans fondre.",
+          "ice_closed": "La vanne est fermée et tout est glace. Seule la chaleur de la pièce change encore la température.",
+          "ice_cold": "La glace est à −30 °C. L’essai s’arrête ici.",
+          "gone": "Presque toute l’eau a été pompée en vapeur. L’essai s’arrête ici."
+        }
+      },
+      "model": {
+        "intro": "Des molécules quittent sans cesse l’eau, d’autres y reviennent. Dans un récipient sans air, les deux s’équilibrent à une certaine pression : la pression de vapeur. Plus l’eau est froide, plus elle est faible, 23,4 mbar à 20 °C, 6,1 mbar à 0,01 °C. Quand la pression dans la cloche descend jusque-là, l’eau bout. Dès lors la pompe n’aspire plus que de la vapeur, et l’eau en fournit d’autre.",
+        "pumped": "La vapeur que la pompe retire chaque seconde : toujours le même volume, rempli de vapeur à la pression de vapeur de l’eau.",
+        "balance": "La chaleur que perd l’eau : ce que la vapeur emporte, moins ce que la pièce fournit. S’il reste plus que zéro, l’eau se refroidit ou gèle. À 0,01 °C, la vapeur emporte ici 12 W. Si la pièce laisse entrer plus de 0,6 W par degré, l’eau ne gèle jamais.",
+        "share": "Si aucune chaleur ne vient du dehors, un gramme de vapeur suffit pour geler 7,5 grammes d’eau. En partant de 20 °C, il reste ainsi 85 % de glace.",
+        "freedom_intro": "Pourquoi la température s’arrête-t-elle ? Pour l’eau pure, une règle de Gibbs dit ce qu’on peut encore choisir librement.",
+        "freedom": "Avec de l’eau seule, pression et température sont libres. Avec de l’eau et de la vapeur, la température fixe la pression. Avec de la glace, de l’eau et de la vapeur, plus rien n’est libre : il n’y a qu’un point, 0,01 °C et 6,1 mbar.",
+        "hundredth": "À l’air, la glace fond à 0 °C, ici un centième de degré plus haut. L’air manque : sa pression abaisse le point de fusion de 0,0075 degré, et le reste est dû à l’air qui se dissout dans l’eau.",
+        "real": "Dans ce modèle, la première glace vient après une minute environ. Lors d’une démonstration à la Rowan University, il a fallu environ 6 à 7 minutes une fois le vide atteint. La pompe, la cloche et la chaleur sont choisies ici ; une vraie pompe aspire moins à travers un tuyau mince à basse pression."
+      },
+      "computed": {
+        "curves": "Les trois lignes du diagramme sont des formules de l’IAPWS, l’association internationale pour les propriétés de l’eau et de la vapeur. Elles se rejoignent au point triple.",
+        "over_liquid": "La pression de vapeur au-dessus de l’eau liquide. Elle vaut à partir du point triple vers le haut.",
+        "over_ice": "La pression de vapeur au-dessus de la glace, sous le point triple.",
+        "melting": "La pression à laquelle la glace fond à une température donnée. La ligne est presque verticale : la pression déplace à peine le point de fusion.",
+        "steps": "Le programme tient le compte de la masse de l’eau et de sa chaleur, par pas d’un quart de seconde. La chaleur par gramme dit alors si c’est de l’eau, de la glace ou les deux.",
+        "left_out": "Laissé de côté : un peu d’eau s’évapore avant même de bouillir. Au fond d’une coupelle la pression est plus haute, de 1 mbar par centimètre de profondeur ; la vraie eau bout donc d’abord en haut. Une eau calme peut descendre sous 0 °C avant la première glace. Et les premières bulles ne sont souvent que de l’air dissous."
+      },
+      "sweet": {
+        "boil": "Oui. Bouillir ne veut pas dire être chaud. L’eau bout dès que sa propre pression de vapeur égale la pression du dehors. Si l’on retire l’air, de l’eau froide suffit.",
+        "freeze": "S’évaporer demande de la chaleur. Si personne ne chauffe, elle vient de l’eau elle-même, qui se refroidit à chaque bulle. À 0,01 °C, le moment est venu : la chaleur que la vapeur emporte fait maintenant geler l’eau. Elle bout et gèle en même temps.",
+        "both": "Ce point s’appelle le point triple. C’est seulement à 0,01 °C et 6,1 mbar, 166 fois moins que la pression de l’air, que glace, eau et vapeur durent côte à côte. Plus de chaleur fait fondre la glace, moins laisse geler l’eau, mais la température ne bouge pas.",
+        "caption": "Trois essais calculés : pomper jusqu’à ce que la moitié soit gelée, puis fermer la vanne. Avec plus de chaleur de la pièce, le palier est plus court, mais toujours à 0,01 °C.",
+        "kelvin": "Un point qui se règle par nature avec tant de précision fait un bon repère. De 1954 à 2019, le kelvin y était attaché : le point triple de l’eau valait exactement 273,16 K. Depuis, une constante de la nature fixe le kelvin, et le point triple se mesure. Lors du changement, il était au même endroit, à un dix-millième de degré près environ.",
+        "to_dryice": "Le dioxyde de carbone a son point triple bien au-dessus de la pression de l’air :",
+        "to_pressurecooker": "Plus de pression au lieu de moins, et l’eau dépasse 100 °C :"
+      },
+      "symbols": {
+        "mdot": "vapeur qui part chaque seconde",
+        "S": "débit de la pompe, 1 L/s",
+        "pe": "pression de vapeur de l’eau ou de la glace",
+        "M": "masse d’une mole d’eau, 0,018015 kg",
+        "R": "constante des gaz",
+        "T": "température au-dessus du zéro absolu",
+        "P": "chaleur que l’eau perd chaque seconde",
+        "Lv": "chaleur pour évaporer un gramme, 2500,8 J/g à 0 °C",
+        "k": "chaleur de la pièce, par degré",
+        "Tr": "température de la pièce, 293,15 K",
+        "mi": "eau qui gèle",
+        "mv": "eau qui s’évapore",
+        "Lf": "chaleur pour fondre un gramme de glace, 333,55 J/g",
+        "F": "combien de grandeurs restent libres",
+        "N": "combien de formes sont présentes : glace, eau, vapeur",
+        "pc": "pression au point critique, 220,64 bar",
+        "Tc": "température au point critique, 647,096 K",
+        "tau": "distance au point critique, en proportion",
+        "ai": "nombres ajustés, six paires",
+        "pt": "pression au point triple, 611,657 Pa",
+        "Tt": "température au point triple, 273,16 K",
+        "theta": "température divisée par celle du point triple",
+        "bi": "nombres ajustés, trois paires",
+        "pm": "pression à laquelle la glace fond",
+        "ci": "nombres ajustés, trois paires"
+      }
+    },
+    "checks": {
+      "cases": {
+        "triplepoint": {
+          "triple": {
+            "title": "La pression au point triple",
+            "setting": "Le départ de la page, après 200 secondes : l’eau bout et gèle.",
+            "reads": "On a mesuré 611,657 Pa, soit 6,11657 mbar, à 0,01 Pa près.",
+            "why": "Vérifie que la courbe au-dessus de l’eau s’arrête juste là où commence la glace. On admet l’incertitude de la mesure."
+          },
+          "boils": {
+            "title": "Bouillir à température ambiante",
+            "setting": "De l’eau à 20 °C après 19 secondes de pompage.",
+            "reads": "Une table de vapeur donne 2,336 kPa pour 20 °C, soit 23,36 mbar.",
+            "why": "Vérifie à quelle pression l’eau commence à bouillir. On admet 0,2 %."
+          },
+          "ice": {
+            "title": "La pression de vapeur de la glace froide",
+            "setting": "De la glace à −20 °C, sans chaleur de la pièce.",
+            "reads": "Une formule d’une autre source donne 103,1 Pa pour 253,15 K, soit 1,031 mbar.",
+            "why": "Vérifie la courbe au-dessus de la glace, que suit l’eau gelée. On admet 0,2 %."
+          },
+          "vapour": {
+            "title": "Combien de vapeur la pompe retire",
+            "setting": "Le départ de la page, après 200 secondes.",
+            "reads": "D’après la table de vapeur, un mètre cube de vapeur pèse 4,855 g à 0 °C. À un litre par seconde, cela fait 4,855 mg/s.",
+            "why": "Vérifie le calcul avec un gaz parfait. On admet un millième."
+          },
+          "left": {
+            "title": "Ce qui reste en glace",
+            "setting": "De l’eau à 20 °C sans chaleur de la pièce, jusqu’à ce que tout soit gelé.",
+            "reads": "Les sources donnent 2500,8 J/g pour évaporer et 333,55 J/g pour geler. Le bilan donne 85,3 %.",
+            "why": "Vérifie tout l’essai, pas à pas, avec le bilan fait d’un coup. On admet 0,012 %, car l’essai n’est lu que tous les quarts de seconde.",
+            "step": "En se refroidissant, l’eau perd dm et baisse de dT : m·c·dT = L·dm, où L diminue de c − c_v par degré ; la somme donne le premier facteur. En gelant, L_v·m_v = L_f·m_i, ce qui donne le second."
+          },
+          "limit": {
+            "title": "Quand elle ne gèle plus",
+            "setting": "0,65 W/K de la pièce, un peu au-dessus de la limite, après 20 minutes : l’eau bout, mais pas de glace.",
+            "reads": "Au point triple, un litre de vapeur pèse 4,852 mg et emporte 2500,8 J/g. À 1 L/s, cela fait 12,13 W ; divisé par 19,99 degrés, 0,607 W/K.",
+            "why": "Vérifie la limite à partir de laquelle la page dit que l’eau ne gèle pas.",
+            "step": "L’eau ne gèle que si, au point triple, la vapeur emporte plus de chaleur que la pièce n’en apporte : S·ρ·L_v > k·(T_r − T_t). À la limite, les deux sont égaux ; on résout pour k."
+          }
+        }
+      },
+      "symbols": {
+        "triplepoint_pe": "pression de vapeur",
+        "triplepoint_T": "température au-dessus du zéro absolu",
+        "triplepoint_Lv": "chaleur pour évaporer un gramme, 2500,8 J/g",
+        "triplepoint_rho": "masse d’un litre de vapeur",
+        "triplepoint_S": "débit de la pompe",
+        "triplepoint_AE": "nombres ajustés",
+        "triplepoint_mdot": "vapeur qui part chaque seconde",
+        "triplepoint_m": "glace à la fin, eau au départ",
+        "triplepoint_Lf": "chaleur pour fondre un gramme de glace, 333,55 J/g",
+        "triplepoint_c": "chaleur par gramme et par degré : eau 4,19, vapeur 1,87",
+        "triplepoint_dT": "refroidissement jusqu’au point triple, 19,99 K",
+        "triplepoint_b": "nombre auxiliaire",
+        "triplepoint_k": "chaleur de la pièce, par degré",
+        "triplepoint_TrTt": "température de la pièce et du point triple"
+      }
+    }
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "movingtrain": {
+      "at": {
+        "car": "En un vagón, una pinza bajo el techo sujeta una pelota. El tren avanza, la pinza se abre, la pelota cae. Aquí todo está calculado; en un tren de verdad basta una pelota pequeña y blanda soltada con la mano.",
+        "watch": "Mientras la pelota cae, el tren avanza muchos metros. ¿Se queda atrás la pelota? La imagen de arriba muestra la caída como se ve en el vagón; la de abajo, la misma caída desde el andén."
+      },
+      "view_car": "La pelota que cae vista en el vagón: pinza, vertical y suelo con marcas, árboles tras las ventanas",
+      "view_platform": "La misma caída desde el andén: el vagón va hacia la derecha, la pelota cae por una parábola",
+      "scene": {
+        "inside": "En el tren",
+        "outside": "Desde el andén",
+        "direction": "sentido de la marcha →",
+        "time": "{{time}} s",
+        "foot": "justo debajo",
+        "ahead": "{{way}} cm más adelante",
+        "behind": "{{way}} cm más atrás",
+        "axis": "recorrido desde que se suelta, m"
+      },
+      "play": {
+        "title": "Soltar la pelota",
+        "hint": "Deje caer la pelota a cualquier velocidad, también en un tren que frena. Cada ajuste vale para toda la caída.",
+        "caption": "En el vagón todo está quieto; solo cae la pelota y fuera pasa el paisaje. {{slower}} veces más lento; pelotas pálidas cada 0,1 s, marcas en el suelo cada 10 cm. Los árboles son solo un dibujo.",
+        "caption_platform": "Desde el andén: el trozo de vagón en movimiento con la pinza. A trazos, la vertical bajo la pinza, ahora y cada 0,1 s; sobre ella o al lado, la pelota. Cuanto más largo el recorrido, más comprimida está la imagen en el sentido de la marcha.",
+        "ride": "El tren, desde que se suelta la pelota",
+        "rides": {
+          "steady": "avanza uniforme",
+          "brakes": "frena",
+          "gains": "acelera"
+        },
+        "speed_km_h": "Velocidad del tren",
+        "speed_km_h_hint": "En el momento en que se suelta la pelota",
+        "change_m_s2": "Intensidad del frenado o del arranque",
+        "change_m_s2_hint": "La velocidad cambia en esa cantidad cada segundo; sin efecto en marcha uniforme",
+        "height_m": "Altura sobre el suelo",
+        "height_m_hint": "Lo que cae la pelota",
+        "fall": "Tiempo de caída",
+        "train": "Recorrido del tren",
+        "ball": "Recorrido de la pelota hacia delante",
+        "ahead": "Cae más adelante",
+        "end": "Velocidad del tren al caer",
+        "status": {
+          "ready": "La pinza sujeta todavía la pelota.",
+          "below": "Tras {{time}} s: la pelota está justo debajo de la pinza.",
+          "ahead": "Tras {{time}} s: la pelota está {{way}} cm por delante de la pinza.",
+          "behind": "Tras {{time}} s: la pelota está {{way}} cm por detrás de la pinza.",
+          "landed_below": "En el suelo tras {{time}} s, justo debajo de la pinza.",
+          "landed_ahead": "En el suelo tras {{time}} s, {{way}} cm por delante de la pinza: el tren frenó, la pelota no.",
+          "landed_behind": "En el suelo tras {{time}} s, {{way}} cm por detrás de la pinza: el tren aceleró, la pelota no."
+        }
+      },
+      "model": {
+        "keeps": "Mientras la pinza sujeta la pelota, esta viaja con el tren. Al soltarla no pierde esa velocidad: nada la frena, la gravedad solo tira de ella hacia abajo. Cae, pues, y a la vez sigue avanzando.",
+        "fall": "Desde el andén: hacia delante de manera uniforme, hacia abajo cada vez más deprisa. Ambas cosas juntas dan media parábola.",
+        "inside": "En el tren que avanza uniforme: el tren recorre lo mismo que la pelota. Si se resta, solo queda la caída, vertical.",
+        "both": "Vertical o parábola: las dos imágenes son correctas, muestran la misma caída desde dos puntos de vista. En este modelo ningún experimento con pelotas que caen revela si un vagón cerrado está parado o avanza uniforme.",
+        "brake": "Si el tren frena desde que se suelta la pelota, se retrasa respecto a su marcha uniforme; la pelota no. Esa es la ventaja de la pelota. Si el tren acelera, la pelota queda atrás en la misma medida.",
+        "line": "La ventaja y lo caído crecen ambos con el cuadrado del tiempo. Por eso en el tren que frena no se ve una curva, sino una trayectoria recta e inclinada, mientras el tren no se haya parado."
+      },
+      "computed": {
+        "closed": "Aquí todo son fórmulas cerradas, sin pasos de tiempo: el recorrido del tren, el de la pelota y su diferencia en cada instante.",
+        "time": "Esto tarda en caer la pelota, tanto si el tren avanza como si está parado. Desde 1,5 m de altura son 0,55 s.",
+        "stands": "Si un tren lento frena tanto que se para antes de la caída, se queda ahí y la pelota sigue con su velocidad de antes. También eso está calculado.",
+        "figures": "La gravedad es la gravedad estándar, 9,80665 m/s². El frenado inicial, 1,15 m/s², es según Wikipedia el normal de los trenes S Stock del metro de Londres; en emergencia son 1,4 m/s². La velocidad, la altura y el vagón son elección nuestra.",
+        "left_out": "Se ha dejado fuera: el aire, que frena un poco la pelota, las curvas y sacudidas, el rebote en el suelo y el giro de la Tierra. Con el ajuste inicial de la página, 100 km/h y 1,5 m, este desplaza la pelota menos de un milímetro."
+      },
+      "sweet": {
+        "answer": "No, mientras el tren avance uniforme. A 100 km/h recorre 15,4 m mientras la pelota cae durante 0,55 s. Pero la pelota ya tenía en la mano la velocidad del tren y la conserva: también avanza 15,4 m y cae justo debajo de la mano. A 300 km/h no es distinto.",
+        "ship": "Galileo lo explicó con un velero: una piedra que se suelta en lo alto del mástil cae al pie del mástil. Así respondía a la objeción de que, en una Tierra en movimiento, lo que cae tendría que quedarse atrás. En una carta de 1624 escribió que había hecho el experimento; en el «Diálogo» de 1632 lo describe sin afirmarlo. Más tarde Pierre Gassendi sí hizo soltar pesos desde el mástil de un barco en marcha.",
+        "brake": "El tren solo se delata cuando cambia de velocidad. Si frena a 1,15 m/s² desde que se suelta, la pelota cae desde 1,5 m de altura 17,6 cm más adelante; con 1,4 m/s² son 21,4 cm. Tampoco aquí importa la velocidad, mientras el tren no se pare antes de la caída. Y da igual que ya frenara antes: al soltarla, pelota y tren tienen todavía la misma velocidad.",
+        "landing": "La ventaja al caer es a la altura como el frenado es a la gravedad. La velocidad no aparece.",
+        "tilt": "En el tren que frena, «abajo» está como inclinado: con 1,15 m/s², 6,7° hacia delante. En esa dirección cae la pelota, y con ese mismo ángulo colgaría en el modelo una lámpara de un cordón, una vez que deje de oscilar.",
+        "air": "En un vagón cerrado el aire viaja con él. En un vagón abierto sería distinto: allí el viento de la marcha empuja la pelota hacia atrás. Eso se debe al aire, no a que la pelota pierda su velocidad al soltarla.",
+        "to_fallingapple": "Tampoco aquí se estorban caer y volar:",
+        "to_spinhabitat": "En un anillo que gira, la pelota soltada cae al lado, aunque el anillo gire de manera uniforme:",
+        "to_coriolis": "Dos puntos de vista, dos trayectorias, esta vez en el carrusel:"
+      },
+      "symbols": {
+        "v": "velocidad del tren al soltar la pelota",
+        "g": "aceleración de la gravedad",
+        "h": "altura desde la que cae la pelota",
+        "a": "cambio de velocidad por segundo al frenar o acelerar",
+        "d": "distancia de la pelota al punto bajo la pinza",
+        "T": "tiempo de caída hasta el suelo",
+        "x": "recorrido de la pelota hacia delante, visto desde el andén",
+        "y": "altura de la pelota sobre el suelo",
+        "t": "tiempo desde que se suelta",
+        "xin": "lugar de la pelota en el sentido de la marcha, medido en el vagón desde la pinza"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "movingtrain_v": "velocidad del tren al soltar la pelota",
+        "movingtrain_g": "aceleración de la gravedad",
+        "movingtrain_h": "altura desde la que cae la pelota",
+        "movingtrain_a": "cambio de velocidad por segundo al frenar o acelerar",
+        "movingtrain_d": "distancia de la pelota al punto bajo la pinza",
+        "movingtrain_T": "tiempo de caída hasta el suelo",
+        "movingtrain_x": "recorrido de la pelota hacia delante, visto desde el andén",
+        "movingtrain_y": "altura de la pelota sobre el suelo"
+      },
+      "cases": {
+        "movingtrain": {
+          "fall": {
+            "title": "Tiempo de caída desde 1,5 m: 0,55 s",
+            "setting": "1,5 m de altura, 100 km/h, marcha uniforme.",
+            "reads": "El tiempo resulta solo de la altura y la gravedad.",
+            "why": "Comprueba el reloj del que dependen todos los recorridos de esta página."
+          },
+          "foot": {
+            "title": "El mástil de Galileo: justo al pie",
+            "setting": "300 km/h, 2 m de altura, marcha uniforme.",
+            "reads": "El tren y la pelota recorren lo mismo durante la caída; la distancia es cero.",
+            "why": "Comprueba la respuesta de esta página a la velocidad máxima: Galileo predice el pie del mástil."
+          },
+          "way": {
+            "title": "El recorrido hacia delante: 15,4 m",
+            "setting": "100 km/h, 1,5 m de altura, marcha uniforme.",
+            "reads": "Visto desde el andén, la pelota avanza a la velocidad del tren mientras cae.",
+            "why": "Comprueba que la caída no altera el recorrido hacia delante."
+          },
+          "quarter": {
+            "title": "Medio recorrido, un cuarto de caída",
+            "setting": "100 km/h, 1,5 m de altura; se compara la altura tras la mitad del tiempo de caída.",
+            "reads": "Tras la mitad del tiempo solo falta un cuarto de la altura.",
+            "why": "Comprueba la forma de la parábola entre sus extremos.",
+            "step": "Lo caído crece con el cuadrado del tiempo: la mitad del tiempo da un cuarto, quedan tres cuartos de 1,5 m."
+          },
+          "brake": {
+            "title": "En el tren que frena: 17,6 cm por delante",
+            "setting": "100 km/h, 1,5 m de altura; desde que se suelta, el tren frena a 1,15 m/s².",
+            "reads": "La ventaja es la altura por la razón entre el frenado y la gravedad.",
+            "why": "Comprueba lo que delata al tren, con el frenado de un metro real.",
+            "step": "Frente a la marcha uniforme, el tren pierde en el tiempo T el recorrido a·T²/2; la pelota no pierde nada. Con T² = 2h/g resulta a·h/g."
+          },
+          "stands": {
+            "title": "El tren se para antes de la caída",
+            "setting": "3,6 km/h, es decir, 1 m/s, 1,5 m de altura; frenado de 2,5 m/s².",
+            "reads": "La pelota sigue avanzando durante toda la caída; el tren llega solo hasta donde se para.",
+            "why": "Comprueba el caso en que la fórmula sencilla ya no vale, porque un tren parado no sigue frenando.",
+            "step": "La distancia de frenado es v²/(2a) = 0,2 m, la pelota avanza 0,553 m. La diferencia es 0,353 m."
+          }
+        }
+      }
+    }
+  }
+}

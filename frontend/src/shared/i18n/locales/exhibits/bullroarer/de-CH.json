@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "bullroarer": {
+      "at": {
+        "slat": "Ein schmales, flaches Brett hängt an einer Schnur. Wer es im Kreis schwingt, hört bald ein tiefes Brummen, das lauter und leiser wird. Das Schwirrholz, so heisst es, hat kein Rohr, keine Saite und kein Fell.",
+        "you": "Schwingen Sie es: Links kreist das Brett, rechts sehen Sie es verlangsamt von der Schmalseite her im Fahrtwind. Es dreht sich um seine eigene Längsachse. Verändern Sie den Arm, die Breite des Bretts und die Schnur, und hören Sie auf den Ton.",
+        "sacred": "Viele alte Kulturen brauchten Schwirrhölzer für Zeremonien. Bei vielen Aboriginal-Gemeinschaften Australiens ist es ein heiliges Instrument, das nur Eingeweihte hören dürfen. Hier kreist darum ein schlichtes Brett, das keinem der ihren nachgebildet ist."
+      },
+      "view_scene": "Eine Person schwingt das Brett im Kreis, daneben sein Querschnitt im Wind und die Verdrehung der Schnur",
+      "view_chart": "Der Ton während einer halben Minute",
+      "view_trick": "Eine Umdrehung des Bretts und die zwei Druckwellen, die es dabei macht",
+      "scene": {
+        "along": "Blick entlang des Bretts",
+        "cord": "Schnur: {{turns}} Umdrehungen"
+      },
+      "chart": {
+        "tone": "Ton (Hz)",
+        "free": "ohne Zug der Schnur",
+        "time": "Zeit (s)",
+        "caption": "Kräftig, was schon zu hören war, blass, was noch kommt. Bei null kehrt das Brett seinen Drehsinn um. Unter etwa 20 Hz hört man keinen Ton mehr."
+      },
+      "trick": {
+        "wind": "Fahrtwind",
+        "pressure": "Druck vor dem Brett",
+        "turn": "eine Umdrehung des Bretts",
+        "caption": "Schematisch: Quer im Wind staut das Brett die Luft am stärksten, längs kaum. Der Punkt bezeichnet immer dieselbe Kante."
+      },
+      "play": {
+        "title": "Das Brett schwingen",
+        "hint": "Das Brett beginnt in Ruhe, die Schnur ist von Hand 5 Umdrehungen verdreht. Jede neue Einstellung beginnt die halbe Minute von vorn.",
+        "caption": "Der Arm und die Schnur laufen im richtigen Tempo. Im Kreis rechts sind das Brett und seine Wellen {{slower}}-mal verlangsamt, die Abstände der Wellen sind nicht massstäblich. Der Balken zeigt, wie weit und in welche Richtung die Schnur verdreht ist.",
+        "arm_rpm": "Tempo des Arms",
+        "arm_rpm_hint": "Umläufe in der Minute; der Ton ist von 60 bis 96 gemessen, die Lautstärke von 72 bis 120",
+        "width_mm": "Breite des Bretts",
+        "width_mm_hint": "gemessen von 40 bis 100 mm",
+        "cord_mm": "Dicke der Schnur",
+        "cord_mm_hint": "Eine dickere Schnur wehrt sich stärker gegen das Verdrehen, hier mit der vierten Potenz der Dicke.",
+        "tone": "Ton ohne Zug der Schnur",
+        "turns": "Brett um seine Längsachse",
+        "air": "Brett durch die Luft",
+        "edge": "Kante gegenüber dem Fahrtwind",
+        "level": "Pegel in 4 m",
+        "reach": "Hörbar bis, bei völliger Stille",
+        "hold": "So viele Umdrehungen kann die Luft halten",
+        "every": "Zeit von Umkehr zu Umkehr",
+        "unheard": "in {{metres}} m Abstand unter der Hörschwelle",
+        "not_yet": "in {{seconds}} s weniger als zwei Umkehrungen",
+        "sound_hint": "der Ton des Bretts in richtiger Höhe; so tiefe Töne geben Kopfhörer besser wieder als ein Telefon",
+        "status": {
+          "ready": "Bereit: Die Schnur ist um {{twist}} Umdrehungen verdreht und setzt das Brett in Gang. Ohne ihren Zug käme der Ton auf {{tone}} Hz.",
+          "slow": "Nach {{t}} s: {{turns}} Umdrehungen in der Sekunde, zu langsam für einen hörbaren Ton. Die Schnur ist um {{twist}} Umdrehungen verdreht.",
+          "winding": "Nach {{t}} s: {{turns}} Umdrehungen in der Sekunde, ein Ton von {{tone}} Hz. Das Brett verdreht die Schnur, jetzt um {{twist}} Umdrehungen.",
+          "unwinding": "Nach {{t}} s: {{turns}} Umdrehungen in der Sekunde, ein Ton von {{tone}} Hz. Die Schnur treibt das Brett an; sie ist noch um {{twist}} Umdrehungen verdreht."
+        }
+      },
+      "model": {
+        "intro": "Das Brett tut zweierlei: Es kreist um die Hand, ein- bis zweimal in der Sekunde, und es dreht sich dabei um seine Längsachse, viel schneller. Diese zweite Drehung macht den Ton. In Gang hält sie der Fahrtwind, und ein kleiner Anstoss durch die verdrehte Schnur genügt zum Start.",
+        "turning": "So oft dreht sich das Brett in der Sekunde: häufiger, wenn der Arm schneller kreist, seltener, wenn das Brett breiter ist. Die Zahlen sind an Aluminiumstreifen an 70 cm Schnur gemessen (Fletcher, Tarnopolsky und Lai, 2002). Weil das Brett zwei gleiche Flächen hat, macht jede halbe Umdrehung eine Schallwelle: Der Ton ist doppelt so hoch.",
+        "numbers": "Ein Arm mit 90 Umläufen in der Minute zieht das Brett mit 7.5 m/s durch die Luft. Ein 60 mm breites Brett dreht sich dabei 35-mal in der Sekunde und brummt mit 70 Hz. Seine Kante läuft mit 88 % des Fahrtwinds. Ein schmales Brett von 40 mm kommt auf 110 Hz, ein breites von 100 mm auf 38 Hz.",
+        "torque": "Das mittlere Drehmoment der Luft: null, solange das Brett ruht, antreibend, solange es sich langsamer dreht als ω₀, bremsend darüber. So findet es sein Tempo selbst. Von allein beginnt es in diesem Modell nicht; das Instrument aus Holz tat es im Versuch bei etwa 30 Umläufen des Arms in der Minute.",
+        "cord": "Mit jeder Umdrehung verdreht sich die Schnur und zieht stärker zurück. Das Brett wird langsamer, der Ton sinkt, bis die Luft gegen die Schnur nicht mehr ankommt. Dann wirft die Schnur das Brett herum, und alles beginnt andersherum.",
+        "held": "So weit verdreht kann die Luft die Schnur höchstens halten. Ihr Drehmoment ist am grössten, wenn das Brett halb so schnell dreht wie ohne Schnur.",
+        "cord_numbers": "Mit den Werten vom Anfang sind das 40 Umdrehungen. Der Schwung trägt das Brett weiter, bis 63. Alle 4.4 s kehrt es um. Kurz danach treibt die Schnur es an, und der Ton steigt für einen Augenblick auf 84 Hz, ein Fünftel über die 70 Hz.",
+        "chosen": "Diese Zahlen zur Schnur hängen an Werten, die wir gewählt haben: Steifigkeit der Schnur, Gewicht des Bretts und die Zahl α, welche die Messung offenlässt. Sie sind so gesetzt, dass das Brett wie im Versuch nach einigen Sekunden umkehrt. Der Ton ohne Zug der Schnur hängt nicht von ihnen ab."
+      },
+      "computed": {
+        "motion": "Die Bewegungsgleichung: links die Trägheit des Bretts, rechts der Antrieb der Luft und der Zug der Schnur. Sie wird für 30 s in Schritten von 5 ms gelöst (Runge-Kutta, vierte Ordnung). Diagramm, Zeichnung und Ton folgen dieser Lösung.",
+        "reach": "Der Pegel in 4 m Abstand steigt mit dem Tempo des Arms, die Breite ändert ihn nicht; gemessen sind 60 dB bei 72 und 72 dB bei 120 Umläufen in der Minute. Bei doppeltem Abstand sind es 6 dB weniger. Gehört wird der Ton, bis er unter die Hörschwelle dieser Tonhöhe sinkt (ISO 226).",
+        "paper": "Die Arbeit gibt die Messung auch als zwei weitere Formeln an. Sie passen nicht zu ihren eigenen Diagrammen: Mit der ersten käme das Brett vom Anfang auf 37 statt 70 Hz. Beim Umrechnen auf das Tempo in der Luft wurde offenbar mit der Schnurlänge multipliziert statt durch sie geteilt. Darum liest die Arbeit auch heraus, die Kante laufe etwa halb so schnell wie die Luft; aus den Messpunkten folgen für das Brett vom Anfang rund 88 %. Wir verwenden die Formel, die durch die gemessenen Punkte geht.",
+        "left_out": "Weggelassen: der ungleichmässige Arm, der das Brummen im Takt der Umläufe pulsieren lässt; der Dopplereffekt, der den Ton für jemanden in der Ebene des Kreises um 2.2 % hebt und senkt; das Profil des Bretts; eine Schnur, die beim Verdrehen steifer wird; Wind, Boden und Geräusche auf dem Weg des Schalls."
+      },
+      "sweet": {
+        "answer": "Nicht das Holz klingt, sondern die Luft. Der Fahrtwind dreht das Brett wie ein Windrad um seine Längsachse. Zweimal je Umdrehung steht es quer und schiebt die Luft vor sich her, zweimal schneidet es hindurch. Das sind zwei Druckwellen je Umdrehung: 35 Umdrehungen in der Sekunde geben 70 Hz.",
+        "glide": "Das Auf und Ab kommt von der Schnur. Sie wird verdreht, bremst das Brett und wirft es schliesslich zurück. Breiter heisst tiefer, aber nicht lauter. Schneller heisst lauter und höher.",
+        "far": "Hört man es kilometerweit? In diesem Modell trägt der Ton vom Anfang bei völliger Stille etwa 130 m. Mit 120 Umläufen in der Minute sind es rund 690 m, mit dem schmalsten Brett dazu 1.8 km, über das Gemessene hinaus gerechnet. Gerechnet ist mit einem 33.5 cm langen Streifen; Wind oder Blätterrauschen verkürzen die Strecke.",
+        "aeolian": "Auch ein Draht im Wind singt, ohne sich zu drehen; dort machen die Wirbel hinter ihm den Ton:",
+        "flutter": "Dass gleichmässiger Wind eine Drehung immer weiter anfacht, kann auch einer Brücke geschehen:"
+      },
+      "symbols": {
+        "f": "Umdrehungen des Bretts um seine Längsachse in der Sekunde",
+        "F": "Umläufe des Arms in der Sekunde",
+        "W": "Breite des Bretts",
+        "fT": "Tonhöhe",
+        "M": "Drehmoment der Luft auf das Brett",
+        "alpha": "Zahl für die Wirkung der Luft, hier 0.1 (gewählt)",
+        "rho": "Dichte der Luft, 1.2 kg/m³",
+        "H": "Länge des Bretts, 0.335 m",
+        "omega": "Drehung des Bretts",
+        "omega0": "Drehung ohne Zug der Schnur, 2π·f",
+        "thetah": "grösste Verdrehung der Schnur, welche die Luft halten kann",
+        "kappa": "Steifigkeit der Schnur gegen Verdrehen",
+        "I": "Trägheitsmoment des Bretts um seine Längsachse",
+        "theta": "Verdrehung der Schnur",
+        "L4": "Schallpegel in 4 m Abstand",
+        "r": "Abstand, bis zu dem der Ton hörbar ist",
+        "Lh": "Hörschwelle bei dieser Tonhöhe"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bullroarer": {
+          "narrow": {
+            "title": "Ein schmaler Streifen: 59 Umdrehungen in der Sekunde",
+            "setting": "40 mm breit, 96 Umläufe des Arms in der Minute.",
+            "reads": "Fletcher, Tarnopolsky und Lai, Abbildung 6: Der Punkt liegt bei etwa 56.5 Umdrehungen in der Sekunde (von uns abgelesen).",
+            "why": "Prüft die Formel am schnellsten gemessenen Streifen. Sie ist eine Gerade durch alle zwölf Punkte, der einzelne liegt etwas daneben. Erlaubt: 5 %."
+          },
+          "wide": {
+            "title": "Ein breiter Streifen: 11 Umdrehungen in der Sekunde",
+            "setting": "100 mm breit, 60 Umläufe des Arms in der Minute.",
+            "reads": "Dieselbe Abbildung: Der Punkt liegt bei etwa 11 Umdrehungen in der Sekunde (von uns abgelesen).",
+            "why": "Prüft das langsame Ende, wo das Glied −5 fast ein Drittel ausmacht. Erlaubt: 5 %, die Ablesung."
+          },
+          "drone": {
+            "title": "Das Schwirrholz: 70 Hz",
+            "setting": "60 mm breit, 90 Umläufe des Arms in der Minute.",
+            "reads": "Dieselbe Arbeit: Ein Schwirrholz aus Nordaustralien brummte bei etwa 90 Umläufen mit etwa 70 Hz und drehte sich halb so oft, 35-mal in der Sekunde.",
+            "why": "Prüft das Doppelte zwischen Drehung und Ton. Die Breite jenes Bretts ist nicht angegeben; 60 mm sind das obere Ende dessen, was die Arbeit typisch nennt. Erlaubt: 5 %."
+          },
+          "softer": {
+            "title": "Langsamer geschwungen: 60 dB",
+            "setting": "72 Umläufe des Arms in der Minute.",
+            "reads": "Dieselbe Arbeit: In 4 m Abstand 60 dB bei 72 und 72 dB bei 120 Umläufen, je auf etwa 1 dB genau.",
+            "why": "Prüft, wie der Pegel mit dem Tempo wächst; festgelegt ist er bei 120 Umläufen. Erlaubt: 1 dB."
+          },
+          "held": {
+            "title": "Die Luft gegen die Schnur: 40.1 Umdrehungen",
+            "setting": "Die Werte vom Anfang der Seite.",
+            "reads": "Dieselbe Arbeit: Die Luft treibt mit einem Drehmoment proportional zu W³·ω·V und bremst mit einem proportional zu W⁴·ω². Wikipedia: Eine verdrehte Feder zieht proportional zur Verdrehung zurück.",
+            "why": "Prüft, wie weit die Luft die Schnur halten kann. Erlaubt: 10⁻⁹.",
+            "step": "Antrieb und Bremse heben sich bei ω₀ auf; zusammen sind sie α·ρ·H·W⁴·ω·(ω₀ − ω). Das ist bei ω₀/2 am grössten. Gleichgesetzt mit κ·θ und durch 2π geteilt, ergibt es die Umdrehungen."
+          },
+          "far": {
+            "title": "Ein Ton von 100 Hz: hörbar bis 448 m",
+            "setting": "48 mm breit, 99 Umläufe des Arms in der Minute.",
+            "reads": "Wikipedia: Der Pegel sinkt mit 20·lg des Abstandsverhältnisses. ISO 226: Bei 100 Hz liegt die Hörschwelle bei 26.5 dB.",
+            "why": "Prüft die Reichweite in stiller Luft über freiem Feld. Erlaubt: 10⁻⁹.",
+            "step": "Der Pegel in 4 m ist 72 + 54·lg(99/120) = 67.5 dB. Bis zur Hörschwelle fehlen 41 dB, und je 20 dB verzehnfachen den Abstand."
+          }
+        }
+      },
+      "symbols": {
+        "bullroarer_f": "Umdrehungen des Bretts in der Sekunde",
+        "bullroarer_F": "Umläufe des Arms in der Sekunde",
+        "bullroarer_W": "Breite des Bretts",
+        "bullroarer_fT": "Tonhöhe",
+        "bullroarer_L4": "Schallpegel in 4 m Abstand",
+        "bullroarer_Nh": "Umdrehungen der Schnur, welche die Luft halten kann",
+        "bullroarer_alpha": "Zahl für die Wirkung der Luft, 0.1",
+        "bullroarer_rho": "Dichte der Luft, 1.2 kg/m³",
+        "bullroarer_H": "Länge des Bretts, 0.335 m",
+        "bullroarer_omega0": "Drehung ohne Zug der Schnur",
+        "bullroarer_kappa": "Steifigkeit der Schnur, 2.5·10⁻⁵ N·m/rad",
+        "bullroarer_r": "Abstand, bis zu dem der Ton hörbar ist"
+      }
+    }
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "inkthread": {
+      "at": {
+        "pipe": "Aus einem Becken strömt Wasser durch einen Trichter in ein waagrechtes Glasrohr. Durch ein dünnes Röhrchen kommt Tinte dazu, genau in der Mitte. Solange das Wasser langsam fliesst, zieht sie als gerader Faden durch das ganze Rohr.",
+        "tap": "Drehen Sie den Hahn am Ende weiter auf. Erst ziehen einzelne Wirbelfetzen vorbei, dann reisst der Faden ganz, und die Farbe füllt das Rohr.",
+        "reynolds": "So hat es Osborne Reynolds 1883 beschrieben. Nach ihm heisst die Zahl, die im Bild unten mitläuft."
+      },
+      "view_pipe": "Ein Becken, ein Glasrohr und ein Hahn; in der Mitte des Rohrs ein Faden Tinte; darunter die Skala der Reynolds-Zahl",
+      "view_loss": "Der Druckverlust pro Meter Rohr über dem Tempo, mit geradem und mit zerrissenem Faden",
+      "view_edge": "Das Tempo, bei dem der Faden reisst, über der Weite des Rohrs",
+      "scene": {
+        "straight": "gerader Faden",
+        "patches": "Wirbelfetzen ziehen vorbei",
+        "torn": "zerrissener Faden",
+        "scale": "Reynolds-Zahl Re"
+      },
+      "chart": {
+        "up": "Druckverlust pro Meter Rohr (Pa)",
+        "along": "Tempo des Wassers (m/s)",
+        "straight": "gerade",
+        "torn": "zerrissen",
+        "caption": "Punkt: Ihr Wasser. Ausgezogen, was bei diesem Zulauf geschieht; gestrichelt, was es beim anderen kosten würde. Im farbigen Streifen wechselt der Verlust mit jedem Wirbelfetzen; dort steht statt des Punkts ein Strich."
+      },
+      "edge": {
+        "up": "Tempo des Wassers (m/s)",
+        "along": "Weite des Rohrs (mm)",
+        "straight": "gerade",
+        "torn": "zerrissen",
+        "calm": "mit ruhigem Zulauf"
+      },
+      "play": {
+        "title": "Den Hahn aufdrehen",
+        "hint": "Lassen Sie das Wasser schneller fliessen, bis der Faden reisst. Machen Sie dann das Rohr enger, das Wasser kälter oder den Zulauf ruhiger: Wird der Faden wieder gerade?",
+        "caption": "Was sich bewegt: das Wasser mit feinen Körnchen darin, von links nach rechts, und in den Wirbeln die Tinte. Schnelleres Wasser ist schneller gezeichnet, aber nicht massstäblich. Ob der Faden reisst, ist gerechnet; wo er reisst und wie er sich kräuselt, ist gezeichnet.",
+        "inflow": "Zulauf",
+        "inflows": {
+          "ordinary": "gewöhnlich",
+          "calm": "sehr ruhig"
+        },
+        "speeds": {
+          "slow": "Langsam",
+          "faster": "Etwas schneller",
+          "fast": "Schnell"
+        },
+        "speed": "Tempo des Wassers",
+        "speed_hint": "Das mittlere Tempo im Rohr. Die Marke zeigt, bis wohin der Faden gerade bleibt, sofern sie auf der Skala Platz hat.",
+        "width": "Weite des Rohrs",
+        "water": "Temperatur des Wassers",
+        "water_hint": "Warmes Wasser ist dünnflüssiger: bei 50 °C gut halb so zäh wie bei 20 °C.",
+        "reynolds": "Reynolds-Zahl",
+        "edge": "Gerade bis",
+        "litres": "Durchfluss",
+        "viscosity": "Zähigkeit",
+        "loss_straight": "Verlust, Faden gerade",
+        "loss_torn": "Verlust, Faden zerrissen",
+        "loss_torn_note": "gerechnet ab Re = 4000",
+        "status": {
+          "straight": "Der Faden bleibt gerade: Reynolds-Zahl {{re}}. In diesem Rohr geht das bis {{edge}} m/s.",
+          "calm": "Reynolds-Zahl {{re}}, und der Faden bleibt trotzdem gerade, weil das Wasser so ruhig hereinkommt. Das geht hier bis {{edge}} m/s.",
+          "patches": "Wirbelfetzen ziehen vorbei, dazwischen ist der Faden gerade: Reynolds-Zahl {{re}}. So ist es hier von {{edge}} bis {{high}} m/s.",
+          "torn": "Der Faden ist zerrissen: Reynolds-Zahl {{re}}. Jeder Meter Rohr kostet {{times}}-mal so viel Druck wie mit geradem Faden."
+        }
+      },
+      "symbols": {
+        "Re": "Reynolds-Zahl",
+        "rho": "Dichte des Wassers",
+        "v": "mittleres Tempo des Wassers",
+        "D": "Weite des Rohrs",
+        "eta": "Zähigkeit des Wassers",
+        "vk": "Tempo, bis zu dem der Faden gerade bleibt",
+        "f": "Rohrreibungszahl",
+        "dp": "Druckverlust pro Meter Rohr"
+      },
+      "model": {
+        "intro": "Zwei Dinge streiten im Rohr. Die Trägheit kann eine Störung weitertragen und verstärken, wenn sie gross genug ist; die Zähigkeit, also die innere Reibung des Wassers, glättet sie. Osborne Reynolds fand, dass ihr Verhältnis zählt:",
+        "reynolds": "Trägheit gegen Zähigkeit: Schnelleres Wasser, ein weiteres Rohr und dünnere Flüssigkeit vergrössern die Zahl. Sie hat keine Einheit.",
+        "edge": "Umgestellt: das Tempo, bei dem die Reynolds-Zahl 2300 erreicht. Im Rohr der Seite, 20 mm weit und mit Wasser von 20 °C, sind es 0.116 m/s.",
+        "borders": "Die Seite rechnet mit festen Grenzen, wie Lehrbücher sie nennen: unter 2300 gerade (laminar), über 4000 überall Wirbel (turbulent), dazwischen Wirbelfetzen. Das gilt für gewöhnlich einströmendes Wasser. Mit dem sehr ruhigen Zulauf bleibt der Faden im Modell bis 13 000 gerade und reisst dann auf einen Schlag.",
+        "measured": "In Wirklichkeit ist die Grenze nicht so scharf. Reynolds fand in Bleirohren mit unruhigem Wasser eine untere Grenze nahe 2000. Vasudevan Mukund und Björn Hof massen, ab wann die Wirbelfetzen in einem beliebig langen Rohr nicht mehr aussterben: zwischen 2020 und 2060.",
+        "loss": "Reibung kostet Druck: Ohne Druck von hinten bliebe das Wasser stehen. Wie viel ein Meter Rohr kostet, steckt in der Rohrreibungszahl.",
+        "friction": "Oben für den geraden Faden, nach Hagen und Poiseuille; unten für Wirbel in einem glatten Rohr, nach Messungen, die Blasius zusammenfasste, brauchbar bis Re = 100 000.",
+        "f_straight": "Rohrreibungszahl bei geradem Faden",
+        "f_torn": "Rohrreibungszahl bei zerrissenem Faden",
+        "numbers": "Im Rohr der Seite fliessen an der unteren Grenze 2.2 Liter in der Minute; ein Eimer von 10 Litern braucht damit 4.6 Minuten. Wer ihn bei gewöhnlichem Zulauf schneller füllt, hat im Modell Wirbel im Rohr. Mit geradem Faden kostet doppeltes Tempo doppelt so viel Druck, in den Wirbeln 3.4-mal so viel: 80.8 Pa pro Meter bei 0.3 m/s, 271.9 Pa bei 0.6 m/s.",
+        "energy": "Der Druckverlust ist zugleich Energie: 1 Pa bedeutet 1 Joule für jeden Kubikmeter Wasser. Beim geraden Faden reiben die Schichten des Wassers aneinander; sonst nehmen Wirbel die Energie auf und zerfallen in immer kleinere. Am Ende ist sie in beiden Fällen Wärme."
+      },
+      "computed": {
+        "closed": "Es gibt keine Zeitschritte. Aus Weite, Tempo und Temperatur folgt die Reynolds-Zahl, aus ihr und dem Zulauf der Zustand des Fadens, und der Druckverlust steht in geschlossener Form da. Die Zähigkeit des Wassers kommt aus einer angepassten Formel, die Dichte bleibt bei 998 kg/m³.",
+        "explicit": "Dieselben zwei Verluste mit eingesetzter Reynolds-Zahl, oben (I) mit geradem, unten (II) mit zerrissenem Faden. Oben zählt nur die Zähigkeit und nicht die Dichte; unten zählt fast nur die Trägheit.",
+        "drawn": "Gezeichnet und nicht gerechnet sind die Wirbel. Die Stelle, an der der Faden reisst, folgt Reynolds’ Beobachtung: Sie rückt mit dem Tempo näher zum Einlauf, kam ihm aber nie näher als etwa 30 Rohrweiten.",
+        "left_out": "Weggelassen: das erste Stück nach dem Einlauf, wo die Strömung ihre Form erst findet und der Verlust grösser ist; raue Wände, Bögen und Ventile; und wie stark ein Stoss sein muss, damit der Faden reisst. Dafür stehen nur die zwei Zuläufe."
+      },
+      "sweet": {
+        "answer": "Wenn Tempo mal Weite gross genug ist, gemessen an der Zähigkeit: im Modell bei gewöhnlichem Zulauf ab einer Reynolds-Zahl von 2300. Darum reisst der Faden in einem halb so weiten Rohr erst beim doppelten Tempo, bei 10 mm ab 0.23 m/s, bei 20 mm ab 0.12 m/s. Und warmes Wasser reisst ihn eher: Mit 0.1 m/s bleibt er bei 20 °C gerade (Re = 1989), bei 50 °C nicht mehr (Re = 3658).",
+        "caption": "Die Grenzen für Wasser von 20 °C, beide Achsen in Zehnerpotenzen. Untere Linie: bis hier gerade. Obere: ab hier zerrissen. Dazwischen ziehen Wirbelfetzen vorbei. Gestrichelt: so weit bleibt der Faden mit sehr ruhigem Zulauf gerade.",
+        "push": "Die Zahl allein entscheidet aber nicht. Reynolds hatte den Eindruck, dass es eine Störung braucht, damit der Faden reisst. Liess er das Wasser sehr ruhig einströmen, blieb er bis gegen 13 000 gerade. Dasselbe Wasser im selben Rohr und gleich schnell kann also beides: Bei 0.3 m/s kostet ein Meter mit geradem Faden 24.1 Pa, mit zerrissenem 80.8 Pa.",
+        "vessels": "Was glatte Strömung in engen Röhren kostet, zeigt auch",
+        "unstir": "Bei einer Reynolds-Zahl weit unter 1 lässt sich Tinte sogar zurückrühren:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "inkthread": {
+          "number": {
+            "title": "Reynolds-Zahl im Rohr der Seite: 996",
+            "setting": "Rohr von 20 mm, Wasser von 20 °C, 0.05 m/s.",
+            "reads": "Universität Warwick: Die Reynolds-Zahl ist das Verhältnis von Trägheits- zu Zähigkeitskräften. Wikipedia: Wasser von 20 °C hat 1.0016 mPa·s.",
+            "why": "Prüft die Zahl, an der alles hängt. Die Seite nimmt für die Zähigkeit eine angepasste Formel; daher die 0.2 % Unterschied."
+          },
+          "edge": {
+            "title": "Rohr von 17 mm: gerade bis 0.136 m/s",
+            "setting": "Rohr von 17 mm, Wasser von 20 °C, gewöhnlicher Zulauf, 0.13 m/s: knapp unter der Grenze.",
+            "reads": "Universität Warwick, Übung 1: Bei welchem Tempo erreicht Wasser von 20 °C in einem Rohr von 17 mm die anerkannte Grenze von 2300?",
+            "why": "Prüft das Tempo an der Grenze gegen die Rechenaufgabe eines Hochschullabors."
+          },
+          "calm": {
+            "title": "Reynolds’ Glasrohr, ruhiges Wasser: 0.627 m/s",
+            "setting": "Rohr von 26.8 mm, Wasser von 10 °C, sehr ruhiger Zulauf, 0.6 m/s.",
+            "reads": "Reynolds 1883: Für Glasrohre mit nahezu ruhigem Wasser gilt dieser Grenzwert, mit Weiten in Metern und Temperaturen in °C.",
+            "why": "Prüft die Grenze bei ruhigem Zulauf gegen Reynolds’ eigene Formel. Die Seite rundet auf 13 000; daher bis 2 % Unterschied."
+          },
+          "straight": {
+            "title": "Druckverlust, Faden gerade: 4.01 Pa/m",
+            "setting": "Rohr von 20 mm, Wasser von 20 °C, 0.05 m/s.",
+            "reads": "Wikipedia: Für glatte Strömung folgt die Rohrreibungszahl 64/Re aus dem Gesetz von Poiseuille, das von einer exakten Lösung kommt.",
+            "why": "Prüft den Verlust bei geradem Faden, mit der Zähigkeit aus der Tabelle."
+          },
+          "torn": {
+            "title": "Druckverlust, Faden zerrissen: 80.8 Pa/m",
+            "setting": "Rohr von 20 mm, Wasser von 20 °C, gewöhnlicher Zulauf, 0.3 m/s.",
+            "reads": "Wikipedia: Die Formel von Blasius für glatte Rohre gilt bis zu einer Reynolds-Zahl von 100 000.",
+            "why": "Prüft den Verlust in den Wirbeln, mit der Zähigkeit aus der Tabelle."
+          },
+          "slope": {
+            "title": "Reynolds’ Messung: Exponent 1.722",
+            "setting": "Rohr von 20 mm, Wasser von 20 °C, das Tempo von 0.3 auf 0.6 m/s verdoppelt.",
+            "reads": "Reynolds 1883: Über der Grenze stieg der Verlust in seinen beiden Bleirohren mit dem Tempo hoch 1.722.",
+            "why": "Prüft, wie steil der Verlust in den Wirbeln steigt, gegen eine Messung. Blasius’ Formel hat 1.75; daher die 1.6 % Unterschied."
+          }
+        }
+      },
+      "symbols": {
+        "inkthread_Re": "Reynolds-Zahl",
+        "inkthread_rho": "Dichte des Wassers",
+        "inkthread_v": "mittleres Tempo des Wassers",
+        "inkthread_D": "Weite des Rohrs",
+        "inkthread_eta": "Zähigkeit des Wassers",
+        "inkthread_vk": "Tempo, bis zu dem der Faden gerade bleibt",
+        "inkthread_P": "Reynolds’ Mass für die Zähigkeit, 1 bei 0 °C",
+        "inkthread_T": "Temperatur des Wassers",
+        "inkthread_dp": "Druckverlust pro Meter Rohr",
+        "inkthread_dpv": "Druckverlust beim Tempo v",
+        "inkthread_n": "Exponent: so steil steigt der Verlust mit dem Tempo"
+      }
+    }
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "experiments": {
+    "cloudform": {
+      "at": {
+        "see": "Au-dessus de champs et d’un lac montent des bulles d’air chaud, qui se refroidissent en chemin. D’abord elles sont invisibles, orange sur le dessin. Là où apparaît le blanc, leur vapeur d’eau est devenue un nuage de gouttelettes.",
+        "set": "Réglez la température de l’air au sol et son point de rosée, puis laissez monter les bulles. Le point de rosée est la température à laquelle l’air peut tout juste encore contenir sa vapeur : plus l’air est humide, plus il est haut. Rendez ensuite plus humide l’air au-dessus du lac."
+      },
+      "view_sky": "Des champs et un lac, avec des bulles d’air qui montent et deviennent des nuages à la hauteur de leur base",
+      "view_chart": "Graphique : température et point de rosée de la bulle selon la hauteur ; là où les lignes se rejoignent, le nuage commence",
+      "scene": {
+        "fields": "Champs",
+        "lake": "Lac",
+        "base": "Base {{height}}"
+      },
+      "chart": {
+        "temp": "Température",
+        "dew": "Point de rosée",
+        "lake": "Lac",
+        "axis": "°C, vers le haut la hauteur"
+      },
+      "play": {
+        "title": "Faites pousser des nuages",
+        "hint": "Lancez la montée et regardez où commencent les nuages. Changez ensuite l’air au sol.",
+        "caption": "Les lignes en tirets montrent où commencent les nuages. Les hauteurs sont à l’échelle, la largeur et la forme des nuages non. Tout est en accéléré.",
+        "chart_caption": "Une bulle venue des champs : sa température baisse plus vite que son point de rosée. Là où les deux se rejoignent commence le nuage, et au-dessus la bulle se refroidit plus lentement. Si l’air au-dessus du lac est plus humide, ses lignes s’ajoutent.",
+        "humid": "Air lourd",
+        "dry": "Air sec",
+        "temp": "Température au sol",
+        "dew": "Point de rosée au sol",
+        "dew_hint": "Il n’est jamais au-dessus de la température. S’ils sont égaux, l’air est saturé.",
+        "lake": "Point de rosée plus haut sur le lac, de",
+        "lake_hint": "L’air au-dessus du lac est aussi chaud que sur les champs, mais plus humide. Il ne dépasse pas la saturation.",
+        "height": "Hauteur des bulles",
+        "height_hint": "Les bulles sont montées jusqu’ici ; dans le nuage, c’est son sommet. Jusqu’où montent les vraies bulles, le modèle ne le dit pas.",
+        "status": {
+          "fog": "L’air au-dessus des champs est déjà saturé au sol : le nuage y repose, c’est du brouillard.",
+          "clear": "À {{height}} m de hauteur, la bulle venue des champs est à {{temp}} °C, son point de rosée à {{dew}} °C. Elle est encore invisible.",
+          "cloud": "À {{height}} m de hauteur, la bulle venue des champs est à {{temp}} °C. Son nuage commence à {{base}} m de hauteur."
+        },
+        "tiles": {
+          "base": "Base au-dessus des champs",
+          "rule": "Selon la règle approchée",
+          "base_c": "Température à la base",
+          "lower": "Plus basse sur le lac de",
+          "spread": "Température moins point de rosée",
+          "humidity": "Humidité au sol"
+        }
+      },
+      "model": {
+        "intro": "En montant, l’air se trouve sous une pression plus faible. Il se détend et se refroidit, même si personne ne lui prend de chaleur.",
+        "lapse": "Cela fait 9,8 °C par kilomètre, tant que l’air reste clair. Une bulle partie à 25 °C n’a plus que 15,2 °C à 1000 m de hauteur.",
+        "dew": "La bulle emporte sa vapeur d’eau. Elle aussi se répartit dans plus d’espace, donc le point de rosée baisse également, mais d’environ 1,8 °C par kilomètre seulement. La température le rattrape.",
+        "meet": "Le nuage commence là où l’air peut tout juste contenir la vapeur qu’il apporte. À gauche, la pression la plus haute que la vapeur puisse avoir à la température de la base ; à droite, celle qui lui reste après la montée. Avec 25 °C et un point de rosée de 15 °C, c’est à 1255 m de hauteur, à 12,7 °C.",
+        "above": "Dans le nuage, la vapeur devient gouttelettes et libère de la chaleur. C’est pourquoi la bulle s’y refroidit plus lentement ; le graphique montre le coude. Le calcul se trouve ici :"
+      },
+      "computed": {
+        "intro": "Le modèle ne connaît que l’air au sol : sa température et son point de rosée. Il en tire la base en coupant sans cesse en deux l’intervalle entre 0 et 5000 m. On compte à partir du sol, quelle que soit son altitude.",
+        "magnus": "C’est la pression la plus haute que la vapeur d’eau puisse avoir à une température, d’après la formule de Magnus : 1702 Pa à 15 °C, 3162 Pa à 25 °C. L’air chaud contient bien plus de vapeur que l’air froid.",
+        "cloud": "Au-dessus de la base, la température est calculée par pas de 50 m au plus, avec la méthode de Runge et Kutta et la pression de l’air au-dessus d’un sol au niveau de la mer.",
+        "top": "Où un nuage s’arrête en haut, le modèle ne le dit pas. Il lui faudrait connaître la température de l’air autour. Sur cette page, c’est donc vous qui décidez jusqu’où montent les bulles. Les vrais nuages s’arrêtent à des hauteurs très différentes.",
+        "left_out": "On néglige aussi que les bulles se mélangent à l’air environnant. L’air réel devient légèrement sursaturé avant le nuage, ce qui fait environ 10 m. Et l’air humide demande un peu plus de chaleur que l’air sec : avec cela, la base du début de cette page serait environ 1 % plus haute."
+      },
+      "sweet": {
+        "answer": "Un nuage est plat en dessous parce que ses bulles partent presque pareilles. De l’air aussi chaud et aussi humide atteint partout son point de rosée à la même hauteur, et plus bas il reste invisible. Les petites différences se voient aussitôt : si le point de rosée au sol est de 16 au lieu de 15 °C, la base du modèle, à 25 °C, est 124 m plus basse.",
+        "rule": "Voici comment calculer la hauteur de tête : température moins point de rosée, fois 125 m. Car à chaque kilomètre, la température se rapproche d’environ 8 °C du point de rosée. Un écart de 10 °C donne 1250 m. Dans la plage des curseurs, la règle s’écarte du modèle de 2,2 % au plus.",
+        "measured": "Et les vrais nuages ? Des chercheurs ont comparé environ 400 hauteurs de nuages mesurées aux États-Unis à de tels calculs. Calculée avec l’air au ras du sol, la base était systématiquement trop basse, avec une erreur moyenne d’environ 260 m. Avec l’air moyen des 100 hPa les plus bas, environ un kilomètre, elle était d’environ 45 m. Cela laisse penser que les bulles apportent de l’air d’une couche épaisse.",
+        "edge": "La base n’est pas une limite nette : qui la traverse en avion le voit de près. Et la règle vaut pour les cumulus, nés de telles bulles, pas pour les nuages en couches.",
+        "links": "Ce que devient l’air quand il doit franchir une montagne, et où se trouve le point de rosée dans la salle de bains :"
+      },
+      "symbols": {
+        "T": "la température de la bulle à la hauteur z",
+        "T0": "la température de l’air au sol",
+        "Gd": "ce dont l’air clair se refroidit en montant ; 9,8 par kilomètre",
+        "z": "la hauteur au-dessus du sol",
+        "g": "l’accélération de la pesanteur, 9,81",
+        "cp": "la chaleur qu’il faut à 1 kg d’air sec pour un degré à pression constante ; 1003,5",
+        "es": "la pression la plus haute que la vapeur d’eau puisse avoir à une température",
+        "Tb": "la température à la base du nuage",
+        "Td": "le point de rosée de l’air au sol",
+        "R": "la constante des gaz pour l’air sec, 287",
+        "x": "l’exposant, une abréviation",
+        "theta": "la température de la vapeur",
+        "h": "la hauteur de la base au-dessus du sol",
+        "Gt": "ce dont baisse le point de rosée de l’air qui monte ; environ 1,8 par kilomètre"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "cloudform_W": "la branche inférieure de la fonction W de Lambert : le nombre w sous −1 pour lequel w fois e puissance w donne la valeur entre parenthèses",
+        "cloudform_phi": "l’humidité relative au sol, comme fraction",
+        "cloudform_ac": "deux nombres tirés des capacités thermiques de l’air, de la vapeur et de l’eau et de la chaleur de vaporisation, d’après Romps",
+        "cloudform_dh": "ce dont la base est plus basse au-dessus du lac",
+        "cloudform_TbS": "la température à la base au-dessus du lac",
+        "cloudform_h": "la hauteur de la base au-dessus du sol",
+        "cloudform_T0": "la température de l’air au sol",
+        "cloudform_Td": "le point de rosée de l’air au sol",
+        "cloudform_Tb": "la température à la base du nuage",
+        "cloudform_es": "la pression la plus haute que la vapeur d’eau puisse avoir à une température",
+        "cloudform_g": "l’accélération de la pesanteur, 9,81",
+        "cloudform_cp": "la chaleur qu’il faut à 1 kg d’air sec pour un degré à pression constante ; 1003,5",
+        "cloudform_R": "la constante des gaz pour l’air sec, 287",
+        "cloudform_Gt": "ce dont baisse le point de rosée de l’air qui monte ; environ 1,8 par kilomètre"
+      },
+      "cases": {
+        "cloudform": {
+          "ten": {
+            "title": "Dix degrés d’écart : 1250 m",
+            "setting": "Air au sol : 20 °C, point de rosée 10 °C.",
+            "reads": "La hauteur de la base au-dessus des champs.",
+            "why": "Vérifie la hauteur sur un exemple résolu d’un manuel de météorologie. Il utilise la règle, juste à 1 % environ ; la page trouve 1248,7 m."
+          },
+          "six": {
+            "title": "Six degrés d’écart : 750 m",
+            "setting": "Air au sol : 20 °C, point de rosée 14 °C.",
+            "reads": "La hauteur de la base au-dessus des champs.",
+            "why": "Vérifie un air plus humide sur un exercice d’un cours de météo pour le vol. Il utilise aussi la règle ; la page trouve 753,6 m."
+          },
+          "dewfall": {
+            "title": "Le point de rosée baisse aussi : environ 1,8 K par kilomètre",
+            "setting": "Air au sol : 25 °C, point de rosée 15 °C.",
+            "reads": "Ce dont le point de rosée baisse du sol à la base, divisé par la hauteur.",
+            "why": "Vérifie que la vapeur se raréfie en montant. Si le point de rosée ne changeait pas, tout nuage serait trop bas. La source donne 1,6 à 1,9 K ; la page trouve 1,803 K."
+          },
+          "exact": {
+            "title": "La base selon Romps : 1270 m",
+            "setting": "Air au sol : 25 °C, point de rosée 15 °C.",
+            "reads": "La hauteur de la base au-dessus des champs.",
+            "why": "Compare avec la formule exacte trouvée par David Romps en 2017, avec ses propres nombres pour la vapeur et l’eau. Il compte que l’air humide demande un peu plus de chaleur ; la page le néglige. Cela fait environ 1 %. S’y ajoutent ses nombres légèrement différents : en tout, la page se trouve 1,2 % plus bas."
+          },
+          "warmth": {
+            "title": "À la base, il fait 12,74 °C",
+            "setting": "Air au sol : 25 °C, point de rosée 15 °C.",
+            "reads": "La température à la base.",
+            "why": "Vérifie les divisions par deux de la page par une autre voie : remplacer, calculer, remplacer encore.",
+            "step": "Le point de rosée au sol est la première estimation pour la base. Avec 15 °C à droite, l’équation donne à gauche 13,16 °C, avec 13,16 °C ensuite 12,82 °C, puis 12,75 °C, et à la fin elle reste à 12,737 °C."
+          },
+          "lake": {
+            "title": "Deux degrés plus humide sur le lac : 248 m plus bas",
+            "setting": "Air au sol : 25 °C, point de rosée 15 °C sur les champs, 17 °C sur le lac.",
+            "reads": "De combien la base est plus basse au-dessus du lac.",
+            "why": "Vérifie que les nuages ne commencent à une même hauteur que là où l’air au sol est le même.",
+            "step": "En remplaçant comme dans le cas précédent jusqu’à ce que rien ne change : 15,161 °C sur le lac, 12,737 °C sur les champs. La différence de 2,4235 K fois 102,33 m par kelvin donne 248,0 m."
+          }
+        }
+      }
+    }
+  }
+}

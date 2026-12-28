@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "cloudcharge": {
+      "at": {
+        "cloud": "Dans un nuage d’orage, l’air monte vite. Il emporte vers le haut de minuscules cristaux de glace. Entre eux flottent ou tombent des grains de grésil, des billes blanches et tendres de quelques millimètres. Cristaux et grains se frôlent sans cesse, et au bout de quelques minutes, un éclair jaillit.",
+        "page": "Voici ce nuage en coupe. Les grands cercles sont des grains de grésil : le courant ascendant les maintient à leur hauteur. Les petits sont des cristaux de glace : ils montent entre les grains. Bleu veut dire négatif, rouge positif, et plus la couleur est vive, plus il y a de charge. Une heure passe en une minute."
+      },
+      "view_cloud": "Nuage d’orage en coupe : en bas une couche de grésil, au milieu et au-dessus des cristaux de glace qui montent, à droite une barre pour le champ électrique",
+      "view_field": "Graphique : le champ électrique dans le nuage pendant une heure, et la limite où part un éclair",
+      "view_heights": "Barres selon la hauteur au premier éclair : en bas beaucoup de charge négative sur le grésil et peu de positive sur les cristaux ; au-dessus, seulement de la positive",
+      "play": {
+        "title": "Charger le nuage",
+        "hint": "Laissez passer le temps et observez la barre de droite. Changez ensuite la température : à −15 °C il ne se passe rien, et au-dessus le plus et le moins échangent leurs places.",
+        "clouds": {
+          "cold": "−20 °C",
+          "turning": "−15 °C",
+          "warm": "−10 °C",
+          "big": "Grésil 4 mm"
+        },
+        "time": "Temps depuis le premier choc",
+        "temp_c": "Température de la couche de grésil",
+        "temp_c_hint": "Au-dessous de −15 °C, le grésil se charge ici négativement, au-dessus positivement. Les laboratoires trouvent des températures différentes pour ce changement ; l’eau du nuage compte aussi.",
+        "size_mm": "Diamètre des grains de grésil",
+        "graupel_m3": "Grains de grésil par mètre cube",
+        "crystals_l": "Cristaux de glace par litre",
+        "charge_fc": "Charge par choc",
+        "charge_fc_hint": "C’est ce qui passe loin de −15 °C. Un fC est un millionième de milliardième de coulomb. Un article donne environ 20 fC, un laboratoire a mesuré environ 33 fC.",
+        "caption": "La largeur et la hauteur de la colonne sont à la même échelle, 2 km et 5 km ; grains et cristaux sont bien trop gros et bien trop peu nombreux. Les tirets limitent la couche où ils se rencontrent.",
+        "chart_caption": "Le champ au bord supérieur de la couche de grésil, sans son signe. À la ligne en tirets, à 186 kV/m, un éclair part ici et emporte deux cinquièmes de la charge séparée.",
+        "status": {
+          "fresh": "Rien n’est encore chargé. Les premiers cristaux vont frôler le grésil.",
+          "neutral": "Après {{min}} min : à −15 °C, aucune charge ne passe dans ce modèle. Il n’y a ni champ ni éclair.",
+          "grows": "Après {{min}} min, {{charge}} C se trouvent au-dessus de la couche et autant de signe contraire dedans. Le champ : {{field}} des {{most}} kV/m qu’il faut pour un éclair.",
+          "flashed": "Après {{min}} min, éclairs jusqu’ici : {{flashes}}. Les grains continuent à se charger, le champ est à {{field}} sur {{most}} kV/m.",
+          "none": "Une heure est passée sans éclair : le champ n’a atteint que {{field}} sur {{most}} kV/m. Des grains plus nombreux ou plus gros, plus de cristaux ou plus de charge par choc aident."
+        },
+        "tiles": {
+          "touch": "Charge du grain par choc",
+          "fall": "Vitesse de chute dans l’air",
+          "ice": "Grésil dans l’air",
+          "first": "Premier éclair après",
+          "interval": "Ensuite, en moyenne toutes les",
+          "taken": "Charge du premier éclair",
+          "every": "Un choc par grain toutes les",
+          "parted": "Charge triée par km³ et par minute"
+        },
+        "no_flash": "aucun éclair dans l’heure",
+        "one_flash": "un seul dans l’heure"
+      },
+      "scene": {
+        "field": "Champ",
+        "graupel_minus": "Grésil, chargé négativement",
+        "graupel_plus": "Grésil, chargé positivement",
+        "graupel_none": "Grésil, sans charge",
+        "crystals_minus": "Cristaux de glace, chargés négativement",
+        "crystals_plus": "Cristaux de glace, chargés positivement",
+        "crystals_none": "Cristaux de glace, sans charge"
+      },
+      "chart": {
+        "axis_y": "Champ en kV/m",
+        "axis_x": "Temps en minutes"
+      },
+      "heights": {
+        "graupel": "sur le grésil",
+        "crystals": "sur les cristaux de glace",
+        "axis_x": "Charge en nC par mètre cube d’air",
+        "caption": "Le nuage modèle à son premier éclair, selon la hauteur. Toutes les barres ensemble font zéro. Sous les tirets, le moins l’emporte ; au-dessus, il n’y a que du plus. La longue barre tout en haut est ce qui s’est amassé sous le sommet du nuage."
+      },
+      "model": {
+        "intro": "Le grésil tombe dans l’air, les cristaux de glace flottent presque. Si l’air monte aussi vite que le grésil tombe, celui-ci reste à sa hauteur, et les cristaux passent à côté de lui vers le haut. Ils se rencontrent ainsi sans cesse.",
+        "fall": "C’est la vitesse de chute d’un grain de grésil quand son poids et la résistance de l’air s’équilibrent. Avec 3 mm, c’est 6,3 m/s. Les gros grains tombent plus vite.",
+        "touch": "Sur dix cristaux qui se trouvent sur le chemin, un seul touche ici le grain et s’en détache. Cela arrive à chaque grain toutes les 2,2 secondes. Chaque fois passent 20 fC, environ 125 000 charges élémentaires. Ce que le grain gagne en négatif, le cristal l’emporte en positif.",
+        "rate": "C’est la charge triée dans chaque mètre cube et à chaque seconde. Dans le nuage modèle, c’est 0,27 C par kilomètre cube et par minute.",
+        "sign": "Le signe que reçoit le grain dépend de la température. Au froid il devient négatif, plus près de zéro positif ; ici le changement est à −15 °C. C’est pourquoi, dans la plupart des nuages d’orage, le milieu est négatif et le haut positif, avec souvent un petit reste positif plus bas.",
+        "why": "Pourquoi de la charge passe lors d’un frôlement n’est pas entièrement élucidé. Une explication répandue : la surface de glace qui croît le plus vite à cet instant devient positive.",
+        "flash": "Entre les charges séparées grandit un champ électrique. Dans ce calcul, un éclair part à 186 kV/m ; on a mesuré cette valeur lors de vols en ballon, juste avant des éclairs proches. C’est bien moins que ce que l’air supporte en laboratoire. Comment un éclair commence malgré tout reste une question ouverte.",
+        "link_kelvin": "Un appareil de table montre aussi que l’eau qui tombe peut séparer des charges :"
+      },
+      "computed": {
+        "slices": "Le nuage est découpé en tranches de 25 m. À chaque pas, les cristaux montent d’une tranche, et dans la couche de grésil s’ajoute la charge des nouveaux chocs. Au-dessus du bord de la couche, les cristaux continuent à monter et s’amassent 3,5 km plus haut, sous le sommet du nuage.",
+        "field": "Chaque tranche chargée contribue au champ au bord supérieur de la couche de grésil, les proches plus que les lointaines. Le plus d’en haut et le moins d’en bas y tirent dans le même sens.",
+        "choices": "Beaucoup de choses sont ici notre choix : la colonne de 2 km de large, la couche de grésil de 1,5 km d’épaisseur, le nombre de grains et de cristaux dans l’air, le poids du grésil, et le fait que la charge par choc tombe régulièrement à zéro à moins de 5 °C de −15 °C. Qu’un éclair emporte deux cinquièmes de la charge séparée vient des 20 C sur 50 C d’un modèle.",
+        "numbers": "Avec ces hypothèses, le premier éclair vient après 15,0 minutes, puis un toutes les 6,1 en moyenne. Deux fois moins de cristaux : 31,4 minutes jusqu’au premier. Grains de 4 mm : 7,0 minutes, de 2 mm : 43,5, de 1,5 mm : aucun de toute l’heure. À −17 °C il faut 39,6 minutes, à −15 °C il ne se passe rien. Avec 33 au lieu de 20 fC par choc, ce serait 8,7.",
+        "compare": "Le premier éclair emporte ici 6,6 C ; un éclair négatif moyen transfère 15 C. L’ordre de grandeur est juste. Les éclairs se suivent plus vite dans le calcul aux 20 sur 50 C, qui suppose une autre façon de se charger : dans une cellule aussi large, toutes les 30 secondes environ ; ici, toutes les 6,1 minutes en moyenne. On ne peut attendre plus d’une colonne aux nombres choisis.",
+        "left_out": "Non calculé : que le champ charge lui aussi des particules ; que la charge par choc dépend de la taille des cristaux, de la vitesse et de l’eau du nuage ; le grésil qui grossit, fond ou tombe hors du nuage ; le vent et les tourbillons ; la charge qui s’amasse au bord du nuage ; le sol. Il n’y a pas ici d’éclairs vers la terre. La traction du champ sur un grain, un peu moins de 3 % de son poids, est assez faible pour être laissée de côté."
+      },
+      "sweet": {
+        "trick": "Aucun choc ne crée de charge. Il ne fait que la déplacer : le grain devient d’autant plus négatif que le cristal devient plus positif. Le nuage entier reste neutre, et tant que les deux sont mêlés, on ne remarque rien. C’est parce que l’un est lourd et l’autre léger qu’ils se séparent.",
+        "square": "C’est la charge qui a quitté la couche de grésil pendant les 4 premières minutes, par mètre carré : elle croît avec le carré du temps. La vitesse de chute compte deux fois, car elle est aussi dans G : qui tombe plus vite rencontre plus de cristaux et les laisse plus vite derrière lui.",
+        "answer": "L’éclair tire donc sa charge de la glace du nuage lui-même. Jusqu’au premier éclair, les chocs ont trié ici 18,9 C, dont 16,5 C sont séparés ; le reste est encore mêlé dans la couche de grésil. Une partie revient alors d’un bond, c’est l’éclair, et le tri continue. C’est la pesanteur qui travaille, et le courant ascendant soulève la glace sans relâche.",
+        "link_thunder": "Ce qu’on entend ensuite, c’est l’affaire de",
+        "link_rod": "Et où la foudre tombe :"
+      },
+      "symbols": {
+        "v": "vitesse de chute du grésil dans l’air",
+        "g": "accélération de la pesanteur, 9,81",
+        "rhog": "masse volumique du grésil, ici 400",
+        "D": "diamètre du grain de grésil",
+        "c": "coefficient de traînée, ici 0,6",
+        "rho": "masse volumique de l’air vers 6 km, 0,66",
+        "G": "charge triée par mètre cube et par seconde",
+        "Ne": "cristaux de glace par mètre cube",
+        "P": "part qui touche le grain et s’en détache, 0,1",
+        "Ng": "grains de grésil par mètre cube",
+        "q": "charge par choc",
+        "E": "champ électrique au bord supérieur de la couche de grésil",
+        "sigmai": "charge de la tranche i par mètre carré, avec son signe ; sous le bord, avec le signe contraire",
+        "eps0": "constante électrique, 8,854 · 10⁻¹²",
+        "ai": "distance de la tranche i au bord de la couche",
+        "R": "rayon de la colonne, 1000",
+        "sigma": "charge au-dessus de la couche de grésil par mètre carré",
+        "t": "temps depuis le premier choc"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "cloudcharge_v": "vitesse de chute du grésil dans l’air",
+        "cloudcharge_g": "accélération de la pesanteur, 9,81",
+        "cloudcharge_rhog": "masse volumique du grésil, ici 400",
+        "cloudcharge_D": "diamètre du grain de grésil",
+        "cloudcharge_c": "coefficient de traînée, ici 0,6",
+        "cloudcharge_rho": "masse volumique de l’air vers 6 km, 0,66",
+        "cloudcharge_G": "charge triée par mètre cube et par seconde",
+        "cloudcharge_Ne": "cristaux de glace par mètre cube",
+        "cloudcharge_P": "part qui touche le grain et s’en détache, 0,1",
+        "cloudcharge_Ng": "grains de grésil par mètre cube",
+        "cloudcharge_q": "charge par choc",
+        "cloudcharge_E": "champ électrique au bord supérieur de la couche de grésil",
+        "cloudcharge_sigmai": "charge de la tranche i par mètre carré, avec son signe ; sous le bord, avec le signe contraire",
+        "cloudcharge_eps0": "constante électrique, 8,854 · 10⁻¹²",
+        "cloudcharge_ai": "distance de la tranche i au bord de la couche",
+        "cloudcharge_R": "rayon de la colonne, 1000",
+        "cloudcharge_T": "température de la couche de grésil",
+        "cloudcharge_Tr": "température où le signe change, −15",
+        "cloudcharge_ki": "part du champ d’une tranche infiniment large",
+        "cloudcharge_Q": "charge de l’éclair",
+        "cloudcharge_Qg": "charge séparée avant l’éclair"
+      },
+      "cases": {
+        "cloudcharge": {
+          "fall": {
+            "title": "Un grain de 3 mm tombe à 6,30 m/s",
+            "setting": "−20 °C, grains de 3 mm, 500 par mètre cube, 100 cristaux par litre, 20 fC par choc.",
+            "reads": "La vitesse de chute dans l’air.",
+            "why": "Vérifie la vitesse dont tout dépend. Une des sources donne plus de 5 m/s pour le grésil dans un orage.",
+            "step": "Pour une boule, la formule de la source donne v² = 4 · 9,81 · 400 · 0,003 / (3 · 0,6 · 0,66) = 39,6. Sa racine est 6,30 m/s."
+          },
+          "rate": {
+            "title": "0,267 C sont triés par kilomètre cube et par minute",
+            "setting": "−20 °C, grains de 3 mm, 500 par mètre cube, 100 cristaux par litre, 20 fC par choc.",
+            "reads": "La charge triée par volume et par temps.",
+            "why": "Vérifie combien de fois grains et cristaux se rencontrent et ce qui passe. Une des sources donne environ 20 fC par choc, l’autre une part d’environ 0,1.",
+            "step": "0,7854 · 0,003² · 6,30 · 100 000 · 0,1 = 0,445 choc par seconde et par grain. Fois 500 grains et 20 fC, cela fait 4,45 · 10⁻¹² C par mètre cube et par seconde, et fois 60 · 10⁹, 0,267 C."
+          },
+          "neutral": {
+            "title": "À −15 °C, aucune charge ne passe",
+            "setting": "−15 °C, le reste comme au début.",
+            "reads": "La charge que le grain gagne par choc.",
+            "why": "Vérifie l’inversion : au-dessous, le grésil devient négatif, au-dessus positif, comme la source le suppose pour son modèle de nuage."
+          },
+          "first": {
+            "title": "Le premier éclair vient après 15,0 minutes",
+            "setting": "−20 °C, grains de 3 mm, 500 par mètre cube, 100 cristaux par litre, 20 fC par choc.",
+            "reads": "Le temps jusqu’au premier éclair.",
+            "why": "Vérifie tout le calcul, du choc au champ. La page calcule avec des tranches de 25 m, ici elles sont bien plus fines ; un millième est admis.",
+            "step": "Un cristal situé à z au-dessus du pied de la couche a accumulé de la charge pendant z/v ; un cristal situé à z au-dessus de son bord l’a quittée il y a z/v. On en tire la charge de chaque tranche au temps t. Leurs parts du champ, additionnées, atteignent 186 kV/m après 15,0 minutes."
+          },
+          "bolt": {
+            "title": "Un éclair moyen : 15 C, ici 6,6 C",
+            "setting": "−20 °C, grains de 3 mm, 500 par mètre cube, 100 cristaux par litre, 20 fC par choc.",
+            "reads": "La charge emportée par le premier éclair.",
+            "why": "Vérifie l’ordre de grandeur, pas plus. La largeur et la hauteur du nuage sont un choix de la page ; un écart de 60 % est donc admis."
+          }
+        }
+      }
+    }
+  }
+}

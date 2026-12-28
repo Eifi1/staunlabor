@@ -1,0 +1,193 @@
+{
+  "experiments": {
+    "liquefaction": {
+      "at": {
+        "niigata": "El 16 de junio de 1964 tembló la tierra frente a Niigata, en Japón. En el barrio de Kawagishi-cho, bloques enteros de viviendas se inclinaron mucho y aun así quedaron sorprendentemente intactos. No habían fallado las casas, sino la arena que tenían debajo.",
+        "page": "Aquí se ve un corte de los primeros 12 m del suelo: encima una casa, en la arena un pozo vacío y, más abajo, agua subterránea. Cuanto más azul es la arena, más carga soporta el agua. Por debajo de la línea gruesa los granos ya no soportan nada: allí la arena es sopa. Si la sopa no llega hasta el fondo, una segunda línea marca su límite inferior."
+      },
+      "view_scene": "Corte del suelo: una casa sobre arena mojada y un pozo vacío dentro; cuando la arena se vuelve sopa, la casa se inclina y el pozo sube",
+      "view_chart": "Diagrama: la carga a cada profundidad, repartida entre el agua y los granos; durante el terremoto crece la parte del agua",
+      "view_grains": "Dos cajas de arena en agua: a la izquierda los granos se apoyan unos en otros, a la derecha flotan separados",
+      "scene": {
+        "water": "agua subterránea",
+        "soup": "sopa",
+        "shaft": "pozo vacío",
+        "cycle": "Ciclo {{n}} de {{whole}}"
+      },
+      "chart": {
+        "grains": "soportan los granos",
+        "water": "soporta el agua",
+        "before": "agua antes del sismo",
+        "depth": "Profundidad en m",
+        "pressure": "Presión en kPa"
+      },
+      "grains": {
+        "before": "Antes: grano sobre grano",
+        "soup": "Sopa: soporta el agua",
+        "caption": "Esquema. Las líneas negras muestran cómo baja la carga de grano en grano. En la sopa los granos ya no se aprietan unos contra otros."
+      },
+      "play": {
+        "title": "Haga temblar la tierra",
+        "hint": "Inicie el terremoto en el lugar de 1964. Compárelo después con el casco antiguo o baje el agua subterránea.",
+        "places": {
+          "kawagishi": "Kawagishi-cho, 1964",
+          "old_town": "Casco antiguo, 1964"
+        },
+        "blows": "Densidad de la arena, en golpes",
+        "blows_hint": "Los golpes que necesita una sonda normalizada para 30 cm: 6,8 en Kawagishi-cho, 22,7 en el punto del casco antiguo.",
+        "water_m": "Profundidad del agua subterránea",
+        "water_m_hint": "Lo que queda por encima no se vuelve sopa.",
+        "magnitude": "Magnitud",
+        "magnitude_hint": "Aquí determina sobre todo cuánto dura la sacudida.",
+        "accel_g": "Sacudida más fuerte",
+        "accel_g_hint": "Aceleración en la superficie; 1 g es la de la gravedad.",
+        "depth_m": "Profundidad observada",
+        "depth_m_hint": "Las cifras valen para ella; en los dibujos va en trazos.",
+        "caption": "El pozo y las profundidades están a escala; la casa se dibuja más pequeña. Su inclinación no está calculada: aumenta cuanto mayor es la parte de los primeros 8 m que es sopa. El vaivén está exagerado.",
+        "chart_caption": "En azul, la carga que soporta el agua; en color arena, la de los granos. Donde el azul llega hasta el borde, la arena es sopa a esa profundidad.",
+        "tiles": {
+          "grains": "Soportan los granos",
+          "water": "Soporta el agua",
+          "cycles_to": "Ciclos hasta la sopa",
+          "cycles": "Ciclos del terremoto",
+          "safety": "Seguridad (menos de 1: sopa)",
+          "rise": "El pozo sobresale",
+          "dry": "por encima del agua subterránea"
+        },
+        "status": {
+          "rest": "Antes del terremoto: a {{depth}} m de profundidad los granos soportan {{grains}} kPa y el agua {{water}} kPa.",
+          "shaking": "Ciclo {{n}} de {{whole}}: a {{depth}} m de profundidad el agua ha quitado a los granos el {{share}} % de su carga.",
+          "soup": "Ciclo {{n}} de {{whole}}: a partir de {{top}} m de profundidad la arena es sopa.",
+          "band": "Ciclo {{n}} de {{whole}}: entre {{top}} y {{foot}} m de profundidad la arena es sopa.",
+          "shaft": "El pozo vacío sobresale {{rise}} m del suelo.",
+          "dry": "Una profundidad de {{depth}} m queda por encima del agua subterránea. Allí falta el agua que podría quitar la carga a los granos.",
+          "held": "El terremoto ha terminado y el suelo ha resistido. A {{depth}} m de profundidad el agua ha quitado a los granos el {{share}} % de su carga."
+        }
+      },
+      "model": {
+        "intro": "La arena sostiene porque sus granos se aprietan entre sí y por eso rozan. Si hay agua entre ellos, esta soporta una parte de la carga. Los granos soportan solo el resto, y solo ese resto da firmeza:",
+        "effective": "Arriba, la carga de los granos; abajo, la carga total por el peso del suelo que hay encima. En Kawagishi-cho son 71 kPa a 3,8 m de profundidad. Antes del terremoto los granos soportan 54 y el agua 18 kPa; las tres cifras están redondeadas.",
+        "shaken": "La arena suelta tiende a compactarse al sacudirla. Para ello tendría que salir el agua que hay entre los granos, pero no puede hacerlo tan rápido. Así, los granos aprietan el agua en vez de apretarse entre sí. Con cada ciclo pasa más carga al agua:",
+        "share": "r es la parte que el agua ha quitado a los granos. La primera mitad requiere el 62 % de los ciclos; la segunda, solo el 38 %. La curva procede de ensayos de laboratorio con arena; en otros suelos es distinta.",
+        "after": "Con r = 1 los granos ya no se aprietan entre sí. La arena se comporta entonces como un líquido espeso: así se vuelve líquido el suelo firme sin que nada se funda. Después la presión empuja agua y arena hacia arriba, y en la superficie quedan pequeños volcanes de arena. Eso el modelo no lo calcula.",
+        "floats": "En la sopa vale lo mismo que en el agua: lo pesado se hunde, lo ligero flota. En el terremoto de Chūetsu de 2004, en Japón, un pozo de alcantarillado subió a través del pavimento. El pozo de aquí tiene 3 m de hondo y pesa de media 12 kN por metro cúbico. Es un valor supuesto: más que el agua, con 9,8, y menos que la arena mojada, con 19,6.",
+        "shaft": "Bajo el pie del pozo la sopa empuja tanto como la carga total a esa profundidad. Sube hasta que esa presión apenas sostiene su peso. Con el agua subterránea a 0,5 m, en este modelo acaba sobresaliendo 1,1 m. Su pie nunca llega más arriba que la sopa; por eso en Kawagishi-cho son 0,9 m.",
+        "link_archimedes": "Por qué flota lo ligero:",
+        "link_quicksand": "El mismo estado sin terremoto:"
+      },
+      "computed": {
+        "intro": "Cuántos ciclos aguanta la arena lo estiman los especialistas con fórmulas obtenidas de observaciones en 230 lugares tras terremotos reales y de ensayos de laboratorio. Primero, la solicitación:",
+        "shear": "S compara la tensión de corte de un ciclo con la carga de los granos. En Kawagishi-cho S vale 0,136 a 3,8 m de profundidad. Si el agua subterránea está alta, los granos soportan poco y S es grande. Para r_d hay una fórmula propia: allí vale 0,98 a 3,8 m y 0,88 a 12 m.",
+        "strength": "R es la solicitación que la arena aguanta durante 15 ciclos. Se obtiene de los golpes de la sonda: 0,097 con 6,8 golpes y dos veces y media más con 22,7. La curva se trazó con prudencia entre los lugares donde el suelo se licuó y donde no.",
+        "length": "Un terremoto más fuerte dura más. Convertido en ciclos uniformes, la magnitud 5,5 cuenta aquí como 3, la magnitud 7,5 como 15 y la magnitud 9 como 49 ciclos. En terremotos reales de magnitud cercana a 7,5, este número varía en un factor de dos a tres.",
+        "cycles": "Con menos solicitación la arena aguanta mucho más. K corrige según la carga de encima y vale como máximo 1,1. Resultan 6,4 ciclos a 3,8 m de profundidad en Kawagishi-cho y 42 a 7 m en el punto del casco antiguo.",
+        "safety": "Lo mismo en un solo número, como lo usan los especialistas: por debajo de 1 la arena se licúa antes de que acabe el terremoto. Kawagishi-cho da 0,73; el punto del casco antiguo, 1,4.",
+        "assumed": "Se supone que la arena es igual de densa a cualquier profundidad. En Kawagishi-cho era más densa a partir de unos 7 m; allí la sopa del modelo llega, pues, probablemente demasiado hondo. El suelo se calcula sin la carga de la casa.",
+        "left_out": "No se calcula: el agua que fluye entre las capas, el asentamiento posterior, el rozamiento en el pozo ni que el suelo líquido transmite peor las sacudidas. Esta página no juzga ningún terreno real.",
+        "link_quake": "Lo que el terremoto les hace a las propias casas:"
+      },
+      "sweet": {
+        "trick": "El suelo no se moja más. No se añade ni una gota de agua. La misma agua soporta de pronto lo que antes soportaban los granos, y el agua se deja apartar.",
+        "loose": "Por eso importa lo compacta que esté la arena. Un punto del casco antiguo de Niigata figura como lugar sin licuefacción en el mismo terremoto: no se conoce ningún rastro de ella en la superficie. Allí la arena era más densa: 22,7 golpes en vez de 6,8. En el modelo habría aguantado 42 ciclos a 7 m de profundidad, y el terremoto cuenta solo como 16.",
+        "long": "También cuenta la duración. Ponga la magnitud de Kawagishi-cho en 5,5 y deje igual la sacudida más fuerte: tras 3 ciclos ha terminado. A 3,8 m de profundidad el agua solo ha quitado a los granos el 38 % de su carga, y en el modelo el suelo resiste."
+      },
+      "symbols": {
+        "grains": "carga que soportan los granos",
+        "grains0": "carga de los granos antes del terremoto",
+        "load": "carga total del suelo de encima",
+        "u": "presión del agua entre los granos",
+        "g1": "peso de la arena sobre el agua subterránea, 18,1",
+        "g2": "peso de la arena mojada por debajo, 19,6",
+        "d": "profundidad del agua subterránea",
+        "z": "profundidad observada",
+        "r": "parte de la carga de los granos que ha pasado al agua",
+        "q": "magnitud auxiliar",
+        "N": "ciclos hasta ahora",
+        "NL": "ciclos hasta que la arena es sopa",
+        "zs": "profundidad a la que se detiene el pie del pozo",
+        "gs": "peso medio del pozo, 12",
+        "h": "altura del pozo, 3",
+        "e": "lo que sobresale el pozo",
+        "S": "solicitación de un ciclo",
+        "a": "sacudida más fuerte, como parte de la gravedad",
+        "rd": "parte de la sacudida que llega a esa profundidad",
+        "R": "solicitación que la arena aguanta 15 ciclos",
+        "B": "golpes de la sonda para 30 cm",
+        "k": "factor por la duración del terremoto",
+        "M": "magnitud",
+        "n": "ciclos uniformes del terremoto",
+        "K": "factor por la carga de encima, como máximo 1,1",
+        "p0": "presión del aire, 101,3",
+        "F": "seguridad; por debajo de 1 la arena se licúa"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "liquefaction_grains0": "carga de los granos antes del terremoto",
+        "liquefaction_load": "carga total del suelo de encima",
+        "liquefaction_u": "presión del agua entre los granos",
+        "liquefaction_g1": "peso de la arena sobre el agua subterránea, 18,1",
+        "liquefaction_g2": "peso de la arena mojada por debajo, 19,6",
+        "liquefaction_d": "profundidad del agua subterránea",
+        "liquefaction_z": "profundidad observada",
+        "liquefaction_r": "parte de la carga de los granos que ha pasado al agua",
+        "liquefaction_q": "magnitud auxiliar",
+        "liquefaction_N": "ciclos hasta ahora",
+        "liquefaction_NL": "ciclos hasta que la arena es sopa",
+        "liquefaction_zs": "profundidad a la que se detiene el pie del pozo",
+        "liquefaction_gs": "peso medio del pozo, 12",
+        "liquefaction_h": "altura del pozo, 3",
+        "liquefaction_e": "lo que sobresale el pozo",
+        "liquefaction_S": "solicitación de un ciclo",
+        "liquefaction_a": "sacudida más fuerte, como parte de la gravedad",
+        "liquefaction_rd": "parte de la sacudida que llega a esa profundidad",
+        "liquefaction_R": "solicitación que la arena aguanta 15 ciclos",
+        "liquefaction_k": "factor por la duración del terremoto",
+        "liquefaction_K": "factor por la carga de encima, como máximo 1,1",
+        "liquefaction_F": "seguridad; por debajo de 1 la arena se licúa"
+      },
+      "cases": {
+        "liquefaction": {
+          "grains": {
+            "title": "Carga de los granos: 53 kPa",
+            "setting": "Kawagishi-cho, a 3,8 m de profundidad, antes del terremoto.",
+            "reads": "Lo que soportan los granos.",
+            "why": "Comprueba el peso del suelo y la presión del agua. La tabla redondea a kPa enteros y a 0,1 m; por eso se admite una desviación del 2 %."
+          },
+          "shear": {
+            "title": "Solicitación en Kawagishi-cho: 0,136",
+            "setting": "Kawagishi-cho, a 3,8 m de profundidad, antes del terremoto.",
+            "reads": "El número S; en la página forma parte de la seguridad.",
+            "why": "Comprueba cuánto solicita un ciclo a la arena. La tabla da el valor para este lugar."
+          },
+          "old_town": {
+            "title": "Solicitación en el casco antiguo: 0,179",
+            "setting": "Casco antiguo, a 7 m de profundidad, antes del terremoto.",
+            "reads": "El número S; en la página forma parte de la seguridad.",
+            "why": "Comprueba la misma fórmula a más profundidad y con el agua subterránea más alta. El suelo de la tabla es allí algo más ligero que el del modelo; por eso se admite una desviación del 2 %. Inicie después el terremoto: la arena resiste."
+          },
+          "safety": {
+            "title": "Seguridad en Kawagishi-cho: 0,73",
+            "setting": "Kawagishi-cho, a 3,8 m de profundidad, antes del terremoto.",
+            "reads": "La seguridad; por debajo de 1 la arena se licúa.",
+            "why": "Comprueba toda la cadena hasta el número de ciclos. Los tres factores de la tabla están redondeados; por eso se admite una desviación del 1 %.",
+            "step": "Con 6,8 golpes la curva da R = 0,097. Por 0,97 por la duración y 1,05 por la carga, ambos de la tabla, dividido entre 0,136: resulta 0,73."
+          },
+          "half": {
+            "title": "La mitad de la carga tras el 62 % de los ciclos",
+            "setting": "Kawagishi-cho, a 3,8 m de profundidad, tras 3,9 de 6,4 ciclos.",
+            "reads": "La parte r: los granos soportan 27 en vez de 54 kPa.",
+            "why": "Comprueba la curva en su punto medio. Allí q es exactamente un medio, el arcoseno es cero y r es exactamente un medio."
+          },
+          "shaft": {
+            "title": "Cuánto sube el pozo vacío: 1,125 m",
+            "setting": "Kawagishi-cho, pero con el agua subterránea a 0,5 m, al final del terremoto.",
+            "reads": "Cuánto sobresale el pozo del suelo.",
+            "why": "Comprueba el empuje en la sopa. Este pozo no se ha medido; su peso es supuesto.",
+            "step": "El pozo presiona con 12 · 3 = 36 kPa. El medio metro sobre el agua subterránea da 9,05 kPa, y la arena mojada da los otros 26,95 kPa tras 1,375 m más. El pie queda, pues, a 1,875 m de profundidad, y sobresalen 1,125 m."
+          }
+        }
+      }
+    }
+  }
+}

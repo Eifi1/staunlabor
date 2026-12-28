@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "candlepower": {
+      "at": {
+        "see": "On the left is a person, on the right are old 100 W light bulbs. As many of them glow as together use the same power as the person does right now. One that glows faintly stands for a part of 100 W.",
+        "set": "Let the day run, or move the time of day yourself. Below you see the whole day, and at the bottom a hall full of people as a heater."
+      },
+      "view_day": "A person and as many light bulbs as use the same power; below, the person’s power through the day",
+      "view_hall": "A hall full of people and as many fan heaters as give the same heat",
+      "activities": {
+        "sleep": "asleep",
+        "still": "sitting still",
+        "desk": "at the desk",
+        "house": "housework",
+        "walk": "walking",
+        "run": "jogging"
+      },
+      "scene": {
+        "hours": "time of day, h",
+        "people": "People in the hall: {{people}}",
+        "heaters": "Fan heaters of 2 kW: {{heaters}}"
+      },
+      "play": {
+        "title": "A day in watts",
+        "hint": "Let the day run and watch the light bulbs. Then set who it is and what they do.",
+        "caption": "Below is the power through the day, strong up to the time set, pale after it. The dashed line is the mean of the whole day.",
+        "hall_caption": "Each dot is a person like the one set above, sitting still.",
+        "sit": "Sit still",
+        "jog": "Jog",
+        "sex": "Equation for",
+        "sexes": {
+          "female": "Women",
+          "male": "Men"
+        },
+        "age": "Age in years",
+        "ages": {
+          "18": "18–30",
+          "30": "30–60",
+          "60": "60 and over"
+        },
+        "mass": "Mass",
+        "hour": "Time of day",
+        "hour_hint": "The order is fixed: sleep from 23:00 to 7:00, quiet from 21:00. Whatever is not taken of the hours between belongs to the desk.",
+        "house_h": "Housework a day",
+        "walk_h": "Walking a day",
+        "run_h": "Jogging a day",
+        "run_hint": "With the report’s mean for long-distance running. Whoever runs faster needs more.",
+        "people": "People in the hall",
+        "people_hint": "All are like the person set above and sit still.",
+        "status": "{{time}}, {{what}}: {{watts}} W. Light bulbs of 100 W: {{bulbs}}.",
+        "tiles": {
+          "rest": "At complete rest",
+          "mean": "Mean of the day",
+          "so_far": "Since midnight",
+          "day": "Whole day",
+          "kcal": "Whole day, kilocalories",
+          "bread": "Whole day, as bread"
+        }
+      },
+      "model": {
+        "intro": "A watt measures how fast energy is used: one joule a second. Even a person doing nothing needs energy all the time, for heart, brain, liver and a temperature of about 37 °C. It comes from food.",
+        "rest": "This is what a body needs on average at complete rest, awake, fasting and warm. It grows with the mass; the two numbers depend on sex and age. For a man of 70 kg between 30 and 60 years it is 81 W, for a woman of 60 kg 65 W.",
+        "spread": "The equation comes from measurements on many people and holds for groups. For a single man of that age it is typically off by 8 W. It does not say how much anyone should eat.",
+        "activity": "Whoever does something needs a multiple of it. The report of the FAO, the WHO and the United Nations University gives 1.2 times for sitting quietly, 1.5 for office work, 2.8 for housework and 3.2 for walking. For long-distance running it gives 6.34 for men and 6.55 for women.",
+        "heat": "Almost all of it ends up as heat, as with the light bulb, which turns less than 5 % into visible light. Work done on something else is an exception: on a bicycle, on a longer ride, on average about 25 % of the energy the muscles use goes into the pedals."
+      },
+      "computed": {
+        "intro": "The day has eight hours of sleep and two quiet hours in the evening. You set housework, walking and jogging; the rest belongs to the desk. This division is the page’s choice.",
+        "day": "The day’s energy is the sum over its stretches, each with its power and its length. With the starting values it is 11.5 MJ or 2753 kilocalories. As bread that is 1038 g, taking 1110 kJ in 100 g.",
+        "hall": "In a hall the powers add up. 200 people like the one set at the start give off 19.5 kW sitting still. That is almost ten fan heaters of 2 kW.",
+        "air": "Not all of it warms the air at once: a part leaves with the water vapour from skin and breath. An older table for air conditioning counts 100 W for a seated man, in a room at 22 °C 72 W as heat one can feel and 28 W in the vapour.",
+        "left_out": "Left out is what cold, heat, illness and pregnancy change, what digestion costs, and that the body goes on using more for a while after jogging. Children have equations of their own. The jumps in the drawing do not exist in reality: the body takes minutes to adjust."
+      },
+      "sweet": {
+        "answer": "In this model a man of 70 kg between 30 and 60 years uses 97 W sitting still, almost exactly one old 100-watt bulb. A woman of 60 kg comes to 77 W. Asleep he uses 81 W, jogging 515 W, a good five bulbs. Averaged over the page’s whole day it is 133 W.",
+        "label": "This turns any figure about food into a power: a day’s energy divided by 86,400 seconds. 2000 kilocalories a day are 97 W, again about one light bulb.",
+        "skin": "Why does the bulb get burning hot and the person not? The person gives off heat over far more surface. 97 W on 1.8 m² of skin is 54 W per square metre. For a ball 6 cm across, the size of a bulb, 100 W comes to about 160 times as much per square metre.",
+        "station": "This is put to use, too: in Stockholm the body heat of the people in the Central Station helps to warm a building across the road.",
+        "links": "How much of it reaches the pedals, what is in food, and why small animals need so much:"
+      },
+      "symbols": {
+        "P0": "the power at complete rest, the basal metabolic rate",
+        "a": "what each kilogram adds a day; 48,000 for men from 30 to 60",
+        "m": "the person’s mass",
+        "b": "the part a day that does not depend on the mass; 3.653 million for the same men",
+        "td": "the length of a day, 86,400 seconds",
+        "P": "the power for what the person is doing",
+        "f": "the multiple of the basal rate that an activity needs",
+        "E": "the energy of a whole day",
+        "Pi": "the power in one stretch of the day",
+        "ti": "the length of that stretch",
+        "PH": "the heat all the people in the hall give off a second",
+        "N": "the number of people",
+        "mean": "the mean power over the whole day",
+        "q": "the power on each square metre of surface",
+        "A": "the surface; an average person’s skin measures 1.8"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "candlepower_P0": "the power at complete rest, the basal metabolic rate",
+        "candlepower_a": "what each kilogram adds a day; 48,000 for men from 30 to 60",
+        "candlepower_m": "the person’s mass",
+        "candlepower_b": "the part a day that does not depend on the mass; 3.653 million for the same men",
+        "candlepower_td": "the length of a day, 86,400 seconds",
+        "candlepower_P": "the power for what the person is doing",
+        "candlepower_f": "the multiple of the basal rate that an activity needs",
+        "candlepower_ti": "the length of that stretch",
+        "candlepower_PH": "the heat all the people in the hall give off a second",
+        "candlepower_N": "the number of people",
+        "candlepower_mean": "the mean power over the whole day",
+        "candlepower_E0": "the energy of a day at complete rest",
+        "candlepower_fi": "the multiple of the basal rate in one stretch of the day"
+      },
+      "cases": {
+        "candlepower": {
+          "women": {
+            "title": "Women of 55 kg at rest: 5.40 MJ a day",
+            "setting": "Equation for women from 30 to 60 years, 55 kg.",
+            "reads": "The energy the body needs in a day at complete rest.",
+            "why": "Checks the equation against an example from the report itself. It rounds; the page computes 5.408."
+          },
+          "men": {
+            "title": "Young men of 70 kg at rest: 7.30 MJ a day",
+            "setting": "Equation for men from 18 to 30 years, 70 kg.",
+            "reads": "The energy the body needs in a day at complete rest.",
+            "why": "Checks another line of the table, for another sex and age. The page computes 7.306."
+          },
+          "eighty": {
+            "title": "A person at rest: about 80 W",
+            "setting": "A man of 70 kg, 30 to 60 years old.",
+            "reads": "The power at complete rest.",
+            "why": "Checks the conversion from megajoules a day into watts. The source gives a round number and does not say for whom; the page computes 81.2 W."
+          },
+          "seated": {
+            "title": "A man in the cinema: 100 W",
+            "setting": "The same man at 22:00, sitting still.",
+            "reads": "His power at that time.",
+            "why": "Compares with a number from another trade: this is how air conditioning counts by older standards. The table does not say for what mass; the page computes 97.4 W."
+          },
+          "day": {
+            "title": "The whole day on average: 133.3 W",
+            "setting": "The starting day: 3 h of housework, 1 h of walking, half an hour of jogging.",
+            "reads": "The mean power of the day.",
+            "why": "Checks that no stretch of the day is missing or counted twice.",
+            "step": "Hours times multiple: 8 · 1 + 2 · 1.2 + 9.5 · 1.5 + 3 · 2.8 + 1 · 3.2 + 0.5 · 6.34 = 39.42. Divided by 24 that is 1.6425. Times 81.17 W at rest gives 133.3 W."
+          },
+          "hall": {
+            "title": "200 people in the hall: 19.5 kW",
+            "setting": "200 men of 70 kg, 30 to 60 years old, sitting still.",
+            "reads": "The heat they give off together a second.",
+            "why": "Checks that everyone in the hall sits still, even while the person above does something else.",
+            "step": "At rest 0.048 · 70 + 3.653 = 7.013 MJ a day, divided by 86,400 s that is 81.17 W. Times 1.2 for sitting and times 200 gives 19,481 W."
+          }
+        }
+      }
+    }
+  }
+}

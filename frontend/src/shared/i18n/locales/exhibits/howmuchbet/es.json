@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "howmuchbet": {
+      "at": {
+        "game": "Cien jugadores tienen 100 francos cada uno y una moneda que les ayuda: ganan de media 60 de cada 100 lanzamientos. Antes de cada lanzamiento, cada uno apuesta la misma parte de todo lo que tiene en ese momento. Si gana, recupera su apuesta y recibe otro tanto. Si pierde, la apuesta desaparece.",
+        "question": "¿Qué parte apostaría usted? Aquí todo está calculado, nadie juega por dinero. La página no da consejos sobre juego ni inversiones, no guarda nada y no envía nada."
+      },
+      "view": {
+        "players": "El dinero de cien jugadores, lanzamiento a lanzamiento, con el del medio destacado",
+        "francs": "Francos por jugador",
+        "tosses": "lanzamientos",
+        "broke": "menos de 1 franco",
+        "growth": "Crecimiento por lanzamiento según la parte apostada, para el jugador del medio y para el promedio",
+        "per_toss": "Crecimiento por lanzamiento, %",
+        "share": "parte apostada, %"
+      },
+      "legend": {
+        "players": "un jugador",
+        "middle": "el jugador del medio",
+        "average": "promedio de todos los jugadores posibles"
+      },
+      "play": {
+        "title": "Apostar una parte y lanzar",
+        "hint": "Elija qué parte de su dinero apuesta cada uno y deje que lancen. Después mueva la parte: salen los mismos lanzamientos, solo cambia la apuesta.",
+        "other": "Otra suerte",
+        "caption": "La escala cuenta en potencias de diez: 10⁶ es un millón. La línea gruesa es el medio: la mitad de los jugadores tiene más, la otra mitad menos. Menos de una centésima de franco se dibuja en el borde inferior; las sumas muy grandes salen por arriba.",
+        "share": "Parte apostada",
+        "chance": "Probabilidad de ganar un lanzamiento",
+        "tosses": "Lanzamientos hasta ahora",
+        "status": {
+          "start": "Aún no hay lanzamientos: {{players}} jugadores con 100 francos cada uno.",
+          "running": "Las monedas caen.",
+          "after": "Tras el lanzamiento {{tosses}}: {{players}} jugadores, de ellos {{ahead}} con ganancia y {{broke}} con menos de 1 franco."
+        },
+        "verdict": {
+          "nothing": "Quien no apuesta nada no gana nada ni pierde nada.",
+          "less": "Apostando un {{share}} %, el dinero del medio crece a la larga un {{growth}} % por lanzamiento. Con algo más de apuesta iría más rápido.",
+          "best": "Apostando un {{share}} %, el dinero del medio crece a la larga un {{growth}} % por lanzamiento. Con esta moneda no puede ir más rápido.",
+          "more": "Apostando un {{share}} %, el dinero del medio crece a la larga un {{growth}} % por lanzamiento. Con algo menos de apuesta iría más rápido.",
+          "still": "Apostando un {{share}} %, el dinero del medio casi no se mueve a la larga, aunque la moneda gana {{chance}} de cada 100 lanzamientos.",
+          "shrinks": "Apostando un {{share}} %, el dinero del medio mengua a la larga un {{growth}} % por lanzamiento, aunque la moneda gana {{chance}} de cada 100 lanzamientos.",
+          "all": "Quien lo apuesta todo se queda sin nada tras el primer lanzamiento perdido."
+        }
+      },
+      "figures": {
+        "middle": "Jugador del medio, francos",
+        "ahead": "Jugadores con ganancia",
+        "broke": "Jugadores con menos de 1 franco",
+        "richest": "Parte del más rico en el dinero de todos"
+      },
+      "sweet": {
+        "answer": "En este juego, el dinero del jugador del medio crece más rápido si apuesta tantos puntos por ciento como la moneda gana más veces de las que pierde. Con 60 lanzamientos ganados y 40 perdidos de cada 100, eso es un 20 %. A partir de casi el doble, un 38,9 %, el crecimiento se vuelve mengua.",
+        "why": "La razón: una ganancia y una pérdida no se compensan. Quien apuesta la mitad y primero gana y luego pierde pasa de 100 a 150 y después a 75 francos. Ni siquiera bastan tres ganancias por cada dos pérdidas, lo que da la moneda de media: quedan 84 francos. Quien apuesta solo un 20 % tiene 111 tras los mismos cinco lanzamientos.",
+        "middle": "jugador del medio",
+        "average": "promedio",
+        "caption": "Con un {{chance}} % de probabilidad de ganar: el punto lleno está donde crece más rápido, con un {{best}} % apostado. Desde un {{even}} % mengua. El anillo es su apuesta; si mengua más de un 4 % por lanzamiento, está en el borde inferior.",
+        "few": "El promedio cuenta lo contrario: cuanto más se apuesta, más rápido crece. Apostando la mitad y con un 60 % de probabilidad de ganar, llega tras 300 lanzamientos a unos 260 billones de francos. Lo sostienen unos pocos con una suerte inaudita. Al mismo tiempo, 74 de cada 100 jugadores tienen de media menos de 1 franco, y solo 13 están en ganancia.",
+        "twice": "Con un 60 % de probabilidad de ganar, la mitad de esa apuesta, un 10 %, da todavía tres cuartos del crecimiento más rápido: 1,52 en lugar de 2,03 % por lanzamiento. Con el doble, un 40 %, el dinero del medio ya mengua un 0,24 % por lanzamiento. Apostar poco cuesta velocidad; apostar demasiado cuesta el dinero."
+      },
+      "shares": {
+        "table": "Cuatro apuestas tras 300 lanzamientos",
+        "share": "Apuesta",
+        "middle": "Medio, francos",
+        "ahead": "con ganancia, %",
+        "broke": "menos de 1 fr., %",
+        "half": "{{share}} %, la mitad",
+        "best": "{{share}} %, lo más rápido",
+        "double": "{{share}} %, el doble",
+        "all": "{{share}} %, todo"
+      },
+      "model": {
+        "intro": "En el modelo, la probabilidad de ganar se conoce con exactitud y es siempre la misma, y ningún lanzamiento sabe nada del anterior. El dinero se puede dividir tanto como se quiera y no hay límite por arriba.",
+        "money": "Cada ganancia multiplica el dinero por 1 + f, cada pérdida por 1 − f. Solo cuenta el número de ganancias y pérdidas, no su orden.",
+        "average": "El promedio de todos los jugadores posibles. Con una moneda favorable sube con cada punto más que se apuesta. Quien solo mirara eso tendría que apostarlo todo.",
+        "growth": "Así crece a la larga el dinero del medio por lanzamiento: una parte p de los lanzamientos gana, una parte q pierde. Con un 60 % de probabilidad de ganar y un 20 % apostado es un 2,03 % por lanzamiento, mientras el promedio crece un 4 %.",
+        "best": "La parte con la que este crecimiento es máximo. Es lo que la moneda gana más a menudo de lo que pierde.",
+        "bits": "En 1956, John L. Kelly reconoció en ello la teoría de la comunicación. Imagine una línea con ruido que anuncia cada resultado de antemano y acierta con la probabilidad p. El crecimiento más rápido, contado en duplicaciones por lanzamiento, es exactamente la información que transmite. Con un {{chance}} % son {{bits}} bits por lanzamiento. Un bit entero significaría que el dinero se duplica en cada lanzamiento.",
+        "ruin": "Quien lo apuesta todo está acabado tras cinco lanzamientos en 92 de cada 100 casos, con un 60 % de probabilidad de ganar. Quien apuesta menos nunca tiene exactamente cero en el modelo; «menos de 1 franco» es el límite de esta página. Pero si la apuesta supera el punto en que empieza a menguar, el dinero cae casi con seguridad algún día para siempre por debajo de cualquier suma, por pequeña que sea.",
+        "people": "Las personas apuestan de otro modo. Victor Haghani y Richard Dewey dieron a {{subjects}} personas, sobre todo estudiantes y jóvenes profesionales de las finanzas, 25 dólares a cada una y una moneda en el ordenador que sale cara en 60 de cada 100 lanzamientos. Todas lo sabían. Podían apostar cada vez cuanto quisieran, durante media hora, y ganar como mucho 250 dólares; a cuánto ascendía ese tope solo lo supieron al acercarse a él. El {{bust}} % tenía al final menos de 2 dólares, el {{reached}} % llegó al tope o cerca de él. {{all}} personas apostaron en algún momento todo a un lanzamiento.",
+        "limits": "El modelo no es un consejo. En la vida rara vez se conoce la probabilidad con exactitud, y quien la sobrestima apuesta demasiado con la misma regla. El crecimiento más rápido es además solo un objetivo entre varios, y oscila mucho: con un 60 % de probabilidad de ganar y un 20 % apostado, tras 300 lanzamientos 4 de cada 100 jugadores siguen teniendo menos que al principio.",
+        "ruin_link": "Apuestas fijas hasta que una bolsa queda vacía:",
+        "stpetersburg_link": "Otro promedio que casi nadie llega a ver:",
+        "parrondo_link": "Cuando las probabilidades son malas y aun así se gana:"
+      },
+      "computed": {
+        "draw": "Aquí no hay ninguna ecuación diferencial, solo azar. Un generador de números aleatorios con un valor inicial fijo determina 300 lanzamientos para cada uno de los 100 jugadores. Con otra apuesta salen los mismos lanzamientos. Otra moneda recibe también los mismos números; solo convierte más o menos de ellos en ganancia.",
+        "binomial": "La tabla del truco no necesita lanzamientos sorteados: así de probables son W lanzamientos ganados de n. Sumado sobre todos los W, da el medio, los jugadores con ganancia y los que tienen menos de 1 franco.",
+        "even": "Para la apuesta a partir de la cual mengua no hay fórmula sencilla. Se encuentra por acotación: el intervalo en que debe estar se divide por la mitad sesenta veces.",
+        "left_out": "Se han dejado fuera: una apuesta mínima, un tope a la ganancia, una probabilidad solo estimada, apuestas que cambian durante el juego, otros premios y lo que el dinero significa para uno."
+      },
+      "symbols": {
+        "f": "parte del dinero apostada, de 0 a 1",
+        "p": "probabilidad de ganar un lanzamiento, de 0 a 1",
+        "q": "probabilidad de perderlo, 1 − p",
+        "M0": "dinero al principio, en francos",
+        "M": "dinero tras los lanzamientos, en francos",
+        "W": "número de lanzamientos ganados",
+        "L": "número de lanzamientos perdidos",
+        "E": "promedio de todos los jugadores posibles, en francos",
+        "n": "número de lanzamientos",
+        "w": "crecimiento del medio por lanzamiento, 0,02 significa 2 %",
+        "best": "parte con el crecimiento más rápido, de 0 a 1",
+        "G": "crecimiento más rápido, en bits por lanzamiento",
+        "PW": "probabilidad de que ganen exactamente W lanzamientos"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "howmuchbet_f": "parte del dinero apostada, de 0 a 1",
+        "howmuchbet_p": "probabilidad de ganar un lanzamiento, de 0 a 1",
+        "howmuchbet_q": "probabilidad de perderlo, 1 − p",
+        "howmuchbet_M0": "dinero al principio, en francos",
+        "howmuchbet_M": "dinero tras los lanzamientos, en francos",
+        "howmuchbet_E": "promedio de todos los jugadores posibles, en francos",
+        "howmuchbet_n": "número de lanzamientos",
+        "howmuchbet_w": "crecimiento del medio por lanzamiento, 0,02 significa 2 %",
+        "howmuchbet_best": "parte con el crecimiento más rápido, de 0 a 1",
+        "howmuchbet_even": "parte a partir de la cual mengua, de 0 a 1",
+        "howmuchbet_P": "probabilidad de haberlo perdido todo"
+      },
+      "cases": {
+        "howmuchbet": {
+          "best": {
+            "title": "Con un 53 % de probabilidad, un 6 % es lo más rápido",
+            "setting": "Probabilidad de ganar 53 %, apuesta 6 %.",
+            "reads": "Probabilidad de ganar menos probabilidad de perder.",
+            "why": "Comprueba la parte con el crecimiento más rápido en el ejemplo de Thorp. A mano: 0,53 − 0,47 = 0,06."
+          },
+          "rate": {
+            "title": "Con un 6 % crece un 0,18 % por lanzamiento",
+            "setting": "Probabilidad de ganar 53 %, apuesta 6 %.",
+            "reads": "El crecimiento del dinero del medio, por lanzamiento.",
+            "why": "Comprueba la curva del crecimiento en su punto más alto. Se admite un 0,03 %, pues la fuente da cuatro cifras.",
+            "step": "Thorp da el logaritmo natural del factor por lanzamiento: 0,001801. El factor mismo es e elevado a 0,001801, es decir 1,0018026. Eso es un crecimiento del 0,18026 %."
+          },
+          "even": {
+            "title": "Desde casi un 12 % mengua",
+            "setting": "Probabilidad de ganar 53 %, apuesta 12 %.",
+            "reads": "La apuesta con la que el dinero del medio ni crece ni mengua.",
+            "why": "Comprueba la acotación. Thorp imprime 0,11973 con un signo menos detrás, es decir, un poco por debajo. La página obtiene 0,11971. Se admite un 0,03 %."
+          },
+          "allin": {
+            "title": "Quien lo apuesta todo suele acabar en cinco lanzamientos",
+            "setting": "Probabilidad de ganar 60 %, apuesta 100 %, 5 lanzamientos.",
+            "reads": "Todos los casos salvo cinco ganancias seguidas.",
+            "why": "Comprueba la suma de todos los resultados en un caso que se entiende de cabeza. A mano: 0,6 a la quinta es 0,07776, queda un 92,224 %. Los cien jugadores sorteados están cerca."
+          },
+          "middle": {
+            "title": "En el medio, 100 francos se convierten en 42 000",
+            "setting": "Probabilidad de ganar 60 %, apuesta 20 %, 300 lanzamientos.",
+            "reads": "180 lanzamientos ganados y 120 perdidos.",
+            "why": "Comprueba el medio tal como lo dan Haghani y Dewey para su experimento. Se admite una centésima de punto, pues redondean a dólares enteros.",
+            "step": "Allí se empieza con 25 dólares y se acaba con 10 504. Aquí son 100 francos, cuatro veces más: 42 016."
+          },
+          "average": {
+            "title": "El promedio de los mismos lanzamientos: 12,9 millones",
+            "setting": "Probabilidad de ganar 60 %, apuesta 20 %, 300 lanzamientos.",
+            "reads": "El dinero promediado entre todos los jugadores posibles.",
+            "why": "Comprueba la línea discontinua. El promedio crece un 4 % por lanzamiento y tras 300 lanzamientos es unas trescientas veces el medio.",
+            "step": "Allí son 3 220 637 dólares a partir de 25. De 100 francos sale cuatro veces más: 12 882 548."
+          }
+        }
+      }
+    }
+  }
+}

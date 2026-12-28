@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "capturefish": {
+      "view": "On the left the lake with the fish still in it after the catch, on the right the net with those caught; marked fish are coloured",
+      "axes": {
+        "lake": "still in the lake: {{fish}}",
+        "net": "in the net: {{fish}}",
+        "with_mark": "with a mark: {{fish}}"
+      },
+      "at": {
+        "lake": "In an invented lake there are 1000 fish, but nobody knows that. On the first day 100 are caught, each is given a mark and let go. Once they have mixed with the others, a second net brings up 100 fish again. All that is counted is how many of them wear a mark.",
+        "do": "Bring up net after net: how far do the estimates scatter? Then let marks fall off, or let the marked fish shun the net. Does a larger net help against that?"
+      },
+      "play": {
+        "title": "The second net",
+        "hint": "Once started, net after net is added, first one by one, then in larger steps. Before each net all the fish are back in the lake.",
+        "caption": "Left the lake, right the net. Filled in colour: with a mark. Outline only: has lost its mark and counts as unmarked. Grey: never caught before.",
+        "next": "One more net",
+        "fish": "Fish in the lake",
+        "fish_hint": "The number that in reality nobody knows. The estimate does not use it.",
+        "marked": "Marked fish",
+        "caught": "Fish in the second net",
+        "ready": "Marked fish enter the net",
+        "ready_hint": "How many times as readily a marked fish is caught as another. At 1 all are alike; below, the marked ones shun the net; above, it draws them.",
+        "lost": "Marks lost",
+        "lost_hint": "Share of the marks that fall off before the second net."
+      },
+      "status": {
+        "latest": "Net {{number}}: {{found}} of {{caught}} fish with a mark, which makes {{fish}} fish in the lake.",
+        "none": "Net {{number}}: none of the {{caught}} fish wears a mark. That gives no estimate, for one would divide by nought.",
+        "truth": "In truth there are {{fish}}."
+      },
+      "nets": {
+        "view": "Columns for the estimates of all nets so far, a line for what is to be expected in the long run, and an upright line at the true number",
+        "truth": "in truth: {{fish}}",
+        "axis": "estimated fish",
+        "caption": "Columns: how often the nets so far gave which number. Line: what very many nets give. Triangle: the latest net. At the far right stands everything from three times on, nets without a mark too."
+      },
+      "figures": {
+        "many_title": "Very many nets",
+        "mean": "Marks in the net, on average",
+        "centre": "Estimate from that",
+        "low": "Middle 95%: from",
+        "high": "Middle 95%: to",
+        "no_end": "open at the top: nets without a mark are among them",
+        "corrected_mean": "Corrected estimate, on average",
+        "held": "Range holds the truth"
+      },
+      "own": {
+        "title": "With numbers of your own",
+        "hint": "It need not be fish: beans in a jar will do. Mark a handful, mix well, take a handful again.",
+        "marked": "Marked",
+        "caught": "Caught afterwards",
+        "found": "With a mark among these",
+        "result": "The result",
+        "estimate": "Estimate",
+        "no_mark": "none: one would divide by nought",
+        "corrected": "Corrected estimate",
+        "low": "95% range: from",
+        "high": "95% range: to"
+      },
+      "effort": {
+        "view": "Bars for the middle 95 per cent of the estimates with nets of 100 to 500 fish: with 300 marked fish they are much shorter than with 100",
+        "up": "estimated fish",
+        "axis": "fish in the second net",
+        "marked": "{{fish}} marked",
+        "caption": "In the lake of 1000 fish, all equally easy to catch: where the middle 95% of the estimates lie."
+      },
+      "model": {
+        "intro": "A mark makes a part of the fish recognisable, and the size of that part is known. If the marks are well spread, their share in the net is the same as in the lake. From this follows the number of all fish.",
+        "share": "The share of marks in the net is roughly that in the lake. Solved for the number of all fish, this gives the estimate: marked times caught, divided by those caught again.",
+        "lean": "This simple estimate comes out a little too large on average, and without a single mark in the net there is none. A small correction mends both.",
+        "corrected": "Chapman’s correction. If all fish are equally easy to catch, it is exactly right on average when marked and caught together are more than the fish in the lake, and otherwise nearly so once enough marks come back.",
+        "swing": "This is how much the number of marks in the net swings, compared with its average. What counts most is how many marks come back: half the swing takes about four times as many.",
+        "swing_numbers": "With 100 marked and 100 caught among 1000, 10 marks come back on average, and their number swings by 28%. With 300 of each it is 90, and it swings by 7%.",
+        "range": "So every net gives a range of its own, without the truth being known. If all fish are equally easy to catch and every mark holds, it should contain the true number for about 95 nets in 100; at the page’s start it is 96.",
+        "stray": "If marks fall off or marked fish shun the net, the estimates gather around a wrong number. The formula holds for a net that is small beside the lake."
+      },
+      "symbols": {
+        "N": "number of all fish in the lake",
+        "M": "number of marked fish",
+        "C": "number of fish in the second net",
+        "R": "number of fish with a mark in the second net",
+        "guess": "estimated number of all fish",
+        "NC": "corrected estimate of the number of all fish",
+        "s": "spread of the number of marks in the net",
+        "mean": "number of marks in the net, averaged over many nets",
+        "ends": "upper and lower end of the range, in fish",
+        "S": "all fish ever held in hand, less half a one: M + C − R − ½",
+        "a": "fish without a mark in the net, plus half a one: C − R + ½",
+        "b": "marked fish not in the net, plus half a one: M − R + ½",
+        "c": "marked fish in the net, plus half a one: R + ½",
+        "sigma": "uncertainty of the estimate on a logarithmic scale, without a unit",
+        "v": "share of the marks that were lost",
+        "w": "how many times as readily a marked fish is caught"
+      },
+      "computed": {
+        "draw": "A random generator in the browser fills each net fish by fish from those still in the lake. None is caught twice. Where a fish swims in the drawing is decoration; how many there are of each kind is computed.",
+        "chances": "For the line and the figures on very many nets no dice are thrown: the chance of every possible number of marks is worked out exactly, fish by fish, and then the lost marks are taken off. If all are equally easy to catch, this is the hypergeometric distribution.",
+        "left_out": "Much that makes a lake difficult is left out: fish that die, hatch or swim away between the nets, marks that are overlooked, and marked fish still keeping together. In practice one often catches more than twice; there are further methods for that."
+      },
+      "sweet": {
+        "answer": "One does not count the fish but the marks. If 10 of 100 fish in the net wear a mark, so presumably does about every tenth in the lake. As 100 marks are out there, some 1000 fish must be swimming in it. This is right only if a marked fish is caught as readily as any other and keeps its mark.",
+        "scatter": "A single net can be far off. With 100 marked and 100 caught fish the middle 95% of the estimates lie between 625 and 2000, with 300 of each between 874 and 1169. More marks help as well as a larger net.",
+        "lean": "Size does not help against an error that all nets share. If in this model every fifth mark falls off, the estimates gather around 1250 instead of 1000; with 300 fish of each the middle 95% then lie between 1071 and 1500, and the truth is no longer among them. If marked fish enter the net only half as readily, 1000 fish become about 1850 with 100 of each.",
+        "never": "That is why researchers sometimes give an animal two marks: how many come back with only one tells how many have lost both. And what never goes into a net does not appear in the sum: a net holds only fish above a certain size, and nobody counts the smaller ones.",
+        "history": "The Danish fisheries biologist C. G. J. Petersen was the first to use the method on animals, in 1896. With the same idea John Graunt had estimated the population of London as early as 1662.",
+        "poll_link": "Whoever polls people, too, goes from a few to all:",
+        "guess_link": "Without marks, by eye alone:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "capturefish": {
+          "hares": {
+            "title": "Hares in Minnesota: 2383",
+            "setting": "948 animals marked, 421 caught afterwards, 167 of them with a mark.",
+            "reads": "The corrected estimate.",
+            "why": "Checks Chapman’s correction against a count from the winter of 1932/33. The source gives whole hares, so half a one is allowed."
+          },
+          "turtles": {
+            "title": "Turtles: the range reaches to 65",
+            "setting": "10 turtles marked, 15 caught afterwards, 5 of them with a mark.",
+            "reads": "The upper end of the 95% range.",
+            "why": "Checks the range where it is very wide: the estimate is 30, the 95% range goes from 22 to 65. The source rounds to whole animals, so 0.8% is allowed."
+          },
+          "salamanders": {
+            "title": "A pond whose salamanders were known",
+            "setting": "552 larvae of the tiger salamander marked, 312 caught afterwards, 200 of them with a mark.",
+            "reads": "The estimate, compared with the 875 animals in the pond.",
+            "why": "Checks the method itself on living animals whose number was known. Chance alone scatters by 3.5% here; twice that is allowed. One pond does not prove that it always goes so well."
+          },
+          "thousand": {
+            "title": "500 samples from a thousand animals",
+            "setting": "1000 animals, 400 marked, 400 in the second catch, all equally easy to catch.",
+            "reads": "Share of the estimates below 910 or above 1105.",
+            "why": "Checks how far the estimates scatter. In the source 22 of 500 drawn lay outside. So few swing by a fifth themselves; twice that is allowed."
+          },
+          "lost": {
+            "title": "Every fifth mark gone: 1250",
+            "setting": "1000 fish, 100 marked, 20% of the marks lost, 100 in the second net.",
+            "reads": "“Estimate from that” for very many nets.",
+            "why": "Checks what the source takes for granted: that no mark falls off. If some do, the estimate comes out too large.",
+            "step": "Of 100 marks 80 remain. Among 100 of 1000 fish there are 100 · 80/1000 = 8 of them on average. But one reckons with 100 marks given out: 100 · 100/8 = 1250."
+          },
+          "shy": {
+            "title": "Marked fish shun the net: 1900",
+            "setting": "1000 fish, 100 marked, these half as easy to catch as the others, 20 in the second net.",
+            "reads": "“Estimate from that” for very many nets.",
+            "why": "Checks the most important condition: that marked and unmarked animals are equally easy to catch. The formula holds for a very small net; with 20 fish 1% is allowed.",
+            "step": "Half as easy to catch means that 100 marked fish count like 50 in the catch. Their share in the net is 50/(50 + 900). The estimate is 100 divided by that share: 100 · 950/50 = 1900."
+          }
+        }
+      },
+      "symbols": {
+        "capturefish_N": "estimated number of all animals",
+        "capturefish_NC": "corrected estimate of the number of all animals",
+        "capturefish_Nplus": "upper end of the 95% range, in animals",
+        "capturefish_sigma": "uncertainty of the estimate on a logarithmic scale, without a unit",
+        "capturefish_P": "share of the estimates outside the bounds"
+      }
+    }
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "experiments": {
+    "lightcogwheel": {
+      "at": {
+        "light": "Una lampada illumina, attraverso il vano di una ruota dentata, uno specchio a 8,6 km. Da lì la luce torna, attraverso la stessa ruota, fino all’occhio. Se la ruota gira piano, passa ancora per lo stesso vano; se gira abbastanza veloce, nel frattempo davanti c’è un dente.",
+        "find": "Così Hippolyte Fizeau cronometrò la luce nel 1849. Lei fa girare la sua ruota: a quale velocità si spegne la stella nel telescopio?"
+      },
+      "view_light": "Ruota dentata, specchio e la luce tra i due, molto rallentata; in basso la stella che vede l’occhio",
+      "view_chart": "Luminosità della stella secondo i giri al secondo",
+      "scene": {
+        "lamp": "Lampada",
+        "eye": "Occhio",
+        "wheel": "Ruota dentata",
+        "mirror": "Specchio",
+        "out": "andata",
+        "back": "ritorno",
+        "star": "Stella nel telescopio: {{brightness}} %",
+        "turns": "{{turns}} giri al secondo"
+      },
+      "chart": {
+        "up": "Luminosità, % della luce più viva",
+        "along": "Giri al secondo",
+        "fizeau": "Fizeau: fino a {{most}}"
+      },
+      "play": {
+        "title": "Giri finché si fa buio",
+        "hint": "Cambi i giri e osservi la stella in basso. Il movimento in alto è al rallentatore e si può fermare.",
+        "caption": "Il bordo della ruota dentata, srotolato: i blocchi scuri sono denti e scendono attraverso il fascio. In arancione la luce all’andata, sotto, in un altro colore, quella al ritorno. Tutto è molto rallentato e il percorso accorciato; con la ruota veloce il rallentatore va ancora più piano.",
+        "chart_caption": "Il punto è la Sua velocità di rotazione. Nella striscia grigia in fondo l’occhio crede spenta la stella; la sua altezza, 5 %, è un’ipotesi.",
+        "turns": "Giri",
+        "turns_hint": "Giri della ruota al secondo. Quella di Fizeau arrivava a poco meno di 41.",
+        "distance": "Distanza dello specchio",
+        "distance_hint": "Sola andata. Per Fizeau erano 8,633 km, da Suresnes a Montmartre.",
+        "teeth": "Denti",
+        "teeth_hint": "Denti di tutta la ruota, con vani altrettanto larghi. Quella di Fizeau ne aveva 720.",
+        "travel": "Luce, andata e ritorno",
+        "tooth": "Dal vano al dente",
+        "widths": "Avanzamento della ruota, in larghezze di dente",
+        "flashes": "Lampi di luce",
+        "blur": "Margine al buio n. {{order}}, ±",
+        "status": {
+          "exact": "Buio n. {{order}}: da questi giri risultano {{speed}} km/s per la luce. È giusto a meno di un decimo di punto percentuale.",
+          "over": "Buio n. {{order}}: la stella sembra spenta. Chi legge ora ottiene {{speed}} km/s per la luce, il {{error}} % di troppo.",
+          "under": "Buio n. {{order}}: la stella sembra spenta. Chi legge ora ottiene {{speed}} km/s per la luce, il {{error}} % in meno del dovuto.",
+          "never": "La luce torna troppo presto. Il buio completo arriverebbe solo a {{first}} giri al secondo, e qui il limite è {{most}}. Serve un percorso più lungo o più denti.",
+          "darker": "Quando la luce torna, la ruota è avanzata di {{widths}} larghezze di dente. Una parte della luce urta un dente; se la ruota gira più veloce, si fa più scuro.",
+          "brighter": "Quando la luce torna, la ruota è avanzata di {{widths}} larghezze di dente. Una parte della luce passa per un vano successivo; se la ruota gira più veloce, si fa più chiaro."
+        }
+      },
+      "model": {
+        "intro": "La luce è così veloce che le bastano 58 milionesimi di secondo per 8,6 km di andata e ritorno. La ruota è l’orologio che misura tempi così brevi: ha 720 denti e altrettanti vani, e a 12 giri al secondo un dente prende il posto del vano dopo appena 58 milionesimi di secondo.",
+        "travel": "Il tempo di andata e ritorno è il doppio del percorso, diviso per la velocità della luce.",
+        "tooth": "Tanto ci vuole perché ci sia un dente dove un attimo prima c’era un vano. Il 2 c’è perché a ogni dente corrisponde un vano.",
+        "dark": "Se i due tempi sono uguali, tutta la luce urta un dente e la stella si spegne per la prima volta. Allora la velocità della luce segue da tre cose che si possono contare e misurare.",
+        "history": "Fizeau vide il primo buio a circa 12,6 giri al secondo; al doppio la stella brillava di nuovo, al triplo spariva ancora. Con 12,6 la formula dà 313 274 km/s. Lui stesso indicò, come media di 28 osservazioni, un valore che corrisponde a circa 315 300 km/s. Oggi vale 299 792 km/s nel vuoto, e poco meno di 90 km/s in meno nell’aria."
+      },
+      "computed": {
+        "intro": "Tutto segue da un numero: di quante larghezze di dente è avanzata la ruota quando la luce torna.",
+        "widths": "Con un numero dispari davanti alla luce c’è un dente, con uno pari un vano.",
+        "brightness": "In mezzo ne passa una parte. «mod 2» significa: il resto della divisione per 2. La luminosità cala e cresce in linea retta, perché vano e lampo scorrono l’uno sull’altro in modo uniforme. 1 è la luce più viva con la ruota in moto.",
+        "left_out": "Fuori dal modello: la macchia di luce sulla ruota non è infinitamente piccola, i denti diffondono luce e l’aria tremola. In realtà le punte della curva sono perciò arrotondate, e il buio completo non c’è quasi mai. Si calcola con la luce nell’aria, più lenta dello 0,03 % che nel vuoto."
+      },
+      "sweet": {
+        "answer": "Si cronometra la luce con una ruota dentata. La si fa girare più veloce finché la luce di ritorno urta un dente e sparisce. Allora la luce ha impiegato per andata e ritorno esattamente quanto la ruota da un vano al dente successivo, e quel tempo si conosce dai giri.",
+        "fizeau": "Il difficile è l’istante del buio. Con il valore odierno della luce il primo sarebbe a 12,05 giri, non a 12,6. In questo modello a 12,6 resta ancora il 4,5 % della luce più viva. Che l’occhio prenda così poco per buio è una nostra ipotesi, scelta in modo che il numero di Fizeau vi rientri appena. Ciò non dimostra da dove venisse il suo errore: anche la distanza e i giri non erano noti con esattezza.",
+        "later": "La via d’uscita: continuare ad accelerare. L’intervallo buio è ogni volta ugualmente largo, ma i giri sono di più. Al primo buio, in questo modello, si sbaglia fino al 5 %, al secondo, a 36,2 giri, fino all’1,7 %.",
+        "order": "Al buio n. k la ruota non è avanzata di una larghezza di dente, ma di 2k − 1. Il numero si trova contando a partire dalla ruota ferma.",
+        "blur": "Dello stesso fattore si riduce l’errore che fa l’occhio.",
+        "cornu": "Alfred Cornu ne approfittò dal 1872 al 1876: osservò fino al 21º buio, alla fine su un percorso quasi tre volte più lungo, e non stimò il punto più scuro, ma lesse ai due lati di esso. Il suo risultato, 300 400 km/s, era ancora troppo alto dello 0,2 %.",
+        "links": "Come la si era misurata prima nel cielo, e come oggi si misurano le stanze con il tempo che impiega la luce:"
+      },
+      "symbols": {
+        "c": "Velocità della luce nell’aria",
+        "d": "Distanza dalla ruota allo specchio",
+        "N": "Numero dei denti",
+        "f": "Giri della ruota al secondo",
+        "k": "Numero del buio, contato a partire dalla ruota ferma",
+        "w": "Larghezze di dente di cui è avanzata la ruota quando la luce torna",
+        "t": "Tempo della luce per andata e ritorno",
+        "tau": "Tempo finché c’è un dente al posto del vano",
+        "B": "Luminosità come parte della luce più viva",
+        "dc": "Errore della velocità misurata",
+        "s": "Parte della luce più viva che l’occhio prende per buio, qui 0,05 (ipotesi)"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lightcogwheel": {
+          "product": {
+            "title": "I numeri di Fizeau, moltiplicati",
+            "setting": "12,6 giri al secondo, 8,633 km, 720 denti. Si verifica la velocità nella riga di stato.",
+            "reads": "Wikipedia calcola con il doppio dei giri, dove torna la luce: 2 × 8633 m × 720 × 25,2/s = 313 274 304 m/s.",
+            "why": "Verifica la formula con cui la pagina ricava la velocità dai giri."
+          },
+          "error": {
+            "title": "Di quanto sbagliò",
+            "setting": "Ancora 12,6 giri. Si verifica lo scarto nella riga di stato.",
+            "reads": "Wikipedia: il valore di Fizeau era troppo alto del 4,5 %.",
+            "why": "Verifica il confronto con il valore odierno. La pagina confronta con la luce nell’aria, la fonte con il vuoto; perciò è ammesso l’1 % del valore."
+          },
+          "first": {
+            "title": "Il primo buio",
+            "setting": "La ruota e la distanza di Fizeau. Si verifica a quanti giri il modello ha il primo buio.",
+            "reads": "Fizeau 1849: la prima eclissi avviene a circa 12,6 giri al secondo.",
+            "why": "Confronta il modello, con la luce di oggi, con la sua misura. Differiscono di poco più del 4 %, quanto sbagliò lui; è ammesso il 5 %."
+          },
+          "marseille": {
+            "title": "Una ruota per Marsiglia",
+            "setting": "360 fori al posto dei denti, 2,423 km, 85,9 giri. Si verificano i giri del primo buio.",
+            "reads": "Morizot e altri 2010: la ruota deve girare solo circa 85 volte al secondo.",
+            "why": "Verifica il modello con un’altra ruota e un’altra distanza. Alla fine misurarono senza ruota dentata, perché diffondeva troppa luce."
+          },
+          "travel": {
+            "title": "Quanto la luce è in viaggio",
+            "setting": "8,633 km fino allo specchio. Si verifica la casella «Luce, andata e ritorno».",
+            "reads": "Morizot e altri calcolano con un indice di rifrazione dell’aria di 1,000296.",
+            "why": "Verifica il tempo su cui poggia tutto.",
+            "step": "Due volte 8633 m, diviso per 299 792 458 m/s e moltiplicato per 1,000296, dà 57,61 milionesimi di secondo."
+          },
+          "counted": {
+            "title": "Lampi contati",
+            "setting": "6 giri, 8,633 km, 720 denti. Si verifica la luminosità della stella.",
+            "reads": "Morizot e altri: più la ruota è veloce, più luce di ritorno taglia il dente successivo.",
+            "why": "Verifica contando la formula della luminosità, che non si trova in nessuna delle fonti.",
+            "step": "20 000 istanti sono distribuiti in modo uniforme su un vano. Per ciascuno si guarda se dopo 57,61 milionesimi di secondo c’è di nuovo un vano. È così per il 50,2 %."
+          }
+        }
+      },
+      "symbols": {
+        "lightcogwheel_c": "Velocità della luce nell’aria",
+        "lightcogwheel_d": "Distanza dalla ruota allo specchio",
+        "lightcogwheel_N": "Numero dei denti",
+        "lightcogwheel_f": "Giri della ruota al secondo",
+        "lightcogwheel_e": "Scarto dal valore odierno, come frazione",
+        "lightcogwheel_t": "Tempo della luce per andata e ritorno",
+        "lightcogwheel_B": "Luminosità come parte della luce più viva",
+        "lightcogwheel_w": "Larghezze di dente di cui è avanzata la ruota quando la luce torna"
+      }
+    }
+  }
+}

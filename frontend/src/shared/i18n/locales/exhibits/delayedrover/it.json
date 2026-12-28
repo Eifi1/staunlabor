@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "delayedrover": {
+      "at": {
+        "rover": "Lei è sulla Terra e guida un rover su Marte. Il Suo schermo mostra ciò che vede la telecamera. L’immagine arriva via radio, veloce come la luce, eppure impiega minuti: quasi otto il 26 dicembre 2026. Il Suo stop impiega altrettanto per il ritorno.",
+        "page": "In alto c’è il Suo schermo, in basso ciò che accade su Marte nello stesso momento. I punti a sinistra sono le immagini in viaggio verso di Lei, il quadrato a destra è il Suo stop. Prema stop appena vede il masso, e tenga d’occhio anche l’immagine in basso."
+      },
+      "view_scene": "In alto lo schermo sulla Terra con la vecchia immagine del rover, in basso il rover che ora avanza verso il masso, in mezzo i segnali",
+      "view_chart": "Grafico: quanto impiega un segnale da Marte alla Terra, dal 2026 al 2036",
+      "view_ways": "Grafico: velocità media di tre modi di guidare, secondo il ritardo",
+      "scene": {
+        "screen": "Il Suo schermo sulla Terra",
+        "there_mars": "Su Marte, nello stesso momento",
+        "there_moon": "Sulla Luna, nello stesso momento",
+        "pictures": "immagini",
+        "stop": "stop",
+        "way": "un tragitto: {{t}}",
+        "clock": "{{t}} dalla partenza"
+      },
+      "chart": {
+        "mars": "{{date}}: {{t}}",
+        "moon": "Luna: {{t}} in qualsiasi giorno"
+      },
+      "ways": {
+        "creep": "a vista, abbastanza piano",
+        "stopgo": "avanzare, fermarsi, guardare",
+        "auto": "il rover guarda da sé",
+        "axis": "Ritardo per un tragitto in min"
+      },
+      "play": {
+        "title": "Guidare fino al masso",
+        "hint": "Avvii il rover, guardi lo schermo in alto e mandi lo stop appena compare il masso.",
+        "caption": "Il percorso è in scala, il rover e il masso sono disegnati più grandi. Il cuneo chiaro è ciò che la telecamera distingue. Il tempo scorre {{pace}} volte più veloce.",
+        "chart_caption": "Quanto impiega un segnale da Marte alla Terra. Il punto è il Suo giorno.",
+        "stop": "Mandare lo stop",
+        "place": "Luogo",
+        "place_mars": "Marte",
+        "place_moon": "Luna",
+        "day": "Giorno, contato dal 1° gennaio 2026",
+        "day_hint": "La data si legge nel grafico.",
+        "speed_cm_s": "Velocità del rover",
+        "speed_cm_s_hint": "Il rover Perseverance arriva al massimo a 4,2 cm/s.",
+        "sight_m": "Masso riconoscibile da",
+        "sight_m_hint": "Ipotesi. La squadra di Perseverance pianifica a mano fino a 30 m in avanti.",
+        "slow": "Abbastanza piano per questo ritardo",
+        "status": {
+          "ready": "Il rover è fermo. Il masso è a {{m}} m.",
+          "blind": "Dopo {{t}}: ancora nessun masso sul Suo schermo.",
+          "seen": "Ecco il masso, sul Suo schermo. Mandi lo stop!",
+          "sent": "Il Suo stop è in viaggio ancora per {{left}}.",
+          "waiting": "Laggiù è deciso. L’immagine arriva tra {{left}}.",
+          "stopped": "In tempo: il rover è fermo a {{m}} m dal masso.",
+          "guess": "Il rover è fermo a {{m}} m dal masso. Ma Lei ha premuto prima di poterlo vedere.",
+          "hit_unseen": "Urto, e per di più {{early}} prima che il masso comparisse sul Suo schermo.",
+          "hit_late": "Urto. Il Suo stop è arrivato {{late}} troppo tardi.",
+          "hit_none": "Urto. Lei non ha mandato nessuno stop."
+        },
+        "tiles": {
+          "distance": "Distanza",
+          "mkm": "milioni di km",
+          "one_way": "Ritardo per un tragitto",
+          "behind": "Vantaggio del rover sulla sua immagine",
+          "blind": "Percorso dall’immagine all’arresto",
+          "limit": "Velocità massima per fermarsi in tempo",
+          "creep": "Media a vista, abbastanza piano",
+          "stopgo": "Media fermandosi a guardare",
+          "auto": "Media se il rover guarda da sé"
+        }
+      },
+      "model": {
+        "intro": "I segnali radio sono veloci come la luce. Quanto è vecchia l’immagine dipende solo dalla distanza:",
+        "delay": "Il 26 dicembre 2026 Marte è a 143 milioni di km. Sono 7 min 58 s per un tragitto. Dal 2026 al 2036 il ritardo oscilla tra 3,2 e 22,2 minuti, perché la Terra sorpassa Marte più volte. Fino alla Luna è di 1,3 s.",
+        "blind_intro": "Il ritardo conta doppio. L’immagine è già vecchia quando arriva, e lo stop deve rifare tutta la strada. Intanto il rover continua:",
+        "blind": "A 4,2 cm/s, la velocità massima del rover Perseverance, sono 40 m. La pagina suppone che il masso si riconosca da 15 m. Allora il rover lo urta 2 minuti prima che compaia sullo schermo. Se lo si riconosce da 30 m, in quel momento il rover sta ancora avanzando, ma lo stop arriva comunque troppo tardi.",
+        "limit_intro": "Guidare a mano funziona quindi solo se il rover va molto piano. Durante i due tragitti non deve avanzare più di quanto veda la telecamera:",
+        "limit": "Con otto minuti sono al massimo 1,6 cm/s, e solo per chi reagisce subito e non distoglie mai lo sguardo. Quando Marte è più lontano sono 0,6 cm/s. Sulla Luna lo stesso rover potrebbe andare a tutta velocità: fino all’arresto avanza di soli 11 cm.",
+        "link_shower": "Lo stesso guaio con l’acqua calda:",
+        "link_mars": "Perché Marte è a volte vicino e a volte lontano, e quando si parte per andarci:"
+      },
+      "computed": {
+        "distance_intro": "Dove si trovano la Terra e Marte in un dato giorno segue dalle loro orbite, due percorsi leggermente ovali attorno al Sole:",
+        "distance": "I dati delle orbite sono pubblicati dal Jet Propulsion Laboratory della NASA. Per i massimi avvicinamenti del 2027 e del 2035 la pagina si scosta dalle tabelle pubblicate dello 0,01 % al massimo.",
+        "stopgo_intro": "A mano si può fare anche in un altro modo. Negli esperimenti di W. R. Ferrell, nel 1965, le persone se la cavavano così con il ritardo: muovere, fermarsi, aspettare l’immagine, proseguire. Ogni volta il rover avanza fin dove mostra l’ultima immagine:",
+        "stopgo": "Con otto minuti significa avanzare per 6 minuti e aspettarne 16, in media 41 m/h. Che il tempo cresca in modo uniforme con il numero di attese lo ha confermato J. H. Black nel 1970 con bracci prensili telecomandati.",
+        "auto": "Per il rover che guarda da sé c’è un valore misurato: tra marzo e aprile 2022 Perseverance ha percorso 5063 m in 24 viaggi, quasi sempre da solo, a 79,7 m/h in media. È il 53 % della sua velocità massima. La pagina usa questa quota per ogni velocità.",
+        "left_out": "Non è calcolato: che una persona ha bisogno di tempo per guardare e decidere, che il collegamento con Marte non è sempre aperto e che un rover di solito deve fermarsi per usare la radio. Tutto ciò rende la guida a mano ancora più lenta. Manca anche il giro attraverso i satelliti."
+      },
+      "sweet": {
+        "trick": "Un rover più veloce non aiuta. Chi guida dalla Terra aspetta due volte il tragitto della luce per ogni tratto mostrato dalla telecamera. Con otto minuti e 15 m di visuale, come si suppone qui, si arriva in media al massimo a 56 m/h, anche con un motore dieci volte più veloce. Con 30 m di visuale sarebbero 113 m/h. In entrambi i casi bisogna reagire subito e non distogliere mai lo sguardo. Solo se il rover cerca i massi da sé il ritardo non conta più.",
+        "caption": "Velocità media in m/h, a 4,2 cm/s e con 15 m di visuale. I punti stanno al ritardo del 26 dicembre 2026.",
+        "near": "Con un ritardo breve è il contrario: sotto i 5,6 minuti circa, in questo modello con 15 m di visuale è in testa chi avanza piano a vista, e con 30 m già sotto gli 11,3 minuti circa, quindi anche a otto. Perché anche il rover ha bisogno di tempo per guardare.",
+        "real": "In realtà nessuno guida con il joystick, nemmeno piano. La squadra della NASA studia le immagini, pianifica il percorso e manda gli ordini; il rover li esegue il giorno dopo. Riceve mete invece di movimenti ed evita i massi da sé. Così Perseverance è arrivato a 211 m per viaggio tra marzo e aprile 2022."
+      },
+      "symbols": {
+        "tau": "ritardo per un tragitto",
+        "d": "distanza tra la Terra e il rover",
+        "c": "velocità della luce",
+        "s": "percorso dall’immagine all’arresto",
+        "v": "velocità del rover",
+        "vmax": "velocità massima a cui lo stop arriva in tempo",
+        "R": "fin dove la telecamera distingue un masso",
+        "vbar": "velocità media fermandosi a guardare",
+        "rM": "posizione di Marte, vista dal Sole",
+        "rE": "posizione della Terra, vista dal Sole"
+      }
+    },
+    "checks": {
+      "cases": {
+        "delayedrover": {
+          "near2027": {
+            "title": "Marte più vicino nel 2027: 101,4 milioni di km",
+            "setting": "Marte, 20 febbraio 2027 (giorno 415), 4,2 cm/s, masso riconoscibile da 15 m.",
+            "reads": "La distanza.",
+            "why": "Verifica la distanza tra la Terra e Marte con il dato di un’associazione di osservatori. La pagina calcola con orbite approssimate e giorni interi, perciò è ammesso lo 0,02 %."
+          },
+          "near2035": {
+            "title": "Marte più vicino nel 2035: 0,380 ua",
+            "setting": "Marte, 11 settembre 2035 (giorno 3540), 4,2 cm/s, masso riconoscibile da 15 m.",
+            "reads": "La distanza, divisa per 149,6 milioni di km.",
+            "why": "Verifica la distanza più breve dei dieci anni con una tabella pubblicata. Anche qui è ammesso lo 0,02 %."
+          },
+          "moon": {
+            "title": "Fino alla Luna: 1,28 s",
+            "setting": "Luna, 4,2 cm/s, masso riconoscibile da 15 m.",
+            "reads": "Il ritardo per un tragitto.",
+            "why": "Verifica come una distanza diventa un ritardo. La fonte dà tre cifre."
+          },
+          "blind": {
+            "title": "28,4 m alla cieca con 5,6 minuti",
+            "setting": "Marte, 20 febbraio 2027 (giorno 415), 4,2 cm/s, masso riconoscibile da 15 m.",
+            "reads": "Il percorso dall’immagine all’arresto.",
+            "why": "Verifica che il ritardo conta doppio. Con un solo tragitto verrebbe la metà.",
+            "step": "101 415 244 km diviso 299 792 km/s fa 338,3 s. Il doppio di quel tempo a 0,042 m/s dà 28,4 m."
+          },
+          "limit": {
+            "title": "Con il ritardo più breve: al massimo 3,95 cm/s",
+            "setting": "Marte, 11 settembre 2035 (giorno 3540), 4,2 cm/s, masso riconoscibile da 15 m.",
+            "reads": "La velocità massima a cui lo stop arriva in tempo.",
+            "why": "Verifica il limite nel giorno in cui è più alto. Persino allora Perseverance, a 4,2 cm/s, è un po’ troppo veloce.",
+            "step": "0,38041 ua sono 56,9 milioni di km, quindi 189,8 s per un tragitto. 15 m in 379,7 s sono 3,95 cm/s."
+          },
+          "stopgo": {
+            "title": "Fermarsi e guardare: 52,2 m/h",
+            "setting": "Marte, 20 febbraio 2027 (giorno 415), 4,2 cm/s, masso riconoscibile da 15 m.",
+            "reads": "La velocità media fermandosi a guardare.",
+            "why": "Verifica che ogni tappa costa un tratto e un’attesa, qui su quattro tappe.",
+            "step": "Ogni 15 m richiedono 357 s di marcia e 677 s di attesa. Fanno 52,2 m/h."
+          }
+        }
+      },
+      "symbols": {
+        "delayedrover_tau": "ritardo per un tragitto",
+        "delayedrover_d": "distanza tra la Terra e il rover",
+        "delayedrover_c": "velocità della luce",
+        "delayedrover_s": "percorso dall’immagine all’arresto",
+        "delayedrover_v": "velocità del rover",
+        "delayedrover_vmax": "velocità massima a cui lo stop arriva in tempo",
+        "delayedrover_R": "fin dove la telecamera distingue un masso",
+        "delayedrover_vbar": "velocità media fermandosi a guardare",
+        "delayedrover_rM": "posizione di Marte, vista dal Sole",
+        "delayedrover_rE": "posizione della Terra, vista dal Sole"
+      }
+    }
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "experiments": {
+    "percolate": {
+      "view_layer": "Une couche de grains et de pores en coupe, avec au-dessus de l’eau qui entre dans les pores",
+      "view_chart": "Part des couches qui laissent passer l’eau, part des pores mouillés et débit, selon la part des pores",
+      "at": {
+        "layer": "Une couche de petites cellules, en coupe : pour chacune, le hasard décide si c’est un grain ou un pore. Au-dessus, de l’eau appuie pour entrer. Elle ne va que de pore en pore, par un côté commun, aussi de côté et même vers le haut.",
+        "try": "Avec 59 % de pores, l’eau reste bloquée dans cette couche. Ajoutez quelques pores et regardez ce qui arrive en bas."
+      },
+      "key": {
+        "grain": "grain",
+        "dry": "pore sec",
+        "still": "eau immobile",
+        "flow": "eau qui coule",
+        "caption": "Plus le bleu est foncé, plus il passe d’eau dans le pore, par rapport à l’endroit le plus fort de la couche. Tant que l’eau avance encore, tous les pores mouillés sont clairs."
+      },
+      "chart": {
+        "percent": "{{value}} %",
+        "axis": "part des pores",
+        "through": "couches qui laissent passer l’eau",
+        "wet": "pores mouillés, sur tous les pores",
+        "outflow": "débit, comparé à une couche sans grains",
+        "caption": "Moyennes de 40 couches tirées au sort, de 24 × 24 cellules. Trait vertical : le seuil d’une couche infinie, 59,3 %."
+      },
+      "play": {
+        "title": "Verser l’eau sur la couche",
+        "hint": "Changez la part des pores, laissez entrer l’eau à nouveau ou tirez une autre couche. Combien de pores faut-il pour que quelque chose arrive en bas ?",
+        "again": "Nouvelle couche",
+        "open": "Part des pores",
+        "open_hint": "Avec plus de pores, tous les précédents restent en place.",
+        "side": "Cellules par côté",
+        "side_hint": "Les petites couches laissent passer ou retiennent l’eau plus souvent que la part des pores ne le ferait attendre.",
+        "pores_tile": "Pores, sur toutes les cellules",
+        "wet_tile": "Mouillés, sur tous les pores",
+        "flowing_tile": "Parcourus par l’eau, sur tous les pores",
+        "outflow_tile": "Débit, comparé à une couche sans grains",
+        "status": {
+          "dry": "L’eau se tient sur la couche.",
+          "soaking": "Pas {{step}}. Pores mouillés : {{wet}}.",
+          "shut": "La rangée du haut n’a aucun pore. L’eau n’entre pas.",
+          "stuck": "L’eau reste bloquée. Pores mouillés : {{wet}} sur {{pores}}. Rangée mouillée la plus basse : {{depth}} sur {{side}}.",
+          "through": "L’eau passe. Pores mouillés : {{wet}} sur {{pores}}. Pores où elle coule : {{flowing}}. Le débit est de {{outflow}} % de ce qu’il serait sans grains."
+        }
+      },
+      "sweet": {
+        "answer": "Dans une petite couche, à 59 %, c’est le hasard qui décide. La limite ne devient nette que dans une couche infinie : au-dessous de 59,3 % de pores, dans ce modèle, tout chemin finit sur des grains ; au-dessus, l’un d’eux traverse. La couche du début est choisie pour tenir à 59 % et fuir à 60 %.",
+        "trickle": "Et alors l’eau ne jaillit pas, elle suinte. À 60 %, dans cette couche, 656 pores sur 960 sont mouillés, mais l’eau ne coule que dans 351. Dans les 305 autres, elle est immobile, car ce sont des impasses. En bas sort 2,3 % de ce qui sortirait sans grains.",
+        "average": "En moyenne sur les 40 couches du graphique, c’est semblable. À 60 % de pores, 23 laissent passer l’eau, mais le débit n’est que de 4,0 %. À 70 %, toutes la laissent passer et le débit monte à 20,3 %, à 80 % il atteint 43,5 %.",
+        "mesh": "Cela a été mesuré avec un courant électrique au lieu d’eau. B. P. Watson et P. L. Leath ont publié en 1974 comment conduit encore un treillis métallique de 137 × 137 croisements quand on en retire. Leur seuil se situait à 41,3 ± 0,5 % de croisements retirés, soit 58,7 % restants, juste au-dessous des 59,3 % du modèle.",
+        "space": "Le sol et la roche ont trois dimensions, et l’eau y a plus de chemins pour contourner un grain. Dans un modèle fait de cubes au lieu de carrés, le seuil n’est que de 31,2 % de pores."
+      },
+      "model": {
+        "intro": "Chaque cellule est un pore avec la probabilité p, quelles que soient ses voisines. Un pore se mouille quand une chaîne de pores le relie à l’eau du dessus. Si une chaîne atteint la rangée du bas, l’eau traverse. C’est la pression qui la pousse : 1 au-dessus de la couche et 0 au-dessous.",
+        "balance": "Un canal relie deux pores voisins. Plus les deux pressions diffèrent, plus il y passe d’eau. Rien ne s’accumule dans un pore : ce qui entre ressort. La somme porte sur tous les pores voisins ; aux bords du haut et du bas, l’eau du dehors compte aussi.",
+        "outflow": "Le débit, comparé à la même couche sans un seul grain. Il y a là L colonnes côte à côte, chacune avec L + 1 canaux à la suite.",
+        "rise": "Voici comment croît le débit d’une très grande couche juste au-dessus du seuil. Les calculs de Grassberger donnent t ≈ 1,31 ; sur le treillis métallique, on a mesuré 1,38 ± 0,12. Comme t dépasse 1, la courbe commence à plat.",
+        "left_out": "Sont laissés de côté la troisième dimension, les forces capillaires, l’air emprisonné, le poids de l’eau, les pores de largeurs différentes et les grains qui gonflent ou sont emportés.",
+        "forest_link": "Le même seuil, mais là-bas, ça brûle :"
+      },
+      "symbols": {
+        "Pi": "pression dans le pore i, de 0 à 1",
+        "Pj": "pression dans un pore voisin j, de 0 à 1",
+        "A": "débit, en part de celui de la couche sans grains",
+        "Q": "débit de la couche, si un canal laisse passer 1 pour une différence de pression de 1",
+        "Q0": "le même débit sans grains",
+        "L": "cellules par côté",
+        "p": "part des pores : probabilité qu’une cellule soit un pore",
+        "pc": "seuil de la couche infinie, 0,592746",
+        "t": "exposant du débit"
+      },
+      "computed": {
+        "draws": "La couche vient d’un générateur de nombres aléatoires à graine (Mulberry32) : une cellule est un pore si son nombre est inférieur à p. À chaque pas, l’eau avance de chaque pore mouillé vers ses voisins. Les pas ne sont pas un temps en secondes.",
+        "solve": "Pour l’écoulement, il y a une équation linéaire par pore, jusqu’à 3600 pour 60 × 60 cellules, résolues par élimination. Aucune équation différentielle n’intervient : on montre l’état qui s’établit à la fin.",
+        "sources": "Les seuils figurent dans les articles de Wikipédia « Percolation theory » et « Percolation threshold ». Le même réseau, avec un courant au lieu d’eau, a été calculé par P. Grassberger en 1998 jusqu’à 4096 cellules par côté."
+      }
+    },
+    "checks": {
+      "cases": {
+        "percolate": {
+          "mesh": {
+            "title": "Un grain pour dix cellules",
+            "setting": "20 couches de 40 × 40 cellules avec 90 % de pores, à partir de la couche du début. Le bouton règle la première.",
+            "reads": "Watson et Leath donnent pour la conductivité de leur treillis une approximation qui s’accorde avec la mesure, sauf près du seuil.",
+            "why": "Vérifie l’écoulement par une formule qui convenait à un vrai treillis : 0,6978 au lieu de 0,7015. La moyenne de 20 couches fluctue d’environ 1 % ; 3 % sont admis."
+          },
+          "span": {
+            "title": "Combien de fois l’eau passe-t-elle au seuil ?",
+            "setting": "1000 couches de 16 × 16 cellules avec 59,2746 % de pores, à partir de la couche du début. Le bouton règle la première.",
+            "reads": "Grassberger a tiré 152,9 millions de telles couches. Une part de 0,518070 laissait passer le courant.",
+            "why": "Vérifie le hasard et les chemins : 541 des 1000 couches laissent passer l’eau. Une telle part fluctue d’environ 3 % ; 9 % sont admis."
+          },
+          "carrying": {
+            "title": "Dans combien de pores coule-t-elle ?",
+            "setting": "Les mêmes 1000 couches ; seules comptent celles qui laissent passer l’eau. Le bouton règle la première.",
+            "reads": "Dans les couches qui laissent passer le courant, Grassberger a compté en moyenne 82,7607 cellules qui le conduisent quand on applique une tension entre le haut et le bas.",
+            "why": "Vérifie quels pores sont des impasses : en moyenne, l’eau coule dans 81,9 cellules sur 256. La moyenne fluctue d’environ 1,3 % ; 4 % sont admis."
+          },
+          "ring": {
+            "title": "Autour d’un grain",
+            "setting": "Une couche de 3 × 3 cellules dont seule celle du milieu est un grain.",
+            "reads": "En haut et en bas, le réseau est relié à une barre ; à gauche et à droite, il est ouvert.",
+            "why": "Vérifie les équations à la main : 16/21, soit 76,2 % du débit sans le grain.",
+            "step": "La gauche et la droite sont pareilles, et à mi-hauteur la pression vaut 1/2. Les bilans donnent 11/14 dans les coins du haut et 6/7 entre eux. Il entre donc en haut 2 · 3/14 + 1/7 = 4/7 ; sans le grain, ce serait 3/4."
+          },
+          "cross": {
+            "title": "Un chemin droit et deux impasses",
+            "setting": "Une couche de 3 × 3 cellules : seules la colonne et la rangée du milieu sont des pores.",
+            "reads": "En haut et en bas, le réseau est relié à une barre. Seules conduisent un courant les cellules reliées aux deux par deux chemins séparés.",
+            "why": "Vérifie que les impasses n’apportent rien : cinq pores sont mouillés, l’eau coule dans trois et le débit est d’un tiers.",
+            "step": "Le chemin a quatre canaux à la suite et laisse passer 1/4. Sans grains, il y a trois chemins de ce type, donc 3/4."
+          }
+        }
+      },
+      "symbols": {
+        "percolate_A": "débit, en part de celui de la couche sans grains",
+        "percolate_L": "cellules par côté",
+        "percolate_p": "part des pores : probabilité qu’une cellule soit un pore",
+        "percolate_Q": "débit de la couche, si un canal laisse passer 1 pour une différence de pression de 1",
+        "percolate_Q0": "le même débit sans grains",
+        "percolate_pc": "seuil de la couche infinie, 0,592746",
+        "percolate_x": "part des grains, 1 − p",
+        "percolate_R": "part des couches qui laissent passer l’eau",
+        "percolate_N": "cellules où quelque chose coule, en moyenne sur les couches qui laissent passer l’eau"
+      }
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "gunshot": {
+      "at": {
+        "shot": "A rifle shot, seen from above. The gun is on the left, and a microphone stands on the right beside the bullet’s path. A rifle bullet mostly flies faster than sound. So there are two bangs: the gun’s own at the muzzle, and the bullet’s crack, a small sonic boom that it drags along all its way.",
+        "page": "The circle is the gun’s bang, the wedge behind the bullet is its own crack. Watch which of the two reaches the microphone first, and then the dashed lines: they show where each bang came from."
+      },
+      "view_scene": "A shot from above: on the left the gun’s bang spreads as a circle, the bullet drags a wedge behind it, and the microphone is on the right",
+      "view_chart": "Chart: the waits from flash to bang and from the first bang to the second, over the gun’s distance",
+      "view_lead": "Three bars: how long sound and bullet take for 100 m, and the bullet’s lead",
+      "scene": {
+        "mic": "microphone",
+        "gun": "gun",
+        "crack": "the bullet’s crack",
+        "blast": "the gun’s bang"
+      },
+      "chart": {
+        "flash": "From the flash to the gun’s bang, in s",
+        "assumed": "Between the bangs, at a steady {{v}} m/s",
+        "bullet": "Between the bangs, with this bullet",
+        "axis": "Distance along the path in m"
+      },
+      "lead": {
+        "sound": "Sound: {{ms}} ms for 100 m",
+        "bullet": "Bullet at 800 m/s: {{ms}} ms",
+        "lead": "Lead: {{ms}} ms"
+      },
+      "play": {
+        "title": "Two bangs, one shot",
+        "hint": "Start the clock. Then move the microphone further away and compare the time between the two bangs.",
+        "caption": "Seen from above, ways and waves to scale. The dashed lines lead back to where each bang was sent from.",
+        "chart_caption": "Whoever sees the flash needs only the speed of sound. Whoever only hears the two bangs needs the bullet’s speed as well. The dots are your microphone.",
+        "along_m": "Distance along the path",
+        "along_m_hint": "From the gun to the microphone, measured in the direction of the shot.",
+        "beside_m": "Distance beside the path",
+        "beside_m_hint": "At 0 m the bullet flies close past the microphone.",
+        "muzzle_m_s": "Speed at the muzzle",
+        "muzzle_m_s_hint": "At 20 °C, below 343 m/s the bullet is slower than sound.",
+        "temperature_c": "Temperature of the air",
+        "temperature_c_hint": "In warmer air sound is faster.",
+        "air": "Air",
+        "air_brakes": "brakes the bullet",
+        "air_even": "does not brake",
+        "status": {
+          "ready": "The shot has not been fired yet.",
+          "flying": "After {{s}} s the bullet has come {{m}} m. Nothing is heard at the microphone yet.",
+          "cracked": "After {{s}} s the bullet’s crack was there. The gun’s bang is still on its way.",
+          "done": "First the bullet cracked, {{gap}} ms later the gun banged. It is {{m}} m away.",
+          "done_far": "First the bullet cracked, {{gap}} ms later the gun banged. It is {{m}} m away. Here the bullet was already slower than sound, so its lead hardly grows any more.",
+          "done_slow": "After {{s}} s the gun banged, and nothing else. This bullet is slower than sound and makes no crack.",
+          "done_aside": "After {{s}} s the gun banged, and nothing else. The microphone is too far to the side: the bullet’s crack passes it by."
+        },
+        "tiles": {
+          "gap": "Time between the bangs",
+          "estimate": "The distance from it, assuming 800 m/s",
+          "shortcut": "Reckoned wrongly: time times sound’s speed",
+          "crack": "Bullet’s crack after",
+          "sent": "It arose this far from the gun",
+          "apart": "Angle between the bangs’ directions",
+          "cone": "Half-angle of the wedge at the muzzle",
+          "passing": "Speed at the microphone",
+          "reach": "Faster than sound up to",
+          "none": "no crack from the bullet",
+          "slower": "slower than sound",
+          "all_the_way": "all the way"
+        }
+      },
+      "model": {
+        "intro": "For a microphone close to the bullet’s path it is a race: the gun’s bang and the bullet start together, the bullet is faster, and its own crack arrives with it. With every metre its lead grows by the same amount, as long as it keeps its speed.",
+        "gap": "The time between the bangs is sound’s travel time less the bullet’s time of flight. Turned round, the measured time gives the distance.",
+        "speed": "With 800 m/s on average and air at 20 °C, each second between the bangs stands for 601 m. But one has to know the speed: on a recording from 2024 an audio forensics expert measured 217 ms. With an assumed 800 m/s that made 135 m; with 600 m/s it would have been 182 m, with 900 m/s 124 m.",
+        "cone_intro": "If the microphone stands beside the path, the bullet’s crack still has to cross over to it. It does not go out to all sides but slantwise forwards:",
+        "cone": "At this angle to the path the crack leaves the bullet; the wedge one sees stands at right angles to it. At 840 m/s it is 66°, and the wedge’s half-angle 24°.",
+        "aside": "That is why beside and behind the gun one hears only the gun. At 840 m/s and 20 °C the bullet’s crack reaches only places that lie, seen from the gun, less than 66° off the direction of the shot.",
+        "link_boom": "The same boom, much bigger and from above:"
+      },
+      "computed": {
+        "sound_intro": "How fast sound is depends on the temperature:",
+        "sound": "At 20 °C it is 343 m/s.",
+        "brake_intro": "The air brakes the bullet. As long as it is well faster than sound, the drag grows roughly with the 3/2 power of the speed. Then the square root of the speed falls evenly:",
+        "brake": "This gives speed and time of flight at every place. The one number κ comes from a single bullet that starts at 841 m/s and still has 749.5 m/s after 135 m. Other bullets are braked differently.",
+        "first_intro": "From every place on the path a piece of the crack goes out. The one heard first is the one that reaches the microphone earliest:",
+        "first": "Time of flight to the place x and sound from there to the microphone, together as short as possible. The computer finds the place by halving again and again; there cos θ = c/v holds.",
+        "limit": "With 840 m/s at the muzzle the bullet in this model is as slow as sound after 870 m. Close to the path the time between the bangs grows to 914 ms by then and stays the same afterwards. Further out it no longer tells the distance. The law of braking is supported only down to 1.2 times the speed of sound, so the last stretch before that point is uncertain. After it the page draws the bullet on at the speed of sound. A bullet that already starts slower than sound is drawn unbraked as well; for what is heard this makes no difference.",
+        "left_out": "Not reckoned: echoes from the ground and from walls, wind, warmer and colder layers of air, the bullet’s fall, and how loud the bangs are. Far beside the path the bullet’s crack can be lost in the noise."
+      },
+      "sweet": {
+        "trick": "In a thunderstorm one counts from the flash to the thunder; the light is there practically at once, and sound takes some 3 s for 1 km. Here the first messenger is not light but the bullet, and that takes time itself. Whoever simply multiplies the time between the bangs by the speed of sound ends up far too near: at 188 m instead of 400 m in the example above. One has to ask how much lead the bullet gains with every metre.",
+        "caption": "What 100 m cost, at 20 °C: the lead is the time between the bangs, close to the path.",
+        "unknown": "Even so it does not come out exactly. In the example above, an assumed 800 m/s leads to 330 m instead of 400 m: the bullet has slowed down on its way, and the microphone stands 20 m beside the path. Whoever sees the muzzle flash is better off: from the flash to the gun’s bang only sound counts.",
+        "direction": "The first bang also misleads about the direction. It does not come from the gun but from the place on the path where it arose. In the example that lies 386 m in front of the gun, almost beside the microphone, and the two directions are 52° apart. Only the second bang points to the gun.",
+        "link_thunder": "How thunder tells a flash’s distance:"
+      },
+      "symbols": {
+        "dt": "time between the two bangs",
+        "L": "distance of the gun along the path",
+        "c": "speed of sound",
+        "v": "speed of the bullet, averaged over the path",
+        "mu": "half-angle of the wedge behind the bullet",
+        "v0": "speed at the muzzle",
+        "kappa": "how strongly the air brakes, here 0.0120",
+        "b": "distance of the microphone beside the path",
+        "theta": "angle between the path and the crack’s way",
+        "temperature": "temperature of the air",
+        "vx": "speed of the bullet after the way x",
+        "x": "way from the muzzle",
+        "tx": "time of flight to there",
+        "tK": "arrival of the bullet’s crack at the microphone",
+        "rho": "way from the place x to the microphone"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "gunshot_dt": "time between the two bangs",
+        "gunshot_L": "distance of the gun along the path",
+        "gunshot_c": "speed of sound",
+        "gunshot_v": "speed of the bullet, averaged over the path",
+        "gunshot_mu": "half-angle of the wedge behind the bullet",
+        "gunshot_v0": "speed at the muzzle",
+        "gunshot_kappa": "how strongly the air brakes, here 0.0120",
+        "gunshot_b": "distance of the microphone beside the path",
+        "gunshot_xK": "place on the path where the crack arose",
+        "gunshot_t": "time of flight to the microphone",
+        "gunshot_vL": "speed at the microphone",
+        "gunshot_s": "way on which the bullet is faster than sound"
+      },
+      "cases": {
+        "gunshot": {
+          "cone": {
+            "title": "Half-angle of the wedge: 23.2°",
+            "setting": "6.3 m ahead, 3.7 m beside the path, 831.5 m/s, −5.4 °C, no braking.",
+            "reads": "The wedge’s half-angle at the muzzle.",
+            "why": "Checks how the wedge follows from the two speeds. The source gives 831.5 and 328 m/s."
+          },
+          "recorded": {
+            "title": "Measured: 4.39 ms between the bangs",
+            "setting": "6.3 m ahead, 3.7 m beside the path, 831.5 m/s, −5.4 °C, no braking.",
+            "reads": "The time between the bangs.",
+            "why": "Checks both arrivals against a recorded shot. The distances are given only to 10 cm, so 2 % deviation is allowed."
+          },
+          "sent": {
+            "title": "Where the crack arose: 4.75 m",
+            "setting": "6.3 m ahead, 3.7 m beside the path, 831.5 m/s, −5.4 °C, no braking.",
+            "reads": "How far from the gun the crack arose.",
+            "why": "Checks from which place on the path the first bang comes. Here too the distances are rounded to 10 cm; 1 % is allowed."
+          },
+          "estimate": {
+            "title": "Distance from 217 ms: 135 m",
+            "setting": "182 m ahead, close to the path, 600 m/s without braking, 31.7 °C.",
+            "reads": "The distance when assuming 800 m/s.",
+            "why": "Checks both of the source’s numbers at once: were the bullet only 600 m/s fast and the gun 182 m away, 800 m/s would give the same estimate of 135 m."
+          },
+          "brake": {
+            "title": "135 m at 795 m/s on average: 169.8 ms",
+            "setting": "135 m ahead, close to the path, 841 m/s, with braking.",
+            "reads": "When the bullet’s crack arrives.",
+            "why": "Checks the braked bullet’s time of flight. How strongly it is braked is set from the same two speeds, so the case does not check the law itself."
+          },
+          "longest": {
+            "title": "Longest time between the bangs: 914 ms",
+            "setting": "1000 m ahead, close to the path, 840 m/s, 20 °C, with braking.",
+            "reads": "The time between the bangs.",
+            "why": "Checks that the lead stops growing once the bullet is as slow as sound. We found no measurement of it.",
+            "step": "The roots of the three speeds give 870 m until the bullet has slowed to 343 m/s. Sound takes 2534 ms for that, the bullet 1620 ms."
+          }
+        }
+      }
+    }
+  }
+}

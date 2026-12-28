@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "capturefish": {
+      "view": "A la izquierda, el lago con los peces que quedan tras la pesca; a la derecha, la red con los pescados; los marcados van en color",
+      "axes": {
+        "lake": "aún en el lago: {{fish}}",
+        "net": "en la red: {{fish}}",
+        "with_mark": "con marca: {{fish}}"
+      },
+      "at": {
+        "lake": "En un lago inventado nadan 1000 peces, pero nadie lo sabe. El primer día se pescan 100, se marca cada uno y se suelta. Cuando se han mezclado con los demás, una segunda red vuelve a sacar 100. Solo se cuenta cuántos de ellos llevan marca.",
+        "do": "Saque red tras red: ¿cuánto se dispersan las estimaciones? Después haga que se caigan marcas o que los peces marcados eviten la red. ¿Sirve contra eso una red mayor?"
+      },
+      "play": {
+        "title": "La segunda red",
+        "hint": "Al arrancar se añade red tras red, primero de una en una, luego a pasos mayores. Antes de cada red, todos los peces están de nuevo en el lago.",
+        "caption": "A la izquierda el lago, a la derecha la red. Relleno de color: con marca. Solo contorno: perdió la marca y cuenta como no marcado. Gris: nunca pescado antes.",
+        "next": "Una red más",
+        "fish": "Peces en el lago",
+        "fish_hint": "El número que en la realidad nadie conoce. La estimación no lo utiliza.",
+        "marked": "Peces marcados",
+        "caught": "Peces en la segunda red",
+        "ready": "Los marcados entran en la red",
+        "ready_hint": "Cuántas veces más fácil se pesca un pez marcado que otro. En 1 todos son iguales; por debajo, los marcados evitan la red; por encima, les atrae.",
+        "lost": "Marcas perdidas",
+        "lost_hint": "Proporción de marcas que se caen antes de la segunda red."
+      },
+      "status": {
+        "latest": "Red {{number}}: {{found}} de {{caught}} peces con marca, lo que da {{fish}} peces en el lago.",
+        "none": "Red {{number}}: ninguno de los {{caught}} peces lleva marca. Así no hay estimación, pues habría que dividir por cero.",
+        "truth": "En verdad son {{fish}}."
+      },
+      "nets": {
+        "view": "Columnas para las estimaciones de todas las redes hasta ahora, una línea para lo que cabe esperar a la larga y una línea vertical en el número verdadero",
+        "truth": "en verdad: {{fish}}",
+        "axis": "peces estimados",
+        "caption": "Columnas: con qué frecuencia dieron las redes cada número. Línea: lo que dan muchísimas redes. Triángulo: la última red. En el extremo derecho está todo a partir del triple, también las redes sin marcas."
+      },
+      "figures": {
+        "many_title": "Muchísimas redes",
+        "mean": "Marcas en la red, de media",
+        "centre": "Estimación resultante",
+        "low": "95 % central: desde",
+        "high": "95 % central: hasta",
+        "no_end": "sin límite superior: hay también redes sin marcas",
+        "corrected_mean": "Estimación corregida, de media",
+        "held": "El intervalo contiene la verdad"
+      },
+      "own": {
+        "title": "Con sus propios números",
+        "hint": "No tienen que ser peces: valen alubias en un tarro. Marque un puñado, mezcle bien y tome otro puñado.",
+        "marked": "Marcados",
+        "caught": "Pescados después",
+        "found": "De ellos con marca",
+        "result": "Resultado",
+        "estimate": "Estimación",
+        "no_mark": "ninguna: habría que dividir por cero",
+        "corrected": "Estimación corregida",
+        "low": "Intervalo del 95 %: desde",
+        "high": "Intervalo del 95 %: hasta"
+      },
+      "effort": {
+        "view": "Barras para el 95 por ciento central de las estimaciones con redes de 100 a 500 peces: con 300 peces marcados son mucho más cortas que con 100",
+        "up": "peces estimados",
+        "axis": "peces en la segunda red",
+        "marked": "{{fish}} marcados",
+        "caption": "En el lago de 1000 peces, todos igual de fáciles de pescar: dónde está el 95 % central de las estimaciones."
+      },
+      "model": {
+        "intro": "La marca distingue a una parte de los peces cuyo tamaño se conoce. Si las marcas están bien repartidas, su proporción en la red es la misma que en el lago. De ahí sale el número de todos los peces.",
+        "share": "La proporción de marcas en la red es más o menos la del lago. Despejando el número de todos los peces resulta la estimación: marcados por pescados, dividido entre los recapturados.",
+        "lean": "Esta estimación sencilla sale de media algo grande, y sin una sola marca en la red no existe. Una pequeña corrección arregla ambas cosas.",
+        "corrected": "La corrección de Chapman. Si todos los peces son igual de fáciles de pescar, acierta exactamente de media cuando marcados y pescados suman más que los peces del lago, y casi en los demás casos si vuelven bastantes marcas.",
+        "swing": "Así fluctúa el número de marcas en la red en relación con su media. Lo que más cuenta es cuántas marcas vuelven: para la mitad de fluctuación hacen falta unas cuatro veces más.",
+        "swing_numbers": "Con 100 marcados y 100 pescados entre 1000 vuelven de media 10 marcas, y su número fluctúa un 28 %. Con 300 de cada son 90, y fluctúa un 7 %.",
+        "range": "Así cada red da su propio intervalo sin conocer la verdad. Si todos los peces son igual de fáciles de pescar y todas las marcas aguantan, debe contener el número verdadero en unas 95 redes de cada 100; al inicio de la página son 96.",
+        "stray": "Si se caen marcas o los peces marcados evitan la red, las estimaciones se agrupan en torno a un número equivocado. La fórmula vale para una red pequeña frente al lago."
+      },
+      "symbols": {
+        "N": "número de todos los peces del lago",
+        "M": "número de peces marcados",
+        "C": "número de peces en la segunda red",
+        "R": "número de peces con marca en la segunda red",
+        "guess": "número estimado de todos los peces",
+        "NC": "estimación corregida del número de todos los peces",
+        "s": "dispersión del número de marcas en la red",
+        "mean": "número de marcas en la red, media de muchas redes",
+        "ends": "extremos superior e inferior del intervalo, en peces",
+        "S": "todos los peces que se han tenido en la mano, menos medio: M + C − R − ½",
+        "a": "peces sin marca en la red, más medio: C − R + ½",
+        "b": "marcados que no están en la red, más medio: M − R + ½",
+        "c": "marcados en la red, más medio: R + ½",
+        "sigma": "incertidumbre de la estimación en escala logarítmica, sin unidad",
+        "v": "proporción de marcas perdidas",
+        "w": "cuántas veces más fácil se pesca un pez marcado"
+      },
+      "computed": {
+        "draw": "Un generador aleatorio en el navegador llena cada red pez a pez con los que aún quedan en el lago. Ninguno se pesca dos veces. Dónde nada un pez en el dibujo es adorno; cuántos hay de cada clase está calculado.",
+        "chances": "Para la línea y las cifras de muchísimas redes no se sortea nada: la probabilidad de cada número posible de marcas se calcula exactamente, pez a pez, y luego se restan las marcas perdidas. Si todos son igual de fáciles de pescar, es la distribución hipergeométrica.",
+        "left_out": "Falta mucho de lo que complica un lago: peces que mueren, nacen o se van entre una red y otra, marcas que se pasan por alto y peces marcados que siguen juntos. En la práctica se pesca a menudo más de dos veces; para eso hay otros métodos."
+      },
+      "sweet": {
+        "answer": "No se cuentan los peces, sino las marcas. Si 10 de 100 peces de la red llevan marca, es de suponer que también la lleva uno de cada diez en el lago. Como hay 100 marcas fuera, deben de nadar allí unos 1000 peces. Eso solo vale si un pez marcado cae en la red tan fácilmente como cualquier otro y conserva su marca.",
+        "scatter": "Una sola red puede errar mucho. Con 100 peces marcados y 100 pescados, el 95 % central de las estimaciones está entre 625 y 2000; con 300 de cada, entre 874 y 1169. Más marcas ayudan tanto como una red mayor.",
+        "lean": "El tamaño no ayuda contra un error común a todas las redes. Si en este modelo se cae una de cada cinco marcas, las estimaciones se agrupan en torno a 1250 en vez de 1000; con 300 peces de cada, el 95 % central queda entre 1071 y 1500, y la verdad ya no está dentro. Si los peces marcados entran en la red solo la mitad de fácil, con 100 de cada los 1000 peces se convierten en unos 1850.",
+        "never": "Por eso los investigadores ponen a veces dos marcas a un animal: cuántos vuelven con una sola revela cuántos perdieron ambas. Y lo que nunca cae en la red no entra en la cuenta: una red solo retiene peces a partir de cierto tamaño, y los menores no los cuenta nadie.",
+        "history": "El biólogo pesquero danés C. G. J. Petersen fue el primero en aplicar el método a animales, en 1896. Con la misma idea, John Graunt había estimado ya en 1662 la población de Londres.",
+        "poll_link": "También quien hace una encuesta pasa de unos pocos a todos:",
+        "guess_link": "Sin marcas, solo a ojo:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "capturefish": {
+          "hares": {
+            "title": "Liebres en Minnesota: 2383",
+            "setting": "948 animales marcados, 421 capturados después, 167 de ellos con marca.",
+            "reads": "La estimación corregida.",
+            "why": "Comprueba la corrección de Chapman con un recuento del invierno de 1932/33. La fuente da liebres enteras, por eso se admite media."
+          },
+          "turtles": {
+            "title": "Tortugas: el intervalo llega hasta 65",
+            "setting": "10 tortugas marcadas, 15 capturadas después, 5 de ellas con marca.",
+            "reads": "El extremo superior del intervalo del 95 %.",
+            "why": "Comprueba el intervalo donde es muy ancho: se estiman 30, el intervalo del 95 % va de 22 a 65. La fuente redondea a animales enteros, por eso se admite un 0,8 %."
+          },
+          "salamanders": {
+            "title": "Una charca cuyas salamandras se conocían",
+            "setting": "552 larvas de salamandra tigre marcadas, 312 capturadas después, 200 de ellas con marca.",
+            "reads": "La estimación, comparada con los 875 animales de la charca.",
+            "why": "Comprueba el propio método con animales vivos cuyo número se conocía. El azar solo dispersa aquí un 3,5 %; se admite el doble. Una charca no demuestra que siempre salga tan bien."
+          },
+          "thousand": {
+            "title": "500 muestras de mil animales",
+            "setting": "1000 animales, 400 marcados, 400 en la segunda captura, todos igual de fáciles de atrapar.",
+            "reads": "Proporción de estimaciones por debajo de 910 o por encima de 1105.",
+            "why": "Comprueba cuánto se dispersan las estimaciones. En la fuente, 22 de 500 sorteadas quedaron fuera. Tan pocas fluctúan ya en una quinta parte; se admite el doble."
+          },
+          "lost": {
+            "title": "Una de cada cinco marcas perdida: 1250",
+            "setting": "1000 peces, 100 marcados, 20 % de las marcas perdidas, 100 en la segunda red.",
+            "reads": "«Estimación resultante» con muchísimas redes.",
+            "why": "Comprueba lo que la fuente da por supuesto: que no se cae ninguna marca. Si se caen algunas, la estimación sale demasiado grande.",
+            "step": "De 100 marcas quedan 80. Entre 100 de 1000 peces hay de media 100 · 80/1000 = 8 de ellas. Pero se calcula con las 100 marcas puestas: 100 · 100/8 = 1250."
+          },
+          "shy": {
+            "title": "Los marcados evitan la red: 1900",
+            "setting": "1000 peces, 100 marcados, la mitad de fáciles de pescar que los demás, 20 en la segunda red.",
+            "reads": "«Estimación resultante» con muchísimas redes.",
+            "why": "Comprueba la condición más importante: que los animales marcados y no marcados sean igual de fáciles de atrapar. La fórmula vale para una red muy pequeña; con 20 peces se admite un 1 %.",
+            "step": "La mitad de fáciles significa que 100 marcados cuentan en la pesca como 50. Su proporción en la red es 50/(50 + 900). La estimación es 100 dividido entre esa proporción: 100 · 950/50 = 1900."
+          }
+        }
+      },
+      "symbols": {
+        "capturefish_N": "número estimado de todos los animales",
+        "capturefish_NC": "estimación corregida del número de todos los animales",
+        "capturefish_Nplus": "extremo superior del intervalo del 95 %, en animales",
+        "capturefish_sigma": "incertidumbre de la estimación en escala logarítmica, sin unidad",
+        "capturefish_P": "proporción de estimaciones fuera de los límites"
+      }
+    }
+  }
+}

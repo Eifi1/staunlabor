@@ -1,0 +1,169 @@
+{
+  "experiments": {
+    "corrugated": {
+      "at": {
+        "sheet": "Una hoja A4 cubre el hueco entre dos mesas. Plana, se hunde ya bajo su propio peso.",
+        "fold": "Pliéguela en zigzag, con los pliegues de lado a lado del hueco, y ponga un libro encima. Pruebe después pocos pliegues hondos y muchos finos."
+      },
+      "view_sheet": "Una hoja de papel sobre un hueco vista de lado, con el libro encima, y debajo el corte de los pliegues",
+      "view_chart": "Cuánto sostiene la hoja según el número de paredes",
+      "view_trick": "Tres cortes de la hoja plegada: seis, treinta y ochenta paredes",
+      "cut": "Corte: {{walls}} paredes, {{height}} mm de alto",
+      "cut_flat": "Corte: plana",
+      "play": {
+        "title": "Pliegue y cargue",
+        "hint": "Ponga primero la hoja plana. Pliéguela otra vez y busque el número de paredes que más sostiene.",
+        "fold": "Plegar",
+        "flatten": "Alisar",
+        "best": "Mejor número",
+        "caption": "Arriba, la hoja de lado: el borde superior se comprime y el inferior se estira, cada uno con su color. Abajo, el corte de los pliegues, 1,4 veces más grande. Una hoja que cede solo está esbozada.",
+        "walls": "Número de paredes",
+        "walls_hint": "Una pared es la tira entre dos pliegues. Más paredes significa paredes más estrechas y pliegues más bajos.",
+        "angle": "Inclinación de las paredes",
+        "angle_hint": "0° es plana. Cuanto más empinadas las paredes, más alta y estrecha queda la hoja plegada.",
+        "load": "Peso del libro",
+        "load_hint": "El modelo pone todo el peso en el centro. Es más exigente que un libro apoyado de plano.",
+        "span": "Ancho del hueco",
+        "paper": "Tipo de papel",
+        "paper_hint": "El papel de copia corriente pesa 80 g/m². Aquí un papel más pesado es más grueso en la misma medida.",
+        "carries": "Sostiene como máximo",
+        "sheet": "La hoja pesa",
+        "stiffer": "Más rígida que plana",
+        "height": "Altura de los pliegues",
+        "wall": "Ancho de una pared",
+        "wall_note": "lo mejor: {{best}}",
+        "stress": "Presión en el borde superior",
+        "stress_none": "hundida",
+        "less": "menos de {{least}}",
+        "status": {
+          "holds": "Aguanta: con {{load}} g la hoja se comba {{sag}}. En el modelo sostiene hasta {{carries}} g, {{times}} veces su propio peso.",
+          "empty": "Aguanta: bajo su propio peso la hoja se comba {{sag}}. En el modelo sostiene hasta {{carries}} g, {{times}} veces su propio peso.",
+          "own": "La hoja cede ya bajo su propio peso. En el modelo no sostiene nada.",
+          "sag": "Con {{load}} g la hoja se hunde. En el modelo ocurre a partir de {{carries}} g.",
+          "crush": "Con {{load}} g el borde superior se aplasta y la hoja se dobla. En el modelo ocurre a partir de {{carries}} g.",
+          "buckle": "Con {{load}} g las paredes finas se abomban y la hoja se dobla. En el modelo ocurre a partir de {{carries}} g."
+        }
+      },
+      "chart": {
+        "carries": "Sostiene (g)",
+        "walls": "Número de paredes",
+        "buckle": "las paredes se abomban",
+        "crush": "el borde superior se aplasta",
+        "sag": "la hoja se hunde",
+        "caption": "Lo que sostiene la hoja si solo cambia el número de paredes. El color dice por qué falla. Punto: su hoja. Línea discontinua: el libro."
+      },
+      "trick": {
+        "row": "{{walls}} paredes: {{grams}} g",
+        "caption": "La misma hoja, plegada con igual inclinación, sobre 20 cm: muy pocas paredes, el mejor número y demasiadas, con lo que sostiene en el modelo."
+      },
+      "model": {
+        "intro": "Cuando la hoja se comba, se comprime arriba y se estira abajo. En medio hay una línea que conserva su longitud. El papel cercano a esa línea apenas ayuda, el lejano ayuda mucho. Eso lo mide el segundo momento de área:",
+        "area": "Cada pared cuenta por su área y por el cuadrado de la altura de los pliegues. Pliegues el doble de altos hacen la hoja cuatro veces más rígida. Plana, solo queda su propio grosor.",
+        "area_numbers": "La hoja del principio tiene 0,10 mm de grosor y 20 paredes, de 9,1 mm de alto. Plana son 0,020 mm⁴, plegada 151 mm⁴: unas 7600 veces más. No se ha añadido ni un gramo de papel.",
+        "sag": "La primera parte es lo que se comba bajo su propio peso, la segunda lo que se comba bajo el libro en el centro.",
+        "sag_numbers": "Plegada, 500 g comban la hoja sobre 20 cm solo 0,8 mm. Plana, la fórmula da 26 mm incluso sin libro. Hasta ahí ya no vale: más de una décima parte del hueco cuenta aquí como hundida.",
+        "buckling_intro": "Ser rígida no basta. Las paredes son finas, y una pared fina bajo presión se escapa hacia un lado: se abomba. Ocurre con esta tensión en su borde superior:",
+        "buckling": "Paredes el doble de anchas se abomban con un cuarto de la tensión. El número 23,9 vale para una placa larga doblada en su propio plano cuyos bordes pueden girar, como en un pliegue.",
+        "buckling_numbers": "Al principio una pared mide 10,5 mm de ancho y se abomba a 8,5 MPa. El papel de embalaje aguanta unos 20 MPa de compresión; aquí se supone lo mismo para el papel de copia. Así que la pared se abomba antes, con 575 g."
+      },
+      "computed": {
+        "intro": "La hoja aguanta hasta que ocurre una de tres cosas: se comba más de una décima parte del hueco, su borde superior se aplasta o sus paredes se abomban. Para las dos últimas cuenta el momento flector en el centro:",
+        "moment": "A la izquierda está lo que doblan el libro y la hoja, a la derecha lo que aguantan los pliegues: lo menor entre aplastarse y abombarse.",
+        "solved": "Todo son fórmulas cerradas, no hay pasos de tiempo. Para el mejor número la página los prueba todos, de 6 a 80.",
+        "paper": "La rigidez y la densidad se midieron en un papel de copia de 65 g/m². La página las toma para todo tipo de papel y pone la dirección más rígida a lo largo de los pliegues. Para el aplastamiento no se encontró ningún valor de papel de copia. En su lugar está la media de cinco papeles de embalaje, 19,7 MPa. Allí se midieron de 16,2 a 22,0. Con esos dos valores, al principio lo mejor serían 28 o 32 paredes en vez de 30.",
+        "left_out": "Se omite que un zigzag se abre bajo la carga y se aplana. En el modelo sus extremos conservan la forma, por ejemplo con una tira adhesiva. También faltan las fibras rotas en los pliegues, los pliegues torcidos y el aire húmedo. Todo eso debilita la hoja. En cambio, una pared puede sostener algo más después de abombarse.",
+        "real": "No encontramos ninguna medición de una hoja plegada que indique papel, pliegues y hueco. Por eso los gramos están calculados, no medidos. Cuente con diferencias."
+      },
+      "sweet": {
+        "answer": "Plegar no hace más fuerte el papel, lo pone de pie. Plana, toda la hoja queda cerca de la línea que ni se estira ni se comprime. En zigzag buena parte queda muy por encima y por debajo, y allí se resiste a doblarse. Al principio la hoja es así unas 7600 veces más rígida que plana.",
+        "limit": "Si los pliegues más altos fueran siempre mejores, bastarían unos pocos hondos. Pero entonces las paredes son anchas y se abomban pronto. Muchos pliegues finos no se abomban, pero son bajos. Lo mejor está en medio: en el modelo 30 paredes de 7 mm de ancho sostienen 863 g, 173 veces el peso de la hoja.",
+        "board": "El cartón ondulado aprovecha lo mismo. Su onda más común, llamada C, mide 4,0 mm de alto, con 128 ondas por metro. Calculada como zigzag da paredes de 5,6 mm, de un ancho parecido a las mejores de aquí. Allí unas hojas planas pegadas mantienen la forma de la onda.",
+        "links": "Por qué cuenta tanto la altura lo muestra también la tabla. Cómo cede algo fino bajo presión lo muestra la regla:"
+      },
+      "symbols": {
+        "I": "el segundo momento de área de todo el corte",
+        "n": "el número de paredes",
+        "s": "el ancho de una pared",
+        "t": "el grosor del papel",
+        "h": "la altura de los pliegues",
+        "theta": "la inclinación de las paredes",
+        "w": "lo que se comba en el centro",
+        "q": "el peso de la hoja por metro de hueco",
+        "L": "el ancho del hueco",
+        "E": "la rigidez del papel a lo largo de los pliegues (módulo de Young)",
+        "Eq": "la rigidez del papel en la otra dirección",
+        "nu": "el producto de los dos coeficientes de Poisson, 0,049",
+        "F": "el peso del libro como fuerza",
+        "sigmab": "la tensión con la que una pared se abomba",
+        "sigmad": "la tensión con la que el papel se aplasta",
+        "M": "el momento flector que aguantan los pliegues",
+        "c": "la distancia de la línea media al borde superior"
+      }
+    },
+    "checks": {
+      "cases": {
+        "corrugated": {
+          "zigzag": {
+            "title": "El zigzag: 151 mm⁴",
+            "setting": "20 paredes de 10,5 mm a 60°, papel de 80 g/m².",
+            "reads": "El segundo momento de área del corte.",
+            "why": "Comprueba la magnitud de la que dependen todas las demás: cuánto aporta plegar.",
+            "step": "La integral de la fuente sobre una pared inclinada, 10,5 mm × 0,1046 mm, da 7,566 mm⁴. Veinte de ellas son 151,3 mm⁴."
+          },
+          "own_weight": {
+            "title": "Plana sobre 10 cm: 1,62 mm",
+            "setting": "La hoja plana sobre un hueco de 10 cm, sin libro.",
+            "reads": "Cuánto se comba bajo su propio peso.",
+            "why": "Comprueba la fórmula del propio peso donde aún vale: por debajo de una décima parte del hueco."
+          },
+          "load": {
+            "title": "500 g sobre los pliegues: 0,82 mm",
+            "setting": "20 paredes a 60°, un hueco de 20 cm, 500 g en el centro.",
+            "reads": "Cuánto comba el libro la hoja.",
+            "why": "Comprueba la fórmula de una carga en el centro."
+          },
+          "buckling": {
+            "title": "La pared se abomba a 8,49 MPa",
+            "setting": "Paredes de 10,5 mm de papel de 0,1046 mm de grosor.",
+            "reads": "La tensión con la que se abomban.",
+            "why": "Comprueba el límite en el que la hoja falla al principio.",
+            "step": "De 6,6 y 2,6 GPa se toma la raíz del producto, 4,14 GPa. Con 23,9 para la placa doblada y (0,1046/10,5)² la fórmula de la placa da 8,49 MPa."
+          },
+          "crushing": {
+            "title": "80 paredes finas: 325 g",
+            "setting": "80 paredes a 60°, un hueco de 20 cm, 500 g en el centro.",
+            "reads": "Lo que sostiene la hoja.",
+            "why": "Comprueba el otro límite: las paredes estrechas no se abomban, pero el borde superior se aplasta.",
+            "step": "19,7 MPa en el borde superior, 1,16 mm sobre el centro, son un momento de 0,160 N·m. De ahí se resta el propio peso. Sobre 20 cm el resto equivale a 325 g en el centro."
+          },
+          "best": {
+            "title": "El mejor número: 30 paredes, 863 g",
+            "setting": "30 paredes a 60°, un hueco de 20 cm, 500 g en el centro.",
+            "reads": "Lo que sostiene la hoja con el mejor número.",
+            "why": "Comprueba la búsqueda del mejor número, y con ella el truco de esta página.",
+            "step": "Para cada número de 6 a 80 cuenta la menor de las dos cargas. Con 30 paredes son 863 g hasta abombarse y 882 g hasta aplastarse. Con 31 son 892 y 853. Así que 30 es lo mejor."
+          }
+        }
+      },
+      "symbols": {
+        "corrugated_I": "el segundo momento de área de todo el corte",
+        "corrugated_n": "el número de paredes",
+        "corrugated_s": "el ancho de una pared",
+        "corrugated_t": "el grosor del papel",
+        "corrugated_h": "la altura de los pliegues",
+        "corrugated_theta": "la inclinación de las paredes",
+        "corrugated_w": "lo que se comba en el centro",
+        "corrugated_q": "el peso de la hoja por metro de hueco",
+        "corrugated_L": "el ancho del hueco",
+        "corrugated_E": "la rigidez del papel a lo largo de los pliegues (módulo de Young)",
+        "corrugated_Eq": "la rigidez del papel en la otra dirección",
+        "corrugated_nu": "el producto de los dos coeficientes de Poisson, 0,049",
+        "corrugated_F": "el peso del libro como fuerza",
+        "corrugated_sigmab": "la tensión con la que una pared se abomba",
+        "corrugated_sigmad": "la tensión con la que el papel se aplasta",
+        "corrugated_M": "el momento flector que aguantan los pliegues",
+        "corrugated_c": "la distancia de la línea media al borde superior"
+      }
+    }
+  }
+}

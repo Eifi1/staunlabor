@@ -1,0 +1,148 @@
+{
+  "experiments": {
+    "paperclip": {
+      "at": {
+        "clip": "A paper clip, once unfolded, can be bent to and fro. For a long time nothing happens. Then it is off, though you bent it no harder than before.",
+        "page": "Here a piece of wire sits in a holder and is bent. Its outermost layers are coloured where it bends: one is stretched, the other pressed together, and when it is bent to both sides, they change places with every bend. The bar below shows how much of the wire’s life is used up. Every bend cuts off its slice."
+      },
+      "view_scene": "A wire in a holder is bent to and fro; below it a bar with the life used up",
+      "view_chart": "Chart: how many bends steel lasts at which strain, with 31 measured bars and your wire",
+      "view_trick": "Bars: the bends to the break at 90, 60, 45, 30 and 20 degrees",
+      "scene": {
+        "bends": "Bend {{value}}",
+        "strain": "Strain swings by ±{{value}} %",
+        "used": "Life used up: {{value}} %"
+      },
+      "chart": {
+        "bends": "Bends to the break",
+        "strain": "Strain, ±",
+        "bars": "31 steel bars, measured",
+        "formula": "Formula",
+        "wire": "Your wire"
+      },
+      "play": {
+        "title": "Bend until the wire breaks",
+        "hint": "Start it, or bend one at a time. Then bend only half as far and compare.",
+        "caption": "Dashed: how far it is bent. The small cracks are not drawn, only the break.",
+        "batch": "As this wire lasts long, each movement drawn stands for {{times}} bends.",
+        "chart_caption": "The smaller the strain, the longer the steel lasts. Each step to the right is a hundred times as many, each step up ten times as much.",
+        "bend_once": "Bend once",
+        "bend_many": "Bend {{times}} times",
+        "sides": "It is bent",
+        "both": "to both sides",
+        "one": "to one side and back",
+        "angle": "Angle",
+        "angle_hint": "How far the wire is bent from straight. You may change the angle between two bends, too.",
+        "wire": "Thickness of the wire",
+        "wire_hint": "In the same arc a thin wire is stretched less on the outside.",
+        "length": "Length of the bend",
+        "length_hint": "The bend is spread over this length. Short means a sharp kink.",
+        "tiles": {
+          "strain": "Strain of the outermost layer swings by ±",
+          "plastic": "Of this stays, does not spring back",
+          "share": "One bend uses up",
+          "bends": "Breaks at bend"
+        },
+        "status": {
+          "ready": "The wire is new. Bent like this, it breaks in this model at bend {{total}}.",
+          "going": "After bend {{bends}}, {{used}} % of its life is used up. If it goes on like this, bends left until it breaks: {{left}}.",
+          "broken": "Broken at bend {{bends}}. By itself, none of them was too much."
+        }
+      },
+      "model": {
+        "tired": "Metal is made of crystals in which layers of atoms can slide over one another. That happens in bending, and so the wire stays crooked. Bent back, they slide back, but not everything returns to its place. Each time, the traces gather in narrow bands. There tiny cracks begin, and every further bend lets them grow a little. That is the tiredness of metal. Resting does not help it.",
+        "link_raft": "How layers of atoms slide over one another is shown by a raft of soap bubbles:",
+        "outside": "How hard a bend is on the wire can be read off its outermost layer. On the outside of the arc it is stretched, on the inside pressed together. Bent to the other side, it is the other way round.",
+        "strain": "The thicker the wire, the wider the turn and the shorter the bend, the larger the strain. In the wire at the start it changes between 13.1 % longer and 13.1 % shorter.",
+        "bars": "How often a steel stands that has to be measured. The values here are by S. Keshevan, University of Waterloo, 1967. He pulled and pressed 31 bars of soft steel until they broke. The one strained most lasted 5 reversals, the one strained least 16 million.",
+        "life": "This formula by Basquin, Coffin and Manson runs through the measured points. Its first part is the strain that springs back, its second the strain that stays. In the wire at the start 98 % is of the staying kind.",
+        "adding": "If a wire lasts 20 equal bends, each uses up a twentieth of its life. That simple is the rule by Palmgren and Miner, and it adds up large and small bends, too. After ten bends by 90°, 46.6 % is gone. From there the wire breaks at the 11th further bend by 90°, or at the 36th by 45°.",
+        "sum": "Every bend contributes one divided by the number of its kind that the wire would last. When the sum is 1, it breaks. The very first bend begins at the straight wire, so it is only half as wide and uses up 1.5 % instead of 5.0 %.",
+        "debate": "Not all experts call this fatigue. Two failure analysts examined paper clips bent to pieces and reported in 2024 cold-worked metal and a ductile overload fracture, not a fatigue fracture. With so few and such strong bends one is at the edge of what the word means."
+      },
+      "computed": {
+        "data": "The formula’s four numbers were fitted to Keshevan’s bars by the University of Waterloo: 0.00428 and −0.1235 for the springing part, 0.729 and −0.5814 for the staying one. The steel is called SAE 1015 and contains 0.14 % carbon.",
+        "bisect": "The formula says at which strain the steel breaks after n bends. What is asked is the reverse. For that the computer halves a range again and again until n is settled. A bend here is the way from one end to the other. To and fro are therefore two.",
+        "assumed": "Assumed are 1 mm of wire, a bend 6 mm long and 90°. A paper clip’s wire is drawn cold and harder than the bars, and how sharply it kinks depends on the fingers. So your clip may break earlier or later than the page says.",
+        "scatter": "Equal bars do not break alike either. 29 of the 31 lasted between half and twice as long as the formula says. Two with the same strain of 1.25 % broke after 1010 and after 3300 reversals. The one strained least lasted about seven times as long as calculated.",
+        "left_out": "Not calculated: that the wire grows harder and warm as it is bent; that it flattens in a sharp kink; that in bending to one side only, each layer is only ever stretched or only ever pressed together, for this is calculated like bending to both sides with an equal swing; whether large or small bends come first, which does make a difference in reality; where the crack begins and how fast it grows."
+      },
+      "sweet": {
+        "trick": "In this model nothing announces the break: the twentieth bend looks like the second and uses up exactly as much. The twenty-first is one too many only because twenty came before it.",
+        "caption": "Bends to the break, in this model, by angle. The wire is 1 mm thick and is bent to both sides over a length of 6 mm.",
+        "small": "Bend only a third as far, and you get nearly seven times as many. Small bends do much less harm, but they count, too. The thinnest wire, bent as gently as possible, breaks in the model after about 730,000 bends. Yet about three quarters of its strain springs back every time.",
+        "axles": "August Wöhler studied this systematically on railway axles in the 19th century, for a loaded axle bends to and fro a little with every turn. Charts like the one on this page are called Wöhler curves after him. For some steels a limit is assumed below which they never tire. Whether it really exists is disputed. The formula here has none.",
+        "comet": "In 1954 two Comet airliners broke up in the air. In every flight a cabin is pumped up once and relieved again. In a water tank this was repeated on a third hull until it burst after 3057 flights, 1221 real and 1836 simulated. The crack started from a bolt hole by a hatch."
+      },
+      "symbols": {
+        "eps": "half the swing of the strain in the outermost layer",
+        "d": "thickness of the wire",
+        "dphi": "turn in one bend, in radians",
+        "L": "length of the bend",
+        "n": "bends to the break",
+        "epsE": "springing strain at n = 1, here 0.00428",
+        "b": "exponent of the springing part, here −0.1235",
+        "epsF": "staying strain at n = 1, here 0.729",
+        "c": "exponent of the staying part, here −0.5814",
+        "D": "share of the life used up",
+        "ni": "bends to the break if all were like the first, like the second and so on"
+      }
+    },
+    "checks": {
+      "cases": {
+        "paperclip": {
+          "twenty": {
+            "title": "At a strain of ±13.07 % the steel lasts 20 bends",
+            "setting": "The wire at the start after 20 bends; its strain is ±13.09 %.",
+            "reads": "The bends to the break at the table’s strain. The wire above is almost done after 20 bends.",
+            "why": "Checks the formula where the paper clip lies, against the University of Waterloo’s table."
+          },
+          "long": {
+            "title": "At a strain of ±0.155 % it is 200,000",
+            "setting": "Wire 0.5 mm thick, bend 20 mm long, 14° to one side and back; that gives ±0.153 %.",
+            "reads": "The bends to the break at the table’s strain. The wire above has a slightly smaller strain, so it lasts a little longer.",
+            "why": "Checks the other end of the curve, where the springing part prevails. The table rounds the strain to three digits; hence the tolerance."
+          },
+          "scatter": {
+            "title": "29 of 31 bars lie within a factor of two",
+            "setting": "All 31 measured bars, the dots in the chart.",
+            "reads": "How many bars lasted at least half and at most twice as long as the formula says.",
+            "why": "Checks how far the formula can be trusted: to about twice or half.",
+            "step": "The source gives measurements and formula, not the scatter. Counted here is for how many bars the measured strain lies between the formula’s values for twice and for half the number."
+          },
+          "strain": {
+            "title": "Strain of the outermost layer: ±13.09 %",
+            "setting": "Wire 1 mm thick, bend 6 mm long, 90° to both sides.",
+            "reads": "The strain; the page shows 13.1 %.",
+            "why": "Checks the geometry: half the wire’s thickness divided by the radius of the arc, here 3.8 mm."
+          },
+          "sum": {
+            "title": "Ten bends use up 46.6 %",
+            "setting": "The wire at the start after ten bends.",
+            "reads": "The life used up, in the status line and below the bar.",
+            "why": "Checks the adding up, and that the first bend is only half as wide as the others.",
+            "step": "Rule and formula are in the sources, the example is not. The first bend goes over 90°, nine more over 180°. Their numbers n₁ = 67.6 and n₂ = 19.9 are found here by Newton’s method, on the page by halving."
+          },
+          "one_side": {
+            "title": "To one side and back: breaks at bend 68",
+            "setting": "Wire 1 mm thick, bend 6 mm long, 90° to one side and straight again.",
+            "reads": "The bend at which the wire breaks.",
+            "why": "Checks that the width of the movement counts, not the largest angle. Half as wide lasts a good three times as long.",
+            "step": "Every bend goes over 90° instead of 180°, so the strain is half as large. From the formula Newton’s method gives n = 67.6, and the wire is broken at the next whole number."
+          }
+        }
+      },
+      "symbols": {
+        "paperclip_eps": "half the swing of the strain in the outermost layer",
+        "paperclip_n": "bends to the break by the formula",
+        "paperclip_d": "thickness of the wire",
+        "paperclip_L": "length of the bend",
+        "paperclip_nbar": "measured reversals to the break",
+        "paperclip_R": "radius of the arc",
+        "paperclip_D": "share of the life used up",
+        "paperclip_n1": "bends to the break if all were like the first",
+        "paperclip_n2": "bends to the break if all were like the ones after it"
+      }
+    }
+  }
+}

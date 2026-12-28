@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "bullroarer": {
+      "at": {
+        "slat": "Una tavoletta stretta e piatta pende da una corda. Chi la fa roteare sente presto un rombo grave, che cresce e si spegne. Il rombo, così si chiama anche lo strumento, non ha tubo, né corda che suoni, né pelle.",
+        "you": "La faccia roteare: a sinistra la tavoletta gira in cerchio, a destra la vede di taglio, rallentata, nel vento della sua corsa. Ruota sul proprio asse lungo. Cambi il braccio, la larghezza della tavoletta e la corda, e ascolti il suono.",
+        "sacred": "Molte culture antiche usavano rombi nelle cerimonie. Per molte comunità aborigene d’Australia è uno strumento sacro che solo gli iniziati possono udire. Per questo qui gira una tavoletta semplice, che non imita nessuna delle loro."
+      },
+      "view_scene": "Una persona fa roteare la tavoletta; accanto, la sua sezione nel vento e la torsione della corda",
+      "view_chart": "Il suono durante mezzo minuto",
+      "view_trick": "Un giro della tavoletta e le due onde di pressione che produce",
+      "scene": {
+        "along": "lungo l’asse della tavoletta",
+        "cord": "corda: {{turns}} giri"
+      },
+      "chart": {
+        "tone": "suono (Hz)",
+        "free": "senza la corda che tira",
+        "time": "tempo (s)",
+        "caption": "Marcato, ciò che si è già sentito; tenue, ciò che deve ancora venire. A zero la tavoletta inverte il senso di rotazione. Sotto i 20 Hz circa non si sente più alcun suono."
+      },
+      "trick": {
+        "wind": "vento",
+        "pressure": "pressione davanti alla tavoletta",
+        "turn": "un giro della tavoletta",
+        "caption": "Schema: di piatto contro il vento la tavoletta trattiene più aria, di taglio quasi niente. Il punto segna sempre lo stesso bordo."
+      },
+      "play": {
+        "title": "Far roteare la tavoletta",
+        "hint": "La tavoletta parte da ferma, con la corda attorcigliata a mano di 5 giri. Ogni nuova impostazione fa ricominciare il mezzo minuto.",
+        "caption": "Il braccio e la corda vanno alla loro velocità reale. Nel cerchio a destra la tavoletta e le sue onde sono rallentate {{slower}} volte; la distanza tra le onde non è in scala. La barra mostra di quanto, e in che senso, la corda è attorcigliata.",
+        "arm_rpm": "Velocità del braccio",
+        "arm_rpm_hint": "giri al minuto; il suono è stato misurato da 60 a 96, l’intensità da 72 a 120",
+        "width_mm": "Larghezza della tavoletta",
+        "width_mm_hint": "misurata da 40 a 100 mm",
+        "cord_mm": "Spessore della corda",
+        "cord_mm_hint": "Una corda più spessa resiste di più alla torsione, qui con la quarta potenza dello spessore.",
+        "tone": "Suono senza la corda che tira",
+        "turns": "Tavoletta sul suo asse lungo",
+        "air": "Tavoletta nell’aria",
+        "edge": "Bordo rispetto al vento",
+        "level": "Livello a 4 m",
+        "reach": "Udibile fino a, nel silenzio totale",
+        "hold": "Giri della corda che l’aria può reggere",
+        "every": "Tempo da un’inversione all’altra",
+        "unheard": "a {{metres}} m, sotto la soglia di udibilità",
+        "not_yet": "meno di due inversioni in {{seconds}} s",
+        "sound_hint": "il suono della tavoletta alla sua altezza reale; le cuffie rendono suoni così gravi meglio di un telefono",
+        "status": {
+          "ready": "Tutto pronto: la corda è attorcigliata di {{twist}} giri e mette in moto la tavoletta. Se non tirasse, il suono arriverebbe a {{tone}} Hz.",
+          "slow": "Dopo {{t}} s: {{turns}} giri al secondo, troppo lento per un suono udibile. La corda è attorcigliata di {{twist}} giri.",
+          "winding": "Dopo {{t}} s: {{turns}} giri al secondo, un suono di {{tone}} Hz. La tavoletta attorciglia la corda, ora di {{twist}} giri.",
+          "unwinding": "Dopo {{t}} s: {{turns}} giri al secondo, un suono di {{tone}} Hz. La corda spinge la tavoletta; è ancora attorcigliata di {{twist}} giri."
+        }
+      },
+      "model": {
+        "intro": "La tavoletta fa due cose: gira attorno alla mano, una o due volte al secondo, e intanto ruota sul suo asse lungo, molto più in fretta. È questa seconda rotazione a fare il suono. La mantiene il vento della corsa, e per partire basta una piccola spinta della corda attorcigliata.",
+        "turning": "Quante volte la tavoletta ruota in un secondo: di più se il braccio gira più in fretta, di meno se la tavoletta è più larga. I numeri sono stati misurati su strisce di alluminio con 70 cm di spago (Fletcher, Tarnopolsky e Lai, 2002). Poiché la tavoletta ha due facce uguali, ogni mezzo giro produce un’onda sonora: il suono è alto il doppio.",
+        "numbers": "Un braccio che fa 90 giri al minuto trascina la tavoletta nell’aria a 7,5 m/s. Una tavoletta larga 60 mm ruota allora 35 volte al secondo e romba a 70 Hz. Il suo bordo va all’88 % della velocità del vento. Una stretta, di 40 mm, arriva a 110 Hz, una larga, di 100 mm, a 38 Hz.",
+        "torque": "Il momento medio dell’aria: nullo finché la tavoletta è ferma, motore finché ruota più lentamente di ω₀, frenante al di sopra. Così trova da sé la sua velocità. In questo modello non parte da sola; lo strumento di legno nell’esperimento lo faceva, a circa 30 giri del braccio al minuto.",
+        "cord": "A ogni giro la corda si attorciglia di più e tira più forte all’indietro. La tavoletta rallenta e il suono scende, finché l’aria non ce la fa più contro la corda. Allora la corda rilancia la tavoletta nell’altro senso, e tutto ricomincia al contrario.",
+        "held": "La massima torsione della corda che l’aria può reggere. Il suo momento è massimo quando la tavoletta ruota a metà della velocità che avrebbe senza corda.",
+        "cord_numbers": "Con i valori dell’inizio sono 40 giri. Lo slancio porta la tavoletta oltre, fino a 63. Si inverte ogni 4,4 s. Poco dopo la corda la spinge, e per un attimo il suono sale a 84 Hz, un quinto sopra i 70 Hz.",
+        "chosen": "Questi numeri sulla corda dipendono da valori scelti da noi: la rigidità della corda, il peso della tavoletta e il numero α, che la misura lascia aperto. Sono fissati in modo che la tavoletta si inverta dopo alcuni secondi, come nell’esperimento. Il suono senza la corda che tira non dipende da essi."
+      },
+      "computed": {
+        "motion": "L’equazione del moto: a sinistra l’inerzia della tavoletta, a destra la spinta dell’aria e il tiro della corda. È risolta per 30 s a passi di 5 ms (Runge-Kutta del quarto ordine). Grafico, disegno e suono seguono questa soluzione.",
+        "reach": "Il livello a 4 m cresce con la velocità del braccio; la larghezza non lo cambia. Sono stati misurati 60 dB a 72 e 72 dB a 120 giri al minuto. A distanza doppia sono 6 dB in meno. Il suono si sente finché scende sotto la soglia di udibilità alla sua altezza (ISO 226).",
+        "paper": "L’articolo dà la sua misura anche in altre due formule. Non si accordano con i suoi stessi grafici: secondo la prima, la tavoletta dell’inizio arriverebbe a 37 invece che a 70 Hz. Nel passare alla velocità nell’aria gli autori sembrano aver moltiplicato per la lunghezza dello spago invece di dividere. Per questo l’articolo ne ricava anche che il bordo va a circa metà della velocità dell’aria; dai punti misurati risulta circa l’88 % per la tavoletta dell’inizio. Usiamo la formula che passa per i punti misurati.",
+        "left_out": "Tralasciati: il braccio irregolare, che fa pulsare il rombo al ritmo dei giri; l’effetto Doppler, che alza e abbassa il suono del 2,2 % per chi sta nel piano del cerchio; il profilo della tavoletta; una corda che si irrigidisce attorcigliandosi; vento, suolo e rumori lungo il cammino del suono."
+      },
+      "sweet": {
+        "answer": "Non è il legno a suonare, ma l’aria. Il vento della corsa fa ruotare la tavoletta sul suo asse lungo come un mulino. Due volte per giro si presenta di piatto e spinge l’aria davanti a sé, due volte la taglia. Sono due onde di pressione per giro: 35 giri al secondo danno 70 Hz.",
+        "glide": "Il salire e scendere viene dalla corda. Si attorciglia, frena la tavoletta e alla fine la rilancia indietro. Più larga vuol dire più grave, ma non più forte. Più veloce vuol dire più forte e più acuto.",
+        "far": "Si sente a chilometri di distanza? In questo modello il suono dell’inizio arriva a circa 130 m nel silenzio totale. A 120 giri al minuto sono circa 690 m, e con in più la tavoletta più stretta 1,8 km, calcolati oltre ciò che è stato misurato. Il calcolo vale per una striscia lunga 33,5 cm; il vento o il fruscio delle foglie accorciano la distanza.",
+        "aeolian": "Anche un filo nel vento canta, senza ruotare; lì il suono lo fanno i vortici dietro di esso:",
+        "flutter": "Che un vento costante alimenti sempre più una rotazione può succedere anche a un ponte:"
+      },
+      "symbols": {
+        "f": "giri della tavoletta sul suo asse lungo in un secondo",
+        "F": "giri del braccio in un secondo",
+        "W": "larghezza della tavoletta",
+        "fT": "altezza del suono",
+        "M": "momento dell’aria sulla tavoletta",
+        "alpha": "numero per l’effetto dell’aria, qui 0,1 (scelto)",
+        "rho": "densità dell’aria, 1,2 kg/m³",
+        "H": "lunghezza della tavoletta, 0,335 m",
+        "omega": "rotazione della tavoletta",
+        "omega0": "rotazione senza la corda che tira, 2π·f",
+        "thetah": "massima torsione della corda che l’aria può reggere",
+        "kappa": "rigidità della corda alla torsione",
+        "I": "momento d’inerzia della tavoletta attorno al suo asse lungo",
+        "theta": "torsione della corda",
+        "L4": "livello sonoro a 4 m",
+        "r": "distanza fino a cui si sente il suono",
+        "Lh": "soglia di udibilità a questa altezza"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bullroarer": {
+          "narrow": {
+            "title": "Una striscia stretta: 59 giri al secondo",
+            "setting": "Larga 40 mm, 96 giri del braccio al minuto.",
+            "reads": "Fletcher, Tarnopolsky e Lai, figura 6: il punto sta a circa 56,5 giri al secondo (letto da noi).",
+            "why": "Verifica la formula sulla striscia più veloce misurata. È una retta attraverso tutti i dodici punti; uno solo se ne scosta un poco. Ammesso: 5 %."
+          },
+          "wide": {
+            "title": "Una striscia larga: 11 giri al secondo",
+            "setting": "Larga 100 mm, 60 giri del braccio al minuto.",
+            "reads": "La stessa figura: il punto sta a circa 11 giri al secondo (letto da noi).",
+            "why": "Verifica l’estremo lento, dove il termine −5 toglie quasi un terzo. Ammesso: 5 %, la lettura."
+          },
+          "drone": {
+            "title": "Il rombo: 70 Hz",
+            "setting": "Larga 60 mm, 90 giri del braccio al minuto.",
+            "reads": "Lo stesso articolo: un rombo dell’Australia settentrionale suonava a circa 70 Hz con circa 90 giri al minuto, e ruotava la metà, 35 volte al secondo.",
+            "why": "Verifica il fattore due tra rotazione e suono. La larghezza di quella tavoletta non è indicata; 60 mm è il limite superiore di ciò che l’articolo chiama tipico. Ammesso: 5 %."
+          },
+          "softer": {
+            "title": "Fatta roteare più piano: 60 dB",
+            "setting": "72 giri del braccio al minuto.",
+            "reads": "Lo stesso articolo: a 4 m, 60 dB a 72 e 72 dB a 120 giri al minuto, ciascuno entro circa 1 dB.",
+            "why": "Verifica come cresce il livello con la velocità; è fissato a 120 giri. Ammesso: 1 dB."
+          },
+          "held": {
+            "title": "L’aria contro la corda: 40,1 giri",
+            "setting": "I valori dell’inizio della pagina.",
+            "reads": "Lo stesso articolo: l’aria spinge con un momento proporzionale a W³·ω·V e frena con uno proporzionale a W⁴·ω². Wikipedia: una molla attorcigliata tira in proporzione alla sua torsione.",
+            "why": "Verifica fin dove l’aria può reggere la corda. Ammesso: 10⁻⁹.",
+            "step": "Spinta e freno si annullano a ω₀; insieme sono α·ρ·H·W⁴·ω·(ω₀ − ω). È massimo a ω₀/2. Uguagliato a κ·θ e diviso per 2π, dà i giri."
+          },
+          "far": {
+            "title": "Un suono di 100 Hz: udibile fino a 448 m",
+            "setting": "Larga 48 mm, 99 giri del braccio al minuto.",
+            "reads": "Wikipedia: il livello cala di 20·lg del rapporto tra le distanze. ISO 226: a 100 Hz la soglia di udibilità è di 26,5 dB.",
+            "why": "Verifica la portata in aria calma su campo aperto. Ammesso: 10⁻⁹.",
+            "step": "Il livello a 4 m è 72 + 54·lg(99/120) = 67,5 dB. Sono 41 dB sopra la soglia, e ogni 20 dB moltiplicano la distanza per dieci."
+          }
+        }
+      },
+      "symbols": {
+        "bullroarer_f": "giri della tavoletta in un secondo",
+        "bullroarer_F": "giri del braccio in un secondo",
+        "bullroarer_W": "larghezza della tavoletta",
+        "bullroarer_fT": "altezza del suono",
+        "bullroarer_L4": "livello sonoro a 4 m",
+        "bullroarer_Nh": "giri della corda che l’aria può reggere",
+        "bullroarer_alpha": "numero per l’effetto dell’aria, 0,1",
+        "bullroarer_rho": "densità dell’aria, 1,2 kg/m³",
+        "bullroarer_H": "lunghezza della tavoletta, 0,335 m",
+        "bullroarer_omega0": "rotazione senza la corda che tira",
+        "bullroarer_kappa": "rigidità della corda, 2,5·10⁻⁵ N·m/rad",
+        "bullroarer_r": "distanza fino a cui si sente il suono"
+      }
+    }
+  }
+}

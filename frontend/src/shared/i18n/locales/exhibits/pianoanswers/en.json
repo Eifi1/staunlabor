@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "pianoanswers": {
+      "at": {
+        "piano": "Press the right-hand pedal of a piano and the dampers lift off the strings. Now sing a note firmly into the case, and stop: the piano goes on sounding, though nobody has struck a key.",
+        "sing": "Above you see the partials of the voice, below the 88 keys, and over each key a bar: how strongly its string swings along. Press “Sing” and the bars grow while the voice sounds, then slowly sink.",
+        "helmholtz": "Hermann von Helmholtz describes the experiment twice in his “On the Sensations of Tone”: with a single key pressed silently, and with all dampers up. You can set both here. In the second, even the vowel that was sung came back."
+      },
+      "play": {
+        "title": "Sing into the piano",
+        "hint": "Change the vowel and watch which string answers most. Then sing a few cents beside the key.",
+        "sing": "Sing",
+        "stop": "Stop",
+        "voice": "Voice",
+        "voice_whistle": "whistle",
+        "voice_a": "“ah”",
+        "voice_i": "“ee”",
+        "voice_u": "“oo”",
+        "free": "Free strings",
+        "free_pedal": "all (pedal)",
+        "free_one": "one key only",
+        "key": "Note sung",
+        "key_hint": "Counted as a key, from the left. A4 is key 49, at 440 Hz; C4 is middle C.",
+        "cents": "Sung beside it by",
+        "cents_hint": "In cents (ct), hundredths of a semitone. At ±50 the voice lies exactly between two keys.",
+        "held": "Key held",
+        "held_hint": "Pressed slowly, without a stroke: only this string is free.",
+        "sing_s": "Sung for",
+        "sing_hint": "So long the voice holds the note, here perfectly steady.",
+        "ring_s": "String rings for",
+        "ring_hint": "Until its swing has fallen to a tenth, 20 dB. Klaus Wogram measured 3.4 s for the note D3 of a small upright; here one time holds for all strings.",
+        "sound_hint": "Set the volume low first, then press “Sing”. You hear plain sine tones: first the voice, then the strings. How loud the piano is against the voice is our own choice.",
+        "caption": "At rest the picture shows the moment the voice stops. 0 dB: the swing of a string tuned exactly to the note sung and driven by the voice’s strongest partial. From the dashed line up a string counts as answering here; below −40 dB nothing is drawn.",
+        "tuning_caption": "The string of the key sung, driven by a pure tone beside it: how many decibels it falls short of an exact hit. Dashed: where your voice is now.",
+        "sung_tile": "Note sung",
+        "meets_tile": "Voice’s partial that wakes most",
+        "gap_tile": "String’s partial lies beside it by",
+        "tenth_tile": "Miss that leaves a tenth of the energy",
+        "status": {
+          "own": "Strings that answer: {{number}}. The strongest is {{loudest}}, the string of the note sung, at {{db}} dB.",
+          "other": "Strings that answer: {{number}}. The strongest is {{loudest}}, at {{db}} dB: the string’s partial {{string_partial}} meets the voice’s partial {{voice_partial}}. The string of the note sung, {{own}}, comes to {{own_db}} dB.",
+          "none": "No string comes to {{least}} dB. The nearest is {{loudest}}, at {{db}} dB: no strong pair of partials meets closely enough.",
+          "one_answers": "{{loudest}} answers at {{db}} dB: the string’s partial {{string_partial}} meets the voice’s partial {{voice_partial}}.",
+          "one_silent": "{{loudest}} stays almost still, {{db}} dB: the voice’s partial {{voice_partial}} does most, to the string’s partial {{string_partial}}; the two lie {{gap}} cents apart.",
+          "one_weak": "{{loudest}} stays almost still, {{db}} dB: the voice’s partial {{voice_partial}} does most, to the string’s partial {{string_partial}}. But even with an exact hit it is too weak to wake this string."
+        }
+      },
+      "view": {
+        "piano": "Partials of the voice, the keyboard, and over each key how strongly its string swings along",
+        "tuning": "How strongly a string swings when the tone lies beside it",
+        "voice": "Voice",
+        "stops": "the voice stops",
+        "sings": "singing for {{seconds}} s",
+        "silent": "silent for {{seconds}} s",
+        "whole": "swings as a whole",
+        "parts": "swings in parts",
+        "beside": "tone beside the string, cents"
+      },
+      "model": {
+        "intro": "A sung note is not one tone but a series: the fundamental f and its multiples, the partials. A string, too, swings in a series of ways: as a whole, in two halves, in three parts. It answers where a frequency of one series falls on one of the other.",
+        "partials": "The string’s partials lie almost at the multiples. As the steel is a little stiff, they lie slightly above them.",
+        "pushes": "The voice shakes the soundboard, and the board shakes the end of every string. Each of these pushes is tiny. If they come in time with the string, one adds to the other. If they come beside it, later pushes undo earlier ones.",
+        "gathered": "This much has gathered after the singing time S, measured in seconds of full pushes. For an exact hit the distance δ is naught and G is greatest.",
+        "fading": "How fast a string dies away follows from the time T in which its swing falls to a tenth.",
+        "level": "A string’s bar: all pairs of partials together, against a string that lies exactly on the note sung. High strings gain more, because the pushes run to and fro on them more often.",
+        "voice": "The strengths of the partials come from the model of the talking tubes: out of the same buzz the mouth shapes an ah, an ee or an oo by bringing out different partials. The whistle has only a single one here.",
+        "left_out": "Left out: no voice holds as steady as this one; a real one wavers and so brushes more strings, each for a shorter time. The soundboard takes all tones alike here. High partials really die away faster, many keys have two or three strings, the topmost no damper at all, and the strings wake each other too. How loud each is in the room the page does not reckon."
+      },
+      "computed": {
+        "system": "Instead of the vibration itself the page reckons what gathers in it. A push runs to the string’s far end, comes back after 1/f_k seconds, a little weaker, and meets the next one.",
+        "trips": "The sum over all round trips while the voice sings. For A3 that is 440 trips in two seconds; to a good approximation the sum gives the formula G above.",
+        "solved": "For each of the 88 strings and each partial of the voice up to 5000 Hz the page finds the string’s two nearest partials and adds them up, as a sum of squares. Once the voice is silent every bar falls equally fast: 20 dB in the time T."
+      },
+      "sweet": {
+        "answer": "The piano sings back because each string takes out of your voice just what it can swing itself, and lets it sound on when you have stopped.",
+        "vowels": "So it is not always the string of the note you sing that answers most. In this model the same A3 wakes most the string A3 with an “ee”, A4 with an “oo”, and with an “ah” E4, whose note you have not sung at all. Each vowel leaves another choice of strings, and so the vowel comes back with the note.",
+        "patience": "And the longer a string rings, the more exactly it wants to be met. For A3 and ten seconds of singing a tenth of the energy is left when the tone lies 28.6 cents beside it and the string rings for 0.3 s. At 3.4 s it takes only 2.5 cents, at 10 s just 0.9 cents. Where pushes are gathered for long, even a small error undoes them in time.",
+        "caption": "The same string A3 with three ringing times, each driven for ten seconds by a pure tone. In decibels below the exact hit.",
+        "sharp": "For long singing this holds for any body that swings along: the more oscillations N it makes on its own until a tenth of its energy is left, the narrower is the window Δf to either side. Helmholtz prints a table of it.",
+        "third": "So the tuning of the piano shows as well. The voice’s fifth partial makes a pure major third with the octaves of the fundamental, but the third of the keys is 13.7 cents wider. Sing A3 on “ah” and C♯6 stays almost still, at −38 dB, though on paper it would be the fifth partial.",
+        "links": "More on this:"
+      },
+      "symbols": {
+        "fkn": "frequency of partial n of string k",
+        "n": "number of the string’s partial",
+        "fk": "lowest tone of string k",
+        "k": "key, counted from the left",
+        "B": "stiffness of the string, no unit",
+        "G": "pushes gathered",
+        "delta": "distance of the two partials, as an angle a second",
+        "alpha": "how fast the string dies away",
+        "S": "time of singing",
+        "i": "imaginary unit",
+        "m": "number of the voice’s partial",
+        "f": "note sung",
+        "T": "ringing until a tenth of the swing is left",
+        "Lk": "bar of string k",
+        "Ak": "all pairs of partials together",
+        "am": "strength of partial m, the strongest being 1",
+        "u": "how fast the string swings",
+        "v": "how fast the bridge moves it",
+        "j": "number of the round trip",
+        "Df": "error that leaves a tenth of the energy",
+        "N": "oscillations until a tenth of the energy is left"
+      }
+    },
+    "checks": {
+      "cases": {
+        "pianoanswers": {
+          "shared": {
+            "title": "The shared overtone",
+            "setting": "“Ah” on A4, only E4 held, ringing 0.3 s.",
+            "reads": "The voice’s third partial and the string’s fourth both lie at 1320 Hz.",
+            "why": "Tests that the page finds the right pair. On the page the two lie 3.8 cents apart, since the string is tuned in equal temperament and a little stiff: ringing for 3.4 s, E4 would stay at −34 dB, so it rings briefly here."
+          },
+          "undertone": {
+            "title": "Singing a twelfth below",
+            "setting": "“Ee” on F2, only C4 held.",
+            "reads": "The partial of the voice that wakes C4: the third.",
+            "why": "Tests Helmholtz’s experiment with a chip of wood on the string: the chip jumps most when a note is struck of which the string is a partial. F is among the notes he names."
+          },
+          "window": {
+            "title": "Helmholtz’s table: an eighth of a tone",
+            "setting": "Whistle on A2, ten seconds, ringing 0.691 s (shown as 0.7).",
+            "reads": "If a body falls to a tenth of its energy in 38 oscillations, a tenth is also what it gets from a tone an eighth of a tone beside it: 25 cents.",
+            "why": "Tests how ringing and sharpness belong together. The table is rounded, so 1 % is allowed."
+          },
+          "third": {
+            "title": "The third that misses",
+            "setting": "“Ah” on A3, only C♯6 held.",
+            "reads": "The third of the keys is 13.69 cents wider than the pure one, where the fifth partial lies.",
+            "why": "Tests where the strings lie: in equal temperament, while the voice is made of exact multiples."
+          },
+          "trips": {
+            "title": "Counted push by push",
+            "setting": "Whistle 10 cents above A3, only A3 held, two seconds, ringing 3.4 s.",
+            "reads": "The bar of A3: 17.0 dB below a string that is met exactly.",
+            "why": "Tests the formula for the pushes gathered by a second way.",
+            "step": "Helmholtz only says that very many small pushes must gather. Here each runs to and fro by itself, loses a little and counts with its phase; the same sum for a string on the whistled tone is naught decibels. The page takes the pushes as an even stream, so 0.1 % is allowed."
+          }
+        }
+      },
+      "symbols": {
+        "pianoanswers_m": "number of the voice’s partial",
+        "pianoanswers_f": "note sung",
+        "pianoanswers_T": "ringing until a tenth of the swing is left",
+        "pianoanswers_N": "oscillations until a tenth of the energy is left",
+        "pianoanswers_S": "time of singing",
+        "pianoanswers_j": "number of the round trip",
+        "pianoanswers_fs": "shared frequency",
+        "pianoanswers_fC": "tone of the string C4",
+        "pianoanswers_Delta": "third of the keys above the pure one",
+        "pianoanswers_L": "bar of A3",
+        "pianoanswers_P": "sum of the pushes",
+        "pianoanswers_s": "tone of the string",
+        "pianoanswers_q": "what a round trip leaves of a push"
+      }
+    }
+  }
+}

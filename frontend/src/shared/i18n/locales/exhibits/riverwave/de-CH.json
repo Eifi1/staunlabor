@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "riverwave": {
+      "at": {
+        "river": "Ein Fluss schiesst über eine Schwelle und eine Rampe hinunter. Unten trifft das dünne, schnelle Wasser auf tiefes, langsames, und an der Grenze steht eine Welle. Eine Surferin fährt auf ihr und kommt nicht vom Fleck.",
+        "page": "Hier sehen Sie den Fluss von der Seite, halb so schnell wie in Wirklichkeit. Die hellen Flocken treiben mit dem Wasser von links nach rechts. Die Welle läuft ihnen entgegen, bis sie auf der Rampe ihren Platz gefunden hat."
+      },
+      "view_scene": "Ein Fluss im Längsschnitt: Dünnes Wasser schiesst eine Rampe hinunter, trifft auf tiefes, und auf der Welle dazwischen fährt eine Surferin",
+      "view_chart": "Diagramm: das Tempo des Wassers und das der Welle an jeder Stelle der Rampe; wo sich die Linien kreuzen, steht die Welle",
+      "view_heights": "Diagramm: Je tiefer der Fluss unterhalb der Rampe, desto niedriger die stehende Welle",
+      "scene": {
+        "water": "Wasser flussab: {{speed}} m/s",
+        "wave": "Welle flussauf: {{speed}} m/s",
+        "depths": "Tiefe davor {{thin}} m, dahinter {{deep}} m",
+        "gone": "Keine Welle mehr"
+      },
+      "chart": {
+        "axis": "Abstand vom oberen Ende der Rampe in m",
+        "water": "Tempo des Wassers flussab, in m/s",
+        "wave": "Tempo der Welle dagegen, in m/s"
+      },
+      "heights": {
+        "axis": "Tiefe des Flusses unterhalb der Rampe in m",
+        "height": "Höhe der stehenden Welle in m",
+        "caption": "Der Fluss vom Anfang. Zwischen den gestrichelten Linien steht die Welle. Links davon wird sie weggespült, rechts davon läuft sie über die Schwelle."
+      },
+      "play": {
+        "title": "Halten Sie die Welle am Ort",
+        "hint": "Warten Sie, bis die Welle steht. Ändern Sie dann die Tiefe unterhalb der Rampe und sehen Sie zu, wohin die Welle läuft.",
+        "caption": "Flussbett und Wassertiefen sind massstäblich. Die Rundung der Welle, der Schaum und die Surferin sind frei gezeichnet. Je schneller Wasser und Welle, desto länger ihre Pfeile: Sind beide gleich lang, steht die Welle.",
+        "chart_caption": "Wo sich die Linien kreuzen, steht die Welle. Links davon ist das Wasser schneller und trägt sie hinunter, rechts davon ist sie schneller und läuft hinauf. Die Punkte sind die Welle jetzt, der graue Strich ist das Ende der Rampe. Über 8 m/s hört das Bild auf.",
+        "level": "Tiefe unterhalb der Rampe",
+        "level_hint": "So tief ist der Fluss hinter der Rampe. In einem echten Fluss hängt das vom Bett weiter unten ab.",
+        "flow": "Wassermenge je Meter Breite",
+        "flow_hint": "2 m²/s heisst: Durch jeden Meter Breite fliessen 2 m³ in der Sekunde. Die Tiefe unten bleibt hier, wie Sie sie stellen; in einem echten Fluss stiege sie mit.",
+        "ramp": "Höhe der Rampe",
+        "ramp_hint": "So viel tiefer liegt das Flussbett am unteren Ende. Die Rampe ist 4 m lang.",
+        "bring_back": "Welle zurückholen",
+        "tiles": {
+          "lowest": "Die Welle steht ab einer Tiefe von",
+          "highest": "und bis zu einer Tiefe von",
+          "step": "Höhe der stehenden Welle",
+          "froude": "Froude-Zahl davor",
+          "power": "Leistung, die sie schluckt"
+        },
+        "status": {
+          "drowned": "Der Fluss ist unten zu tief: Die Welle ist die Rampe hinauf und über die Schwelle gelaufen. Stehen kann sie bis {{highest}} m.",
+          "swept": "Der Fluss ist unten zu seicht: Das Wasser hat die Welle weggespült. Stehen kann sie ab {{lowest}} m.",
+          "stands": "Die Welle steht. Das Wasser schiesst mit {{water}} m/s auf sie zu, und ebenso schnell läuft sie dagegen an.",
+          "creeps": "Welle und Wasser sind mit {{water}} m/s fast gleich schnell. Die Welle kriecht nur noch.",
+          "climbs": "Die Welle läuft mit {{wave}} m/s gegen das Wasser an, das nur {{water}} m/s schnell ist. So kommt sie flussauf voran.",
+          "falls": "Das Wasser kommt mit {{water}} m/s, die Welle läuft nur mit {{wave}} m/s dagegen an. Sie wird flussab getragen."
+        }
+      },
+      "model": {
+        "intro": "Die Welle ist hier eine Stufe im Wasser: links dünn und schnell, rechts tief und langsam. Eine solche Stufe bleibt nicht einfach liegen. Das tiefe Wasser drückt stärker als das dünne, und so läuft die Stufe flussauf. Wie schnell, folgt daraus, dass Wasser und Impuls erhalten bleiben:",
+        "wave": "Das ist das Tempo der Welle über dem Wasser, das ihr entgegenkommt. Je höher die Stufe, desto schneller läuft sie. Wäre sie winzig, liefe sie mit √(g·h₁), wie jede lange Welle in seichtem Wasser.",
+        "stands": "Zugleich trägt das Wasser sie flussab. Ist sie schneller als das Wasser, kommt sie voran. Ist sie langsamer, treibt sie ab. Sind beide gleich schnell, steht sie, vom Ufer aus gesehen. Beim Fluss vom Anfang ist das 3.0 m unterhalb der Schwelle so: Das Wasser kommt dort mit 5.1 m/s und ist 39 cm tief, hinter der Welle ist es 1.25 m tief.",
+        "place": "Dass sie dort auch bleibt, liegt an der Rampe. Rutscht die Welle weiter hinunter, ist das Wasser hinter ihr tiefer. Sie wird schneller, am Fuss läuft sie mit 6.1 m/s gegen 5.5 m/s, und steigt wieder hinauf. Gerät sie zu weit hinauf, ist das Wasser hinter ihr seichter. Dann ist sie langsamer als der Fluss und wird hinuntergetragen.",
+        "level": "Unterhalb der Rampe ist das Bett flach, und nichts hält die Welle an einem Ort. Darum steht sie in diesem Modell nur, wenn der Fluss unten zwischen 1.33 und 1.85 m tief ist. Ist er seichter, wird sie weggespült. Ist er tiefer, läuft sie über die Schwelle davon.",
+        "froude": "Die Froude-Zahl vergleicht das Tempo des Wassers mit dem einer winzigen Welle darauf. Über 1 kommt keine winzige Welle mehr flussauf, nur eine Stufe. Beim Fluss vom Anfang ist sie 2.6. Der Wasserbauer Peter Rutschmann von der Technischen Universität München sagte 2014 in der Zeitschrift TEC21, zwischen 1.7 und 4.5 ergebe sich wohl die beste Welle zum Surfen. Darüber beginne die schäumende Walze.",
+        "surfer": "Und die Surferin? Die Welle ist schräg, und auf ihr gleitet sie ständig hinunter, also flussauf. Das Wasser, das unter dem Brett durchschiesst, zieht sie flussab. Heben sich beide auf, bleibt sie am Ort. Das Modell rechnet nur das Wasser, nicht sie.",
+        "link_jump": "Dieselbe Stufe als Ring im Spülbecken:"
+      },
+      "computed": {
+        "sill": "Am Ende der Schwelle ist das Wasser gerade so schnell wie eine winzige Welle darauf, die Froude-Zahl ist 1. Bei 2 m²/s ist es dort 74 cm tief. Auf der Rampe wird es schneller und dünner:",
+        "ramp": "Links steht, wie hoch die Energie das Wasser heben könnte. Rechts steht dieselbe Höhe an der Schwelle und dazu der Weg hinunter. Die Gleichung hat noch eine zweite, tiefe Lösung. Vom Fluss unten aus die Rampe hinauf gerechnet, gibt sie die Tiefe hinter der Welle.",
+        "belanger": "Steht die Welle, wird aus der ersten Formel die Gleichung von Bélanger. Sie sagt, wie viel tiefer das Wasser hinter der Stufe ist. Beim Fluss vom Anfang ist es 3.2-mal so tief.",
+        "power": "Eine stehende Welle braucht ständig Energie. Sie macht aus dem Gefälle des Flusses Wirbel und Wärme, beim Fluss vom Anfang 6.3 kW auf jedem Meter Breite.",
+        "held": "Die Welle rückt in kleinen Schritten vor, höchstens 0.02 s auf einmal: um den Unterschied zwischen ihrem Tempo und dem des Wassers, mal die Zeit.",
+        "assumed": "Rund 5 m/s schnell und manchmal nur 40 cm tief: So beschreibt Wikipedia das Wasser an der Eisbachwelle in München, und so ist der Fluss vom Anfang gewählt. Rampe und Tiefe unterhalb sind angenommen, denn eine Vermessung des Bachbetts haben wir nicht gefunden. Solange die Welle wandert, rechnet das Modell hinter ihr mit gleich viel Wasser wie vor ihr.",
+        "left_out": "Nicht gerechnet: die Form der Welle, also auch nicht, ob sie glatt ist oder schäumt. Ebenso fehlen Reibung, Luft im Wasser, die Ufer und Einbauten, die das Wasser am Ende der Rampe nach oben lenken. Der Druck im Wasser ist angesetzt, als ruhte es.",
+        "link_swell": "Wellen, die wirklich weit reisen:"
+      },
+      "sweet": {
+        "trick": "Die Welle ist gar nicht stehen geblieben. Sie läuft, und der Fluss läuft unter ihr weg, wie ein Laufband unter einer Läuferin.",
+        "edge": "Im Modell ist die Welle umso höher, je seichter der Fluss unterhalb ist: 47 cm bei einer Tiefe von 1.80 m, 96 cm bei 1.35 m. Unter 1.33 m ist sie weg. Die höchste Welle steht also kurz vor dem Verschwinden.",
+        "eisbach": "Wie heikel eine Flusswelle ist, zeigte sich in München. Nachdem im Herbst 2025 der Eisbach gereinigt worden war, baute sich keine Welle zum Surfen mehr auf. Stadt, Surfer und Wissenschaftler schätzten, dass zu viel Sediment entfernt worden war. An Ostern 2026 schütteten Unbekannte wieder Schotter auf, und die Welle war zurück. Ob es dabei auf die Tiefe hinter der Welle ankam, wie im Modell, wissen wir nicht."
+      },
+      "symbols": {
+        "c": "Tempo der Welle über dem Wasser vor ihr",
+        "g": "Fallbeschleunigung, 9.81",
+        "h1": "Tiefe des Wassers vor der Welle",
+        "h2": "Tiefe des Wassers hinter der Welle",
+        "Fr": "Froude-Zahl des Wassers vor der Welle",
+        "u": "Tempo des Wassers vor der Welle",
+        "q": "Wassermenge in der Sekunde je Meter Breite",
+        "hc": "Tiefe am Ende der Schwelle",
+        "z": "wie viel tiefer das Bett liegt als die Schwelle",
+        "P": "Leistung je Meter Breite, die in Wirbel geht",
+        "rho": "Dichte des Wassers, 1000"
+      }
+    },
+    "checks": {
+      "cases": {
+        "riverwave": {
+          "eisbach": {
+            "title": "Höhe der Welle am Eisbach: ein halber bis ein Meter",
+            "setting": "2 m²/s, Rampe 0.8 m, unten 1.52 m tief.",
+            "reads": "Die Höhe der stehenden Welle; die Seite zeigt 0.84 m.",
+            "why": "Prüft, ob Wasser von 5 m/s und 40 cm Tiefe eine Welle gibt, wie man sie in München kennt. Die englische Wikipedia nennt rund einen Meter, die deutsche etwa einen halben. Verglichen wird mit der Mitte, 0.75 m; ein Drittel Abweichung ist erlaubt, so reicht es zu beiden. Geprüft ist damit nur die Grössenordnung."
+          },
+          "ratio": {
+            "title": "Bei Froude-Zahl 2.5 dahinter 3.1-mal so tief",
+            "setting": "2 m²/s, Rampe 0.8 m, unten 1.53 m tief.",
+            "reads": "Die beiden Tiefen auf der Zeichnung: 1.24 m geteilt durch 0.40 m.",
+            "why": "Prüft die Stufe an der Tabelle der Wechselsprünge. Die Tabelle ist gerundet; die Formel gibt 3.07."
+          },
+          "surge": {
+            "title": "Tempo der Welle unterhalb der Rampe: 6.15 m/s",
+            "setting": "2 m²/s, Rampe 0.8 m, unten 1.50 m tief; die Welle 5 m unterhalb der Schwelle.",
+            "reads": "Das Tempo der Welle auf der Zeichnung.",
+            "why": "Prüft, wie schnell die Stufe gegen das Wasser anläuft. Die Formel stammt aus einer Vorlesung über Schwallwellen."
+          },
+          "lowest": {
+            "title": "So tief muss der Fluss mindestens sein: 1.33 m",
+            "setting": "2 m²/s, Rampe 0.8 m, unten 1.33 m tief; die Welle am Fuss der Rampe.",
+            "reads": "Die kleinste Tiefe, bei der die Welle steht; die Seite rundet sie auf.",
+            "why": "Prüft, wo die Welle ihren Halt verliert. Das ist am Fuss der Rampe, wo das Wasser am schnellsten ist."
+          },
+          "foot": {
+            "title": "Tempo des Wassers am Fuss der Rampe: 5.51 m/s",
+            "setting": "2 m²/s, Rampe 0.8 m, unten 1.50 m tief; die Welle am Fuss der Rampe.",
+            "reads": "Das Tempo des Wassers auf der Zeichnung.",
+            "why": "Prüft, wie viel Tempo die Rampe dem Wasser gibt.",
+            "step": "An der Schwelle ist das Wasser 0.742 m tief, das Anderthalbfache ist seine Energiehöhe: 1.112 m. Dazu kommen 0.8 m Rampe, zusammen 1.912 m. Schiessendes Wasser mit dieser Energiehöhe ist 0.363 m tief, und 2 m²/s geteilt durch 0.363 m sind 5.51 m/s."
+          },
+          "power": {
+            "title": "Was die Welle schluckt: 6.31 kW je Meter",
+            "setting": "2 m²/s, Rampe 0.8 m, unten 1.50 m tief; die Welle steht.",
+            "reads": "Die Leistung, die sie schluckt; die Seite zeigt 6.3 kW/m.",
+            "why": "Prüft die Leistung auf einem zweiten Weg: an der Energie, die dem Fluss hinter der Welle fehlt.",
+            "step": "Vor der Welle ist die Energiehöhe 1.9124 m, im Fluss unterhalb 1.5906 m. Es fehlen 0.3218 m. Mal 2000 kg/s je Meter Breite und mal 9.80665 m/s² sind das 6.31 kW."
+          }
+        }
+      },
+      "symbols": {
+        "riverwave_c": "Tempo der Welle über dem Wasser vor ihr",
+        "riverwave_g": "Fallbeschleunigung, 9.81",
+        "riverwave_h1": "Tiefe des Wassers vor der Welle",
+        "riverwave_h2": "Tiefe des Wassers hinter der Welle",
+        "riverwave_Fr": "Froude-Zahl des Wassers vor der Welle",
+        "riverwave_u": "Tempo des Wassers vor der Welle",
+        "riverwave_q": "Wassermenge in der Sekunde je Meter Breite",
+        "riverwave_hc": "Tiefe am Ende der Schwelle",
+        "riverwave_z": "wie viel tiefer das Bett liegt als die Schwelle",
+        "riverwave_P": "Leistung je Meter Breite, die in Wirbel geht",
+        "riverwave_rho": "Dichte des Wassers, 1000",
+        "riverwave_E1": "Energiehöhe vor der Welle, über dem Bett unterhalb der Rampe",
+        "riverwave_E2": "Energiehöhe des Flusses unterhalb der Rampe",
+        "riverwave_H": "Tiefe des Flusses unterhalb der Rampe"
+      }
+    }
+  }
+}

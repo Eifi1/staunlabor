@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "paperplane": {
+      "at": {
+        "strip": "Ein Streifen Kopierpapier, 5 cm tief und 15 cm breit, flach aus der Hand geworfen: Er überschlägt sich und trudelt zu Boden.",
+        "clip": "Eine kleine Klammer an der Vorderkante macht aus demselben Papier einen Flieger. Ist sie zu leicht, bockt er oder kippt auf den Rücken; ist sie zu schwer, taucht er ab.",
+        "picture": "Oben sehen Sie den Wurf von der Seite, den Streifen stark vergrössert. Darunter steht der Streifen still, und Sie sehen, wo die Luft ihn gerade hebt und wo sein Schwerpunkt liegt."
+      },
+      "view_scene": "Der Wurf von der Seite: die Person, die wirft, die Flugbahn und der Papierstreifen unterwegs",
+      "view_wing": "Der Papierstreifen von der Seite, mit dem Angriffspunkt des Auftriebs, dem Schwerpunkt und der Richtung des Fahrtwinds",
+      "view_trick": "Der Angriffspunkt des Auftriebs über dem Anstellwinkel und der Schwerpunkt für drei Gewichte",
+      "wing": {
+        "wind": "Fahrtwind",
+        "lift": "Auftrieb",
+        "mass": "Schwerpunkt",
+        "caption": "Der Streifen festgehalten, die Vorderkante rechts. Der Pfeil zeigt, wo und nach welcher Seite die Luft drückt, nicht wie stark. Drückt sie vor dem Schwerpunkt nach oben, hebt sie die Nase; dahinter senkt sie sie. Rechts der Anstellwinkel: woher der Fahrtwind kommt, gemessen am Streifen."
+      },
+      "trick": {
+        "axis_place": "Abstand von der Vorderkante, % der Flügeltiefe",
+        "axis_wind": "Anstellwinkel",
+        "without": "ohne Klammer",
+        "lift": "hier greift der Auftrieb an",
+        "caption": "Die Kurve zeigt, wo der Auftrieb angreift, die waagrechten Linien, wo der Schwerpunkt liegt: ohne Klammer, mit 0.5 g und mit 1.0 g. Beim Punkt treffen sich beide, dort gleitet der Flieger. Gepunktet der Winkel, um den herum die Strömung abreisst."
+      },
+      "play": {
+        "title": "Werfen und zusehen",
+        "hint": "Stellen Sie die Klammer ein und werfen Sie. Die letzten beiden Flüge bleiben gestrichelt im Bild, zum Vergleich.",
+        "throw": "Werfen",
+        "caption": "Von der Seite, die Bahn massstäblich, der Streifen stark vergrössert. Losgelassen wird er 2 m über dem Boden. Der Punkt an der Vorderkante ist die Klammer.",
+        "throws": {
+          "bare": "Ohne Klammer",
+          "right": "Mit 0.5 g",
+          "heavy": "Mit 1 g",
+          "loop": "0.5 g, kräftig geworfen"
+        },
+        "clip_g": "Klammer an der Nase",
+        "clip_g_hint": "Der Streifen selbst wiegt 0.59 g.",
+        "speed_m_s": "Tempo beim Abwurf",
+        "speed_m_s_hint": "2 m/s sind ein sanfter Wurf.",
+        "launch_deg": "Richtung beim Abwurf",
+        "launch_deg_hint": "0° ist waagrecht, darüber nach oben.",
+        "mass": "Schwerpunkt hinter der Vorderkante",
+        "wind": "Anstellwinkel im Gleichgewicht",
+        "ratio": "Gleitzahl im Gleichgewicht",
+        "steady": "Tempo im Gleichgewicht",
+        "status": {
+          "ready": "Bereit zum Wurf. Der Schwerpunkt liegt {{mass}} % der Flügeltiefe hinter der Vorderkante.",
+          "ahead": "Anstellwinkel {{angle}}°: Der Auftrieb greift {{share}} % der Flügeltiefe vor dem Schwerpunkt an.",
+          "back": "Anstellwinkel {{angle}}°: Der Auftrieb greift {{share}} % der Flügeltiefe hinter dem Schwerpunkt an.",
+          "level": "Anstellwinkel {{angle}}°: Der Auftrieb greift gerade am Schwerpunkt an.",
+          "tumble": "Er überschlägt sich, volle Drehungen: {{turns}}.",
+          "over": "Er gerät auf den Rücken.",
+          "dive": "Er taucht ab und ist rasch am Boden.",
+          "stall": "Er bockt: Bei bis zu {{angle}}° Anstellwinkel reisst die Strömung ab.",
+          "glide": "Er gleitet, ohne dass die Strömung abreisst.",
+          "before": "Gelandet nach {{time}} s, {{reach}} m weiter vorn.",
+          "behind": "Gelandet nach {{time}} s, {{reach}} m weiter hinten."
+        }
+      },
+      "model": {
+        "intro": "Der Flieger ist hier ein flacher, steifer Streifen Papier mit einem Gewicht an der Vorderkante. So haben ihn H. Li, T. Goodwill, Z. J. Wang und L. Ristroph 2022 fliegen lassen und gerechnet. Zwei Punkte entscheiden: der Schwerpunkt, um den er sich dreht, und der Punkt, an dem die Luft im Ganzen angreift, hier kurz «Auftrieb» genannt.",
+        "mass": "Wo der Schwerpunkt liegt: Das Blatt allein hat ihn in der Mitte. Die Klammer sitzt eine halbe Flügeltiefe davor und zieht ihn nach vorn. r zählt ab der Mitte, in Flügeltiefen.",
+        "lift": "Wo der Auftrieb angreift, bei kleinen Anstellwinkeln, ebenfalls ab der Mitte: Je kleiner der Winkel, desto weiter vorn. Die Zahlen sind an gemessene Drehmomente angepasst.",
+        "balance": "Im Gleichgewicht liegen beide Punkte aufeinander, nichts dreht den Flieger. Das legt den Winkel fest, und der Winkel die Gleitzahl: so viele Meter voraus für jeden Meter Höhe.",
+        "numbers": "Mit 0.5 g liegt der Schwerpunkt 27 % der Flügeltiefe hinter der Vorderkante. Dort trifft ihn der Auftrieb bei 7.8°; der Flieger kommt 3.8 m weit für jeden Meter Höhe, mit 1.8 m/s. Sanft und waagrecht geworfen, landet er im Modell nach 4.3 s und 7.7 m. Ab 0.88 g liegt der Schwerpunkt so weit vorn, dass ihn der Auftrieb bei keinem Winkel mehr einholt: Dann geht es nur noch senkrecht hinunter.",
+        "modes": "Im Versuch überschlug sich der Streifen ohne Gewicht. Mit dem Schwerpunkt 36 % hinter der Vorderkante flog er unruhig, in Sprüngen, bei 26 % glitt er, bei 19 % stürzte er ab. Im Modell überschlägt er sich ohne Klammer ebenfalls, gleitet bei 26 % und stürzt bei 19 % ab. Bei 36 % gerät er hier aber auf den Rücken oder überschlägt sich, statt in Sprüngen weiterzufliegen. Eine Gleichgewichtslage gibt es auch ohne Klammer, flach fallend bei 90°, nur hält der Streifen sie nicht.",
+        "waves": "Wer ein wenig kräftiger wirft als das Gleittempo, sieht Wellen: Der schnelle Flieger steigt, wird langsamer, sinkt und wird wieder schnell. Mit 3 m/s geworfen, kippt der Flieger mit 0.5 g im Modell auf den Rücken und fliegt so zurück; er landet 5.6 m hinter der Hand. Das geht, weil eine flache Platte auf dem Rücken gleich gut fliegt; ein gefalteter Flieger ist oben und unten verschieden. Mit 5 m/s macht er zuerst einen ganzen Looping.",
+        "wave": "Die Dauer einer Welle, wenn der Anstellwinkel gleich bleibt, die Welle klein ist und nichts bremst: Der Auftrieb wächst mit dem Quadrat des Tempos und zieht den Flieger zurück auf seine Bahn. Für den Flieger mit 0.5 g gibt das 0.8 s; die ganze Rechnung, in der auch der Winkel schwankt, gibt 0.7 s."
+      },
+      "computed": {
+        "steps": "Die Seite rechnet den Flug in Schritten von 2 ms nach Runge und Kutta: Ort, Neigung und ihre Änderung, aus Schwerkraft, Auftrieb, Widerstand und der Luft, die der Streifen mitnimmt.",
+        "turning": "Was den Flieger dreht: die Luftkraft quer zum Streifen mal ihr Abstand vom Schwerpunkt, weniger das, was die Luft beim Drehen bremst.",
+        "fitted": "Auftrieb, Widerstand und Angriffspunkt sind Kurven, die die Forschenden an Messungen im Wasserkanal angepasst haben; nur die Reibung ohne Anstellwinkel, Beiwert 0.1, übernahmen sie aus älteren Versuchen. Um 14° herum gehen sie von anliegender zu abgerissener Strömung über.",
+        "kinds": "Die Wörter unter den Reglern folgen festen Grenzen: überschlagen ab einer vollen Drehung, auf dem Rücken ab 150°, abgetaucht, wer in weniger als 1.3 s am Boden ist, bockend, wer über 14° Anstellwinkel kommt, sonst gleitend. Ohne Klammer hängt der Landeort an Kleinigkeiten des Wurfs; ein wirklicher Streifen landet jedes Mal anders.",
+        "left_out": "Weggelassen ist alles Seitliche, also Rollen und Kurven, dazu das Biegen des Papiers, die Flügelenden, Falz und Rumpf eines gefalteten Fliegers und der Luftwiderstand der Klammer. Sie zählt als Punkt auf der Vorderkante; eine wirkliche ragt nach hinten und muss darum schwerer sein. Robert Stengel hält Würfe weit über 5 m/s für kaum möglich, ohne dass sich das Papier verformt."
+      },
+      "sweet": {
+        "answer": "Beim Gleiten greift die Luft nicht in der Mitte des Flügels an, sondern etwa ein Viertel hinter der Vorderkante. Liegt der Schwerpunkt weiter hinten, hebt sie die Nase, bis die Strömung abreisst. Die schwere Nase holt den Schwerpunkt nach vorn, dorthin, wo die Luft trägt.",
+        "moves": "Stabil wird der Flug, weil der Auftrieb wandert. Hebt ein Stoss die Nase, wird der Winkel grösser und der Auftrieb rutscht nach hinten: Er senkt die Nase wieder. Sinkt die Nase, rutscht er nach vorn und hebt sie. Darum braucht dieser Flieger kein Leitwerk.",
+        "folded": "Ein gefalteter Flieger kommt oft ohne Klammer aus: Vorn liegen mehr Lagen Papier. Auch die Samen der Kletterpflanze Alsomitra macrocarpa gleiten so, mit dem Schwerpunkt nahe beim Viertel und 3 bis 4 m weit für jeden Meter Höhe.",
+        "wing": "Warum die Luft einen Flügel überhaupt hebt, zeigt:"
+      },
+      "symbols": {
+        "r": "Schwerpunkt, in Flügeltiefen vor der Mitte",
+        "p": "Angriffspunkt des Auftriebs, in Flügeltiefen vor der Mitte",
+        "clip": "Masse der Klammer",
+        "paper": "Masse des Papiers, 0.59 g",
+        "alpha": "Anstellwinkel, der Winkel zwischen Streifen und Fahrtwind",
+        "G": "Gleitzahl",
+        "cA": "Auftriebsbeiwert",
+        "cW": "Widerstandsbeiwert",
+        "T": "Dauer einer Welle",
+        "v": "Tempo im Gleichgewicht",
+        "g": "Fallbeschleunigung, 9.81 m/s²",
+        "I": "Trägheitsmoment, mit der mitgenommenen Luft",
+        "omega": "Änderung der Drehgeschwindigkeit",
+        "F": "Luftkraft quer zum Streifen",
+        "chord": "Flügeltiefe, 5.08 cm",
+        "MD": "bremsendes Drehmoment der Luft"
+      }
+    },
+    "checks": {
+      "cases": {
+        "paperplane": {
+          "best": {
+            "title": "Die beste Gleitzahl: 3.8",
+            "setting": "Klammer 0.46 g, das günstigste Gewicht im Modell.",
+            "reads": "Li und andere: Am besten glitten ihre Platten, wenn der Schwerpunkt etwa ein Viertel hinter der Vorderkante lag, und die besten Gleitzahlen lagen zwischen 3 und 4.",
+            "why": "Prüft die Gleitzahl des Modells gegen die Mitte des Gemessenen, 3.5. Erlaubt sind 10 %, das bleibt zwischen 3 und 4. Gemessen wurde mit Platten im Wasser; im Gleichgewicht hängt die Gleitzahl im Modell nicht davon ab, worin man gleitet."
+          },
+          "edge": {
+            "title": "Ab hier nur noch Sturz: 0.30 vor der Mitte",
+            "setting": "Klammer 0.88 g; der Schwerpunkt liegt 0.30 Flügeltiefen vor der Mitte.",
+            "reads": "Li und andere: Bei einem Drehpunkt etwa 0.3 Flügeltiefen vor der Mitte wird die Lage ohne Anstellwinkel stabil. Ein Papierflieger mit 0.24 glitt, einer mit 0.31 stürzte.",
+            "why": "Prüft den vordersten Punkt, an dem der Auftrieb angreift: 0.299. Erlaubt ist 1 %. Die Formel wurde an dieselben Messungen angepasst; der Fall prüft also vor allem, dass sie richtig eingebaut ist."
+          },
+          "quarter": {
+            "title": "Klammer so schwer wie das Papier: ein Viertel",
+            "setting": "Klammer 0.59 g, so viel wie der Streifen.",
+            "reads": "Li und andere: Der Streifen wiegt 0.59 g, das zusätzliche Gewicht sitzt an der Vorderkante. Am besten gleitet, was seinen Schwerpunkt nahe beim Viertel hat.",
+            "why": "Prüft den Schwerpunkt gegen die Rechnung von Hand: 0.25. Erlaubt sind 10⁻⁹.",
+            "step": "Der Schwerpunkt zweier gleicher Massen liegt in der Mitte zwischen ihnen. Die eine sitzt in der Mitte des Streifens, die andere eine halbe Flügeltiefe davor: also ein Viertel davor."
+          },
+          "dive": {
+            "title": "Das Tempo im Sturz: 5.8 m/s",
+            "setting": "Klammer 1 g.",
+            "reads": "Li und andere: Ohne Anstellwinkel bleibt der Reibungsbeiwert 0.1. Der Streifen misst 5.1 cm auf 15 cm und wiegt 0.59 g.",
+            "why": "Prüft das Endtempo des senkrechten Sturzes. Erlaubt sind 0.6 %: Im Modell geht die anliegende Strömung weich in die abgerissene über, auch bei 0° fehlt darum ein Hundertstel der Reibung.",
+            "step": "Beim Endtempo ist der Widerstand so gross wie das Gewicht: ½·ϱ·v²·A·0.1 = m·g. Mit 1.59 g, 1.2 kg/m³ und 5.08 cm mal 15.24 cm sind das 5.79 m/s. Aus 2 m Höhe wird es nicht erreicht."
+          },
+          "slope": {
+            "title": "Stengels Pfeil: 11° abwärts",
+            "setting": "Gleitzahl 5.2, die eines gefalteten Pfeils aus einem ganzen Blatt. Eingestellt wird der Flieger der Seite.",
+            "reads": "Stengel: Bei 9.3° Anstellwinkel ist die Gleitzahl des Papierpfeils am besten, 5.2. Er gleitet dann mit 11° Gefälle und 3.7 m/s.",
+            "why": "Prüft den Zusammenhang von Gleitzahl und Gefälle: 10.9°. Erlaubt sind 2 %, die Quelle nennt zwei Stellen."
+          },
+          "wave": {
+            "title": "Stengels Pfeil: eine Welle in 1.7 s",
+            "setting": "Gleittempo 3.7 m/s, das des gefalteten Pfeils. Eingestellt wird der Flieger der Seite.",
+            "reads": "Stengel: Mit falschem Winkel geworfen, schwingt der Pfeil um seine Bahn. Eine Schwingung dauert 1.7 s, die Welle ist fast ein Sinus.",
+            "why": "Prüft die Formel für die Dauer der Welle, die diese Seite herleitet, gegen Stengels Rechnung in Zeitschritten: 1.68 s. Erlaubt sind 2 %."
+          }
+        }
+      },
+      "symbols": {
+        "paperplane_G": "Gleitzahl",
+        "paperplane_alpha": "Anstellwinkel",
+        "paperplane_p": "Angriffspunkt des Auftriebs, in Flügeltiefen vor der Mitte",
+        "paperplane_v": "Tempo",
+        "paperplane_g": "Fallbeschleunigung",
+        "paperplane_cA": "Auftriebsbeiwert",
+        "paperplane_cW": "Widerstandsbeiwert",
+        "paperplane_r": "Schwerpunkt, in Flügeltiefen vor der Mitte",
+        "paperplane_mK": "Masse der Klammer",
+        "paperplane_mP": "Masse des Papiers",
+        "paperplane_m": "Masse von Papier und Klammer",
+        "paperplane_rho": "Dichte der Luft",
+        "paperplane_A": "Fläche des Streifens",
+        "paperplane_c0": "Reibungsbeiwert ohne Anstellwinkel, 0.1",
+        "paperplane_gamma": "Gefälle der Bahn",
+        "paperplane_T": "Dauer einer Welle"
+      }
+    }
+  }
+}

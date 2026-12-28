@@ -1,0 +1,168 @@
+{
+  "experiments": {
+    "crackedglass": {
+      "at": {
+        "glass": "Forrásban lévő vizet öntünk egy vastag, hideg pohárba. Egy pillanatig semmi sem történik, aztán kattan egyet, és repedés fut végig a falán. A vékony pohár gyakran kibírja ugyanezt.",
+        "page": "Itt a pohár falának egy darabját látja metszetben: balra a víz, jobbra a levegő. A felső fele azt mutatja, hogyan halad kifelé a hő, az alsó azt, hol van az üveg összenyomva (kék) és hol széthúzva (narancs). Ha a húzás túl erős lesz, a fal megreped."
+      },
+      "view_wall": "Üvegfal metszete a víz és a levegő között: fent a hőmérséklet, lent a nyomás és a húzás",
+      "view_chart": "Diagram: a legerősebb húzás a fal vastagsága szerint kétféle üvegnél, és a húzás, amelyet az üveg kibír",
+      "play": {
+        "title": "Beleöntjük",
+        "hint": "Engedje be a vizet. Utána vékonyítsa a falat, melegítse elő a poharat, vagy válassza a másik üveget.",
+        "kinds": {
+          "soda": "Nátronmészüveg",
+          "boro": "Boroszilikát üveg"
+        },
+        "spoon": "Kanál a pohárban",
+        "wall_mm": "A fal vastagsága",
+        "water_c": "A víz hőmérséklete",
+        "glass_c": "A pohár hőmérséklete",
+        "strength_mpa": "Húzás, amelyet az üveg kibír",
+        "strength_mpa_hint": "A legmélyebb karcolástól függ, ezért minden pohár mást bír ki. A kezdő érték feltevés.",
+        "transfer": "A víz hőátadása",
+        "transfer_hint": "Ennyi hőt ad át a víz a falnak négyzetméterenként és fokonként. Jellemző értéke vízre 500–10 000: kevés, ha áll, sok, ha áramlik. A kezdő érték feltevés.",
+        "caption": "A fal vastagsága méretarányosan nagyított. A narancs 18 MPa húzástól, a kék 36 MPa nyomástól a legerősebb. Itt minden öntés 8 s, bármeddig tart is a valóságban; a repedés útja szabadon rajzolt.",
+        "chart_caption": "Minél vastagabb a fal, annál erősebb a húzás. A pont a beállított fal. Ha a szaggatott vonal fölött van, a fal megreped.",
+        "status": {
+          "ready": "A víz {{water}} °C-os, a pohár mindenütt {{glass}} °C-os. Még semmi sem feszül.",
+          "same": "A víz és a pohár egyaránt {{water}} °C-os. Nem történik semmi.",
+          "hot": "{{seconds}} s után: belül {{inner}} °C, kívül {{outer}} °C. A külső oldalt {{pull}} MPa húzza szét; ez az üveg {{bears}} MPa húzást bír ki.",
+          "cold": "{{seconds}} s után: belül {{inner}} °C, kívül {{outer}} °C. A belső oldalt {{pull}} MPa húzza szét; ez az üveg {{bears}} MPa húzást bír ki.",
+          "cracked_hot": "A pohár {{seconds}} s után megreped. A húzás a külső oldalon elérte a {{bears}} MPa értéket, többet nem bír ki.",
+          "cracked_cold": "A pohár {{seconds}} s után megreped. A húzás a belső oldalon elérte a {{bears}} MPa értéket, többet nem bír ki.",
+          "at_once": "A pohár már az első tizedmásodpercben megreped. A húzás a belső oldalon elérte a {{bears}} MPa értéket, többet nem bír ki.",
+          "held_hot": "A pohár kitart. A húzás {{when}} s után volt a legerősebb, a külső oldalon {{most}} MPa; {{bears}} MPa húzást bírt volna ki.",
+          "held_cold": "A pohár kitart. A húzás {{when}} s után volt a legerősebb, a belső oldalon {{most}} MPa; {{bears}} MPa húzást bírt volna ki."
+        },
+        "tiles": {
+          "peak": "Legerősebb húzás, repedés nélkül",
+          "when": "A legerősebb húzás ideje",
+          "bears": "Ugrás, amelyet a fal kibír",
+          "biot": "Biot-szám",
+          "spoon": "Ennyivel hűti egy kanál a vizet"
+        }
+      },
+      "scene": {
+        "above": "Fent: belül {{inner}} °C, kívül {{outer}} °C",
+        "below": "Lent: belül {{inner}} MPa, kívül {{outer}} MPa",
+        "water": "Víz",
+        "air": "Levegő",
+        "squeezed": "összenyomva",
+        "pulled": "széthúzva"
+      },
+      "chart": {
+        "soda": "Nátronmészüveg: legerősebb húzás, MPa",
+        "boro": "Boroszilikát: legerősebb húzás, MPa",
+        "bears": "Húzás, amelyet az üveg kibír",
+        "axis": "A fal vastagsága mm-ben"
+      },
+      "model": {
+        "lag": "Az üveg rosszul vezeti a hőt. Ha forró víz kerül bele, a belső oldal hamar meleg, a külső viszont még semmit sem érez belőle. A meleg üvegnek több hely kell.",
+        "held": "A belső és a külső oldal azonban egy darab. A meleg belső oldal tágulna, de a hideg külső visszatartja: összenyomódik. A külső oldalt viszont széthúzza. Az üveg a nyomást jól bírja, a húzást rosszul, mert az minden finom karcolást szétnyit.",
+        "stress": "Minden réteget annyira húz szét a feszültség, amennyivel hidegebb a fal átlagánál. A nátronmészüvegben, a közönséges üvegben, minden fok 0,79 MPa.",
+        "thick": "A vékony falon a hő szinte azonnal kiér, és a különbségek kicsik maradnak. A vastag sokáig lemarad. A modellben a forrásban lévő víz egy 20 °C-os pohárban a 2 mm vastag falat legfeljebb 9,6 MPa, a 8 mm vastagot akár 15,5 MPa feszültséggel húzza. Feltevés, hogy az üveg 13 MPa húzást bír ki: akkor a 4 mm vastag fal kibírja, az 5 mm vastag megreped.",
+        "biot": "A Biot-szám azt veti össze, milyen könnyen jut be a hő az üvegbe, és milyen nehezen jut át rajta. Ha jóval kisebb 1-nél, a fal szinte egyenletesen melegszik. Itt 2 mm-nél 2, 8 mm-nél 8.",
+        "kinds": "A boroszilikát üveg, a laboredények üvege, fokonként csak valamivel több mint harmadannyira tágul. Ugyanazt a 8 mm vastag falat ebből legfeljebb 4,9 MPa húzza, és a modellben kitart.",
+        "cold": "Fordítva rosszabb. Ha 20 °C-os víz kerül egy 100 °C-os pohárba, a belső oldal azonnal zsugorodik, és a húzás ott van, ahol a víz. A 35 MPa több mint kétszer akkora. Ekkor a 2 mm vastag fal is megreped.",
+        "link_tear": "Hogyan teheti a befagyott feszültség akár erősebbé is az üveget, azt ez mutatja:"
+      },
+      "computed": {
+        "wall": "A számítás egy sík faldarabról szól. Belül az első pillanattól állandó hőmérsékletű víz áll, kívül nem vész el hő a levegőbe. Mivel a pohár körben zárt, a fal tágulhat, de nem görbülhet.",
+        "series": "Ennyire meleg a fal minden helyen és minden időben. Az összeg minden tagja magától lecseng, a finomak előbb. Az oldal 120 taggal számol.",
+        "formula": "A forró vízre van egy közelítő képlet Lutól és Flecktől, amely itt 1 %-ra pontos. σ₀ az a húzás lenne, ha az egyik oldal már egészen meleg, a többi még hideg volna: 63 MPa egy 80 K-es ugrásnál. Ebből a legvastagabb falban is legfeljebb 31 % jut a külső oldalra.",
+        "assumed": "Feltevés az 1000 W/(m²·K) hőátadás és a 13 MPa, amelyet az üveg kibír. Mindkettőn múlik, hogy megreped-e: 500 W/(m²·K) mellett a 8 mm vastag fal is kitartana, 12,8 MPa húzással, éppen csak.",
+        "measured": "Bradt és Martens kutatók kiszámolták, mekkora gyors hőmérséklet-ugrást bír ki a konyhai üvegedény: nátronmészüvegből körülbelül 56 K-t, boroszilikát üvegből körülbelül 183 K-t, vagyis 3,3-szer annyit. Az itteni 8 mm vastag fal 67 és 212 K-t bír ki, 3,2-szer annyit. Az arány nem függ a feltett 13 MPa értéktől, a két szám igen.",
+        "left_out": "Nem számoljuk: az alját és a peremét, ahol a fal vastagabb vagy ívelt, és sok pohár először reped; hogy a víz az üvegnél lehűl; hogy a karcolások húzás alatt lassan nőnek; a gyártásból visszamaradt feszültségeket; merre fut a repedés."
+      },
+      "sweet": {
+        "answer": "A pohár a hideg oldaláról reped, nem onnan, ahol a forró víz áll. A belső oldal tágul, és felszakítja a külsőt.",
+        "sooner": "A vastag könnyebben reped, nem hamarabb. Ha az üveg csak 8 MPa húzást bírna ki, a modellben a 2 mm vastag fal is megrepedne, méghozzá már 0,8 s után; a 8 mm vastag csak 4,1 s után. A vékonyat azonban az erős húzás többnyire elkerüli.",
+        "spoon": "És a kanál a pohárban? Egy diákoknak szóló kézikönyv már vagy száz éve azt írta, hogy az ezüstkanál elveszi az első hőt. Utánaszámolva egy 30 g-os acélkanál 200 g forrásban lévő vizet 1,3 K-nel hűt le. A húzás 15,5-ről 15,2 MPa-ra csökken, és a pohár így is megreped.",
+        "splash": "Még ha a kanál csak az első, 20 g-os kortyot hűtené is, és azt azonnal, az 11,5 K volna. Ha a víz ilyen maradna, 13,2 MPa feszültséggel még mindig túl erősen húzna. Hogy segít-e azzal, hogy megtöri a sugarat, azt az oldal nem számolja; mérést nem találtunk róla.",
+        "warm": "Többet számít a pohár hőmérséklete. Ha 20 helyett 40 °C-os, legfeljebb 11,6 MPa húzza, és a 8 mm vastag fal a modellben kitart.",
+        "link_steam": "Mennyi hő van a forró vízben és a gőzben, azt ez mutatja:"
+      },
+      "symbols": {
+        "s": "feszültség egy rétegben, a húzás pozitív",
+        "E": "rugalmassági modulus, 70 000",
+        "alpha": "hőtágulás fokonként, 9 · 10⁻⁶",
+        "nu": "Poisson-tényező, 0,2",
+        "mean": "a fal átlagos hőmérséklete",
+        "T": "a réteg hőmérséklete",
+        "Bi": "Biot-szám",
+        "h": "hőátadás a víztől a falnak",
+        "H": "a fal vastagsága",
+        "k": "az üveg hővezetési tényezője, 1",
+        "TW": "a víz hőmérséklete",
+        "T0": "a pohár hőmérséklete kezdetben",
+        "beta": "a második sor megoldásai, tagonként egy",
+        "Cn": "az egyes tagok súlya",
+        "x": "távolság a külső oldaltól",
+        "kappa": "az üveg hőmérséklet-vezetési tényezője, 5,6 · 10⁻⁷",
+        "t": "a beöntés óta eltelt idő",
+        "smax": "legerősebb húzás a külső oldalon",
+        "s0": "húzás, ha az egyik oldal egészen meleg, a többi hideg volna",
+        "dT": "a víz és a pohár különbsége"
+      }
+    },
+    "checks": {
+      "cases": {
+        "crackedglass": {
+          "hot": {
+            "title": "Forró víz: 15,5 MPa a külső oldalon",
+            "setting": "Fal 8 mm, pohár 20 °C, víz 100 °C, nátronmészüveg.",
+            "reads": "A legerősebb húzás, repedés nélkül.",
+            "why": "Az egész számítást ellenőrzi azzal a képlettel, amelyet Lu és Fleck a pontos megoldásához illesztett. Itt 6 ezrelékre pontos; 1 % a megengedett."
+          },
+          "cold": {
+            "title": "Hideg víz: 34 MPa a belső oldalon",
+            "setting": "Fal 8 mm, pohár 100 °C, víz 20 °C, nátronmészüveg.",
+            "reads": "A legerősebb húzás, repedés nélkül.",
+            "why": "A fordított esetet ellenőrzi a hideg vízre szóló képlettel. Ez közelítés; a modell 35 MPa-t ad, 3 % a megengedett."
+          },
+          "when": {
+            "title": "16 s után a legerősebb",
+            "setting": "Fal 8 mm, pohár 20 °C, víz 100 °C, nátronmészüveg.",
+            "reads": "Az idő a legerősebb húzásig, repedés nélkül.",
+            "why": "Azt ellenőrzi, milyen gyorsan halad át a hő a falon. A modell 17,5 s-ot ad, egy tizeddel későbbit a közelítésnél; 12 % a megengedett. A húzás ekkortájt alig változik."
+          },
+          "ratio": {
+            "title": "A boroszilikát 3,3-szer annyit bír ki",
+            "setting": "Fal 8 mm, boroszilikát üveg, nátronmészüveggel összevetve.",
+            "reads": "Az ugrás, amelyet a fal kibír, osztva a nátronmészüvegével.",
+            "why": "A két üveg összevetését ellenőrzi Bradt és Martens konyhai edényekre végzett számításával. A modell 3,2-t ad; 10 % a megengedett."
+          },
+          "spoon": {
+            "title": "A kanál 1,3 K-t vesz el",
+            "setting": "Kanál 30 g, 20 °C, víz 200 g, 100 °C.",
+            "reads": "Mennyivel hűti le a kanál a vizet.",
+            "why": "Azt ellenőrzi, legfeljebb mennyi hőt vehet fel a kanál. A két tömeg feltevés.",
+            "step": "Fokonként a kanál 30 · 0,466 = 14,0 J, a víz 200 · 4,181 = 836 J hőt tárol. A 80 K különbségből a víz a 14,0/850 részt veszti el: 1,3 K."
+          }
+        }
+      },
+      "symbols": {
+        "crackedglass_s": "legerősebb húzás",
+        "crackedglass_S0": "húzás, ha az egyik oldal már egészen megváltozott, a többi még semmit",
+        "crackedglass_E": "rugalmassági modulus, 70 000",
+        "crackedglass_alpha": "hőtágulás fokonként, 9 · 10⁻⁶",
+        "crackedglass_nu": "Poisson-tényező, 0,2",
+        "crackedglass_dT": "a víz és a pohár különbsége, 80",
+        "crackedglass_Bi": "Biot-szám, 8",
+        "crackedglass_t": "idő a legerősebb húzásig",
+        "crackedglass_H": "a fal vastagsága, 0,008",
+        "crackedglass_kappa": "az üveg hőmérséklet-vezetési tényezője, 5,6 · 10⁻⁷",
+        "crackedglass_r": "a két ugrás aránya",
+        "crackedglass_dTB": "ugrás, amelyet a boroszilikát kibír, 330",
+        "crackedglass_dTK": "ugrás, amelyet a nátronmészüveg kibír, 100",
+        "crackedglass_delta": "a víz lehűlése",
+        "crackedglass_dTS": "a víz és a kanál különbsége, 80",
+        "crackedglass_m": "a kanál tömege, 30",
+        "crackedglass_c": "az acél fajhője, 0,466",
+        "crackedglass_M": "a víz tömege, 200",
+        "crackedglass_cW": "a víz fajhője, 4,181"
+      }
+    }
+  }
+}

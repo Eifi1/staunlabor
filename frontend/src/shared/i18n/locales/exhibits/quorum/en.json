@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "quorum": {
+      "at": {
+        "see": "Before you lies a tiny cube of water, 0.1 mm across, with glowing bacteria in it. The rods are the bacteria, the orange dots a signal substance that each of them lets out. At first the water is changed once an hour, and one alone stays dark. Once there are enough, all the lights go on within a few hours.",
+        "set": "Let time run: one second stands for one hour, and the bacteria multiply. Then throw nine out of ten out, or set how often the water changes."
+      },
+      "view_cube": "A cube of water with bacteria and dots for their signal, beside it a column for the light",
+      "view_chart": "Chart: the light in the end against the number of bacteria, an S lying on its side, and a dot for the cube now",
+      "view_trick": "Three cubes: one bacterium alone stays dark, thirteen glow, and one alone in almost still water glows too",
+      "scene": {
+        "light": "Light"
+      },
+      "chart": {
+        "light": "Light, %",
+        "cells": "Bacteria in the cube"
+      },
+      "play": {
+        "title": "Let it light up",
+        "hint": "Start the run and watch for when the lights go on. One second is one hour.",
+        "caption": "The bacteria are drawn somewhat too large and evenly scattered, their number rounded to whole ones. From 40 nmol/l on no more dots are added.",
+        "chart_caption": "This is how bright it gets in the end if the number stays as it is. On the dashed stretch nothing lasts: below it things go dark, above it bright. The dot is the cube now.",
+        "out": "9 out of 10 out",
+        "number": "Number of bacteria",
+        "grow": "grows",
+        "stay": "stays the same",
+        "settle": "Wait",
+        "cells": "Bacteria in the cube",
+        "cells_hint": "A mean, so fractions are possible too. One in the cube means a million in every millilitre. The slider stops the run.",
+        "loss": "How often the water changes",
+        "loss_hint": "The water carries the signal off, but in this model not the bacteria.",
+        "feedback": "Amplification",
+        "feedback_hint": "A glowing bacterium lets out this many times the basic amount on top of it. At 0 all of them always let out the same.",
+        "status": {
+          "dark": "Bacteria in the cube: {{cells}}. Signal: {{signal}} nmol/l. It is dark, at {{light}} % of the full light.",
+          "dim": "Bacteria in the cube: {{cells}}. Signal: {{signal}} nmol/l. It glimmers, at {{light}} % of the full light.",
+          "bright": "Bacteria in the cube: {{cells}}. Signal: {{signal}} nmol/l. It glows, at {{light}} % of the full light.",
+          "closed": "The water never changes: the signal goes on piling up.",
+          "will_light": "If their number stays the same, the lights will still go on.",
+          "will_dark": "If their number stays the same, the lights will go out again.",
+          "either": "At this number both are possible: dark ones stay dark, glowing ones go on glowing."
+        },
+        "tiles": {
+          "on": "Lights go on from",
+          "off": "Lights go out below",
+          "making": "Signal per bacterium, times the basic amount",
+          "rest": "Light in the end at this number",
+          "room": "Cube for each as they light up",
+          "alone": "One alone glows if the water changes less often than"
+        }
+      },
+      "model": {
+        "intro": "Every bacterium lets out a substance that the others sense too. Biologists call this quorum sensing, after the least number needed for a valid vote. In this model the cube is well stirred: all of them sense the same.",
+        "balance": "This is how fast the signal changes: what all of them let out together, less what the water carries off. A dark bacterium adds 0.178 nmol/l an hour, a fully glowing one ten times as much.",
+        "switch": "This much of the full light is on: 9 % at 4 nmol/l, half at 10 nmol/l, 91 % at 25 nmol/l.",
+        "loop": "The light and the maker of the signal stand on the same stretch of genes. So whoever glows also lets out more signal, and that makes all of them glow more. A slow rise becomes almost a jump: in this page’s run only 4 % of the light is on after 9 hours, and 92 % two hours later.",
+        "memory": "The way back is different. If the water changes once an hour, the lights go on from 12.3 bacteria, but go out again only below 10.2. In between it matters what was before. Such a memory has been measured, in gut bacteria given genes of the glowing ones: up to 50 nmol/l they behaved differently depending on whether they were already switched on. There, though, it comes about in another way, which this model leaves out.",
+        "source": "The numbers are those of Burkhard Hense and colleagues, for the sea bacterium Vibrio fischeri. They are not exact: the threshold is around 10 nmol/l, and the tenfold they took after another species. Making a cube of it is this page’s doing."
+      },
+      "computed": {
+        "steps": "Time runs in steps of at most 0.01 h, by Runge and Kutta’s method. The bacteria double every 2.2 h, as in the culture the numbers come from. At 1000 in the cube the model stops them.",
+        "folds": "To every amount of signal belongs a number of bacteria that just keeps it up. With more signal this number first rises, then falls, then rises again. Where it turns round, the light jumps. Those are the two solutions of this equation.",
+        "jump": "There is a jump only if the amplification is above 4.4. Below that the light grows steadily with the number.",
+        "left_out": "Much is left out. Real bacteria differ: at the same amount of signal some glow brightly and others hardly at all. They have a second signal as well, and it takes time from the signal to the light. And outside a well-stirred cube the substance has to spread first."
+      },
+      "sweet": {
+        "answer": "They do not know, and none of them counts. Each only senses how much signal is around it. Many bacteria let out a lot of it. But enough can pile up around a single one too, if the water carries hardly any off.",
+        "rule": "At an amplification of 9, the number from which all of them glow grows in step with the change of water. At one change an hour it is 12.3 bacteria; each then has a cube of 43 µm to itself. If the water changes less often than about every 12 hours, one is enough.",
+        "single": "Researchers have tried it with another species, Pseudomonas aeruginosa. They shut the cells into droplets of about 100 µm³, the size of a cube of 4.6 µm. After 10 h, 20 % of the groups that had started from a single cell had switched on. As early as 2002 the biologist Rosemary Redfield proposed that bacteria do not test their number this way at all, but whether what they let out vanishes at once.",
+        "squid": "In the open sea the glowing bacteria are so thinly spread that they stay dark. In the light organ of a small squid, Euprymna scolopes, there can be 1000 to 10,000 to such a cube. Every morning it expels about 90 % of them, and by night they have grown back. Their light hides it: seen from below, it casts less of a shadow.",
+        "links": "Others that light up together, and another light with a threshold:"
+      },
+      "trick": {
+        "alone": "1 bacterium",
+        "company": "13 bacteria",
+        "still": "1 bacterium",
+        "water": "Changes {{rate}}/h",
+        "light": "Light {{light}} %",
+        "caption": "This is how bright it gets in the model in the end if the number stays. On the right the water changes only every 20 hours."
+      },
+      "symbols": {
+        "x": "the concentration of the signal in the cube",
+        "t": "time",
+        "a": "what one dark bacterium lets out into the cube; 0.178",
+        "N": "the number of bacteria in the cube",
+        "b": "the amplification; 9 at the page’s start",
+        "h": "the share of the full light, 0 to 1",
+        "g": "how often the water changes",
+        "K": "the threshold: at this much signal half the light is on; 10",
+        "n": "how steep the switch is; 2.5",
+        "u": "short for the signal, measured by the threshold",
+        "Non": "how many bacteria in the cube it takes for all to light up"
+      }
+    },
+    "checks": {
+      "cases": {
+        "quorum": {
+          "culture": {
+            "title": "At the threshold after 12 hours: 10 nmol/l",
+            "setting": "0.39 bacteria in the cube, multiplying. No change of water, amplification 0, 12 h.",
+            "reads": "The signal after 12 h.",
+            "why": "Tests growth and output on the culture the basic amount comes from: after 12 h there were 18 bacteria to every nanolitre. The source leaves out the bacteria of the start; the page counts them and gets 9.79 nmol/l."
+          },
+          "tenfold": {
+            "title": "Switched on: ten times as much",
+            "setting": "1000 bacteria in the cube, their number stays. The water changes once an hour, amplification 9.",
+            "reads": "The signal in the end, over the one in the end without amplification.",
+            "why": "Tests that fully glowing bacteria let out ten times as much signal as dark ones. The model’s authors set it so."
+          },
+          "on": {
+            "title": "From 12.32 bacteria the lights go on",
+            "setting": "The water changes once an hour, amplification 9. Set are 13 bacteria out of the dark, after 24 h.",
+            "reads": "The number from which there is no staying dark.",
+            "why": "Tests the turning point in another way: the largest number that lasts in the dark is searched for, without the page’s equation.",
+            "step": "At 3.90 nmol/l, 8.66 % of the light is on, and each bacterium lets out 1.779 times the basic amount. 3.90 divided by 0.1778 times 1.779 gives 12.32. With a little more or less signal the number is smaller."
+          },
+          "off": {
+            "title": "Only below 10.22 do they go out again",
+            "setting": "The water changes once an hour, amplification 9. Set are 11 bacteria that were glowing already, after 24 h.",
+            "reads": "The number below which there is no staying bright.",
+            "why": "Tests the memory: with 11 bacteria only those go on glowing that were glowing already.",
+            "step": "At 10.22 nmol/l, 51.3 % of the light is on, and each bacterium lets out 5.621 times the basic amount. 10.22 divided by 0.1778 times 5.621 gives 10.22. With a little more or less signal the number is larger."
+          },
+          "room": {
+            "title": "Room for each: a cube of 43.3 µm",
+            "setting": "The page’s start: the water changes once an hour, amplification 9.",
+            "reads": "The edge of the cube each bacterium has to itself as the lights go on.",
+            "why": "Tests the step from number to distance. A bacterium is only a few micrometres long: no crowding is needed.",
+            "step": "The cube root of 12.32 is 2.310. 100 µm divided by 2.310 gives 43.3 µm."
+          },
+          "fill": {
+            "title": "An hour without amplification: 1.124 nmol/l",
+            "setting": "10 bacteria, their number stays. The water changes once an hour, amplification 0, 1 h.",
+            "reads": "The signal after 1 h.",
+            "why": "Tests the steps in time on a case that can be solved by hand: a vessel that is filled steadily while it leaks.",
+            "step": "In the end it would be 10 times 0.1778, so 1.778 nmol/l. After the time of one change 63.2 % of that is there: 1.124 nmol/l."
+          }
+        }
+      },
+      "symbols": {
+        "quorum_x": "the concentration of the signal in the cube",
+        "quorum_a": "what one dark bacterium lets out into the cube; 0.178",
+        "quorum_N": "the number of bacteria in the cube",
+        "quorum_g": "how often the water changes",
+        "quorum_b": "the amplification; 9 at the page’s start",
+        "quorum_h": "the share of the full light, 0 to 1",
+        "quorum_t": "time",
+        "quorum_Non": "how many bacteria in the cube it takes for all to light up",
+        "quorum_r": "how fast the bacteria multiply; 0.32",
+        "quorum_Noff": "below this many bacteria in the cube the lights go out",
+        "quorum_Nx": "how many bacteria just keep up the signal x",
+        "quorum_d": "the edge of the cube each has to itself"
+      }
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "experiments": {
+    "hydrometer": {
+      "at": {
+        "float": "In einem Glas ist Wasser, im anderen Traubensaft. In beiden steht der gleiche Schwimmer: unten ein dicker Körper mit einem Gewicht im Fuss, oben ein dünner Stiel mit einer Skala. Im Saft steht er höher. Wo die Oberfläche den Stiel schneidet, liest man ab, wie viel Zucker im Saft ist.",
+        "set": "Machen Sie den Saft süsser, kühlen oder wärmen Sie beide Gläser, und wählen Sie einen dünneren oder dickeren Stiel. Die Lupe zeigt die Skala an der Oberfläche."
+      },
+      "view_scene": "Der gleiche Schwimmer in Wasser und in Traubensaft, im Saft höher; daneben die Skala an der Oberfläche, vergrössert",
+      "view_stems": "Die Skalen von drei Stielen, 4, 6 und 8 mm dick: Je dünner der Stiel, desto weiter liegen die Striche auseinander",
+      "scene": {
+        "water": "Wasser",
+        "juice": "Traubensaft",
+        "lens": "Skala, vergrössert",
+        "off": "Skala zu Ende"
+      },
+      "stems": {
+        "name": "Stiel {{mm}} mm",
+        "ten": "10 °Oe: {{mm}} mm",
+        "last": "bis {{last}} °Oe"
+      },
+      "play": {
+        "title": "Süsser Saft trägt höher",
+        "hint": "Verändern Sie den Zucker und schauen Sie, wie weit der Stiel aus dem Saft kommt.",
+        "caption": "Der farbige Strich am Stiel ist die Null: Im Wasser von 20 °C steht sie genau an der Oberfläche. In den Gläsern sind alle Breiten doppelt so gross gezeichnet wie die Höhen. In der Lupe steht jeder kleine Strich für ein Grad Oechsle, bei dicken Stielen für fünf.",
+        "sugar": "Zucker im Saft",
+        "stem": "Dicke des Stiels",
+        "celsius": "Temperatur beider Gläser",
+        "stem_hint": "Der Schwimmer wiegt immer 40 g, und auf den Stiel passen 170 mm Skala. Beides haben wir so gewählt.",
+        "celsius_hint": "Die Skala gilt bei 20 °C.",
+        "reads": "Im Saft abgelesen",
+        "sugar_read": "Zucker nach der Ablesung",
+        "water_reads": "Im Wasser abgelesen",
+        "density": "Dichte des Safts bei 20 °C",
+        "displaced": "Verdrängter Saft",
+        "degree": "Breite eines Grads an der Oberfläche",
+        "alcohol": "Möglicher Alkohol im Wein",
+        "status": {
+          "read": "Die Null steht {{mm}} mm über dem Saft. Abgelesen: {{reads}} °Oechsle, also {{sugar}} g Zucker je Liter.",
+          "temperature": "Bei {{celsius}} °C liest man {{reads}} °Oechsle statt {{right}}. Daraus würde man auf {{sugar}} g Zucker je Liter schliessen. Es sind {{real}} g.",
+          "off": "Der Saft hebt die ganze Skala heraus. Bei diesem Stiel endet sie schon bei {{last}} °Oechsle."
+        }
+      },
+      "model": {
+        "intro": "Ein Schwimmer sinkt so tief, bis die Flüssigkeit, die er verdrängt, gleich viel wiegt wie er selbst. Das ist das Archimedische Prinzip. Zucker macht den Saft dichter: Ein Liter wiegt mehr als ein Liter Wasser. Der Schwimmer muss also weniger davon verdrängen und steht höher.",
+        "float": "Die Masse des Schwimmers ist die Dichte der Flüssigkeit mal das verdrängte Volumen. Unser Schwimmer von 40 g verdrängt 40.1 cm³ Wasser, aber nur 37.1 cm³ Saft mit 180 g Zucker je Liter.",
+        "rise": "Was weniger verdrängt wird, kommt am Stiel heraus. Hier sind es 2.9 cm³. An einem Stiel von 6 mm Dicke macht das 104 mm.",
+        "degrees": "Die Grad Oechsle sagen, um wie viele Tausendstel der Saft bei 20 °C dichter ist als Wasser. Mit 180 g Zucker je Liter sind es 79.",
+        "sugar": "Der Schwimmer kennt nur die Dichte, nicht den Zucker. Es geht trotzdem, weil im Traubensaft vor allem Zucker gelöst ist. Säuren und Mineralstoffe wiegen ein wenig mit. Wie viel Zucker zu welcher Dichte gehört, steht in einer Tabelle.",
+        "harvest": "Für die Winzerin ist das ein wichtiger Hinweis, wann sie lesen soll, neben der Säure und der Reife der Beeren. In der Deutschschweiz verlangt die Weinverordnung für Weine mit kontrollierter Ursprungsbezeichnung mindestens 15.8 °Brix bei weissen Trauben und 17.0 °Brix bei roten, nach ihrer Tabelle 64.5 und 69.7 °Oechsle. °Brix heisst: So viel Gramm Zucker hätte eine reine Zuckerlösung in 100 g, die das Licht gleich stark bricht. Bei der Annahme der Trauben wird allerdings nicht mit dem Schwimmer gemessen, sondern mit einem Refraktometer: Es schliesst aus der Lichtbrechung auf den Zucker.",
+        "wine": "Im fertigen Wein stimmt die Skala nicht mehr. Aus Zucker ist Alkohol geworden, und der ist leichter als Wasser."
+      },
+      "computed": {
+        "table": "Dichte, Zucker und möglicher Alkohol stammen aus einer Tabelle für Traubenmost der Internationalen Organisation für Rebe und Wein (OIV). Die Seite nimmt jede zehnte Zeile und zieht dazwischen gerade Linien. Die Tabellen sind sich nicht ganz einig: Für denselben Saft gibt die Schweizer Verordnung 79.4 °Oechsle an, die Seite 80.2. Manche Texte zählen auch einfach die Gramm über 1000 je Liter. Das ergibt knapp 2 Grad weniger, weil ein Liter Wasser bei 20 °C nur 998 g wiegt.",
+        "warm": "Warmer Saft dehnt sich aus und wird dünner, der Schwimmer sinkt tiefer. Sein Glas dehnt sich auch, aber viel weniger. Die OIV gibt für Wasser und für Most an, wie viel die Ablesung abweicht. Bei 30 °C zeigt der Schwimmer im Saft mit 180 g Zucker 75.6 statt 79.0 °Oechsle, und man würde auf 171 g schliessen.",
+        "correction": "So folgt aus der Dichte bei 20 °C, was der Schwimmer bei einer anderen Temperatur zeigt. Unter 20 °C ist die Korrektur negativ. Sie hängt selbst ein wenig von der Ablesung ab. Darum rechnet die Seite sie achtmal nacheinander aus, dann ändert sich nichts mehr.",
+        "left_out": "Weggelassen ist der Saft, der am Stiel ein Stück hochkriecht. Mit der Oberflächenspannung von Wasser, 0.072 N/m, zieht er einen Stiel von 6 mm rund 5 mm tiefer. Wo man an diesem Rand ablesen muss, steht auf dem Gerät. Auch Gasblasen in gärendem Saft fehlen. Und wie Trauben am Stock süsser werden, rechnet die Seite nicht."
+      },
+      "sweet": {
+        "answer": "Der Schwimmer wägt den Saft, und der Zucker wiegt mit. Der Trick ist der dünne Stiel. Saft mit 180 g Zucker je Liter ist nur knapp 8 % dichter als Wasser. Das bisschen Volumen, das der Schwimmer weniger braucht, muss aber ganz am Stiel herauskommen. Je dünner der Stiel, desto länger ist das Stück. Er vergrössert den Unterschied wie eine Lupe.",
+        "caption": "Derselbe Schwimmer mit drei Stielen, die Skala immer 170 mm lang. Die Breiten sind doppelt so gross gezeichnet wie die Höhen. Nach unten rücken die Striche zusammen.",
+        "degree": "So breit ist ein Grad Oechsle auf dem Stiel. Ist der Stiel halb so dick, hat er einen Viertel des Querschnitts, und jedes Grad wird viermal so breit. In dichterem Saft wird es schmaler: Bei 6 mm sind es an der Null 1.42 mm, bei 130 °Oechsle noch 1.11 mm.",
+        "set": "Dafür zahlt man mit der Reichweite. Mit 4 mm reicht die Skala bis 56 °Oechsle, mit 6 mm bis 136. Wer genau messen und weit reichen will, braucht mehrere Schwimmer: Die OIV verlangt für süsse Weine und Most einen Satz von fünf, jeder für einen eigenen Abschnitt der Dichte.",
+        "links": "Wie Archimedes mit Auftrieb Gold prüfte, warum ein Taucher sinkt und wie Licht den Zucker verrät:"
+      },
+      "symbols": {
+        "m": "die Masse des Schwimmers, 40 g",
+        "rho": "die Dichte des Safts",
+        "rhoW": "die Dichte von Wasser bei 20 °C, 0.998203",
+        "V": "das verdrängte Volumen",
+        "h": "wie hoch die Null über der Oberfläche steht",
+        "A": "der Querschnitt des Stiels",
+        "n": "die Grad Oechsle",
+        "rhot": "die Dichte, die der Schwimmer anzeigt",
+        "rho20": "die Dichte des Safts bei 20 °C",
+        "c": "die Korrektur aus der Tabelle",
+        "t": "die Temperatur",
+        "b": "die Breite eines Grads auf dem Stiel"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hydrometer": {
+          "table": {
+            "title": "Saft mit 175 g Zucker je Liter: Dichte 1.0751",
+            "setting": "175 g Zucker je Liter, 20 °C.",
+            "reads": "Die Dichte des Safts bei 20 °C.",
+            "why": "Vergleicht die geraden Linien der Seite mit einer Zeile der OIV-Tabelle, die sie nicht enthält."
+          },
+          "swiss": {
+            "title": "Nach der Weinverordnung: 79.4 °Oechsle",
+            "setting": "182.9 g Zucker je Liter. In beiden Tabellen ist das die Zeile für 19.2 °Brix.",
+            "reads": "Die Grad Oechsle bei 20 °C.",
+            "why": "Vergleicht zwei amtliche Tabellen. Die Seite rechnet mit der Dichte der OIV und kommt auf 80.2, knapp 1 % mehr."
+          },
+          "alcohol": {
+            "title": "Aus 80 °Oechsle werden 10.6 % Alkohol",
+            "setting": "182.5 g Zucker je Liter, das sind 80.0 °Oechsle.",
+            "reads": "Der mögliche Alkohol.",
+            "why": "Vergleicht die OIV-Tabelle mit der Angabe der deutschen Wikipedia. Die Seite kommt auf 10.8 %. Wie viel Alkohol die Hefe aus dem Zucker macht, ist eine Annahme, und die beiden Quellen rechnen verschieden."
+          },
+          "warm": {
+            "title": "Saft von 27 °C: 2.36 g je Liter zu wenig",
+            "setting": "193.4 g Zucker je Liter bei 27 °C. Der Schwimmer zeigt eine Dichte von 1.080.",
+            "reads": "Der Unterschied zwischen der Dichte bei 20 °C und der angezeigten.",
+            "why": "Vergleicht mit einer Zeile der OIV-Tabelle, die zwischen denen der Seite liegt. Die gerade Linie der Seite ergibt 2.40."
+          },
+          "rise": {
+            "title": "So hoch kommt der Stiel heraus: 109.5 mm",
+            "setting": "191.9 g Zucker je Liter, 20 °C, Stiel 6 mm.",
+            "reads": "Die Höhe der Null über dem Saft.",
+            "why": "Prüft den Weg vom Archimedischen Prinzip bis zum Strich auf dem Stiel.",
+            "step": "40 g verdrängen 40 / 0.998203 = 40.072 cm³ Wasser und 40 / 1.0818 = 36.975 cm³ Saft. Der Unterschied ist 3.097 cm³. Der Stiel hat π · 0.6² / 4 = 0.2827 cm² Querschnitt: 3.097 / 0.2827 = 10.95 cm."
+          },
+          "thin": {
+            "title": "Mit dickem Stiel ist ein Grad nur 0.68 mm breit",
+            "setting": "191.9 g Zucker je Liter, 20 °C, Stiel 8 mm.",
+            "reads": "Die Breite eines Grads an der Oberfläche.",
+            "why": "Prüft, dass ein doppelt so dicker Stiel die Grade auf einen Viertel zusammendrückt.",
+            "step": "Mit einem Stiel von 4 mm und 0.12566 cm² ist ein Grad 40 · 0.998203 / (1000 · 0.12566 · 1.0818²) = 0.2715 cm breit. Bei 8 mm ist der Querschnitt viermal so gross: 2.715 mm / 4 = 0.679 mm."
+          }
+        }
+      },
+      "symbols": {
+        "hydrometer_rho": "die Dichte des Safts",
+        "hydrometer_rhoW": "die Dichte von Wasser bei 20 °C, 0.998203",
+        "hydrometer_s": "der Zucker im Saft",
+        "hydrometer_m": "die Masse des Schwimmers, 40 g",
+        "hydrometer_d": "die Dicke des Stiels",
+        "hydrometer_rho12": "die Dichten der beiden Nachbarzeilen",
+        "hydrometer_s12": "der Zucker in den beiden Nachbarzeilen",
+        "hydrometer_n": "die Grad Oechsle",
+        "hydrometer_a": "der mögliche Alkohol",
+        "hydrometer_a12": "der Alkohol in den beiden Nachbarzeilen",
+        "hydrometer_c": "die Korrektur",
+        "hydrometer_rho20": "die Dichte bei 20 °C",
+        "hydrometer_rhot": "die angezeigte Dichte",
+        "hydrometer_h": "wie hoch die Null über dem Saft steht",
+        "hydrometer_b": "die Breite eines Grads auf dem Stiel"
+      }
+    }
+  }
+}

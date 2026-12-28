@@ -1,0 +1,191 @@
+{
+  "experiments": {
+    "memorywire": {
+      "at": {
+        "wire": "Un mince fil de nickel et de titane se plie comme du fil de fleuriste, et il reste plié. Plongé dans l’eau chaude, il se redresse en quelques instants.",
+        "page": "Ici, vous pliez le fil, vous le lâchez et vous le plongez dans l’eau. À côté, vous voyez ce qui se passe dans son cristal : les couches basculent, puis se redressent."
+      },
+      "view_wire": "Le fil au-dessus d’un verre d’eau chaude ou dedans ; à côté, les couches de son cristal",
+      "view_chart": "La contrainte dans le fil selon sa courbure : en pliant, en lâchant et dans l’eau",
+      "view_cycle": "Trois images des mêmes couches : à chaud, à froid et à froid pliées, avec le retour par chauffage",
+      "scene": {
+        "wire": "{{celsius}} °C · courbure {{angle}}°",
+        "layers": "Couches du cristal",
+        "water": "Eau {{celsius}} °C",
+        "turned": "toutes penchées du même côté : {{share}} %",
+        "twinned": "penchées tour à tour : {{share}} %",
+        "upright": "droites : {{share}} %"
+      },
+      "chart": {
+        "axis_y": "Contrainte côté extérieur, MPa",
+        "axis_x": "Courbure"
+      },
+      "cycle": {
+        "warm": "chaud",
+        "cold": "froid",
+        "bent": "froid, plié",
+        "back": "chauffer"
+      },
+      "play": {
+        "title": "Plier, lâcher, dans l’eau",
+        "hint": "Suivez les étapes une à une ou laissez tout se dérouler. Essayez ensuite une eau moins chaude, puis un alliage qui revient déjà à température ambiante.",
+        "steps": "Étape",
+        "step": {
+          "straight": "Droit",
+          "bent": "Plié",
+          "free": "Lâché",
+          "bath": "Dans l’eau"
+        },
+        "angle": "Courbure",
+        "angle_hint": "L’angle dont les deux bouts sont tournés l’un par rapport à l’autre : à 180°, le fil forme un U. On plie 40 mm d’un fil de 1 mm d’épaisseur.",
+        "bath": "Température de l’eau",
+        "bath_hint": "C’est la température que prend le fil à la dernière étape. Sans décaler l’alliage, il se redresse entre 34,5 et 49 °C.",
+        "bend": "Température en pliant",
+        "bend_hint": "C’est la température du fil quand vous le pliez et le lâchez. Avant, il était bien chaud et a refroidi jusque-là sans charge.",
+        "shift": "Alliage décalé de",
+        "shift_hint": "Un autre alliage change de forme cristalline à d’autres températures. Ici, les quatre se décalent ensemble, une simplification de cette page. Tout à gauche, le fil est droit dès 17 °C.",
+        "caption": "À gauche, le fil au-dessus du verre d’eau ; sa courbure suit le calcul. À droite, douze couches de son cristal, très agrandies : leurs parts suivent le calcul ; leur inclinaison et l’ordre où elles basculent sont dessinés librement. Le temps n’est pas calculé.",
+        "chart_caption": "En tirets, tout le trajet avec votre réglage ; en gras, le trajet accompli. En pliant, la contrainte monte d’abord vite, puis les couches basculent et elle ne monte presque plus. En lâchant, elle tombe à zéro ; dans l’eau, le retour suit la ligne du zéro.",
+        "tiles": {
+          "freed": "Une fois lâché",
+          "left": "Après l’eau",
+          "from": "Se redresse dès",
+          "to": "Tout droit dès",
+          "strain": "Allongement extérieur",
+          "radius": "Rayon de courbure",
+          "start": "Les couches basculent dès",
+          "stress": "Contrainte maximale"
+        },
+        "status": {
+          "upright": "Le fil est droit, à {{bend}} °C. Toutes les couches de son cristal sont droites. Restera-t-il plié si vous le pliez ?",
+          "twinned": "Le fil est droit et froid, à {{bend}} °C. {{twinned}} % de ses couches penchent, mais tour à tour d’un côté et de l’autre : de l’extérieur, on ne voit rien.",
+          "elastic": "Plié à {{angle}}°. Aucune couche n’a encore basculé : le fil est seulement tendu comme un ressort.",
+          "turned": "Plié à {{angle}}°. Côté extérieur, {{turned}} % des couches penchent maintenant du même côté.",
+          "sprang": "Lâché : le fil est revenu de lui-même et il est de nouveau droit.",
+          "stayed": "Lâché : sur {{angle}}°, il en reste {{freed}}°. Le fil garde sa nouvelle forme. A-t-il oublié l’ancienne ?",
+          "was_straight": "Le fil était déjà redevenu droit avant l’eau : il était revenu de lui-même.",
+          "remembered": "Dans l’eau à {{bath}} °C, le fil est repassé de {{freed}}° à la ligne droite.",
+          "too_cold": "Dans l’eau à {{bath}} °C, le fil reste à {{left}}°. Cet alliage ne se redresse qu’entre {{from}} et {{to}} °C.",
+          "partly": "Dans l’eau à {{bath}} °C, le fil revient de {{freed}}° à {{left}}°, pas plus loin. Il ne devient tout à fait droit qu’à partir de {{to}} °C.",
+          "moving_bent": "On plie le fil.",
+          "moving_free": "On lâche le fil.",
+          "moving_bath": "Le fil est dans l’eau et en prend la température.",
+          "not_warmer": "À {{bath}} °C, l’eau n’est pas plus chaude que le fil ne l’était déjà : il reste à {{left}}°.",
+          "barely": "Dans l’eau à {{bath}} °C, le fil ne revient guère : il reste environ {{left}}°. Il ne devient tout à fait droit qu’à partir de {{to}} °C."
+        }
+      },
+      "model": {
+        "forms": "Le métal ne se souvient pas de la courbure, mais de l’ordre de ses atomes. Son cristal a deux formes : à chaud, les couches sont droites (austénite) ; à froid, elles penchent (martensite). Il n’y a qu’une façon d’être droit, mais plusieurs de pencher.",
+        "cooling": "Quand le fil droit refroidit, les couches voisines penchent tour à tour d’un côté et de l’autre. Cela se compense, et le fil garde sa forme. Dans cet alliage, cela commence à 18,4 °C et s’achève à 9 °C.",
+        "bending": "Quand on plie le fil, de plus en plus de couches de son côté extérieur basculent du même côté, celles qui alternaient comme celles qui étaient droites. Ce côté s’allonge ainsi. Aucun atome ne doit changer de voisins, comme cela arrive en pliant un fil ordinaire. À 20 °C et plié en U, ce sont 54 % des couches dans le modèle, et le côté extérieur est plus long de 3,9 %.",
+        "stress": "L’allongement a deux parts : une petite fait ressort, comme dans tout métal, et porte la contrainte. La grande vient des couches basculées. Quand on lâche, seule la petite disparaît : des 180° du U, il reste 165°.",
+        "warming": "Quand on chauffe le fil, la forme penchée n’est plus la plus favorable. Les couches se redressent, et il n’y a pour cela qu’une position : celle d’avant. Ainsi, le fil entier reprend son ancienne forme.",
+        "upright": "Entre 34,5 et 49 °C, de plus en plus de couches se redressent. La courbure diminue d’autant : à 40 °C, il reste 113° du U, à 49 °C, plus rien.",
+        "gap": "L’aller et le retour ne se font pas au même endroit : en moyenne, les couches se redressent à une température plus haute de 28 K que celle où elles penchent en refroidissant. À 20 °C, les deux peuvent donc durer, le fil droit et le fil plié.",
+        "springy": "À température ambiante, un alliage qui se redresse déjà entièrement au-dessous ne se plie pas durablement. Ses couches ne basculent que tant qu’on appuie et se redressent quand on lâche : le fil revient entièrement d’un U. Un fil qui ne se transforme pas ne revient que de très petits allongements, moins de 0,2 % pour beaucoup de métaux. On trouve de tels alliages dans les stents et les montures de lunettes.",
+        "shape_set": "La forme dont le fil se souvient est fixée auparavant : on le maintient dans cette forme et on le chauffe à environ 500 °C.",
+        "link_steel": "Dans l’acier aussi, le cristal bascule en martensite en refroidissant ; là, cela le durcit :",
+        "link_bimetal": "Une lame qui se courbe quand on la chauffe, mais pour une autre raison :"
+      },
+      "computed": {
+        "source": "Le calcul suit le modèle de Brinson de 1993, dans la version et avec les nombres d’un article plus récent. Il vaut pour un fil que l’on tire. Ici, il représente le côté extérieur du fil plié, le plus étiré ; le reste du fil le suit, ce qui est une simplification.",
+        "fibre": "Plus l’arc est serré et le fil épais, plus le côté extérieur est étiré.",
+        "turning": "À partir de la contrainte σ₀, les couches basculent ; 70 MPa plus haut, toutes ont basculé. Au-dessus de 18,4 °C, il faut 8 MPa de plus par kelvin, car la chaleur maintient les couches droites. Au-dessous, σ₀ = σₛ.",
+        "solved": "L’allongement et les couches basculées dépendent l’un de l’autre. L’ordinateur cherche donc, par moitiés successives, la contrainte qui correspond exactement à votre courbure. Quand on lâche et dans l’eau, c’est l’inverse : la contrainte et la température sont données, la courbure en découle.",
+        "shifted": "Quand on décale l’alliage, les quatre températures bougent d’autant ; les autres nombres restent. C’est notre hypothèse. Qu’il existe des alliages droits dès 17 °C environ, des mesures sur des ressorts l’ont montré.",
+        "left_out": "Ne sont pas calculés : ce qui reste plié pour toujours après une courbure trop forte ou très répétée, la différence entre le côté étiré et le côté comprimé, la chaleur qu’absorbe le changement lui-même, la dilatation thermique et le temps."
+      },
+      "sweet": {
+        "trick": "À froid, il y a bien des façons de pencher ; à chaud, une seule d’être droit. Où que les couches aient basculé, quand on chauffe, tous les chemins ramènent au même endroit.",
+        "caption": "Les mêmes six couches. À chaud, elles sont droites. À froid, elles penchent tour à tour, et le bloc reste droit dans l’ensemble. Pliées, toutes penchent ici du même côté. Dessin schématique.",
+        "why": "Un fil ordinaire se plie autrement : des plans d’atomes y glissent les uns sur les autres, et des atomes ont ensuite de nouveaux voisins. Quand on chauffe, plus rien n’indique l’ancienne forme. Dans le fil à mémoire, les voisins restent les mêmes, tant qu’on ne plie pas trop fort."
+      },
+      "symbols": {
+        "sigma": "contrainte côté extérieur du fil",
+        "E": "rigidité du métal (module de Young), selon la part de couches penchées",
+        "eps": "allongement côté extérieur, en part de la longueur",
+        "epsL": "allongement quand toutes les couches penchent du même côté, 0,067",
+        "xiS": "part des couches penchées du même côté",
+        "xiS0": "cette part avant le chauffage",
+        "T": "température du fil",
+        "As": "température à partir de laquelle les couches se redressent, 34,5",
+        "Af": "température à partir de laquelle toutes les couches sont droites, 49",
+        "d": "épaisseur du fil, 1",
+        "R": "rayon de l’arc",
+        "phi": "angle de la courbure",
+        "L": "longueur du morceau plié, 40",
+        "sigma0": "contrainte à partir de laquelle les couches basculent",
+        "sigmas": "cette contrainte à froid, 100",
+        "sigmaf": "contrainte à laquelle, à froid, toutes les couches ont basculé, 170",
+        "CM": "contrainte supplémentaire par kelvin, 8",
+        "Ms": "température à partir de laquelle les couches penchent en refroidissant, 18,4"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "memorywire_sigma": "contrainte côté extérieur du fil",
+        "memorywire_E": "rigidité du métal (module de Young), selon la part de couches penchées",
+        "memorywire_epsL": "allongement quand toutes les couches penchent du même côté, 0,067",
+        "memorywire_xiS": "part des couches penchées du même côté",
+        "memorywire_T": "température du fil",
+        "memorywire_As": "température à partir de laquelle les couches se redressent, 34,5",
+        "memorywire_Af": "température à partir de laquelle toutes les couches sont droites, 49",
+        "memorywire_d": "épaisseur du fil, 1",
+        "memorywire_phi": "angle de la courbure",
+        "memorywire_L": "longueur du morceau plié, 40",
+        "memorywire_sigma0": "contrainte à partir de laquelle les couches basculent",
+        "memorywire_sigmas": "cette contrainte à froid, 100",
+        "memorywire_CM": "contrainte supplémentaire par kelvin, 8",
+        "memorywire_Ms": "température à partir de laquelle les couches penchent en refroidissant, 18,4",
+        "memorywire_xiT": "part des couches penchées tour à tour",
+        "memorywire_Mf": "température à laquelle toutes les couches penchent en refroidissant, 9",
+        "memorywire_phiW": "courbure après l’eau",
+        "memorywire_phiF": "courbure une fois lâché",
+        "memorywire_EA": "module de Young, toutes les couches droites, 67 000",
+        "memorywire_EM": "module de Young, toutes les couches penchées, 26 300"
+      },
+      "cases": {
+        "memorywire": {
+          "cooled": {
+            "title": "Refroidi à 11,35 °C, 85,4 % des couches penchent",
+            "setting": "Le fil est à 11,35 °C quand on le plie ; on le regarde encore droit.",
+            "reads": "La part des couches penchées tour à tour, à l’étape « Droit ».",
+            "why": "Contrôle le refroidissement sans charge. La température se trouve au quart du chemin entre la fin et le début du changement : (1 + cos 45°)/2."
+          },
+          "start": {
+            "title": "À 40 °C, les couches ne basculent qu’à partir de 272,8 MPa",
+            "setting": "Le fil est à 40 °C quand on le plie, l’alliage n’est pas décalé.",
+            "reads": "La contrainte à partir de laquelle les couches basculent.",
+            "why": "Contrôle combien la chaleur rend le fil plus dur à plier : 100 + 8 · (40 − 18,4). À 20 °C, 112,8 MPa suffisent."
+          },
+          "half": {
+            "title": "Dans l’eau à 41,75 °C, il reste exactement la moitié de la courbure",
+            "setting": "Plié à 180° à 20 °C et lâché, puis dans l’eau à 41,75 °C.",
+            "reads": "La courbure après l’eau en part de la courbure une fois lâché : 82° sur 165°.",
+            "why": "Contrôle le chauffage à mi-chemin entre 34,5 et 49 °C : la moitié des couches basculées y est de nouveau droite."
+          },
+          "pull": {
+            "title": "Quand la moitié des couches ont basculé, la contrainte est de 147,8 MPa",
+            "setting": "Plié à 168,1° à 20 °C : juste assez pour que la moitié des couches basculent.",
+            "reads": "La contrainte maximale côté extérieur.",
+            "why": "Contrôle si les moitiés successives trouvent la bonne contrainte pour la courbure.",
+            "step": "À mi-chemin entre 112,8 et 182,8 MPa, la moitié a basculé. Là, E = (67 000 + 26 300)/2 = 46 650 MPa. Allongement : 147,8/46 650 + 0,067/2 = 0,03667. Fois 2 · 40 mm/1 mm, cela donne 2,933 rad, soit 168,1°."
+          },
+          "stays": {
+            "title": "Sur 168,1°, il en reste 153,6° une fois lâché",
+            "setting": "Plié à 168,1° à 20 °C : juste assez pour que la moitié des couches basculent.",
+            "reads": "La courbure une fois lâché.",
+            "why": "Contrôle que, sans contrainte, il reste exactement la part due aux couches basculées. Les 14,5° restants reviennent.",
+            "step": "Sans contrainte, l’allongement est 0,067 · 0,5 = 0,0335. Fois 2 · 40 mm/1 mm, cela donne 2,68 rad, soit 153,6°."
+          },
+          "springy": {
+            "title": "Assez chaud, le fil revient entièrement du U",
+            "setting": "Alliage décalé de 32 K vers le bas, plié à 180° à 37 °C.",
+            "reads": "La courbure une fois lâché.",
+            "why": "Au-dessus de la température à partir de laquelle toutes les couches sont droites, ici 17 °C, seule la contrainte les tient penchées. Quand elle disparaît, toutes se redressent d’elles-mêmes."
+          }
+        }
+      }
+    }
+  }
+}

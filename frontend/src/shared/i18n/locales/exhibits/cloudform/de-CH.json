@@ -1,0 +1,148 @@
+{
+  "experiments": {
+    "cloudform": {
+      "at": {
+        "see": "Über Feldern und einem See steigen Blasen warmer Luft auf und kühlen dabei ab. Zuerst sind sie unsichtbar, in der Zeichnung orange. Wo es weiss wird, ist aus ihrem Wasserdampf eine Wolke aus Tröpfchen geworden.",
+        "set": "Stellen Sie ein, wie warm die Luft am Boden ist und wo ihr Taupunkt liegt, und lassen Sie die Blasen steigen. Der Taupunkt ist die Temperatur, bei der die Luft ihren Dampf gerade noch halten kann: je feuchter die Luft, desto höher. Machen Sie dann die Luft über dem See feuchter."
+      },
+      "view_sky": "Felder und ein See, darüber aufsteigende Luftblasen, die auf der Höhe ihrer Basis zu Wolken werden",
+      "view_chart": "Diagramm: Temperatur und Taupunkt der Blase über der Höhe; wo sich die Linien treffen, beginnt die Wolke",
+      "scene": {
+        "fields": "Felder",
+        "lake": "See",
+        "base": "Basis {{height}}"
+      },
+      "chart": {
+        "temp": "Temperatur",
+        "dew": "Taupunkt",
+        "lake": "See",
+        "axis": "°C, nach oben die Höhe"
+      },
+      "play": {
+        "title": "Lassen Sie Wolken wachsen",
+        "hint": "Starten Sie den Aufstieg und achten Sie darauf, wo die Wolken beginnen. Ändern Sie dann die Luft am Boden.",
+        "caption": "Die gestrichelten Linien zeigen, wo die Wolken beginnen. Die Höhen sind massstäblich, Breite und Form der Wolken nicht. Alles läuft im Zeitraffer.",
+        "chart_caption": "Eine Blase von den Feldern: Ihre Temperatur sinkt schneller als ihr Taupunkt. Wo sich beide treffen, beginnt die Wolke, und darüber kühlt die Blase langsamer ab. Ist die Luft über dem See feuchter, kommen seine Linien dazu.",
+        "humid": "Schwüle Luft",
+        "dry": "Trockene Luft",
+        "temp": "Temperatur am Boden",
+        "dew": "Taupunkt am Boden",
+        "dew_hint": "Er liegt nie über der Temperatur. Sind beide gleich, ist die Luft gesättigt.",
+        "lake": "Taupunkt über dem See höher um",
+        "lake_hint": "Die Luft über dem See ist gleich warm wie über den Feldern, aber feuchter. Mehr als gesättigt wird sie nicht.",
+        "height": "Höhe der Blasen",
+        "height_hint": "Bis hierher sind die Blasen gestiegen, in der Wolke ist es ihre Oberkante. Wie hoch echte Blasen kommen, sagt das Modell nicht.",
+        "status": {
+          "fog": "Die Luft über den Feldern ist schon am Boden gesättigt: Die Wolke liegt auf, als Nebel.",
+          "clear": "In {{height}} m Höhe ist die Blase von den Feldern {{temp}} °C warm, ihr Taupunkt liegt bei {{dew}} °C. Sie ist noch unsichtbar.",
+          "cloud": "In {{height}} m Höhe ist die Blase von den Feldern {{temp}} °C warm. Ihre Wolke beginnt in {{base}} m Höhe."
+        },
+        "tiles": {
+          "base": "Basis über den Feldern",
+          "rule": "Nach der Faustregel",
+          "base_c": "Temperatur an der Basis",
+          "lower": "Über dem See tiefer um",
+          "spread": "Temperatur minus Taupunkt",
+          "humidity": "Feuchte am Boden"
+        }
+      },
+      "model": {
+        "intro": "Steigt Luft auf, kommt sie unter kleineren Druck. Sie dehnt sich aus und kühlt dabei ab, auch wenn ihr niemand Wärme wegnimmt.",
+        "lapse": "Das sind 9.8 °C auf jeden Kilometer, solange die Luft klar bleibt. Eine Blase, die mit 25 °C startet, hat in 1000 m Höhe noch 15.2 °C.",
+        "dew": "Ihren Wasserdampf nimmt die Blase mit. Auch er verteilt sich auf mehr Raum, darum sinkt der Taupunkt ebenfalls, aber nur um rund 1.8 °C pro Kilometer. Die Temperatur holt ihn ein.",
+        "meet": "Die Wolke beginnt, wo die Luft den Dampf gerade noch halten kann, den sie mitbringt. Links steht, wie viel Druck der Dampf bei der Temperatur der Basis höchstens haben kann, rechts, wie viel er nach dem Aufstieg noch hat. Bei 25 °C und einem Taupunkt von 15 °C ist das in 1255 m Höhe so weit, bei 12.7 °C.",
+        "above": "In der Wolke wird Dampf zu Tröpfchen und gibt dabei Wärme ab. Darum kühlt die Blase dort langsamer ab, im Diagramm sieht man den Knick. Wie das gerechnet wird, steht hier:"
+      },
+      "computed": {
+        "intro": "Das Modell kennt nur die Luft am Boden: ihre Temperatur und ihren Taupunkt. Daraus sucht es die Basis, indem es die Strecke zwischen 0 und 5000 m immer wieder halbiert. Gezählt wird ab dem Boden, wie hoch er auch über dem Meer liegt.",
+        "magnus": "So viel Druck kann Wasserdampf bei einer Temperatur höchstens haben, nach der Magnus-Formel: 1702 Pa bei 15 °C, 3162 Pa bei 25 °C. Warme Luft hält viel mehr Dampf als kalte.",
+        "cloud": "Über der Basis wird die Temperatur in Schritten von höchstens 50 m weitergerechnet, mit dem Verfahren von Runge und Kutta und mit dem Luftdruck über einem Boden auf Meereshöhe.",
+        "top": "Wo eine Wolke oben aufhört, sagt das Modell nicht. Dazu müsste es wissen, wie warm die Luft rundherum ist. Darum bestimmen auf dieser Seite Sie, wie hoch die Blasen steigen. Echte Wolken enden oben ganz verschieden hoch.",
+        "left_out": "Weggelassen ist auch, dass sich die Blasen mit der Luft rundherum mischen. Echte Luft wird vor der Wolke leicht übersättigt, das macht etwa 10 m aus. Und feuchte Luft braucht etwas mehr Wärme als trockene: Damit läge die Basis am Anfang dieser Seite rund 1 % höher."
+      },
+      "sweet": {
+        "answer": "Flach ist die Wolke unten, weil ihre Blasen fast gleich starten. Gleich warme, gleich feuchte Luft kommt überall auf derselben Höhe an ihren Taupunkt, und darunter bleibt sie unsichtbar. Kleine Unterschiede zeigen sich sofort: Liegt der Taupunkt am Boden bei 16 statt 15 °C, hängt die Basis im Modell bei 25 °C um 124 m tiefer.",
+        "rule": "So rechnen Sie die Höhe im Kopf: Temperatur minus Taupunkt, mal 125 m. Denn mit jedem Kilometer kommt die Temperatur dem Taupunkt um rund 8 °C näher. 10 °C Abstand geben 1250 m. Im Bereich der Regler liegt die Regel höchstens 2.2 % neben dem Modell.",
+        "measured": "Und echte Wolken? Forscher verglichen rund 400 gemessene Wolkenhöhen in den USA mit solchen Rechnungen. Aus der Luft direkt am Boden gerechnet lag die Basis durchwegs zu tief, der Fehler betrug im Mittel rund 260 m. Mit der mittleren Luft der untersten 100 hPa, etwa eines Kilometers, waren es rund 45 m. Das spricht dafür, dass die Blasen Luft aus einer dicken Schicht mitbringen.",
+        "edge": "Ein scharfer Rand ist die Basis nicht: Wer mit dem Flugzeug hindurchfliegt, sieht es aus der Nähe. Und die Regel gilt für Quellwolken, die aus solchen Blasen entstehen, nicht für Schichtwolken.",
+        "links": "Was aus der Luft wird, wenn sie über einen Berg muss, und wo der Taupunkt im Badezimmer liegt:"
+      },
+      "symbols": {
+        "T": "die Temperatur der Blase in der Höhe z",
+        "T0": "die Temperatur der Luft am Boden",
+        "Gd": "so viel kühlt klare Luft beim Steigen ab; 9.8 auf den Kilometer",
+        "z": "die Höhe über dem Boden",
+        "g": "die Fallbeschleunigung, 9.81",
+        "cp": "die Wärme, die 1 kg trockene Luft bei festem Druck für ein Grad braucht; 1003.5",
+        "es": "der höchste Druck, den Wasserdampf bei einer Temperatur haben kann",
+        "Tb": "die Temperatur an der Basis der Wolke",
+        "Td": "der Taupunkt der Luft am Boden",
+        "R": "die Gaskonstante trockener Luft, 287",
+        "x": "der Exponent, eine Abkürzung",
+        "theta": "die Temperatur des Dampfs",
+        "h": "die Höhe der Basis über dem Boden",
+        "Gt": "so viel sinkt der Taupunkt der steigenden Luft; rund 1.8 auf den Kilometer"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "cloudform_W": "der untere Zweig der Lambertschen W-Funktion: die Zahl w unter −1, für die w mal e hoch w den Wert in der Klammer gibt",
+        "cloudform_phi": "die relative Feuchte am Boden, als Anteil",
+        "cloudform_ac": "zwei Zahlen aus den Wärmekapazitäten von Luft, Dampf und Wasser und der Verdampfungswärme, nach Romps",
+        "cloudform_dh": "so viel tiefer hängt die Basis über dem See",
+        "cloudform_TbS": "die Temperatur an der Basis über dem See",
+        "cloudform_h": "die Höhe der Basis über dem Boden",
+        "cloudform_T0": "die Temperatur der Luft am Boden",
+        "cloudform_Td": "der Taupunkt der Luft am Boden",
+        "cloudform_Tb": "die Temperatur an der Basis der Wolke",
+        "cloudform_es": "der höchste Druck, den Wasserdampf bei einer Temperatur haben kann",
+        "cloudform_g": "die Fallbeschleunigung, 9.81",
+        "cloudform_cp": "die Wärme, die 1 kg trockene Luft bei festem Druck für ein Grad braucht; 1003.5",
+        "cloudform_R": "die Gaskonstante trockener Luft, 287",
+        "cloudform_Gt": "so viel sinkt der Taupunkt der steigenden Luft; rund 1.8 auf den Kilometer"
+      },
+      "cases": {
+        "cloudform": {
+          "ten": {
+            "title": "Zehn Grad Abstand: 1250 m",
+            "setting": "Luft am Boden: 20 °C, Taupunkt 10 °C.",
+            "reads": "Die Höhe der Basis über den Feldern.",
+            "why": "Prüft die Höhe an einem gelösten Beispiel aus einem Lehrbuch der Meteorologie. Es rechnet mit der Regel, die auf etwa 1 % genau ist; die Seite kommt auf 1248.7 m."
+          },
+          "six": {
+            "title": "Sechs Grad Abstand: 750 m",
+            "setting": "Luft am Boden: 20 °C, Taupunkt 14 °C.",
+            "reads": "Die Höhe der Basis über den Feldern.",
+            "why": "Prüft feuchtere Luft an einer Aufgabe aus einem Kurs über Flugwetter. Auch sie nimmt die Regel; die Seite kommt auf 753.6 m."
+          },
+          "dewfall": {
+            "title": "Der Taupunkt sinkt mit: rund 1.8 K auf den Kilometer",
+            "setting": "Luft am Boden: 25 °C, Taupunkt 15 °C.",
+            "reads": "Wie viel der Taupunkt vom Boden bis zur Basis sinkt, geteilt durch die Höhe.",
+            "why": "Prüft, dass der Dampf beim Steigen dünner wird. Bliebe der Taupunkt gleich, hinge jede Wolke zu tief. Die Quelle nennt 1.6 bis 1.9 K; die Seite rechnet 1.803 K."
+          },
+          "exact": {
+            "title": "Die Basis nach Romps: 1270 m",
+            "setting": "Luft am Boden: 25 °C, Taupunkt 15 °C.",
+            "reads": "Die Höhe der Basis über den Feldern.",
+            "why": "Vergleicht mit der exakten Formel, die David Romps 2017 fand, mit seinen eigenen Zahlen für Dampf und Wasser. Er rechnet mit, dass feuchte Luft etwas mehr Wärme braucht; die Seite lässt das weg. Das macht rund 1 % aus. Dazu kommen seine leicht anderen Zahlen, zusammen liegt die Seite 1.2 % tiefer."
+          },
+          "warmth": {
+            "title": "An der Basis sind es 12.74 °C",
+            "setting": "Luft am Boden: 25 °C, Taupunkt 15 °C.",
+            "reads": "Die Temperatur an der Basis.",
+            "why": "Prüft das Halbieren der Seite mit einem anderen Weg: einsetzen, ausrechnen, wieder einsetzen.",
+            "step": "Der Taupunkt am Boden ist die erste Schätzung für die Basis. Mit 15 °C rechts eingesetzt gibt die Gleichung links 13.16 °C, mit 13.16 °C dann 12.82 °C, dann 12.75 °C, und am Ende bleibt es bei 12.737 °C."
+          },
+          "lake": {
+            "title": "Zwei Grad feuchter über dem See: 248 m tiefer",
+            "setting": "Luft am Boden: 25 °C, Taupunkt über den Feldern 15 °C, über dem See 17 °C.",
+            "reads": "Um wie viel die Basis über dem See tiefer hängt.",
+            "why": "Prüft, dass die Wolken nur dort auf einer Höhe beginnen, wo die Luft am Boden gleich ist.",
+            "step": "Wie im Fall zuvor eingesetzt, bis sich nichts mehr ändert: über dem See 15.161 °C, über den Feldern 12.737 °C. Der Unterschied von 2.4235 K mal 102.33 m je Kelvin gibt 248.0 m."
+          }
+        }
+      }
+    }
+  }
+}

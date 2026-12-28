@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "granitefountain": {
+      "at": {
+        "ball": "Una bola de granito, de un metro de diámetro y 1,4 toneladas de peso, descansa en un cuenco que encaja exactamente con ella. Alrededor, el agua rebosa por el borde. Ponga la mano en la bola y empuje: empieza a moverse y sigue girando mucho después de retirar la mano.",
+        "page": "Aquí ve el cuenco cortado. Usted empuja la bola, para la bomba y elige el tamaño de la bola y la cantidad de agua."
+      },
+      "view_scene": "La bola en su cuenco cortado, con la película de agua y la presión debajo",
+      "view_chart": "El grosor de la película según lo que impulsa la bomba",
+      "view_trick": "Cómo se apaga el giro en media hora",
+      "scene": {
+        "rpm": "{{n}} rpm",
+        "film": "película",
+        "dry": "sin agua",
+        "mean": "de media"
+      },
+      "chart": {
+        "creeping": "sin la inercia del agua",
+        "inertia": "con inercia (estimación aproximada)",
+        "measured": "medido en una bola de 1 m",
+        "axis_flow": "bomba (L/min)",
+        "axis_film": "película (mm)"
+      },
+      "trick": {
+        "upright": "eje vertical (modelo)",
+        "level": "eje horizontal (modelo)",
+        "measured": "eje horizontal, medido en Patras",
+        "axis_time": "minutos después de soltarla",
+        "axis_share": "giro (%)",
+        "caption": "Lo que queda del giro una vez retirada la mano, para la bola de un metro: tras media hora, en el modelo, el 61 % alrededor del eje vertical y el 7 % alrededor de uno horizontal. En trazos, la bola real de Patras, que se frena mucho más deprisa: se midieron unas 40 vueltas, unos cinco minutos. En puntos, la curva sigue como haría esperar esa ley."
+      },
+      "play": {
+        "title": "Empujar y mirar",
+        "hint": "«Empujar» empuja con su fuerza durante tres segundos, en tiempo real. Después el tiempo corre tan rápido como usted elija, hasta que pasa media hora. «Parar la bomba» deja la bola sobre la piedra.",
+        "push": "Empujar",
+        "pump_off": "Parar la bomba",
+        "pump_on": "Poner la bomba",
+        "axis": "Girar alrededor del eje",
+        "axis_level": "horizontal, como una rueda",
+        "axis_upright": "vertical, como una peonza",
+        "diameter_m": "Diámetro de la bola",
+        "diameter_m_hint": "Una bola el doble de ancha pesa ocho veces más. La marca: 1 m, 1,44 t.",
+        "flow_l_min": "Bomba",
+        "flow_l_min_hint": "Cuánta agua impulsa la bomba hacia el cuenco. La marca: 90 L/min.",
+        "push_n": "Su fuerza",
+        "push_n_hint": "Con qué fuerza empuja su mano, durante tres segundos. La marca: 50 N, más o menos el peso de 5 kg.",
+        "caption": "La bola, dibujada siempre del mismo tamaño, en su cuenco cortado. Sus manchas giran con ella, en la imagen como mucho media vuelta por segundo. En azul, el agua, con la película dibujada demasiado gruesa. Las flechas bajo la bola muestran la presión que la sostiene; la flecha en la bola es su mano.",
+        "chart_caption": "El grosor que alcanza la película según lo que impulsa la bomba. Los puntos son su ajuste. La banda clara aparece solo con un metro de diámetro: ahí se midieron 0,30 ± 0,05 mm; el caudal correspondiente no se indica.",
+        "rpm_unit": "rpm",
+        "pump_stopped": "bomba parada",
+        "tiles": {
+          "mass": "Masa",
+          "buoyancy": "Sostenido por el empuje del agua",
+          "mean": "Presión media",
+          "film": "Película",
+          "estimate": "Película con inercia",
+          "pushed": "Tras un empujón",
+          "hold": "Freno después",
+          "tau": "Baja a algo más de un tercio en"
+        },
+        "speeds": {
+          "1": "Tiempo real",
+          "10": "Diez veces",
+          "60": "1 min por segundo"
+        },
+        "status": {
+          "dry": "Sin agua, piedra sobre piedra. Contra hasta {{friction}} kN de rozamiento, sus {{push}} N no consiguen nada.",
+          "floating": "La bola descansa sobre {{film}} mm de agua, sostenida por {{bar}} bar de media. Dele un empujón.",
+          "flooded": "Con el cálculo simple la bola descansa sobre {{film}} mm de agua; estimando la inercia, solo sobre {{estimate}} mm. Por encima de {{most}} L/min, según esa estimación, más agua ya no la levanta más.",
+          "pushing": "Su mano empuja con {{push}} N: {{rpm}} rpm.",
+          "running": "{{min}} min sin la mano: en el modelo la bola gira todavía a {{rpm}} rpm."
+        }
+      },
+      "model": {
+        "float": "La bola no puede flotar. El granito es 2,75 veces más denso que el agua y solo está sumergido el casquete que queda en el cuenco: el empuje de Arquímedes sostiene el 0,8 % del peso.",
+        "intro": "Una bomba impulsa agua por un agujero en el fondo del cuenco. Tiene que salir hasta el borde entre la bola y el cuenco y, como la rendija es tan estrecha, hace falta presión. Esa presión levanta la bola. Si la bola sube, la rendija se ensancha, el agua escapa mejor, la presión baja y la bola vuelve a descender. Así la película se ajusta sola.",
+        "mean": "La presión que supera a la del aire debe ser, de media, el peso repartido sobre la abertura del cuenco. Cuánta agua fluye no importa para eso.",
+        "mean_numbers": "La bola de un metro pesa 1440 kg, es decir, 14,1 kN. Repartidos sobre los 0,26 m² de la abertura dan 0,55 bar.",
+        "pressure": "Cerca del agujero la presión es máxima, y hacia el borde baja hasta la del aire. El ángulo θ se cuenta desde el punto más bajo. En el propio agujero la fórmula no vale.",
+        "film": "Sumada sobre el cuenco, esta presión sostiene exactamente el peso. Eso fija el grosor de la película.",
+        "film_numbers": "Con 90 L/min son 0,31 mm. En una bola de este tamaño, en Patras, se midieron 0,30 ± 0,05 mm. Para una película el doble de gruesa hace falta ocho veces más agua.",
+        "size": "Una bola de dos metros pesa ocho veces más, 11,5 t. Con la misma bomba su película es solo una quinta parte más fina; la presión media es el doble, 1,09 bar.",
+        "turning": "Al girar, la bola arrastra el agua de la película. Eso la frena, tanto más cuanto más rápido gira (c·ω). Su mano empuja a la distancia R del eje.",
+        "turning_numbers": "Tras tres segundos con 50 N la bola gira a 5,0 rpm y su superficie corre a 26 cm/s. El agua la retiene entonces con 0,22 N.",
+        "stone": "Lo mismo bajo un pie plano lo muestra"
+      },
+      "symbols": {
+        "W": "peso de la bola",
+        "R": "radio de la bola",
+        "rho": "densidad del granito, 2750 kg/m³",
+        "g": "aceleración de la gravedad",
+        "mean": "sobrepresión media bajo la bola",
+        "theta_m": "ángulo del punto más bajo al borde del cuenco, 35°",
+        "p": "sobrepresión del agua en el ángulo θ",
+        "theta": "ángulo desde el punto más bajo",
+        "mu": "viscosidad del agua, 1,00 mPa·s",
+        "Q": "caudal de la bomba",
+        "h": "grosor de la película",
+        "L": "un número puro, 1 en el borde",
+        "I": "momento de inercia de la bola",
+        "omega": "velocidad angular de la bola",
+        "t": "tiempo",
+        "F": "fuerza de su mano",
+        "c": "par de frenado de la película por velocidad angular",
+        "M": "masa de la bola",
+        "k": "un número puro: ↑ para el eje vertical, → para uno horizontal",
+        "K": "abreviatura, un número puro",
+        "A": "fuerza de sustentación de la película por h³, por caudal",
+        "B": "succión de la inercia por h², por caudal al cuadrado",
+        "rho_w": "densidad del agua, 1000 kg/m³",
+        "s0sm": "seno de θ en el borde del agujero (0,05 rad) y en el del cuenco"
+      },
+      "computed": {
+        "source": "La presión y la película proceden del artículo «Physics of the granite sphere fountain» de Snoeijer y van der Weele (2014), igual que la densidad, la viscosidad y el ángulo del borde. Cómo frena la película a una bola lo dan solo como orden de magnitud; aquí el rozamiento en el agua está sumado sobre todo el cuenco.",
+        "drag": "Cuanto más cerca del eje está la superficie mojada, menor es k. Bajo una bola que gira como una peonza queda justo alrededor del eje: ahí el agua frena 5,4 veces menos.",
+        "inertia": "De camino al borde el agua pierde velocidad. Según la ley de Bernoulli la presión es menor donde corre rápido, y eso tira de la bola hacia abajo. Los autores dan para ello un término entre dos discos planos; aquí está sumado sobre la bola.",
+        "inertia_numbers": "Para la bola de un metro con 90 L/min quedan así 0,27 en vez de 0,31 mm, y por encima de 125 L/min la película vuelve a adelgazar. Es una estimación aproximada: depende del radio del agujero, aquí supuesto de 2,5 cm, y muy cerca del agujero da una presión inferior a la del vacío, lo que no puede ser.",
+        "solved": "Todo son fórmulas cerradas, sin pasos de tiempo. Una vez retirada la mano, el giro disminuye exponencialmente.",
+        "left_out": "Se ha omitido: el giro que se lleva el agua al salir; un agujero descentrado, que hace girar una bola por sí sola; una cavidad en el cuenco; la rugosidad, las salpicaduras y el aire. La película mostrada, y usada para el frenado, es la que no tiene inercia. Al parar la bomba la bola queda enseguida sobre la piedra, con un rozamiento de 0,6 veces su peso."
+      },
+      "sweet": {
+        "trick": "Piedra sobre piedra, la bola quedaría sujeta con hasta 8,5 kN. Con la película ya no roza piedra con piedra. Solo se desliza agua sobre agua, y eso frena la bola recién empujada con 0,22 N. En el modelo el giro alrededor de un eje horizontal tarda 11 minutos en bajar a algo más de un tercio; alrededor del vertical, 61.",
+        "measured": "La bola real se frena mucho más deprisa. En Patras, Snoeijer y van der Weele la siguieron alrededor de un eje horizontal durante unas 40 vueltas y hallaron 220 s en vez de los 11 minutos, un tercio. Así que la película sola explica solo una parte del frenado. Los autores señalan que el agua sale con más fuerza por un lado que por el otro; eso falta en el modelo. No dan ninguna medida alrededor del eje vertical."
+      }
+    },
+    "checks": {
+      "cases": {
+        "granitefountain": {
+          "virginia": {
+            "title": "La bola de Virginia: 27 toneladas",
+            "setting": "Una bola de 2,65 m de diámetro.",
+            "reads": "Snoeijer y van der Weele: el Grand Kugel de Richmond, Virginia, mide 2,65 m y pesa unas 27 toneladas.",
+            "why": "Comprueba la masa que muestra la página: 26,8 t. La fuente dice «unas» y da dos cifras; se admite un 2 %."
+          },
+          "weight": {
+            "title": "La presión sostiene el peso",
+            "setting": "La bola de la página: 1 m, 90 L/min.",
+            "reads": "Snoeijer y van der Weele: la presión de la ecuación 26, sumada sobre el cuenco, equilibra el peso.",
+            "why": "Comprueba la presión que la página dibuja bajo la bola: sumada anillo a anillo desde el borde del agujero (0,05 rad) hasta el del cuenco, 13 529 N. Es el peso sin la parte que según la fórmula queda sobre el agujero. Se admite 10⁻⁹."
+          },
+          "film": {
+            "title": "La película: 0,31 mm",
+            "setting": "La bola de la página, 90 L/min.",
+            "reads": "Snoeijer y van der Weele: con 1,5 L/s su ecuación 28 da una película de 0,31 mm; midieron 0,30 ± 0,05 mm.",
+            "why": "Comprueba la película de la página, 0,307 mm, con la cifra de la fuente. Tiene dos cifras; se admite un 2 %."
+          },
+          "thin": {
+            "title": "Menos agua: 0,18 mm",
+            "setting": "La bola de la página, 18 L/min.",
+            "reads": "Snoeijer y van der Weele: con 0,3 L/s la ecuación 28 da una rendija de unos 0,18 mm.",
+            "why": "Comprueba cómo crece la película con el caudal: una quinta parte del agua, 0,179 mm. Se admite un 2 %."
+          },
+          "inertia": {
+            "title": "Con la inercia del agua: 0,2655 mm",
+            "setting": "La bola de la página, 90 L/min.",
+            "reads": "Snoeijer y van der Weele dan, según Armengol y coautores, la presión entre dos discos con un término de inercia que crece como Q² y tira hacia abajo.",
+            "why": "Comprueba la estimación de la página con el mismo equilibrio, sumado anillo a anillo y resuelto por bisección. Se admite 10⁻⁶.",
+            "step": "El término vale para discos. Con r = R·sin θ se traslada a la bola y se suma desde el borde del agujero hasta el del cuenco; lo que sostiene la película según la ecuación 27, menos esta succión, es el peso."
+          },
+          "turning": {
+            "title": "Diez minutos después del empujón: 0,2149 rad/s",
+            "setting": "La bola de la página, empujada con 50 N durante 3 s alrededor de un eje horizontal.",
+            "reads": "Snoeijer y van der Weele: la velocidad crece uniformemente a través de la película, y el par es el rozamiento sumado sobre la superficie mojada. Para la bola dan T ∼ μR⁴ω/h, sin factor.",
+            "why": "Comprueba el giro de la página con la ecuación resuelta a mano en pasos pequeños (Runge-Kutta). Se admite 10⁻⁹.",
+            "step": "El factor de la bola: el rozamiento μ·v/h se suma anillo a anillo sobre el cuenco, con la distancia media al eje horizontal. Se añade el par F·R de la mano mientras empuja."
+          }
+        }
+      },
+      "symbols": {
+        "granitefountain_rho": "densidad del granito, 2750 kg/m³",
+        "granitefountain_R": "radio de la bola",
+        "granitefountain_h": "grosor de la película",
+        "granitefountain_Q": "caudal de la bomba",
+        "granitefountain_mu": "viscosidad del agua, 1,00 mPa·s",
+        "granitefountain_theta_m": "ángulo del punto más bajo al borde del cuenco, 35°",
+        "granitefountain_p": "sobrepresión del agua en el ángulo θ",
+        "granitefountain_W": "peso de la bola",
+        "granitefountain_M": "masa de la bola",
+        "granitefountain_pi": "caída de presión por la inercia del agua",
+        "granitefountain_rho_w": "densidad del agua, 1000 kg/m³",
+        "granitefountain_omega": "velocidad angular de la bola",
+        "granitefountain_t": "tiempo",
+        "granitefountain_F": "fuerza de su mano",
+        "granitefountain_c": "par de frenado de la película por velocidad angular"
+      }
+    }
+  }
+}

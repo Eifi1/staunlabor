@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "roast": {
+      "at": {
+        "thermometer": "Un pezzo di manzo esce dal forno con un termometro al centro. Il forno non c’è più, eppure la lettura continua a salire.",
+        "page": "Qui l’arrosto è una palla e se ne vede l’interno: il colore mostra quanto è caldo in ogni punto. Segua l’anello tratteggiato, il punto più caldo. La pagina spiega il principio, non è una guida alla cottura."
+      },
+      "view_scene": "Un arrosto a forma di palla, tagliato e colorato secondo la temperatura; un anello mostra dove è più caldo",
+      "view_chart": "Grafico: dopo il forno la temperatura della superficie scende subito, quella del centro sale ancora e scende solo più tardi",
+      "view_trick": "Grafico: la temperatura dal centro al bordo in quattro momenti; il punto più caldo si sposta dal bordo al centro",
+      "scene": {
+        "oven": "Nel forno, {{temp}} °C",
+        "table": "Sul tavolo, 20 °C",
+        "middle": "Centro",
+        "hottest": "Punto più caldo",
+        "surface": "Superficie"
+      },
+      "chart": {
+        "middle": "Centro",
+        "surface": "Superficie",
+        "door": "fuori dal forno",
+        "axis": "Minuti da quando l’arrosto è in forno",
+        "caption": "Alla linea tratteggiata l’arrosto esce. Il cerchio mostra quando il centro è più caldo, il punto il momento dell’immagine in alto."
+      },
+      "trick": {
+        "after": "Tempo dopo il forno",
+        "middle": "Centro",
+        "rim": "Bordo",
+        "axis": "Distanza dal centro, fino a {{radius}} cm",
+        "caption": "1,5 kg da un forno a 180 °C. Il punto su ogni curva è il più caldo."
+      },
+      "play": {
+        "title": "Dal forno alla tavola",
+        "hint": "Tolga l’arrosto e guardi dove va l’anello. Poi cambi il forno e il peso: che cosa cambia quanto si scalda il centro, e che cosa solo quanto dura?",
+        "mass_kg": "Peso dell’arrosto",
+        "mass_kg_hint": "Una palla di questo peso. Un pezzo piatto o lungo cuoce prima.",
+        "oven_c": "Temperatura del forno",
+        "oven_c_hint": "Più il forno è caldo, più gli strati esterni sono in vantaggio sul centro.",
+        "pull_c": "Centro all’uscita",
+        "pull_c_hint": "Con questa temperatura al centro l’arrosto esce dal forno.",
+        "take_out": "Toglierlo",
+        "put_in": "Dall’inizio",
+        "ovens": {
+          "gentle": "Forno dolce, 120 °C",
+          "usual": "Forno, 180 °C",
+          "hot": "Forno forte, 240 °C"
+        },
+        "speed": "{{minutes}} min al s",
+        "caption": "L’arrosto tagliato, in scala con il suo peso. L’anello tratteggiato è il punto più caldo. In forno è per lo più la superficie stessa, e allora manca; arrivato al centro, scompare.",
+        "tiles": {
+          "rise": "Il centro guadagna",
+          "climb": "Sale per",
+          "peak": "Centro, massimo",
+          "oven": "Tempo in forno",
+          "mean": "Media all’uscita",
+          "diameter": "Diametro"
+        },
+        "status": {
+          "oven": "{{min}} min in forno: {{middle}} °C al centro, {{surface}} °C in superficie.",
+          "door": "Appena uscito dal forno: {{middle}} °C al centro, fino a {{hottest}} °C più all’esterno.",
+          "climbing": "{{min}} min dopo il forno: {{middle}} °C al centro, {{rise}} °C in più che all’uscita. Sale ancora.",
+          "peak": "{{min}} min dopo il forno il centro è al massimo: {{middle}} °C, {{rise}} °C in più che all’uscita.",
+          "after": "Il centro era al massimo dopo {{climb}} min, con {{peak}} °C. Ora, dopo {{min}} min, è a {{middle}} °C."
+        }
+      },
+      "model": {
+        "intro": "Nella carne il calore va sempre dal più caldo al più freddo, strato dopo strato. Quanto in fretta cambia la temperatura in un punto lo dice l’equazione del calore, qui per una palla:",
+        "heat": "Un punto si scalda finché dall’esterno arriva più calore di quanto ne passa verso l’interno.",
+        "diffusivity": "La carne conduce male il calore e ne richiede molto per scaldarsi. Per questo tutto è lento: la diffusività termica qui è 1,22·10⁻⁷ m²/s.",
+        "surface": "In superficie l’aria cede calore, e l’acqua che evapora ne porta via una parte. Sul tavolo raffreddano entrambe:",
+        "balance": "Il calore che entra dalla superficie: quello che dà l’aria meno quello che prende l’evaporazione. Se è negativo, il calore esce.",
+        "wet": "Un numero è scelto, non misurato: qui la superficie evapora come un panno bagnato al 14 %. Così il modello concorda con un arrosto misurato, 260 g di manzo da un forno a 149 °C: il suo centro è salito di 4,7 °C, nel modello di 4,8 °C. Preso alla lettera, l’arrosto della pagina, 1,5 kg a 180 °C, perderebbe già in forno il 31 % del suo peso per evaporazione; nel modello però la massa resta uguale. Il numero è dunque un valore di aggiustamento e probabilmente sta anche per altre cose che qui mancano.",
+        "measured": "Tutto il resto è poi una previsione. Da un forno a 218 °C un pezzo di manzo simile è salito di 7,3 °C; il modello dice 10,5 °C. Ha dunque ragione che il forno più caldo dà di più, ed esagera di quanto.",
+        "size": "In questo modello il peso cambia soprattutto il tempo. Con 0,75 kg il centro sale per 32 min, di 12,0 °C; con 3 kg per 74 min, di 11,7 °C. Le misure dicono altro: due pezzi di maiale dal forno a 218 °C, 150 g e 1329 g, sono saliti di 6,4 °C e 8,6 °C. Il piccolo era una braciola piatta, non una palla.",
+        "scaling": "La regola pratica: il tempo cresce con il quadrato del raggio. Quattro volte più pesante sarebbe 2,5 volte più lungo; il modello dà 2,3 volte, perché fuori conta anche l’aria della cucina."
+      },
+      "computed": {
+        "shells": "La palla è divisa in 30 gusci di uguale spessore. A ogni passo di tempo ogni guscio riceve ciò che entra da fuori e cede ciò che prosegue verso l’interno:",
+        "step": "La nuova temperatura di un guscio è la vecchia più l’eccedenza divisa per il suo volume. Per il più esterno il flusso viene dalla superficie.",
+        "numbers": "L’arrosto entra in forno a 5 °C. Lì l’aria dà 33,4 W per m² e grado, un valore misurato in un forno ventilato; sul tavolo si assumono 10 W. Con il doppio dei gusci l’aumento cambia di meno di 0,1 °C.",
+        "left_out": "Tralasciati: la forma (un pezzo lungo o piatto è più veloce), osso e grasso, il restringimento, il succo che esce, il calore che le proteine richiedono per coagulare, una crosta che col tempo si asciuga, la teglia e la stagnola."
+      },
+      "sweet": {
+        "answer": "All’uscita solo il centro è a 50 °C. In media l’arrosto è già a 70 °C. Il calore che arriverà ancora al centro è quindi già nella carne.",
+        "hump": "Sul tavolo il bordo si raffredda. Il punto più caldo si trova quindi all’interno, e da lì il calore va da entrambe le parti: fuori e dentro. Intanto si sposta verso il centro. Finché è in viaggio, il centro si scalda. Dopo 48 min è arrivato, il centro è a 61,9 °C, e da ora tutto l’arrosto si raffredda.",
+        "oven": "Un forno forte allontana di più bordo e centro. Da 240 °C il centro sale di 16,3 °C in questo modello, da 120 °C solo di 5,9 °C. In cambio il forno dolce richiede più tempo: 153 min invece di 116 a 180 °C.",
+        "juice": "Se il riposo trattenga anche il succo nella carne è controverso; questa pagina calcola solo il calore.",
+        "egg": "Lo stesso calcolo per una palla più piccola, immersa nell’acqua:"
+      },
+      "symbols": {
+        "T": "temperatura in un punto",
+        "t": "tempo",
+        "r": "distanza dal centro",
+        "alpha": "diffusività termica della carne",
+        "k": "conducibilità termica, 0,47",
+        "rho": "densità, 1056",
+        "c": "calore specifico, 3642",
+        "q": "calore che entra per metro quadrato al secondo",
+        "h": "coefficiente di scambio: 33,4 in forno, 10 sul tavolo",
+        "TL": "temperatura dell’aria",
+        "TO": "temperatura della superficie",
+        "w": "parte bagnata della superficie, 0,14, scelta",
+        "pO": "pressione di vapore dell’acqua alla temperatura della superficie",
+        "pL": "pressione di vapore nell’aria della cucina, 1165",
+        "gamma": "costante psicrometrica, 67,4: quanta pressione di vapore vale un grado",
+        "R": "raggio dell’arrosto",
+        "M": "massa dell’arrosto",
+        "Ti": "temperatura del guscio i",
+        "Tnew": "la stessa, un passo di tempo dopo",
+        "i": "numero del guscio, dal centro, a partire da 0",
+        "Fi": "ciò che passa dal confine interno del guscio i, come numero"
+      }
+    },
+    "checks": {
+      "cases": {
+        "roast": {
+          "diffusivity": {
+            "title": "Quanto conduce male il manzo: 1,33·10⁻⁷ m²/s",
+            "setting": "1,5 kg, forno a 180 °C, fuori a 50 °C.",
+            "reads": "La diffusività termica nello sfondo matematico.",
+            "why": "Verifica la carne del modello, calcolata da acqua, proteine, grassi e carboidrati. La tabella dà 1,33 per un taglio della coscia e 1,23 per uno della spalla; tanto differiscono i tagli."
+          },
+          "ball": {
+            "title": "Una palla tenuta a 80 °C fuori: 27,0 °C al centro",
+            "setting": "Una palla di 1,5 kg a 5 °C, fissa a 80 °C fuori, dopo un decimo del tempo τ₀. La pagina non ha questo forno; il pulsante imposta l’arrosto di 1,5 kg.",
+            "reads": "La temperatura del guscio più interno.",
+            "why": "Verifica la sola conduzione nei 30 gusci, senza aria né evaporazione, con una soluzione esatta. Si trova in appunti sulla cottura delle uova e vale per ogni palla."
+          },
+          "evaporation": {
+            "title": "Quanto vale un grado in pressione di vapore: 67 Pa/K",
+            "setting": "1,5 kg, forno a 180 °C, fuori a 50 °C.",
+            "reads": "La costante psicrometrica nello sfondo matematico.",
+            "why": "Verifica quanto calore prende l’evaporazione. La tabella della FAO dà 0,067 kPa/°C al livello del mare, arrotondato a due cifre."
+          },
+          "cool_oven": {
+            "title": "Manzo da un forno a 149 °C: 4,7 °C in più",
+            "setting": "0,26 kg, forno a 148,9 °C, fuori a 60 °C.",
+            "reads": "Di quanto si scalda il centro dopo l’uscita.",
+            "why": "Non è una prova: la parte bagnata della superficie è scelta in base a questo pezzo misurato. Il caso mostra che la scelta va bene, a due cifre."
+          },
+          "hot_oven": {
+            "setting": "0,286 kg, forno a 218,3 °C, fuori a 60 °C.",
+            "reads": "Di quanto si scalda il centro dopo l’uscita.",
+            "title": "Manzo da un forno a 218 °C: 7,3 °C in più",
+            "why": "La prima vera previsione. Il modello dice 10,5 °C, il 44 % di troppo: la direzione è giusta, la misura solo a grandi linee. Un pezzo vero non è una palla, e la sua crosta si asciuga nel forno caldo."
+          },
+          "loin": {
+            "setting": "1,329 kg, forno a 218,3 °C, fuori a 60 °C.",
+            "reads": "Di quanto si scalda il centro dopo l’uscita.",
+            "title": "1,3 kg di lonza di maiale: 8,6 °C in più",
+            "why": "Verifica un pezzo quasi cinque volte più pesante. Il modello dice 10,3 °C, il 20 % di troppo. Calcola con una palla di manzo; è stato misurato un pezzo di maiale che non è una palla."
+          }
+        }
+      },
+      "symbols": {
+        "roast_alpha": "diffusività termica della carne",
+        "roast_T": "temperatura al centro",
+        "roast_T0": "temperatura iniziale della palla",
+        "roast_T1": "temperatura a cui è tenuta la superficie",
+        "roast_S": "somma della serie",
+        "roast_N": "numero del termine",
+        "roast_t": "tempo",
+        "roast_tau0": "raggio al quadrato diviso per la diffusività termica",
+        "roast_gamma": "costante psicrometrica",
+        "roast_cp": "calore specifico dell’aria, 1013",
+        "roast_P": "pressione dell’aria al livello del mare, 101 325",
+        "roast_eps": "massa molare del vapore acqueo diviso quella dell’aria, 0,622",
+        "roast_lambda": "calore di evaporazione dell’acqua, 2,45·10⁶",
+        "roast_z": "altezza sul mare",
+        "roast_dT": "aumento al centro dopo l’uscita",
+        "roast_Tmax": "temperatura massima misurata al centro",
+        "roast_Tout": "temperatura del centro all’uscita, 60 °C"
+      }
+    }
+  }
+}

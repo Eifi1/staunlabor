@@ -1,0 +1,142 @@
+{
+  "experiments": {
+    "spirograph": {
+      "at": {
+        "wheel": "Egy gyűrű rögzítve fekszik a papíron, belül fogai vannak. Benne egy kisebb fogaskerék gördül, fog a fogban, csúszás nélkül. A kerék egyik lyukában toll van, és közben rajzol.",
+        "watch": "Valahányszor a toll messze kijut, egy szirom csúcsa keletkezik. Egyszer csak a vonal újra eléri a saját elejét. Hány szirom van akkor?"
+      },
+      "view_flower": "Fogazott gyűrű felülről, benne egy fogaskerék tollal és az eddig rajzolt vonal",
+      "view_small": "Egy {{wheel}} fogú kerék kész virága egy {{ring}} fogú gyűrűben: {{petals}} szirom",
+      "view_chart": "A szirmok száma minden kerékre, a legkevesebb fogútól a legtöbb fogúig",
+      "chart": {
+        "caption": "Hány szirmot rajzol az egyes kerék a választott gyűrűben, ha a toll nincs középen. A szomszédok egy fogban különböznek.",
+        "axis": "A kerék fogai",
+        "chosen": "{{wheel}} fog: {{petals}} szirom"
+      },
+      "trick": {
+        "caption": "Először a kezdeti virág. A másodikban a keréknek eggyel kevesebb foga van, a harmadikban a gyűrűnek eggyel több.",
+        "small": "Kerék {{wheel}}, gyűrű {{ring}}: {{petals}}"
+      },
+      "play": {
+        "title": "Gördítsen virágot",
+        "hint": "Válasszon kereket és gyűrűt, és tippelje meg, hány szirom lesz. Aztán változtassa a fogak számát eggyel.",
+        "caption": "A gyűrű áll; a kerék az óramutató járása szerint gördül körbe benne, és közben ellenkező irányba forog. A pont a toll. 24 szirmig a csúcsok számozva vannak, keletkezésük sorrendjében.",
+        "finish": "Befejezés",
+        "pair": "Kerék {{wheel}}, gyűrű {{ring}}",
+        "wheel_teeth": "A kerék fogai",
+        "wheel_teeth_hint": "Több fog nagyobb kereket is jelent, mert minden fog egyforma széles",
+        "ring_teeth": "A gyűrű fogai",
+        "ring_teeth_hint": "A gyűrűt mindig ugyanakkorának rajzoljuk; több fognál a fogak keskenyebbek",
+        "hole_pct": "A lyuk távolsága a kerék közepétől",
+        "hole_pct_hint": "A sugár százalékában; a középpont közelében a szirmok alig látható hullámokká lesznek",
+        "petals": "Szirmok",
+        "rounds": "Körök a gyűrűben",
+        "shared": "Legnagyobb közös osztó",
+        "own_turns": "A kerék fordulatai",
+        "teeth": "Legördült fogak",
+        "step_deg": "Csúcstól csúcsig",
+        "far_pct": "Toll, legkívül",
+        "near_pct": "Toll, legbelül",
+        "status": {
+          "drawing": "Kör: {{round}} / {{rounds}}. Kész szirmok: {{done}} / {{petals}}.",
+          "middle": "A toll pontosan a kerék közepén van, sosem kerül kijjebb vagy beljebb.",
+          "circle": "Egy kör után bezárult, szirom nélkül: a kerék közepén lévő toll kört rajzol.",
+          "line": "Egy kör után bezárult: a kerék fele akkora, mint a gyűrű, és a pereméről csak egyenes vonalat rajzol.",
+          "ellipse": "Egy kör után bezárult: a kerék fele akkora, mint a gyűrű, és a két szirom együtt ellipszist ad.",
+          "closed_one": "A virág bezárult: {{petals}} szirom egyetlen kör után.",
+          "closed": "A virág bezárult: {{petals}} szirom {{rounds}} kör után."
+        }
+      },
+      "sweet": {
+        "answer": "Annyi, ahány foga a gyűrűnek van, osztva a legnagyobb számmal, amely mindkét fogszámban maradék nélkül megvan. A 96 és a 60 is osztható 12 értékkel, nagyobbal nem. Így 96 osztva 12 értékkel, vagyis 8 szirom lesz.",
+        "why": "Egyik csúcstól a következőig a kerék egyszer legördíti mind a 60 fogát. A vonal akkor zárul be, ha közben a gyűrű is éppen kijön: 5 kör alatt 5-ször 96 fog halad el, azaz 480, és ez pontosan 8-szor 60.",
+        "less": "Ha a keréknek 60 helyett 59 foga van, a két fogszámnak már csak az 1 a közös osztója. Most 59 kör kell, és 96 szirom lesz, ahány foga a gyűrűnek van.",
+        "prime": "Ha pedig a gyűrűnek van eggyel több foga, minden virág ilyen sűrű lesz. A 97 prímszám: egyetlen kisebb keréknek sincs vele közös osztója az egyen kívül, és mindegyik 97 szirmot rajzol.",
+        "trick": "A 96 számnak sok osztója van, ezért ez a gyűrű sokféle virágot ad: a 65 kerék közül, amelynek 20 és 84 közötti foga van, csak 21 rajzolja meg mind a 96 szirmot. A lyuk távolsága a középponttól a szirmok alakját változtatja, a számukat nem. Csak pontosan középen nincs egy sem.",
+        "to_epicycles": "A kerék és a toll két kör, az egyik a másikon ül. Elég sok körrel szinte bármilyen vonal tetszőleges pontossággal megközelíthető:",
+        "to_cicadas": "Mikor esik újra egybe két számlálás? Ez az oldal is ezt kérdezi, és ott is szerepet kapnak a prímszámok:",
+        "to_harmonograph": "Két inga hasonló virágokat rajzol, de a vonaluk elhal, ahelyett hogy bezárulna:"
+      },
+      "model": {
+        "petal": "Szirmon itt a toll útját értjük az egyik legkülső ponttól a következőig. Ezalatt a kerék pontosan annyi fogat gördít le, ahány foga van. A csúcsok nem egymás mellé kerülnek: az első virágnál a vonal minden alkalommal több helyet átugrik, míg mind meg nem telik.",
+        "closing": "A vonal akkor zárul be, amikor mindkettő egész szám: a szirmok és a körök. Azokat a legkisebb egész számokat keressük, amelyeknél a bal és a jobb oldalon ugyanannyi fog gördült le.",
+        "count": "Ezeket a legkisebb számokat úgy kapjuk meg, hogy mindkét fogszámot elosztjuk a legnagyobb közös osztójukkal. A gyűrűből így a szirmok, a kerékből a körök száma lesz.",
+        "same": "Két különböző kerék is rajzolhat ugyanannyi szirmot. A 96 fogú gyűrűben a 32 és a 64 fogú kerék egyaránt hármat ad: a kicsi egy kör után, a nagy kettő után.",
+        "curve": "Hol van éppen a toll: az első rész a kerék közepét viszi körbe, a második a tollat a kerék közepe körül, ellenkező irányban. Mivel minden fog egyforma széles, itt a fogszámok állnak a sugarak helyén. Ennek a görbének hipotrochoid a neve.",
+        "history": "Az ilyen vonalakat rajzoló eszközök régebbiek a játéknál: Peter Hubert Desvignes építész már 1827 folyamán hirdette a Speiragraph nevű szerkezetét. Az ismert, műanyag kerekekből álló készletet Denys Fisher mérnök fejlesztette ki, és 1965 óta árulják. A neve, a Spirograph, bejegyzett védjegy."
+      },
+      "computed": {
+        "euclid": "A legnagyobb közös osztót az oldal úgy keresi meg, mint Euklidész: a nagyobb számot elosztjuk a kisebbel, megtartjuk a maradékot, és a kisebb számmal meg a maradékkal folytatjuk. A 96 és a 60 után így 36 jön, majd 24, majd 12. A következő lépésben nincs maradék, tehát 12 az osztó.",
+        "reach": "Eddig jut a toll kifelé és befelé, a gyűrű közepétől mérve. A függőleges vonalak jelentése: előjel nélkül.",
+        "drawn": "Az oldal minden képhez kiszámítja, hol van a kerék és a toll; közelítés csak a vonal, amely sok rövid egyenes darabból áll. A sok körből álló virágokat gyorsabban rajzolja, különben percekig tartana.",
+        "left_out": "Kimarad a fogak közötti játék, a toll vastagsága és a gyűrűből kiugró kerék. Egy igazi keréken csak bizonyos helyeken van lyuk, közvetlenül a peremén egy sem. A gyűrűn kívül is gördülhet; ezt az oldal nem mutatja."
+      },
+      "symbols": {
+        "R": "a gyűrű fogainak száma",
+        "r": "a kerék fogainak száma",
+        "p": "a szirmok száma",
+        "u": "a kerék körei a gyűrűben, míg a vonal bezárul",
+        "d": "a toll távolsága a kerék közepétől, a sugarakkal azonos mértékben",
+        "gcd": "a két szám legnagyobb közös osztója",
+        "a": "a toll legnagyobb távolsága a gyűrű közepétől",
+        "b": "a toll legkisebb távolsága a gyűrű közepétől",
+        "xy": "a toll helye a gyűrű közepétől, a sugarakkal azonos mértékben",
+        "t": "a szög, amennyit a kerék közepe a gyűrűben megtett"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "spirograph_R": "a gyűrű fogainak száma",
+        "spirograph_r": "a kerék fogainak száma",
+        "spirograph_p": "a szirmok száma",
+        "spirograph_u": "a kerék körei a gyűrűben, míg a vonal bezárul",
+        "spirograph_d": "a toll távolsága a kerék közepétől, a sugarakkal azonos mértékben",
+        "spirograph_gcd": "a két szám legnagyobb közös osztója",
+        "spirograph_a": "a toll legnagyobb távolsága a gyűrű közepétől",
+        "spirograph_n": "a kerék fordulatai a papírról nézve",
+        "spirograph_e": "excentricitás: körnél nulla, vonalnál egy"
+      },
+      "cases": {
+        "spirograph": {
+          "eight": {
+            "title": "60-as kerék a 96-os gyűrűben: 8 szirom",
+            "setting": "96 fogú gyűrű, 60 fogú kerék, a lyuk 70 %-nál.",
+            "reads": "Egy valódi gyűrűkhöz és kerekekhez készült táblázat erre a párra 8-at ad.",
+            "why": "Az oldal kérdésére adott választ ellenőrzi a kezdeti virágon."
+          },
+          "dense": {
+            "title": "52-es kerék a 105-ös gyűrűben: 105 szirom",
+            "setting": "105 fogú gyűrű, 52 fogú kerék, a lyuk 70 %-nál.",
+            "reads": "Ugyanez a táblázat 105-öt ad. A gyűrűnek és a keréknek csak az egy a közös osztója.",
+            "why": "A legsűrűbb virágot ellenőrzi, amelyet egy gyűrű adhat: minden fogára egy szirom."
+          },
+          "twice": {
+            "title": "Három és félszer akkora: 2 kör",
+            "setting": "105 fogú gyűrű, 30 fogú kerék, a lyuk 70 %-nál. A köröket hasonlítjuk össze.",
+            "reads": "Ha a gyűrű a kerék hét feleszerese, a vonal Katie Steckles szerint két teljes kör után zárul be, 7 karéjjal.",
+            "why": "A köröket ellenőrzi, nem csak a szirmokat: az első kör után a vonal még nyitott."
+          },
+          "own_turns": {
+            "title": "Ennyiszer fordul meg maga a kerék: 3",
+            "setting": "96 fogú gyűrű, 60 fogú kerék, a lyuk 70 %-nál. A kerék fordulatait hasonlítjuk össze.",
+            "reads": "A papírról nézve a kerék annyiszor fordul meg, amennyi a szirmok és a körök számának különbsége.",
+            "why": "A gördülést ellenőrzi: ha a kerék csúszna vagy rossz irányba forogna, más szám jönne ki."
+          },
+          "ellipse": {
+            "title": "Fele akkora kerék: ellipszis",
+            "setting": "96 fogú gyűrű, 48 fogú kerék, a lyuk 25 %-nál.",
+            "reads": "Ha a kerék fele akkora, mint a gyűrű, a virágból ellipszis lesz. Az excentricitása csak attól függ, hol van a lyuk.",
+            "why": "A toll legnagyobb és legkisebb távolságát együtt ellenőrzi; az oldal ebből a kettőből számolja az excentricitást."
+          },
+          "farthest": {
+            "title": "Ilyen messze vannak a csúcsok: 81,25 %",
+            "setting": "96 fogú gyűrű, 60 fogú kerék, a lyuk 70 %-nál. A gyűrű sugarához viszonyítjuk.",
+            "reads": "A hipotrochoid egyenletei minden pillanatra megmondják, hol van a toll.",
+            "why": "A megrajzolt virág méretét ellenőrzi, nem csak a szirmai számát.",
+            "step": "Kezdetben, t = 0-nál mindkét koszinusz egy. Ekkor a két szakasz egymás után fekszik, 36 és 42 fog hosszan, együtt 78 a 96-ból."
+          }
+        }
+      }
+    }
+  }
+}

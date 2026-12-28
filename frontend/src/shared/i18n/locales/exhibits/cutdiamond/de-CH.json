@@ -1,0 +1,144 @@
+{
+  "experiments": {
+    "cutdiamond": {
+      "at": {
+        "stone": "Ein Brillant, von der Seite gesehen und in der Mitte durchgeschnitten: oben eine flache Tafel, daneben zwei schräge Flächen, unten zwei steilere, die in einer Spitze zusammenlaufen. Von oben scheint eine ferne Lampe darauf.",
+        "page": "Ändern Sie den Winkel der unteren Flächen und sehen Sie, wohin das Licht geht. Schwenken Sie die Lampe. Tauschen Sie dann den Diamanten gegen Glas."
+      },
+      "view_stone": "Ein geschliffener Stein im Schnitt; Lichtstrahlen fallen von oben hinein, werden an den Flächen zurückgeworfen und treten farbig aus",
+      "view_curve": "Diagramm: der Anteil des Lichts, der oben herauskommt, über dem Winkel der unteren Flächen; für den Diamanten ist er zwischen 33 und 43 Grad hoch und fällt danach steil ab",
+      "curve": {
+        "up": "Oben heraus, in % des Lichts",
+        "axis": "Winkel der unteren Flächen in Grad",
+        "tolkowsky": "Tolkowsky"
+      },
+      "stones": {
+        "diamond": "Diamant",
+        "zirconia": "Zirkonia",
+        "glass": "Kronglas"
+      },
+      "play": {
+        "title": "Den Stein schleifen",
+        "hint": "Machen Sie die unteren Flächen zuerst flach, dann steil. Suchen Sie den Bereich, in dem am wenigsten Licht unten entwischt.",
+        "pavilion": "Winkel der unteren Flächen",
+        "pavilion_hint": "Gemessen gegen die Waagrechte. Marke bei 40.75°: So wählte ihn Marcel Tolkowsky 1919.",
+        "lamp": "Lampe neben der Senkrechten",
+        "lamp_hint": "0° ist genau von oben. Ein Minus heisst: Die Lampe steht links.",
+        "stone": "Der Stein ist aus",
+        "caption": "Grau ist das weisse Licht, dick gezeichnet der markierte Strahl. Die Zahlen sagen, wie schräg er die ersten beiden Male auf eine Fläche trifft; 0° wäre senkrecht darauf. Draussen stehen drei Linien für Rot, Gelb und Violett: je blasser, desto weniger Licht. Gezeichnet sind 13 der gerechneten Strahlen.",
+        "curve_caption": "Hier zählen alle Lampen bis 20° neben der Senkrechten zusammen, wo immer Ihre Lampe steht. Der Punkt ist Ihr Winkel. Die Zacken kommen daher, dass der Schnitt nur fünf Flächen hat.",
+        "tiles": {
+          "critical": "Ganz zurückgeworfen ab",
+          "first": "Erster Treffer",
+          "second": "Zweiter Treffer",
+          "out": "Austritt des Strahls",
+          "spread": "Rot und Violett liegen auseinander",
+          "height": "Höhe des Steins, von der Breite"
+        },
+        "status": {
+          "front": "Oben kommen {{front}} % des Lichts heraus, unten gehen {{bottom}} % verloren, {{gloss}} % spiegelt die Oberfläche gleich zurück. Am meisten auf einmal verliert der markierte Strahl oben: {{share}} % bei Treffer {{hit}}.",
+          "bottom": "Oben kommen {{front}} % des Lichts heraus, unten gehen {{bottom}} % verloren, {{gloss}} % spiegelt die Oberfläche gleich zurück. Am meisten auf einmal verliert der markierte Strahl unten: {{share}} % bei Treffer {{hit}}."
+        }
+      },
+      "model": {
+        "limit": "Geht Licht aus dem Stein in die Luft, knickt es von der Senkrechten der Fläche weg. Trifft es zu schräg auf, bleibt kein Winkel mehr übrig, in dem es hinauskönnte. Dann wird alles zurückgeworfen. Dasselbe hält Licht in einem Wasserstrahl:",
+        "critical": "Ab diesem Winkel zur Senkrechten der Fläche bleibt alles Licht drin. Je stärker ein Stoff das Licht bricht, desto kleiner ist er: 24.4° im Diamanten, 27.7° im Zirkonia, 41.1° im Kronglas.",
+        "twice": "Nehmen wir Licht genau von oben. Es geht gerade durch die Tafel und trifft auf eine der unteren Flächen, dann meist auf die gegenüberliegende:",
+        "angles": "Bei 40.75° sind das 40.75° und 57.75°, beide weit über 24.4°: Der Diamant lässt nichts hinaus. Über 51.9° fällt der zweite Winkel unter 24.4°, und das Licht entwischt dort.",
+        "back": "Nach zwei Treffern läuft das Licht wieder nach oben. Kommt es durch die Tafel, knickt es beim Austritt:",
+        "leaves": "Das gilt zwischen 38.9° und 45°; bei etwas flacheren unteren Flächen wirft auch die Tafel das Licht zurück. Bei 40.75° kommt es mit 17° an und tritt mit 45° aus. Diesen Austritt suchte Tolkowsky: Er hielt ihn für den besten Ausgleich zwischen viel Licht und viel Farbe.",
+        "fire": "Diamant bricht violettes Licht stärker als rotes. Darum verlassen die Farben den Stein in leicht verschiedenen Richtungen. Das ist das «Feuer». Bei Licht genau von oben und 40.75° liegen Rot und Violett am markierten Strahl 1.05° auseinander, im Zirkonia sogar 1.30°. Wie Glas Farben trennt:"
+      },
+      "computed": {
+        "section": "Gerechnet wird der Schnitt, den Tolkowsky 1919 zeichnete: die Tafel 53 % so breit wie der Stein, die oberen schrägen Flächen um 34.5° geneigt, ohne Rand und mit scharfer Spitze.",
+        "follow": "Auf jede beleuchtete obere Fläche fallen 40 parallele Strahlen. Jeder wird von Fläche zu Fläche verfolgt, bis höchstens ein Zehntausendstel übrig ist, längstens über 60 Treffer. Wie viel an einer Fläche zurückgeht, hängt davon ab, wie das Licht schwingt:",
+        "fresnel": "Das sind die zurückgeworfenen Anteile für Licht, das quer zur Zeichenebene schwingt, und für solches, das in ihr schwingt. Der Rest tritt aus. Auf dem Weg hinein gilt dasselbe mit 1/n statt n: Senkrecht auf die Tafel wirft Diamant 17 % gleich zurück, Kronglas 4 %.",
+        "colours": "Jeder gezeichnete Strahl wird für drei Farben gerechnet: Rot bei 686.7 nm, Gelb bei 589.3 nm und Violett bei 430.8 nm.",
+        "cauchy": "B ist so gewählt, dass Rot und Violett sich um den bekannten Wert unterscheiden: 0.044 im Diamanten, 0.060 im Zirkonia, 0.019 im Kronglas.",
+        "curve": "Für die Kurve stehen elf gleich helle Lampen von 20° links bis 20° rechts, alle 4° eine. Diese Auswahl ist angenommen.",
+        "left_out": "Ein echter Brillant hat 57 oder 58 Flächen, und das Licht verlässt die Schnittebene. Nicht gerechnet sind auch der Rand des Steins, Licht von der Seite oder von unten, Licht, das der Stein verschluckt, Schmutz und Fett auf den unteren Flächen und der Kopf des Betrachters, der Licht abhält."
+      },
+      "sweet": {
+        "answer": "Was bringt den Diamanten zum Funkeln? Licht, das oben hineingeht, wird unten zurückgeworfen und kommt oben wieder heraus, in seine Farben zerlegt. Das gelingt, weil Diamant das Licht schon ab 24.4° ganz zurückwirft und weil die unteren Flächen passend geneigt sind. Bewegt sich der Stein oder die Lampe, nimmt das Licht andere Wege, und die Blitze springen.",
+        "window": "Für die Lampen nahe der Senkrechten kommen in diesem Modell bei 40.75° im Mittel 71 % oben heraus. Bei 30° sind es 50 %, bei 50° noch 43 %, bei 55° nur 22 %. Zu flach, nämlich 30°: Licht, das 15° schräg einfällt, trifft die erste Fläche mit 23.9° und tritt grösstenteils aus. Zu steil, nämlich 52°: Licht von oben übersteht die erste Fläche, trifft die zweite aber mit 24.0°.",
+        "glass": "Glas hält das Licht erst ab 41.1° fest. Im selben Schliff kommen im Mittel nur 45 % oben heraus. Genau von oben beleuchtet hält es noch mit: 67 % gegen 75 % beim Diamanten. Steht die Lampe 20° schräg, sind es 25 % gegen 64 %.",
+        "real": "In Wirklichkeit ist die Grenze weniger scharf. Kommt gleich viel Licht aus allen Richtungen von oben, sind es im Modell bei 40.75° 45 % und bei 50° 34 %. Und den einen besten Winkel gibt es nicht: Etwas zu steile untere Flächen lassen sich manchmal durch flachere obere ausgleichen.",
+        "link_hard": "Warum derselbe Kohlenstoff einmal hart und klar ist und einmal weich und grau:"
+      },
+      "symbols": {
+        "critical": "Winkel, ab dem alles zurückgeworfen wird",
+        "n": "Brechzahl des Steins",
+        "first": "Winkel beim ersten Treffer, zur Senkrechten der Fläche",
+        "second": "Winkel beim zweiten Treffer, zur Senkrechten der Fläche",
+        "alpha": "Winkel der unteren Flächen",
+        "out": "Winkel draussen, zur Senkrechten der Fläche",
+        "Rs": "zurückgeworfener Anteil, Schwingung quer zur Zeichenebene",
+        "Rp": "zurückgeworfener Anteil, Schwingung in der Zeichenebene",
+        "theta": "Winkel im Stein, zur Senkrechten der Fläche",
+        "nl": "Brechzahl bei der Wellenlänge λ",
+        "nD": "Brechzahl für gelbes Licht",
+        "B": "wie stark die Brechzahl von der Farbe abhängt",
+        "lambda": "Wellenlänge des Lichts",
+        "lambdaD": "Wellenlänge des gelben Lichts, 589.3"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cutdiamond": {
+          "critical": {
+            "title": "Ganz zurückgeworfen ab 24° 26′",
+            "setting": "Diamant, 40.75°, Lampe genau von oben.",
+            "reads": "Den Winkel, ab dem alles zurückgeworfen wird.",
+            "why": "Prüft die Brechzahl und den Grenzwinkel. Tolkowsky rundete auf die Bogenminute."
+          },
+          "height": {
+            "title": "Höhe des Steins: 59.3 % der Breite",
+            "setting": "Diamant, 40.75°, Lampe genau von oben.",
+            "reads": "Die Höhe des Steins.",
+            "why": "Prüft die Form des Schnitts. Tolkowskys Wert ist die Summe zweier gerundeter Teile."
+          },
+          "second": {
+            "title": "Der zweite Treffer: 57.75°",
+            "setting": "Diamant, 40.75°, Lampe genau von oben.",
+            "reads": "Den Winkel beim zweiten Treffer.",
+            "why": "Prüft das Zurückwerfen an der ersten Fläche. Tolkowsky misst den Winkel zur Fläche, 32.25°, die Seite den Rest zum rechten Winkel."
+          },
+          "leaving": {
+            "title": "Austritt mit 45°",
+            "setting": "Diamant, 40.75°, Lampe genau von oben.",
+            "reads": "Den Austritt des Strahls.",
+            "why": "Prüft den ganzen Weg bis hinaus. Tolkowsky rundete den Winkel im Stein auf 17°."
+          },
+          "leak": {
+            "title": "Hier beginnt das Leck: Lampe bei 42.75°",
+            "setting": "Diamant, 40.75°, Lampe 42.75° rechts.",
+            "reads": "Den Winkel beim ersten Treffer; er ist gleich dem, ab dem alles zurückgeworfen wird.",
+            "why": "Prüft die Brechung beim Eintritt. Steht die Lampe noch schräger, entwischt Licht schon an der ersten Fläche."
+          },
+          "spread": {
+            "title": "Rot und Violett: 1.05° auseinander",
+            "setting": "Diamant, 40.75°, Lampe genau von oben.",
+            "reads": "Wie weit Rot und Violett auseinanderliegen.",
+            "why": "Prüft die Farben von der Brechzahl bis zum Austritt.",
+            "step": "Beide Farben kommen mit 17° an der Tafel an. Violett mit der Brechzahl 2.451 tritt mit 45.8° aus, Rot mit 2.407 mit 44.7°. Ungerundet liegen 1.05° dazwischen."
+          }
+        }
+      },
+      "symbols": {
+        "cutdiamond_critical": "Winkel, ab dem alles zurückgeworfen wird",
+        "cutdiamond_n": "Brechzahl des Steins",
+        "cutdiamond_alpha": "Winkel der unteren Flächen",
+        "cutdiamond_out": "Winkel draussen, zur Senkrechten der Fläche",
+        "cutdiamond_first": "Winkel beim ersten Treffer, zur Senkrechten der Fläche",
+        "cutdiamond_second": "Winkel beim zweiten Treffer, zur Senkrechten der Fläche",
+        "cutdiamond_h": "Höhe des Steins, Anteil seiner Breite",
+        "cutdiamond_t": "Breite der Tafel, Anteil der Steinbreite, 0.53",
+        "cutdiamond_beta": "Winkel der oberen schrägen Flächen, 34.5",
+        "cutdiamond_phi": "Winkel der Lampe zur Senkrechten",
+        "cutdiamond_delta": "Winkel zwischen Rot und Violett",
+        "cutdiamond_nv": "Brechzahl für Violett, 2.451",
+        "cutdiamond_nr": "Brechzahl für Rot, 2.407"
+      }
+    }
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "revolvingdoor": {
+      "at": {
+        "doors": "Dos puertas llevan a la misma casa caliente: a la izquierda una puerta batiente, vista de lado; a la derecha una giratoria, vista desde arriba. Por cada una entra una persona.",
+        "page": "Las barras de abajo cuentan cuánto aire frío entra mientras tanto. La misma cantidad de aire caliente sale de la casa, y el frío hay que calentarlo. Mueva los reguladores: lo que más cambia es la ventana abierta en lo alto de la escalera."
+      },
+      "view_doors": "A la izquierda, una casa en sección con una puerta batiente y el aire que pasa por su hueco; a la derecha, una puerta giratoria desde arriba con cuatro compartimentos; debajo de cada una, una barra con el aire frío que ha entrado",
+      "view_chart": "Gráfico: potencia de calefacción para el aire de ambas puertas; cuanto más frío hace fuera, mayor es",
+      "view_measured": "Gráfico: aire que pasa por una puerta giratoria según la diferencia de temperatura; lo calculado como línea, lo medido como puntos",
+      "play": {
+        "title": "Dos puertas, una persona",
+        "hint": "Compare las dos barras. Cierre después la ventana de la escalera (0 m) y deje la puerta batiente abierta más tiempo.",
+        "shaft_m": "Ventana abierta en la escalera, altura",
+        "shaft_hint": "0 m: arriba todo está cerrado. Si no, hay allí una abertura de 0,5 m², a partir de 3 m de altura.",
+        "outside_c": "Temperatura exterior",
+        "people_min": "Personas por minuto",
+        "hold_s": "Puerta batiente abierta del todo",
+        "hold_hint": "Por cada persona. A esto se suman 3,7 s para abrirse y 3,7 s para cerrarse.",
+        "rpm": "Velocidad de la puerta giratoria",
+        "rpm_hint": "Vueltas por minuto. Cada persona necesita media vuelta.",
+        "caption": "Flechas azules: entra aire frío; naranjas: sale aire caliente; cuanto más largas, más rápido. Por encima de la línea discontinua sale, por debajo entra. A la derecha, el color de cada compartimento muestra lo caliente que está su aire; el punto es la persona. Las cifras: el aire frío que ha entrado hasta ahora.",
+        "chart_caption": "Potencia de calefacción en kW para calentar a 20 °C el aire que ha entrado, con las personas, las puertas y la ventana ajustadas arriba.",
+        "status": {
+          "saves": "Personas por minuto: {{people}}. El aire que pasa por la puerta batiente cuesta {{swing}} kW de calefacción; por la giratoria, {{revolving}} kW. La puerta giratoria ahorra {{difference}} kW.",
+          "alike": "Personas por minuto: {{people}}. El aire que pasa por la puerta batiente cuesta {{swing}} kW de calefacción; por la giratoria, {{revolving}} kW. Aquí las dos son más o menos igual de buenas.",
+          "costs": "Personas por minuto: {{people}}. El aire que pasa por la puerta batiente cuesta {{swing}} kW de calefacción; por la giratoria, {{revolving}} kW. Aquí la giratoria necesita {{difference}} kW más.",
+          "queue": "No pasan todas: cada minuto quieren entrar {{people}} personas, pero a esta velocidad la puerta giratoria admite como mucho {{capacity}}, una en cada compartimento. Las demás esperan."
+        },
+        "tiles": {
+          "swing_m3": "Aire frío por persona, batiente",
+          "revolving_m3": "Aire frío por persona sola, giratoria",
+          "swing_kw": "Calefacción, batiente",
+          "revolving_kw": "Calefacción, giratoria",
+          "swing_min": "Todas las personas, batiente",
+          "revolving_min": "Todas las personas, giratoria",
+          "open": "Aire frío por la batiente abierta del todo",
+          "neutral": "Donde cambia el sentido: altura sobre el suelo",
+          "share": "Parte del aire de los compartimentos que traslada la giratoria",
+          "capacity": "Lo máximo que admite la giratoria"
+        }
+      },
+      "scene": {
+        "swing": "Puerta batiente",
+        "revolving": "Puerta giratoria",
+        "outside": "fuera",
+        "inside": "dentro"
+      },
+      "chart": {
+        "swing": "por la puerta batiente",
+        "revolving": "por la puerta giratoria",
+        "axis_x": "temperatura exterior en °C"
+      },
+      "measured": {
+        "model": "calculado, nuestro modelo",
+        "points": "medido, Schutrum 1961",
+        "axis_x": "diferencia de temperatura en grados",
+        "caption": "Aire en litros por segundo que traslada una puerta giratoria de 2,1 m de diámetro a 5 vueltas por minuto. Los puntos se leyeron en un gráfico."
+      },
+      "model": {
+        "intro": "El aire caliente es más ligero que el frío. Con una puerta abierta, el aire frío y pesado entra por abajo y el caliente sale por arriba. En una casa estanca tiene que salir tanto como entra; entonces el sentido cambia a media altura de la puerta.",
+        "open": "Esta es la cantidad de aire frío que entra por una puerta abierta. Con 0 °C fuera y 20 °C dentro son 0,42 m³ por segundo, es decir, 25 m³ en un minuto: una habitación de 10 m² y 2,5 m de altura.",
+        "stairwell": "Si además hay una ventana abierta en lo alto de la escalera, la casa se convierte en una chimenea: el aire caliente escapa por arriba y por la puerta entra casi solo aire frío. Con la ventana a 20 m de altura, entra por toda la puerta, 1,48 m³ por segundo, tres veces y media más que en la casa estanca.",
+        "drum": "La puerta giratoria nunca une directamente dentro y fuera: siempre hay una hoja en medio, y la chimenea no tira. Pero cada uno de sus cuatro compartimentos traslada aire, como un cubo traslada agua. Fuera, el aire caliente sale del compartimento y entra frío; dentro, al revés.",
+        "half_turn": "Esta es la cantidad de aire frío que entra con media vuelta, la de una sola persona. En toda la puerta caben 6,9 m³. A 5 vueltas por minuto y 0 °C traslada en el modelo el 59 % de su aire: 2,0 m³ por media vuelta.",
+        "speed": "Si gira despacio, los compartimentos tienen tiempo de llenarse: a 2 vueltas por minuto entran 3,2 m³ por persona. A 10 son solo 1,1 m³, porque el aire apenas da abasto.",
+        "link_draft": "Por qué tira una casa alta lo muestra"
+      },
+      "computed": {
+        "level": "A cada altura, la diferencia de peso empuja el aire con distinta fuerza. A cierta altura sobre el suelo, el nivel neutro, está quieto. Por debajo entra y por encima sale.",
+        "speed": "Esta es la velocidad del aire a la altura y. Se busca el nivel neutro hasta que por la puerta y la ventana juntas sale tanto como entra. Con la ventana a 20 m está a 2,4 m del suelo, es decir, por encima de la puerta.",
+        "passage": "La hoja de la puerta batiente se abre en 3,7 s, queda abierta y se cierra en otros 3,7 s. En cada momento se calcula el aire que pasa por el hueco y se suma. Si llega mucha gente, la puerta queda abierta; nunca entra más que por una puerta abierta.",
+        "bay": "Esta parte del aire del compartimento se renueva en cada lado. Al principio el aire fluye como por una puerta abierta del tamaño de la boca del compartimento; después, cada vez más despacio cuanto más se ha renovado. Este planteamiento es nuestro.",
+        "heat": "La potencia de calefacción para calentar a 20 °C el aire que entra. Con 0 °C, 5 personas por minuto y la ventana a 20 m de altura son 26,8 kW para la puerta batiente y 4,4 kW para la giratoria; con −10 °C, ya 51,5 y 7,9 kW.",
+        "measured": "Schutrum y otros midieron en 1961 una puerta giratoria de este tamaño, con un viento ligero fuera (0,9 m/s) y aire en movimiento dentro (0,18 m/s); el modelo omite ambas cosas. Con más de 5 grados de diferencia, da entre un 5 % de menos y un 26 % de más. Con la misma temperatura a ambos lados, la puerta real seguía trasladando 70 L/s; en el modelo, nada: las hojas y el viento remueven el aire también sin diferencia de temperatura. Un trabajo de 2009 con una maqueta a escala 1:10 llegó a otra conclusión: lo que traslada el giro no depende en absoluto de la diferencia de temperatura.",
+        "ours": "Se supone: 20 °C en toda la casa, una hoja de 0,9 m por 2 m, una abertura de 0,5 m² arriba, una puerta giratoria que solo gira cuando viene alguien, y que las personas solo comparten media vuelta cuando la puerta ya gira sin parar.",
+        "left_out": "No se calcula: el viento; el aire que arrastran la hoja y la persona (según Kiel y Wilson, la hoja deja de contar a partir de 3 a 5 grados de diferencia); que los compartimentos siguen renovándose mientras la giratoria está parada; que la sala se enfría. Tampoco las puertas cerradas son del todo estancas: en una puerta giratoria moderna se midieron de 20 a 23 L/s, con una presión de 75 Pa."
+      },
+      "sweet": {
+        "trick": "Una puerta giratoria está siempre abierta y siempre cerrada. En el modelo ayuda sobre todo donde la casa tira como una chimenea, porque interrumpe ese tiro. Con una ventana abierta a 20 m de altura en la escalera, en el modelo una persona deja entrar 12,4 m³ de aire frío por la puerta batiente y 2,0 m³ por la giratoria, la sexta parte.",
+        "tight": "Si la casa es por lo demás estanca, la ventaja se reduce: 2,8 m³ frente a 2,0 m³. Y una puerta batiente que se cierra enseguida es en el modelo tan buena como la giratoria. Lo malo es que se quede abierta.",
+        "crowd": "A la puerta giratoria le conviene la afluencia: con los cuatro compartimentos ocupados a 5 vueltas por minuto, 20 personas por minuto, en el modelo solo corresponde a cada una 1,0 m³ de aire frío.",
+        "mit": "El MIT hacía publicidad de sus puertas giratorias con carteles: por las puertas batientes, decían, se intercambia ocho veces más aire. Según este modelo no hay una cifra fija así. Depende de lo alta y lo estanca que sea la casa, de cuánto tiempo quede abierta la puerta y de cuánta gente venga.",
+        "history": "Ya los inventores pensaban en la corriente de aire. H. Bockhacker, de Berlín, obtuvo en 1881 una patente para una «puerta sin corriente de aire»; Theophilus Van Kannel, de Filadelfia, otra en 1888 para una «estructura de puerta contra tormentas» de tres hojas.",
+        "link_bridge": "Por dónde más pierde calor una casa lo muestra"
+      },
+      "symbols": {
+        "Q": "Aire frío que entra por segundo",
+        "C": "Descuento por el rozamiento y el estrechamiento de la corriente, 0,6",
+        "W": "Anchura de la puerta, 0,9 m",
+        "H": "Altura de la puerta, 2 m",
+        "gp": "Gravedad, reducida a la diferencia de peso",
+        "g": "Aceleración de la gravedad, 9,81",
+        "dT": "Diferencia de temperatura entre dentro y fuera",
+        "T": "Temperatura media de dentro y fuera, absoluta",
+        "V": "Aire frío que entra con media vuelta",
+        "VD": "Aire en toda la puerta giratoria",
+        "eps": "Parte del aire del compartimento que se renueva en un lado",
+        "v": "Velocidad del aire a la altura y",
+        "z": "Altura del nivel neutro sobre el suelo",
+        "y": "Altura sobre el suelo",
+        "QK": "Aire que pasa al principio por la boca del compartimento cada segundo",
+        "t": "Tiempo que el compartimento está abierto a un lado",
+        "VK": "Aire en un compartimento, un cuarto de la puerta giratoria",
+        "P": "Potencia de calefacción",
+        "rho": "Densidad del aire exterior",
+        "cp": "Calor que necesita un kilogramo de aire por grado, 1003,5",
+        "Vdot": "Aire frío que entra de media por segundo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "revolvingdoor": {
+          "open": {
+            "title": "Puerta abierta: 0,42 m³ por segundo",
+            "setting": "Casa estanca, 0 °C fuera, puerta batiente abierta del todo.",
+            "reads": "El aire frío que entra por segundo por la puerta batiente abierta del todo.",
+            "why": "Comprueba si el cálculo con el nivel neutro da, en una casa estanca, lo mismo que la fórmula para puertas abiertas de la literatura."
+          },
+          "passage": {
+            "title": "Abrir y cerrar una vez: 2,2 m³",
+            "setting": "Casa estanca, 0 °C fuera, la puerta queda abierta del todo 0,5 s.",
+            "reads": "El aire frío por persona a través de la puerta batiente.",
+            "why": "Comprueba la suma de abrirse, estar abierta y cerrarse con la fórmula de Kiel y Wilson, que midieron para ello en una casa."
+          },
+          "stairwell": {
+            "title": "Una ventana a 20 m de altura: 1,48 m³ por segundo",
+            "setting": "0 °C fuera, ventana de la escalera a 20 m, puerta batiente abierta del todo.",
+            "reads": "El aire frío que entra por segundo por la puerta batiente abierta del todo.",
+            "why": "Comprueba la búsqueda del nivel neutro con un segundo método. Este valor no se ha medido.",
+            "step": "La puerta se divide en 20 000 franjas horizontales, cada una con su propia velocidad. Con z = 2,42 m entra por todas juntas tanto como escapa arriba por 0,5 m²."
+          },
+          "measured": {
+            "title": "Schutrum 1961: 306 L/s con 22 grados de diferencia",
+            "setting": "−2,2 °C fuera, 5 vueltas por minuto y 20 personas por minuto, para que la puerta giratoria gire sin parar.",
+            "reads": "El aire frío de todas las personas juntas por la puerta giratoria en un minuto.",
+            "why": "Comprueba nuestro propio modelo de los compartimentos con una puerta giratoria real de este tamaño. Aquí da un 15 % de más; se admite un 20 %. El valor medido se leyó en un gráfico."
+          },
+          "capacity": {
+            "title": "1200 personas por hora",
+            "setting": "5 vueltas por minuto, cuatro compartimentos, 20 personas por minuto.",
+            "reads": "Cuántas personas admite como mucho la puerta giratoria por minuto.",
+            "why": "Comprueba a partir de cuándo la puerta giratoria ya no admite a todas: una persona por compartimento, como en un trabajo de la Universidad Técnica Chalmers."
+          },
+          "heat": {
+            "title": "Calefacción para la puerta batiente: 6,1 kW",
+            "setting": "Casa estanca, 0 °C fuera, 5 personas por minuto, la puerta queda abierta del todo 2 s cada vez.",
+            "reads": "La potencia de calefacción para el aire que entra por la puerta batiente.",
+            "why": "Comprueba el paso de metros cúbicos a kilovatios: peso del aire por calor por kilogramo y grado por la diferencia.",
+            "step": "5 · 2,844 m³ en 60 s son 0,2370 m³/s. El aire pesa 101 325 / (287,05 · 273,15) = 1,2923 kg/m³. Por 1003,5 y por 20 da 6147 W."
+          }
+        }
+      },
+      "symbols": {
+        "revolvingdoor_q": "Aire frío que entra por la puerta abierta por segundo",
+        "revolvingdoor_Cd": "Descuento por el rozamiento y el estrechamiento de la corriente, 0,6",
+        "revolvingdoor_A": "Superficie de la puerta",
+        "revolvingdoor_gp": "Gravedad, reducida a la diferencia de peso, 0,693",
+        "revolvingdoor_H": "Altura de la puerta, 2 m",
+        "revolvingdoor_V": "Aire frío por persona",
+        "revolvingdoor_th": "Tiempo que la puerta está abierta del todo",
+        "revolvingdoor_to": "Tiempo de apertura",
+        "revolvingdoor_tc": "Tiempo de cierre",
+        "revolvingdoor_W": "Anchura de la puerta, 0,9 m",
+        "revolvingdoor_v": "Velocidad a la altura y, negativa hacia fuera",
+        "revolvingdoor_At": "Abertura en lo alto de la escalera, 0,5 m²",
+        "revolvingdoor_Z": "Altura de esta abertura",
+        "revolvingdoor_z": "Altura del nivel neutro",
+        "revolvingdoor_Vdot": "Aire que la puerta giratoria traslada por minuto",
+        "revolvingdoor_dT": "Diferencia de temperatura entre dentro y fuera",
+        "revolvingdoor_N": "Personas por minuto",
+        "revolvingdoor_P": "Potencia de calefacción",
+        "revolvingdoor_p": "Presión del aire, 101 325 Pa",
+        "revolvingdoor_R": "Constante del aire seco, 287,05",
+        "revolvingdoor_Ta": "Temperatura exterior, absoluta, 273,15 K",
+        "revolvingdoor_cp": "Calor que necesita un kilogramo de aire por grado",
+        "revolvingdoor_Vsec": "Aire por segundo, de media"
+      }
+    }
+  }
+}

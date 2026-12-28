@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "camouflage": {
+      "at": {
+        "skin": "A sinistra c’è un millimetro quadrato di pelle di una seppia, molto ingrandito. I punti sono sacchetti pieni di pigmento, giallo, rosso o marrone, chiamati cromatofori. A destra c’è l’animale intero sul suo fondo: da così lontano i punti non si vedono più, si vede solo la loro mescolanza.",
+        "play": "Apra Lei stesso i punti finché l’animale sparisce, oppure lasci che la pagina trovi il colore del fondo. Allora tutti i punti si muovono insieme: gli uni si aprono, gli altri scattano indietro. Provi anche con l’alga verde.",
+        "real": "Una seppia viva cambia colore e disegno in meno di un secondo. Per farlo non le serve pigmento nuovo: intorno a ogni sacchetto ci sono dei muscoli, e il cervello li comanda attraverso i nervi."
+      },
+      "play": {
+        "title": "Pelle e fondo",
+        "hint": "Scelga un fondo e muova i tre cursori, oppure lasci che la pelle si adatti al fondo.",
+        "match": "Adatta",
+        "slack": "Allenta",
+        "ground": "Fondo",
+        "grounds": {
+          "sand": "Sabbia",
+          "gravel": "Ghiaia",
+          "rock": "Roccia",
+          "weed": "Alga"
+        },
+        "caption": "A sinistra i punti crescono e si restringono; dove si sovrappongono è più scuro. A destra l’animale ha dappertutto il colore mescolato calcolato. Questa pagina non disegna i motivi che mostrano gli animali veri.",
+        "yellow": "Punti gialli aperti",
+        "yellow_hint": "0 % vuol dire che i muscoli sono allentati e il punto è piccolo. 100 % vuol dire che è tutto aperto. In mezzo conta l’area.",
+        "red": "Punti rossi aperti",
+        "red_hint": "Come per i gialli. Il rosso lascia poco verde e quasi niente blu.",
+        "brown": "Punti marroni aperti",
+        "brown_hint": "Come per i gialli. Il marrone assorbe quasi tutta la luce e scurisce la pelle.",
+        "status": {
+          "same": "Differenza {{d}}: la pelle si distingue a malapena dal fondo.",
+          "lighter": "Differenza {{d}}: la pelle è soprattutto più chiara del fondo.",
+          "darker": "Differenza {{d}}: la pelle è soprattutto più scura del fondo.",
+          "tint": "Differenza {{d}}: la pelle ha soprattutto un altro colore rispetto al fondo.",
+          "nearest": "In questo modello non gli si avvicina di più."
+        },
+        "tiles": {
+          "covered": "Pelle coperta di punti",
+          "light": "Luce rimandata indietro",
+          "best": "Minima differenza su questo fondo",
+          "time": "Tempo fino al miglior adattamento"
+        }
+      },
+      "scene": {
+        "near": "1 mm di pelle, da vicino",
+        "far": "L’animale da lontano",
+        "slack": "Muscoli allentati",
+        "pulled": "Muscoli che tirano"
+      },
+      "view_skin": "A sinistra un millimetro quadrato di pelle con punti colorati, a destra l’animale intero sul suo fondo",
+      "view_sac": "Lo stesso punto due volte: piccolo con i muscoli allentati e tutto aperto",
+      "model": {
+        "intro": "Un punto di colore è un sacchetto elastico pieno di granelli di pigmento. Quando i muscoli tutt’intorno tirano, diventa un disco largo e sottile. Quando lasciano andare, scatta indietro. La seppia ha da 35 a 50 punti per millimetro quadrato; questa pagina ne conta 42, di cui 11 gialli, 11 rossi e 20 marroni. Questa ripartizione è una nostra scelta.",
+        "area": "L’area di un punto, dalla più piccola alla più grande. Tutto aperto è largo 300 µm. La sua area cresce del 500 %, cioè fino a sei volte; letto così, a riposo è largo 122 µm.",
+        "cover": "Quanta pelle coprono i punti di un colore, se sono sparsi a caso e possono sovrapporsi.",
+        "cover_numbers": "In questo modello i tre colori insieme coprono il 39 % della pelle con i muscoli allentati e il 95 % con i punti tutti aperti. Nell’animale vero i punti non stanno a caso: chiari e scuri tendono ad alternarsi.",
+        "mix": "Ciò che la pelle rimanda della luce, calcolato separatamente per rosso, verde e blu. Sotto i punti c’è uno strato chiaro che rimanda tutti i colori allo stesso modo. Ogni pigmento toglie qualcosa alla luce solo dove ci sono i suoi punti.",
+        "grounds": "Così in questo modello la pelle va dal 56 % della luce, chiara e quasi grigia, all’11 %, marrone scuro. Raggiunge sabbia, ghiaia e roccia con una differenza di 1,0 al massimo. Con l’alga verde fallisce, con 24,2: tutti e tre i pigmenti lasciano passare più rosso che verde. Gli animali veri hanno sotto i punti anche cellule dai riflessi blu o verde-azzurri, gli iridofori. Qui mancano.",
+        "blind": "Secondo gli esperimenti di Lydia Mäthger e altri, le seppie non distinguono i colori. Eppure i colori della maggior parte degli animali mimetizzati misurati da Chuan-Chin Chiao e altri somigliavano a quelli del loro fondo. Come ci riescano senza vedere i colori non è chiarito. Questa pagina cerca vedendo i colori: mostra che cosa può fare la pelle, non come decide l’animale.",
+        "to_morpho": "Colore senza alcun pigmento, solo da strati sottili:",
+        "to_moth": "Un mimetismo che non cambia un animale, ma una specie, nel corso delle generazioni:"
+      },
+      "symbols": {
+        "a": "area di un punto",
+        "a0": "area a riposo",
+        "a1": "area tutto aperto",
+        "x": "quanto è aperto il punto, da 0 a 1",
+        "c": "parte coperta della pelle",
+        "n": "punti per millimetro quadrato",
+        "R": "parte della luce che la pelle rimanda",
+        "R0": "parte che rimanda lo strato chiaro, 0,8",
+        "ci": "parte della pelle coperta dai punti del colore i",
+        "Ti": "parte della luce che un punto del colore i lascia passare",
+        "dE": "differenza tra due colori",
+        "dL": "differenza di chiarezza, che va da 0 per il nero a 100 per il bianco",
+        "dab": "differenze tra verde e rosso e tra blu e giallo",
+        "xt": "quanto è aperto il punto dopo il tempo t",
+        "xab": "quanto è aperto prima e dopo",
+        "t": "tempo da quando i muscoli hanno ricevuto l’ordine",
+        "tau": "durata: 0,22 per aprire, 0,30 per chiudere"
+      },
+      "computed": {
+        "difference": "La distanza tra due colori nello spazio di colore CIELAB, modellato sulla vista umana. Da circa 2,3 in su una differenza si nota appena. Questo vale per i nostri occhi; i pesci vedono in un altro modo.",
+        "match": "Per adattare la pelle, la pagina prova le tre aperture, prima di dieci in dieci, poi attorno alla migliore di tre in tre e di uno in uno, e prende quelle con la differenza minore.",
+        "change": "L’area cambia in modo uniforme finché arriva alla meta. Nei filmati di una seppia sedata un’apertura durava in media 4,41 immagini da 0,05 s, una chiusura 5,90; i singoli tempi variavano molto. Qui ogni punto impiega esattamente quel tempo, per quanto lontano vada. Si sono misurate parti di dieci punti molto più piccoli, in movimenti di ampiezza diversa; che un punto grande intero impieghi altrettanto è una nostra ipotesi. I muscoli aprono; a ritirare il sacchetto è la sua stessa tensione.",
+        "chosen": "Grandezza, numero e tempi dei punti vengono da fonti. I colori dei tre pigmenti, dello strato chiaro e dei quattro fondi li abbiamo scelti noi, non sono misurati. Perciò anche le differenze e le percentuali di questa pagina sono quelle del modello.",
+        "left_out": "Mancano le cellule dai riflessi, il rilievo della pelle, i motivi e il fatto che un punto aprendosi può anche schiarirsi. Nell’animale vero un punto cambia colore con l’età, dal giallo allo scuro passando per l’arancione e il rosso."
+      },
+      "sweet": {
+        "trick": "Il trucco: il pigmento è sempre la stessa quantità. Cambia solo l’area su cui sta. Contratto, il sacchetto è un puntino che lascia libera quasi tutta la pelle chiara. Aperto, si mette come un filtro colorato davanti a sei volte tanto.",
+        "caption": "Lo stesso punto a riposo e tutto aperto, nella stessa scala, con gli stessi 70 granelli di pigmento. In realtà sono molti di più. Intorno a ogni sacchetto ci sono da 10 a 25 muscoli, secondo la fonte; ne sono disegnati 15.",
+        "print": "Un’immagine stampata fa qualcosa di simile: da pochi colori e punti di grandezza diversa l’occhio mescola tutti gli altri. Solo che sulla carta i punti stanno fermi. Sulla pelle, in questo modello, ciascuno viene rifatto in meno di un terzo di secondo."
+      }
+    },
+    "checks": {
+      "cases": {
+        "camouflage": {
+          "small": {
+            "title": "Un punto a riposo è largo 122 µm",
+            "setting": "Tutti i muscoli allentati.",
+            "reads": "Larghezza di un punto che nulla tira.",
+            "why": "Verifica che i due dati delle fonti, la larghezza massima e la crescita, siano messi insieme bene.",
+            "step": "L’area cresce del 500 %, cioè fino a sei volte. La larghezza cresce con la radice quadrata: 300 µm diviso 2,449."
+          },
+          "crowded": {
+            "title": "Tutti aperti, i punti coprono il 95 % della pelle",
+            "setting": "Tutti e tre i colori tutti aperti.",
+            "reads": "Parte della pelle su cui c’è almeno un punto.",
+            "why": "Verifica la sovrapposizione: uno accanto all’altro, i 42 dischi farebbero 2,97 volte la pelle.",
+            "step": "Su un millimetro quadrato, 42 dischi larghi 0,3 mm hanno insieme un’area di 2,97 mm². Sparsi a caso lasciano libera la parte e elevato a −2,97, circa il 5 %."
+          },
+          "eight": {
+            "title": "Otto casi danno lo stesso colore",
+            "setting": "Giallo tutto aperto, rosso al 21 %, marrone al 71 %: il miglior adattamento alla ghiaia.",
+            "reads": "Luce rossa che la pelle rimanda.",
+            "why": "Verifica la formula della mescolanza per una seconda via, quella degli stampatori.",
+            "step": "Ogni luogo della pelle ha o non ha un punto giallo, uno rosso, uno marrone: otto casi. Le loro aree sono prodotti di quelle dei singoli colori, e ogni caso rimanda la sua parte di luce. Sommato, dà lo stesso del prodotto."
+          },
+          "opening": {
+            "title": "Un punto si apre in 0,22 s",
+            "setting": "Da del tutto allentato a tutto aperto.",
+            "reads": "Tempo finché l’ultimo punto è aperto.",
+            "why": "Verifica che un’apertura duri qui quanto misurato in media su parti di punti piccoli nel filmato di una seppia.",
+            "step": "In media 4,41 immagini del filmato, ciascuna 0,050 s dopo la precedente: 0,2205 s."
+          },
+          "grey": {
+            "title": "Il grigio medio ha chiarezza 50",
+            "setting": "La pelle sulla ghiaia; il conto è fatto per un grigio che rimanda il 18,4 % della luce.",
+            "reads": "Chiarezza nello spazio di colore CIELAB.",
+            "why": "Verifica il passaggio dalla luce alla chiarezza come la sente l’occhio. La fonte arrotonda, perciò è ammesso un millesimo."
+          },
+          "black_white": {
+            "title": "Dal nero al bianco ci sono 100",
+            "setting": "Tutti i punti aperti; si confrontano il bianco puro e il nero puro.",
+            "reads": "Differenza tra i due colori.",
+            "why": "Verifica ai suoi due estremi la misura con cui questa pagina confronta pelle e fondo."
+          }
+        }
+      },
+      "symbols": {
+        "camouflage_d0": "larghezza di un punto a riposo",
+        "camouflage_d1": "larghezza tutto aperto",
+        "camouflage_c": "parte coperta della pelle",
+        "camouflage_n": "punti per millimetro quadrato",
+        "camouflage_R": "parte della luce rossa che la pelle rimanda",
+        "camouflage_R0": "parte che rimanda lo strato chiaro, 0,8",
+        "camouflage_j": "numero del caso",
+        "camouflage_w": "sopra: il punto c’è; sotto: nessun punto",
+        "camouflage_ci": "parte coperta dai punti del colore i",
+        "camouflage_T": "parte della luce rossa che un punto lascia passare",
+        "camouflage_tau": "durata dell’apertura",
+        "camouflage_L": "chiarezza, da 0 a 100",
+        "camouflage_Y": "parte della luce che torna indietro",
+        "camouflage_dE": "differenza tra due colori",
+        "camouflage_dL": "differenza di chiarezza",
+        "camouflage_dab": "differenze di colore"
+      }
+    }
+  }
+}

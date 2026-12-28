@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "glassfibre": {
+      "at": {
+        "cable": "Tra due continenti un cavo giace sul fondo del mare. Dentro ci sono fibre di vetro. In una di esse corre un breve lampo di luce, un impulso. Molti impulsi in fila formano un messaggio.",
+        "page": "A ogni chilometro il vetro toglie all’impulso un po’ di luce. Gli amplificatori nel cavo possono rinforzarlo. Mandi un impulso e guardi fin dove arriva. Poi scopra quanti amplificatori bastano appena per l’oceano."
+      },
+      "view_scene": "Il mare tra due rive, sul fondo un cavo con amplificatori; un impulso di luce lo percorre da sinistra a destra",
+      "view_level": "Grafico: i fotoni dell’impulso lungo il percorso, meno su ogni tratto e di nuovo quanti all’inizio a ogni amplificatore; inoltre la luce propria degli amplificatori",
+      "view_loss": "Grafico: la perdita per chilometro secondo la lunghezza d’onda della luce; scende fin verso 1570 nm e poi risale",
+      "scene": {
+        "time": "in viaggio da {{ms}} ms",
+        "photons": "Fotoni nell’impulso: {{n}}",
+        "noise": "Luce degli amplificatori: {{n}}"
+      },
+      "level": {
+        "pulse": "Fotoni nell’impulso",
+        "noise": "Luce degli amplificatori, in fotoni",
+        "axis": "Percorso in km"
+      },
+      "loss": {
+        "up": "Perdita in dB/km",
+        "least": "tratteggio: più limpido a {{nm}} nm",
+        "axis": "Lunghezza d’onda in nm"
+      },
+      "play": {
+        "title": "Mandare un impulso nel cavo",
+        "hint": "Faccia correre l’impulso prima senza amplificatori. Poi ne aggiunga finché arriva dall’altra parte.",
+        "amplifiers": "Amplificatori nel cavo",
+        "amplifiers_hint": "Stanno a distanze uguali. Nel modello ognuno compensa esattamente ciò che il tratto precedente ha tolto, con qualsiasi colore. Quelli veri, all’erbio, ci riescono solo vicino a 1550 nm.",
+        "length": "Lunghezza del cavo",
+        "length_hint": "Segno a 6600 km: è circa la lunghezza del cavo MAREA tra la Spagna e gli Stati Uniti.",
+        "wave": "Lunghezza d’onda della luce",
+        "wave_hint": "Segni a 650 nm (luce rossa) e a 1310 e 1550 nm (infrarosso invisibile, comune nelle fibre ottiche).",
+        "caption": "Il punto è l’impulso: più è grande, più fotoni ha. I trattini sul cavo sono gli amplificatori, a colori quelli già passati. Il cerchio tratteggiato mostra dove l’impulso si perde. Il rallentatore è scelto in modo che ogni corsa duri sei secondi; il tempo reale è indicato nell’immagine, in ms.",
+        "level_caption": "Ogni linea verso l’alto vale cento volte la precedente. In chiaro tutto il percorso dell’impulso, in tinta forte quello compiuto. Dove la linea tratteggiata raggiunge l’altezza delle punte, l’impulso si perde nella luce propria degli amplificatori.",
+        "loss_caption": "Il punto è la Sua luce. A sinistra il vetro diffonde molto, a destra assorbe la luce. Una linea più in alto significa dieci volte più decibel per chilometro.",
+        "tiles": {
+          "loss": "Perdita della fibra",
+          "kilometre": "Resta dopo un chilometro",
+          "hundredth": "Resta un centesimo dopo",
+          "photon": "Ultimo fotone senza amplificatori dopo",
+          "span": "Un tratto senza amplificatore",
+          "delay": "Tempo fino all’altra riva"
+        },
+        "status": {
+          "ready": "Un impulso di {{photons}} fotoni è pronto. L’altra riva è a {{km}} km.",
+          "way": "Dopo {{km}} km l’impulso ha {{photons}} fotoni. Amplificatori finora: {{passed}}.",
+          "dark_shore": "Dopo {{km}} km resta in media un solo fotone. L’altra riva è a {{span}} km.",
+          "dark_amplifier": "Dopo {{km}} km resta in media un solo fotone. Il primo amplificatore è solo a {{span}} km.",
+          "drowned": "Dopo {{km}} km, all’amplificatore numero {{passed}}, la luce propria degli amplificatori è forte quanto l’impulso, che vi si perde.",
+          "alone": "Arrivato dopo {{ms}} ms, senza alcun amplificatore: di {{sent}} fotoni ne restano {{photons}}.",
+          "arrives": "Arrivato dopo {{ms}} ms. L’impulso è {{times}} volte più forte della luce propria degli amplificatori."
+        }
+      },
+      "model": {
+        "guided": "La fibra ha un nucleo sottile e un mantello di un vetro un po’ diverso. Se la luce arriva radente al confine, viene riflessa del tutto. Così segue ogni curva dolce. Lo stesso accade in un getto d’acqua:",
+        "share": "Ogni chilometro non toglie la stessa quantità di luce, ma la stessa quota. A 1550 nm, nel modello, resta il 95,5 % dopo un chilometro, un centesimo dopo 100 km e un centesimo di quello dopo 200 km, cioè un decimillesimo:",
+        "falls": "Così la potenza cala lungo il percorso. La perdita α è data in decibel per chilometro: 10 dB lasciano un decimo, 20 dB un centesimo.",
+        "why": "Perché anche il vetro puro perde luce? Non è ugualmente denso dappertutto. Queste minuscole variazioni diffondono la luce di lato, le onde corte molto più delle lunghe. Con onde molto lunghe è il vetro stesso ad assorbire la luce. In mezzo c’è una finestra:",
+        "window": "La prima parte è la diffusione, la seconda viene dai difetti della fibra, la terza è l’assorbimento. Il modello è più limpido a 1573 nm, vicino ai 1550 nm comuni nei cavi lunghi.",
+        "link_sky": "La luce rossa di 650 nm si diffonde 32 volte più di quella di 1550 nm. Nel modello è scesa a un centesimo già dopo 3,7 km. La stessa diffusione colora il cielo:",
+        "history": "Il vetro non è sempre stato così limpido. Nelle prime fibre dopo 20 metri restava un centesimo della luce. Charles Kao e George Hockham si posero l’obiettivo che un centesimo arrivasse a un chilometro intero. Nel 1966 Kao mostrò che soprattutto il vetro doveva essere più puro. Per questo ricevette un premio Nobel nel 2009."
+      },
+      "computed": {
+        "pulse": "La luce arriva in singole porzioni, i fotoni. Si suppone un impulso di un millesimo di watt che dura un decimo di miliardesimo di secondo. Ecco quanti fotoni ha:",
+        "photons": "A 1550 nm sono circa 780 000. Senza amplificatori ne resta in media uno dopo 295 km. Un impulso due volte più luminoso arriverebbe solo 15 km più lontano.",
+        "amplifier": "Nell’amplificatore c’è un pezzo di fibra con erbio. Un laser eccita gli atomi di erbio, e ogni fotone di passaggio può farne uscire uno uguale. Ma alcuni atomi brillano anche da soli. Questa luce propria prosegue con l’impulso e viene amplificata con esso:",
+        "noise": "G dice per quante volte un amplificatore moltiplica la luce. R è la luce propria dietro l’ultimo, in fotoni per impulso. Si calcola con la minima luce propria possibile; gli amplificatori veri ne hanno spesso da due a tre volte tanto.",
+        "delay": "Nel vetro un impulso è 1,468 volte più lento che nel vuoto. Per 6600 km impiega 32 ms, andata e ritorno 65 ms. Nel vuoto la sola andata richiederebbe 22 ms.",
+        "assumed": "A e B sono scelti in modo che a 1310 e 1550 nm la curva dia le perdite massime che un produttore ammette per la sua fibra comune: 0,35 e 0,20 dB/km. Le fibre sottomarine sono più limpide; la migliore misurata di vetro pieno è arrivata a 0,14 dB/km.",
+        "left_out": "Non sono calcolati i connettori e le giunzioni, l’acqua nel vetro delle fibre più vecchie, che assorbe luce vicino a 1383 nm, e l’allargarsi degli impulsi lungo il percorso. Inoltre la luce forte modifica il vetro che attraversa, perciò gli impulsi non possono essere luminosi a piacere. E a un ricevitore non basta un pareggio con la luce propria per leggere bene un messaggio."
+      },
+      "sweet": {
+        "answer": "Fin dove arriva dunque la luce in una fibra ottica? In questo modello circa 300 km senza aiuto; poi resta in media un fotone. In realtà nel 2014 c’erano cavi sottomarini senza amplificatori alimentati a corrente, lunghi fino a 380 km. Ma anche questi erano aiutati, ogni 100 km, da un amplificatore che non ha bisogno di corrente. Un oceano è molto più largo.",
+        "trick": "Il trucco è rinforzare la luce presto. Nel modello 29 amplificatori portano l’impulso appena oltre 6600 km. Ognuno deve moltiplicare la luce circa 25 000 volte, e la sua luce propria è forte in proporzione. Con 58 bastano 170 volte. Il doppio degli amplificatori, e l’impulso spicca 73 volte di più.",
+        "real": "Nel vero cavo MAREA c’è un amplificatore ogni 56 km. Su 6600 km sarebbero 117, e nel modello l’impulso sarebbe 552 volte più forte della luce propria. Gli amplificatori sul fondo del mare ricevono la corrente dal cavo stesso, dalle rive.",
+        "link_decibel": "Che cos’è un decibel si può anche sentire:"
+      },
+      "symbols": {
+        "PL": "potenza dopo il percorso L",
+        "P0": "potenza dell’impulso all’inizio, 0,001",
+        "alpha": "perdita della fibra",
+        "L": "lunghezza del percorso",
+        "lambda": "lunghezza d’onda della luce",
+        "A": "intensità della diffusione, 0,97",
+        "B": "perdita per difetti della fibra, 0,02",
+        "C": "intensità dell’assorbimento nel vetro, 6650 miliardi",
+        "D": "quanto in fretta l’assorbimento cresce con la lunghezza d’onda, 52,67",
+        "N0": "fotoni nell’impulso all’inizio",
+        "G": "per quante volte un amplificatore moltiplica la luce",
+        "ell": "percorso da un amplificatore al successivo",
+        "m": "numero degli amplificatori",
+        "t": "tempo di percorrenza",
+        "n": "quante volte un impulso è più lento nel vetro che nel vuoto, 1,4679",
+        "ckm": "velocità della luce nel vuoto, 299 792",
+        "tau": "durata dell’impulso, un decimo di miliardesimo",
+        "h": "costante di Planck, 6,626·10⁻³⁴",
+        "c": "velocità della luce nel vuoto, 2,998·10⁸",
+        "R": "luce propria degli amplificatori, in fotoni per impulso"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "glassfibre_alpha": "perdita della fibra",
+        "glassfibre_L": "lunghezza del percorso",
+        "glassfibre_lambda": "lunghezza d’onda della luce",
+        "glassfibre_A": "intensità della diffusione, 0,97",
+        "glassfibre_B": "perdita per difetti della fibra, 0,02",
+        "glassfibre_C": "intensità dell’assorbimento nel vetro, 6650 miliardi",
+        "glassfibre_D": "quanto in fretta l’assorbimento cresce con la lunghezza d’onda, 52,67",
+        "glassfibre_N0": "fotoni nell’impulso all’inizio",
+        "glassfibre_G": "per quante volte un amplificatore moltiplica la luce",
+        "glassfibre_ell": "percorso da un amplificatore al successivo",
+        "glassfibre_m": "numero degli amplificatori",
+        "glassfibre_t": "tempo di percorrenza",
+        "glassfibre_n": "quante volte un impulso è più lento nel vetro che nel vuoto, 1,4679",
+        "glassfibre_ckm": "velocità della luce nel vuoto, 299 792",
+        "glassfibre_q": "quota di luce che resta",
+        "glassfibre_L1": "percorso dopo il quale resta in media un fotone",
+        "glassfibre_S": "quante volte l’impulso è più forte della luce propria"
+      },
+      "cases": {
+        "glassfibre": {
+          "kilometre": {
+            "title": "Resta dopo un chilometro: 95 %",
+            "setting": "1550 nm, 6600 km, nessun amplificatore.",
+            "reads": "La quota che resta dopo un chilometro.",
+            "why": "Verifica la perdita a 1550 nm. L’Accademia svedese delle scienze indica il 95 per cento."
+          },
+          "window": {
+            "title": "Più limpido vicino a 1560 nm",
+            "setting": "1560 nm, 6600 km, nessun amplificatore.",
+            "reads": "La linea tratteggiata nel grafico della perdita.",
+            "why": "Verifica dove l’assorbimento cresce con la stessa rapidità con cui cala la diffusione. Il valore è misurato su un’altra fibra, più limpida; perciò è ammesso uno scarto dell’1 %."
+          },
+          "infrared": {
+            "title": "Perdita a 1625 nm: al massimo 0,23 dB/km",
+            "setting": "1625 nm, 6600 km, nessun amplificatore.",
+            "reads": "La perdita della fibra.",
+            "why": "Verifica la risalita oltre la finestra, alla quale A e B non sono stati adattati. La scheda tecnica dà la perdita massima ammessa; il modello può stare fino al 7 % sotto."
+          },
+          "delay": {
+            "title": "Da Sydney a New York: 80 ms",
+            "setting": "1550 nm, 16 000 km, nessun amplificatore.",
+            "reads": "Il tempo fino all’altra riva.",
+            "why": "Verifica la velocità dell’impulso. La regola pratica di 200 000 km al secondo è arrotondata; perciò è ammesso uno scarto del 3 %."
+          },
+          "photon": {
+            "title": "L’ultimo fotone: dopo 295 km",
+            "setting": "1550 nm, 6600 km, nessun amplificatore.",
+            "reads": "Fin dove arriva l’impulso.",
+            "why": "Verifica la catena dal numero di fotoni, attraverso la perdita, al percorso. Dipende dall’impulso supposto.",
+            "step": "L’impulso porta 10⁻¹³ J, un fotone 1,28·10⁻¹⁹ J: sono 780 000 fotoni. Fino a uno solo ci sono 58,9 dB. Con 0,1997 dB/km si ottengono 295 km."
+          },
+          "clear": {
+            "title": "65 amplificatori: 122 volte più forte della luce propria",
+            "setting": "1550 nm, 6600 km, 65 amplificatori, fino all’altra riva.",
+            "reads": "La frase accanto al disegno: quante volte l’impulso è più forte.",
+            "why": "Verifica come si somma la luce propria della catena. Gli amplificatori veri brillano di più.",
+            "step": "65 amplificatori dividono 6600 km in 66 tratti di 100 km. Ognuno toglie 19,97 dB, quindi ogni amplificatore moltiplica la luce 99,25 volte e aggiunge 98,25 fotoni. 65 volte tanto fa 6386. L’impulso ha 780 000 fotoni, 122 volte di più."
+          }
+        }
+      }
+    }
+  }
+}

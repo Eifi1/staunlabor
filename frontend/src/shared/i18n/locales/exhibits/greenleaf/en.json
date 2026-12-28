@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "greenleaf": {
+      "at": {
+        "leaf": "A leaf lies in the sun, cut across. On it fall 100 photons, particles of light, each of blue, green and red light. Every beam is as wide as its photons are many: you see how many the leaf throws back, how many it keeps and how many come out again below.",
+        "play": "Let the green of the leaf, the chlorophyll, vanish as in autumn, or choose a light or a dark leaf. Watch the green and the red: what comes back when the leaf turns yellow?",
+        "real": "It is often said that plants have no use for green. For whole leaves that is not so: an ordinary leaf keeps around 90 % of the red and blue light and around 70 to 80 % of the green, writes the plant scientist Ichiro Terashima of the University of Tokyo."
+      },
+      "play": {
+        "title": "A leaf in sunlight",
+        "hint": "Let autumn come, choose a leaf or move the sliders.",
+        "leaf": "Leaf",
+        "leaves": {
+          "light": "Light",
+          "usual": "Ordinary",
+          "dark": "Dark",
+          "autumn": "Autumn"
+        },
+        "caption": "The leaf has the colour in which it is seen from its sunny side. The beams are drawn apart by colour and rounded to whole photons.",
+        "spectrum_caption": "How much of the light of each wavelength stays. It is the dip in the green that gives the leaf its colour.",
+        "chlorophyll": "Chlorophyll",
+        "chlorophyll_hint": "The green of the leaf, millionths of a gram on a square centimetre of leaf. 40 is ordinary.",
+        "carotenoids": "Carotenoids",
+        "carotenoids_hint": "Yellow pigments. In this page’s autumn they stay as they are.",
+        "status": {
+          "count": "Of 100 green photons {{kept}} stay in the leaf, {{back}} come back and {{through}} go through.",
+          "green": "The leaf looks green.",
+          "yellow": "The leaf looks yellow.",
+          "pale": "The leaf has almost no colour."
+        },
+        "tiles": {
+          "chlorophyll": "Green swallowed by the chlorophyll itself",
+          "once": "Green that would stay at a single crossing",
+          "of_back": "Green among all that comes back",
+          "middle": "At 550 nm stays in the leaf",
+          "middle_once": "At 550 nm, a single crossing"
+        }
+      },
+      "scene": {
+        "blue": "100 blue",
+        "green": "100 green",
+        "red": "100 red",
+        "back": "{{n}} back",
+        "kept": "{{n}} stay",
+        "through": "{{n}} through"
+      },
+      "chart": {
+        "leaf": "in the leaf",
+        "once": "the same substances, a single crossing",
+        "kept": "Of the light stays, %",
+        "nm": "Wavelength, nm",
+        "kept_green": "Of the green stays, %",
+        "amount": "Chlorophyll, µg/cm²"
+      },
+      "view_leaf": "A leaf in cross-section with beams of blue, green and red light",
+      "view_spectrum": "Chart: how much light stays in the leaf, over the wavelength",
+      "view_amount": "Chart: how much green light stays, over the amount of chlorophyll",
+      "model": {
+        "intro": "The green of the leaf is chlorophyll, here both kinds, a and b, together. It swallows blue and red strongly and green weakly: most weakly at 525 nm, some twenty times less than in the strongest red at 675 nm. Then there are carotenoids, yellow pigments that swallow only blue and some green, and the dry rest of the leaf.",
+        "strength": "How strongly the leaf’s substances together swallow light of one wavelength: for each, how strongly it does so, times how much of it there is.",
+        "once": "If the light passed only once and straight through these substances, spread evenly in something clear, this part would stay in them: 49 % of the green.",
+        "leaf": "But a leaf is no clear glass. Between its cells there is air, and at every border light is bent and thrown back. So it runs to and fro and meets chlorophyll again and again: the 49 % become 79 %. For the blue almost nothing changes, since nearly all of it is gone after the first crossing.",
+        "photon": "Of the 79 green photons the chlorophyll itself swallows 54, the carotenoids and the rest of the leaf the others. Carotenoids hand some of theirs on to the chlorophyll. How much, this page does not compute.",
+        "autumn": "When the chlorophyll vanishes, the leaf keeps only 11 red photons instead of 91, but still 93 of the blue, because of the carotenoids. Red and green, which now both come back, the eye sees together as yellow. In nature the carotenoids mostly dwindle in autumn too, but the chlorophyll does so faster. A leaf turns red through other pigments, the anthocyanins, which are missing here.",
+        "to_leaf": "How much light a leaf needs to live, and what a green photon brings it:",
+        "to_dyecolour": "Where the carotenoids have their colour from:"
+      },
+      "symbols": {
+        "S": "how strongly the whole leaf swallows",
+        "k": "how strongly chlorophyll (g) and carotenoids (y) swallow",
+        "C": "how much chlorophyll and carotenoid there is on a square centimetre of leaf",
+        "kd": "how strongly the dry rest of the leaf swallows",
+        "Cd": "dry rest on a square centimetre of leaf, 0.012",
+        "A1": "part of the light that would stay at a single straight crossing",
+        "tau": "part of the light that crosses a plate without being swallowed",
+        "K": "how strongly one plate swallows: S divided by 1.4",
+        "x": "running number of the sum, from K upwards",
+        "TR": "part of the light that a plate lets through and that it throws back",
+        "tin": "part of the light that enters the plate from outside",
+        "tout": "part of the light that gets out at a face from inside",
+        "r": "the other part, thrown back inside"
+      },
+      "computed": {
+        "plates": "The leaf is computed as a pile of 1.4 plates with air between them. This is the model PROSPECT by Stéphane Jacquemoud and Frédéric Baret, with the table of its version D of 2017. The number of plates need not be whole: it says how broken up the leaf is inside.",
+        "tau": "What part of the light crosses a plate when it comes from all sides. Slanting light has the longer way, which is why there is more here than a plain decrease.",
+        "plate": "What a plate lets through and what it throws back. The light runs to and fro between its two faces; the denominator adds up all these rounds.",
+        "pile": "The plates are piled by a formula of George Gabriel Stokes from 1862. On the topmost the light falls from directions up to 40° off the upright, on the other from all sides. The page computes every 5 nm from 400 to 700 nm, for the colour up to 780 nm.",
+        "light": "The sunlight is that of a glowing body at 5800 K: a joule of it between 400 and 700 nm brings 4.56 µmol of photons. Some 28 % of them are blue, 35 % green and 36 % red; the borders lie at 500 and 600 nm. From the light that comes back the leaf’s colour is computed as an eye sees it.",
+        "left_out": "Left out are red and brown pigments, wax and hairs, the difference between upper and lower side, and that the chlorophyll sits in grains. The ordinary leaf with 40 and 10 µg/cm² has the standard values of another leaf model, SCOPE; the light, the dark and the autumn leaf are our choice."
+      },
+      "sweet": {
+        "trick": "The trick is the detour. Chlorophyll swallows green so weakly that at a single straight crossing only 49 of 100 green photons would stay in this model. In the leaf the light is thrown about and comes by several times: 79 stay. With twice the chlorophyll and the same carotenoids it would be only 9 more.",
+        "caption": "How much of the green stays, by the amount of chlorophyll; carotenoids are always a quarter of it. The dots are the ordinary leaf.",
+        "seen": "The leaf looks green all the same, for the eye sees only what comes back. Of the blue that is 4 photons in 100, of the red 5, of the green 10. So 53 % of the photons thrown back are green; in sunlight it is 35 %. Besides, by day the eye is most sensitive to green.",
+        "why": "Why does chlorophyll not swallow green strongly too? Ichiro Terashima sees an advantage in it: blue and red light stays almost wholly in the cells near the upper side, green light gets to the deeper ones as well. A model by Trevor Arp and others from 2020 names another reason: in this way the energy the plant takes in fluctuates less. Both are explanations, not proof."
+      }
+    },
+    "checks": {
+      "cases": {
+        "greenleaf": {
+          "green": {
+            "title": "An ordinary leaf keeps around 75 % of the green",
+            "setting": "Chlorophyll 40, carotenoids 10 µg/cm².",
+            "reads": "How much of the green light, 500 to 600 nm, stays in the leaf.",
+            "why": "Checks the page’s main point. Terashima gives around 70 to 80 % for an ordinary leaf; the comparison is with the middle of that."
+          },
+          "red": {
+            "title": "Of the red it keeps around 90 %",
+            "setting": "The same leaf: chlorophyll 40, carotenoids 10 µg/cm².",
+            "reads": "How much of the red light, 600 to 700 nm, stays in the leaf.",
+            "why": "Checks that red and green come out right at once in the same leaf: a wrong amount of chlorophyll would shift both."
+          },
+          "thick": {
+            "title": "A thick, dark leaf keeps up to 80 to 90 % of the green",
+            "setting": "Chlorophyll 80, carotenoids 20 µg/cm²: twice as much as in the ordinary leaf.",
+            "reads": "How much of the green light stays in the leaf.",
+            "why": "Checks the other end: a review names up to 80 to 90 % for thick leaves. How much pigment such a leaf has is not said there; twice as much is our choice. The comparison is with the middle, 85 %; the model comes to just under 90 %."
+          },
+          "autumn": {
+            "title": "Without chlorophyll 15 % stay at 550 nm",
+            "setting": "Chlorophyll 0, carotenoids 2 µg/cm².",
+            "reads": "How much light of 550 nm stays in the leaf.",
+            "why": "Checks the leaf without its green. Measured were pale-yellow autumn leaves of Virginia creeper: as much as 15 %. The carotenoids are taken from a red leaf of the same plant."
+          },
+          "photons": {
+            "title": "A joule of sunlight brings 4.56 µmol of photons",
+            "setting": "Light of a body at 5800 K, from 400 to 700 nm. The leaf plays no part.",
+            "reads": "How many photons a joule of this light has; the number stands under “How it is computed”.",
+            "why": "Checks the sunlight by which every colour is weighted. Blue photons carry more energy than red ones; to forget that would be to miscount."
+          },
+          "once": {
+            "title": "A single crossing would keep 35.7 % at 550 nm",
+            "setting": "Chlorophyll 40, carotenoids 10 µg/cm², dry rest 0.012 g/cm².",
+            "reads": "What the same substances would keep if the light fell straight through them once.",
+            "why": "Checks the dashed line that the leaf is compared with. In the leaf it is 71 % at 550 nm.",
+            "step": "The table gives 0.009309 and 0.004189 cm²/µg and 2.3 cm²/g at 550 nm. Times the amounts and added up: 0.3724 + 0.0419 + 0.0276 = 0.4419. By Beer’s law e to the minus that much gets through, 64.3 %; the rest, 35.7 %, stays."
+          }
+        }
+      },
+      "symbols": {
+        "greenleaf_A": "part of the light that stays in the leaf",
+        "greenleaf_R": "part that the leaf throws back",
+        "greenleaf_T": "part that goes through the leaf",
+        "greenleaf_n": "photons per joule",
+        "greenleaf_lambda": "mean wavelength, weighted by energy",
+        "greenleaf_h": "Planck’s constant",
+        "greenleaf_c": "speed of light",
+        "greenleaf_NA": "Avogadro’s constant: particles in a mole",
+        "greenleaf_A1": "part of the light that would stay at a single straight crossing",
+        "greenleaf_S": "how strongly the whole leaf swallows",
+        "greenleaf_k": "how strongly chlorophyll (g) and carotenoids (y) swallow",
+        "greenleaf_C": "how much chlorophyll and carotenoid there is on a square centimetre of leaf",
+        "greenleaf_kd": "how strongly the dry rest of the leaf swallows",
+        "greenleaf_Cd": "dry rest on a square centimetre of leaf, 0.012"
+      }
+    }
+  }
+}

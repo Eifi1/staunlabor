@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "inkthread": {
+      "at": {
+        "pipe": "L’eau passe d’un bac, par un entonnoir, dans un tube de verre horizontal. Un tube fin y ajoute de l’encre, juste au milieu. Tant que l’eau coule lentement, l’encre trace un fil droit dans tout le tube.",
+        "tap": "Ouvrez davantage le robinet au bout. D’abord passent quelques bouffées de tourbillons, puis le fil se rompt tout à fait et la couleur remplit le tube.",
+        "reynolds": "C’est ainsi qu’Osborne Reynolds l’a décrit en 1883. Le nombre affiché au bas de l’image porte son nom."
+      },
+      "view_pipe": "Un bac, un tube de verre et un robinet ; au milieu du tube, un fil d’encre ; dessous, l’échelle du nombre de Reynolds",
+      "view_loss": "La perte de pression par mètre de tube selon la vitesse, fil droit et fil rompu",
+      "view_edge": "La vitesse à laquelle le fil se rompt, selon le diamètre du tube",
+      "scene": {
+        "straight": "fil droit",
+        "patches": "des bouffées de tourbillons passent",
+        "torn": "fil rompu",
+        "scale": "nombre de Reynolds"
+      },
+      "chart": {
+        "up": "Perte de pression par mètre de tube (Pa)",
+        "along": "Vitesse de l’eau (m/s)",
+        "straight": "droit",
+        "torn": "rompu",
+        "caption": "Point : votre eau. Trait plein : ce qui se passe avec cette arrivée ; tirets : ce que cela coûterait avec l’autre. Dans la bande colorée, la perte change à chaque bouffée de tourbillons ; un trait y remplace le point."
+      },
+      "edge": {
+        "up": "Vitesse de l’eau (m/s)",
+        "along": "Diamètre du tube (mm)",
+        "straight": "droit",
+        "torn": "rompu",
+        "calm": "arrivée calme"
+      },
+      "play": {
+        "title": "Ouvrir le robinet",
+        "hint": "Faites couler l’eau plus vite jusqu’à ce que le fil se rompe. Puis prenez un tube plus étroit, une eau plus froide ou une arrivée plus calme : le fil redevient-il droit ?",
+        "caption": "Ce qui bouge : l’eau avec de fins grains, de gauche à droite, et l’encre dans les tourbillons. L’eau plus rapide est dessinée plus rapide, mais pas à l’échelle. Que le fil se rompe est calculé ; l’endroit et les boucles sont dessinés.",
+        "inflow": "Arrivée",
+        "inflows": {
+          "ordinary": "ordinaire",
+          "calm": "très calme"
+        },
+        "speeds": {
+          "slow": "Lent",
+          "faster": "Un peu plus vite",
+          "fast": "Vite"
+        },
+        "speed": "Vitesse de l’eau",
+        "speed_hint": "La vitesse moyenne dans le tube. Le repère montre jusqu’où le fil reste droit, s’il tient sur l’échelle.",
+        "width": "Diamètre du tube",
+        "water": "Température de l’eau",
+        "water_hint": "L’eau chaude est plus fluide : à 50 °C, un peu plus de la moitié de la viscosité à 20 °C.",
+        "reynolds": "Nombre de Reynolds",
+        "edge": "Droit jusqu’à",
+        "litres": "Débit",
+        "viscosity": "Viscosité",
+        "loss_straight": "Perte, fil droit",
+        "loss_torn": "Perte, fil rompu",
+        "loss_torn_note": "calculée dès Re = 4000",
+        "status": {
+          "straight": "Le fil reste droit : nombre de Reynolds {{re}}. Dans ce tube, cela va jusqu’à {{edge}} m/s.",
+          "calm": "Nombre de Reynolds {{re}}, et pourtant le fil reste droit, car l’eau arrive très calmement. Ici, cela va jusqu’à {{edge}} m/s.",
+          "patches": "Des bouffées de tourbillons passent ; entre elles, le fil est droit : nombre de Reynolds {{re}}. Il en va ainsi ici de {{edge}} à {{high}} m/s.",
+          "torn": "Le fil est rompu : nombre de Reynolds {{re}}. Chaque mètre de tube coûte {{times}} fois la pression qu’il faut avec un fil droit."
+        }
+      },
+      "symbols": {
+        "Re": "nombre de Reynolds",
+        "rho": "masse volumique de l’eau",
+        "v": "vitesse moyenne de l’eau",
+        "D": "diamètre du tube",
+        "eta": "viscosité de l’eau",
+        "vk": "vitesse jusqu’à laquelle le fil reste droit",
+        "f": "coefficient de perte de charge",
+        "dp": "perte de pression par mètre de tube"
+      },
+      "model": {
+        "intro": "Deux choses s’affrontent dans le tube. L’inertie peut entraîner une perturbation et l’amplifier, si elle est assez grande ; la viscosité, le frottement interne de l’eau, la lisse. Osborne Reynolds a trouvé que c’est leur rapport qui compte :",
+        "reynolds": "L’inertie contre la viscosité : une eau plus rapide, un tube plus large et un liquide plus fluide augmentent ce nombre. Il n’a pas d’unité.",
+        "edge": "En isolant la vitesse : celle à laquelle le nombre de Reynolds atteint 2300. Dans le tube de la page, 20 mm et de l’eau à 20 °C, c’est 0,116 m/s.",
+        "borders": "La page calcule avec des limites fixes, comme les manuels les donnent : droit (laminaire) sous 2300, des tourbillons partout (turbulent) au-dessus de 4000, des bouffées entre les deux. Cela vaut pour une arrivée d’eau ordinaire. Avec l’arrivée très calme, le fil reste droit dans le modèle jusqu’à 13 000, puis se rompt d’un coup.",
+        "measured": "En réalité, la limite n’est pas si nette. Dans des tuyaux de plomb à l’eau agitée, Reynolds a trouvé une limite inférieure proche de 2000. Vasudevan Mukund et Björn Hof ont mesuré à partir d’où les bouffées de tourbillons ne s’éteignent plus, si long que soit le tube : entre 2020 et 2060.",
+        "loss": "Le frottement coûte de la pression : sans poussée derrière, l’eau s’arrêterait. Ce que coûte un mètre de tube tient dans le coefficient de perte de charge.",
+        "friction": "En haut pour le fil droit, d’après Hagen et Poiseuille ; en bas pour les tourbillons dans un tube lisse, d’après des mesures résumées par Blasius, valable jusqu’à Re = 100 000.",
+        "f_straight": "coefficient de perte de charge, fil droit",
+        "f_torn": "coefficient de perte de charge, fil rompu",
+        "numbers": "Dans le tube de la page, 2,2 litres par minute passent à la limite inférieure ; un seau de 10 litres demande alors 4,6 minutes. Qui le remplit plus vite avec une arrivée ordinaire a, dans le modèle, des tourbillons dans le tube. Fil droit, doubler la vitesse double la pression ; dans les tourbillons, elle est multipliée par 3,4 : 80,8 Pa par mètre à 0,3 m/s, 271,9 Pa à 0,6 m/s.",
+        "energy": "La pression perdue est aussi de l’énergie : 1 Pa signifie 1 joule pour chaque mètre cube d’eau. Fil droit, les couches d’eau frottent l’une contre l’autre ; sinon, des tourbillons prennent l’énergie et se divisent en tourbillons toujours plus petits. À la fin, dans les deux cas, c’est de la chaleur."
+      },
+      "computed": {
+        "closed": "Il n’y a pas de pas de temps. Le diamètre, la vitesse et la température donnent le nombre de Reynolds ; lui et l’arrivée donnent l’état du fil ; la perte de pression est une formule fermée. La viscosité de l’eau vient d’une formule ajustée, sa masse volumique reste à 998 kg/m³.",
+        "explicit": "Les deux mêmes pertes, nombre de Reynolds remplacé : en haut (I) fil droit, en bas (II) fil rompu. En haut, seule la viscosité compte, pas la masse volumique ; en bas, presque uniquement l’inertie.",
+        "drawn": "Les tourbillons sont dessinés, non calculés. L’endroit où le fil se rompt suit ce que Reynolds a vu : il se rapproche de l’entrée avec la vitesse, mais jamais à moins d’environ 30 diamètres.",
+        "left_out": "Laissés de côté : le premier tronçon après l’entrée, où l’écoulement cherche encore sa forme et où la perte est plus grande ; les parois rugueuses, les coudes et les vannes ; et la force qu’il faut à une secousse pour rompre le fil. Seules les deux arrivées en tiennent lieu."
+      },
+      "sweet": {
+        "answer": "Quand la vitesse multipliée par le diamètre est assez grande face à la viscosité : dans le modèle, avec une arrivée ordinaire, dès un nombre de Reynolds de 2300. Voilà pourquoi, dans un tube deux fois plus étroit, le fil ne se rompt qu’à une vitesse double : à 10 mm dès 0,23 m/s, à 20 mm dès 0,12 m/s. Et l’eau chaude le rompt plus tôt : à 0,1 m/s il reste droit à 20 °C (Re = 1989), mais plus à 50 °C (Re = 3658).",
+        "caption": "Les limites pour de l’eau à 20 °C, les deux axes en puissances de dix. Ligne du bas : droit jusqu’ici. Ligne du haut : rompu à partir d’ici. Entre les deux passent des bouffées de tourbillons. Tirets : jusqu’où le fil reste droit avec une arrivée très calme.",
+        "push": "Mais le nombre seul ne décide pas. Reynolds avait l’impression qu’il faut une perturbation pour que le fil se rompe. Quand il laissait l’eau entrer très calmement, le fil restait droit jusque vers 13 000. La même eau, dans le même tube et à la même vitesse, peut donc faire les deux : à 0,3 m/s, un mètre coûte 24,1 Pa fil droit et 80,8 Pa fil rompu.",
+        "vessels": "Ce que coûte un écoulement lisse dans des tubes étroits, on le voit aussi dans",
+        "unstir": "À un nombre de Reynolds bien inférieur à 1, on peut même démélanger l’encre :"
+      }
+    },
+    "checks": {
+      "cases": {
+        "inkthread": {
+          "number": {
+            "title": "Nombre de Reynolds dans le tube de la page : 996",
+            "setting": "Tube de 20 mm, eau à 20 °C, 0,05 m/s.",
+            "reads": "Université de Warwick : le nombre de Reynolds est le rapport des forces d’inertie aux forces visqueuses. Wikipédia : l’eau à 20 °C a 1,0016 mPa·s.",
+            "why": "Vérifie le nombre dont tout dépend. La page prend une formule ajustée pour la viscosité, d’où les 0,2 % d’écart."
+          },
+          "edge": {
+            "title": "Tube de 17 mm : droit jusqu’à 0,136 m/s",
+            "setting": "Tube de 17 mm, eau à 20 °C, arrivée ordinaire, 0,13 m/s : juste sous la limite.",
+            "reads": "Université de Warwick, exemple 1 : à quelle vitesse l’eau à 20 °C dans un tube de 17 mm atteint-elle la limite admise de 2300 ?",
+            "why": "Vérifie la vitesse à la limite avec l’exercice d’un laboratoire universitaire."
+          },
+          "calm": {
+            "title": "Le tube de verre de Reynolds, eau calme : 0,627 m/s",
+            "setting": "Tube de 26,8 mm, eau à 10 °C, arrivée très calme, 0,6 m/s.",
+            "reads": "Reynolds 1883 : les tubes de verre à l’eau presque calme ont cette valeur critique, avec les diamètres en mètres et les températures en °C.",
+            "why": "Vérifie la limite d’une arrivée calme avec la formule de Reynolds lui-même. La page arrondit à 13 000, d’où jusqu’à 2 % d’écart."
+          },
+          "straight": {
+            "title": "Perte de pression, fil droit : 4,01 Pa/m",
+            "setting": "Tube de 20 mm, eau à 20 °C, 0,05 m/s.",
+            "reads": "Wikipédia : pour l’écoulement laminaire, le coefficient 64/Re découle de la loi de Poiseuille, issue d’une solution exacte.",
+            "why": "Vérifie la perte avec un fil droit, avec la viscosité du tableau."
+          },
+          "torn": {
+            "title": "Perte de pression, fil rompu : 80,8 Pa/m",
+            "setting": "Tube de 20 mm, eau à 20 °C, arrivée ordinaire, 0,3 m/s.",
+            "reads": "Wikipédia : la formule de Blasius pour tubes lisses vaut jusqu’à un nombre de Reynolds de 100 000.",
+            "why": "Vérifie la perte dans les tourbillons, avec la viscosité du tableau."
+          },
+          "slope": {
+            "title": "La mesure de Reynolds : exposant 1,722",
+            "setting": "Tube de 20 mm, eau à 20 °C, la vitesse doublée de 0,3 à 0,6 m/s.",
+            "reads": "Reynolds 1883 : au-dessus de la limite, la perte dans ses deux tuyaux de plomb croissait comme la vitesse à la puissance 1,722.",
+            "why": "Vérifie la raideur de la perte dans les tourbillons avec une mesure. La formule de Blasius a 1,75, d’où les 1,6 % d’écart."
+          }
+        }
+      },
+      "symbols": {
+        "inkthread_Re": "nombre de Reynolds",
+        "inkthread_rho": "masse volumique de l’eau",
+        "inkthread_v": "vitesse moyenne de l’eau",
+        "inkthread_D": "diamètre du tube",
+        "inkthread_eta": "viscosité de l’eau",
+        "inkthread_vk": "vitesse jusqu’à laquelle le fil reste droit",
+        "inkthread_P": "mesure de la viscosité selon Reynolds, 1 à 0 °C",
+        "inkthread_T": "température de l’eau",
+        "inkthread_dp": "perte de pression par mètre de tube",
+        "inkthread_dpv": "perte de pression à la vitesse v",
+        "inkthread_n": "exposant : la raideur de la perte selon la vitesse"
+      }
+    }
+  }
+}

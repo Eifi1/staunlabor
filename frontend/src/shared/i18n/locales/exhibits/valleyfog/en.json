@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "valleyfog": {
+      "at": {
+        "valley": "A valley in autumn, cut across, with a village on its floor and a hut 600 m above it. Blue is air that is colder than in the evening: the bluer, the colder. Grey is fog. The dashed line is the lid: up to there it gets warmer upwards, above it colder again.",
+        "page": "Let three nights and three days go by, two hours in every second. Watch the temperature in the village and at the hut. Then set December."
+      },
+      "view_scene": "A valley cut across: cold air and fog over the village at the bottom, a hut on the slope above",
+      "view_profile": "Chart: temperature and dew point of the air from the valley floor to 1000 m above it",
+      "view_days": "Chart: how high the cold air and the fog reach over three nights and days",
+      "scene": {
+        "night": "Night {{number}}, {{h}} h after sunset",
+        "day": "Day {{number}}, {{h}} h after sunrise"
+      },
+      "chart": {
+        "now": "Temperature now",
+        "evening": "Temperature on the first evening",
+        "dew": "Dew point: below it there is fog",
+        "celsius": "°C",
+        "lid": "Lid of the cold air, m above the floor",
+        "fog": "Fog",
+        "night": "Night",
+        "hours": "Hours after the first sunset"
+      },
+      "play": {
+        "title": "Three nights in the valley",
+        "hint": "Start the clock. Then compare October and December, and make the valley narrow or wide at the bottom.",
+        "caption": "The heights are to scale; the width of the valley, the houses, the sun and the moon are drawn freely. Nothing is worked out above the rims.",
+        "profile_caption": "The dots are the village and the hut. In the grey part the air is colder than its dew point in the evening: that is where the fog is.",
+        "days_caption": "The upright line shows where the clock stands.",
+        "month": "Month",
+        "gap": "Evening air above its dew point",
+        "gap_hint": "The air on the valley floor has to cool by this much before fog forms. A small number: damp air.",
+        "albedo": "Sunlight thrown back by the fog",
+        "albedo_hint": "For dense fog it is 60 to 90 %, says Roland Stull’s textbook.",
+        "floor": "Width of the valley floor",
+        "floor_hint": "Compared with the width between the rims. 100 % means a plain, no valley.",
+        "hours": "Time after the first sunset",
+        "tiles": {
+          "night": "Length of the night",
+          "lid": "Lid at the first sunrise",
+          "floor": "In the village at the first sunrise",
+          "plain": "The same on a plain",
+          "loss": "Heat the ground loses in 24 h",
+          "sun": "Sun of a clear day"
+        },
+        "status": {
+          "none": "No cold air in the valley: it is {{floor}} °C in the village and {{hut}} °C at the hut.",
+          "pool": "Cold air stands {{lid}} m deep in the valley, without fog. It is {{floor}} °C in the village and {{hut}} °C at the hut.",
+          "fog_day": "In the village it is grey and {{floor}} °C; at the hut the sun shines, at {{hut}} °C. The fog reaches {{fog}} m up.",
+          "fog_night": "The fog reaches {{fog}} m up. It is {{floor}} °C in the village and, under the stars at the hut, {{hut}} °C.",
+          "hut_in_fog": "The fog reaches {{fog}} m up, and the hut is in it too. It is {{floor}} °C in the village and {{hut}} °C at the hut."
+        },
+        "first_fog": {
+          "none": "No fog forms in these three days.",
+          "stays": "The first fog comes {{from}} h after the first sunset and stays until the end of the three days.",
+          "gone": "The first fog comes {{from}} h after the first sunset and is gone {{until}} h after that sunset."
+        }
+      },
+      "model": {
+        "night": "On an ordinary evening it is colder up there than down here. On a clear night the ground gives heat off to the sky, and the air on it cools too. Cold air is heavier than warm air. It flows down the slopes and stays lying in the valley.",
+        "tub": "The valley fills like a tub. The air further up lacks no heat; it stays as it was in the evening. So the order is turned round: from the village upwards it first gets warmer. Experts call this an inversion.",
+        "profile": "The temperature at height z, as long as z is below the lid h. In this model it gets 1.5 °C warmer there every 100 m, and above the lid 0.65 °C colder every 100 m. At the end of the first October night it is 1.1 °C in the village, 7.3 °C at the lid, 410 m up, and 6.1 °C at the hut.",
+        "lid": "Why does this not mix? The heavy air already lies at the bottom. Whoever lifts it, lifts it into air that is lighter, and it sinks back. That is why smoke and exhaust stay under the lid too.",
+        "fog": "The fog reaches up to this height, but never above the lid. Fog forms where the air gets colder than its dew point: then it can no longer hold all its vapour, and that turns into droplets. In October it is 288 m in this model at the end of the first night.",
+        "sun": "By day the sun has to give the heat back. The fog resists: it is white and here throws three quarters of the light back. In this model the rest is enough in October, and 4.7 h after sunrise the fog is gone. In December it lets through only 1.8 MJ of a clear day on every square metre, but the ground loses 2.1 MJ in 24 h. So in this model the fog grows from night to night, from 320 m to 366 m and 408 m.",
+        "link_mountain": "Why it otherwise gets colder upwards:"
+      },
+      "computed": {
+        "start": "What is reckoned with is the heat the air has lacked since the evening. It decides how deep the cold air is:",
+        "deficit": "On the left, the missing heat on every square metre between the valley’s rims. The first line is the cooling, added up layer by layer; the valley is wider at the top, hence the two parts. The second line adds to it: vapour that turns into droplets gives off heat, and the night has to fetch that much more.",
+        "halving": "What is wanted is the lid h for a known heat. The page halves the height between floor and rim again and again until the sum comes out right.",
+        "balance": "This is how the missing heat changes on a day with fog. The ground always loses the same, by day too. The second term counts from sunrise to sunset and is the light the fog lets through. It is worked out in steps of a tenth of an hour; without fog the ground still throws 23 % back.",
+        "assumed": "Assumed are 10 °C in the village on the first evening, a loss of 24 W/m² after an example in Stull’s textbook, a rise in warmth below the lid within what was measured in valleys in the western USA, and a cloudless sky at 47° north. All the heat of the light let through goes to the air; in reality a part goes into the ground and into drying it.",
+        "left_out": "Not worked out: wind, above all the bise, the Swiss Plateau’s cold north-easter; warm air that moves over the valley or sinks in a high; the mountains’ shadow; snow; and that thick fog cools from its top, gets stirred and can lift off as high fog. How dense the fog is, the model does not say.",
+        "link_cloudform": "Where air reaches its dew point when it rises instead of lying still:"
+      },
+      "sweet": {
+        "trick": "The trick is the shape. On a plain the same cold is spread over a lot of air. In the valley it flows together where there is little room. The same October night that cools the village to 1.1 °C would bring a plain only to 3.9 °C in this model.",
+        "shape": "December shows how close the contest between sun and fog is: if the fog throws back only 70 % of the light instead of 75, it is gone on the first afternoon in this model. Small differences decide here over a whole day.",
+        "real": "Real fog obeys more than this model. With a high over the Alps, says MeteoSwiss, its top settles at 800 to 900 m above sea level, and the bise lifts it higher. In a large basin in the USA it was mostly warm air masses above that built up the lid in winter, not single clear nights. On 28 December 2025 a balloon over Payerne measured −6 °C at the coldest point and +8 °C a few hundred metres higher.",
+        "link_foehn": "How wind across the mountains warms the valley:"
+      },
+      "symbols": {
+        "Tz": "temperature at height z",
+        "z": "height above the valley floor",
+        "T0": "temperature on the valley floor in the evening, 10",
+        "a": "fall of the temperature with height in the evening, 0.0065",
+        "h": "height of the lid above the valley floor",
+        "k": "how much colder than in the evening it is with every metre below the lid, 0.0217",
+        "zN": "top of the fog above the valley floor",
+        "dT": "distance of the evening air from its dew point",
+        "b": "fall of the dew point with height, 0.0018",
+        "Q": "heat the air lacks, per square metre",
+        "rho": "density of the air, 1.2",
+        "cp": "heat capacity of the air, 1003.5",
+        "f": "width of the valley floor against the width between the rims",
+        "H": "height of the rims above the valley floor, 1000",
+        "L": "heat that vapour gives off as it condenses, 2,501,000",
+        "W": "water that has condensed, per square metre",
+        "Qt": "missing heat at time t",
+        "t": "time after sunset",
+        "q": "heat the ground loses, 24",
+        "A": "share of the light the fog throws back",
+        "S": "heat of the sun on a clear day",
+        "ta": "time of sunrise",
+        "D": "length of the day"
+      }
+    },
+    "checks": {
+      "cases": {
+        "valleyfog": {
+          "sunlight": {
+            "title": "Sun above the air: 32.2 MJ/m²",
+            "setting": "The FAO’s example: 3 September, 20° south. The page itself reckons with 47° north.",
+            "reads": "The page shows the month’s value after the way through clear air: the sun of a clear day.",
+            "why": "Checks how much heat the sun can bring in a day. The FAO, the UN’s agriculture organisation, works it out."
+          },
+          "daylight": {
+            "title": "Length of the day: 11.7 h",
+            "setting": "The same example: 3 September, 20° south.",
+            "reads": "The page shows the length of the night; day and night together make 24 h.",
+            "why": "Checks how long day and night are. That decides who wins, the sun or the fog."
+          },
+          "clears": {
+            "title": "The fog is gone after 17.9 h",
+            "setting": "Stull’s example: a day of 12 h, fog from 3 h after sunset, 60 % thrown back. The page only sets the 60 %.",
+            "reads": "When the first fog is gone. The page comes to another time, for the day, the sun and the start are different.",
+            "why": "Checks the give and take of loss and sun: after 17.9 h the sun has given as much as the ground has lost."
+          },
+          "rises": {
+            "title": "Below the lid it gets 1.52 K warmer every 100 m",
+            "setting": "October, at the first sunrise.",
+            "reads": "The slope of the temperature below the lid.",
+            "why": "Checks that in the pool of cold air it really gets warmer upwards, not just less cold than it should be.",
+            "step": "What was measured is the temperature the air would have if it were brought to one and the same height: it rises by 0.020 to 0.035 K per metre, here 0.025. Air cools by 9.80665/1003.5 = 0.00977 K per metre as it is lifted. That leaves 0.01523 K per metre."
+          },
+          "plain": {
+            "title": "Cold air on a dry plain: 322 m deep",
+            "setting": "December, valley floor 100 %, dew point 10 K lower, at the first sunrise.",
+            "reads": "The lid at the first sunrise.",
+            "why": "Checks the halving: without slopes and without fog the height can be solved for by hand.",
+            "step": "The night lasts 15.67 h. At 24.08 W/m², 1.359 MJ/m² are missing at its end. Twice that, divided by 1.2 · 1003.5 · 0.02173, and the root of it: 322.3 m."
+          },
+          "pool": {
+            "title": "A pool of cold air 400 m deep lacks 1.093 MJ/m²",
+            "setting": "October, 4 K above the dew point, valley floor 30 %, 12.6 h after sunset.",
+            "reads": "The lid in the drawing then stands at 400 m.",
+            "why": "Checks the sum with slope and fog in another way.",
+            "step": "Added up centimetre by centimetre: the heat each layer lacks, and the heat of the vapour that has condensed in it, times its width. The page does the first with a formula and the second in 20 sections."
+          }
+        }
+      },
+      "symbols": {
+        "valleyfog_phi": "latitude, negative in the south",
+        "valleyfog_delta": "height of the sun above the celestial equator, as an angle",
+        "valleyfog_omega": "half of the sun’s arc by day, as an angle",
+        "valleyfog_Q": "heat the air lacks, per square metre",
+        "valleyfog_h": "height of the lid above the floor",
+        "valleyfog_k": "how much colder than in the evening it is with every metre below the lid, 0.0217",
+        "valleyfog_rho": "density of the air, 1.2",
+        "valleyfog_cp": "heat capacity of the air, 1003.5",
+        "valleyfog_Ra": "heat of the sun in a day, above the air",
+        "valleyfog_G": "heat of the sun in a minute, 0.0820",
+        "valleyfog_d": "effect of the distance to the sun, close to 1",
+        "valleyfog_D": "length of the day",
+        "valleyfog_t": "time after sunset that is sought",
+        "valleyfog_t0": "time at which the fog forms",
+        "valleyfog_ta": "time of sunrise",
+        "valleyfog_q": "the ground’s loss as cooling times height, 0.02",
+        "valleyfog_A": "share of the light the fog throws back",
+        "valleyfog_S": "heat of the day’s sun, expressed in the same way",
+        "valleyfog_rise": "rise of the temperature with height",
+        "valleyfog_gamma": "rise of the temperature, converted to one height, 0.025",
+        "valleyfog_g": "acceleration of free fall, 9.80665",
+        "valleyfog_z": "height above the valley floor",
+        "valleyfog_L": "heat that vapour gives off as it condenses, 2,501,000",
+        "valleyfog_w": "water condensed in a cubic metre",
+        "valleyfog_b": "width of the valley at height z against the width between the rims"
+      }
+    }
+  }
+}

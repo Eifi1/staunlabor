@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "valleyfog": {
+      "at": {
+        "valley": "Una valle d’autunno, tagliata da un lato all’altro, con un villaggio sul fondo e un rifugio 600 m più in alto. Blu è l’aria più fredda che alla sera: più è blu, più è fredda. Grigia è la nebbia. La linea tratteggiata è il coperchio: fin lì salendo fa più caldo, sopra di nuovo più freddo.",
+        "page": "Lasci passare tre notti e tre giorni, due ore ogni secondo. Osservi la temperatura nel villaggio e al rifugio. Poi imposti dicembre."
+      },
+      "view_scene": "Una valle in sezione: in basso aria fredda e nebbia sopra il villaggio, più su un rifugio sul pendio",
+      "view_profile": "Diagramma: temperatura e punto di rugiada dell’aria dal fondovalle a 1000 m più in alto",
+      "view_days": "Diagramma: fin dove arrivano l’aria fredda e la nebbia in tre notti e tre giorni",
+      "scene": {
+        "night": "Notte {{number}}, {{h}} h dopo il tramonto",
+        "day": "Giorno {{number}}, {{h}} h dopo l’alba"
+      },
+      "chart": {
+        "now": "Temperatura adesso",
+        "evening": "Temperatura la prima sera",
+        "dew": "Punto di rugiada: al di sotto c’è nebbia",
+        "celsius": "°C",
+        "lid": "Coperchio dell’aria fredda, m sul fondo",
+        "fog": "Nebbia",
+        "night": "Notte",
+        "hours": "Ore dopo il primo tramonto"
+      },
+      "play": {
+        "title": "Tre notti nella valle",
+        "hint": "Faccia partire l’orologio. Confronti poi ottobre e dicembre, e renda la valle stretta o larga in basso.",
+        "caption": "Le altezze sono in scala; la larghezza della valle, le case, il sole e la luna sono disegnati liberamente. Sopra i bordi non si calcola nulla.",
+        "profile_caption": "I punti sono il villaggio e il rifugio. Nella zona grigia l’aria è più fredda del suo punto di rugiada della sera: lì c’è nebbia.",
+        "days_caption": "La linea verticale mostra dove si trova l’orologio.",
+        "month": "Mese",
+        "gap": "Aria della sera sopra il suo punto di rugiada",
+        "gap_hint": "Di tanto deve raffreddarsi l’aria sul fondovalle perché si formi la nebbia. Numero piccolo: aria umida.",
+        "albedo": "Luce del sole rimandata dalla nebbia",
+        "albedo_hint": "Con nebbia fitta è dal 60 al 90 %, secondo il manuale di Roland Stull.",
+        "floor": "Larghezza del fondovalle",
+        "floor_hint": "Rispetto alla larghezza tra i bordi. 100 % significa una pianura, nessuna valle.",
+        "hours": "Tempo dopo il primo tramonto",
+        "tiles": {
+          "night": "Durata della notte",
+          "lid": "Coperchio alla prima alba",
+          "floor": "Nel villaggio alla prima alba",
+          "plain": "Lo stesso in una pianura",
+          "loss": "Calore che il suolo perde in 24 h",
+          "sun": "Sole di una giornata limpida"
+        },
+        "status": {
+          "none": "Niente aria fredda nella valle: nel villaggio ci sono {{floor}} °C, al rifugio {{hut}} °C.",
+          "pool": "L’aria fredda arriva a {{lid}} m di altezza nella valle, senza nebbia. Nel villaggio ci sono {{floor}} °C, al rifugio {{hut}} °C.",
+          "fog_day": "Nel villaggio è grigio e ci sono {{floor}} °C; al rifugio splende il sole, con {{hut}} °C. La nebbia arriva a {{fog}} m di altezza.",
+          "fog_night": "La nebbia arriva a {{fog}} m di altezza. Nel villaggio ci sono {{floor}} °C, al rifugio, sotto le stelle, {{hut}} °C.",
+          "hut_in_fog": "La nebbia arriva a {{fog}} m di altezza e avvolge anche il rifugio. Nel villaggio ci sono {{floor}} °C, al rifugio {{hut}} °C."
+        },
+        "first_fog": {
+          "none": "In questi tre giorni non si forma nebbia.",
+          "stays": "La prima nebbia arriva {{from}} h dopo il primo tramonto e resta fino alla fine dei tre giorni.",
+          "gone": "La prima nebbia arriva {{from}} h dopo il primo tramonto e {{until}} h dopo quel tramonto è sparita."
+        }
+      },
+      "model": {
+        "night": "In una sera qualsiasi in alto fa più freddo che in basso. In una notte limpida il suolo cede calore al cielo, e l’aria che lo tocca si raffredda con lui. L’aria fredda è più pesante di quella calda. Scende lungo i pendii e resta nella valle.",
+        "tub": "La valle si riempie come una vasca. All’aria più in alto non manca calore; resta com’era alla sera. Così l’ordine si rovescia: dal villaggio in su dapprima fa più caldo. Gli specialisti la chiamano inversione.",
+        "profile": "La temperatura all’altezza z, finché z sta sotto il coperchio h. Nel modello lì fa 1,5 °C in più ogni 100 m, e sopra il coperchio 0,65 °C in meno ogni 100 m. Alla fine della prima notte di ottobre ci sono 1,1 °C nel villaggio, 7,3 °C al coperchio, a 410 m di altezza, e 6,1 °C al rifugio.",
+        "lid": "Perché non si mescola? L’aria pesante sta già in basso. Chi la solleva la porta in un’aria più leggera, e lei ricade. Per questo anche il fumo e i gas di scarico restano sotto il coperchio.",
+        "fog": "Fino a questa altezza arriva la nebbia, ma mai sopra il coperchio. La nebbia si forma dove l’aria diventa più fredda del suo punto di rugiada: allora non può più trattenere tutto il vapore, che si trasforma in goccioline. In ottobre nel modello sono 288 m alla fine della prima notte.",
+        "sun": "Di giorno il sole deve restituire il calore. La nebbia si difende: è bianca e qui rimanda tre quarti della luce. Nel modello, in ottobre il resto basta, e 4,7 h dopo l’alba la nebbia è sparita. In dicembre lascia passare solo 1,8 MJ di una giornata limpida per metro quadrato, ma il suolo perde 2,1 MJ in 24 h. Così nel modello la nebbia cresce di notte in notte, da 320 m a 366 m e 408 m.",
+        "link_mountain": "Perché di solito salendo fa più freddo:"
+      },
+      "computed": {
+        "start": "Si calcola con il calore che manca all’aria dalla sera in poi. Decide fin dove arriva l’aria fredda:",
+        "deficit": "A sinistra il calore mancante per metro quadrato tra i bordi della valle. La prima riga è il raffreddamento, sommato strato per strato; in alto la valle è più larga, perciò le due parti. La seconda riga si aggiunge: il vapore che diventa goccioline cede calore, e la notte deve portarne via altrettanto in più.",
+        "halving": "Si cerca il coperchio h per un calore noto. La pagina dimezza l’altezza tra fondo e bordo ancora e ancora, finché il conto torna.",
+        "balance": "Così cambia il calore mancante in un giorno di nebbia. Il suolo perde sempre lo stesso, anche di giorno. Il secondo termine conta dall’alba al tramonto ed è la luce che la nebbia lascia passare. Si calcola a passi di un decimo d’ora; senza nebbia il suolo rimanda ancora il 23 %.",
+        "assumed": "Si suppongono 10 °C nel villaggio la prima sera, una perdita di 24 W/m² secondo un esempio del manuale di Stull, un aumento del calore sotto il coperchio entro quanto misurato in valli dell’ovest degli Stati Uniti e un cielo senza nuvole a 47° nord. Tutto il calore della luce che passa va all’aria; in realtà una parte va nel suolo e serve ad asciugarlo.",
+        "left_out": "Non calcolati: il vento, soprattutto la bise, il vento freddo da nord-est dell’Altopiano svizzero; l’aria calda che passa sopra la valle o scende in un’alta pressione; l’ombra dei monti; la neve; e il fatto che una nebbia spessa si raffredda dall’alto, si rimescola e può sollevarsi come nebbia alta. Quanto è fitta la nebbia, il modello non lo dice.",
+        "link_cloudform": "Dove l’aria raggiunge il suo punto di rugiada quando sale invece di restare ferma:"
+      },
+      "sweet": {
+        "trick": "Il trucco è la forma. In una pianura lo stesso freddo si distribuisce su molta aria. Nella valle confluisce dove c’è poco spazio. La stessa notte di ottobre che raffredda il villaggio a 1,1 °C porterebbe una pianura, nel modello, solo a 3,9 °C.",
+        "shape": "Dicembre mostra quanto è serrata la lotta tra sole e nebbia: se la nebbia rimanda solo il 70 % della luce invece del 75, nel modello sparisce già il primo pomeriggio. Qui piccole differenze decidono di un giorno intero.",
+        "real": "La nebbia vera obbedisce a più cose di questo modello. Con un’alta pressione sulle Alpi, secondo MeteoSvizzera, il suo limite superiore si assesta tra 800 e 900 m sul mare, e la bise lo alza. In un grande bacino negli Stati Uniti, d’inverno furono soprattutto masse d’aria calda al di sopra a formare il coperchio, non singole notti limpide. Il 28 dicembre 2025 un pallone sopra Payerne misurò −6 °C nel punto più freddo e +8 °C qualche centinaio di metri più in alto.",
+        "link_foehn": "Come il vento che supera i monti scalda la valle:"
+      },
+      "symbols": {
+        "Tz": "temperatura all’altezza z",
+        "z": "altezza sopra il fondovalle",
+        "T0": "temperatura sul fondovalle alla sera, 10",
+        "a": "calo della temperatura con l’altezza alla sera, 0,0065",
+        "h": "altezza del coperchio sopra il fondovalle",
+        "k": "di quanto fa più freddo che alla sera a ogni metro sotto il coperchio, 0,0217",
+        "zN": "limite superiore della nebbia sopra il fondovalle",
+        "dT": "distanza dell’aria della sera dal suo punto di rugiada",
+        "b": "calo del punto di rugiada con l’altezza, 0,0018",
+        "Q": "calore che manca all’aria, per metro quadrato",
+        "rho": "densità dell’aria, 1,2",
+        "cp": "capacità termica dell’aria, 1003,5",
+        "f": "larghezza del fondovalle rispetto alla larghezza tra i bordi",
+        "H": "altezza dei bordi sopra il fondovalle, 1000",
+        "L": "calore che il vapore cede condensando, 2 501 000",
+        "W": "acqua condensata, per metro quadrato",
+        "Qt": "calore mancante al tempo t",
+        "t": "tempo dopo il tramonto",
+        "q": "calore che il suolo perde, 24",
+        "A": "parte della luce che la nebbia rimanda",
+        "S": "calore del sole di una giornata limpida",
+        "ta": "ora dell’alba",
+        "D": "durata del giorno"
+      }
+    },
+    "checks": {
+      "cases": {
+        "valleyfog": {
+          "sunlight": {
+            "title": "Sole sopra l’aria: 32,2 MJ/m²",
+            "setting": "L’esempio della FAO: 3 settembre, 20° sud. La pagina stessa calcola con 47° nord.",
+            "reads": "Sulla pagina c’è il valore del mese dopo il percorso nell’aria limpida: il sole di una giornata limpida.",
+            "why": "Verifica quanto calore può portare il sole in un giorno. La FAO, l’organizzazione dell’ONU per l’agricoltura, ne mostra il calcolo."
+          },
+          "daylight": {
+            "title": "Durata del giorno: 11,7 h",
+            "setting": "Lo stesso esempio: 3 settembre, 20° sud.",
+            "reads": "Sulla pagina c’è la durata della notte; giorno e notte insieme fanno 24 h.",
+            "why": "Verifica quanto durano giorno e notte. Da questo dipende chi vince, il sole o la nebbia."
+          },
+          "clears": {
+            "title": "La nebbia è sparita dopo 17,9 h",
+            "setting": "L’esempio di Stull: giorno di 12 h, nebbia da 3 h dopo il tramonto, 60 % rimandato. La pagina imposta solo il 60 %.",
+            "reads": "Quando la prima nebbia è sparita. Sulla pagina risulta un altro tempo, perché giorno, sole e inizio sono diversi.",
+            "why": "Verifica il dare e avere tra perdita e sole: dopo 17,9 h il sole ha dato quanto il suolo ha perso."
+          },
+          "rises": {
+            "title": "Sotto il coperchio fa 1,52 K in più ogni 100 m",
+            "setting": "Ottobre, alla prima alba.",
+            "reads": "La pendenza della temperatura sotto il coperchio.",
+            "why": "Verifica che nel lago di aria fredda salendo faccia davvero più caldo, e non solo meno freddo del dovuto.",
+            "step": "È stata misurata la temperatura che l’aria avrebbe se la si portasse a una stessa altezza: sale da 0,020 a 0,035 K per metro, qui 0,025. Sollevandola, l’aria si raffredda di 9,80665/1003,5 = 0,00977 K per metro. Restano 0,01523 K per metro."
+          },
+          "plain": {
+            "title": "Aria fredda su una pianura asciutta: 322 m di altezza",
+            "setting": "Dicembre, fondovalle 100 %, punto di rugiada 10 K più basso, alla prima alba.",
+            "reads": "Il coperchio alla prima alba.",
+            "why": "Verifica i dimezzamenti: senza pendii e senza nebbia l’altezza si ricava a mano.",
+            "step": "La notte dura 15,67 h. Con 24,08 W/m² alla fine mancano 1,359 MJ/m². Il doppio, diviso per 1,2 · 1003,5 · 0,02173, e poi la radice: 322,3 m."
+          },
+          "pool": {
+            "title": "A un lago di aria fredda di 400 m mancano 1,093 MJ/m²",
+            "setting": "Ottobre, 4 K sopra il punto di rugiada, fondovalle 30 %, 12,6 h dopo il tramonto.",
+            "reads": "Il coperchio nel disegno sta allora a 400 m.",
+            "why": "Verifica la somma con pendio e nebbia per un’altra via.",
+            "step": "Sommato centimetro per centimetro: il calore che manca a ogni strato, più quello del vapore che vi si è condensato, per la sua larghezza. La pagina fa la prima parte con una formula e la seconda in 20 tratti."
+          }
+        }
+      },
+      "symbols": {
+        "valleyfog_phi": "latitudine, negativa a sud",
+        "valleyfog_delta": "altezza del sole sull’equatore celeste, come angolo",
+        "valleyfog_omega": "metà dell’arco diurno del sole, come angolo",
+        "valleyfog_Q": "calore che manca all’aria, per metro quadrato",
+        "valleyfog_h": "altezza del coperchio sopra il suolo",
+        "valleyfog_k": "di quanto fa più freddo che alla sera a ogni metro sotto il coperchio, 0,0217",
+        "valleyfog_rho": "densità dell’aria, 1,2",
+        "valleyfog_cp": "capacità termica dell’aria, 1003,5",
+        "valleyfog_Ra": "calore del sole in un giorno, sopra l’aria",
+        "valleyfog_G": "calore del sole in un minuto, 0,0820",
+        "valleyfog_d": "effetto della distanza dal sole, vicino a 1",
+        "valleyfog_D": "durata del giorno",
+        "valleyfog_t": "tempo cercato dopo il tramonto",
+        "valleyfog_t0": "momento in cui si forma la nebbia",
+        "valleyfog_ta": "ora dell’alba",
+        "valleyfog_q": "perdita del suolo come raffreddamento per altezza, 0,02",
+        "valleyfog_A": "parte della luce che la nebbia rimanda",
+        "valleyfog_S": "calore del sole del giorno, espresso allo stesso modo",
+        "valleyfog_rise": "aumento della temperatura con l’altezza",
+        "valleyfog_gamma": "aumento della temperatura, riportata a una stessa altezza, 0,025",
+        "valleyfog_g": "accelerazione di gravità, 9,80665",
+        "valleyfog_z": "altezza sopra il fondovalle",
+        "valleyfog_L": "calore che il vapore cede condensando, 2 501 000",
+        "valleyfog_w": "acqua condensata in un metro cubo",
+        "valleyfog_b": "larghezza della valle all’altezza z rispetto alla larghezza tra i bordi"
+      }
+    }
+  }
+}

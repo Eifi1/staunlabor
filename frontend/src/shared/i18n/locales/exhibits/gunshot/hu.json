@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "gunshot": {
+      "at": {
+        "shot": "Egy puskalövés felülről nézve. Balra van a fegyver, jobbra, a lövedék pályája mellett egy mikrofon. A puskalövedék többnyire gyorsabban repül a hangnál. Ezért két hang keletkezik: a fegyver dörrenése a csőtorkolatnál és a lövedék csattanása, egy kis hangrobbanás, amelyet egész pályáján magával húz.",
+        "page": "A kör a fegyver dörrenése, a lövedék mögötti ék a saját csattanása. Figyelje meg, melyik ér előbb a mikrofonhoz, azután pedig a szaggatott vonalakat: ezek mutatják, honnan jött az egyik és a másik hang."
+      },
+      "view_scene": "Egy lövés felülről: balra körben terjed a fegyver dörrenése, a lövedék éket húz maga után, jobbra áll a mikrofon",
+      "view_chart": "Diagram: a várakozás a villanástól a dörrenésig és az első hangtól a másodikig, a fegyver távolsága szerint",
+      "view_lead": "Három sáv: mennyi idő kell a hangnak és a lövedéknek 100 m-hez, és mekkora a lövedék előnye",
+      "scene": {
+        "mic": "mikrofon",
+        "gun": "fegyver",
+        "crack": "a lövedék csattanása",
+        "blast": "a fegyver dörrenése"
+      },
+      "chart": {
+        "flash": "A villanástól a fegyver dörrenéséig, s",
+        "assumed": "A két hang között, állandó {{v}} m/s-nál",
+        "bullet": "A két hang között, ezzel a lövedékkel",
+        "axis": "Távolság a pálya mentén, m"
+      },
+      "lead": {
+        "sound": "Hang: {{ms}} ms 100 m-hez",
+        "bullet": "Lövedék 800 m/s-mal: {{ms}} ms",
+        "lead": "Előny: {{ms}} ms"
+      },
+      "play": {
+        "title": "Két hang, egy lövés",
+        "hint": "Indítsa el az órát. Azután vigye messzebb a mikrofont, és hasonlítsa össze a két hang közötti időt.",
+        "caption": "Felülről nézve, a távolságok és a hullámok méretarányosak. A szaggatott vonalak oda vezetnek vissza, ahonnan az egyes hangok indultak.",
+        "chart_caption": "Aki látja a villanást, annak elég a hang sebessége. Aki csak a két hangot hallja, annak a lövedék sebessége is kell. A pontok az Ön mikrofonját jelölik.",
+        "along_m": "Távolság a pálya mentén",
+        "along_m_hint": "A fegyvertől a mikrofonig, a lövés irányában mérve.",
+        "beside_m": "Távolság a pályától oldalra",
+        "beside_m_hint": "0 m-nél a lövedék közvetlenül a mikrofon mellett repül el.",
+        "muzzle_m_s": "Sebesség a csőtorkolatnál",
+        "muzzle_m_s_hint": "20 °C-on 343 m/s alatt a lövedék lassabb a hangnál.",
+        "temperature_c": "A levegő hőmérséklete",
+        "temperature_c_hint": "Melegebb levegőben gyorsabb a hang.",
+        "air": "Levegő",
+        "air_brakes": "fékezi a lövedéket",
+        "air_even": "nem fékez",
+        "status": {
+          "ready": "A lövés még nem dördült el.",
+          "flying": "{{s}} s elteltével a lövedék {{m}} m-re jutott. A mikrofonnál még semmi sem hallatszik.",
+          "cracked": "{{s}} s elteltével megérkezett a lövedék csattanása. A fegyver dörrenése még úton van.",
+          "done": "Először a lövedék csattant, {{gap}} ms múlva dörrent a fegyver. Távolsága {{m}} m.",
+          "done_far": "Először a lövedék csattant, {{gap}} ms múlva dörrent a fegyver. Távolsága {{m}} m. Itt a lövedék már lassabb volt a hangnál, ezért az előny alig nő tovább.",
+          "done_slow": "{{s}} s elteltével a fegyver dörrent, más semmi. Ez a lövedék lassabb a hangnál, és nem csattan.",
+          "done_aside": "{{s}} s elteltével a fegyver dörrent, más semmi. A mikrofon túlságosan oldalt áll: a lövedék csattanása elkerüli."
+        },
+        "tiles": {
+          "gap": "A két hang közötti idő",
+          "estimate": "Az ebből adódó távolság, 800 m/s-ot feltételezve",
+          "shortcut": "Hibásan számolva: idő szorozva a hang sebességével",
+          "crack": "A lövedék csattanása ennyi idő után",
+          "sent": "Ilyen messze keletkezett a fegyvertől",
+          "apart": "A két hang iránya közötti szög",
+          "cone": "Az ék félszöge a csőtorkolatnál",
+          "passing": "Sebesség a mikrofonnál",
+          "reach": "Gyorsabb a hangnál eddig",
+          "none": "nincs lövedékcsattanás",
+          "slower": "lassabb a hangnál",
+          "all_the_way": "az egész pályán"
+        }
+      },
+      "model": {
+        "intro": "A pályához közeli mikrofon számára ez versenyfutás: a fegyver dörrenése és a lövedék együtt indul, a lövedék gyorsabb, és a saját csattanása vele együtt érkezik. Minden méterrel ugyanannyival nő az előnye, amíg a sebessége nem változik.",
+        "gap": "A két hang közötti idő a hang futásideje mínusz a lövedék repülési ideje. Megfordítva: a mért időből adódik a távolság.",
+        "speed": "Átlagosan 800 m/s-mal és 20 °C-os levegőben a két hang közötti minden másodperc 601 m-nek felel meg. A sebességet azonban ismerni kell: egy 2024-es felvételen egy hangszakértő 217 ms-ot mért. 800 m/s-ot feltételezve ez 135 m volt; 600 m/s-mal 182 m, 900 m/s-mal 124 m lett volna.",
+        "cone_intro": "Ha a mikrofon a pálya mellett áll, a lövedék csattanásának még oda kell érnie hozzá. Nem minden irányba indul, hanem ferdén előre:",
+        "cone": "A pályához képest ebben a szögben hagyja el a csattanás a lövedéket; a látható ék erre merőleges. 840 m/s-nál ez 66°, az ék félszöge pedig 24°.",
+        "aside": "Ezért a fegyver mellett és mögött csak a fegyver hallatszik. 840 m/s-nál és 20 °C-on a lövedék csattanása csak oda jut el, ami a fegyvertől nézve 66°-nál kevésbé tér el a lövés irányától.",
+        "link_boom": "Ugyanez a hangrobbanás, sokkal nagyobban és felülről:"
+      },
+      "computed": {
+        "sound_intro": "A hang sebessége a hőmérséklettől függ:",
+        "sound": "20 °C-on 343 m/s.",
+        "brake_intro": "A levegő fékezi a lövedéket. Amíg jóval gyorsabb a hangnál, a közegellenállás nagyjából a sebesség 3/2-ik hatványával nő. Ekkor a sebesség négyzetgyöke egyenletesen csökken:",
+        "brake": "Így minden helyen adódik a sebesség és a repülési idő. Az egyetlen szám, κ, egyetlen lövedékből származik, amely 841 m/s-mal indul, és 135 m után még 749,5 m/s-os. Más lövedékek másképp fékeződnek.",
+        "first_intro": "A pálya minden pontjából indul egy darab csattanás. Először az hallatszik, amelyik a leghamarabb ér a mikrofonhoz:",
+        "first": "Repülési idő az x helyig és onnan a hang útja a mikrofonig, együtt a lehető legrövidebb. A helyet a gép ismételt felezéssel találja meg; ott cos θ = c/v.",
+        "limit": "840 m/s-os kezdősebességgel a lövedék a modellben 870 m után olyan lassú, mint a hang. A pálya közelében a két hang közötti idő addig 914 ms-ra nő, azután nem változik. Távolabb tehát már nem árulja el a távolságot. A fékezés törvénye csak a hangsebesség 1,2-szereséig igazolt, ezért az utolsó szakasz bizonytalan. Utána az oldal a hang sebességével rajzolja tovább a lövedéket. Azt a lövedéket is fékezés nélkül rajzolja, amely már a hangnál lassabban indul; a hallottakon ez nem változtat.",
+        "left_out": "Nem számoltuk: a talaj és a falak visszhangját, a szelet, a melegebb és hidegebb légrétegeket, a lövedék esését és a hangok erejét. A pályától távol a lövedék csattanása elveszhet a zajban."
+      },
+      "sweet": {
+        "trick": "Zivatarban a villámtól a mennydörgésig számolunk; a fény gyakorlatilag azonnal ott van, a hangnak pedig 1 km-hez nagyjából 3 s kell. Itt az első hírnök nem a fény, hanem a lövedék, és annak is idő kell. Aki a két hang közötti időt egyszerűen megszorozza a hang sebességével, túl közelre jut: a fenti példában 188 m-re 400 m helyett. Azt kell kérdezni, mennyi előnyt szerez a lövedék méterenként.",
+        "caption": "Mennyibe kerül 100 m 20 °C-on: az előny a két hang közötti idő, a pálya közelében.",
+        "unknown": "Teljesen pontos így sem lesz. A fenti példában a feltételezett 800 m/s 330 m-hez vezet 400 m helyett: a lövedék útközben lassult, és a mikrofon 20 m-re van a pályától. Aki látja a torkolattüzet, jobban jár: a villanástól a fegyver dörrenéséig csak a hang számít.",
+        "direction": "Az első hang az irányt illetően is megtéveszt. Nem a fegyvertől jön, hanem a pályának arról a pontjáról, ahol keletkezett. A példában ez 386 m-rel a fegyver előtt van, szinte a mikrofon mellett, és a két irány 52°-ra tér el egymástól. Csak a második hang mutat a fegyver felé.",
+        "link_thunder": "Hogyan árulja el a mennydörgés a villám távolságát:"
+      },
+      "symbols": {
+        "dt": "a két hang közötti idő",
+        "L": "a fegyver távolsága a pálya mentén",
+        "c": "a hang sebessége",
+        "v": "a lövedék sebessége, a pályára átlagolva",
+        "mu": "a lövedék mögötti ék félszöge",
+        "v0": "sebesség a csőtorkolatnál",
+        "kappa": "mennyire fékez a levegő, itt 0,0120",
+        "b": "a mikrofon távolsága a pályától",
+        "theta": "a pálya és a csattanás útja közötti szög",
+        "temperature": "a levegő hőmérséklete",
+        "vx": "a lövedék sebessége x út után",
+        "x": "út a csőtorkolattól",
+        "tx": "repülési idő odáig",
+        "tK": "a csattanás megérkezése a mikrofonhoz",
+        "rho": "út az x helytől a mikrofonig"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "gunshot_dt": "a két hang közötti idő",
+        "gunshot_L": "a fegyver távolsága a pálya mentén",
+        "gunshot_c": "a hang sebessége",
+        "gunshot_v": "a lövedék sebessége, a pályára átlagolva",
+        "gunshot_mu": "a lövedék mögötti ék félszöge",
+        "gunshot_v0": "sebesség a csőtorkolatnál",
+        "gunshot_kappa": "mennyire fékez a levegő, itt 0,0120",
+        "gunshot_b": "a mikrofon távolsága a pályától",
+        "gunshot_xK": "a pálya pontja, ahol a csattanás keletkezett",
+        "gunshot_t": "repülési idő a mikrofonig",
+        "gunshot_vL": "sebesség a mikrofonnál",
+        "gunshot_s": "az út, amelyen a lövedék gyorsabb a hangnál"
+      },
+      "cases": {
+        "gunshot": {
+          "cone": {
+            "title": "Az ék félszöge: 23,2°",
+            "setting": "6,3 m előre, 3,7 m a pálya mellett, 831,5 m/s, −5,4 °C, fékezés nélkül.",
+            "reads": "Az ék félszöge a csőtorkolatnál.",
+            "why": "Azt ellenőrzi, hogyan adódik az ék a két sebességből. A forrás 831,5 és 328 m/s-ot ad meg."
+          },
+          "recorded": {
+            "title": "Mérve: 4,39 ms a két hang között",
+            "setting": "6,3 m előre, 3,7 m a pálya mellett, 831,5 m/s, −5,4 °C, fékezés nélkül.",
+            "reads": "A két hang közötti idő.",
+            "why": "Mindkét érkezést egy felvett lövésen ellenőrzi. A távolságok csak 10 cm-re pontosak, ezért 2 % eltérés megengedett."
+          },
+          "sent": {
+            "title": "Itt keletkezett a csattanás: 4,75 m",
+            "setting": "6,3 m előre, 3,7 m a pálya mellett, 831,5 m/s, −5,4 °C, fékezés nélkül.",
+            "reads": "Milyen messze keletkezett a csattanás a fegyvertől.",
+            "why": "Azt ellenőrzi, a pálya mely pontjáról jön az első hang. A távolságok itt is 10 cm-re kerekítettek; 1 % megengedett."
+          },
+          "estimate": {
+            "title": "Távolság 217 ms-ból: 135 m",
+            "setting": "182 m előre, a pálya közelében, 600 m/s fékezés nélkül, 31,7 °C.",
+            "reads": "A távolság 800 m/s-ot feltételezve.",
+            "why": "A forrás mindkét számát egyszerre ellenőrzi: ha a lövedék csak 600 m/s-os volna, a fegyver pedig 182 m-re, 800 m/s-mal ugyanaz a 135 m-es becslés adódna."
+          },
+          "brake": {
+            "title": "135 m átlagosan 795 m/s-mal: 169,8 ms",
+            "setting": "135 m előre, a pálya közelében, 841 m/s, fékezéssel.",
+            "reads": "Mikor érkezik a lövedék csattanása.",
+            "why": "A fékezett lövedék repülési idejét ellenőrzi. A fékezés mértéke ugyanebből a két sebességből származik, így az eset magát a törvényt nem ellenőrzi."
+          },
+          "longest": {
+            "title": "A leghosszabb idő a két hang között: 914 ms",
+            "setting": "1000 m előre, a pálya közelében, 840 m/s, 20 °C, fékezéssel.",
+            "reads": "A két hang közötti idő.",
+            "why": "Azt ellenőrzi, hogy az előny nem nő tovább, ha a lövedék már olyan lassú, mint a hang. Mérést erről nem találtunk.",
+            "step": "A három sebesség négyzetgyökéből 870 m adódik, amíg a lövedék 343 m/s-ra lassul. A hangnak ehhez 2534 ms kell, a lövedéknek 1620 ms."
+          }
+        }
+      }
+    }
+  }
+}

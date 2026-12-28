@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "revolvingdoor": {
+      "at": {
+        "doors": "Two doors lead into the same warm house: on the left a swing door, seen from the side, on the right a revolving door, seen from above. One person goes in through each.",
+        "page": "The bars below count how much cold air comes in meanwhile. As much warm air leaves the house, and the cold air has to be heated. Move the sliders: the open window at the top of the stairwell changes the most."
+      },
+      "view_doors": "On the left a house in section with a swing door and air streaming through its gap, on the right a revolving door from above with four bays; below each a bar for the cold air that has come in",
+      "view_chart": "Chart: heating power for the air of both doors; the colder it is outside, the more",
+      "view_measured": "Chart: air through a revolving door by the difference in temperature, computed as a line, measured as dots",
+      "play": {
+        "title": "Two doors, one person",
+        "hint": "Compare the two bars. Then close the window in the stairwell (0 m), and let the swing door stand open longer.",
+        "shaft_m": "Open window in the stairwell, height",
+        "shaft_hint": "0 m: everything up there is tight. Otherwise an opening of 0.5 m² stands open there, from 3 m up.",
+        "outside_c": "Temperature outside",
+        "people_min": "People per minute",
+        "hold_s": "Swing door stands wide open",
+        "hold_hint": "For each person. Opening and closing take another 3.7 s each.",
+        "rpm": "Speed of the revolving door",
+        "rpm_hint": "Turns per minute. Each person takes half a turn.",
+        "caption": "Blue arrows: cold air streams in, orange: warm air out, the longer the faster. Above the dashed line it streams out, below it in. On the right the colour of each bay shows how warm its air is; the dot is the person. The figures: the cold air that has come in so far.",
+        "chart_caption": "Heating power in kW to warm the air that came in to 20 °C, with the people, the doors and the window set above.",
+        "status": {
+          "saves": "People per minute: {{people}}. The air through the swing door costs {{swing}} kW of heating, through the revolving door {{revolving}} kW. The revolving door saves {{difference}} kW.",
+          "alike": "People per minute: {{people}}. The air through the swing door costs {{swing}} kW of heating, through the revolving door {{revolving}} kW. Here the two are about equally good.",
+          "costs": "People per minute: {{people}}. The air through the swing door costs {{swing}} kW of heating, through the revolving door {{revolving}} kW. Here the revolving door takes {{difference}} kW more.",
+          "queue": "They do not all get through: {{people}} people a minute want to go in, but at this speed the revolving door takes at most {{capacity}}, one in each bay. The others wait."
+        },
+        "tiles": {
+          "swing_m3": "Cold air for one person, swing door",
+          "revolving_m3": "Cold air for one person alone, revolving door",
+          "swing_kw": "Heating power, swing door",
+          "revolving_kw": "Heating power, revolving door",
+          "swing_min": "All the people, swing door",
+          "revolving_min": "All the people, revolving door",
+          "open": "Cold air through the wide-open swing door",
+          "neutral": "Where the direction changes: height above the floor",
+          "share": "Share of the bays’ air that the revolving door carries across",
+          "capacity": "The most the revolving door takes"
+        }
+      },
+      "scene": {
+        "swing": "Swing door",
+        "revolving": "Revolving door",
+        "outside": "outside",
+        "inside": "inside"
+      },
+      "chart": {
+        "swing": "through the swing door",
+        "revolving": "through the revolving door",
+        "axis_x": "temperature outside in °C"
+      },
+      "measured": {
+        "model": "computed, our model",
+        "points": "measured, Schutrum 1961",
+        "axis_x": "difference in temperature in degrees",
+        "caption": "Air in litres per second that a revolving door 2.1 m across carries over at 5 turns per minute. The dots were read off a chart."
+      },
+      "model": {
+        "intro": "Warm air is lighter than cold. When a door stands open, the heavy cold air flows in at the bottom and the warm air leaves at the top. In a tight house as much must leave as comes in; the direction then changes at half the door’s height.",
+        "open": "This is how much cold air comes through an open door. At 0 °C outside and 20 °C inside it is 0.42 m³ every second, or 25 m³ in a minute: a room of 10 m², 2.5 m high.",
+        "stairwell": "If a window is open at the top of the stairwell too, the house becomes a chimney: the warm air escapes at the top, and what comes through the door is almost all cold. With the window 20 m up it streams in through the whole door, 1.48 m³ a second, three and a half times as much as in the tight house.",
+        "drum": "The revolving door never joins inside and outside directly: there is always a wing between, and the chimney does not draw. But each of its four bays carries air across, as a bucket carries water. Outside, warm air flows out of the bay and cold air in; inside, the other way round.",
+        "half_turn": "This much cold air comes in with half a turn, one person’s. The whole door holds 6.9 m³. At 5 turns per minute and 0 °C it carries 59 % of its air across in the model, which makes 2.0 m³ for half a turn.",
+        "speed": "If it turns slowly, the bays have time to fill: at 2 turns per minute 3.2 m³ come in per person. At 10 it is only 1.1 m³, because the air can hardly keep up.",
+        "link_draft": "Why a tall house draws is shown by"
+      },
+      "computed": {
+        "level": "At each height the difference in weight drives the air with a different strength. At a certain height above the floor, the neutral level, it stands still. Below it the air streams in, above it out.",
+        "speed": "This is how fast the air is at the height y. The neutral level is searched for until as much leaves through door and window together as comes in. With the window 20 m up it lies 2.4 m above the floor, which is above the door.",
+        "passage": "The leaf of the swing door swings open in 3.7 s, stands open and swings shut again in 3.7 s. At each moment the air through the gap is worked out, and all of it added up. When many people come, the door stays open; never more comes in than through an open door.",
+        "bay": "This part of the bay’s air is exchanged on each side. At first the air flows as through an open door the size of the bay’s mouth, then ever more slowly the more has been exchanged. This approach is our own.",
+        "heat": "The heating power to warm the incoming air to 20 °C. At 0 °C and 5 people per minute, with the window 20 m up, it is 26.8 kW for the swing door and 4.4 kW for the revolving door, at −10 °C already 51.5 and 7.9 kW.",
+        "measured": "Schutrum and others measured on a revolving door of this size in 1961, with a light wind outside (0.9 m/s) and moving air inside (0.18 m/s); the model leaves out both. Above a difference of 5 degrees it gives between 5 % too little and 26 % too much. With equal temperatures on both sides the real door still carried 70 L/s across, in the model nothing: wings and wind stir the air even without a difference in temperature. A study of 2009 on a 1:10 scale model came to another conclusion: what the turning carries across does not depend on the difference in temperature at all.",
+        "ours": "Assumed are: 20 °C in the whole house, a door leaf of 0.9 m by 2 m, an opening of 0.5 m² at the top, a revolving door that turns only when someone comes, and that people share half a turn only once the door turns all the time.",
+        "left_out": "Not computed: wind; air dragged along by the leaf and the person (after Kiel and Wilson the leaf no longer counts from 3 to 5 degrees of difference on); that the bays go on exchanging air while the revolving door stands; that the room cools down. Closed doors are not quite tight either: on a modern revolving door 20 to 23 L/s were measured, at a pressure of 75 Pa."
+      },
+      "sweet": {
+        "trick": "A revolving door is always open and always shut. In the model it helps most where the house draws like a chimney, because it interrupts that draught. With a window open 20 m up in the stairwell, one person lets in 12.4 m³ of cold air through the swing door in the model, and 2.0 m³ through the revolving door, a sixth of it.",
+        "tight": "If the house is otherwise tight, the advantage shrinks: 2.8 m³ against 2.0 m³. And a swing door that falls shut at once is as good as the revolving door in the model. It becomes bad when it stands open.",
+        "crowd": "A crowd is good for the revolving door: with all four bays taken at 5 turns per minute, 20 people per minute, only 1.0 m³ of cold air falls to each in the model.",
+        "mit": "MIT advertised its revolving doors on posters: swing doors, they said, exchange eight times as much air. By this model there is no such fixed number. It depends on how tall and how tight the house is, how long the door stands open and how many people come.",
+        "history": "The inventors already had the draught in mind. H. Bockhacker of Berlin was granted a patent in 1881 for a “door without draught”, Theophilus Van Kannel of Philadelphia one in 1888 for a “storm-door structure” with three wings.",
+        "link_bridge": "Where else a house loses heat is shown by"
+      },
+      "symbols": {
+        "Q": "Cold air that comes in per second",
+        "C": "Allowance for friction and the narrowing of the stream, 0.6",
+        "W": "Width of the door, 0.9 m",
+        "H": "Height of the door, 2 m",
+        "gp": "Gravity, reduced to the difference in weight",
+        "g": "Acceleration of gravity, 9.81",
+        "dT": "Difference in temperature between inside and outside",
+        "T": "Mean temperature of inside and outside, absolute",
+        "V": "Cold air that comes in with half a turn",
+        "VD": "Air in the whole revolving door",
+        "eps": "Part of the bay’s air that is exchanged on one side",
+        "v": "Speed of the air at the height y",
+        "z": "Height of the neutral level above the floor",
+        "y": "Height above the floor",
+        "QK": "Air that flows through the bay’s mouth per second at first",
+        "t": "Time for which the bay stands open to one side",
+        "VK": "Air in one bay, a quarter of the revolving door",
+        "P": "Heating power",
+        "rho": "Density of the air outside",
+        "cp": "Heat that a kilogram of air takes per degree, 1003.5",
+        "Vdot": "Cold air that comes in per second on average"
+      }
+    },
+    "checks": {
+      "cases": {
+        "revolvingdoor": {
+          "open": {
+            "title": "Open door: 0.42 m³ a second",
+            "setting": "Tight house, 0 °C outside, swing door wide open.",
+            "reads": "The cold air that comes through the wide-open swing door per second.",
+            "why": "Checks whether the reckoning with the neutral level gives the same in a tight house as the formula for open doors in the literature."
+          },
+          "passage": {
+            "title": "Open and shut once: 2.2 m³",
+            "setting": "Tight house, 0 °C outside, the door stands wide open for 0.5 s.",
+            "reads": "The cold air for one person through the swing door.",
+            "why": "Checks the adding up over opening, standing open and closing against the formula of Kiel and Wilson, who measured on a house for it."
+          },
+          "stairwell": {
+            "title": "A window 20 m up: 1.48 m³ a second",
+            "setting": "0 °C outside, window in the stairwell at 20 m, swing door wide open.",
+            "reads": "The cold air that comes through the wide-open swing door per second.",
+            "why": "Checks the search for the neutral level by a second method. This value has not been measured.",
+            "step": "The door is cut into 20,000 level strips, each with its own speed. At z = 2.42 m as much comes in through all of them together as escapes through 0.5 m² at the top."
+          },
+          "measured": {
+            "title": "Schutrum 1961: 306 L/s at a difference of 22 degrees",
+            "setting": "−2.2 °C outside, 5 turns per minute, 20 people per minute so that the revolving door turns all the time.",
+            "reads": "The cold air of all the people together through the revolving door in a minute.",
+            "why": "Checks our own model of the bays against a real revolving door of this size. Here it gives 15 % too much; 20 % are allowed. The measured value was read off a chart."
+          },
+          "capacity": {
+            "title": "1200 people an hour",
+            "setting": "5 turns per minute, four bays, 20 people per minute.",
+            "reads": "How many people the revolving door takes per minute at most.",
+            "why": "Checks from when on the revolving door no longer takes everyone: one person to a bay, as in a thesis at Chalmers University of Technology."
+          },
+          "heat": {
+            "title": "Heating for the swing door: 6.1 kW",
+            "setting": "Tight house, 0 °C outside, 5 people per minute, the door stands wide open for 2 s each.",
+            "reads": "The heating power for the air through the swing door.",
+            "why": "Checks the way from cubic metres to kilowatts: weight of the air times heat per kilogram and degree times the difference.",
+            "step": "5 · 2.844 m³ in 60 s make 0.2370 m³/s. The air weighs 101,325 / (287.05 · 273.15) = 1.2923 kg/m³. Times 1003.5 times 20 gives 6147 W."
+          }
+        }
+      },
+      "symbols": {
+        "revolvingdoor_q": "Cold air that comes through the open door per second",
+        "revolvingdoor_Cd": "Allowance for friction and the narrowing of the stream, 0.6",
+        "revolvingdoor_A": "Area of the door",
+        "revolvingdoor_gp": "Gravity, reduced to the difference in weight, 0.693",
+        "revolvingdoor_H": "Height of the door, 2 m",
+        "revolvingdoor_V": "Cold air for one person",
+        "revolvingdoor_th": "Time for which the door stands wide open",
+        "revolvingdoor_to": "Time to open",
+        "revolvingdoor_tc": "Time to close",
+        "revolvingdoor_W": "Width of the door, 0.9 m",
+        "revolvingdoor_v": "Speed at the height y, negative outwards",
+        "revolvingdoor_At": "Opening at the top of the stairwell, 0.5 m²",
+        "revolvingdoor_Z": "Height of this opening",
+        "revolvingdoor_z": "Height of the neutral level",
+        "revolvingdoor_Vdot": "Air that the revolving door carries across per minute",
+        "revolvingdoor_dT": "Difference in temperature between inside and outside",
+        "revolvingdoor_N": "People per minute",
+        "revolvingdoor_P": "Heating power",
+        "revolvingdoor_p": "Air pressure, 101,325 Pa",
+        "revolvingdoor_R": "Gas constant of dry air, 287.05",
+        "revolvingdoor_Ta": "Temperature outside, absolute, 273.15 K",
+        "revolvingdoor_cp": "Heat that a kilogram of air takes per degree",
+        "revolvingdoor_Vsec": "Air per second, on average"
+      }
+    }
+  }
+}

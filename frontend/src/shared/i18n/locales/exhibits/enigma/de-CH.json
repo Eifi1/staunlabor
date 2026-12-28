@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "enigma": {
+      "at": {
+        "task": "Mit der Enigma verschlüsselte das deutsche Militär vor dem Zweiten Weltkrieg und in ihm seine Funksprüche. Man drückt eine Taste, und eine Lampe zeigt einen anderen Buchstaben. Drückt man dieselbe Taste noch einmal, leuchtet meist wieder eine andere, denn bei jedem Druck dreht sich eine Walze weiter.",
+        "page": "Tippen Sie immer wieder A und achten Sie darauf, welche Lampe nie leuchtet. Danach haben Sie einen abgefangenen Funkspruch vor sich und dürfen raten, wo ein Wort darin steht."
+      },
+      "view_machine": "Die Maschine: drei Fenster mit den Buchstaben der Walzen und darunter 26 Lampen, von denen eine leuchtet",
+      "view_path": "Der Weg des Stroms von der Taste durch Steckerbrett und Walzen zur Umkehrwalze und auf anderen Drähten zurück zur Lampe",
+      "view_tally": "Diagramm: wie oft jede der 26 Lampen leuchtet, wenn man tausendmal denselben Buchstaben tippt",
+      "view_crib": "Ein Stück des Funkspruchs, darunter das vermutete Wort, und eine Leiste mit allen Stellen, an denen es liegen könnte",
+      "play": {
+        "title": "An der Maschine",
+        "hint": "Drücken Sie die Tasten. Lässt man die Maschine laufen, tippt sie den letzten Buchstaben immer wieder.",
+        "caption_machine": "Oben die Fenster der drei Walzen. Gelb: die Lampe, die leuchtet. Farbig umrandet: der gedrückte Buchstabe. Seine Lampe bleibt dunkel.",
+        "caption_path": "Der Weg des Stroms beim letzten Druck: rechts von der Taste herein, ganz links durch die Umkehrwalze, auf anderen Drähten zurück zur Lampe. Die Punkte sind die Kontakte A bis Z, von oben nach unten.",
+        "status": {
+          "none": "Drücken Sie eine Taste.",
+          "lit": "Taste {{number}}: {{typed}} gedrückt, {{lit}} leuchtet.",
+          "full": "Das Blatt ist voll. Zuletzt {{typed}} gedrückt, {{lit}} leuchtet."
+        },
+        "keys": "Tasten",
+        "text": "Getippter Text",
+        "text_hint": "Nur die Buchstaben A bis Z, höchstens {{most}}.",
+        "typed": "Getippt",
+        "lit": "Aufgeleuchtet",
+        "rotor": {
+          "left": "Walze links",
+          "middle": "Walze Mitte",
+          "right": "Walze rechts"
+        },
+        "start": {
+          "left": "Start links",
+          "middle": "Start Mitte",
+          "right": "Start rechts"
+        },
+        "cables": "Kabel am Steckerbrett",
+        "cables_hint": "Jedes Kabel vertauscht zwei Buchstaben, vor den Walzen und noch einmal danach. Die Paare gibt die Seite vor.",
+        "count": "So viele Kabel lassen sich auf {{plugs}} Arten stecken. Mit den Walzen ergibt das {{total}} Einstellungen."
+      },
+      "crib": {
+        "title": "Ein Wort im Funkspruch suchen",
+        "hint": "Schieben Sie das vermutete Wort unter dem Funkspruch entlang. Steht irgendwo derselbe Buchstabe unter sich selbst, kann es dort nicht liegen.",
+        "caption": "Eingerahmt: Buchstaben, die auf sich selbst treffen. Die Leiste unten zeigt alle Stellen: gefüllt heisst unmöglich, leer heisst möglich. Der Pfeil zeigt die gewählte Stelle.",
+        "place": "Stelle des Wortes",
+        "next": "Nächste mögliche Stelle",
+        "left": "Übrig: {{left}} von {{places}} Stellen. Aus reinem Zufall blieben etwa {{expected}}.",
+        "word": "Vermutetes Wort",
+        "word_hint": "Nur A bis Z, höchstens {{most}} Buchstaben.",
+        "words": "Wörter zum Ausprobieren",
+        "message": "Funkspruch",
+        "messages": {
+          "own": "Von dieser Maschine",
+          "textbook": "Beispiel aus Wikipedia"
+        },
+        "notes": {
+          "own": "Den Klartext hat diese Seite erfunden: Ein Posten meldet, dass nichts geschehen ist. Verschlüsselt ist er mit der Einstellung von oben.",
+          "absent": "Die Seite kennt den Klartext, und dieses Wort kommt darin nicht vor. Eine mögliche Stelle beweist also noch nichts.",
+          "textbook": "Das Beispiel aus dem Artikel über das Knacken der Enigma. Dort sind drei Stellen geprüft, hier die Stellen 3 bis 5."
+        },
+        "verdict": {
+          "empty": "Schreiben Sie ein Wort.",
+          "clash": "Stelle {{at}}: unmöglich. Auf sich selbst trifft: {{letters}}.",
+          "free": "Stelle {{at}}: Kein Buchstabe trifft auf sich selbst. Hier kann das Wort stehen.",
+          "true": "Stelle {{at}}: Kein Buchstabe trifft auf sich selbst, und hier steht das Wort wirklich."
+        }
+      },
+      "chart": {
+        "reflector": "Umkehr",
+        "board": "Stecker",
+        "lit": "So oft leuchtet die Lampe",
+        "lamp": "Lampe",
+        "message": "Funkspruch",
+        "word": "Vermutetes Wort",
+        "place": "Stelle des Wortes"
+      },
+      "model": {
+        "intro": "Eine Walze ist eine Scheibe mit 26 Kontakten auf jeder Seite. Im Innern verbinden 26 Drähte sie kreuz und quer, und so macht jede Walze aus einem Buchstaben einen anderen. Drei Walzen stehen nebeneinander, davor das Steckerbrett, dahinter die Umkehrwalze. Sie schickt den Strom durch alle Walzen zurück.",
+        "steps": "Vor jedem Buchstaben dreht sich die rechte Walze um einen Schritt. An einer bestimmten Stelle nimmt sie die mittlere mit, und diese ebenso die linke. So ändert sich die ganze Verdrahtung von Buchstabe zu Buchstabe.",
+        "way": "Der Strom geht hinein, wird in der Umkehrwalze auf einen anderen Kontakt geschickt und läuft denselben Bauteilen entlang zurück.",
+        "twice": "Das ist praktisch: Wird aus G ein P, so wird in derselben Stellung aus P ein G. Der Empfänger stellt seine Maschine gleich ein und tippt einfach den Geheimtext ab. Aber es hat einen Preis.",
+        "never": "Damit A als A herauskäme, müsste der Strom auf demselben Draht zurückkommen, auf dem er kam. Die Umkehrwalze müsste einen Kontakt mit sich selbst verbinden. Sie verbindet aber immer zwei verschiedene, 13 Paare.",
+        "keys": "An der Zahl der Einstellungen lag es nicht. Aus fünf Walzen wählt man drei in einer Reihenfolge, das sind 60 Möglichkeiten. Jede Walze hat 26 Stellungen, zusammen 17 576. Dazu kommt das Steckerbrett.",
+        "count": "Bei zehn Kabeln sind es rund 1.59 · 10²⁰ Einstellungen. Alle durchzuprobieren war aussichtslos.",
+        "chance": "Wie viel hilft es, dass kein Buchstabe sich selbst trifft? An einer falschen Stelle stehen die Buchstaben wie zufällig übereinander. Jeder trifft dann in einem von 26 Fällen auf sich selbst.",
+        "left": "Von 100 falschen Stellen übersteht ein Wort mit 4 Buchstaben etwa 85, eines mit 25 Buchstaben etwa 38. Lange Wörter helfen also am meisten. Das ist ein Mittelwert, der einzelne Funkspruch weicht davon ab.",
+        "poles": "Geknackt wurde die Enigma zuerst in Polen. Ende 1932 erschloss der Mathematiker Marian Rejewski die Verdrahtung der Walzen, ohne die Militärmaschine gesehen zu haben: mit der Mathematik der Vertauschungen und mit Unterlagen eines Spions, die der französische Geheimdienst lieferte. Im Juli 1939 zeigten die Polen ihre Methoden den Franzosen und Briten.",
+        "bombe": "In Bletchley Park suchte man danach nach Wörtern, die im Klartext stehen mussten. War die Stelle gefunden, prüfte Alan Turings Maschine, die «Bombe», alle 17 576 Stellungen einer Walzenfolge. Führte eine Stellung auf einen Widerspruch, schied sie aus. Was übrig blieb, prüften Menschen weiter.",
+        "habits": "Dabei half die Gewohnheit. «Keine besonderen Ereignisse» meldete ein Posten in Nordafrika regelmässig. Ohne solche Fehler im Gebrauch wäre die Enigma nach Ansicht des Kryptologen Robert Churchhouse mit grosser Sicherheit nicht geknackt worden."
+      },
+      "computed": {
+        "tables": "Die Seite rechnet mit der veröffentlichten Verdrahtung der Walzen I bis V und der Umkehrwalze B. Jede ist eine Tabelle mit 26 Buchstaben. Ist eine Walze weitergedreht, verschiebt sich ihre Tabelle:",
+        "shift": "Man geht um die Drehung weiter, liest die Tabelle ab und geht wieder zurück. Auf dem Rückweg liest man die Tabelle umgekehrt.",
+        "stepping": "Auch eine Eigenheit der Mechanik ist dabei: Steht die mittlere Walze selbst an ihrer Übertragsstelle, rückt sie beim nächsten Druck gleich noch einmal vor, zusammen mit der linken.",
+        "left_out": "Weggelassen sind die verstellbaren Ringe an den Walzen (sie stehen hier alle auf A), die Maschine der Marine mit vier Walzen und alles, was nach dem Finden der Stelle kam. Von der Stelle bis zum Tagesschlüssel war es noch viel Arbeit."
+      },
+      "sweet": {
+        "answer": "Mit Mathematik, mit Unterlagen eines Spions, mit Maschinen und mit den Gewohnheiten der Funker. Und mit einem Fehler, der in der Enigma selbst steckt: Kein Buchstabe wird je zu sich selbst.",
+        "trick": "Der Trick ist, das Unmögliche zu streichen. Man vermutet ein Wort, das im Funkspruch stehen muss, und schiebt es darunter entlang. Trifft irgendwo ein Buchstabe auf sich selbst, liegt es dort nicht. Dafür braucht man weder die Einstellung noch die Maschine, nur Papier.",
+        "caption": "Tausendmal {{letter}} getippt, mit Ihrer Einstellung von oben. Gestrichelt: 40, wenn sich alles gleichmässig auf die 25 anderen Lampen verteilte. Unter {{letter}} steht kein Balken.",
+        "keys": "Eine riesige Zahl von Einstellungen schützt also nicht von allein. Ein kleines Muster, das immer gilt, verrät dem Gegner bei jedem Funkspruch etwas.",
+        "link_caesar": "Wie man eine viel einfachere Geheimschrift knackt, zeigt"
+      },
+      "symbols": {
+        "x": "gedrückter Buchstabe",
+        "e": "Buchstabe, der aufleuchtet",
+        "w": "der Weg hinein: Steckerbrett und drei Walzen",
+        "wback": "derselbe Weg zurück",
+        "u": "die Umkehrwalze",
+        "y": "der Kontakt, an dem der Strom die Umkehrwalze erreicht, W(x)",
+        "n": "Zahl der Kabel",
+        "kn": "Arten, n Kabel zu stecken",
+        "z": "Zahl aller Einstellungen",
+        "f": "Stellen, die im Mittel übrig bleiben",
+        "s": "Zahl aller Stellen",
+        "m": "Zahl der Buchstaben des Wortes",
+        "a": "Kontakt, an dem der Strom ankommt, von 0 bis 25",
+        "aback": "Kontakt, an dem er die Walze verlässt",
+        "wiring": "Tabelle der Walze",
+        "d": "Drehung der Walze, von 0 bis 25 Schritten"
+      }
+    },
+    "checks": {
+      "cases": {
+        "enigma": {
+          "lamp": {
+            "title": "Aus G wird P",
+            "setting": "Walzen I, II, III, Start AAZ, kein Kabel, G getippt.",
+            "reads": "Die gelbe Lampe, als Nummer im Alphabet.",
+            "why": "Prüft den ganzen Weg des Stroms: Tony Sale, der erste Kurator des Museums in Bletchley Park, hat dieses Beispiel Walze für Walze vorgerechnet."
+          },
+          "double": {
+            "title": "Der doppelte Schritt",
+            "setting": "Walzen I, II, III, Start ADU, kein Kabel, dreimal A getippt.",
+            "reads": "Die drei Fenster, BFX, als Nummern im Alphabet hintereinander: 2, 06, 24.",
+            "why": "Prüft die Mechanik: Die mittlere Walze rückt zweimal nacheinander vor, von D auf E und gleich weiter auf F."
+          },
+          "plugs": {
+            "title": "Zehn Kabel am Steckerbrett",
+            "setting": "Zehn Kabel.",
+            "reads": "Die erste Zahl unter dem Regler der Kabel.",
+            "why": "Prüft, auf wie viele Arten sich zehn Paare aus 26 Buchstaben stecken lassen."
+          },
+          "orders": {
+            "title": "Ohne Kabel nur eine Million",
+            "setting": "Kein Kabel.",
+            "reads": "Die zweite Zahl unter dem Regler der Kabel.",
+            "why": "Prüft den Anteil der Walzen: ihre Reihenfolge und ihre Stellungen.",
+            "step": "60 Reihenfolgen mal 17 576 Stellungen ergeben 1 054 560. Ohne Kabel kommt nichts dazu."
+          },
+          "clashes": {
+            "title": "Das Beispiel aus Wikipedia",
+            "setting": "Funkspruch aus Wikipedia, KEINEBESONDERENEREIGNISSE an Stelle 5.",
+            "reads": "Die Zahl der eingerahmten Buchstaben.",
+            "why": "Prüft das Schieben: Im Artikel sind an dieser Stelle drei Buchstaben rot, O, E und S."
+          },
+          "never": {
+            "title": "A leuchtet nie für A",
+            "setting": "Die Einstellung vom Anfang, tausendmal A.",
+            "reads": "Der Balken über A im Abschnitt über den Trick.",
+            "why": "Prüft die Schwäche, die beim Suchen nach vermuteten Wörtern half."
+          }
+        }
+      },
+      "symbols": {
+        "enigma_e": "Buchstabe, der aufleuchtet; P ist der 16. im Alphabet",
+        "enigma_windows": "die Buchstaben in den Fenstern, von links nach rechts",
+        "enigma_n": "Zahl der Kabel, hier 10",
+        "enigma_kn": "Arten, n Kabel zu stecken",
+        "enigma_z0": "Zahl der Einstellungen ohne Kabel",
+        "enigma_c5": "Buchstaben, die an Stelle 5 auf sich selbst treffen",
+        "enigma_ha": "wie oft Lampe A leuchtet"
+      }
+    }
+  }
+}

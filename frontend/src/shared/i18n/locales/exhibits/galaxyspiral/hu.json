@@ -1,0 +1,187 @@
+{
+  "experiments": {
+    "galaxyspiral": {
+      "view_disc": "Csillagkorong két spirálkarral, felülről",
+      "view_pitch": "Diagram: a karok emelkedési szöge az idő folyamán",
+      "at": {
+        "galaxy": "Sok galaxis lapos csillagkorong, fényes spirálkarokkal. A korong forog, de nem úgy, mint egy kerék: belül egy csillag sokkal hamarabb körbeér, mint kint. Mégis sok galaxisnak nyitott karjai vannak.",
+        "dots": "Itt 1400 pont kering az óramutató járásával ellentétesen, mindegyik egy csillag. Színesek azok a csillagok, amelyek az elején egy karban voltak. A vonalak azt mutatják, hol vannak most a karok.",
+        "you": "Válassza ki, miből áll a kar, és hagyja futni az időt. A vonalnál maradnak-e a színes csillagok? És olyan marad-e a vonal, amilyen volt?"
+      },
+      "scene": {
+        "years": "{{n}} millió év után",
+        "first": "karban indult csillagok",
+        "others": "a többi csillag",
+        "own": "az Ön csillaga és oválisa",
+        "level": "itt a csillagok és a karok egyformán gyorsan forognak"
+      },
+      "play": {
+        "title": "Öregedjenek a karok",
+        "hint": "Először a mindig ugyanazokból a csillagokból álló kart válassza, aztán a hullámot.",
+        "kind": "A kar …",
+        "modes": {
+          "material": "mindig ugyanazok a csillagok",
+          "ovals": "szabad oválisok sűrűsödése",
+          "wave": "hullám"
+        },
+        "caption": "Felülről, méretarányosan. Ahol a karok 0,6 kpc-nél közelebb vannak egymáshoz, a vonaluk elmarad. 1 kpc (kiloparszek) mintegy 3260 fényév.",
+        "chart_caption": "Milyen meredeken futnak kifelé a karok az Ön csillagának gyűrűjénél, mindhárom fajtára. A skála minden vonala az előző tízszerese. A sáv azt mutatja, amit R. Kennicutt 1981-ben fényképeken mért, a szorosan tekeredő galaxisoktól a nyitottakig. Egyes karok meredekebbek, körülbelül 45°-ig.",
+        "myr": "millió év",
+        "status": {
+          "start": "Két kar, emelkedésük {{pitch}}°. Az Ön csillaga az egyik közepén áll.",
+          "material": "{{years}} millió év után: a karokat még mindig ugyanazok a csillagok alkotják. Az Ön csillagának gyűrűjénél az emelkedésük most {{pitch}}°.",
+          "ovals": "{{years}} millió év után: az Ön csillagának gyűrűjénél a karok emelkedése most {{pitch}}°. A karban indult csillagok közül {{share}}% van karban.",
+          "wave": "{{years}} millió év után: a karok emelkedése {{pitch}}°, mint az elején. A karban indult csillagok közül {{share}}% van karban."
+        },
+        "sliders": {
+          "myr": "Idő",
+          "myr_hint": "A kezdet óta eltelt idő. Ha hozzányúl, az óra megáll.",
+          "radius_kpc": "Az Ön csillagának gyűrűje",
+          "radius_kpc_hint": "Távolság a középponttól. A Nap mintegy 8,3 kpc-re van a Tejútrendszer közepétől.",
+          "pattern_km_s_kpc": "A hullám sebessége",
+          "pattern_km_s_kpc_hint": "Ilyen gyorsan forog a mintázat: km/s minden kpc távolságra. A Tejútrendszerre Dias és mások 28,2 ± 2,1-et mértek.",
+          "speed_km_s": "A csillagok sebessége",
+          "speed_km_s_hint": "Ebben a modellben minden csillagé azonos, bármilyen messze kering is.",
+          "pitch_deg": "Emelkedés az elején",
+          "pitch_deg_hint": "A kar és egy középpont körüli kör szöge. 0°-nál a kar kör lenne.",
+          "oval_percent": "A pályák oválissága",
+          "oval_percent_hint": "Ennyire tér el egy pálya a körtől. Minél jobban, annál sűrűbb a tömeg a karban."
+        },
+        "tiles": {
+          "pitch": "Emelkedés most",
+          "pitch_note": "az Ön csillagának gyűrűjénél",
+          "gap": "Kartól karig",
+          "gap_note": "távolság egyenesen kifelé",
+          "still": "karban",
+          "still_note": "a karban indult csillagok közül",
+          "lap": "egy kör",
+          "lap_note": "az Ön csillagáé a középpont körül",
+          "passing": "a következő karig",
+          "passing_note": "az Ön csillagának; — jelentése: több mint 10 000 millió év",
+          "passed": "következő kar elérve",
+          "passed_note": "ennyiszer váltott kart az Ön csillaga",
+          "closest": "legszűkebb hely",
+          "closest_note": "az oválisok távolsága a karban az átlagoshoz képest; 0-nál keresztezik egymást",
+          "level": "egyformán gyors",
+          "level_note": "Ebben a távolságban a csillagok és a hullám egyformán forognak."
+        }
+      },
+      "chart": {
+        "axis_pitch": "emelkedés",
+        "axis_time": "millió év",
+        "seen": "Kennicutt 1981: 5° és 20° között"
+      },
+      "model": {
+        "winding": "Itt minden csillag egyforma gyorsan halad. Kijjebb hosszabb az út, ezért tovább tart egy kör: 5 kpc-nél 128 millió év, 10 kpc-nél 256. Ha egy kar mindig ugyanazokból a csillagokból áll, a belső vége elszalad a külső elől.",
+        "wound": "Az emelkedési szög kotangense egyenletesen nő az idővel, belül gyorsabban, mint kint. Minél nagyobb, annál szorosabb a kar.",
+        "numbers": "5 kpc-nél a 15°-ból 500 millió év után 2,0° lesz, 10 000 millió év után 0,12°. A karok ekkor már csak 0,03 kpc-re lennének egymástól, mintegy 100 fényévre. Fényképeken R. Kennicutt 1981-ben körülbelül 5° és 20° közötti szöget mért, a galaxis fajtájától függően; egyes karok még meredekebbek. Ez a feltekeredés problémája.",
+        "ovals": "Kar azonban úgy is keletkezhet, hogy a csillagok nem maradnak együtt. A pályák nem egészen kerekek. Ha minden ovális egy kicsit el van fordítva a következőhöz képest, két spirál mentén közel kerülnek egymáshoz. Ott sűrűbben állnak a csillagok, és ez a kar.",
+        "oval": "Ilyen messze van egy csillag a középponttól: az ovális két végén kicsit messzebb a gyűrűjénél, a köztük lévő két keskeny helyen kicsit közelebb.",
+        "free": "Mi forgatja az oválisokat? Az a csillag, amely csak az egész korong vonzását követi, körözés közben ki-be leng. Ezért az oválisa lassabban forog, mint ő maga.",
+        "slower": "Ha a keringésből levonjuk a lengés felét, az ovális sebessége marad. A √2 tényező olyan csillagokra érvényes, amelyek mindenütt egyforma gyorsak.",
+        "held": "Ezek az oválisok is gyorsabban forognak belül. A kar 3,4-szer lassabban tekeredik fel, de feltekeredik. C. C. Lin és F. Shu 1964-ben feltették, hogy a csillagok egymás közti vonzása minden oválist egy ütemben tart. Akkor a mintázat olyan marad, amilyen, és a csillagok áthaladnak rajta.",
+        "passing": "Ennyi idő alatt ér egy csillag az egyik kartól a másikig: fél kör, a mintázathoz mérve. 5 kpc-nél ez 155 millió év.",
+        "sun": "8,51 kpc-nél a csillagok és a hullám egyformán gyorsan forognak, ha a Tejútrendszerre 240 km/s-ot és kpc-enként 28,2 km/s-ot veszünk. A Nap 8,3 kpc-nél kering, majdnem pontosan ott. A 2,1-es hiba 7,9 és 9,2 kpc közötti értéket enged meg: hogy a Nap előzi-e a karokat vagy azok őt, ez a mérés nem mondja meg.",
+        "bright": "A valódi karokban a gáz is összenyomódik, és új csillagok születnek. A legfényesebbek és legforróbbak olyan rövid ideig élnek, hogy eltűnnek, mielőtt egészen elhagynák a kart. Ezért a karok jobban fénylenek, mint amit a sűrűsödés egymaga megmagyaráz. A modellben nincs gáz.",
+        "real": "Hogy egyetlen hullám évmilliárdokig ugyanolyan marad, az feltevés, mégpedig vitatott. A Galaxy Zoo egyik kiértékelése (K. Masters és mások, 2019) arra utal, hogy a legtöbb kar mégis feltekeredik, és újra meg újra létrejön.",
+        "to_jam": "Dugó az úton, amelyen az autók áthaladnak:",
+        "to_darkmatter": "Miért nem lassabbak a messzi csillagok:"
+      },
+      "symbols": {
+        "alpha": "a kar emelkedési szöge most",
+        "alpha0": "emelkedési szög az elején",
+        "omega": "szög, amelyet egy csillag egymillió év alatt megtesz",
+        "v": "a csillagok sebessége",
+        "t": "idő (Myr: millió év)",
+        "G": "a gyűrű átlagos távolsága a középponttól",
+        "e": "a pálya eltérése a körtől",
+        "phi": "irány, amelyben a csillag áll",
+        "psi": "irány, amelyben az ovális a legkeskenyebb",
+        "pattern": "szög, amellyel a hullám egymillió év alatt elfordul",
+        "R": "a csillag távolsága a középponttól",
+        "W": "szög, amellyel az ovális egymillió év alatt elfordul",
+        "kappa": "a csillag ki-be lengésének üteme",
+        "T": "idő kartól karig",
+        "phi0": "a csillag iránya az elején",
+        "q": "az oválisok legkisebb távolsága az átlagoshoz képest"
+      },
+      "computed": {
+        "stars": "Minden pontnak állandó gyűrűje és állandó keringési ideje van. A helyét minden pillanatra újra kiszámítjuk, közbülső lépések nélkül.",
+        "angles": "A csillag egyenletesen kering. Oválisának iránya egy spirálon indul, és W sebességgel fordul. Csak ez a sebesség különbözteti meg a három fajtát: a csillagoké, a szabad oválisoké vagy a hullámé.",
+        "closest": "Ennyire kerülnek közel egymáshoz a szomszédos oválisok a karban. 15°-nál és 7% oválisságnál az átlagos távolság 47%-a marad. Ha a kar szorosabb lesz, az oválisok keresztezik egymást.",
+        "arm": "A „karban” minden ovális azon harmadát jelenti, amely a kezdetben legszűkebb hely körül van. Ezt a határt mi választottuk; egy valódi karnak nincs széle. A véletlenszerűen szétszórt csillagok harmada tehát karban van.",
+        "chosen": "A pontok eloszlását és a 7%-ot is mi választottuk. A 240 km/s és a kpc-enkénti 28,2 km/s a Tejútrendszerről szóló munkából való (W. Dias és mások, 2019). Mások a karjainak külön-külön saját sebességet találnak.",
+        "left_out": "Kimaradt: a csillagok egymás közti vonzása, vagyis az, aminek a hullámot tartania kellene; hogy egy csillag az oválisán kicsit gyorsul és lassul; a középső küllő, a gáz és az új csillagok."
+      },
+      "sweet": {
+        "answer": "Mert egy karnak nem kell mindig ugyanazokból a csillagokból állnia. Lehet olyan hely is, ahol szűk lesz a tér. Egyetlen csillag sem fut spirálon; mindegyik a saját, majdnem kerek oválisán fut, amely maga is lassan forog.",
+        "alike": "Minden ovális egyformán áll.",
+        "turned": "Minden ovális egy kicsit tovább van fordítva.",
+        "view_alike": "Egymásba helyezett oválisok, mind egy irányban",
+        "view_turned": "Ugyanezek az oválisok, mindegyik kicsit tovább fordítva: két spirálkar jelenik meg",
+        "ovals": "Bal és jobb oldalon ugyanazok a pályák vannak. Jobbra mindegyik el van fordítva a következőhöz képest, és máris két kar látszik. Megmaradnak, amíg minden ovális egy ütemben forog.",
+        "jam": "Olyan ez, mint egy dugó: az autók be- és kihajtanak, a dugó marad. A hasonlat egy helyen sántít. A dugóban az autók fékeznek. Ebben a modellben egyetlen csillag sem fékez; azért lesz szűk, mert a pályák közel kerülnek egymáshoz.",
+        "open": "Hogy mi tartja az ütemet és meddig, az nincs tisztázva. Talán sok kar valóban feltekeredik, és újra létrejön."
+      }
+    },
+    "checks": {
+      "cases": {
+        "galaxyspiral": {
+          "material": {
+            "title": "Mindig ugyanazokból a csillagokból álló kar",
+            "setting": "200 km/s, 5 kpc-es gyűrű, 10 000 millió év után; emelkedés az elején 40°.",
+            "reads": "Ilyen kicsi egy egyenesen kifelé induló kar emelkedési szöge.",
+            "why": "A feltekeredést ellenőrzi a Caltech egyik jegyzetének példáján. Az 0,14°-ot ad, tehát két számjegyet. Hogy a mi karunk 40°-kal indul, szinte semmit sem változtat."
+          },
+          "ovals": {
+            "title": "Magukra hagyott oválisok",
+            "setting": "200 km/s, 8,4 kpc-es gyűrű, 10 000 millió év után; emelkedés az elején 40°.",
+            "reads": "Ugyanaz a számítás, de a csillagok helyett az oválisok sebességével.",
+            "why": "A kar második fajtáját ellenőrzi. A jegyzet a Tejútrendszerre kpc-enként mintegy 7 km/s-ot vesz; 200 km/s-nál ez a mi 8,4 kpc-es gyűrűnk. Egy számjegyre kerekít, ezért 5% megengedett."
+          },
+          "corotation": {
+            "title": "Ahol a csillagok és a hullám egyformán forognak",
+            "setting": "A hullám kpc-enként 28,2 km/s-mal, a csillagok 240 km/s-mal.",
+            "reads": "Az a távolság, amelynél a csillagok sebessége osztva a távolsággal éppen a hullám sebességét adja.",
+            "why": "A szaggatott gyűrűt ellenőrzi azon a munkán, amely a Tejútrendszerre a sebességet meghatározta. Az ± 0,64 kpc-kel adja meg."
+          },
+          "apart": {
+            "title": "Kartól karig",
+            "setting": "A hullám 15°-nál, 5 kpc-es gyűrű.",
+            "reads": "Ilyen messze van egymástól két kar egyenesen kifelé haladva.",
+            "why": "A spirált ellenőrzi. A két képlet ugyanazt mondja, ezért eltérés nem megengedett."
+          },
+          "passing": {
+            "title": "Milyen gyakran jut egy csillag karba",
+            "setting": "A hullám kpc-enként 28,2 km/s-mal, 5 kpc-es gyűrű.",
+            "reads": "Egy kör a mintázathoz képest, osztva a karok számával.",
+            "why": "Azt ellenőrzi, mennyi idő kell egy csillagnak kartól karig. A két képlet ugyanazt mondja, ezért eltérés nem megengedett."
+          },
+          "closest": {
+            "title": "Két ovális egymás mellett",
+            "setting": "A hullám az elején: 15°, 7% oválisság.",
+            "reads": "Két szomszédos ovális legkisebb távolsága, osztva a gyűrűik távolságával.",
+            "why": "A karban lévő sűrűsödést ellenőrzi egy második úton, az oldal képlete nélkül.",
+            "step": "A forrás csak azt írja le, hogy az elfordított oválisok közel kerülnek egymáshoz. Veszünk két majdnem egyforma oválist, minden irányban megmérjük a távolságukat, és megkeressük a legkisebbet."
+          }
+        }
+      },
+      "symbols": {
+        "galaxyspiral_alpha": "a kar emelkedési szöge",
+        "galaxyspiral_R": "távolság a középponttól",
+        "galaxyspiral_t": "idő (Myr: millió év)",
+        "galaxyspiral_omega": "szög, amelyet egy csillag egymillió év alatt megtesz",
+        "galaxyspiral_pattern": "szög, amellyel a hullám egymillió év alatt elfordul",
+        "galaxyspiral_v": "a csillagok sebessége",
+        "galaxyspiral_m": "a karok száma: 2",
+        "galaxyspiral_kappa": "a csillag ki-be lengésének üteme",
+        "galaxyspiral_Rc": "távolság, amelynél a csillagok és a hullám egyformán forognak",
+        "galaxyspiral_gap": "távolság kartól karig",
+        "galaxyspiral_T": "idő kartól karig",
+        "galaxyspiral_q": "legkisebb távolság az átlagoshoz képest",
+        "galaxyspiral_dR": "a két ovális távolsága egy irányban",
+        "galaxyspiral_dG": "a gyűrűik távolsága"
+      }
+    }
+  }
+}

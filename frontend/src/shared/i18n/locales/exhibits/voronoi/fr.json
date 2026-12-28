@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "voronoi": {
+      "at": {
+        "task": "Des puits se trouvent sur un terrain, et chaque maison prend son eau au plus proche. Où passe la frontière entre deux puits, et quelle surface chacun dessert-il ?",
+        "page": "Ici, vous déplacez des puits et une maison et voyez les frontières bouger avec eux. Laissez ensuite chaque puits aller au milieu de son champ, encore et encore : les champs deviennent plus réguliers. Dessinés comme un pelage, ils rappellent une girafe réticulée."
+      },
+      "view_land": "Carte : des puits numérotés, autour de chacun son champ aux frontières droites, et une maison avec son chemin vers le puits le plus proche",
+      "view_coat": "Les mêmes champs en pelage : des taches brunes séparées par des joints clairs",
+      "view_chart": "Diagramme : le chemin typique vers le puits le plus proche après chaque tour et, en pointillé, la limite que fixent des hexagones égaux",
+      "play": {
+        "title": "Partager le terrain",
+        "hint": "Faites glisser un puits ou la maison ailleurs, ou touchez le terrain pour y placer la maison. Lancez ensuite le centrage.",
+        "start": "Les puits sont placés au début",
+        "starts": {
+          "scattered": "au hasard",
+          "grid": "en grille carrée",
+          "london": "comme à Londres en 1854"
+        },
+        "look": "Dessiné comme",
+        "looks": {
+          "map": "carte",
+          "coat": "pelage de girafe"
+        },
+        "rounds": "Tours",
+        "rounds_hint": "En un tour, chaque puits va au milieu de son champ, puis le terrain est partagé à nouveau. Entre deux tours, les puits glissent en ligne droite.",
+        "count": "Nombre de puits",
+        "house_x": "Maison, depuis le bord gauche",
+        "house_y": "Maison, depuis le bord inférieur",
+        "again": "Nouveau tirage",
+        "caption_map": "Cercles : les puits. Croix : les milieux des champs, où vont les puits. En couleur : le champ où se trouve la maison.",
+        "caption_coat": "Les taches sont les champs des puits, séparés par un joint clair. Les puits eux-mêmes ne sont pas dessinés.",
+        "london": "Le numéro 7 est la pompe de Broad Street. Avant le premier tour, les 13 pompes sont placées comme sur la carte de John Snow.",
+        "chart_caption": "Le point représente le terrain tel qu’il est dessiné en haut. Avec ce nombre de puits, personne ne passe sous la ligne pointillée.",
+        "status": {
+          "own": "La maison appartient au puits {{well}}, le chemin mesure {{near}} m. Jusqu’au puits {{second}}, il y aurait {{far}} m.",
+          "border": "La maison est sur une frontière : le puits {{well}} et le puits {{second}} sont à la même distance, {{near}} m.",
+          "corner": "La maison est sur un coin : au moins trois puits sont à la même distance, {{near}} m, dont le puits {{well}} et le puits {{second}}.",
+          "even": "Les {{patches}} taches appartiennent à des champs de taille presque égale.",
+          "coat": "Le plus grand des {{patches}} champs est {{ratio}} fois aussi grand que le plus petit. Le centrage rapproche le plus souvent les tailles."
+        },
+        "tiles": {
+          "typical": "Chemin typique vers le puits",
+          "farthest": "Chemin le plus long",
+          "largest": "Plus grand champ",
+          "smallest": "Plus petit champ"
+        }
+      },
+      "chart": {
+        "axis_y": "Chemin typique vers le puits le plus proche, en m",
+        "hexagon": "Limite : rien que des hexagones égaux",
+        "axis_x": "Tours"
+      },
+      "model": {
+        "intro": "Le terrain est un carré de 1500 m de côté, soit 225 hectares. Chaque lieu appartient au puits qui en est le plus proche, à vol d’oiseau. Un tel partage s’appelle diagramme de Voronoï, d’après le mathématicien Gueorgui Voronoï.",
+        "nearest": "Le lieu x se trouve dans le champ du puits i si aucun autre puits j n’en est plus proche.",
+        "cut": "Où passe la frontière ? Avec deux puits seulement, exactement au milieu : on les relie par une ligne et on trace par son milieu une seconde ligne, à angle droit.",
+        "border": "Tous les lieux de cette droite sont à la même distance des deux puits. La formule dit : le chemin du milieu au lieu est à angle droit avec la ligne qui relie les puits.",
+        "corner": "Avec plus de puits, on coupe le terrain une fois pour chacun des autres puits, le long de sa droite. Ce qui reste est le champ : un polygone aux bords droits, sans coin rentrant. À un coin situé à l’intérieur du terrain, trois puits ou plus sont à la même distance.",
+        "snow": "En 1854, le choléra éclata à Londres, dans le quartier de Soho. Le médecin John Snow enquêta sur 83 décès. Seuls 10 eurent lieu dans des maisons nettement plus proches d’une autre pompe, 73 dans la zone de la pompe de Broad Street. Et parmi ces dix cas, cinq familles y prenaient quand même toujours leur eau, et trois enfants allaient à l’école tout près.",
+        "line": "Plus tard, Snow traça sur sa carte une ligne autour de la pompe : de là, Broad Street était aussi loin que l’une des pompes voisines. Mais il mesurait le plus court chemin par la rue. Notre page compte à vol d’oiseau, c’est pourquoi le champ a ici une autre forme.",
+        "giraffe": "La girafe réticulée a des taches brunes à plusieurs coins, séparées par de fines lignes claires. Cela ressemble à un diagramme de Voronoï, mais ne veut pas dire que les taches naissent ainsi. Un modèle de recherche fait se diviser des cellules de la peau, qui agissent les unes sur les autres ; nous ne le calculons pas ici.",
+        "link_zebra": "Un autre modèle pour les pelages, avec deux substances, se trouve sous"
+      },
+      "computed": {
+        "rule": "Le centrage se fait par tours : chaque puits va au milieu de son champ, puis on partage à nouveau. Stuart Lloyd a proposé ce procédé en 1957, pour la transmission de signaux.",
+        "centre": "Le milieu est le centre de gravité du champ. On découpe celui-ci en triangles, chacun allant du puits à un bord, et on fait la moyenne de leurs centres de gravité ; les grands triangles comptent davantage.",
+        "typical": "Que vaut un partage ? Pour chaque lieu, la page prend le carré du chemin vers son puits, fait la moyenne sur tout le terrain et tire la racine. Les longs chemins comptent ainsi davantage que dans une moyenne ordinaire.",
+        "better": "Voilà pourquoi le centrage aide : la première partie ne dépend pas du puits, la seconde disparaît quand le puits est au milieu. Si l’on partage ensuite à nouveau, chaque lieu reçoit un puits qui est au plus aussi loin qu’avant. Aucun tour n’allonge le chemin typique.",
+        "hexagon": "On ne peut pas faire moins : telle serait la longueur du chemin typique si tous les champs étaient des hexagones réguliers de même taille. László Fejes Tóth a démontré que n puits dans un carré ne font jamais mieux. Un carré ne peut pas être rempli ainsi sans reste, il subsiste donc toujours un écart.",
+        "numbers": "Dans l’exemple du début, avec 20 puits, le chemin typique est d’abord de 247 m, de 170 m après un tour et de 138 m après soixante tours. La limite est à 134 m. Le plus grand champ passe de 29,2 à 13,0 hectares, le plus petit de 2,8 à 8,8.",
+        "left_out": "Non calculé : les rues, les collines, la quantité d’eau que donne un puits et le nombre de gens qui habitent ici ou là. Au bord, le terrain s’arrête simplement ; des puits à l’extérieur prendraient quelque chose aux champs du bord. Les puits placés au hasard sont ici à 90 m au moins les uns des autres."
+      },
+      "sweet": {
+        "trick": "Personne ne planifie tout le terrain. Chaque puits ne connaît que son propre champ et va en son milieu. Pourtant l’ensemble devient régulier, car chaque déplacement déplace aussi les frontières avec les voisins.",
+        "first": "L’essentiel se fait tout de suite. Dans l’exemple du début, le chemin typique raccourcit de 109 m en soixante tours, dont 77 m dès le premier.",
+        "grid": "Mais le procédé ne trouve pas forcément le meilleur partage. Dans la grille carrée, chaque puits est déjà au milieu, donc rien ne bouge : 153,1 m, alors que la limite est à 150,2 m. Faites glisser un seul puits un peu de côté, puis lancez. Dans nos essais, la grille n’est jamais revenue ; elle a fini le plus souvent à 152,9 m, un peu mieux.",
+        "link_honeycomb": "Pourquoi les abeilles construisent des hexagones se trouve sous"
+      },
+      "symbols": {
+        "x": "un lieu du terrain",
+        "pi": "lieu du puits i",
+        "pj": "lieu de n’importe quel autre puits j",
+        "way": "distance à vol d’oiseau",
+        "xb": "un lieu de la frontière",
+        "m": "milieu entre les deux puits",
+        "pij": "lieux des deux puits",
+        "s": "milieu du champ, son centre de gravité",
+        "A": "aire du champ",
+        "Dk": "aire du triangle entre le puits et le bord k",
+        "ck": "centre de gravité de ce triangle",
+        "w": "chemin typique vers le puits le plus proche",
+        "F": "aire de tout le terrain",
+        "Zi": "champ du puits i",
+        "w6": "plus petit chemin typique possible",
+        "n": "nombre de puits"
+      }
+    },
+    "checks": {
+      "cases": {
+        "voronoi": {
+          "broad": {
+            "title": "Le champ de Broad Street : 21,7 ha",
+            "setting": "Londres en 1854, avant le premier tour.",
+            "reads": "L’aire du champ de la pompe 7 ; l’image le montre en couleur.",
+            "why": "Vérifie tout le partage sur un champ que d’autres ont calculé : un paquet de données sur la carte de Snow contient les coins des 13 champs."
+          },
+          "border": {
+            "title": "Sur la frontière entre deux pompes : 192,3 m",
+            "setting": "Londres en 1854, la maison exactement entre la pompe 6 et la pompe 7.",
+            "reads": "Le chemin de la maison à la deuxième pompe la plus proche.",
+            "why": "Vérifie que la frontière passe à mi-chemin entre deux puits : le chemin vers le deuxième est aussi long que le chemin vers le plus proche.",
+            "step": "Les pompes sont distantes de 370,7 m dans une direction et de 102,6 m dans l’autre, en tout √(370,7² + 102,6²) = 384,6 m. La moitié fait 192,3 m."
+          },
+          "corner": {
+            "title": "Sur un coin : trois pompes, à 284,1 m chacune",
+            "setting": "Londres en 1854, la maison sur le coin entre les champs 6, 7 et 8.",
+            "reads": "Le chemin de la maison à la pompe la plus proche.",
+            "why": "Vérifie qu’à un coin trois puits sont à la même distance : c’est le centre du cercle qui passe par les trois.",
+            "step": "Les trois pompes forment un triangle de côtés 384,6, 470,4 et 562,0 m. Le cercle qui passe par ses sommets a un rayon de 284,1 m."
+          },
+          "square": {
+            "title": "La grille carrée : 153,1 m",
+            "setting": "Grille carrée de 16 puits.",
+            "reads": "Le chemin typique vers le puits.",
+            "why": "Vérifie le chemin typique sur un champ pour lequel on peut le calculer à la main.",
+            "step": "Chaque champ est un carré de côté b = 1500/4 = 375 m, avec le puits au milieu. La moyenne du carré du chemin est b²/12 dans chacune des deux directions, en tout b²/6, et 375/√6 = 153,1 m."
+          },
+          "hexagon": {
+            "title": "La limite pour 16 puits : 150,2 m",
+            "setting": "Grille carrée de 16 puits.",
+            "reads": "La ligne pointillée du diagramme.",
+            "why": "Vérifie la limite que fixent des hexagones égaux. Le nombre figure dans un tableau, la preuve de la limite dans la seconde source."
+          },
+          "halves": {
+            "title": "Deux puits partagent le terrain en moitiés : 484,1 m",
+            "setting": "Deux puits placés au hasard, après soixante tours.",
+            "reads": "Le chemin typique vers le puits.",
+            "why": "Vérifie le centrage jusqu’au repos : deux puits partis de n’importe où finissent au milieu de deux rectangles égaux.",
+            "step": "Chaque moitié mesure 750 sur 1500 m, avec le puits au milieu : √((750² + 1500²)/12) = 484,1 m."
+          }
+        }
+      },
+      "symbols": {
+        "voronoi_w": "chemin typique vers le puits",
+        "voronoi_b": "largeur du champ",
+        "voronoi_h": "hauteur du champ",
+        "voronoi_A": "aire du champ",
+        "voronoi_xk": "coin numéro k du champ sur la carte",
+        "voronoi_d": "chemin de la maison au puits",
+        "voronoi_a": "distance entre les deux pompes",
+        "voronoi_abc": "côtés du triangle formé par les trois pompes",
+        "voronoi_K": "aire de ce triangle",
+        "voronoi_s": "moitié du périmètre de ce triangle",
+        "voronoi_G": "nombre caractéristique de l’hexagone, 0,080187537",
+        "voronoi_F": "aire du terrain",
+        "voronoi_n": "nombre de puits"
+      }
+    }
+  }
+}

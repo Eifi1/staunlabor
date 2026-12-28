@@ -1,0 +1,127 @@
+{
+  "experiments": {
+    "percolate": {
+      "view_layer": "Szemcsékből és pórusokból álló réteg metszete, fölötte víz, amely a pórusokba hatol",
+      "view_chart": "A vizet áteresztő rétegek aránya, a nedves pórusok aránya és a kifolyás a pórusok arányának függvényében",
+      "at": {
+        "layer": "Apró cellákból álló réteg, felvágva: mindegyiknél a véletlen dönti el, hogy szemcse vagy pórus. Fölötte víz áll, és befelé nyomul. Csak pórusból pórusba juthat, közös oldalon át, oldalra és újra fölfelé is.",
+        "try": "59% pórusnál a víz elakad ebben a rétegben. Adjon hozzá még néhány pórust, és nézze meg, mi érkezik le alulra."
+      },
+      "key": {
+        "grain": "szemcse",
+        "dry": "száraz pórus",
+        "still": "álló víz",
+        "flow": "folyó víz",
+        "caption": "Minél sötétebb a kék, annál több víz folyik át a póruson, a réteg legerősebb pontjához képest. Amíg a víz még halad befelé, minden nedves pórus világos."
+      },
+      "chart": {
+        "percent": "{{value}}%",
+        "axis": "a pórusok aránya",
+        "through": "vizet áteresztő rétegek",
+        "wet": "nedves pórusok, az összes pórusból",
+        "outflow": "kifolyás, a szemcsék nélküli réteghez képest",
+        "caption": "40-40 kisorsolt, 24 × 24 cellás réteg átlaga. Függőleges vonal: a végtelen réteg küszöbe, 59,3%."
+      },
+      "play": {
+        "title": "Víz a rétegre",
+        "hint": "Változtassa a pórusok arányát, engedje be újra a vizet, vagy sorsoljon másik réteget. Hány pórus kell ahhoz, hogy alul megérkezzen valami?",
+        "again": "Új réteg",
+        "open": "A pórusok aránya",
+        "open_hint": "Ha több a pórus, a korábbiak mind a helyükön maradnak.",
+        "side": "Cellák oldalanként",
+        "side_hint": "A kis rétegek gyakrabban eresztik át vagy tartják vissza a vizet, mint ahogy a pórusok aránya sejtetné.",
+        "pores_tile": "Pórusok, az összes cellából",
+        "wet_tile": "Nedves, az összes pórusból",
+        "flowing_tile": "Folyó vízzel, az összes pórusból",
+        "outflow_tile": "Kifolyás, a szemcsék nélküli réteghez képest",
+        "status": {
+          "dry": "A víz a rétegen áll.",
+          "soaking": "Lépés: {{step}}. Nedves pórusok: {{wet}}.",
+          "shut": "A legfelső sorban nincs pórus. Nem jut be víz.",
+          "stuck": "A víz elakad. Nedves pórusok: {{wet}}, összesen {{pores}}. A legmélyebb nedves sor: {{depth}}, összesen {{side}}.",
+          "through": "A víz átjut. Nedves pórusok: {{wet}}, összesen {{pores}}. Ennyiben folyik víz: {{flowing}}. A kifolyás a szemcsék nélkülinek ennyi része: {{outflow}}%."
+        }
+      },
+      "sweet": {
+        "answer": "Kis rétegben 59%-nál a véletlen dönt. A határ csak végtelen rétegben lesz éles: 59,3% pórus alatt ebben a modellben minden út szemcséknél ér véget, fölötte egy átvezet. A kezdő réteget úgy választottuk ki, hogy 59%-nál tartson, 60%-nál pedig szivárogjon.",
+        "trickle": "És akkor sem zúdul, csak szivárog. 60%-nál ebben a rétegben 960 pórusból 656 nedves, de csak 351-ben folyik a víz. A többi 305-ben áll, mert zsákutcában vannak. Alul annak a 2,3%-a jön ki, ami szemcsék nélkül jönne.",
+        "average": "Az ábra 40 rétegének átlagában hasonló a helyzet. 60% pórusnál 23 ereszt át vizet, a kifolyás mégis csak 4,0%. 70%-nál már mind átereszti, és a kifolyás 20,3%-ra nő, 80%-nál 43,5%-ra.",
+        "mesh": "Ezt víz helyett árammal mérték meg. B. P. Watson és P. L. Leath 1974-ben közölte, mennyire vezet még egy 137 × 137 kereszteződésből álló drótháló, ha kereszteződéseket távolítanak el belőle. A küszöbük 41,3 ± 0,5% eltávolított, vagyis 58,7% megmaradt kereszteződésnél volt, kevéssel a modell 59,3%-a alatt.",
+        "space": "A talaj és a kőzet térbeli, ott a víznek több útja van egy szemcse megkerülésére. Egy négyzetek helyett kockákból álló modellben a küszöb már 31,2% pórusnál van."
+      },
+      "model": {
+        "intro": "Minden cella p valószínűséggel pórus, bármik is a szomszédai. Egy pórus akkor lesz nedves, ha pórusok lánca köti össze a fönti vízzel. Ha egy lánc eléri a legalsó sort, a víz átfolyik a rétegen. A nyomás hajtja: a réteg fölött 1, alatta 0.",
+        "balance": "Két szomszédos pórust csatorna köt össze. Minél jobban eltér a két nyomás, annál több víz folyik rajta. A pórusban semmi sem gyűlik össze: ami befolyik, ki is folyik. Az összeg az összes szomszédos pórusra vonatkozik; a felső és az alsó szélen a kinti víz is számít.",
+        "outflow": "A kifolyás ugyanahhoz a réteghez képest, amelyben egyetlen szemcse sincs. Ott L oszlop áll egymás mellett, mindegyikben L + 1 csatorna egymás után.",
+        "rise": "Így nő egy nagyon nagy réteg kifolyása kevéssel a küszöb fölött. Grassberger számításaiból t ≈ 1,31 adódik, a dróthálón 1,38 ± 0,12-t mértek. Mivel t nagyobb 1-nél, a görbe laposan indul.",
+        "left_out": "Kimarad a harmadik térirány, a kapilláris erők, a bezárt levegő, a víz súlya, a különböző tágasságú pórusok, valamint a megduzzadó vagy elsodródó szemcsék.",
+        "forest_link": "Ugyanez a küszöb, csak ott ég:"
+      },
+      "symbols": {
+        "Pi": "nyomás az i pórusban, 0 és 1 között",
+        "Pj": "nyomás egy szomszédos j pórusban, 0 és 1 között",
+        "A": "kifolyás, a szemcsék nélküli rétegének arányában",
+        "Q": "a réteg kifolyása, ha egy csatorna 1 nyomáskülönbségnél 1-et ereszt át",
+        "Q0": "ugyanez a kifolyás szemcsék nélkül",
+        "L": "cellák oldalanként",
+        "p": "a pórusok aránya: annak valószínűsége, hogy egy cella pórus",
+        "pc": "a végtelen réteg küszöbe, 0,592746",
+        "t": "a kifolyás kitevője"
+      },
+      "computed": {
+        "draws": "A réteg kezdőszámmal indított véletlenszám-generátorból származik (Mulberry32): egy cella akkor pórus, ha a véletlen száma p alatt van. A víz minden lépésben minden nedves pórusból a szomszédokba halad tovább. A lépések nem másodpercben mért idők.",
+        "solve": "Az áramláshoz pórusonként egy lineáris egyenlet tartozik, 60 × 60 cellánál legfeljebb 3600, ezeket kiküszöböléssel oldjuk meg. Differenciálegyenlet nincs benne: azt az állapotot mutatjuk, amely a végén beáll.",
+        "sources": "A küszöbök a Wikipédia „Percolation theory” és „Percolation threshold” című szócikkeiben szerepelnek. Ugyanezt a rácsot víz helyett árammal P. Grassberger számolta végig 1998-ban, oldalanként 4096 celláig."
+      }
+    },
+    "checks": {
+      "cases": {
+        "percolate": {
+          "mesh": {
+            "title": "Tíz cellára egy szemcse",
+            "setting": "20 réteg, 40 × 40 cella, 90% pórus, a kezdő rétegtől számítva. A gomb az elsőt állítja be.",
+            "reads": "Watson és Leath közelítő képletet ad a hálójuk vezetőképességére, amely a küszöb környékét kivéve egyezik a méréssel.",
+            "why": "Az áramlást egy valódi dróthálóra illő képlettel ellenőrzi: 0,6978 a 0,7015 helyett. A 20 réteg átlaga nagyjából 1%-ot ingadozik, 3% megengedett."
+          },
+          "span": {
+            "title": "Milyen gyakran jut át a küszöbnél?",
+            "setting": "1000 réteg, 16 × 16 cella, 59,2746% pórus, a kezdő rétegtől számítva. A gomb az elsőt állítja be.",
+            "reads": "Grassberger 152,9 millió ilyen réteget sorsolt ki. Ezek 0,518070 része engedte át az áramot.",
+            "why": "A véletlent és az utakat ellenőrzi: az 1000 rétegből 541 ereszt át vizet. Egy ilyen arány nagyjából 3%-ot ingadozik, 9% megengedett."
+          },
+          "carrying": {
+            "title": "Hány póruson folyik át?",
+            "setting": "Ugyanaz az 1000 réteg; csak a vizet áteresztők számítanak. A gomb az elsőt állítja be.",
+            "reads": "Az áramot áteresztő rétegekben Grassberger átlagosan 82,7607 olyan cellát számolt, amely áramot vezet, ha föntről lefelé feszültséget kapcsolnak rá.",
+            "why": "Azt ellenőrzi, mely pórusok vannak zsákutcában: 256 cellából átlagosan 81,9-ben folyik víz. Az átlag nagyjából 1,3%-ot ingadozik, 4% megengedett."
+          },
+          "ring": {
+            "title": "Egy szemcse körül",
+            "setting": "3 × 3 cellás réteg, amelyben csak a középső szemcse.",
+            "reads": "Fönt és lent a rács egy-egy sínhez csatlakozik, bal és jobb oldalt nyitott.",
+            "why": "Kézzel ellenőrzi az egyenleteket: 16/21, vagyis a szemcse nélküli kifolyás 76,2%-a.",
+            "step": "A bal és a jobb oldal egyforma, félmagasságban a nyomás 1/2. A mérlegekből a felső sarkokban 11/14, köztük 6/7 adódik. Fönt tehát 2 · 3/14 + 1/7 = 4/7 folyik be; szemcse nélkül 3/4 volna."
+          },
+          "cross": {
+            "title": "Egyenes út két zsákutcával",
+            "setting": "3 × 3 cellás réteg: csak a középső oszlop és a középső sor pórus.",
+            "reads": "Fönt és lent a rács egy-egy sínhez csatlakozik. Csak azok a cellák vezetnek áramot, amelyeket két külön út köt össze mindkettővel.",
+            "why": "Azt ellenőrzi, hogy a zsákutcák semmit sem tesznek hozzá: öt pórus nedves, háromban folyik a víz, a kifolyás egyharmad.",
+            "step": "Az úton négy csatorna van egymás után, ez 1/4-et ereszt át. Szemcsék nélkül három ilyen út van, tehát 3/4."
+          }
+        }
+      },
+      "symbols": {
+        "percolate_A": "kifolyás, a szemcsék nélküli rétegének arányában",
+        "percolate_L": "cellák oldalanként",
+        "percolate_p": "a pórusok aránya: annak valószínűsége, hogy egy cella pórus",
+        "percolate_Q": "a réteg kifolyása, ha egy csatorna 1 nyomáskülönbségnél 1-et ereszt át",
+        "percolate_Q0": "ugyanez a kifolyás szemcsék nélkül",
+        "percolate_pc": "a végtelen réteg küszöbe, 0,592746",
+        "percolate_x": "a szemcsék aránya, 1 − p",
+        "percolate_R": "a vizet áteresztő rétegek aránya",
+        "percolate_N": "cellák, amelyeken átfolyik valami, a vizet áteresztő rétegek átlagában"
+      }
+    }
+  }
+}

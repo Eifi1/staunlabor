@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "blackout": {
+      "view_grid": "Carte d’un réseau électrique : des centrales et les lieux qu’elles alimentent, reliés par des lignes avec leur charge",
+      "view_chart": "Part de la consommation encore alimentée après la perte d’une ligne, selon la réserve installée",
+      "percent": "{{value}} %",
+      "at": {
+        "grid": "La carte d’un pays inventé : au nord se trouvent trois centrales, six régions ont besoin de courant, 14 lignes les relient. Chaque ligne a une limite. Si elle est dépassée, la ligne se coupe.",
+        "try": "Touchez une ligne : elle lâche. Le courant prend aussitôt les chemins qui restent. Regardez quelles lignes deviennent rouges, car au tour suivant elles auront disparu."
+      },
+      "key": {
+        "station": "centrale",
+        "town": "alimentée",
+        "dark": "dans le noir",
+        "over": "surchargée",
+        "off": "coupée",
+        "caption_load": "Les nombres disent quel pourcentage de sa limite porte une ligne. Plus la ligne est épaisse, plus la puissance est grande ; la flèche montre où elle va.",
+        "caption_power": "Les nombres sont des mégawatts. Plus la ligne est épaisse, plus la puissance est grande ; la flèche montre où elle va."
+      },
+      "chart": {
+        "axis": "réserve installée dans tout le réseau",
+        "even": "la même réserve partout",
+        "rule": "réserve selon la règle N−1",
+        "caption": "Part de la consommation encore alimentée après la perte d’une ligne, dans le pays inventé à pleine consommation. Moyenne sur les 14 lignes, toutes aussi probables."
+      },
+      "play": {
+        "title": "Faire lâcher une ligne",
+        "hint": "Touchez une ligne ou tirez-en une au sort. Modifiez ensuite la consommation et la réserve : quand la perte reste-t-elle sans suite ?",
+        "cut": "Ligne qui lâche",
+        "cut_none": "aucune",
+        "cut_line": "Faire lâcher la ligne {{line}}",
+        "use": "Consommation",
+        "use_hint": "Part de la pleine consommation pour laquelle le réseau est construit.",
+        "rule": "Répartition de la réserve",
+        "rules": {
+          "even": "Égale partout",
+          "rule": "Règle N−1"
+        },
+        "reserve": "Réserve",
+        "reserve_hint": {
+          "even": "Chaque ligne peut porter autant de plus que sa propre charge à pleine consommation.",
+          "rule": "Supplément sur ce que chaque ligne doit reprendre quand la pire des autres lâche."
+        },
+        "acts": "Le centre de conduite intervient",
+        "acts_hint": "Il retire du réseau la même part de consommation partout, juste assez et avant qu’une autre ligne se coupe.",
+        "which": "Réseau",
+        "grids": {
+          "country": "Pays inventé",
+          "ring": "Anneau à lignes doubles"
+        },
+        "shown": "Nombres",
+        "shows": {
+          "load": "Charge",
+          "power": "Mégawatts"
+        },
+        "draw": "Tirer une ligne au sort",
+        "supplied_tile": "Alimenté, de la consommation",
+        "shed_tile": "Consommation à retirer aussitôt pour que rien ne suive",
+        "pulling_tile": "Lignes sur {{all}} qui en entraînent d’autres",
+        "built_tile": "Réserve dans tout le réseau",
+        "status": {
+          "whole": "Toutes les lignes sont en service. La plus chargée porte {{full}} % de sa limite.",
+          "about": "La ligne {{line}} va lâcher.",
+          "round": "Lignes coupées : {{off}}. Surchargées : {{over}}. Alimenté : {{share}} % de la consommation.",
+          "shed": "La ligne {{line}} a lâché. Le centre de conduite retire aussitôt {{shed}} % de la consommation, et aucune autre ligne ne se coupe.",
+          "held": "La ligne {{line}} a lâché. Aucune autre ne dépasse sa limite, tout le monde reste alimenté.",
+          "partly": "La ligne {{line}} a lâché. Coupées ensuite : {{more}}, tours : {{rounds}}. {{share}} % de la consommation reste alimentée.",
+          "dark": "La ligne {{line}} a lâché. Coupées ensuite : {{more}}, tours : {{rounds}}. Tout le pays est dans le noir."
+        }
+      },
+      "model": {
+        "intro": "Sans équipement particulier, on ne peut pas envoyer le courant sur une ligne choisie. Il se répartit sur tous les chemins à la fois, davantage sur les courts que sur les longs. Ce que porte chaque ligne découle d’un nombre par lieu, l’angle de phase : il dit de combien la tension alternative y est en avance.",
+        "flow": "Une ligne porte d’autant plus que les angles de phase à ses extrémités diffèrent et qu’elle est courte. C’est le calcul simplifié habituel pour les grands réseaux ; la réactance d’une ligne y est prise proportionnelle à sa longueur.",
+        "balance": "En chaque lieu, le compte est juste : ce qui y est injecté repart par les lignes. Là où l’on consomme, P est négatif.",
+        "rounds": "Si une ligne lâche, les mêmes équations valent sans elle, et toutes les lignes portent autre chose. Celles qui dépassent leur limite se coupent, puis on recalcule, tour après tour. Si le réseau se morcelle, chaque morceau ne reçoit que ce que fournissent ses centrales ; un morceau sans centrale est dans le noir.",
+        "even": "La même réserve partout : chaque ligne peut porter plus qu’un jour ordinaire à pleine consommation, dans la même proportion.",
+        "rule": "Règle N−1 : on retire tour à tour chacune des autres lignes. Chaque ligne doit pouvoir porter le plus qui lui arrive ainsi. On peut y ajouter un supplément.",
+        "shed": "Si la consommation et la production baissent partout dans la même proportion, la charge de chaque ligne baisse d’autant. La ligne la plus surchargée dit donc combien il faut retirer. Si aucune ne l’est, ce n’est rien.",
+        "left_out": "Hors du modèle : la tension et son effondrement, la fréquence du réseau, les minutes où une ligne chaude s’affaisse, les protections qui se déclenchent à tort et les centrales qui s’arrêtent d’elles-mêmes. Dans les vraies pannes, elles jouent leur rôle. Aucune limite n’est choisie au-dessous de 100 MW.",
+        "mains_link": "Ce qui se passe quand ce n’est pas une ligne mais une centrale qui lâche :"
+      },
+      "symbols": {
+        "f": "puissance sur la ligne du lieu i au lieu j",
+        "theta": "angle de phase au lieu i, dans une mesure où l’équation se passe d’autre facteur",
+        "x": "longueur de la ligne, à la place de sa réactance",
+        "P": "puissance injectée au lieu i ; négative là où elle est consommée",
+        "u": "limite de la ligne",
+        "r": "réserve, en proportion",
+        "f_full": "puissance sur la ligne à pleine consommation, toutes les lignes en service",
+        "fk": "puissance sur la ligne à pleine consommation quand la ligne k manque",
+        "s": "part de la consommation à retirer aussitôt",
+        "f_after": "puissance sur la ligne juste après la perte"
+      },
+      "computed": {
+        "solve": "Il y a une équation par lieu, donc neuf à neuf angles dans le pays. Elles sont résolues par élimination, de nouveau après chaque tour et pour chaque morceau du réseau encore relié. Comme seules les différences comptent, un angle par morceau est mis à zéro.",
+        "grid": "Le pays est inventé : 5100 MW de trois centrales, autant de consommation dans six régions, des lignes de 98 à 132 km. L’anneau vient de l’étude : deux centrales, quatre lieux, chaque ligne vers une centrale en double.",
+        "sources": "Les équations, les tours et les deux sortes de réserve sont chez Bernstein, Bienstock, Hay, Uzunoglu et Zussman (2012). Ils les ont appliqués à un réseau de 14 968 nœuds, composé de réseaux de l’ouest et du centre des États-Unis. Que le centre de conduite retire partout la même part est un choix de cette page."
+      },
+      "sweet": {
+        "answer": "Le courant ne cherche pas la ligne qui a encore de la place. Il prend tous les chemins à la fois, sans égard à leurs limites. Si l’un disparaît, les autres reçoivent sa part en plus, qu’ils puissent la porter ou non. Chaque ligne qui se coupe pour cela transmet sa charge de la même façon : d’une perte naît une chaîne.",
+        "neighbour": "Une ligne a donc besoin de réserve pour ses voisines, pas pour elle-même. La centrale C n’a que deux lignes. B–C porte d’ordinaire 610 MW. Si C–F lâche, B–C doit évacuer les 2200 MW de la centrale, 3,6 fois plus. Là, 20 % de plus n’aident pas.",
+        "spread": "Autant de ligne, deux résultats : construit selon la règle N−1, ce réseau a en moyenne 98 % de réserve, et aucune perte isolée n’entraîne une autre ligne. Avec les mêmes 98 % répartis également, cinq des 14 lignes en entraînent d’autres, et en moyenne 83 % restent alimentés. Répartie également, il faudrait 261 %. La règle protège d’une perte, pas de deux à la fois.",
+        "italy": "Le 28 septembre 2003, la ligne du col du Lukmanier, en Suisse, était chargée à environ 86 % quand le courant sauta sur un arbre et que la ligne se coupa. Celle du San Bernardino tourna alors à quelque 110 %, ce qui était admis pendant une quinzaine de minutes. Après 24 minutes, elle lâcha aussi, contre un arbre. Environ 12 secondes plus tard, l’Italie était séparée du réseau européen, et deux minutes et demie après, son réseau s’effondrait.",
+        "late": "Selon le rapport d’enquête, le réseau respectait auparavant la règle N−1, car des contre-mesures étaient prêtes. On ne demanda ensuite que 300 MW d’importation en moins, et cela ne suffit pas. Dans le modèle, l’interrupteur « Le centre de conduite intervient » montre ce que vaut une action à temps : avec 20 % de réserve et à pleine consommation, il suffit après la perte de E–H de retirer 0,1 % de la consommation. Sans intervention, 7,8 % restent alimentés."
+      }
+    },
+    "checks": {
+      "cases": {
+        "blackout": {
+          "twin": {
+            "title": "La jumelle reprend presque tout",
+            "setting": "L’anneau, 80 % de réserve partout. L’une des deux lignes A–C lâche. Réglez les nombres sur mégawatts.",
+            "reads": "Pour un anneau de M centrales, l’étude indique ce que porte la ligne jumelle après la perte. Ici M = 2, et une unité vaut 1000 MW.",
+            "why": "Vérifie la nouvelle répartition : 889 MW sur A–C′ au lieu de 500 MW. Le reste arrive par l’anneau."
+          },
+          "tie": {
+            "title": "La force que doit avoir la liaison",
+            "setting": "L’anneau selon la règle N−1, sans supplément. L’une des deux lignes A–C lâche.",
+            "reads": "Pour que l’anneau survive à toute perte isolée, la ligne de liaison a besoin, selon l’étude, d’un neuvième de l’unité.",
+            "why": "Vérifie la règle sur une ligne qui d’ordinaire ne porte rien : D–E a besoin de 111 MW et se trouve chargée à 100 % après cette perte."
+          },
+          "factor": {
+            "title": "Un jour ordinaire avec 20 % de réserve",
+            "setting": "Le pays à pleine consommation, 20 % de réserve partout, aucune ligne ne lâche.",
+            "reads": "La limite est la charge multipliée par un facteur de sécurité, ici 1,2.",
+            "why": "Vérifie les limites : chaque ligne porte 83 % de ce qu’elle peut."
+          },
+          "rule": {
+            "title": "La règle tient",
+            "setting": "Le pays selon la règle N−1, sans supplément, à pleine consommation. Le bouton fait lâcher C–F ; les 14 lignes sont vérifiées, l’une après l’autre.",
+            "reads": "Chaque ligne est construite pour la plus grande charge que lui apporte la perte d’une autre. Un incident isolé ne doit pas compromettre la sûreté du réseau.",
+            "why": "Vérifie ensemble les limites et les tours : en moyenne sur toutes les pertes, toute la consommation reste alimentée."
+          },
+          "shed": {
+            "title": "Ce que le centre de conduite doit retirer",
+            "setting": "L’anneau, 20 % de réserve partout. L’une des deux lignes A–C lâche, le centre de conduite intervient.",
+            "reads": "Après la perte, la jumelle porte 8/9 de l’unité. Sa limite vaut 1,2 fois sa charge ordinaire.",
+            "why": "Vérifie l’intervention : 32,5 % de consommation en moins, et aucune autre ligne ne se coupe.",
+            "step": "La jumelle porte d’ordinaire 500 MW et peut porter 600 MW. Après la perte, ce serait 888,9 MW. Tout baisse dans la même proportion, il reste donc 600/888,9 de la consommation."
+          },
+          "island": {
+            "title": "Une centrale est isolée",
+            "setting": "Le pays à pleine consommation, 200 % de réserve partout. C–F lâche.",
+            "reads": "Dans chaque morceau du réseau, la consommation et la production sont ramenées à la plus petite des deux, par le même facteur en tout lieu.",
+            "why": "Vérifie le réseau morcelé : B–C se coupe aussi, la centrale C ne tient plus à aucune ligne, et il reste 56,9 % de la consommation.",
+            "step": "B–C pourrait porter 3 · 610 = 1830 MW, mais devrait reprendre les 2200 MW de C. Sans C, A et B fournissent ensemble 2900 des 5100 MW."
+          }
+        }
+      },
+      "symbols": {
+        "blackout_f": "puissance sur la ligne jumelle après la perte",
+        "blackout_M": "nombre de centrales de l’anneau",
+        "blackout_u": "limite de la ligne",
+        "blackout_E": "unité de l’étude, ici 1000 MW",
+        "blackout_a": "charge, en part de la limite",
+        "blackout_K": "facteur de sécurité, 1 plus la réserve",
+        "blackout_Y": "part de la consommation encore alimentée",
+        "blackout_s": "part de la consommation à retirer aussitôt",
+        "blackout_P": "puissance des centrales A, B et C"
+      }
+    }
+  }
+}

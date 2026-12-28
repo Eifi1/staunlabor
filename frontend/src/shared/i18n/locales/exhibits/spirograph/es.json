@@ -1,0 +1,142 @@
+{
+  "experiments": {
+    "spirograph": {
+      "at": {
+        "wheel": "Un anillo está fijo sobre el papel y tiene dientes por dentro. En él rueda una rueda dentada más pequeña, diente con diente, sin resbalar. En un agujero de la rueda hay un lápiz que va dibujando.",
+        "watch": "Cada vez que el lápiz llega hacia fuera, nace la punta de un pétalo. En algún momento la línea vuelve a encontrar su principio. ¿Cuántos pétalos hay entonces?"
+      },
+      "view_flower": "Un anillo dentado visto desde arriba, dentro una rueda dentada con un lápiz y la línea que ha dibujado hasta ahora",
+      "view_small": "La flor terminada de una rueda de {{wheel}} dientes en un anillo de {{ring}} dientes: {{petals}} pétalos",
+      "view_chart": "El número de pétalos de cada rueda, de la que tiene menos dientes a la que tiene más",
+      "chart": {
+        "caption": "Cuántos pétalos dibuja cada rueda en el anillo elegido si el lápiz no está en el centro. Las vecinas se diferencian en un diente.",
+        "axis": "Dientes de la rueda",
+        "chosen": "{{wheel}} dientes: {{petals}} pétalos"
+      },
+      "trick": {
+        "caption": "Primero, la flor del comienzo. En la segunda, la rueda tiene un diente menos; en la tercera, el anillo tiene uno más.",
+        "small": "Rueda {{wheel}}, anillo {{ring}}: {{petals}}"
+      },
+      "play": {
+        "title": "Haga rodar una flor",
+        "hint": "Elija una rueda y un anillo y calcule a ojo cuántos pétalos habrá. Cambie después los dientes en uno solo.",
+        "caption": "El anillo está fijo; la rueda lo recorre por dentro en el sentido del reloj y gira al revés. El punto es el lápiz. Hasta 24 pétalos, las puntas llevan números en el orden en que aparecen.",
+        "finish": "Terminar el dibujo",
+        "pair": "Rueda {{wheel}}, anillo {{ring}}",
+        "wheel_teeth": "Dientes de la rueda",
+        "wheel_teeth_hint": "Más dientes significan también una rueda mayor, pues todos los dientes son igual de anchos",
+        "ring_teeth": "Dientes del anillo",
+        "ring_teeth_hint": "El anillo se dibuja siempre del mismo tamaño; con más dientes, estos son más estrechos",
+        "hole_pct": "Distancia del agujero al centro de la rueda",
+        "hole_pct_hint": "En porcentaje del radio; cerca del centro los pétalos se vuelven ondas que apenas se ven",
+        "petals": "Pétalos",
+        "rounds": "Vueltas al anillo",
+        "shared": "Máximo común divisor",
+        "own_turns": "Giros de la rueda",
+        "teeth": "Dientes recorridos",
+        "step_deg": "De punta a punta",
+        "far_pct": "Lápiz, lo más afuera",
+        "near_pct": "Lápiz, lo más adentro",
+        "status": {
+          "drawing": "Vuelta {{round}} de {{rounds}}: {{done}} de {{petals}} pétalos dibujados.",
+          "middle": "El lápiz está justo en el centro de la rueda y nunca va más afuera ni más adentro.",
+          "circle": "Cerrada tras una vuelta y sin pétalos: el lápiz en el centro de la rueda dibuja un círculo.",
+          "line": "Cerrada tras una vuelta: la rueda mide la mitad que el anillo y desde su borde solo dibuja una recta.",
+          "ellipse": "Cerrada tras una vuelta: la rueda mide la mitad que el anillo, y los dos pétalos forman juntos una elipse.",
+          "closed_one": "La flor está cerrada: {{petals}} pétalos tras una sola vuelta.",
+          "closed": "La flor está cerrada: {{petals}} pétalos tras {{rounds}} vueltas."
+        }
+      },
+      "sweet": {
+        "answer": "Tantos como dientes tiene el anillo, divididos por el mayor número que cabe exactamente en ambas cantidades de dientes. 96 y 60 se pueden dividir los dos por 12 y por nada mayor. Hay, pues, 96 dividido por 12, es decir, 8 pétalos.",
+        "why": "De una punta a la siguiente, la rueda hace pasar una vez todos sus 60 dientes. La línea se cierra cuando también el anillo sale justo: tras 5 vueltas han pasado 5 veces 96 dientes, es decir, 480, y eso es exactamente 8 veces 60.",
+        "less": "Con 59 dientes en vez de 60, a la rueda y al anillo solo les queda el 1 como divisor común. Ahora hacen falta 59 vueltas y salen 96 pétalos, tantos como dientes tiene el anillo.",
+        "prime": "Y con un diente más en el anillo, todas las flores salen así de densas. 97 es un número primo: ninguna rueda menor comparte con él un divisor, salvo el uno, y todas dibujan 97 pétalos.",
+        "trick": "96 tiene muchos divisores, y por eso este anillo da muchas flores distintas: de las 65 ruedas de 20 a 84 dientes, solo 21 dibujan los 96 pétalos. La distancia del agujero al centro cambia la forma de los pétalos, pero no su número. Solo justo en el centro no hay ninguno.",
+        "to_epicycles": "La rueda y el lápiz son dos círculos, uno montado en el otro. Con suficientes círculos se puede aproximar casi cualquier línea con la precisión que se quiera:",
+        "to_cicadas": "Cuándo vuelven a coincidir dos cuentas se lo pregunta también esta página, y también allí intervienen los números primos:",
+        "to_harmonograph": "Dos péndulos dibujan flores parecidas, pero su línea se va apagando en vez de cerrarse:"
+      },
+      "model": {
+        "petal": "Un pétalo es aquí el camino del lápiz de un punto más exterior al siguiente. Para ello la rueda hace pasar exactamente tantos dientes como tiene. Las puntas no salen una junto a otra: en la primera flor, la línea salta cada vez varios lugares, hasta que todos están ocupados.",
+        "closing": "La línea se cierra en cuanto ambos son números enteros: los pétalos y las vueltas. Se buscan los menores números enteros con los que a izquierda y derecha han pasado los mismos dientes.",
+        "count": "Estos números menores se hallan dividiendo ambas cantidades de dientes por su máximo común divisor. El anillo da así los pétalos, y la rueda, las vueltas.",
+        "same": "Dos ruedas distintas pueden dibujar el mismo número de pétalos. En el anillo de 96 dientes, las de 32 y 64 dientes dan ambas tres: la pequeña tras una vuelta, la grande tras dos.",
+        "curve": "Dónde está el lápiz en cada momento: la primera parte lleva el centro de la rueda en círculo; la segunda, el lápiz alrededor de ese centro, en sentido contrario. Como todos los dientes son igual de anchos, las cantidades de dientes hacen aquí de radios. Esta curva se llama hipotrocoide.",
+        "history": "Los aparatos que dibujan estas líneas son más antiguos que el juguete: ya en 1827 el arquitecto Peter Hubert Desvignes anunciaba su Speiragraph. El conocido juego de ruedas de plástico lo desarrolló el ingeniero Denys Fisher y se vende desde 1965. Su nombre, Spirograph, es una marca registrada."
+      },
+      "computed": {
+        "euclid": "La página halla el máximo común divisor como Euclides: se divide el número mayor por el menor, se guarda el resto y se sigue con el menor y el resto. De 96 y 60 sale 36, luego 24, luego 12. La vez siguiente no queda resto, así que el divisor es 12.",
+        "reach": "Hasta aquí llega el lápiz hacia fuera y hacia dentro, desde el centro del anillo. Las barras verticales significan: sin signo.",
+        "drawn": "Para cada imagen la página calcula dónde están la rueda y el lápiz; lo único aproximado es la línea, hecha de muchos tramos rectos cortos. Las flores de muchas vueltas las dibuja más deprisa; si no, tardarían minutos.",
+        "left_out": "Se dejan fuera la holgura entre los dientes, el grosor del lápiz y una rueda que se sale del anillo. Una rueda real solo tiene agujeros en ciertos lugares y ninguno justo en el borde. También puede rodar por fuera del anillo; esta página no lo muestra."
+      },
+      "symbols": {
+        "R": "dientes del anillo",
+        "r": "dientes de la rueda",
+        "p": "número de pétalos",
+        "u": "vueltas de la rueda en el anillo hasta que la línea se cierra",
+        "d": "distancia del lápiz al centro de la rueda, en la misma medida que los radios",
+        "gcd": "máximo común divisor de los dos números",
+        "a": "mayor distancia del lápiz al centro del anillo",
+        "b": "menor distancia del lápiz al centro del anillo",
+        "xy": "lugar del lápiz desde el centro del anillo, en la misma medida que los radios",
+        "t": "ángulo que ha recorrido el centro de la rueda en el anillo"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "spirograph_R": "dientes del anillo",
+        "spirograph_r": "dientes de la rueda",
+        "spirograph_p": "número de pétalos",
+        "spirograph_u": "vueltas de la rueda en el anillo hasta que la línea se cierra",
+        "spirograph_d": "distancia del lápiz al centro de la rueda, en la misma medida que los radios",
+        "spirograph_gcd": "máximo común divisor de los dos números",
+        "spirograph_a": "mayor distancia del lápiz al centro del anillo",
+        "spirograph_n": "giros de la rueda vistos desde el papel",
+        "spirograph_e": "excentricidad: cero en el círculo, uno en la recta"
+      },
+      "cases": {
+        "spirograph": {
+          "eight": {
+            "title": "Rueda 60 en el anillo 96: 8 pétalos",
+            "setting": "Anillo de 96 dientes, rueda de 60, agujero al 70 %.",
+            "reads": "Una tabla para anillos y ruedas reales da 8 para esta pareja.",
+            "why": "Comprueba la respuesta a la pregunta de esta página con la flor del comienzo."
+          },
+          "dense": {
+            "title": "Rueda 52 en el anillo 105: 105 pétalos",
+            "setting": "Anillo de 105 dientes, rueda de 52, agujero al 70 %.",
+            "reads": "La misma tabla da 105. El anillo y la rueda solo tienen el uno como divisor común.",
+            "why": "Comprueba la flor más densa que puede dar un anillo: un pétalo por cada uno de sus dientes."
+          },
+          "twice": {
+            "title": "Tres veces y media mayor: 2 vueltas",
+            "setting": "Anillo de 105 dientes, rueda de 30, agujero al 70 %. Se comparan las vueltas.",
+            "reads": "Si el anillo mide siete medios de la rueda, la línea se cierra tras dos vueltas completas con 7 lóbulos, según Katie Steckles.",
+            "why": "Comprueba las vueltas, no solo los pétalos: tras la primera, la línea sigue abierta."
+          },
+          "own_turns": {
+            "title": "Cuántas veces gira la propia rueda: 3",
+            "setting": "Anillo de 96 dientes, rueda de 60, agujero al 70 %. Se comparan los giros de la rueda.",
+            "reads": "Vista desde el papel, la rueda gira tantas veces como pétalos menos vueltas.",
+            "why": "Comprueba la rodadura: si la rueda resbalara o girara al revés, saldría otro número."
+          },
+          "ellipse": {
+            "title": "Rueda la mitad de grande: una elipse",
+            "setting": "Anillo de 96 dientes, rueda de 48, agujero al 25 %.",
+            "reads": "Si la rueda mide la mitad que el anillo, la flor se vuelve una elipse. Su excentricidad solo depende de dónde está el agujero.",
+            "why": "Comprueba juntas la mayor y la menor distancia del lápiz; con ambas calcula la página la excentricidad."
+          },
+          "farthest": {
+            "title": "Hasta dónde llegan las puntas: 81,25 %",
+            "setting": "Anillo de 96 dientes, rueda de 60, agujero al 70 %. Se compara con el radio del anillo.",
+            "reads": "Las ecuaciones de la hipotrocoide dicen dónde está el lápiz en cada momento.",
+            "why": "Comprueba el tamaño de la flor dibujada, no solo el número de sus pétalos.",
+            "step": "Al comienzo, con t = 0, ambos cosenos valen uno. Los dos tramos quedan uno tras otro, de 36 y 42 dientes, juntos 78 de 96."
+          }
+        }
+      }
+    }
+  }
+}

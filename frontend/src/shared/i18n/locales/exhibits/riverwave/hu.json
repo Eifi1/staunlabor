@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "riverwave": {
+      "at": {
+        "river": "Egy folyó átzúdul egy küszöbön, majd le egy rámpán. Lent a vékony, gyors víz mély, lassú vízzel találkozik, és a határon egy hullám áll. Egy szörfös siklik rajta, és nem jut előre.",
+        "page": "Itt oldalról látja a folyót, a valódinál feleakkora sebességgel. A világos pelyhek a vízzel sodródnak balról jobbra. A hullám szembefut velük, míg meg nem találja a helyét a rámpán."
+      },
+      "view_scene": "Egy folyó hosszmetszete: vékony víz zúdul le egy rámpán, mély vízbe ütközik, és a kettő közötti hullámon egy szörfös siklik",
+      "view_chart": "Diagram: a víz és a hullám sebessége a rámpa minden pontján; ahol a vonalak metszik egymást, ott áll a hullám",
+      "view_heights": "Diagram: minél mélyebb a folyó a rámpa alatt, annál alacsonyabb az álló hullám",
+      "scene": {
+        "water": "Víz, lefelé: {{speed}} m/s",
+        "wave": "Hullám, felfelé: {{speed}} m/s",
+        "depths": "Mélység előtte {{thin}} m, mögötte {{deep}} m",
+        "gone": "Nincs már hullám"
+      },
+      "chart": {
+        "axis": "Távolság a rámpa felső végétől, m",
+        "water": "A víz sebessége lefelé, m/s",
+        "wave": "A hullám sebessége vele szemben, m/s"
+      },
+      "heights": {
+        "axis": "A folyó mélysége a rámpa alatt, m",
+        "height": "Az álló hullám magassága, m",
+        "caption": "A kezdeti folyó. A szaggatott vonalak között a hullám megáll. Tőlük balra a víz elsodorja, jobbra pedig elfut a küszöbön túlra."
+      },
+      "play": {
+        "title": "Tartsa helyben a hullámot",
+        "hint": "Várja meg, míg a hullám megáll. Aztán változtassa meg a rámpa alatti mélységet, és figyelje, merre fut a hullám.",
+        "caption": "A meder és a vízmélységek méretarányosak. A hullám íve, a hab és a szörfös szabadon rajzolt. Minél gyorsabb a víz és a hullám, annál hosszabb a nyila: ha a kettő egyforma hosszú, a hullám áll.",
+        "chart_caption": "Ahol a vonalak metszik egymást, ott áll a hullám. Attól balra a víz a gyorsabb, és lefelé viszi; jobbra a hullám a gyorsabb, és felfelé fut. A pontok a hullám mostani helyét mutatják, a szürke vonal a rámpa vége. A kép 8 m/s-nál véget ér.",
+        "level": "Mélység a rámpa alatt",
+        "level_hint": "Ilyen mély a folyó a rámpán túl. Egy igazi folyóban ez a lejjebb fekvő medertől függ.",
+        "flow": "Vízhozam a szélesség egy méterén",
+        "flow_hint": "A 2 m²/s azt jelenti, hogy minden méternyi szélességen másodpercenként 2 m³ víz folyik át. A lenti mélység itt az marad, amit Ön beállít; egy igazi folyóban az is nőne.",
+        "ramp": "A rámpa magassága",
+        "ramp_hint": "Ennyivel van mélyebben a meder az alsó végén. A rámpa 4 m hosszú.",
+        "bring_back": "A hullám visszahozása",
+        "tiles": {
+          "lowest": "A hullám ettől a mélységtől áll meg",
+          "highest": "és eddig a mélységig",
+          "step": "Az álló hullám magassága",
+          "froude": "Froude-szám előtte",
+          "power": "A teljesítmény, amelyet elnyel"
+        },
+        "status": {
+          "drowned": "A folyó lent túl mély: a hullám felfutott a rámpán, és átjutott a küszöbön. Megállni {{highest}} m-ig tud.",
+          "swept": "A folyó lent túl sekély: a víz elsodorta a hullámot. Megállni {{lowest}} m-től tud.",
+          "stands": "A hullám áll. A víz {{water}} m/s sebességgel zúdul felé, és ő ugyanolyan gyorsan fut vele szemben.",
+          "creeps": "A hullám és a víz {{water}} m/s körül majdnem egyforma gyors. A hullám már csak araszol.",
+          "climbs": "A hullám {{wave}} m/s sebességgel fut a víz ellen, amely csak {{water}} m/s gyors. Így halad felfelé a folyón.",
+          "falls": "A víz {{water}} m/s sebességgel jön, a hullám csak {{wave}} m/s sebességgel fut ellene. A folyó lefelé viszi."
+        }
+      },
+      "model": {
+        "intro": "A hullám itt egy lépcső a vízben: balra vékony és gyors, jobbra mély és lassú. Egy ilyen lépcső nem marad csak úgy a helyén. A mély víz erősebben nyom, mint a vékony, ezért a lépcső felfelé fut a folyón. Hogy milyen gyorsan, az abból következik, hogy a víz és a lendület megmarad:",
+        "wave": "Ez a hullám sebessége a vele szemben jövő vízhez képest. Minél magasabb a lépcső, annál gyorsabban fut. Ha parányi volna, √(g·h₁) sebességgel haladna, mint minden hosszú hullám a sekély vízben.",
+        "stands": "Közben a víz lefelé viszi. Ha gyorsabb a víznél, előrejut. Ha lassabb, elsodródik. Ha egyforma gyorsak, akkor a partról nézve áll. A kezdeti folyóban ez 3,0 m-rel a küszöb alatt van így: ott a víz 5,1 m/s sebességgel jön és 39 cm mély, a hullám mögött pedig 1,25 m mély.",
+        "place": "Hogy ott is marad, az a rámpának köszönhető. Ha a hullám lejjebb csúszik, mélyebb mögötte a víz. Felgyorsul, a rámpa lábánál 6,1 m/s-mal fut az 5,5 m/s ellen, és újra feljebb kúszik. Ha túl magasra jut, sekélyebb mögötte a víz. Ilyenkor lassabb a folyónál, és az lefelé viszi.",
+        "level": "A rámpa alatt a meder vízszintes, és semmi sem tartja a hullámot egy helyen. Ezért ebben a modellben csak akkor áll meg, ha a folyó lent 1,33 és 1,85 m közötti mélységű. Ha sekélyebb, a víz elsodorja. Ha mélyebb, a hullám elfut a küszöbön túlra.",
+        "froude": "A Froude-szám a víz sebességét egy rajta futó parányi hullám sebességéhez méri. Az 1 fölött parányi hullám már nem jut felfelé a folyón, csak egy lépcső. A kezdeti folyóban 2,6. Peter Rutschmann, a Müncheni Műszaki Egyetem vízépítő mérnöke 2014-ben a TEC21 folyóiratban azt mondta, hogy a legjobb szörfhullám valószínűleg 1,7 és 4,5 között alakul ki. Afölött szerinte a habzó henger kezdődik.",
+        "surfer": "És a szörfös? A hullám lejt, és ő folyton lefelé siklik rajta, vagyis felfelé a folyón. A deszka alatt átzúduló víz lefelé húzza a folyón. Ha a kettő kiegyenlíti egymást, egy helyben marad. A modell csak a vizet számolja, őt nem.",
+        "link_jump": "Ugyanez a lépcső gyűrűként a mosogatóban:"
+      },
+      "computed": {
+        "sill": "A küszöb végén a víz éppen olyan gyors, mint egy rajta futó parányi hullám: a Froude-szám 1. 2 m²/s mellett ott 74 cm mély. A rámpán egyre gyorsabb és vékonyabb lesz:",
+        "ramp": "Balra az áll, milyen magasra emelhetné a vizet az energiája. Jobbra ugyanez a magasság a küszöbnél, és hozzá a lefelé megtett út. Az egyenletnek van egy második, mély megoldása is. A lenti folyótól a rámpán felfelé számolva ez adja a hullám mögötti mélységet.",
+        "belanger": "Ha a hullám áll, az első képletből a Bélanger-egyenlet lesz. Megmondja, mennyivel mélyebb a víz a lépcső mögött. A kezdeti folyóban 3,2-szer olyan mély.",
+        "power": "Az álló hullámnak folyamatosan energia kell. A folyó eséséből örvényeket és hőt csinál, a kezdeti folyóban minden méternyi szélességen 6,3 kW-ot.",
+        "held": "A hullám kis lépésekben halad, egyszerre legfeljebb 0,02 s-nyit: a saját és a víz sebességének különbsége, szorozva az idővel.",
+        "assumed": "Körülbelül 5 m/s, és néha csak 40 cm mély: így írja le a Wikipédia a vizet a müncheni Eisbach hullámánál, és a kezdeti folyót is így választottuk. A rámpa és a lenti mélység feltevés, mert a meder felmérését nem találtuk meg. Amíg a hullám vándorol, a modell mögötte ugyanannyi vízzel számol, mint előtte.",
+        "left_out": "Nem számoltuk: a hullám alakját, így azt sem, hogy sima-e vagy habzik. Hiányzik a súrlódás, a vízben lévő levegő, a partok és azok a beépített elemek, amelyek a rámpa végén felfelé terelik a vizet. A víz nyomását úgy vettük, mintha nyugodna.",
+        "link_swell": "Hullámok, amelyek valóban messzire utaznak:"
+      },
+      "sweet": {
+        "trick": "A hullám egyáltalán nem állt meg. Fut, és a folyó kifut alóla, mint a futópad a futó alól.",
+        "edge": "A modellben a hullám annál magasabb, minél sekélyebb lent a folyó: 1,80 m mélységnél 47 cm, 1,35 m-nél 96 cm. 1,33 m alatt eltűnik. A legmagasabb hullám tehát közvetlenül az eltűnés előtt áll.",
+        "eisbach": "Hogy milyen kényes egy folyami hullám, az Münchenben látszott. Miután 2025 őszén kitisztították az Eisbachot, nem alakult ki többé szörfözésre alkalmas hullám. A város, a szörfösök és a tudósok úgy ítélték meg, hogy túl sok hordalékot vittek el. 2026 húsvétján ismeretlenek újra kavicsot halmoztak fel, és a hullám visszatért. Hogy ebben a hullám mögötti mélység számított-e, mint a modellben, azt nem tudjuk."
+      },
+      "symbols": {
+        "c": "a hullám sebessége az előtte lévő vízhez képest",
+        "g": "nehézségi gyorsulás, 9,81",
+        "h1": "a víz mélysége a hullám előtt",
+        "h2": "a víz mélysége a hullám mögött",
+        "Fr": "a hullám előtti víz Froude-száma",
+        "u": "a víz sebessége a hullám előtt",
+        "q": "vízhozam másodpercenként, a szélesség egy méterén",
+        "hc": "mélység a küszöb végén",
+        "z": "mennyivel van a meder a küszöbnél mélyebben",
+        "P": "a szélesség egy méterén örvényekbe menő teljesítmény",
+        "rho": "a víz sűrűsége, 1000"
+      }
+    },
+    "checks": {
+      "cases": {
+        "riverwave": {
+          "eisbach": {
+            "title": "Az Eisbach hullámának magassága: fél métertől egy méterig",
+            "setting": "2 m²/s, 0,8 m-es rámpa, lent 1,52 m mély.",
+            "reads": "Az álló hullám magassága; az oldal 0,84 m-t mutat.",
+            "why": "Azt ellenőrzi, hogy az 5 m/s gyors, 40 cm mély víz olyan hullámot ad-e, amilyet Münchenből ismerünk. Az angol Wikipédia körülbelül egy métert ír, a német körülbelül felet. Az összevetés a középértékkel, 0,75 m-rel történik; egyharmadnyi eltérés megengedett, ez mindkettőig elér. Így csak a nagyságrendet ellenőrzi."
+          },
+          "ratio": {
+            "title": "2,5-es Froude-számnál mögötte 3,1-szer olyan mély",
+            "setting": "2 m²/s, 0,8 m-es rámpa, lent 1,53 m mély.",
+            "reads": "A rajz két mélysége: 1,24 m osztva 0,40 m-rel.",
+            "why": "A lépcsőt a vízugrások táblázatával ellenőrzi. A táblázat kerekített; a képlet 3,07-et ad."
+          },
+          "surge": {
+            "title": "A hullám sebessége a rámpa alatt: 6,15 m/s",
+            "setting": "2 m²/s, 0,8 m-es rámpa, lent 1,50 m mély; a hullám 5 m-rel a küszöb alatt.",
+            "reads": "A hullám sebessége a rajzon.",
+            "why": "Azt ellenőrzi, milyen gyorsan fut a lépcső a víz ellen. A képlet egy lökéshullámokról szóló előadásból való."
+          },
+          "lowest": {
+            "title": "Legalább ilyen mélynek kell lennie a folyónak: 1,33 m",
+            "setting": "2 m²/s, 0,8 m-es rámpa, lent 1,33 m mély; a hullám a rámpa lábánál.",
+            "reads": "A legkisebb mélység, amelynél a hullám megáll; az oldal felfelé kerekíti.",
+            "why": "Azt ellenőrzi, hol veszti el a hullám a tartását. Ez a rámpa lábánál van, ahol a víz a leggyorsabb."
+          },
+          "foot": {
+            "title": "A víz sebessége a rámpa lábánál: 5,51 m/s",
+            "setting": "2 m²/s, 0,8 m-es rámpa, lent 1,50 m mély; a hullám a rámpa lábánál.",
+            "reads": "A víz sebessége a rajzon.",
+            "why": "Azt ellenőrzi, mennyi sebességet ad a rámpa a víznek.",
+            "step": "A küszöbnél a víz 0,742 m mély, ennek másfélszerese az energiamagassága: 1,112 m. Ehhez jön a 0,8 m-es rámpa, összesen 1,912 m. Az ilyen energiamagasságú rohanó víz 0,363 m mély, és 2 m²/s osztva 0,363 m-rel 5,51 m/s."
+          },
+          "power": {
+            "title": "Amit a hullám elnyel: 6,31 kW méterenként",
+            "setting": "2 m²/s, 0,8 m-es rámpa, lent 1,50 m mély; a hullám áll.",
+            "reads": "A teljesítmény, amelyet elnyel; az oldal 6,3 kW/m-t mutat.",
+            "why": "A teljesítményt egy második úton ellenőrzi: azon az energián, amely a folyóból a hullám mögött hiányzik.",
+            "step": "A hullám előtt az energiamagasság 1,9124 m, a lenti folyóban 1,5906 m. 0,3218 m hiányzik. Szorozva a szélesség minden méterén 2000 kg/s-mal és 9,80665 m/s²-tel ez 6,31 kW."
+          }
+        }
+      },
+      "symbols": {
+        "riverwave_c": "a hullám sebessége az előtte lévő vízhez képest",
+        "riverwave_g": "nehézségi gyorsulás, 9,81",
+        "riverwave_h1": "a víz mélysége a hullám előtt",
+        "riverwave_h2": "a víz mélysége a hullám mögött",
+        "riverwave_Fr": "a hullám előtti víz Froude-száma",
+        "riverwave_u": "a víz sebessége a hullám előtt",
+        "riverwave_q": "vízhozam másodpercenként, a szélesség egy méterén",
+        "riverwave_hc": "mélység a küszöb végén",
+        "riverwave_z": "mennyivel van a meder a küszöbnél mélyebben",
+        "riverwave_P": "a szélesség egy méterén örvényekbe menő teljesítmény",
+        "riverwave_rho": "a víz sűrűsége, 1000",
+        "riverwave_E1": "energiamagasság a hullám előtt, a rámpa alatti meder fölött",
+        "riverwave_E2": "a folyó energiamagassága a rámpa alatt",
+        "riverwave_H": "a folyó mélysége a rámpa alatt"
+      }
+    }
+  }
+}

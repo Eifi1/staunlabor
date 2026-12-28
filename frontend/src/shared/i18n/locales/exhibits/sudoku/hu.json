@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "sudoku": {
+      "at": {
+        "rule": "Egy szúdokunak 81 cellája van, néhány már ki van töltve. Minden sorba, minden oszlopba és minden háromszor hármas blokkba minden számjegy 1-től 9-ig pontosan egyszer kerül.",
+        "page": "Itt azt nézheti, ahogyan egy számítógép megoldja, számjegyről számjegyre. Néha találgatnia kell. Ilyenkor csak később veszi észre, hogy tévedett, és mindent visszavesz odáig. Ön választja meg, mennyire gondolkodjon előre, és saját rejtvényt is megadhat.",
+        "history": "A mai formát nagy valószínűséggel az amerikai Howard Garns, egy nyugdíjas építész tervezte. Először 1979-ben jelent meg, „Number Place” néven. A szúdoku név Japánból származik."
+      },
+      "view_board": "Szúdoku 81 cellával: a megadott számok és a keresés által beírt számjegyek",
+      "view_trail": "Diagram: hány cella volt kitöltve az utolsó lépések mindegyike után",
+      "view_ways": "Sávok négy rejtvényhez és három keresési módhoz: hány számjegyet ír be a keresés a megoldásig",
+      "trail_axis": "az utolsó 200 lépés",
+      "cell": {
+        "empty": "{{row}}. sor, {{column}}. oszlop: üres",
+        "clue": "{{row}}. sor, {{column}}. oszlop: {{digit}}, megadott",
+        "found": "{{row}}. sor, {{column}}. oszlop: {{digit}}, a keresés írta be"
+      },
+      "place": "{{row}}. sor, {{column}}. oszlop",
+      "units": {
+        "row": "{{number}}. sor",
+        "column": "{{number}}. oszlop",
+        "box": "{{number}}. blokk"
+      },
+      "puzzles": {
+        "easy": "Könnyű",
+        "medium": "Közepes",
+        "hard": "17 megadott szám",
+        "trap": "A csapda",
+        "empty": "Üres"
+      },
+      "ways": {
+        "turn": "Sorban haladva",
+        "fewest": "Legszűkebb cella",
+        "think": "Gondolkodva"
+      },
+      "play": {
+        "title": "Nézze a számítógépet",
+        "hint": "Oldassa meg a rejtvényt, először lassan. Aztán válasszon más keresési módot, és hasonlítsa össze, hányszor kell a számítógépnek visszalépnie.",
+        "solve": "Megoldás indítása",
+        "clues_only": "Vissza a megadott számokhoz",
+        "finish": "A megoldásig",
+        "puzzle": "Rejtvény",
+        "way": "Hová írja a következőt?",
+        "pace": "Tempó",
+        "paces": {
+          "slow": "Nézelődéshez",
+          "fast": "Gyors",
+          "full": "Nagyon gyors"
+        },
+        "board_caption": "Félkövér: megadott számok. Színes: a keresés írta be, keretben ott, ahol több számjegy is illett. Piros: zsákutca, gyors tempónál csak megállításkor látszik.",
+        "trail_caption": "Ennyi cella van kitöltve. Minden esés visszavonulás egy zsákutcából.",
+        "own": "Saját rejtvény: koppintson egy cellára, majd egy számjegyre. A szürke számjegyek oda nem illenek.",
+        "pad": "Számjegy a kiválasztott cellába",
+        "erase": "Megadott szám törlése",
+        "given": "Megadott számok",
+        "given_note": "egyetlen megoldáshoz legalább 17",
+        "sets": "Beírt számjegyek",
+        "sets_note": "mind, a hibásak is",
+        "tries": "Próbálkozások",
+        "tries_note": "számjegyek olyan cellákban, ahová több is illett",
+        "backs": "Visszavéve",
+        "backs_note": "mert nem lehetett továbbmenni",
+        "ways_left": "Ha kitöltjük, ami találgatás nélkül következik, és minden más cellába beírunk egyet az oda még illő számjegyek közül, ezt ennyiféleképpen tehetjük meg: {{ways}}.",
+        "ways_none": "Ez a rejtvény találgatás nélkül megoldható.",
+        "status": {
+          "start": "A megadott számoktól indul.",
+          "turn": "{{place}}: a legkisebb ide illő számjegy: {{digit}}.",
+          "digit": "{{place}}: ide már csak ez illik: {{digit}}.",
+          "place": "{{place}}: ennek a számjegynek itt az egyetlen helye ({{unit}}): {{digit}}.",
+          "guess": "{{place}}: ide {{many}} számjegy illik. Most ezt próbálja: {{digit}}.",
+          "next": "{{place}}: most ez a számjegy következik: {{digit}}.",
+          "back": "{{place}}: visszavéve: {{digit}}.",
+          "stuck": "Zsákutca. {{place}}: ide már egy számjegy sem illik.",
+          "stuck_unit": "Zsákutca. {{unit}}: ennek a számjegynek már nincs helye: {{digit}}.",
+          "solved": "Megoldva. Beírt számjegyek: {{sets}}, ebből visszavéve: {{backs}}.",
+          "none_found": "Minden kipróbálva: ennek a rejtvénynek nincs megoldása. Beírt számjegyek: {{sets}}.",
+          "long": "Már {{sets}} beírt számjegy, és még nincs megoldás. A keresés folytatódhat.",
+          "full": "Mind a 81 cella ki van töltve, és minden helyes.",
+          "one": "Megadott számok: {{given}}. Pontosan egy megoldás van.",
+          "none": "Megadott számok: {{given}}. Így már nincs megoldás, még ha egyelőre nem is ütközik két számjegy.",
+          "several": "Megadott számok: {{given}}. Egynél több megoldás van.",
+          "several_few": "Megadott számok: {{given}}. Egynél több megoldás van. 17 megadott szám alatt sosem egyértelmű.",
+          "open": "Megadott számok: {{given}}. Hogy hány megoldás van, azt az oldal nem derítette ki ésszerű időn belül."
+        }
+      },
+      "sweet": {
+        "answer": "Így old meg egy számítógép egy szúdokut: beír egy számjegyet, amely a szabályok szerint odaillik, és folytatja, amíg már semmi sem megy. Ekkor visszaveszi az utolsó számjegyeket egy olyan celláig, ahová más is beillett volna, és azt próbálja ki. Semmit sem hagy ki. Ha van megoldás, előbb-utóbb megtalálja.",
+        "where": "A trükk abban rejlik, hová írja a következő számjegyet. A „Sorban haladva” mindig az első üres cellát veszi. A „Legszűkebb cella” azt, ahová a legkevesebb számjegy illik: aki ott találgat, ritkábban téved. A „Gondolkodva” minden találgatás előtt olyan számjegyet is keres, amelynek egy sorban, oszlopban vagy blokkban már csak egy helye maradt.",
+        "caption": "Beírt számjegyek a megoldásig. Balról a leghosszabb sáv végéig a szám ötször nő a tízszeresére. Szürke: 100 000 számjegy után leállítva.",
+        "hard": "A „17 megadott szám” rejtvénynél a sorban haladó keresés 100 000 számjegy után sem ér célba. A legszűkebb cellával 481 számjegy kell, gondolkodva 127, és ezek közül csak 25 próbálkozás.",
+        "trap": "„A csapda” a sorban haladó keresés ellen készült. Az első sora teljesen üres, és ott a megoldás 987654321. Aki a kis számjegyekkel kezdi, oda ér el utoljára: 100 000 számjegy után az első cellában még mindig 2-es áll. A legszűkebb cella sem segít sokat, 45 267 számjegy kell hozzá. Aki gondolkodik, annak egyszer sem kell találgatnia.",
+        "link_queens": "Ugyanez a keresési mód sakktáblán, faként lerajzolva:"
+      },
+      "model": {
+        "rule": "Két egyforma számjegy nem állhat ugyanabban a sorban, oszlopban vagy blokkban. Minden cellánál tehát csak azok a cellák számítanak, amelyeket „lát”.",
+        "peers": "Minden cella 20 másikat lát: 8-at a sorában, 8-at az oszlopában és további 4-et a blokkjában. Koppintson egy cellára, és ezek szürke hátteret kapnak.",
+        "open": "Egy cellába az illik, ami e 20 egyikében sincs benne. Ha egyetlen számjegy marad, az biztos. Ha egy sem marad, a keresés zsákutcában van.",
+        "fillings": "Ennyiféleképpen lehet a „17 megadott szám” rejtvényben minden üres cellának egyet adni az oda még illő számjegyek közül, miután minden be van írva, ami találgatás nélkül következik. Mindet végignézni reménytelen. De minden beírt számjegy 20 szomszédnál kizár valamit, és egy zsákutca egy csapásra elintézi az összes így kezdődő kitöltést.",
+        "proper": "Egy igazi szúdokunak pontosan egy megoldása van. Ezt ugyanazzal a kereséssel lehet ellenőrizni: az első megoldás után tovább futtatjuk, és megnézzük, jön-e második.",
+        "seventeen": "Ehhez elég lehet 17 megadott szám, de nem akármelyik 17. Vegyen el egyet, bármelyiket, a „17 megadott szám” rejtvényből, és azonnal több megoldás lesz.",
+        "proof": "Hogy 16 sosem elég, azt Gary McGuire, Bastian Tugemann és Gilles Civario jelentette be 2012-ben. Számítógépekkel minden kitöltött szúdokuban 16 megadott számú rejtvényt kerestek, az egyenértékűekben csak egyszer, és egyet sem találtak. Ez az oldal ezt nem számolja újra."
+      },
+      "computed": {
+        "step": "Egy lépés beír egy számjegyet, visszavesz egyet, vagy zsákutcát állapít meg. Minden beírt számjegynél a keresés megjegyzi, mi más lenne még lehetséges a cellában. Visszavonuláskor egyenként veszi vissza a számjegyeket, az utolsót először, amíg egy ilyen nem vár. Az informatikában ezt visszalépéses keresésnek (backtracking) nevezik.",
+        "balance": "A végén mind a 81 cella tele van. A második sor a „17 megadott szám” rejtvényre vonatkozik, gondolkodva.",
+        "count": "A gondolkodás szabályai Peter Norvig programjából valók. Ugyanennél a rejtvénynél ő 25 lehetőséget számol 9 cellában, és itt is ennyi van. Hogy egy saját rejtvénynek pontosan egy megoldása van-e, azt az oldal minden számjegy után újra ellenőrzi; 10 000 beírt számjegy után feladja.",
+        "left_out": "Kimaradtak a finomabb gondolatmenetek, például két olyan cellával, ahová csak ugyanaz a két számjegy illik, és a gyorsabb programok. Az emberek többnyire ilyen gondolatmenetekkel oldanak meg szúdokut, és nem szívesen találgatnak."
+      },
+      "symbols": {
+        "n": "az egy cella által látott cellák száma",
+        "M": "a z cellába illő számjegyek",
+        "S": "a 20 látott cellában már szereplő számjegyek",
+        "z": "egy üres cella",
+        "P": "az üres cellák kitöltéseinek száma",
+        "m": "a z cellába illő számjegyek száma",
+        "v": "a megadott számok száma",
+        "g": "beírt számjegyek",
+        "r": "visszavett számjegyek"
+      }
+    },
+    "checks": {
+      "cases": {
+        "sudoku": {
+          "peers": {
+            "title": "Húsz cella látszik",
+            "setting": "„17 megadott szám” rejtvény, a középső cella kiválasztva.",
+            "reads": "A szürke hátterű cellákat számoljuk, mind a 81 cella átlagában: 20 (Norvig).",
+            "why": "A sorokat, oszlopokat és blokkokat ellenőrzi, amelyeken az egész keresés nyugszik."
+          },
+          "fillings": {
+            "title": "Egy 39 jegyű szám",
+            "setting": "„17 megadott szám” rejtvény, még keresés nélkül.",
+            "reads": "Norvig összeszorozza minden cella lehetséges számjegyeinek számát, és 4,628 · 10³⁸-t kap.",
+            "why": "Azt ellenőrzi, mely számjegyek illenek az egyes cellákba: egyetlen fölösleges vagy hiányzó más számot adna."
+          },
+          "guesses": {
+            "title": "25 próbálkozás elég",
+            "setting": "„17 megadott szám” rejtvény, gondolkodva, a megoldásig.",
+            "reads": "Norvig programja ennél a rejtvénynél 25 lehetőséget néz meg.",
+            "why": "Az egész keresést ellenőrzi: hol találgat, milyen sorrendben, és mikor fordul vissza."
+          },
+          "easy": {
+            "title": "Egyetlen találgatás nélkül",
+            "setting": "„Könnyű” rejtvény, gondolkodva, a megoldásig.",
+            "reads": "Norvig ezt a rejtvényt pusztán a két szabállyal oldja meg, vagyis 0 próbálkozással.",
+            "why": "Azt ellenőrzi, hogy a keresés nem találgat ott, ahol valami biztos."
+          },
+          "trap": {
+            "title": "Kilenc, nyolc, hét…",
+            "setting": "„A csapda” rejtvény, gondolkodva, a megoldásig.",
+            "reads": "A megoldás első sora egy számként olvasva: 987 654 321 (Wikipédia).",
+            "why": "Azt ellenőrzi, hogy a végén a helyes megoldás áll ott."
+          },
+          "sixteen": {
+            "title": "Tizenhat sosem elég",
+            "setting": "„17 megadott szám” rejtvény, eggyel kevesebb megadott számmal.",
+            "reads": "A 17 megadott szám mindegyikét egyszer elhagyjuk. A 17 darab, 16 megadott számú rejtvény közül egynek sincs pontosan egy megoldása (McGuire, Tugemann és Civario).",
+            "why": "A megoldások számlálását ellenőrzi egy bizonyított tételen. Magát a tételt az oldal nem bizonyítja."
+          }
+        }
+      },
+      "symbols": {
+        "sudoku_n": "az egy cella által látott cellák száma",
+        "sudoku_p": "az üres cellák kitöltéseinek száma",
+        "sudoku_m": "a z cellába illő számjegyek száma",
+        "sudoku_t": "próbálkozások: számjegyek olyan cellákban, ahová több is illett",
+        "sudoku_z": "a megoldás első sora számként",
+        "sudoku_e": "16 megadott számú rejtvények pontosan egy megoldással"
+      }
+    }
+  }
+}

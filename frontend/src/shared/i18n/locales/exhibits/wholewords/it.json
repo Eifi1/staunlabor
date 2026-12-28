@@ -1,0 +1,192 @@
+{
+  "experiments": {
+    "wholewords": {
+      "view_trial": "Una scheda scura con quattro posti e, sotto, la quota di risposte giuste per tre tipi",
+      "view_net": "Il modello: in basso lo schermo, sopra le lettere, in alto le parole attive",
+      "view_curve": "Quanto è attiva la lettera E nel corso dei cicli, nel testo mostrato e da sola",
+      "view_push": "Con quanta forza cinque sequenze di lettere eccitano o inibiscono la parola READ",
+      "push_title": "Spinta su READ, per ciclo",
+      "net": {
+        "words": "Parole attive in questo momento",
+        "no_word": "nessuna parola",
+        "letters": "Lettere, ciascuna al suo posto",
+        "screen": "Sullo schermo",
+        "mask": "Sullo schermo: la maschera",
+        "up": "eccitano parole",
+        "back": "le parole aiutano",
+        "no_back": "ritorno chiuso",
+        "not_reached": "non raggiunge le parole"
+      },
+      "chart": {
+        "active": "Quanto è attiva {{letter}} (1 = del tutto)",
+        "in_text": "in {{text}}",
+        "alone": "da sola fra segni",
+        "cycles": "cicli dalla comparsa"
+      },
+      "at": {
+        "flash": "Quattro lettere o segni lampeggiano e subito un disegno di tratti, la maschera, li copre. Poi un posto viene incorniciato e Lei sceglie quale di due lettere vi si trovava. A volte è una parola, a volte le sue lettere mescolate, a volte una lettera sola fra segni.",
+        "private": "Le Sue risposte restano in questa pagina: niente viene salvato, niente viene inviato. È un esperimento, non un esame della Sua persona. Nulla lampeggia finché Lei non avvia, poi al massimo ogni due secondi circa, e può fermare in ogni momento.",
+        "model": "Sotto vede un modello della lettura al lavoro. Conosce parole inglesi. Le barre mostrano con quanta forza «pensa» in quel momento a ogni lettera e a ogni parola."
+      },
+      "run": {
+        "title": "Quale lettera c’era?",
+        "hint": "Guardi la croce. Dopo il lampo scelga la lettera che stava nel posto incorniciato. Se non ha visto nulla, tiri a indovinare.",
+        "start": "Via",
+        "stop": "Stop",
+        "wipe": "Cancella le risposte",
+        "offer": "Le due lettere fra cui scegliere",
+        "offer_first": "Prima lettera, fra poco",
+        "offer_second": "Seconda lettera, fra poco",
+        "progress": "{{n}} di {{all}}",
+        "length": "Il prossimo lampo dura circa {{ms}} ms.",
+        "caption": "Barre: quante volte ha risposto giusto. Tirare a caso dà la metà. La linea sotto mostra dove può trovarsi la Sua vera quota.",
+        "kinds": {
+          "word": "In una parola",
+          "jumble": "Lettere mescolate",
+          "alone": "Da sola fra segni"
+        },
+        "status": {
+          "idle": "Pronto. Una prova ha 24 lampi e dura poco più di un minuto.",
+          "look": "Guardi la scheda.",
+          "ask": "Quale lettera stava nella cornice?",
+          "right": "Giusto, {{letter}}. Era {{text}}.",
+          "wrong": "Era {{letter}}, in {{text}}.",
+          "late": "Lo schermo ha mostrato il lampo troppo a lungo. Non conta.",
+          "few": "Contano ancora troppo pochi lampi per dire qualcosa. Faccia un’altra prova.",
+          "found": "In una parola ne ha azzeccate {{word}} su {{word_all}}, da sola fra segni {{alone}} su {{alone_all}}.",
+          "clear": "È chiaro: la parola La aiuta.",
+          "reversed": "Da Lei è il contrario degli studi.",
+          "open": "Può ancora essere un caso. Le prove successive si aggiungono."
+        }
+      },
+      "play": {
+        "title": "Un modello che legge",
+        "hint": "I tratti eccitano lettere, le lettere eccitano parole e le parole attive sostengono le loro lettere. Poi arriva la maschera e cancella tutto. Lo faccia partire.",
+        "kind": "Che cosa lampeggia",
+        "kinds": {
+          "word": "Parola: READ",
+          "near": "Quasi una parola: YEAD",
+          "jumble": "Mescolate: AEDR",
+          "alone": "Da sola: #E##"
+        },
+        "mask_at": "Maschera dopo tanti cicli",
+        "mask_hint": "Un ciclo è un passo di calcolo del modello, non un tempo misurato.",
+        "feedback": "Con quanta forza le parole aiutano le lettere",
+        "feedback_hint": "0,30 è il valore degli autori. A 0 nessuna lettera riceve nulla dalle parole.",
+        "right_tile": "Scelta giusta",
+        "alone_tile": "Giusta se da sola",
+        "cycle_tile": "Ciclo",
+        "active_tile": "{{letter}} attiva",
+        "asked": "Si chiede il secondo posto: {{letter}} oppure {{other}}? Chi non sa nulla ha ragione nel 50 % dei casi.",
+        "caption_net": "Barre: quanto è attiva ogni lettera e ogni parola. Si mostrano al massimo quattro parole. La via del ritorno è larga quanto l’aiuto delle parole.",
+        "caption_curve": "Nel campo grigio la maschera è sullo schermo. Il punto è l’istante mostrato dal disegno sopra.",
+        "status": {
+          "helps": "Il modello sceglie giusta la {{letter}} di {{text}} nel {{here}} % dei casi, la {{letter}} da sola solo nel {{alone}} %.",
+          "hardly": "Qui non si vede differenza: il modello azzecca la {{letter}} di {{text}} e la {{letter}} da sola ugualmente spesso, nel {{alone}} % dei casi.",
+          "no_back": "Le parole non aiutano più. Il vantaggio è sparito: la {{letter}} di {{text}} viene scelta giusta nel {{here}} % dei casi, proprio come da sola.",
+          "alone": "Fra segni la {{letter}} sta per conto suo. Nessuna parola la aiuta, e il modello la sceglie giusta nel {{alone}} % dei casi."
+        }
+      },
+      "model": {
+        "intro": "James McClelland e David Rumelhart presentarono questo modello nel 1981. C’è una cella per ogni lettera in ogni posto e per ogni parola nota. È più o meno attiva, e a ogni ciclo tutte agiscono insieme le une sulle altre. Agiscono solo le celle attive. I numeri sono quelli degli autori.",
+        "words": "Una parola è eccitata dalle lettere al posto giusto, inibita dalle altre e frenata da tutte le altre parole attive.",
+        "letters": "Una lettera è eccitata dai tratti che le si adattano, fortemente inibita da quelli sbagliati e sostenuta dalle parole attive che la hanno in quel posto. Quest’ultima parte è la via del ritorno. In ogni posto sono possibili 14 tratti. Uno si adatta se c’è sia sullo schermo sia nella lettera, o se manca in entrambi.",
+        "change": "Così cambia ogni cella in un ciclo: la spinta agisce tanto meno quanto più la cella è vicina al suo limite, e una piccola parte va persa. I limiti sono 1 e −0,2.",
+        "average": "Quel che viene riferito non è l’istante, ma una media pigra. Per questo accendersi per poco non basta.",
+        "choice": "Più alta è la media, più è probabile che la lettera venga nominata. Se non è nessuna delle due offerte, decide il caso. Il modello legge nel momento migliore.",
+        "numbers": "Se la maschera arriva dopo 15 cicli, la E di READ è salita fino ad allora a 0,76, la E da sola a 0,45. Viene scelta giusta nell’80 % dei casi, da sola nel 68 %. Senza la via del ritorno è il 68 % anche nella parola. In questo modello, dunque, tutto il vantaggio ritorna dalle parole.",
+        "near": "YEAD non è una parola, eppure aiuta la E quasi altrettanto: anche qui l’80 %. Sette parole note condividono con essa tre lettere, per esempio HEAD e YEAR, e la sostengono insieme. Con le lettere mescolate AEDR è ancora il 73 %."
+      },
+      "computed": {
+        "measured": "Lo misurarono James Johnston e James McClelland nel 1973: con caratteri luminosi e maschera, i loro partecipanti sceglievano giusto nell’80 % dei casi in una parola e nel 65 % fra segni. Se i caratteri erano fiochi e seguiva solo un campo vuoto, dei 15 punti di vantaggio ne restavano 5. Il modello pubblicato arrivava all’81 e al 66 %.",
+        "ours": "Il modello qui è una ricostruzione. Le 1179 parole degli autori non sono stampate nel loro articolo; qui ci sono 766 parole inglesi comuni, tutte ugualmente familiari. In media su 48 parole sceglie giusto nel 79 % dei casi nella parola e nel 68 % da sola. Con 11 punti il vantaggio è quindi più piccolo di quello degli autori. Qui la maschera cancella in un ciclo, la loro ne impiega diversi.",
+        "yours": "La Sua prova adatta la durata: dopo una risposta giusta il lampo successivo dura 17 ms in meno, dopo una sbagliata 51 ms in più. Così si assesta dove Lei ha ragione in circa il 75 % dei casi, per i tre tipi insieme. In tre prove ogni coppia di parole compare una volta in ciascun tipo. Un vantaggio di 15 punti diventa chiaro solo dopo circa 130 lampi per tipo; una prova ne ha 8.",
+        "left_out": "Mancano: quanto è frequente una parola, il suo suono e il suo senso, le parole più lunghe, i tratti visti a metà e il punto che l’occhio guarda. Anche le misure hanno limiti. Randi Starrfelt e colleghi trovarono nel 2013 che singole parole vengono elaborate più in fretta di singole lettere; se ne apparivano diverse insieme, era il contrario."
+      },
+      "sweet": {
+        "answer": "Questo modello lo spiega così: insieme le lettere svegliano una parola, e la parola tiene sveglie le sue lettere. Sono più forti quando arriva la maschera, e così ne resta di più. Una lettera sola non ha nessuno che la aiuti.",
+        "guess": "Non è semplice indovinare. Nel 1969 Gerald Reicher offrì due lettere che formano entrambe una parola, come qui READ e ROAD. Sapere l’inglese non basta per dire quale c’era. Anche questa pagina chiede così.",
+        "shape": "Si leggono dunque parole intere invece di lettere? In questo modello no: si leggono tutte e quattro le lettere, solo tutte insieme, e la parola nasce da esse.",
+        "caption": "Verso destra la parola READ è eccitata, verso sinistra inibita. Contano solo le lettere al loro posto.",
+        "limit": "Qui il modello finisce. RAED, con due lettere scambiate, gli è estraneo quanto ROUD, con due sbagliate: entrambi spingono READ di 0,06, la parola stessa di 0,28. Per le persone è diverso. Per loro una parola con lettere scambiate resta più vicina a quella giusta: ci mettono più tempo a scartarla come inventata che una con lettere sostituite.",
+        "cambridge": "Per questo si riesce a leggere anche il testo che gira in rete dal settembre 2003: secondo uno studio di Cambridge, diceva, l’ordine delle lettere non importa purché la prima e l’ultima siano giuste. Il ricercatore del linguaggio Matt Davis lavora a Cambridge e non conosceva lì alcuno studio simile. E l’ordine conta: con lettere scambiate all’interno delle parole, i partecipanti leggevano l’11 % più lentamente.",
+        "crowding": "I vicini possono anche nuocere, al margine del campo visivo:",
+        "attentionblink": "Ciò che viene coperto si perde anche in una serie veloce:"
+      },
+      "symbols": {
+        "nw": "spinta su una parola",
+        "fits": "somma delle lettere attive che si adattano alla parola al loro posto",
+        "misses": "somma delle altre lettere attive",
+        "others": "somma di tutte le altre parole attive",
+        "nb": "spinta su una lettera",
+        "strokes_with": "numero di tratti adatti (presenti in entrambi o assenti in entrambi), su 14",
+        "strokes_against": "numero di tratti sbagliati",
+        "rho": "forza della via del ritorno, il cursore",
+        "own": "somma delle parole attive con questa lettera in questo posto",
+        "a": "quanto è attiva una cella, da −0,2 a 1",
+        "next": "la stessa cella un ciclo dopo",
+        "n": "spinta, su una parola o una lettera",
+        "r": "valore di riposo: 0 per le lettere, −0,025 per le parole",
+        "mean": "media pigra di una lettera",
+        "mean_next": "la stessa media un ciclo dopo",
+        "Pk": "quota dei casi in cui si nomina la lettera k; la somma è su tutte le 26",
+        "Pr": "lo stesso per la lettera giusta",
+        "Pf": "lo stesso per quella sbagliata delle due offerte",
+        "C": "quota di scelte giuste"
+      }
+    },
+    "checks": {
+      "cases": {
+        "wholewords": {
+          "in_words": {
+            "title": "In una parola: 81 % nell’articolo",
+            "setting": "Maschera dopo 15 cicli, ritorno 0,30, media su 48 parole. Se ne imposta una, READ.",
+            "reads": "Il modello pubblicato sceglieva giusto nell’81 % dei casi, le persone nell’80 %.",
+            "why": "Controlla tutta la costruzione sul calcolo degli autori. La ricostruzione sta il 2 % più in basso; conosce meno parole e altre; è ammesso il 3 %."
+          },
+          "by_itself": {
+            "title": "Da sola fra segni: 66 % nell’articolo",
+            "setting": "Le stesse 48 lettere da sole, maschera dopo 15 cicli. Si imposta la E.",
+            "reads": "Il modello pubblicato arrivava al 66 %, le persone al 65 %.",
+            "why": "Controlla tratti, maschera e lettura senza le parole. La ricostruzione sta il 3 % più in alto, è ammesso il 4 %: le lettere sono altre e la maschera cancella più in fretta."
+          },
+          "near": {
+            "title": "Quasi una parola: 78 % nell’articolo",
+            "setting": "YEAD, maschera dopo 15 cicli, ritorno 0,30.",
+            "reads": "Le parole inventate pronunciabili aiutano quasi quanto le parole: 78 % nel modello degli autori e nelle persone.",
+            "why": "Controlla che parole simili aiutino insieme. Qui una sola parola inventata sta contro la media di molte; sta il 3 % più in alto, è ammesso il 4 %."
+          },
+          "settles": {
+            "title": "Senza fretta: la E sale verso 0,8",
+            "setting": "READ, 40 cicli senza maschera, ritorno 0,30.",
+            "reads": "Nell’esempio degli autori la K di WORK sale verso 0,8.",
+            "why": "Controlla dove lettera e parola si assestano insieme. La fonte dà un decimale e un’altra parola; è ammesso il 2 %."
+          },
+          "by_hand": {
+            "title": "A mano: una lettera da sola",
+            "setting": "E fra segni, 15 cicli fino alla maschera.",
+            "reads": "Tutti i 14 tratti si adattano: sei ci sono, otto mancano a ragione. Nessuna parola aiuta. Non supera mai 0,5; dopo 15 cicli è 0,448.",
+            "why": "Controlla il ciclo del modello, esatto a meno degli arrotondamenti.",
+            "step": "I tratti danno 14 volte 0,005, cioè 0,07. Secondo la fonte questo agisce su ciò che manca a 1, e 0,07 di ciò che c’è va perso. Insieme: 0,07 più 0,86 volte il vecchio valore. Partendo da 0, dopo n cicli è 0,5 volte (1 − 0,86 alla n)."
+          },
+          "no_way_back": {
+            "title": "Ritorno chiuso: la parola non aiuta più",
+            "setting": "READ, 15 cicli fino alla maschera, ritorno 0.",
+            "reads": "La E nella parola sale proprio come la E da sola, fino a 0,448.",
+            "why": "Controlla che il vantaggio passi solo per la via del ritorno e che nient’altro arrivi dalla parola alla lettera.",
+            "step": "Secondo la fonte il vantaggio poggia sulla retroazione delle parole. Se è 0, alla lettera restano solo i suoi tratti, e vale lo stesso calcolo della lettera da sola: 0,5 volte (1 − 0,86 alla 15)."
+          }
+        }
+      },
+      "symbols": {
+        "wholewords_mean": "quota di scelte giuste, media su 48 parole",
+        "wholewords_C": "quota di scelte giuste",
+        "wholewords_x": "valore dell’articolo",
+        "wholewords_a": "quanto è attiva la lettera chiesta",
+        "wholewords_an": "lo stesso dopo n cicli",
+        "wholewords_n": "numero di cicli",
+        "wholewords_rho": "forza della via del ritorno"
+      }
+    }
+  }
+}

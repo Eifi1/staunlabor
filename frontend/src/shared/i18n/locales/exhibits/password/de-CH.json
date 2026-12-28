@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "password": {
+      "at": {
+        "blocks": "Drei Passwörter liegen untereinander, in ihre Stücke zerlegt: ausgeloste Wörter, ausgeloste Zeichen und das, was viele Menschen von sich aus nehmen. Je breiter ein Block, desto mehr Arbeit macht er dem, der raten muss.",
+        "thief": "Fügen Sie ein Wort oder ein Zeichen hinzu, und lesen Sie rechts ab, wie lange der Dieb braucht. Stellen Sie auch ein, wie schnell er rät.",
+        "private": "Diese Seite fragt nach keinem Passwort und sendet nichts. Auch die gezeigten sind nur feste Beispiele."
+      },
+      "view": "Drei Passwörter als Reihen von Blöcken, darunter, wie weit ein Dieb in einer Sekunde, einem Tag und einem Jahr kommt",
+      "rows": {
+        "words": "Ausgeloste Wörter",
+        "characters": "Ausgeloste Zeichen",
+        "habit": "Übliches Muster"
+      },
+      "examples": {
+        "words": "Kamm Nebel Tasse Vogel Brief Wiese Lampe Zebra",
+        "habit": "Sommer"
+      },
+      "marks": {
+        "million": "1 Million Jahre",
+        "universe": "Alter des Weltalls"
+      },
+      "time": {
+        "under": "weniger als 1 Sekunde",
+        "millions": "{{number}} Millionen Jahre",
+        "billions": "{{number}} Milliarden Jahre",
+        "years": "{{number}} Jahre"
+      },
+      "status": {
+        "times": "Im Mittel dauert es bei den Wörtern {{words}}, bei den Zeichen {{characters}}.",
+        "words": "Die Wörter machen {{ratio}}-mal so viel Arbeit.",
+        "characters": "Die Zeichen machen {{ratio}}-mal so viel Arbeit.",
+        "even": "Beide machen praktisch gleich viel Arbeit."
+      },
+      "play": {
+        "title": "Lassen Sie den Dieb raten",
+        "hint": "Nehmen Sie erst ein Wort weg, dann eines dazu. Wechseln Sie danach zum langsamen Verfahren bcrypt.",
+        "more": "Ein Wort mehr",
+        "caption": "Jeder Block ist ein Stück des Passworts. Der schmale Streifen im Muster steht für gross oder klein am Anfang. Gestrichelt: So weit kommt der Dieb im Mittel in dieser Zeit.",
+        "words": "Anzahl Wörter",
+        "words_hint": "Jedes Wort wird aus einer Liste von 7776 ausgelost, zum Beispiel mit fünf Würfeln.",
+        "length": "Anzahl Zeichen",
+        "kind": "Zeichen ausgelost aus",
+        "digits": "Ziffern im Muster",
+        "digits_hint": "Das Muster: ein Wort, gross oder klein am Anfang, dann Ziffern, am Schluss ein Sonderzeichen.",
+        "rate": "Versuche pro Sekunde",
+        "rate_hint": "So schnell probiert der Dieb Passwörter an einer gestohlenen Liste durch. Die Knöpfe setzen gemessene Werte einer Grafikkarte von 2022, bei bcrypt für 32 Runden.",
+        "method": "Eine Grafikkarte gegen"
+      },
+      "kinds": {
+        "digits": "Ziffern (10)",
+        "lower": "Kleinbuchstaben (26)",
+        "lower_digits": "Kleinbuchstaben und Ziffern (36)",
+        "letters_digits": "Buchstaben und Ziffern (62)",
+        "all": "allen Zeichen einer englischen Tastatur (94)"
+      },
+      "methods": {
+        "bcrypt": "bcrypt",
+        "sha256": "SHA-256",
+        "md5": "MD5"
+      },
+      "tiles": {
+        "words": "Wörter",
+        "characters": "Zeichen",
+        "habit": "Muster"
+      },
+      "pieces": {
+        "view": "Sechs Balken: womit ein weiteres Stück die Arbeit des Diebs malnimmt",
+        "capital": "Gross oder klein am Anfang",
+        "digit": "Eine Ziffer",
+        "letter": "Ein Kleinbuchstabe",
+        "sign": "Ein Sonderzeichen",
+        "character": "Ein beliebiges der 94 Zeichen",
+        "word": "Ein Wort aus der Liste",
+        "caption": "Womit ein ausgelostes Stück die Arbeit malnimmt. Gleich viel Länge im Balken heisst gleich oft malgenommen."
+      },
+      "model": {
+        "intro": "Ein Dieb, der raten muss, probiert alle Möglichkeiten durch. Wir nehmen an, dass er das Rezept kennt: Er weiss, dass es fünf Wörter sind, und er hat die Liste. Nur das Los kennt er nicht. Dann zählt allein, wie viele Passwörter das Rezept hergibt.",
+        "count": "Jedes Stück wird aus gleich vielen Möglichkeiten ausgelost, also wird mit jedem Stück malgenommen. Acht Zeichen aus 94 ergeben 6 Billiarden Passwörter, fünf Wörter aus 7776 ergeben 28 Trillionen.",
+        "bits": "Diese Zahlen sind unhandlich. Man zählt darum, wie oft sich die Arbeit verdoppelt, und nennt das Bits. Ein Wort bringt 12.9 Bits, ein Zeichen aus 94 bringt 6.6. So breit sind die Blöcke gezeichnet.",
+        "time_intro": "Wie lange das dauert, hängt vom Dieb ab. Er hat eine gestohlene Liste, auf der statt der Passwörter ihre Fingerabdrücke stehen, und vergleicht jeden Versuch damit.",
+        "time": "Im Mittel trifft er nach der Hälfte aller Möglichkeiten. Beim Verfahren SHA-256 und einer Grafikkarte sind das 1.6 Tage für acht Zeichen aus 94 und 20 Jahre für fünf Wörter.",
+        "habit_intro": "Und wenn man das Passwort selbst ausdenkt? Viele nehmen ein Wort, schreiben es vielleicht gross und hängen eine Ziffer und ein Sonderzeichen an. Auch dieses Muster kennt der Dieb.",
+        "habit": "Ein Wort von 7776, gross oder klein, die Ziffern und eines von 32 Sonderzeichen: mit einer Ziffer 5 Millionen Möglichkeiten oder 22.2 Bits. Das sieht so lang aus wie acht ausgeloste Zeichen und ist in diesem Modell gegen SHA-256 in weniger als einer Sekunde erraten."
+      },
+      "computed": {
+        "intro": "Hier wird nichts simuliert, nur gezählt und geteilt. Die Zeiten gelten im Mittel, der Dieb kann auch früher Glück haben.",
+        "rates": "Die drei Geschwindigkeiten hat der Sicherheitsfachmann Sam Croley 2022 an einer Grafikkarte RTX 4090 gemessen: 164 Milliarden Versuche pro Sekunde gegen MD5, 22 Milliarden gegen SHA-256, aber nur 184 000 gegen bcrypt. Dieses Verfahren ist absichtlich langsam: Es rechnet in vielen Runden, gemessen wurde mit 32, und mit mehr dauert es entsprechend länger. Dieselben acht Zeichen hielten bei 32 Runden 525 Jahre statt 1.6 Tage. Mit mehr oder neueren Karten geht es entsprechend schneller.",
+        "hashing": "Was ein solcher Fingerabdruck ist, zeigt:",
+        "people": "Dass im Muster jedes Wort gleich wahrscheinlich ist, ist unsere Annahme und schmeichelt dem Muster. Echte Menschen haben Lieblinge, und mit denen fängt der Dieb an. Joseph Bonneau hat 2012 fast 70 Millionen echte Passwörter ausgewertet, ohne sie zu sehen. Gegen einen solchen Dieb schätzt er sie auf nur etwa 20 Bits.",
+        "login": "Wer an der Anmeldeseite selbst rät, kommt nicht so weit. Das amerikanische Normeninstitut NIST lässt dort höchstens 100 Fehlversuche in Folge zu. Das Muster mit einer Ziffer träfe man so in einem von 50 000 Fällen, wenn wirklich jedes Wort gleich wahrscheinlich wäre.",
+        "left_out": "Weggelassen ist alles, wogegen Länge nicht hilft: Wer sein Passwort auf einer gefälschten Seite eintippt, dem nützen auch acht Wörter nichts. Dasselbe gilt, wenn man es an zwei Orten braucht und einer davon es im Klartext verliert. NIST schreibt ausserdem, dass Regeln wie «mindestens eine Ziffer und ein Sonderzeichen» weniger bringen als einst gedacht."
+      },
+      "sweet": {
+        "answer": "Ein Passwort ist nicht stark, weil es kompliziert aussieht. Es ist stark, wenn es aus sehr vielen gleich wahrscheinlichen ausgelost wurde. Dann darf der Dieb das Rezept und sogar die Wortliste kennen.",
+        "pieces": "Jedes ausgeloste Stück nimmt die Arbeit mal. Ein Sonderzeichen am Schluss macht sie 32-mal so gross, ein Wort 7776-mal.",
+        "longer": "Darum schlägt Länge die Vielfalt: Zwölf ausgeloste Kleinbuchstaben machen 16-mal so viel Arbeit wie acht aus allen 94 Zeichen. Und zwei Wörter sind genau gleich viel wert wie fünf Zeichen aus Kleinbuchstaben und Ziffern. Vier Wörter reichen gegen acht Zeichen aus 94 noch nicht ganz, fünf machen 4664-mal so viel Arbeit.",
+        "lot": "Das gilt nur, wenn wirklich das Los entscheidet. Ein Satz aus einem Lied hat auch fünf Wörter, aber es gibt viel weniger Lieder als Lose.",
+        "entropy": "Wie man misst, wie viel in einer Nachricht steckt, zeigt:",
+        "lock": "Und wie es ist, ein Schloss durchzuprobieren:"
+      },
+      "symbols": {
+        "Z": "die Zahl der Passwörter, die das Rezept hergibt",
+        "N": "aus wie vielen Möglichkeiten ein Stück ausgelost wird: 94 Zeichen oder 7776 Wörter",
+        "L": "die Zahl der Stücke",
+        "H": "die Stärke: wie oft sich die Arbeit verdoppelt",
+        "t": "wie lange der Dieb im Mittel braucht",
+        "v": "die Versuche pro Sekunde",
+        "d": "die Zahl der Ziffern im Muster"
+      }
+    },
+    "checks": {
+      "cases": {
+        "password": {
+          "letters": {
+            "title": "Zehn Kleinbuchstaben: 47.0 Bits",
+            "setting": "Zehn Zeichen, ausgelost aus 26 Kleinbuchstaben.",
+            "reads": "Die Stärke der ausgelosten Zeichen.",
+            "why": "Prüft, ob die Bits stimmen, in denen diese Seite rechnet. Die Quelle nennt eine Stelle nach dem Punkt."
+          },
+          "five_words": {
+            "title": "Fünf Wörter: 64.6 Bits",
+            "setting": "Fünf Wörter, ausgelost aus 7776.",
+            "reads": "Die Stärke der ausgelosten Wörter.",
+            "why": "Prüft den Wert, den der Erfinder der Würfelmethode Diceware selbst angibt."
+          },
+          "alphanumeric": {
+            "title": "Acht Buchstaben und Ziffern: 252 Tage",
+            "setting": "Acht Zeichen aus 62, zehn Millionen Versuche pro Sekunde.",
+            "reads": "Wie lange es dauert, alle durchzuprobieren: das Doppelte der mittleren Zeit.",
+            "why": "Prüft den Weg von den Möglichkeiten zur Zeit an einer Rechnung von 2012. Sie nennt ganze Tage."
+          },
+          "habit": {
+            "title": "Das übliche Muster: etwa 20 Bits",
+            "setting": "Das Muster mit einer Ziffer.",
+            "reads": "Die Stärke des Musters.",
+            "why": "Vergleicht unser angenommenes Muster mit einer Schätzung aus fast 70 Millionen echten Passwörtern. Es kommt auf 22.2 Bits, ist also eher zu günstig."
+          },
+          "four_words": {
+            "title": "Vier Wörter gegen acht Zeichen: 0.6",
+            "setting": "Vier Wörter aus 7776, acht Zeichen aus 94.",
+            "reads": "Wie viel Arbeit die Wörter machen, gemessen an den Zeichen.",
+            "why": "Prüft, warum im Titel fünf Wörter stehen und nicht vier. Die Quelle nennt die beiden ungefähr gleich, die Rechnung gibt den Zeichen einen kleinen Vorsprung.",
+            "step": "7776 ist 6⁵, vier Wörter sind also 6²⁰ oder 3.66 Billiarden. Acht Zeichen sind 94⁸ oder 6.10 Billiarden. Geteilt ergibt das 0.60."
+          },
+          "six_words": {
+            "title": "Sechs Wörter gegen SHA-256: 159 000 Jahre",
+            "setting": "Sechs Wörter, eine Grafikkarte von 2022.",
+            "reads": "Wie lange der Dieb im Mittel braucht.",
+            "why": "Prüft die mittlere Zeit mit der gemessenen Geschwindigkeit, die am Anfang der Seite eingestellt ist.",
+            "step": "7776⁶ sind 2.21·10²³ Passwörter. Die Hälfte davon, geteilt durch 21.98 Milliarden pro Sekunde, sind 5.03·10¹² Sekunden, und das Jahr hat 31.6 Millionen Sekunden."
+          }
+        }
+      },
+      "symbols": {
+        "password_H": "die Stärke: wie oft sich die Arbeit verdoppelt",
+        "password_T": "die Zeit für alle Möglichkeiten",
+        "password_Z": "die Zahl der Passwörter, die das Rezept hergibt",
+        "password_q": "wie viel Arbeit die Wörter machen, gemessen an den Zeichen",
+        "password_t": "wie lange der Dieb im Mittel braucht"
+      }
+    }
+  }
+}

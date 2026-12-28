@@ -1,0 +1,191 @@
+{
+  "experiments": {
+    "memorywire": {
+      "at": {
+        "wire": "Un alambre fino de níquel y titanio se dobla como alambre de florista, y se queda doblado. Si se mete en agua caliente, en unos instantes vuelve a estirarse recto.",
+        "page": "Aquí usted dobla el alambre, lo suelta y lo mete en el agua. Al lado ve lo que pasa en su cristal: cómo las capas se inclinan y vuelven a enderezarse."
+      },
+      "view_wire": "El alambre sobre un vaso de agua caliente o dentro de él; al lado, las capas de su cristal",
+      "view_chart": "La tensión en el alambre según su doblez: al doblar, al soltar y en el agua",
+      "view_cycle": "Tres imágenes de las mismas capas: en caliente, en frío y en frío dobladas, con la vuelta al calentar",
+      "scene": {
+        "wire": "{{celsius}} °C · doblez {{angle}}°",
+        "layers": "Capas del cristal",
+        "water": "Agua {{celsius}} °C",
+        "turned": "todas inclinadas al mismo lado: {{share}} %",
+        "twinned": "inclinadas a un lado y a otro: {{share}} %",
+        "upright": "rectas: {{share}} %"
+      },
+      "chart": {
+        "axis_y": "Tensión en el lado exterior, MPa",
+        "axis_x": "Doblez"
+      },
+      "cycle": {
+        "warm": "caliente",
+        "cold": "frío",
+        "bent": "frío, doblado",
+        "back": "calentar"
+      },
+      "play": {
+        "title": "Doblar, soltar, al agua",
+        "hint": "Recorra los pasos uno a uno o deje que todo transcurra. Pruebe después con agua más fría y con una aleación que ya recupera su forma a temperatura ambiente.",
+        "steps": "Paso",
+        "step": {
+          "straight": "Recto",
+          "bent": "Doblado",
+          "free": "Suelto",
+          "bath": "En el agua"
+        },
+        "angle": "Doblez",
+        "angle_hint": "El ángulo que giran los dos extremos entre sí: a 180° el alambre es una U. Se doblan 40 mm de un alambre de 1 mm de grosor.",
+        "bath": "Temperatura del agua",
+        "bath_hint": "Hasta esa temperatura se calienta el alambre en el último paso. Sin desplazar la aleación, se endereza entre 34,5 y 49 °C.",
+        "bend": "Temperatura al doblar",
+        "bend_hint": "La temperatura del alambre cuando usted lo dobla y lo suelta. Antes estaba bien caliente y se enfrió sin carga hasta ella.",
+        "shift": "Aleación desplazada en",
+        "shift_hint": "Otra aleación cambia de forma cristalina a otras temperaturas. Aquí las cuatro se mueven juntas, una simplificación de esta página. Del todo a la izquierda, el alambre está recto desde 17 °C.",
+        "caption": "A la izquierda, el alambre sobre el vaso de agua; su doblez sigue el cálculo. A la derecha, doce capas de su cristal, muy ampliadas: sus porcentajes siguen el cálculo; cuánto se inclinan y cuáles lo hacen primero es dibujo libre. El tiempo no está calculado.",
+        "chart_caption": "A trazos, todo el recorrido con su ajuste; en grueso, el hecho hasta ahora. Al doblar, la tensión sube primero deprisa; luego las capas se inclinan y casi no sube más. Al soltar cae a cero; en el agua se vuelve a lo largo de la línea del cero.",
+        "tiles": {
+          "freed": "Tras soltarlo",
+          "left": "Tras el agua",
+          "from": "Se endereza desde",
+          "to": "Recto del todo desde",
+          "strain": "Alargamiento exterior",
+          "radius": "Radio del doblez",
+          "start": "Las capas ceden desde",
+          "stress": "Tensión máxima"
+        },
+        "status": {
+          "upright": "El alambre está recto, a {{bend}} °C. Todas las capas de su cristal están rectas. ¿Se quedará doblado si lo dobla?",
+          "twinned": "El alambre está recto y frío, a {{bend}} °C. El {{twinned}} % de sus capas se inclina, pero a un lado y a otro: desde fuera no se ve nada.",
+          "elastic": "Doblado a {{angle}}°. Aún no se ha inclinado ninguna capa: el alambre solo está tenso como un muelle.",
+          "turned": "Doblado a {{angle}}°. En el lado exterior, el {{turned}} % de las capas se inclina ahora hacia el mismo lado.",
+          "sprang": "Suelto: el alambre ha vuelto por sí solo y está recto de nuevo.",
+          "stayed": "Suelto: de {{angle}}° quedan {{freed}}°. El alambre conserva su nueva forma. ¿Ha olvidado la anterior?",
+          "was_straight": "El alambre ya estaba recto antes del agua: había vuelto por sí solo.",
+          "remembered": "En el agua a {{bath}} °C, el alambre ha pasado de {{freed}}° a estar otra vez recto.",
+          "too_cold": "En el agua a {{bath}} °C, el alambre se queda en {{left}}°. Esta aleación solo se endereza entre {{from}} y {{to}} °C.",
+          "partly": "En el agua a {{bath}} °C, el alambre vuelve de {{freed}}° a {{left}}° y no más. Solo queda del todo recto a partir de {{to}} °C.",
+          "moving_bent": "Se está doblando el alambre.",
+          "moving_free": "Se está soltando el alambre.",
+          "moving_bath": "El alambre está en el agua y toma su temperatura.",
+          "not_warmer": "El agua, a {{bath}} °C, no está más caliente de lo que ya estaba el alambre: se queda en {{left}}°.",
+          "barely": "En el agua a {{bath}} °C, el alambre apenas retrocede: quedan unos {{left}}°. Solo queda del todo recto a partir de {{to}} °C."
+        }
+      },
+      "model": {
+        "forms": "El metal no recuerda el doblez, sino el orden de sus átomos. Su cristal tiene dos formas: en caliente, las capas están rectas (austenita); en frío, se inclinan (martensita). Solo hay una manera de estar recto, pero varias de inclinarse.",
+        "cooling": "Cuando el alambre recto se enfría, las capas vecinas se inclinan alternadamente a un lado y a otro. Eso se compensa y el alambre conserva su forma. En esta aleación empieza a 18,4 °C y termina a 9 °C.",
+        "bending": "Al doblar el alambre, en su lado exterior cada vez más capas se inclinan hacia el mismo lado, tanto alternadas como rectas. Así se alarga. Ningún átomo tiene que cambiar de vecinos, como ocurre al doblar un alambre corriente. A 20 °C y doblado en U, en el modelo es el 54 % de las capas, y el lado exterior es un 3,9 % más largo.",
+        "stress": "El alargamiento tiene dos partes: una pequeña actúa como un muelle, igual que en cualquier metal, y soporta la tensión. La grande viene de las capas inclinadas. Al soltar solo retrocede la pequeña: de los 180° de la U quedan 165°.",
+        "warming": "Al calentar el alambre, la forma inclinada deja de ser la favorable. Las capas se enderezan, y para eso solo hay una posición: la de antes. Así todo el alambre recupera su antigua forma.",
+        "upright": "Entre 34,5 y 49 °C se enderezan cada vez más capas. El doblez disminuye en la misma medida: a 40 °C quedan 113° de la U; a 49 °C, nada.",
+        "gap": "La ida y la vuelta no coinciden: en promedio, las capas se enderezan a una temperatura 28 K más alta que aquella a la que se inclinan al enfriarse. Por eso a 20 °C pueden mantenerse ambos, el alambre recto y el doblado.",
+        "springy": "A temperatura ambiente, una aleación que ya se endereza del todo por debajo de ella no se puede doblar de forma duradera. Las capas solo se inclinan mientras se aprieta y se enderezan al soltar: el alambre vuelve del todo desde una U. Un alambre que no se transforma solo recupera alargamientos muy pequeños, en muchos metales menos del 0,2 %. Estas aleaciones se usan en stents y monturas de gafas.",
+        "shape_set": "Qué forma recuerda el alambre se fija antes: se sujeta en esa forma y se calienta a unos 500 °C.",
+        "link_steel": "También en el acero el cristal pasa a martensita al enfriarse; allí eso lo endurece:",
+        "link_bimetal": "Una tira que se dobla al calentarse, pero por otra razón:"
+      },
+      "computed": {
+        "source": "Se calcula con el modelo de Brinson de 1993, en la versión y con los números de un artículo más reciente. Vale para un alambre del que se tira. Aquí representa el lado exterior del alambre doblado, el que más se estira; el resto del alambre lo sigue, lo que es una simplificación.",
+        "fibre": "Cuanto más cerrado el arco y más grueso el alambre, más se estira el lado exterior.",
+        "turning": "A partir de la tensión σ₀ las capas se inclinan; 70 MPa más arriba, todas lo han hecho. Por encima de 18,4 °C hacen falta 8 MPa más por cada kelvin, pues el calor mantiene rectas las capas. Por debajo, σ₀ = σₛ.",
+        "solved": "El alargamiento y las capas inclinadas dependen uno de otras. Por eso el ordenador busca, dividiendo por la mitad una y otra vez, la tensión que corresponde justo a su doblez. Al soltar y en el agua es al revés: la tensión y la temperatura están dadas y el doblez se deduce.",
+        "shifted": "Al desplazar la aleación, las cuatro temperaturas se mueven lo mismo; los demás números no cambian. Es una suposición nuestra. Que hay aleaciones rectas a partir de unos 17 °C lo han mostrado mediciones en muelles.",
+        "left_out": "No se calculan lo que queda doblado para siempre tras doblar demasiado o muchas veces, la diferencia entre el lado estirado y el comprimido, el calor que absorbe el propio cambio, la dilatación térmica ni el tiempo."
+      },
+      "sweet": {
+        "trick": "En frío hay muchas maneras de inclinarse; en caliente, solo una de estar recto. Se hayan inclinado hacia donde se hayan inclinado, al calentar todos los caminos llevan al mismo sitio.",
+        "caption": "Las mismas seis capas. En caliente están rectas. En frío se inclinan alternadamente y el bloque en conjunto sigue recto. Al doblar, aquí todas se inclinan hacia el mismo lado. Dibujo esquemático.",
+        "why": "El alambre corriente se dobla de otro modo: en él, planos de átomos resbalan unos sobre otros y después hay átomos con nuevos vecinos. Al calentar, ya nada indica la forma antigua. En el hilo con memoria los vecinos siguen siendo los mismos, mientras no se doble demasiado."
+      },
+      "symbols": {
+        "sigma": "tensión en el lado exterior del alambre",
+        "E": "rigidez del metal (módulo de Young), según la parte de capas inclinadas",
+        "eps": "alargamiento en el lado exterior, como parte de la longitud",
+        "epsL": "alargamiento cuando todas las capas se inclinan al mismo lado, 0,067",
+        "xiS": "parte de las capas inclinadas al mismo lado",
+        "xiS0": "esa parte antes de calentar",
+        "T": "temperatura del alambre",
+        "As": "temperatura desde la que se enderezan las capas, 34,5",
+        "Af": "temperatura desde la que todas las capas están rectas, 49",
+        "d": "grosor del alambre, 1",
+        "R": "radio del arco",
+        "phi": "ángulo del doblez",
+        "L": "longitud del trozo doblado, 40",
+        "sigma0": "tensión desde la que se inclinan las capas",
+        "sigmas": "esa tensión en frío, 100",
+        "sigmaf": "tensión a la que en frío se han inclinado todas las capas, 170",
+        "CM": "tensión adicional por cada kelvin, 8",
+        "Ms": "temperatura desde la que las capas se inclinan al enfriar, 18,4"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "memorywire_sigma": "tensión en el lado exterior del alambre",
+        "memorywire_E": "rigidez del metal (módulo de Young), según la parte de capas inclinadas",
+        "memorywire_epsL": "alargamiento cuando todas las capas se inclinan al mismo lado, 0,067",
+        "memorywire_xiS": "parte de las capas inclinadas al mismo lado",
+        "memorywire_T": "temperatura del alambre",
+        "memorywire_As": "temperatura desde la que se enderezan las capas, 34,5",
+        "memorywire_Af": "temperatura desde la que todas las capas están rectas, 49",
+        "memorywire_d": "grosor del alambre, 1",
+        "memorywire_phi": "ángulo del doblez",
+        "memorywire_L": "longitud del trozo doblado, 40",
+        "memorywire_sigma0": "tensión desde la que se inclinan las capas",
+        "memorywire_sigmas": "esa tensión en frío, 100",
+        "memorywire_CM": "tensión adicional por cada kelvin, 8",
+        "memorywire_Ms": "temperatura desde la que las capas se inclinan al enfriar, 18,4",
+        "memorywire_xiT": "parte de las capas inclinadas alternadamente",
+        "memorywire_Mf": "temperatura a la que, al enfriar, todas las capas están inclinadas, 9",
+        "memorywire_phiW": "doblez tras el agua",
+        "memorywire_phiF": "doblez tras soltar",
+        "memorywire_EA": "módulo de Young con todas las capas rectas, 67 000",
+        "memorywire_EM": "módulo de Young con todas las capas inclinadas, 26 300"
+      },
+      "cases": {
+        "memorywire": {
+          "cooled": {
+            "title": "Enfriado a 11,35 °C, se inclina el 85,4 % de las capas",
+            "setting": "El alambre está a 11,35 °C al doblarlo; se mira cuando aún está recto.",
+            "reads": "La parte de capas inclinadas alternadamente, en el paso «Recto».",
+            "why": "Comprueba el enfriamiento sin carga. La temperatura está a un cuarto del camino entre el final y el inicio del cambio: (1 + cos 45°)/2."
+          },
+          "start": {
+            "title": "A 40 °C, las capas no se inclinan hasta 272,8 MPa",
+            "setting": "El alambre está a 40 °C al doblarlo; la aleación no está desplazada.",
+            "reads": "La tensión desde la que se inclinan las capas.",
+            "why": "Comprueba cuánto más cuesta doblar el alambre en caliente: 100 + 8 · (40 − 18,4). A 20 °C bastan 112,8 MPa."
+          },
+          "half": {
+            "title": "En agua a 41,75 °C queda justo la mitad del doblez",
+            "setting": "Doblado a 180° a 20 °C y soltado; luego, en agua a 41,75 °C.",
+            "reads": "El doblez tras el agua como parte del doblez tras soltar: 82° de 165°.",
+            "why": "Comprueba el calentamiento a medio camino entre 34,5 y 49 °C: ahí la mitad de las capas inclinadas vuelve a estar recta."
+          },
+          "pull": {
+            "title": "Con la mitad de las capas inclinadas, la tensión es de 147,8 MPa",
+            "setting": "Doblado a 168,1° a 20 °C: justo hasta que se inclina la mitad de las capas.",
+            "reads": "La tensión máxima en el lado exterior.",
+            "why": "Comprueba si las divisiones sucesivas por la mitad hallan la tensión correcta para el doblez.",
+            "step": "A medio camino entre 112,8 y 182,8 MPa se ha inclinado la mitad. Ahí E = (67 000 + 26 300)/2 = 46 650 MPa. Alargamiento: 147,8/46 650 + 0,067/2 = 0,03667. Por 2 · 40 mm/1 mm da 2,933 rad, es decir, 168,1°."
+          },
+          "stays": {
+            "title": "De 168,1° quedan 153,6° al soltar",
+            "setting": "Doblado a 168,1° a 20 °C: justo hasta que se inclina la mitad de las capas.",
+            "reads": "El doblez tras soltar.",
+            "why": "Comprueba que sin tensión queda justo la parte debida a las capas inclinadas. Los otros 14,5° se recuperan.",
+            "step": "Sin tensión, el alargamiento es 0,067 · 0,5 = 0,0335. Por 2 · 40 mm/1 mm da 2,68 rad, es decir, 153,6°."
+          },
+          "springy": {
+            "title": "Con calor suficiente, el alambre vuelve del todo desde la U",
+            "setting": "Aleación desplazada 32 K hacia abajo, doblada a 180° a 37 °C.",
+            "reads": "El doblez tras soltar.",
+            "why": "Por encima de la temperatura desde la que todas las capas están rectas, aquí 17 °C, solo la tensión las mantiene inclinadas. Cuando desaparece, todas se enderezan solas."
+          }
+        }
+      }
+    }
+  }
+}

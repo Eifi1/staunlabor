@@ -97,7 +97,14 @@ function Candle({ parts, now, burning }: { parts: Slice[]; now: Moment; burning:
   const foot = bottomAt(now.left_t);
   return (
     <g>
-      <rect x={VIEW.left} y={VIEW.top} width={width} height={bottomAt(left) - VIEW.top} fill={hue(2)} data-testid="left" />
+      <rect
+        x={VIEW.left}
+        y={VIEW.top}
+        width={width}
+        height={bottomAt(left) - VIEW.top}
+        fill={hue(2)}
+        data-testid="left"
+      />
       {parts.map(({ to_km_s: kmS, fuel_t: fuelT, left_t: leftT }, k) => (
         <rect
           key={kmS}
@@ -199,11 +206,14 @@ const along = (radii: number) => CHART.left + ((CHART.right - CHART.left) * radi
 const up = (tonnes: number) => CHART.base - ((CHART.base - CHART.top) * tonnes) / CHART.tonnes;
 const POINTS = 60;
 
-/** The axes with their numbers and names, and the line of what can be built. */
-function Axes() {
+const HALO = { paintOrder: "stroke", stroke: "var(--bg-surface-2)", strokeWidth: 4, strokeLinejoin: "round" } as const;
+
+/** The axes with their numbers and names, and the line of what can be built, its words at the end where the curve is not. */
+function Axes({ widest }: { widest: number }) {
   const { t } = useTranslation();
   const locale = useLocale();
-  const limit = 100 / LEAST_LEFT_PCT;
+  const limit = up(100 / LEAST_LEFT_PCT);
+  const atLeft = widest > 0.6 * CHART.radii;
   const c = (key: string, values?: Record<string, string>) => t(`experiments.rocketequation.chart.${key}`, values);
   return (
     <g fontSize={13} className="fill-current">
@@ -218,7 +228,10 @@ function Axes() {
           {formatNumber(radii, 0, locale)}
         </text>
       ))}
-      <path d={`M${CHART.left},${up(limit)} H${CHART.right}`} stroke="currentColor" strokeDasharray="5 4" />
+      <path d={`M${CHART.left},${limit} H${CHART.right}`} stroke="currentColor" strokeDasharray="5 4" />
+      <text x={atLeft ? CHART.left + 6 : CHART.right} y={limit - 7} textAnchor={atLeft ? "start" : "end"}>
+        {c("limit", { left: formatNumber(LEAST_LEFT_PCT, 0, locale) })}
+      </text>
       <text x={CHART.left} y={22}>
         {c("up")}
       </text>
@@ -250,7 +263,7 @@ export function PlanetChart({ exhaust }: { exhaust: number }) {
       data-no-dock
       className={`${VIEW_FRAME} ${STAGE.wide}`}
     >
-      <Axes />
+      <Axes widest={widest} />
       <path
         d={curve.map((r, k) => `${k ? "L" : "M"}${along(r).toFixed(2)},${up(needs(r)).toFixed(2)}`).join(" ")}
         fill="none"
@@ -268,6 +281,19 @@ export function PlanetChart({ exhaust }: { exhaust: number }) {
           stroke="var(--text-primary)"
         />
       ))}
+      {last >= 1 && (
+        <text
+          x={along(1) - 9}
+          y={up(needs(1)) - 6}
+          fontSize={13}
+          fontWeight={600}
+          textAnchor="end"
+          fill="var(--text-primary)"
+          {...HALO}
+        >
+          {t("experiments.rocketequation.chart.earth")}
+        </text>
+      )}
     </svg>
   );
 }

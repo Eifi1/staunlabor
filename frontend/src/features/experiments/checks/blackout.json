@@ -1,0 +1,156 @@
+[
+ {
+  "key": "twin",
+  "unit": "MW",
+  "expected": 888.888888889,
+  "measured": 888.888888889,
+  "deviation": 1.27897692437e-16,
+  "tolerance": 1e-09,
+  "derived": false,
+  "setting": {
+   "grid": "ring",
+   "rule": "even",
+   "use": 1.0,
+   "reserve": 0.8,
+   "cut": 1,
+   "acts": "no"
+  },
+  "sources": [
+   {
+    "cite": "A. Bernstein, D. Bienstock, D. Hay, M. Uzunoglu, G. Zussman, Power Grid Vulnerability to Geographically Correlated Failures (2012), lemma 4.5",
+    "url": "https://arxiv.org/abs/1206.1099",
+    "quote": "Consider an M-ring, in which line (0, M) failed. Then, after the first iteration: (i) The flow along line (0, M)′ is 2M/(2M + 0.5)."
+   }
+  ]
+ },
+ {
+  "key": "tie",
+  "unit": "MW",
+  "expected": 111.111111111,
+  "measured": 111.111111111,
+  "deviation": 2.4300561563e-15,
+  "tolerance": 1e-09,
+  "derived": false,
+  "setting": {
+   "grid": "ring",
+   "rule": "rule",
+   "use": 1.0,
+   "reserve": 0.0,
+   "cut": 1,
+   "acts": "no"
+  },
+  "sources": [
+   {
+    "cite": "A. Bernstein, D. Bienstock, D. Hay, M. Uzunoglu, G. Zussman, Power Grid Vulnerability to Geographically Correlated Failures (2012), corollary 4.6",
+    "url": "https://arxiv.org/abs/1206.1099",
+    "quote": "An M-ring requires power capacity of 1/9 on its tie lines and a power capacity of 1 on its internal lines to withstand any failure of one line."
+   }
+  ]
+ },
+ {
+  "key": "factor",
+  "unit": "",
+  "expected": 0.833333333333,
+  "measured": 0.833333333333,
+  "deviation": 0.0,
+  "tolerance": 1e-09,
+  "derived": false,
+  "setting": {
+   "grid": "country",
+   "rule": "even",
+   "use": 1.0,
+   "reserve": 0.2,
+   "cut": 0,
+   "acts": "no"
+  },
+  "sources": [
+   {
+    "cite": "A. Bernstein, D. Bienstock, D. Hay, M. Uzunoglu, G. Zussman, Power Grid Vulnerability to Geographically Correlated Failures (2012), section V-A",
+    "url": "https://arxiv.org/abs/1206.1099",
+    "quote": "In this case, we solve (1)–(2) for the original grid graph (without failures) and set the power capacity to u_ij = K · f_ij, where K ≥ 1."
+   }
+  ]
+ },
+ {
+  "key": "rule",
+  "unit": "",
+  "expected": 1.0,
+  "measured": 1.0,
+  "deviation": 0.0,
+  "tolerance": 1e-09,
+  "derived": false,
+  "setting": {
+   "grid": "country",
+   "rule": "rule",
+   "use": 1.0,
+   "reserve": 0.0,
+   "cut": 6,
+   "acts": "no"
+  },
+  "sources": [
+   {
+    "cite": "A. Bernstein, D. Bienstock, D. Hay, M. Uzunoglu, G. Zussman, Power Grid Vulnerability to Geographically Correlated Failures (2012), section V-A",
+    "url": "https://arxiv.org/abs/1206.1099",
+    "quote": "In this case, we solve (1)–(2) for N graphs, each resulting from a single line failure event. The power capacity is set to u_ij = K · max_r f^r_ij, where f^r_ij is the flow assigned to line (i, j) when considering the rth failure event."
+   },
+   {
+    "cite": "UCTE, Final Report of the Investigation Committee on the 28 September 2003 Blackout in Italy (April 2004), section 3.1",
+    "url": "https://eepublicdownloads.entsoe.eu/clean-documents/pre2015/publications/ce/otherreports/20040427_UCTE_IC_Final_report.pdf",
+    "quote": "It basically sets the requirement that a single incident should not jeopardize the secure operation of the interconnected network."
+   }
+  ]
+ },
+ {
+  "key": "shed",
+  "unit": "",
+  "expected": 0.325,
+  "measured": 0.325,
+  "deviation": 6.83214169e-16,
+  "tolerance": 1e-09,
+  "derived": true,
+  "setting": {
+   "grid": "ring",
+   "rule": "even",
+   "use": 1.0,
+   "reserve": 0.2,
+   "cut": 1,
+   "acts": "yes"
+  },
+  "sources": [
+   {
+    "cite": "A. Bernstein, D. Bienstock, D. Hay, M. Uzunoglu, G. Zussman, Power Grid Vulnerability to Geographically Correlated Failures (2012), lemma 4.5",
+    "url": "https://arxiv.org/abs/1206.1099",
+    "quote": "Consider an M-ring, in which line (0, M) failed. Then, after the first iteration: (i) The flow along line (0, M)′ is 2M/(2M + 0.5)."
+   },
+   {
+    "cite": "A. Bernstein, D. Bienstock, D. Hay, M. Uzunoglu, G. Zussman, Power Grid Vulnerability to Geographically Correlated Failures (2012), section V-A",
+    "url": "https://arxiv.org/abs/1206.1099",
+    "quote": "In this case, we solve (1)–(2) for the original grid graph (without failures) and set the power capacity to u_ij = K · f_ij, where K ≥ 1."
+   }
+  ]
+ },
+ {
+  "key": "island",
+  "unit": "",
+  "expected": 0.56862745098,
+  "measured": 0.56862745098,
+  "deviation": 1.95246118124e-16,
+  "tolerance": 1e-09,
+  "derived": true,
+  "setting": {
+   "grid": "country",
+   "rule": "even",
+   "use": 1.0,
+   "reserve": 2.0,
+   "cut": 6,
+   "acts": "no"
+  },
+  "sources": [
+   {
+    "cite": "A. Bernstein, D. Bienstock, D. Hay, M. Uzunoglu, G. Zussman, Power Grid Vulnerability to Geographically Correlated Failures (2012), section III",
+    "url": "https://arxiv.org/abs/1206.1099",
+    "quote": "Thus, within each component, we adjust the total demand to equal the total supply, by decreasing the demand (supply) by the same factor at all loads (generators)."
+   }
+  ]
+ }
+]

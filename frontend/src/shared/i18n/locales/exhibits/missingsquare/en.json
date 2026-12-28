@@ -1,0 +1,135 @@
+{
+  "experiments": {
+    "missingsquare": {
+      "at": {
+        "task": "On the table lie four pieces of squared cardboard: two triangles and two L-shaped ones. Together they look like one large triangle, 13 squares wide and 5 high.",
+        "page": "Lay the same pieces another way and the same triangle appears again, only now one square is empty. Move the pieces and look for the difference."
+      },
+      "view_pieces": "Two triangles and the squares on a squared ground, together one large triangle; once moved, one square is empty and has a thick outline",
+      "view_edge": "The slanted edge of both layouts against a straight dashed line, greatly stretched: one kink above it, one below, half a square in between each time",
+      "play": {
+        "title": "Moving the pieces",
+        "hint": "Move the pieces and count the squares. Then try a smaller and a larger figure.",
+        "size": "Width × height in squares",
+        "moved": "Moved",
+        "width": "Width on paper",
+        "width_hint": "This is how wide the whole figure would be on paper. It only decides how large a square is in millimetres.",
+        "caption": "The numbers at the edge count the squares. Up to 13 × 5 the squares form two pieces; in the larger figures each one travels alone.",
+        "answer": "The square is hidden in the slanted edge. In neither layout is that edge straight: in the first it sags a little, in the other it bulges a little.",
+        "edge_caption": "The slanted edge of both layouts compared with a straight line (dashed). The heights are greatly stretched. Each of the two areas is half a square; together they are the empty one.",
+        "status": {
+          "full": "Two triangles and {{squares}} squares together look like one large triangle. What happens when they are moved?",
+          "moving": "The same pieces are on their way to the other layout.",
+          "gap": "The same pieces, but one square is empty: there are {{places}} places for {{squares}} squares."
+        },
+        "tiles": {
+          "pieces": "All pieces, in squares",
+          "triangle": "True triangle, in squares",
+          "outline": "The figure as it lies, in squares",
+          "strip": "Width of the strip"
+        }
+      },
+      "scene": {
+        "above": "other layout: 1/{{wide}} square too high",
+        "below": "first layout: 1/{{wide}} square too low",
+        "stretched": "heights stretched {{times}} times"
+      },
+      "model": {
+        "intro": "The two triangles look equally steep. That can be worked out, with the well-known example of 13 by 5 squares.",
+        "slopes": "The slope is the height divided by the width. One triangle has 3/8 = 0.375, the other 2/5 = 0.4. That is almost the same, but not quite. Here they are called the flat one and the steep one.",
+        "kink": "So where the two meet, the slanted edge has a kink of 1.245 degrees. With the flat triangle in the sharp corner, the edge runs below the straight line. With the steep one there, it runs above it.",
+        "area": "This is how large all the pieces are together: 12 and 5 squares for the triangles, 15 for the rectangle, which makes 32. A true triangle of 13 by 5 would have 32.5. So even the first figure is half a square too small.",
+        "rectangles": "Under the upper triangle there is always a rectangle. At first it measures 5 by 3 squares, which is 15. Once the pieces are moved it measures 8 by 2, which is 16. But there are only 15 to fill it.",
+        "answer": "So nothing has gone. The pieces have kept their size, but the second figure is one square larger than the first: its slanted edge lies a little further out."
+      },
+      "computed": {
+        "off": "This is how far the kink lies from the straight line between the corners, measured vertically. For 13 by 5 it is a thirteenth of a square, below the line in the first layout and above it in the other.",
+        "strip": "Between the straight line and each of the two edges lies a very flat triangle, as long as the figure is wide. Each has an area of half a square, so the whole strip has one. That holds for all six figures.",
+        "width": "This is how wide the strip is, measured across: the area of one square, spread along the long side of the strip. That side is the slanted edge of the larger triangle. With squares of 20 mm, 13 by 5 gives only 2.3 mm.",
+        "left_out": "Not included: how thick the lines are, how exactly the pieces are cut, and when an eye notices the kink. In the figures from 21 by 8 on the squares lie loose, because we have no source for a cut into two pieces there."
+      },
+      "sweet": {
+        "trick": "Both figures look like the same triangle, but neither is one. Between their slanted edges lies a long, thin strip, and it has exactly the area of the empty square. A hole is seen at once; a strip 2.3 mm wide is easily missed.",
+        "fibonacci": "The sides of the pieces are 2, 3, 5, 8 and 13 squares long. These are Fibonacci numbers: each is the sum of the two before it. Take the next ones in the row, and the two rectangles again differ by exactly one square.",
+        "larger": "Large figures hide it better. For 5 by 2 the kink is 8.13 degrees. For 55 by 21 it is only 0.07 degrees, and on paper 26 cm wide the strip is then 0.13 mm wide. The square itself is 4.7 mm there.",
+        "history": "According to Martin Gardner, the puzzle was invented by the New York amateur magician Paul Curry in 1953. A related one with a chessboard cut into pieces was published by the mathematician Oskar Schlömilch as early as 1868.",
+        "golden": "The larger the figure, the closer both slopes come to 0.382. That number belongs to the golden ratio. With its lengths the slopes would be equal, and no square would be left empty. More about it:"
+      },
+      "symbols": {
+        "m1": "slope of the flat triangle",
+        "m2": "slope of the steep triangle",
+        "b1": "width of the flat triangle, in squares",
+        "h1": "height of the flat triangle, in squares",
+        "b2": "width of the steep triangle, in squares",
+        "h2": "height of the steep triangle, in squares",
+        "A": "area of all pieces, in squares",
+        "d": "distance of the kink from the straight line, in squares",
+        "B": "width of the whole figure, in squares",
+        "H": "height of the whole figure, in squares",
+        "S": "area of the strip, in squares",
+        "w": "width of the strip",
+        "k": "side of a square",
+        "b": "width of the larger triangle, in squares",
+        "h": "height of the larger triangle, in squares"
+      }
+    },
+    "checks": {
+      "cases": {
+        "missingsquare": {
+          "pieces": {
+            "title": "All pieces have 32 squares",
+            "setting": "13 × 5, 26 cm wide, not moved.",
+            "reads": "The area of all pieces, in squares.",
+            "why": "Checks that even the first figure is not a true triangle. That would have 32.5 squares."
+          },
+          "hole": {
+            "title": "With the hole it is 33",
+            "setting": "13 × 5, 26 cm wide, moved.",
+            "reads": "The area of the figure including the empty square.",
+            "why": "Checks that the second figure is larger than the first by exactly one square."
+          },
+          "angle": {
+            "title": "The kink: 1.245 degrees",
+            "setting": "13 × 5, 26 cm wide, not moved.",
+            "reads": "The angle between the slopes of the two triangles.",
+            "why": "Checks how much the slanted edge is bent. The source works it out for the chessboard, which has the same two slopes."
+          },
+          "strip": {
+            "title": "The strip is as large as one square",
+            "setting": "13 × 5, 26 cm wide, moved.",
+            "reads": "The area between the slanted edges of both layouts, in squares.",
+            "why": "Checks the answer to the page’s question. It is worked out from the strip’s four corners."
+          },
+          "width": {
+            "title": "The strip is 2.34 mm wide",
+            "setting": "13 × 5, 26 cm wide, moved.",
+            "reads": "The width of the strip, measured across.",
+            "why": "Checks how thinly the square is rolled out. The sources give the strip’s area and sides, not its width.",
+            "step": "A square is 260/13 = 20 mm wide. The long side of the strip measures √73 = 8.544 squares. An area of 1 divided by 8.544, times 20 mm, gives 2.341 mm."
+          },
+          "larger": {
+            "title": "34 × 13 has one square too many as well",
+            "setting": "34 × 13, 26 cm wide, moved.",
+            "reads": "The area of the figure including the empty square.",
+            "why": "Checks the rule of the Fibonacci numbers on a larger figure. The source says that the two rectangles always differ by 1.",
+            "step": "The triangles have 21 · 8/2 = 84 and 13 · 5/2 = 32.5 squares, the larger rectangle 21 · 5 = 105. Together that is 221.5. The smaller rectangle has 13 · 8 = 104, one fewer."
+          }
+        }
+      },
+      "symbols": {
+        "missingsquare_A": "area of all pieces, in squares",
+        "missingsquare_Agap": "area of the figure with its hole, in squares",
+        "missingsquare_b1": "width of the flat triangle",
+        "missingsquare_h1": "height of the flat triangle",
+        "missingsquare_b2": "width of the steep triangle",
+        "missingsquare_h2": "height of the steep triangle",
+        "missingsquare_delta": "angle of the kink",
+        "missingsquare_S": "area of the strip, in squares",
+        "missingsquare_w": "width of the strip",
+        "missingsquare_k": "side of a square",
+        "missingsquare_b": "width of the larger triangle",
+        "missingsquare_h": "height of the larger triangle"
+      }
+    }
+  }
+}

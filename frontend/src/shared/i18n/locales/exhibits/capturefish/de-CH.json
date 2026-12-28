@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "capturefish": {
+      "view": "Links der See mit den Fischen, die nach dem Fang noch darin sind, rechts das Netz mit den gefangenen; markierte Fische sind farbig",
+      "axes": {
+        "lake": "noch im See: {{fish}}",
+        "net": "im Netz: {{fish}}",
+        "with_mark": "mit Marke: {{fish}}"
+      },
+      "at": {
+        "lake": "In einem erfundenen See schwimmen 1000 Fische, doch niemand weiss das. Am ersten Tag fängt man 100, gibt jedem eine Marke und lässt ihn wieder frei. Haben sie sich unter die anderen gemischt, holt ein zweites Netz wieder 100 Fische herauf. Gezählt wird nur, wie viele davon eine Marke tragen.",
+        "do": "Holen Sie Netz um Netz herauf: Wie weit streuen die Schätzungen? Dann lassen Sie Marken abfallen oder die markierten Fische das Netz meiden. Hilft dagegen ein grösseres Netz?"
+      },
+      "play": {
+        "title": "Das zweite Netz",
+        "hint": "Beim Start kommt Netz um Netz dazu, erst einzeln, dann in grösseren Schritten. Vor jedem Netz sind wieder alle Fische im See.",
+        "caption": "Links der See, rechts das Netz. Farbig gefüllt: mit Marke. Nur Umriss: hat die Marke verloren und zählt als unmarkiert. Grau: nie zuvor gefangen.",
+        "next": "Noch ein Netz",
+        "fish": "Fische im See",
+        "fish_hint": "Die Zahl, die man in Wirklichkeit nicht kennt. Die Schätzung verwendet sie nicht.",
+        "marked": "Markierte Fische",
+        "caught": "Fische im zweiten Netz",
+        "ready": "Markierte gehen ins Netz",
+        "ready_hint": "Wie viel Mal so leicht ein markierter Fisch gefangen wird wie ein anderer. Bei 1 sind alle gleich, darunter meiden die markierten das Netz, darüber zieht es sie an.",
+        "lost": "Verlorene Marken",
+        "lost_hint": "Anteil der Marken, die vor dem zweiten Netz abfallen."
+      },
+      "status": {
+        "latest": "Netz {{number}}: {{found}} von {{caught}} Fischen mit Marke, das ergibt {{fish}} Fische im See.",
+        "none": "Netz {{number}}: Keiner der {{caught}} Fische trägt eine Marke. So gibt es keine Schätzung, denn geteilt würde durch null.",
+        "truth": "In Wahrheit sind es {{fish}}."
+      },
+      "nets": {
+        "view": "Säulen für die Schätzungen aller bisherigen Netze, eine Linie für das, was auf lange Sicht zu erwarten ist, und eine senkrechte Linie bei der wahren Zahl",
+        "truth": "in Wahrheit: {{fish}}",
+        "axis": "geschätzte Fische",
+        "caption": "Säulen: wie oft die bisherigen Netze welche Zahl ergaben. Linie: was sehr viele Netze ergeben. Dreieck: das letzte Netz. Ganz rechts steht alles ab dem Dreifachen, auch Netze ohne Marke."
+      },
+      "figures": {
+        "many_title": "Sehr viele Netze",
+        "mean": "Marken im Netz, im Mittel",
+        "centre": "Schätzung daraus",
+        "low": "Mittlere 95 %: von",
+        "high": "Mittlere 95 %: bis",
+        "no_end": "nach oben offen: auch Netze ohne Marke gehören dazu",
+        "corrected_mean": "Korrigierte Schätzung, im Mittel",
+        "held": "Spanne enthält die Wahrheit"
+      },
+      "own": {
+        "title": "Mit eigenen Zahlen",
+        "hint": "Es müssen keine Fische sein: Bohnen in einem Glas gehen auch. Eine Handvoll markieren, gut mischen, wieder eine Handvoll nehmen.",
+        "marked": "Markiert",
+        "caught": "Danach gefangen",
+        "found": "Davon mit Marke",
+        "result": "Das ergibt",
+        "estimate": "Schätzung",
+        "no_mark": "keine: geteilt würde durch null",
+        "corrected": "Korrigierte Schätzung",
+        "low": "95 %-Spanne: von",
+        "high": "95 %-Spanne: bis"
+      },
+      "effort": {
+        "view": "Balken für die mittleren 95 Prozent der Schätzungen bei Netzen von 100 bis 500 Fischen: Mit 300 markierten Fischen sind sie viel kürzer als mit 100",
+        "up": "geschätzte Fische",
+        "axis": "Fische im zweiten Netz",
+        "marked": "{{fish}} markiert",
+        "caption": "Im See mit 1000 Fischen, alle gleich leicht zu fangen: Wo die mittleren 95 % der Schätzungen liegen."
+      },
+      "model": {
+        "intro": "Eine Marke macht einen Teil der Fische kenntlich, dessen Grösse man kennt. Sind die Marken gut verteilt, kommt im Netz derselbe Anteil vor wie im See. Daraus folgt die Zahl aller Fische.",
+        "share": "Der Anteil der Marken im Netz ist ungefähr der im See. Nach der Zahl aller Fische aufgelöst, gibt das die Schätzung: Markierte mal Gefangene, geteilt durch die Wiedergefangenen.",
+        "lean": "Diese einfache Schätzung gerät im Mittel etwas zu gross, und ohne eine einzige Marke im Netz gibt es sie nicht. Eine kleine Korrektur behebt beides.",
+        "corrected": "Die Korrektur nach Chapman. Sind alle Fische gleich leicht zu fangen, stimmt sie im Mittel genau, wenn Markierte und Gefangene zusammen mehr sind als die Fische im See, und sonst fast, sobald genug Marken zurückkommen.",
+        "swing": "So stark schwankt die Zahl der Marken im Netz, im Verhältnis zu ihrem Mittel. Es zählt vor allem, wie viele Marken zurückkommen: Für halb so viel Schwankung braucht es etwa viermal so viele.",
+        "swing_numbers": "Bei 100 Markierten und 100 Gefangenen unter 1000 kommen im Mittel 10 Marken zurück, und ihre Zahl schwankt um 28 %. Bei je 300 sind es 90, und sie schwankt um 7 %.",
+        "range": "Jedes Netz gibt so seine eigene Spanne, ohne dass man die Wahrheit kennt. Sind alle Fische gleich leicht zu fangen und hält jede Marke, soll sie bei etwa 95 von 100 Netzen die wahre Zahl enthalten; am Start der Seite sind es 96.",
+        "stray": "Fallen Marken ab oder meiden markierte Fische das Netz, sammeln sich die Schätzungen um eine falsche Zahl. Die Formel gilt für ein Netz, das klein ist gegen den See."
+      },
+      "symbols": {
+        "N": "Zahl aller Fische im See",
+        "M": "Zahl der markierten Fische",
+        "C": "Zahl der Fische im zweiten Netz",
+        "R": "Zahl der Fische mit Marke im zweiten Netz",
+        "guess": "geschätzte Zahl aller Fische",
+        "NC": "korrigierte Schätzung der Zahl aller Fische",
+        "s": "Streuung der Zahl der Marken im Netz",
+        "mean": "Zahl der Marken im Netz, im Mittel vieler Netze",
+        "ends": "oberes und unteres Ende der Spanne, in Fischen",
+        "S": "alle Fische, die man je in der Hand hatte, weniger ein halber: M + C − R − ½",
+        "a": "Fische ohne Marke im Netz, plus ein halber: C − R + ½",
+        "b": "Markierte, die nicht im Netz sind, plus ein halber: M − R + ½",
+        "c": "Markierte im Netz, plus ein halber: R + ½",
+        "sigma": "Unsicherheit der Schätzung auf einer logarithmischen Skala, ohne Einheit",
+        "v": "Anteil der verlorenen Marken",
+        "w": "wie viel Mal so leicht ein markierter Fisch gefangen wird"
+      },
+      "computed": {
+        "draw": "Ein Zufallsgenerator im Browser füllt jedes Netz Fisch um Fisch aus denen, die noch im See sind. Keiner wird zweimal gefangen. Wo ein Fisch in der Zeichnung schwimmt, ist Zierde; wie viele es von jeder Art sind, ist gerechnet.",
+        "chances": "Für die Linie und die Zahlen über sehr viele Netze wird nicht gewürfelt: Die Chance für jede mögliche Zahl von Marken wird Fisch um Fisch genau ausgerechnet, danach werden die verlorenen Marken abgezogen. Sind alle gleich leicht zu fangen, ist das die hypergeometrische Verteilung.",
+        "left_out": "Weggelassen ist vieles, was einen See schwierig macht: Fische, die zwischen den Netzen sterben, schlüpfen oder wegschwimmen, Marken, die man übersieht, und markierte Fische, die noch beisammen stehen. In der Praxis fängt man oft mehr als zweimal; dafür gibt es weitere Verfahren."
+      },
+      "sweet": {
+        "answer": "Man zählt nicht die Fische, sondern die Marken. Tragen 10 von 100 Fischen im Netz eine Marke, so vermutlich auch etwa jeder zehnte im See. Weil 100 Marken draussen sind, müssen dort rund 1000 Fische schwimmen. Das stimmt nur, wenn ein markierter Fisch so leicht ins Netz geht wie jeder andere und seine Marke behält.",
+        "scatter": "Ein einzelnes Netz kann weit danebenliegen. Bei 100 markierten und 100 gefangenen Fischen liegen die mittleren 95 % der Schätzungen zwischen 625 und 2000, bei je 300 zwischen 874 und 1169. Mehr Marken helfen so gut wie ein grösseres Netz.",
+        "lean": "Gegen einen Fehler, der alle Netze gleich trifft, hilft Grösse nicht. Fällt in diesem Modell jede fünfte Marke ab, sammeln sich die Schätzungen um 1250 statt 1000; bei je 300 Fischen liegen die mittleren 95 % dann zwischen 1071 und 1500, die Wahrheit gehört nicht mehr dazu. Gehen markierte Fische nur halb so leicht ins Netz, werden bei je 100 aus 1000 Fischen etwa 1850.",
+        "never": "Darum geben Forschende einem Tier manchmal zwei Marken: Wie viele mit nur einer zurückkommen, verrät, wie viele beide verloren haben. Und was nie ins Netz geht, kommt in der Rechnung nicht vor: Ein Netz hält nur Fische ab einer gewissen Grösse, die kleineren zählt niemand mit.",
+        "history": "Der dänische Fischereibiologe C. G. J. Petersen wandte das Verfahren 1896 als Erster auf Tiere an. Mit demselben Gedanken hatte John Graunt schon 1662 die Bevölkerung Londons geschätzt.",
+        "poll_link": "Auch wer Leute befragt, schliesst von wenigen auf alle:",
+        "guess_link": "Ohne Marken, nur mit den Augen:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "capturefish": {
+          "hares": {
+            "title": "Hasen in Minnesota: 2383",
+            "setting": "948 Tiere markiert, 421 danach gefangen, 167 davon mit Marke.",
+            "reads": "Die korrigierte Schätzung.",
+            "why": "Prüft die Korrektur nach Chapman an einer Zählung aus dem Winter 1932/33. Die Quelle nennt ganze Hasen, darum ist ein halber erlaubt."
+          },
+          "turtles": {
+            "title": "Schildkröten: Die Spanne reicht bis 65",
+            "setting": "10 Schildkröten markiert, 15 danach gefangen, 5 davon mit Marke.",
+            "reads": "Das obere Ende der 95 %-Spanne.",
+            "why": "Prüft die Spanne dort, wo sie sehr breit ist: Geschätzt sind 30, die 95 %-Spanne reicht von 22 bis 65. Die Quelle rundet auf ganze Tiere, darum sind 0.8 % erlaubt."
+          },
+          "salamanders": {
+            "title": "Ein Teich, dessen Salamander man kannte",
+            "setting": "552 Larven des Tigersalamanders markiert, 312 danach gefangen, 200 davon mit Marke.",
+            "reads": "Die Schätzung, verglichen mit den 875 Tieren im Teich.",
+            "why": "Prüft das Verfahren selbst an lebenden Tieren, deren Zahl bekannt war. Der Zufall allein streut hier um 3.5 %; das Doppelte ist erlaubt. Ein Teich beweist nicht, dass es immer so gut geht."
+          },
+          "thousand": {
+            "title": "500 Stichproben aus tausend Tieren",
+            "setting": "1000 Tiere, 400 markiert, 400 im zweiten Fang, alle gleich leicht zu fangen.",
+            "reads": "Anteil der Schätzungen unter 910 oder über 1105.",
+            "why": "Prüft, wie weit die Schätzungen streuen. In der Quelle lagen 22 von 500 gezogenen ausserhalb. So wenige schwanken selbst um ein Fünftel; das Doppelte ist erlaubt."
+          },
+          "lost": {
+            "title": "Jede fünfte Marke weg: 1250",
+            "setting": "1000 Fische, 100 markiert, 20 % der Marken verloren, 100 im zweiten Netz.",
+            "reads": "«Schätzung daraus» bei sehr vielen Netzen.",
+            "why": "Prüft, was die Quelle voraussetzt: dass keine Marke abfällt. Fallen welche ab, gerät die Schätzung zu gross.",
+            "step": "Von 100 Marken bleiben 80. Unter 100 von 1000 Fischen sind im Mittel 100 · 80/1000 = 8 davon. Gerechnet wird aber mit 100 ausgegebenen Marken: 100 · 100/8 = 1250."
+          },
+          "shy": {
+            "title": "Markierte meiden das Netz: 1900",
+            "setting": "1000 Fische, 100 markiert, diese halb so leicht zu fangen wie die anderen, 20 im zweiten Netz.",
+            "reads": "«Schätzung daraus» bei sehr vielen Netzen.",
+            "why": "Prüft die wichtigste Bedingung: dass markierte und unmarkierte Tiere gleich leicht zu fangen sind. Die Formel gilt für ein sehr kleines Netz; bei 20 Fischen ist 1 % erlaubt.",
+            "step": "Halb so leicht zu fangen heisst: 100 markierte zählen beim Fang wie 50. Ihr Anteil im Netz ist 50/(50 + 900). Die Schätzung ist 100, geteilt durch diesen Anteil: 100 · 950/50 = 1900."
+          }
+        }
+      },
+      "symbols": {
+        "capturefish_N": "geschätzte Zahl aller Tiere",
+        "capturefish_NC": "korrigierte Schätzung der Zahl aller Tiere",
+        "capturefish_Nplus": "oberes Ende der 95 %-Spanne, in Tieren",
+        "capturefish_sigma": "Unsicherheit der Schätzung auf einer logarithmischen Skala, ohne Einheit",
+        "capturefish_P": "Anteil der Schätzungen ausserhalb der Grenzen"
+      }
+    }
+  }
+}

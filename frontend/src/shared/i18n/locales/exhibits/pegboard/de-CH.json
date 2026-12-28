@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "pegboard": {
+      "at": {
+        "board": "Auf einem Brett stehen 9 mal 9 Nägel in einem Quadratgitter. Um einige davon ist ein Gummiband gespannt. Wie gross ist die Fläche, die es umschliesst? Als Mass dient das Quadrat zwischen vier benachbarten Nägeln.",
+        "you": "Hier ziehen Sie das Band von Nagel zu Nagel und zählen: wie viele Nägel stehen innen, wie viele am Band? Danach können Sie die Fläche in kleine Dreiecke zerlegen oder jedem Nagel sein Stück Kreisscheibe geben. Beide Bilder zeigen, warum das Zählen genügt."
+      },
+      "views": {
+        "nails": "Nagelbrett: ein Gummiband um einige Nägel, die Nägel innen ausgefüllt, die am Band als Ringe",
+        "halves": "Nagelbrett: die Fläche im Gummiband, zerlegt in Dreiecke mit Nägeln nur an den Ecken",
+        "turns": "Nagelbrett: um jeden Nagel innen eine ganze Kreisscheibe, an jedem Nagel am Band nur das Stück, das in der Fläche liegt"
+      },
+      "play": {
+        "title": "Das Band spannen",
+        "hint": "Ziehen Sie eine nummerierte Ecke auf einen anderen Nagel, oder ziehen Sie mitten am Band eine neue Ecke heraus; mehr als 20 Ecken nimmt ein Band nicht an. Liegt eine Ecke beim Loslassen auf der geraden Linie zwischen ihren Nachbarn, verschwindet sie.",
+        "shapes": "Mit dieser Form beginnen",
+        "shape": {
+          "fish": "Fisch",
+          "star": "Stern",
+          "splinter": "Splitter",
+          "frame": "Rahmen",
+          "round": "Runde Form"
+        },
+        "look": "In der Fläche gezeichnet",
+        "looks": {
+          "nails": "Nägel",
+          "halves": "Dreiecke",
+          "turns": "Kreisstücke"
+        },
+        "corner": "Ecke Nummer",
+        "corner_hint": "Diese Ecke versetzen Sie mit den beiden Reglern darunter. Das Band darf sich nicht berühren, und ein Loch muss im äusseren Band bleiben: Wo das nicht ginge, bleibt die Ecke stehen.",
+        "column": "Ihre Spalte, von links",
+        "row": "Ihre Zeile, von unten",
+        "again": "Form auslosen",
+        "caption": {
+          "nails": "Ausgefüllt: die Nägel innen. Ringe: die Nägel am Band, auch die, an denen es nur vorbeiläuft. Kreise mit Nummer: seine Ecken, sie zählen ebenfalls zum Band.",
+          "halves": "Jedes Dreieck hat Nägel nur an den Ecken, keinen innen und keinen auf den Seiten. So verschieden sie aussehen, jedes ist ein halbes Quadrat gross.",
+          "turns": "Eine ganze Scheibe steht für ein ganzes Quadrat, eine halbe für ein halbes. Alle Stücke zusammen ergeben die Fläche."
+        },
+        "circle": "Gestrichelt: der Kreis mit Radius 4. Er umschliesst 50.3 Quadrate, das Band um alle Nägel in ihm nur 42.",
+        "status": {
+          "nails": "Innen {{inside}}, am Band {{band}}: {{inside}} + {{half}} − 1 = {{area}} Quadrate.",
+          "hole": "Innen {{inside}}, an beiden Bändern {{band}}: {{inside}} + {{half}} − 1 + 1 = {{area}} Quadrate. Das Loch bringt die Eins zurück.",
+          "halves": "Zahl der kleinen Dreiecke: {{triangles}}. Jedes ist ein halbes Quadrat gross, zusammen ergibt das {{area}}.",
+          "turns": "Ganze Scheiben: {{inside}}. Mit den Stücken an den {{band}} Nägeln am Band ergibt das {{area}} Scheiben, so viele wie Quadrate."
+        },
+        "tiles": {
+          "inside": "Nägel innen",
+          "on_band": "Nägel am Band",
+          "counted": "Fläche, gezählt",
+          "measured": "Fläche, aus den Ecken berechnet"
+        }
+      },
+      "model": {
+        "intro": "Das Band ist hier ein Vieleck, dessen Ecken auf Nägeln sitzen und das sich nirgends selbst berührt. Mehr braucht es nicht, seine Form ist frei. Gemessen wird in Quadraten zwischen vier Nägeln.",
+        "rule": "Die Regel: Zählen Sie die Nägel innen, dazu die Hälfte der Nägel am Band, und ziehen Sie 1 ab.",
+        "fish": "Beim Fisch vom Anfang stehen 23 Nägel innen und 14 am Band. Das ergibt 23 + 7 − 1 = 29 Quadrate.",
+        "cut": "Warum das stimmt, zeigt die Zerlegung. Man verbindet Nägel durch gerade Linien, die sich nicht kreuzen, bis keine mehr Platz hat. Übrig bleiben Dreiecke mit Nägeln nur an den Ecken.",
+        "half": "Jedes dieser Dreiecke ist genau ein halbes Quadrat gross. Die Fläche ist also halb so gross wie die Zahl der Dreiecke.",
+        "why": "Das gilt auch für den Splitter, der 10.6 Nagelabstände lang ist. Setzt man ein solches Dreieck und sein um 180° gedrehtes Ebenbild zusammen, entsteht ein Parallelogramm. Mit ihm lässt sich das ganze Gitter lückenlos auslegen, und auf jeden Nagel kommt eines. Auf jeden Nagel kommt aber auch ein Quadrat: Parallelogramm und Quadrat sind gleich gross, das Dreieck ist die Hälfte.",
+        "link_voronoi": "Eine andere Art, jedem Punkt sein Stück Land zuzuteilen, zeigt",
+        "hole": "Mit einem Loch ändert sich die Regel. Das Loch ist ein zweites Band im ersten, und die Nägel an beiden Bändern zählen zum Rand.",
+        "holes": "Jedes Loch zählt eins dazu. Bei einem Loch heben sich die beiden Einsen also auf.",
+        "frame": "Der Rahmen hat 12 Nägel in der Fläche und 32 an den beiden Bändern: 12 + 16 − 1 + 1 = 28. Zur Probe: Das grosse Quadrat misst 36, das Loch 8.",
+        "pick": "Georg Pick beschrieb die Regel 1899. Bretter mit Nägeln und Gummibändern, Geobretter genannt, führte Caleb Gattegno in den 1950er-Jahren in den Unterricht ein."
+      },
+      "computed": {
+        "count": "Die Seite geht jeden der 81 Nägel durch: Liegt er am Band? Wenn nicht, liegt er innen? Dafür zählt sie, wie oft eine Linie vom Nagel nach rechts das Band kreuzt. Ist die Zahl ungerade, steht er innen.",
+        "shoelace": "Zur Kontrolle berechnet sie die Fläche ein zweites Mal, ohne einen Nagel zu zählen, allein aus Spalte und Zeile der Ecken. Diese Formel gilt auch für Ecken, die nicht auf Nägeln sitzen. Bei einem Loch zieht man dessen Fläche ab.",
+        "both": "Beide Wege führen immer zur selben Zahl. Das zeigen die letzten beiden Werte beim Ausprobieren, was immer Sie mit dem Band tun.",
+        "lines": "Für die Dreiecke nimmt die Seite zuerst die kürzesten Linien. Mit einer anderen Reihenfolge sähe die Zerlegung anders aus, die Zahl der Dreiecke bliebe gleich.",
+        "band": "Das Band ist hier eine Linie durch die Mitten der Nägel. Ein echtes ist dick und läuft aussen um dicke Nägel, es umschliesst also etwas mehr. Und die Regel braucht Ecken auf Nägeln: Bei einem Kreis liefert das Zählen nur eine Schätzung. Im Kreis mit Radius 4 um einen Nagel stehen 49 Nägel, die auf seinem Rand mitgezählt; seine Fläche ist 50.3.",
+        "solid": "Für Körper im Raum gibt es keine solche Regel. John Reeve zeigte das 1957 mit Vierflächnern, die nur an ihren vier Ecken Gitterpunkte haben und trotzdem beliebig gross werden.",
+        "link_needle": "Wie man durch Zählen sogar der Zahl π näher kommt, zeigt"
+      },
+      "sweet": {
+        "turn": "Was ist ein Nagel wert? Stellen Sie sich vor, Sie stehen auf ihm und drehen sich einmal um. Innen sehen Sie ringsum Fläche, das ist eine ganze Drehung. An einer geraden Seite des Bandes ist es eine halbe, an einer Ecke der Winkel dieser Ecke.",
+        "sum": "Zählt man alle Winkel zusammen und teilt durch 360°, erhält man die Fläche.",
+        "triangle": "Der Grund sind die kleinen Dreiecke: Die drei Winkel eines Dreiecks ergeben 180°, also eine halbe Drehung, und das Dreieck ist ein halbes Quadrat gross. Halbe Drehung und halbes Quadrat gehören in jedem Dreieck zusammen, also auch in der ganzen Fläche.",
+        "band": "Nun ist auch klar, woher die 1 kommt. Wäre jeder Nagel am Band eine halbe Drehung wert, käme die Hälfte ihrer Zahl heraus. Das Band muss aber einmal ganz herum, und dafür fehlt an seinen Ecken zusammen genau eine ganze Drehung.",
+        "hole": "Um ein Loch ist es umgekehrt: Seine Ecken sehen mehr Fläche als eine halbe Drehung, zusammen genau eine ganze zu viel. Darum zählt jedes Loch eins dazu.",
+        "caption": "Der Fisch mit den Kreisstücken: 23 ganze Scheiben, und an den 14 Nägeln am Band zusammen sechs."
+      },
+      "symbols": {
+        "A": "Fläche, in Quadraten zwischen vier Nägeln",
+        "i": "Zahl der Nägel innen",
+        "b": "Zahl der Nägel am Band, bei einem Loch an beiden Bändern",
+        "T": "Zahl der kleinen Dreiecke",
+        "h": "Zahl der Löcher",
+        "xk": "Spalte und Zeile der Ecke Nummer k; nach der letzten folgt wieder die erste",
+        "p": "ein Nagel innen oder am Band",
+        "alpha": "Winkel, unter dem der Nagel p die Fläche sieht"
+      }
+    },
+    "checks": {
+      "cases": {
+        "pegboard": {
+          "fish": {
+            "title": "Der Fisch: 29 Quadrate",
+            "setting": "Fisch, gezeichnet sind die Nägel.",
+            "reads": "Die Fläche: 23 Nägel innen, 14 am Band.",
+            "why": "Prüft die Regel an der Fläche, die aus den Ecken berechnet ist. Diese Rechnung zählt keine Nägel."
+          },
+          "splinter": {
+            "title": "Der Splitter: ein halbes Quadrat",
+            "setting": "Splitter, gezeichnet sind die Dreiecke.",
+            "reads": "Die Fläche eines Dreiecks mit Nägeln nur an den Ecken.",
+            "why": "Prüft, dass ein solches Dreieck auch dann ein halbes Quadrat gross ist, wenn es lang und dünn ist."
+          },
+          "star": {
+            "title": "Der Stern: 32 Dreiecke",
+            "setting": "Stern, gezeichnet sind die Dreiecke.",
+            "reads": "Die Zahl der kleinen Dreiecke bei einer Fläche von 16 Quadraten: das Quadrat in der Mitte hat 4, jede der vier Zacken 3.",
+            "why": "Prüft die Zerlegung: Kein Dreieck fehlt, und keines ist doppelt."
+          },
+          "frame": {
+            "title": "Der Rahmen: 28 Quadrate trotz Loch",
+            "setting": "Rahmen, gezeichnet sind die Nägel.",
+            "reads": "Die Fläche zwischen den beiden Bändern: 12 Nägel innen, 32 an den Bändern, ein Loch.",
+            "why": "Prüft die Regel mit Loch an der Fläche, die aus den Ecken beider Bänder berechnet ist."
+          },
+          "round": {
+            "title": "Die runde Form: 42 Scheiben",
+            "setting": "Runde Form, gezeichnet sind die Kreisstücke.",
+            "reads": "Alle Kreisstücke zusammen: 37 ganze Scheiben und die Winkel an zwölf Ecken.",
+            "why": "Prüft die Winkel, die gezeichnet sind: Zusammen müssen sie die Fläche ergeben.",
+            "step": "Die Winkel eines Vielecks mit n Ecken ergeben zusammen (n − 2) · 180°. Das sind (n − 2)/2 Drehungen, bei zwölf Ecken fünf. 37 + 5 = 42."
+          },
+          "hole": {
+            "title": "Der Rahmen in Kreisstücken: 28 Scheiben",
+            "setting": "Rahmen, gezeichnet sind die Kreisstücke.",
+            "reads": "Alle Kreisstücke zusammen: 12 ganze Scheiben, 24 Nägel am äusseren Band und 8 am Loch.",
+            "why": "Prüft, dass am Loch gerade so viel dazukommt, wie am äusseren Band fehlt.",
+            "step": "Am äusseren Band ergeben die Winkel 24/2 − 1 = 11 Drehungen. Am Loch zählt die andere Seite des Bandes: Statt 8/2 − 1 sind es 8 − (8/2 − 1) = 8/2 + 1 = 5. Zusammen 12 + 11 + 5 = 28."
+          }
+        }
+      },
+      "symbols": {
+        "pegboard_A": "Fläche, in Quadraten zwischen vier Nägeln",
+        "pegboard_i": "Zahl der Nägel innen",
+        "pegboard_b": "Zahl der Nägel am Band, bei einem Loch an beiden Bändern",
+        "pegboard_h": "Zahl der Löcher",
+        "pegboard_T": "Zahl der kleinen Dreiecke",
+        "pegboard_n": "Zahl der Ecken; an jedem Nagel des Bandes ist eine",
+        "pegboard_b1": "Zahl der Nägel am äusseren Band",
+        "pegboard_b2": "Zahl der Nägel am Rand des Lochs"
+      }
+    }
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "pegboard": {
+      "at": {
+        "board": "Su una tavola 9 per 9 chiodi formano una griglia quadrata. Un elastico è teso attorno ad alcuni di essi. Quanto è grande l’area che racchiude? L’unità è il quadrato fra quattro chiodi vicini.",
+        "you": "Qui Lei tira l’elastico di chiodo in chiodo e conta: quanti chiodi sono all’interno, quanti sull’elastico? Poi può tagliare l’area in piccoli triangoli o dare a ogni chiodo il suo pezzo di disco. Le due immagini mostrano perché basta contare."
+      },
+      "views": {
+        "nails": "Tavola di chiodi: un elastico attorno ad alcuni chiodi, quelli interni pieni, quelli sull’elastico come anelli",
+        "halves": "Tavola di chiodi: l’area nell’elastico, tagliata in triangoli con chiodi solo ai vertici",
+        "turns": "Tavola di chiodi: attorno a ogni chiodo interno un disco intero, a ogni chiodo sull’elastico solo il pezzo che sta nell’area"
+      },
+      "play": {
+        "title": "Tendere l’elastico",
+        "hint": "Trascini un vertice numerato su un altro chiodo, oppure tiri fuori un nuovo vertice dal mezzo dell’elastico; un elastico non ne accetta più di 20. Un vertice messo in linea retta scompare quando lo si lascia.",
+        "shapes": "Cominciare da questa forma",
+        "shape": {
+          "fish": "Pesce",
+          "star": "Stella",
+          "splinter": "Scheggia",
+          "frame": "Cornice",
+          "round": "Forma tonda"
+        },
+        "look": "Disegnato nell’area",
+        "looks": {
+          "nails": "Chiodi",
+          "halves": "Triangoli",
+          "turns": "Pezzi di disco"
+        },
+        "corner": "Vertice numero",
+        "corner_hint": "Questo vertice si sposta con i due cursori qui sotto. L’elastico non deve toccare sé stesso, e un foro deve restare dentro l’elastico esterno: dove non fosse così, il vertice resta fermo.",
+        "column": "La sua colonna, da sinistra",
+        "row": "La sua riga, dal basso",
+        "again": "Sorteggiare una forma",
+        "caption": {
+          "nails": "Pieni: i chiodi all’interno. Anelli: i chiodi sull’elastico, anche quelli accanto ai quali passa soltanto. Cerchi con un numero: i suoi vertici, che contano anch’essi come chiodi sull’elastico.",
+          "halves": "Ogni triangolo ha chiodi solo ai vertici, nessuno all’interno e nessuno sui lati. Per quanto diversi sembrino, ciascuno è grande mezzo quadrato.",
+          "turns": "Un disco intero vale un quadrato intero, mezzo disco mezzo quadrato. Tutti i pezzi insieme danno l’area."
+        },
+        "circle": "Tratteggiato: il cerchio di raggio 4. Racchiude 50,3 quadrati, l’elastico attorno a tutti i chiodi che contiene solo 42.",
+        "status": {
+          "nails": "All’interno {{inside}}, sull’elastico {{band}}: {{inside}} + {{half}} − 1 = {{area}} quadrati.",
+          "hole": "All’interno {{inside}}, sui due elastici {{band}}: {{inside}} + {{half}} − 1 + 1 = {{area}} quadrati. Il foro restituisce l’uno.",
+          "halves": "Numero di piccoli triangoli: {{triangles}}. Ciascuno è mezzo quadrato, insieme fanno {{area}}.",
+          "turns": "Dischi interi: {{inside}}. Con i pezzi ai {{band}} chiodi sull’elastico fanno {{area}} dischi, tanti quanti i quadrati."
+        },
+        "tiles": {
+          "inside": "Chiodi all’interno",
+          "on_band": "Chiodi sull’elastico",
+          "counted": "Area, contata",
+          "measured": "Area, calcolata dai vertici"
+        }
+      },
+      "model": {
+        "intro": "L’elastico è qui un poligono i cui vertici stanno su chiodi e che non tocca mai sé stesso. Non serve altro, la forma è libera. Si misura in quadrati fra quattro chiodi.",
+        "rule": "La regola: conti i chiodi all’interno, aggiunga la metà dei chiodi sull’elastico e tolga 1.",
+        "fish": "Il pesce dell’inizio ha 23 chiodi all’interno e 14 sull’elastico. Fa 23 + 7 − 1 = 29 quadrati.",
+        "cut": "Il taglio mostra perché. Si uniscono i chiodi con linee rette che non si incrociano, finché non ce ne sta più nessuna. Restano triangoli con chiodi solo ai vertici.",
+        "half": "Ognuno di questi triangoli è grande esattamente mezzo quadrato. L’area è quindi la metà del numero di triangoli.",
+        "why": "Vale anche per la scheggia, lunga 10,6 distanze fra chiodi. Unendo un triangolo così a una sua copia girata di 180° si ottiene un parallelogramma. Con esso si può coprire tutta la griglia senza buchi, e ne tocca uno per chiodo. Ma per ogni chiodo c’è anche un quadrato: parallelogramma e quadrato hanno la stessa area, e il triangolo ne è la metà.",
+        "link_voronoi": "Un altro modo di dare a ogni punto il suo pezzo di terra si trova in",
+        "hole": "Con un foro la regola cambia. Il foro è un secondo elastico dentro il primo, e i chiodi su entrambi gli elastici contano come bordo.",
+        "holes": "Ogni foro aggiunge uno. Con un foro, quindi, i due uno si annullano.",
+        "frame": "La cornice ha 12 chiodi nell’area e 32 sui due elastici: 12 + 16 − 1 + 1 = 28. Per controllo: il quadrato grande misura 36, il foro 8.",
+        "pick": "Georg Pick descrisse la regola nel 1899. Le tavole con chiodi ed elastici, chiamate geopiani, furono portate nell’insegnamento da Caleb Gattegno negli anni 1950."
+      },
+      "computed": {
+        "count": "La pagina esamina tutti gli 81 chiodi: è sull’elastico? Se no, è all’interno? Per saperlo conta quante volte una linea dal chiodo verso destra incrocia l’elastico. Se il numero è dispari, il chiodo è all’interno.",
+        "shoelace": "Per controllo calcola l’area una seconda volta senza contare un solo chiodo, soltanto dalla colonna e dalla riga dei vertici. Questa formula vale anche per vertici che non stanno su chiodi. Se c’è un foro, se ne toglie l’area.",
+        "both": "Le due vie portano sempre allo stesso numero. Lo mostrano gli ultimi due valori accanto alla tavola, qualunque cosa Lei faccia con l’elastico.",
+        "lines": "Per i triangoli la pagina prende prima le linee più corte. In un altro ordine il taglio avrebbe un altro aspetto, ma i triangoli sarebbero altrettanti.",
+        "band": "L’elastico è qui una linea che passa per il centro dei chiodi. Uno vero è spesso e corre all’esterno di chiodi spessi, quindi racchiude un po’ di più. E la regola vuole vertici su chiodi: per un cerchio contare dà solo una stima. Nel cerchio di raggio 4 attorno a un chiodo ci sono 49 chiodi, compresi quelli sul bordo; la sua area è 50,3.",
+        "solid": "Per i solidi nello spazio una regola così non esiste. John Reeve lo mostrò nel 1957 con solidi a quattro facce che hanno punti della griglia solo ai loro quattro vertici e diventano comunque grandi quanto si vuole.",
+        "link_needle": "Come contando ci si avvicina perfino al numero π si vede in"
+      },
+      "sweet": {
+        "turn": "Quanto vale un chiodo? Immagini di starci sopra e di fare un giro su sé stesso. All’interno vede area tutt’intorno: è un giro intero. Su un lato dritto dell’elastico è mezzo giro, a un vertice è l’angolo di quel vertice.",
+        "sum": "Sommando tutti gli angoli e dividendo per 360° si ottiene l’area.",
+        "triangle": "Il motivo sono i piccoli triangoli: i tre angoli di un triangolo fanno 180°, mezzo giro, e il triangolo è grande mezzo quadrato. Mezzo giro e mezzo quadrato vanno insieme in ogni triangolo, e quindi in tutta l’area.",
+        "band": "Ora è chiaro anche da dove viene l’1. Se ogni chiodo sull’elastico valesse mezzo giro, ne uscirebbe la metà del loro numero. Ma l’elastico deve fare un giro completo, e per questo ai suoi vertici manca in tutto esattamente un giro intero.",
+        "hole": "Attorno a un foro è il contrario: i suoi vertici vedono più area di mezzo giro, in tutto esattamente un giro intero di troppo. Per questo ogni foro aggiunge uno.",
+        "caption": "Il pesce con i pezzi di disco: 23 dischi interi, e ai 14 chiodi sull’elastico sei in tutto."
+      },
+      "symbols": {
+        "A": "area, in quadrati fra quattro chiodi",
+        "i": "numero di chiodi all’interno",
+        "b": "numero di chiodi sull’elastico; con un foro, su entrambi gli elastici",
+        "T": "numero di piccoli triangoli",
+        "h": "numero di fori",
+        "xk": "colonna e riga del vertice numero k; dopo l’ultimo torna il primo",
+        "p": "un chiodo all’interno o sull’elastico",
+        "alpha": "angolo sotto cui il chiodo p vede l’area"
+      }
+    },
+    "checks": {
+      "cases": {
+        "pegboard": {
+          "fish": {
+            "title": "Il pesce: 29 quadrati",
+            "setting": "Pesce, con i chiodi disegnati.",
+            "reads": "L’area: 23 chiodi all’interno, 14 sull’elastico.",
+            "why": "Verifica la regola con l’area calcolata dai vertici, che non conta chiodi."
+          },
+          "splinter": {
+            "title": "La scheggia: mezzo quadrato",
+            "setting": "Scheggia, con i triangoli disegnati.",
+            "reads": "L’area di un triangolo con chiodi solo ai vertici.",
+            "why": "Verifica che un triangolo così è mezzo quadrato anche quando è lungo e sottile."
+          },
+          "star": {
+            "title": "La stella: 32 triangoli",
+            "setting": "Stella, con i triangoli disegnati.",
+            "reads": "Il numero di piccoli triangoli per un’area di 16 quadrati: il quadrato al centro ne ha 4, ognuna delle quattro punte 3.",
+            "why": "Verifica il taglio: nessun triangolo manca e nessuno c’è due volte."
+          },
+          "frame": {
+            "title": "La cornice: 28 quadrati nonostante il foro",
+            "setting": "Cornice, con i chiodi disegnati.",
+            "reads": "L’area fra i due elastici: 12 chiodi all’interno, 32 sugli elastici, un foro.",
+            "why": "Verifica la regola con il foro con l’area calcolata dai vertici di entrambi gli elastici."
+          },
+          "round": {
+            "title": "La forma tonda: 42 dischi",
+            "setting": "Forma tonda, con i pezzi di disco disegnati.",
+            "reads": "Tutti i pezzi insieme: 37 dischi interi e gli angoli a dodici vertici.",
+            "why": "Verifica gli angoli disegnati: insieme devono dare l’area.",
+            "step": "Gli angoli di un poligono con n vertici fanno insieme (n − 2) · 180°. Sono (n − 2)/2 giri, cinque con dodici vertici. 37 + 5 = 42."
+          },
+          "hole": {
+            "title": "La cornice in pezzi di disco: 28 dischi",
+            "setting": "Cornice, con i pezzi di disco disegnati.",
+            "reads": "Tutti i pezzi insieme: 12 dischi interi, 24 chiodi sull’elastico esterno e 8 al foro.",
+            "why": "Verifica che il foro aggiunge proprio quanto manca all’elastico esterno.",
+            "step": "Sull’elastico esterno gli angoli fanno 24/2 − 1 = 11 giri. Al foro conta l’altro lato dell’elastico: invece di 8/2 − 1 sono 8 − (8/2 − 1) = 8/2 + 1 = 5. In tutto 12 + 11 + 5 = 28."
+          }
+        }
+      },
+      "symbols": {
+        "pegboard_A": "area, in quadrati fra quattro chiodi",
+        "pegboard_i": "numero di chiodi all’interno",
+        "pegboard_b": "numero di chiodi sull’elastico; con un foro, su entrambi gli elastici",
+        "pegboard_h": "numero di fori",
+        "pegboard_T": "numero di piccoli triangoli",
+        "pegboard_n": "numero di vertici; ce n’è uno a ogni chiodo sull’elastico",
+        "pegboard_b1": "numero di chiodi sull’elastico esterno",
+        "pegboard_b2": "numero di chiodi sul bordo del foro"
+      }
+    }
+  }
+}

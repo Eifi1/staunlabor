@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "gunshot": {
+      "at": {
+        "shot": "Un coup de fusil vu d’en haut. L’arme est à gauche ; à droite, à côté de la trajectoire, se trouve un micro. Une balle de fusil vole le plus souvent plus vite que le son. Il y a donc deux bruits : la détonation de l’arme à la bouche du canon et le claquement de la balle, un petit bang supersonique qu’elle traîne tout au long de sa trajectoire.",
+        "page": "Le cercle est la détonation de l’arme, le coin derrière la balle son propre claquement. Observez lequel des deux atteint le micro en premier, puis les lignes tiretées : elles montrent d’où chaque bruit est venu."
+      },
+      "view_scene": "Un coup de feu vu d’en haut : à gauche la détonation s’étend en cercle, la balle traîne un coin derrière elle, le micro est à droite",
+      "view_chart": "Diagramme : les attentes de l’éclair à la détonation et du premier bruit au second, selon la distance de l’arme",
+      "view_lead": "Trois barres : le temps que mettent le son et la balle pour 100 m, et l’avance de la balle",
+      "scene": {
+        "mic": "micro",
+        "gun": "arme",
+        "crack": "claquement de la balle",
+        "blast": "détonation de l’arme"
+      },
+      "chart": {
+        "flash": "De l’éclair à la détonation de l’arme, en s",
+        "assumed": "Entre les deux bruits, à {{v}} m/s constants",
+        "bullet": "Entre les deux bruits, avec cette balle",
+        "axis": "Distance le long de la trajectoire, en m"
+      },
+      "lead": {
+        "sound": "Son : {{ms}} ms pour 100 m",
+        "bullet": "Balle à 800 m/s : {{ms}} ms",
+        "lead": "Avance : {{ms}} ms"
+      },
+      "play": {
+        "title": "Deux bruits, un seul coup",
+        "hint": "Lancez l’horloge. Éloignez ensuite le micro et comparez le temps entre les deux bruits.",
+        "caption": "Vu d’en haut, distances et ondes à l’échelle. Les lignes tiretées ramènent à l’endroit d’où chaque bruit est parti.",
+        "chart_caption": "Qui voit l’éclair n’a besoin que de la vitesse du son. Qui n’entend que les deux bruits a aussi besoin de la vitesse de la balle. Les points sont votre micro.",
+        "along_m": "Distance le long de la trajectoire",
+        "along_m_hint": "De l’arme au micro, mesurée dans la direction du tir.",
+        "beside_m": "Écart à côté de la trajectoire",
+        "beside_m_hint": "À 0 m, la balle passe tout près du micro.",
+        "muzzle_m_s": "Vitesse à la bouche du canon",
+        "muzzle_m_s_hint": "À 20 °C, au-dessous de 343 m/s, la balle est plus lente que le son.",
+        "temperature_c": "Température de l’air",
+        "temperature_c_hint": "Dans un air plus chaud, le son est plus rapide.",
+        "air": "Air",
+        "air_brakes": "freine la balle",
+        "air_even": "ne freine pas",
+        "status": {
+          "ready": "Le coup n’est pas encore parti.",
+          "flying": "Après {{s}} s, la balle a parcouru {{m}} m. Au micro, on n’entend encore rien.",
+          "cracked": "Après {{s}} s, le claquement de la balle était là. La détonation de l’arme est encore en route.",
+          "done": "La balle a claqué d’abord, l’arme {{gap}} ms plus tard. Elle se trouve à {{m}} m.",
+          "done_far": "La balle a claqué d’abord, l’arme {{gap}} ms plus tard. Elle se trouve à {{m}} m. Ici, la balle était déjà plus lente que le son : l’avance ne grandit presque plus.",
+          "done_slow": "Après {{s}} s, l’arme a retenti, rien d’autre. Cette balle est plus lente que le son et ne claque pas.",
+          "done_aside": "Après {{s}} s, l’arme a retenti, rien d’autre. Le micro est trop sur le côté : le claquement de la balle ne passe pas par lui."
+        },
+        "tiles": {
+          "gap": "Temps entre les deux bruits",
+          "estimate": "Distance déduite, en supposant 800 m/s",
+          "shortcut": "Mal calculé : temps fois vitesse du son",
+          "crack": "Claquement de la balle après",
+          "sent": "Il est né à cette distance de l’arme",
+          "apart": "Angle entre les directions des bruits",
+          "cone": "Demi-angle du coin à la bouche du canon",
+          "passing": "Vitesse au niveau du micro",
+          "reach": "Plus rapide que le son jusqu’à",
+          "none": "pas de claquement de la balle",
+          "slower": "plus lente que le son",
+          "all_the_way": "toute la trajectoire"
+        }
+      },
+      "model": {
+        "intro": "Pour un micro tout près de la trajectoire, c’est une course : la détonation et la balle partent ensemble, la balle est plus rapide et son propre claquement arrive avec elle. À chaque mètre, son avance grandit d’autant, tant qu’elle garde sa vitesse.",
+        "gap": "Le temps entre les bruits est le temps de parcours du son moins le temps de vol de la balle. Inversement, le temps mesuré donne la distance.",
+        "speed": "Avec 800 m/s en moyenne et un air à 20 °C, chaque seconde entre les bruits correspond à 601 m. Mais il faut connaître la vitesse : sur un enregistrement de 2024, un expert en audio a mesuré 217 ms. En supposant 800 m/s, cela donnait 135 m ; avec 600 m/s, c’eût été 182 m, avec 900 m/s, 124 m.",
+        "cone_intro": "Si le micro est à côté de la trajectoire, le claquement doit encore aller jusqu’à lui. Il ne part pas de tous les côtés, mais en biais vers l’avant :",
+        "cone": "Le claquement quitte la balle sous cet angle avec la trajectoire ; le coin que l’on voit lui est perpendiculaire. À 840 m/s, c’est 66°, et le demi-angle du coin 24°.",
+        "aside": "C’est pourquoi, à côté et derrière l’arme, on n’entend qu’elle. À 840 m/s et 20 °C, le claquement n’atteint que les endroits situés, vus de l’arme, à moins de 66° de la direction du tir.",
+        "link_boom": "Le même bang, bien plus grand et venu d’en haut :"
+      },
+      "computed": {
+        "sound_intro": "La vitesse du son dépend de la température :",
+        "sound": "À 20 °C, c’est 343 m/s.",
+        "brake_intro": "L’air freine la balle. Tant qu’elle est nettement plus rapide que le son, la traînée croît à peu près comme la puissance 3/2 de la vitesse. La racine de la vitesse diminue alors régulièrement :",
+        "brake": "On obtient ainsi la vitesse et le temps de vol en chaque point. Le seul nombre κ vient d’une seule balle, qui part à 841 m/s et a encore 749,5 m/s après 135 m. D’autres balles sont freinées autrement.",
+        "first_intro": "De chaque point de la trajectoire part un morceau de claquement. On entend d’abord celui qui atteint le micro le plus tôt :",
+        "first": "Temps de vol jusqu’au point x et son de là jusqu’au micro, le tout aussi court que possible. L’ordinateur trouve le point par divisions successives en deux ; là, on a cos θ = c/v.",
+        "limit": "Avec 840 m/s à la bouche du canon, la balle du modèle est aussi lente que le son après 870 m. Tout près de la trajectoire, le temps entre les bruits atteint alors 914 ms et ne change plus ensuite. Plus loin, il ne dit donc plus la distance. La loi de freinage n’est établie que jusqu’à 1,2 fois la vitesse du son ; le dernier tronçon est donc incertain. Ensuite, la page dessine la balle à la vitesse du son. Elle dessine aussi sans freinage une balle qui part déjà moins vite que le son ; pour ce qu’on entend, cela ne change rien.",
+        "left_out": "Non calculés : les échos du sol et des murs, le vent, les couches d’air plus chaudes et plus froides, la chute de la balle et l’intensité des bruits. Loin de la trajectoire, le claquement peut se perdre dans le bruit ambiant."
+      },
+      "sweet": {
+        "trick": "Lors d’un orage, on compte de l’éclair au tonnerre ; la lumière est là presque aussitôt, et le son met environ 3 s pour 1 km. Ici, le premier messager n’est pas la lumière mais la balle, et elle met elle-même du temps. Multiplier simplement le temps entre les bruits par la vitesse du son donne une distance bien trop courte : 188 m au lieu de 400 m dans l’exemple ci-dessus. Il faut demander quelle avance la balle gagne à chaque mètre.",
+        "caption": "Ce que coûtent 100 m, à 20 °C : l’avance est le temps entre les bruits, tout près de la trajectoire.",
+        "unknown": "Même ainsi, ce n’est pas exact. Dans l’exemple ci-dessus, 800 m/s supposés mènent à 330 m au lieu de 400 m : la balle a ralenti en route, et le micro est à 20 m de la trajectoire. Qui voit l’éclair de bouche est mieux loti : de l’éclair à la détonation, seul le son compte.",
+        "direction": "Le premier bruit trompe aussi sur la direction. Il ne vient pas de l’arme, mais du point de la trajectoire où il est né. Dans l’exemple, ce point est à 386 m devant l’arme, presque à côté du micro, et les deux directions sont écartées de 52°. Seul le second bruit indique l’arme.",
+        "link_thunder": "Comment le tonnerre révèle la distance d’un éclair :"
+      },
+      "symbols": {
+        "dt": "temps entre les deux bruits",
+        "L": "distance de l’arme le long de la trajectoire",
+        "c": "vitesse du son",
+        "v": "vitesse de la balle, moyenne sur la trajectoire",
+        "mu": "demi-angle du coin derrière la balle",
+        "v0": "vitesse à la bouche du canon",
+        "kappa": "force du freinage par l’air, ici 0,0120",
+        "b": "écart du micro à la trajectoire",
+        "theta": "angle entre la trajectoire et le chemin du claquement",
+        "temperature": "température de l’air",
+        "vx": "vitesse de la balle après le trajet x",
+        "x": "trajet depuis la bouche du canon",
+        "tx": "temps de vol jusque-là",
+        "tK": "arrivée du claquement au micro",
+        "rho": "trajet du point x au micro"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "gunshot_dt": "temps entre les deux bruits",
+        "gunshot_L": "distance de l’arme le long de la trajectoire",
+        "gunshot_c": "vitesse du son",
+        "gunshot_v": "vitesse de la balle, moyenne sur la trajectoire",
+        "gunshot_mu": "demi-angle du coin derrière la balle",
+        "gunshot_v0": "vitesse à la bouche du canon",
+        "gunshot_kappa": "force du freinage par l’air, ici 0,0120",
+        "gunshot_b": "écart du micro à la trajectoire",
+        "gunshot_xK": "point de la trajectoire où le claquement est né",
+        "gunshot_t": "temps de vol jusqu’au micro",
+        "gunshot_vL": "vitesse au niveau du micro",
+        "gunshot_s": "trajet où la balle est plus rapide que le son"
+      },
+      "cases": {
+        "gunshot": {
+          "cone": {
+            "title": "Demi-angle du coin : 23,2°",
+            "setting": "6,3 m en avant, 3,7 m à côté de la trajectoire, 831,5 m/s, −5,4 °C, sans freinage.",
+            "reads": "Le demi-angle du coin à la bouche du canon.",
+            "why": "Vérifie comment le coin découle des deux vitesses. La source donne 831,5 et 328 m/s."
+          },
+          "recorded": {
+            "title": "Mesuré : 4,39 ms entre les bruits",
+            "setting": "6,3 m en avant, 3,7 m à côté de la trajectoire, 831,5 m/s, −5,4 °C, sans freinage.",
+            "reads": "Le temps entre les bruits.",
+            "why": "Vérifie les deux arrivées sur un coup enregistré. Les distances ne sont données qu’à 10 cm près ; 2 % d’écart sont donc admis."
+          },
+          "sent": {
+            "title": "Où le claquement est né : 4,75 m",
+            "setting": "6,3 m en avant, 3,7 m à côté de la trajectoire, 831,5 m/s, −5,4 °C, sans freinage.",
+            "reads": "À quelle distance de l’arme le claquement est né.",
+            "why": "Vérifie de quel point de la trajectoire vient le premier bruit. Ici aussi, les distances sont arrondies à 10 cm ; 1 % est admis."
+          },
+          "estimate": {
+            "title": "Distance déduite de 217 ms : 135 m",
+            "setting": "182 m en avant, tout près de la trajectoire, 600 m/s sans freinage, 31,7 °C.",
+            "reads": "La distance en supposant 800 m/s.",
+            "why": "Vérifie d’un coup les deux nombres de la source : si la balle n’allait qu’à 600 m/s et que l’arme était à 182 m, 800 m/s donneraient la même estimation de 135 m."
+          },
+          "brake": {
+            "title": "135 m à 795 m/s en moyenne : 169,8 ms",
+            "setting": "135 m en avant, tout près de la trajectoire, 841 m/s, avec freinage.",
+            "reads": "Quand arrive le claquement de la balle.",
+            "why": "Vérifie le temps de vol de la balle freinée. La force du freinage est tirée des deux mêmes vitesses ; le cas ne vérifie donc pas la loi elle-même."
+          },
+          "longest": {
+            "title": "Temps le plus long entre les bruits : 914 ms",
+            "setting": "1000 m en avant, tout près de la trajectoire, 840 m/s, 20 °C, avec freinage.",
+            "reads": "Le temps entre les bruits.",
+            "why": "Vérifie que l’avance cesse de croître dès que la balle est aussi lente que le son. Nous n’en avons pas trouvé de mesure.",
+            "step": "Les racines des trois vitesses donnent 870 m jusqu’à ce que la balle soit freinée à 343 m/s. Le son met 2534 ms, la balle 1620 ms."
+          }
+        }
+      }
+    }
+  }
+}

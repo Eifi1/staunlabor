@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "glassfibre": {
+      "at": {
+        "cable": "Zwischen zwei Kontinenten liegt ein Kabel auf dem Meeresgrund. Darin stecken Fasern aus Glas. Durch eine davon läuft ein kurzer Lichtblitz, ein Puls. Viele solche Pulse hintereinander sind eine Nachricht.",
+        "page": "Das Glas nimmt dem Puls auf jedem Kilometer etwas Licht. Verstärker im Kabel können ihn auffrischen. Schicken Sie einen Puls los und sehen Sie, wie weit er kommt. Finden Sie dann heraus, wie wenige Verstärker für den Ozean reichen."
+      },
+      "view_scene": "Das Meer zwischen zwei Ufern, auf dem Grund ein Kabel mit Verstärkern; ein Lichtpuls läuft darin von links nach rechts",
+      "view_level": "Diagramm: die Photonen des Pulses entlang des Wegs, auf jedem Stück weniger und an jedem Verstärker wieder so viele wie am Anfang; dazu das Eigenlicht der Verstärker",
+      "view_loss": "Diagramm: der Verlust je Kilometer über der Wellenlänge des Lichts; er sinkt bis nahe 1570 nm und steigt danach wieder",
+      "scene": {
+        "time": "unterwegs seit {{ms}} ms",
+        "photons": "Photonen im Puls: {{n}}",
+        "noise": "Eigenlicht der Verstärker: {{n}}"
+      },
+      "level": {
+        "pulse": "Photonen im Puls",
+        "noise": "Eigenlicht der Verstärker, in Photonen",
+        "axis": "Weg in km"
+      },
+      "loss": {
+        "up": "Verlust in dB/km",
+        "least": "gestrichelt: am klarsten bei {{nm}} nm",
+        "axis": "Wellenlänge in nm"
+      },
+      "play": {
+        "title": "Einen Puls durchs Kabel schicken",
+        "hint": "Lassen Sie den Puls zuerst ohne Verstärker laufen. Geben Sie dann welche dazu, bis er drüben ankommt.",
+        "amplifiers": "Verstärker im Kabel",
+        "amplifiers_hint": "Sie stehen in gleichen Abständen. Jeder macht im Modell genau wett, was das Stück vor ihm genommen hat, bei jeder Farbe. Echte mit Erbium können das nur nahe 1550 nm.",
+        "length": "Länge des Kabels",
+        "length_hint": "Marke bei 6600 km: etwa so lang ist das Kabel MAREA zwischen Spanien und den USA.",
+        "wave": "Wellenlänge des Lichts",
+        "wave_hint": "Marken bei 650 nm (rotes Licht) sowie 1310 und 1550 nm (unsichtbares Infrarot, in Glasfasern üblich).",
+        "caption": "Der Punkt ist der Puls: je grösser, desto mehr Photonen. Die Striche am Kabel sind die Verstärker, farbig die schon passierten. Der gestrichelte Kreis zeigt, wo der Puls verloren geht. Die Zeitlupe ist so gewählt, dass jeder Lauf sechs Sekunden dauert; die echte Zeit steht in ms im Bild.",
+        "level_caption": "Jede Linie nach oben ist das Hundertfache der vorigen. Blass ist der ganze Weg des Pulses, kräftig der zurückgelegte. Wo die gestrichelte Linie die Höhe der Spitzen erreicht, geht der Puls im Eigenlicht der Verstärker unter.",
+        "loss_caption": "Der Punkt ist Ihr Licht. Links streut das Glas stark, rechts verschluckt es das Licht. Eine Linie höher heisst: zehnmal so viele Dezibel je Kilometer.",
+        "tiles": {
+          "loss": "Verlust der Faser",
+          "kilometre": "Übrig nach einem Kilometer",
+          "hundredth": "Ein Hundertstel übrig nach",
+          "photon": "Letztes Photon ohne Verstärker nach",
+          "span": "Ein Stück ohne Verstärker",
+          "delay": "Laufzeit bis ans andere Ufer"
+        },
+        "status": {
+          "ready": "Ein Puls mit {{photons}} Photonen steht bereit. Bis ans andere Ufer sind es {{km}} km.",
+          "way": "Nach {{km}} km hat der Puls noch {{photons}} Photonen. Verstärker bisher: {{passed}}.",
+          "dark_shore": "Nach {{km}} km ist im Mittel noch ein einziges Photon übrig. Das andere Ufer liegt bei {{span}} km.",
+          "dark_amplifier": "Nach {{km}} km ist im Mittel noch ein einziges Photon übrig. Der erste Verstärker steht erst bei {{span}} km.",
+          "drowned": "Nach {{km}} km, beim Verstärker Nummer {{passed}}, ist das Eigenlicht der Verstärker so stark wie der Puls. Er geht darin unter.",
+          "alone": "Angekommen nach {{ms}} ms, ganz ohne Verstärker: Von {{sent}} Photonen sind {{photons}} übrig.",
+          "arrives": "Angekommen nach {{ms}} ms. Der Puls ist {{times}}-mal so stark wie das Eigenlicht der Verstärker."
+        }
+      },
+      "model": {
+        "guided": "Die Faser besteht aus einem dünnen Kern und einem Mantel aus etwas anderem Glas. Trifft das Licht flach auf die Grenze, wird es ganz zurückgeworfen. So folgt es jeder sanften Biegung. Dasselbe geschieht in einem Wasserstrahl:",
+        "share": "Jeder Kilometer nimmt nicht gleich viel Licht, sondern den gleichen Anteil. Bei 1550 nm bleiben im Modell nach einem Kilometer 95.5 %, nach 100 km ein Hundertstel, nach 200 km ein Hundertstel davon, also ein Zehntausendstel:",
+        "falls": "So fällt die Leistung mit dem Weg. Der Verlust α steht in Dezibel je Kilometer: 10 dB lassen ein Zehntel übrig, 20 dB ein Hundertstel.",
+        "why": "Warum verliert reines Glas überhaupt Licht? Es ist nicht überall genau gleich dicht. An diesen winzigen Schwankungen streut das Licht zur Seite, kurze Wellen viel stärker als lange. Bei sehr langen Wellen verschluckt das Glas selbst das Licht. Dazwischen liegt ein Fenster:",
+        "window": "Der erste Teil ist die Streuung, der zweite kommt von Fehlern der Faser, der dritte ist das Verschlucken. Am klarsten ist das Modell bei 1573 nm. Dort liegt es nahe bei den 1550 nm, die in langen Kabeln üblich sind.",
+        "link_sky": "Rotes Licht von 650 nm streut 32-mal so stark wie Licht von 1550 nm. Im Modell ist es schon nach 3.7 km auf ein Hundertstel gefallen. Dieselbe Streuung färbt den Himmel:",
+        "history": "So klar war Glas nicht immer. In den ersten Fasern war nach 20 Metern noch ein Hundertstel des Lichts da. Charles Kao und George Hockham setzten sich das Ziel, dass ein Hundertstel einen ganzen Kilometer weit kommt. 1966 zeigte Kao, dass vor allem das Glas reiner werden musste. Dafür erhielt er 2009 einen Nobelpreis."
+      },
+      "computed": {
+        "pulse": "Licht kommt in einzelnen Portionen, den Photonen. Angenommen ist ein Puls von einem Tausendstel Watt, der eine Zehntelmilliardstelsekunde dauert. So viele Photonen hat er:",
+        "photons": "Bei 1550 nm sind das rund 780 000. Ohne Verstärker ist davon nach 295 km im Mittel noch eines da. Ein doppelt so heller Puls käme nur 15 km weiter.",
+        "amplifier": "Im Verstärker steckt ein Stück Faser mit Erbium. Ein Laser regt die Erbiumatome an, und jedes vorbeikommende Photon kann ihnen ein gleiches entlocken. Manche Atome leuchten aber auch von selbst. Dieses Eigenlicht läuft mit dem Puls weiter und wird mitverstärkt:",
+        "noise": "G ist, wievielmal ein Verstärker das Licht vermehrt. R ist das Eigenlicht hinter dem letzten, in Photonen je Puls. Gerechnet ist mit dem kleinsten Eigenlicht, das ein Verstärker haben kann; echte haben oft zwei- bis dreimal so viel.",
+        "delay": "In Glas ist ein Puls 1.468-mal langsamer als im leeren Raum. Über 6600 km braucht er 32 ms, hin und zurück 65 ms. Im leeren Raum wären es für einen Weg 22 ms.",
+        "assumed": "A und B sind so gewählt, dass die Kurve bei 1310 und 1550 nm die höchsten Verluste trifft, die ein Hersteller für seine gewöhnliche Faser zulässt: 0.35 und 0.20 dB/km. Fasern für die Tiefsee sind klarer, die beste gemessene aus massivem Glas kam auf 0.14 dB/km.",
+        "left_out": "Nicht gerechnet sind Stecker und Verbindungsstellen, das Wasser im Glas älterer Fasern, das nahe 1383 nm Licht schluckt, und dass Pulse unterwegs breiter werden. Auch verändert starkes Licht das Glas, durch das es läuft. Deshalb kann man die Pulse nicht beliebig hell machen. Und ein Empfänger braucht mehr als einen Gleichstand mit dem Eigenlicht, um eine Nachricht sicher zu lesen."
+      },
+      "sweet": {
+        "answer": "Wie weit kommt Licht also in einer Glasfaser? In diesem Modell ohne Hilfe rund 300 km, dann ist im Mittel noch ein Photon übrig. In Wirklichkeit gab es 2014 Seekabel von bis zu 380 km Länge ohne Verstärker, die Strom brauchen. Auch ihnen half aber alle 100 km ein Verstärker, der ohne Strom auskommt. Ein Ozean ist viel breiter.",
+        "trick": "Der Trick ist, das Licht früh aufzufrischen. Mit 29 Verstärkern kommt der Puls im Modell gerade noch über 6600 km. Jeder muss das Licht dann rund 25 000-mal vermehren und leuchtet selbst entsprechend stark mit. Mit 58 genügt das 170-Fache. Doppelt so viele Verstärker, und der Puls ragt 73-mal deutlicher heraus.",
+        "real": "Im echten Kabel MAREA steht alle 56 km ein Verstärker. Das wären auf 6600 km 117 Stück, und der Puls wäre im Modell 552-mal so stark wie das Eigenlicht. Den Strom bekommen Verstärker am Meeresgrund durch das Kabel selbst, von den Ufern her.",
+        "link_decibel": "Was ein Dezibel ist, lässt sich auch hören:"
+      },
+      "symbols": {
+        "PL": "Leistung nach dem Weg L",
+        "P0": "Leistung des Pulses am Anfang, 0.001",
+        "alpha": "Verlust der Faser",
+        "L": "Länge des Wegs",
+        "lambda": "Wellenlänge des Lichts",
+        "A": "Stärke der Streuung, 0.97",
+        "B": "Verlust durch Fehler der Faser, 0.02",
+        "C": "Stärke der Absorption im Glas, 6.65 Billionen",
+        "D": "wie rasch die Absorption mit der Wellenlänge steigt, 52.67",
+        "N0": "Photonen im Puls am Anfang",
+        "G": "wievielmal ein Verstärker das Licht vermehrt",
+        "ell": "Weg von einem Verstärker zum nächsten",
+        "m": "Zahl der Verstärker",
+        "t": "Laufzeit",
+        "n": "wievielmal langsamer ein Puls im Glas ist als im leeren Raum, 1.4679",
+        "ckm": "Lichtgeschwindigkeit im leeren Raum, 299 792",
+        "tau": "Dauer des Pulses, ein Zehntelmilliardstel",
+        "h": "Plancksche Konstante, 6.626·10⁻³⁴",
+        "c": "Lichtgeschwindigkeit im leeren Raum, 2.998·10⁸",
+        "R": "Eigenlicht der Verstärker, in Photonen je Puls"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "glassfibre_alpha": "Verlust der Faser",
+        "glassfibre_L": "Länge des Wegs",
+        "glassfibre_lambda": "Wellenlänge des Lichts",
+        "glassfibre_A": "Stärke der Streuung, 0.97",
+        "glassfibre_B": "Verlust durch Fehler der Faser, 0.02",
+        "glassfibre_C": "Stärke der Absorption im Glas, 6.65 Billionen",
+        "glassfibre_D": "wie rasch die Absorption mit der Wellenlänge steigt, 52.67",
+        "glassfibre_N0": "Photonen im Puls am Anfang",
+        "glassfibre_G": "wievielmal ein Verstärker das Licht vermehrt",
+        "glassfibre_ell": "Weg von einem Verstärker zum nächsten",
+        "glassfibre_m": "Zahl der Verstärker",
+        "glassfibre_t": "Laufzeit",
+        "glassfibre_n": "wievielmal langsamer ein Puls im Glas ist als im leeren Raum, 1.4679",
+        "glassfibre_ckm": "Lichtgeschwindigkeit im leeren Raum, 299 792",
+        "glassfibre_q": "Anteil des Lichts, der übrig ist",
+        "glassfibre_L1": "Weg, nach dem im Mittel ein Photon übrig ist",
+        "glassfibre_S": "wievielmal der Puls so stark ist wie das Eigenlicht"
+      },
+      "cases": {
+        "glassfibre": {
+          "kilometre": {
+            "title": "Übrig nach einem Kilometer: 95 %",
+            "setting": "1550 nm, 6600 km, keine Verstärker.",
+            "reads": "Der Anteil, der nach einem Kilometer übrig ist.",
+            "why": "Prüft den Verlust bei 1550 nm. Die Schwedische Akademie der Wissenschaften nennt 95 Prozent."
+          },
+          "window": {
+            "title": "Am klarsten nahe 1560 nm",
+            "setting": "1560 nm, 6600 km, keine Verstärker.",
+            "reads": "Die gestrichelte Linie im Diagramm des Verlusts.",
+            "why": "Prüft, wo die Absorption so rasch zunimmt, wie die Streuung abnimmt. Gemessen ist der Wert an einer anderen, klareren Faser. Deshalb ist 1 % Abweichung erlaubt."
+          },
+          "infrared": {
+            "title": "Verlust bei 1625 nm: höchstens 0.23 dB/km",
+            "setting": "1625 nm, 6600 km, keine Verstärker.",
+            "reads": "Der Verlust der Faser.",
+            "why": "Prüft den Anstieg jenseits des Fensters, auf den A und B nicht abgestimmt sind. Das Datenblatt nennt den höchsten erlaubten Verlust; das Modell darf bis 7 % darunter liegen."
+          },
+          "delay": {
+            "title": "Von Sydney nach New York: 80 ms",
+            "setting": "1550 nm, 16 000 km, keine Verstärker.",
+            "reads": "Die Laufzeit bis ans andere Ufer.",
+            "why": "Prüft das Tempo des Pulses. Die Faustregel von 200 000 km in der Sekunde ist gerundet, deshalb sind 3 % Abweichung erlaubt."
+          },
+          "photon": {
+            "title": "Das letzte Photon: nach 295 km",
+            "setting": "1550 nm, 6600 km, keine Verstärker.",
+            "reads": "Wie weit der Puls kommt.",
+            "why": "Prüft die Kette von der Zahl der Photonen über den Verlust zum Weg. Sie hängt am angenommenen Puls.",
+            "step": "Der Puls trägt 10⁻¹³ J, ein Photon 1.28·10⁻¹⁹ J: Das sind 780 000 Photonen. Auf eines herunter sind es 58.9 dB. Bei 0.1997 dB/km ergibt das 295 km."
+          },
+          "clear": {
+            "title": "65 Verstärker: 122-mal so stark wie das Eigenlicht",
+            "setting": "1550 nm, 6600 km, 65 Verstärker, bis ans andere Ufer.",
+            "reads": "Der Satz neben der Zeichnung: wievielmal so stark der Puls ist.",
+            "why": "Prüft, wie sich das Eigenlicht der Kette summiert. Echte Verstärker leuchten stärker mit.",
+            "step": "65 Verstärker teilen 6600 km in 66 Stücke von 100 km. Jedes nimmt 19.97 dB, also vermehrt jeder das Licht 99.25-mal und fügt 98.25 Photonen hinzu. 65-mal das sind 6386. Der Puls hat 780 000 Photonen, das ist 122-mal so viel."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "eyejump": {
+      "at": {
+        "look": "Pillantson gyorsan egy órára, amelynek másodpercmutatója lépésekben halad. Néha eleinte állni látszik: az első másodperc hosszabbnak tűnik a következőknél, pedig az óra jól jár.",
+        "model": "Az alábbi modellben egy szem lassítva ugrik az órára. Állítsa be, meddig tart valójában az első lépés, amíg ugyanolyan hosszúnak nem tűnik, mint a következő.",
+        "private": "Ez az oldal nem látja a szemét. Semmit nem mér Önön, semmit nem tárol és semmit nem küld el."
+      },
+      "view_clock": "Balra egy kereszt, jobbra egy óra másodpercmutatóval",
+      "view_look": "A tekintet a keresztről az órára ugrik; alatta időtengelyen a mutató lépései, ahogy vannak és ahogy tűnnek",
+      "view_rival": "Mennyivel tűnik hosszabbnak az első lépés a lépés hosszának függvényében: négy mért pont és két magyarázat vonalként",
+      "line": {
+        "real": "az órán",
+        "felt": "ahogy tűnik (modell)",
+        "axis": "ms, mióta a mutató továbblépett"
+      },
+      "rival": {
+        "excess": "hosszabbnak tűnik, ms",
+        "length": "a lépés hossza, ms",
+        "filled": "kitöltve: mindig ugyanannyi",
+        "faster": "gyorsabb óra: egyre több",
+        "caption": "Pontok: mérve, 20 ember átlaga 20°-os ugrások után. Folytonos: a modell 50 ms-mal az ugrás előtt. Szaggatott: egy 12 %-kal gyorsabb belső óra."
+      },
+      "clock": {
+        "title": "Pillantson az órára",
+        "hint": "Ennek az órának minden lépése pontosan egyforma hosszú, egy másodperc. Áll, amíg el nem indítja.",
+        "start": "Óra indítása",
+        "stop": "Óra megállítása",
+        "caption": "A mutató másodpercenként egyet lép. Öt másodpercenként eltűnik a kereszt, 200 ms-mal egy lépés előtt.",
+        "wait": "Indítsa el az órát, és nézze a keresztet.",
+        "jump": "Amint eltűnik, pillantson gyorsan a mutatóra.",
+        "notice": "Tovább állt a mutató az első alkalommal, mint utána? Próbálja meg többször.",
+        "blind": "Telefonon a szem útja rövid. Ott inkább egy készülék melletti tárgyról pillantson az órára. Ha semmit sem vesz észre, az nem hiba: a modellben ez itt mintegy 50 ms, és az egy másodpercről alkotott ítéletek ennél jobban ingadoznak."
+      },
+      "play": {
+        "title": "Egy pillantás lassítva",
+        "hint": "Modell. Azt mutatja, meddig tartanak a mutató lépései, és milyen hosszúnak tűnnek, ha az agy kitölti a szem ugrását.",
+        "caption": "Szaggatott gyűrű: ahová a szem néz. Lent sötéten: az ugrás, amely alatt alig látunk valamit. Színesen: amit az agy a modellben visszafelé kitölt. 1 és 2: a mutató lépései, amelyek itt a jobb láthatóság kedvéért nagyobbak, mint egy órán.",
+        "way": "Szem és óra",
+        "ways": {
+          "jump": "a szem ugrik",
+          "still": "a szem nyugszik",
+          "moved": "az óra elmozdul"
+        },
+        "equal": "Tűnjenek egyformának",
+        "angle_deg": "Az ugrás szöge",
+        "angle_deg_hint": "A 2001-es vizsgálatban 22° és 55° volt, a 2004-esben 20°.",
+        "first_ms": "Első lépés, valójában",
+        "first_ms_hint": "Meddig áll még a mutató, miután a szem megérkezett. A 2001-es vizsgálatban 22° után 880 ms, 55° után 811 ms tűnt egy másodpercnek.",
+        "next_ms": "Következő lépés",
+        "next_ms_hint": "A mérce: ehhez hasonlítjuk az első lépést.",
+        "lead_ms": "Vissza az ugrás elé",
+        "lead_ms_hint": "Ennyivel az ugrás kezdete elé helyezi vissza az agy a képet a modellben. A 2001-es vizsgálat mintegy 50 ms-ot ad meg, legfeljebb 120 ms-ot.",
+        "jump_tile": "Az ugrás ideje",
+        "effect_tile": "Hosszabbnak tűnik",
+        "equal_tile": "Egyformának tűnik",
+        "chance_tile": "Pillantás, amelynél látszik",
+        "chance_note": "ha a tekintet véletlenül érkezik",
+        "status": {
+          "jump": "A szem {{angle}}°-ot ugrik {{jump}} ms alatt.",
+          "still": "A szem már az órán nyugszik.",
+          "moved": "A szem {{angle}}°-ot ugrik {{jump}} ms alatt, közben az óra elmozdul, és ez feltűnik.",
+          "longer": "A modellben az első lépés {{felt}} ms hosszúnak tűnik, {{off}} ms-mal hosszabbnak a következőnél.",
+          "shorter": "A modellben az első lépés {{felt}} ms hosszúnak tűnik, {{off}} ms-mal rövidebbnek a következőnél.",
+          "same": "A modellben az első lépés {{felt}} ms hosszúnak tűnik, ugyanolyannak, mint a következő."
+        }
+      },
+      "symbols": {
+        "D": "az ugrás ideje",
+        "A": "az ugrás szöge",
+        "E": "ennyivel tűnik hosszabbnak az első lépés",
+        "L": "ennyivel nyúlik a kitöltés az ugrás elé",
+        "S": "meddig tart valójában az első lépés a megérkezés után",
+        "R": "a következő lépés hossza",
+        "C": "ennyivel tűnne hosszabbnak a lépés gyorsabb órával",
+        "p": "azon pillantások aránya, amelyek után a mutató túl sokáig látszik állni",
+        "F": "milyen hosszúnak tűnik az első lépés",
+        "k": "hányszor olyan gyorsan jár a belső óra az ugrás után, itt 1,12"
+      },
+      "model": {
+        "intro": "Amikor a szem egyik helyről a másikra ugrik, útközben alig látunk valamit: a kép elmosódik, és az agy el is nyomja. Mégsem veszünk észre hézagot. Kielan Yarrow és társai így magyarázzák: amit a megérkezés után látunk, azt az agy az előtte lévő időre is beteszi.",
+        "measured": "2001-ben 30 emberrel ugrattak a tekintettel egy számra, amely az ugrás közben váltott. 22°-os ugrás után 880 ms elég volt ahhoz, hogy az első szám egy másodpercnek tűnjön, 55° után már 811 ms is. Nyugvó szemmel 1020 és 993 ms kellett.",
+        "filled": "Az első lépés hosszabbnak tűnik: az ugrás idejével és azzal a rövid szakasszal előtte, ameddig az agy visszanyúl. 22°-nál ez a modellben 69 és 50 ms, együtt 119 ms.",
+        "back": "Az 50 ms ugyanabból a vizsgálatból származik, tehát illesztett érték; a legnagyobb ott 120 ms volt. Ugyanaz a szám mindkét ugráshoz illik: a nagy 67 ms-mal tovább tartott, és a csalódás 69 ms-mal nőtt. A vizsgálat így számol, a valódi másodperctől. A nyugvó szemtől számítva 140 és 182 ms lenne, vagyis csak 42 ms-mal több.",
+        "moved": "Egy további kísérletben a szám az ugrás közben elmozdult. Ha ez feltűnt, a csalódás eltűnt; ezért a modell ilyenkor semmit sem tölt ki. Ha észrevétlen maradt, az érték a kettő közé esett, és ezt a modell nem mutatja.",
+        "open": "Nincs teljesen tisztázva. Egy 2020-as munka inkább az ugrás utáni idő megnyúlása mellett szól, egy 2025-ös pedig amellett, hogy a figyelem közvetlenül az ugrás után egyenetlenül oszlik el."
+      },
+      "computed": {
+        "jump": "Meddig tart egy ugrás: 21 ms, és fokonként 2,2 ms-mal több. 22°-ra ez 69 ms, 55°-ra 142 ms; a 2001-es vizsgálatban átlagosan 72 és 139 ms volt.",
+        "lines": "Más mérések meredekebb egyenest adnak, az egyik 96 ms-ot 22°-ra. Azt vesszük, amelyik a vizsgálat ugrásaihoz illik.",
+        "equal": "Ennyi ideig kell valójában tartania az első lépésnek, hogy a modellben olyan hosszúnak tűnjön, mint a következő: 22°-nál és egy másodpercnél 881 ms.",
+        "chance": "Ha a tekintet véletlen pillanatban érkezik, egy lépésnek már csak a maradékát látjuk. Csak akkor tűnik túl hosszúnak, ha E-nél kevesebb telt el belőle: 22°-nál az esetek 12 %-ában, nagyjából minden nyolcadik pillantásnál. Így lenne tökéletesen pontos időérzékkel.",
+        "signal": "Ezért tűnik el óránkon a kereszt 200 ms-mal egy lépés előtt: nagyjából ennyi kell egy szemnek, hogy elinduljon. Ekkor a lépéssel együtt indul, és kevéssel utána érkezik meg. Kitöltve az első másodperc a modellben 1050 ms hosszúnak tűnik.",
+        "left_out": "Nincs a modellben: hogy az ítéletek ingadoznak. A 2004-es vizsgálatban ugyanannak az embernek négy becslése egy másodpercnél átlagosan 134 ms-mal szórt, ugrás után 150 ms-mal."
+      },
+      "sweet": {
+        "rival": "Vagy csak a belső óra jár gyorsabban az ugrás után? Akkor egy hosszú lépésnek jobban meg kellene nyúlnia, mint egy rövidnek. Yarrow, Haggard és Rothwell ezt 2004-ben 20 emberrel és 333–1333 ms-os lépésekkel vizsgálta. 87, 95, 126 és 119 ms-ot mértek: mindenhol nagyjából ugyanannyit.",
+        "faster": "Amit egy gyorsabb belső óra adna. 12 %-kal nagyobb tempónál 333 ms-nál csak 36 ms lenne, 1333 ms-nál viszont 143 ms.",
+        "always": "Ez a kitöltés mellett szól: az elején hozzájön egy darab, bármilyen hosszú is a lépés. A mutató tehát nem áll tovább a szokásosnál; a modellben az első másodperc csupán túl korán kezdődik számunkra. A gyorsabb óra nincs kizárva, de legfeljebb 100 ms után újra rendesen kellene járnia.",
+        "flashlag": "Ott is lehet, hogy a későbbi dönti el, mit vélünk látni:",
+        "oneminute": "Milyen hosszúnak tűnik egy egész perc:"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "eyejump_D": "az ugrás ideje",
+        "eyejump_A": "az ugrás szöge",
+        "eyejump_E": "ennyivel tűnik hosszabbnak az első lépés",
+        "eyejump_L": "ennyivel nyúlik a kitöltés az ugrás elé",
+        "eyejump_S": "meddig tart valójában az első lépés a megérkezés után",
+        "eyejump_R": "a következő lépés hossza",
+        "eyejump_C": "ennyivel tűnne hosszabbnak a lépés gyorsabb órával",
+        "eyejump_p": "azon pillantások aránya, amelyek után a mutató túl sokáig látszik állni"
+      },
+      "cases": {
+        "eyejump": {
+          "narrow": {
+            "title": "22°-os ugrás után 880 ms egy másodpercnek tűnik",
+            "setting": "22°-os ugrás, első lépés 880 ms, következő 1000 ms, vissza az ugrás előtti 50 ms-ig.",
+            "reads": "A következő lépés, mínusz az ugrás ideje és az előtte lévő szakasz.",
+            "why": "A kitöltést a méréssel ellenőrzi. Az 50 ms ugyanabból a vizsgálatból való, az ugrás ideje más forrásból."
+          },
+          "wide": {
+            "title": "55°-os ugrás után 811 ms egy másodpercnek tűnik",
+            "setting": "55°-os ugrás, első lépés 811 ms, következő 1000 ms, vissza az ugrás előtti 50 ms-ig.",
+            "reads": "A következő lépés, mínusz az ugrás ideje és az előtte lévő szakasz.",
+            "why": "Azt ellenőrzi, hogy ugyanaz az 50 ms a nagy ugrásra is érvényes-e. Ha a csalódás nem nőne az ugrással, itt 880 ms állna. A számítás a valódi másodperctől indul; a nyugvó szemtől számítva a csalódás 69 ms helyett 42 ms-mal nőne."
+          },
+          "jump": {
+            "title": "Egy 55°-os ugrás 139 ms-ig tart",
+            "setting": "55°-os ugrás.",
+            "reads": "21 ms, és fokonként 2,2 ms-mal több.",
+            "why": "Az időtartam egyenesét olyan ugrásokon ellenőrzi, amelyekből nem származik. 142 ms-ot ad."
+          },
+          "lengths": {
+            "title": "Négy hossz átlaga: 107 ms",
+            "setting": "20°-os ugrás, vissza az ugrás előtti 50 ms-ig, egy másodperces lépések.",
+            "reads": "A csalódás az ugrás ideje és az előtte lévő szakasz; mellette a négy mért érték átlaga.",
+            "why": "Az 50 ms-ot más embereken ellenőrzi. A modell 115 ms-ot ad; ott az ugrások 57 ms-ig tartottak az egyenes 65 ms-a helyett."
+          },
+          "faster": {
+            "title": "Gyorsabb belső óra: 143 ms 1333 ms-nál",
+            "setting": "1333 ms-os lépések, 12 %-kal gyorsabb belső óra; az ábra szaggatott vonala.",
+            "reads": "A lépés, mínusz ugyanaz a lépés 1,12-vel osztva.",
+            "why": "A második magyarázatot a 2004-es vizsgálat jóslatával ellenőrzi. Ennél a hossznál 119 ms-ot mértek."
+          },
+          "chance": {
+            "title": "Nagyjából minden nyolcadik pillantás: 0,119",
+            "setting": "22°-os ugrás, vissza az ugrás előtti 50 ms-ig, egy másodperces lépések; a tekintet véletlenül érkezik.",
+            "reads": "A csalódás osztva egy lépés hosszával.",
+            "why": "Azt ellenőrzi, miért nem látjuk minden alkalommal. Egymástól tized ezredmásodpercre lévő pillantásokat számoltunk.",
+            "step": "A források az ugrás idejét és az 50 ms-ot adják meg. Ha a tekintet egy lépés után t idővel érkezik, a mutató még 1000 ms − t ideig áll, és ez 119,4 ms-mal hosszabbnak tűnik. Ez több mint 1000 ms, amíg t kisebb 119,4 ms-nál."
+          }
+        }
+      }
+    }
+  }
+}

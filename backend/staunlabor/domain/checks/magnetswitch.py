@@ -44,6 +44,11 @@ _SUM = Source(
     url=_CIRCUIT,
     quote="the sum of magnetic fluxes Φ1, Φ2, ... into any node is always zero",
 )
+_RELUCTANCE = Source(
+    cite="Wikipedia, “Magnetic circuit”, Reluctance (ℛ = l/(μ·A))",
+    url=_CIRCUIT,
+    quote="The reluctance of a magnetically uniform magnetic circuit element can be calculated as",
+)
 _FORCE = Source(cite="Wikipedia, “Electromagnet”, eq. 2", url=_ELECTROMAGNET, quote="F = B²A/(2μ₀)")
 
 _ON = engine.Setup()
@@ -60,6 +65,18 @@ def _pressure_kpa() -> float:
     """The pull on a square metre of pole at 1.6 T, from the page's pull and field."""
     f = engine.figures(_ON)
     return f.pull_n / (2 * f.face_m2) * (1.6 / f.gap_t) ** 2 / 1000
+
+
+def _hardest_mnm() -> float:
+    """Φ²/P · sin 60° · (1 + cos 60°) from the page's stated measures: 1.2 T, magnets of 20 x 10 mm, a block of 36 mm, slits of 4 mm, gaps of 0.2 mm."""
+    flux = 1.2 * 0.020 * 0.010
+    mu0 = 4e-7 * math.pi
+    # Two magnets, a round disc as long as on average; two slits, 10 mm high and 16 mm wide; two gaps in a row before half a pole face.
+    magnets = 2 * 1.05 * mu0 * 0.020 * 0.010 / (math.pi / 4 * 0.020)
+    slits = 2 * mu0 * 0.010 * 0.016 / 0.004
+    face = (0.036**2 - math.pi * 0.010**2 - 0.016 * 0.004) / 2
+    gaps = mu0 * face / (2 * 0.0002)
+    return 1000 * flux**2 / (magnets + slits + gaps) * 3 * math.sqrt(3) / 4
 
 
 def _torn_j() -> float:
@@ -114,10 +131,10 @@ CASES: tuple[Case, ...] = (
     Case(
         key="hardest",
         unit="mN·m",
-        expected=lambda: 1000 * 3 * math.sqrt(3) / 8 * engine.figures(_ON).work_j,
+        expected=_hardest_mnm,
         measured=lambda: 1000 * engine.figures(_HARDEST).moment_nm,
         tolerance=1e-6,
-        sources=(_ROCHAT,),
+        sources=(_RELUCTANCE, _ROCHAT),
         derived=True,
         setting=asdict(_HARDEST),
     ),

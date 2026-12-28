@@ -1,0 +1,193 @@
+{
+  "experiments": {
+    "liquefaction": {
+      "at": {
+        "niigata": "Am 16. Juni 1964 bebte die Erde vor Niigata in Japan. Im Quartier Kawagishi-cho neigten sich ganze Wohnblöcke stark und blieben dabei bemerkenswert heil. Nicht die Häuser hatten versagt, sondern der Sand unter ihnen.",
+        "page": "Sie sehen einen Schnitt durch die obersten 12 m des Bodens: oben ein Haus, im Sand ein leerer Schacht, darunter Grundwasser. Je blauer der Sand, desto mehr Last trägt das Wasser. Unter der dicken Linie tragen die Körner nichts mehr: Dort ist der Sand Suppe. Reicht die Suppe nicht bis ganz unten, begrenzt sie eine zweite Linie."
+      },
+      "view_scene": "Schnitt durch den Boden: ein Haus auf nassem Sand und ein leerer Schacht darin; wird der Sand zur Suppe, neigt sich das Haus, und der Schacht steigt",
+      "view_chart": "Diagramm: die Last in jeder Tiefe, aufgeteilt auf Wasser und Körner; während des Bebens wächst der Anteil des Wassers",
+      "view_grains": "Zwei Kästen mit Sand in Wasser: links liegt Korn auf Korn, rechts schweben die Körner einzeln",
+      "scene": {
+        "water": "Grundwasser",
+        "soup": "Suppe",
+        "shaft": "leerer Schacht",
+        "cycle": "Schwingung {{n}} von {{whole}}"
+      },
+      "chart": {
+        "grains": "Körner tragen",
+        "water": "Wasser trägt",
+        "before": "Wasser vor dem Beben",
+        "depth": "Tiefe in m",
+        "pressure": "Druck in kPa"
+      },
+      "grains": {
+        "before": "Vorher: Korn trägt Korn",
+        "soup": "Suppe: Das Wasser trägt",
+        "caption": "Schematisch. Die schwarzen Linien zeigen, wie die Last von Korn zu Korn nach unten geht. In der Suppe drücken die Körner nicht mehr aufeinander."
+      },
+      "play": {
+        "title": "Lassen Sie die Erde beben",
+        "hint": "Starten Sie das Beben am Ort von 1964. Vergleichen Sie danach mit der Altstadt, oder senken Sie das Grundwasser ab.",
+        "places": {
+          "kawagishi": "Kawagishi-cho, 1964",
+          "old_town": "Altstadt, 1964"
+        },
+        "blows": "Dichte des Sandes, in Schlägen",
+        "blows_hint": "So viele Schläge braucht eine genormte Sonde für 30 cm: 6.8 in Kawagishi-cho, 22.7 an der Stelle in der Altstadt.",
+        "water_m": "Tiefe des Grundwassers",
+        "water_m_hint": "Was darüber liegt, wird nicht zur Suppe.",
+        "magnitude": "Magnitude",
+        "magnitude_hint": "Sie bestimmt hier vor allem, wie lange es bebt.",
+        "accel_g": "Stärkster Stoss",
+        "accel_g_hint": "Beschleunigung an der Oberfläche; 1 g ist die Erdbeschleunigung.",
+        "depth_m": "Betrachtete Tiefe",
+        "depth_m_hint": "Für sie gelten die Zahlen; in den Bildern ist sie gestrichelt.",
+        "caption": "Schacht und Tiefen sind massstäblich, das Haus ist kleiner gezeichnet. Wie schief es steht, ist nicht berechnet: Es neigt sich umso mehr, je mehr von den obersten 8 m Suppe ist. Das Schwanken ist übertrieben.",
+        "chart_caption": "Blau die Last, die das Wasser trägt, sandfarben die der Körner. Reicht das Blau in einer Tiefe bis zum Rand, so ist der Sand dort Suppe.",
+        "tiles": {
+          "grains": "Körner tragen",
+          "water": "Wasser trägt",
+          "cycles_to": "Schwingungen bis zur Suppe",
+          "cycles": "Schwingungen des Bebens",
+          "safety": "Sicherheit (unter 1: Suppe)",
+          "rise": "Schacht ragt heraus",
+          "dry": "über dem Grundwasser"
+        },
+        "status": {
+          "rest": "Vor dem Beben: In {{depth}} m Tiefe tragen die Körner {{grains}} kPa und das Wasser {{water}} kPa.",
+          "shaking": "Schwingung {{n}} von {{whole}}: In {{depth}} m Tiefe hat das Wasser den Körnern {{share}} % ihrer Last abgenommen.",
+          "soup": "Schwingung {{n}} von {{whole}}: Ab {{top}} m Tiefe ist der Sand Suppe.",
+          "band": "Schwingung {{n}} von {{whole}}: Zwischen {{top}} und {{foot}} m Tiefe ist der Sand Suppe.",
+          "shaft": "Der leere Schacht ragt {{rise}} m aus dem Boden.",
+          "dry": "Eine Tiefe von {{depth}} m liegt über dem Grundwasser. Dort fehlt das Wasser, das den Körnern die Last abnehmen könnte.",
+          "held": "Das Beben ist vorbei, und der Boden hat gehalten. In {{depth}} m Tiefe hat das Wasser den Körnern {{share}} % ihrer Last abgenommen."
+        }
+      },
+      "model": {
+        "intro": "Sand gibt Halt, weil seine Körner aufeinander drücken und sich deshalb aneinander reiben. Steht Wasser zwischen ihnen, trägt es einen Teil der Last. Die Körner tragen nur den Rest, und nur dieser Rest gibt Halt:",
+        "effective": "Oben die Last der Körner, unten die ganze Last aus dem Gewicht des Bodens darüber. In Kawagishi-cho sind es in 3.8 m Tiefe 71 kPa. Vor dem Beben tragen die Körner davon 54 und das Wasser 18 kPa; alle drei Zahlen sind gerundet.",
+        "shaken": "Locker liegender Sand rückt beim Rütteln dichter zusammen. Dazu müsste das Wasser zwischen den Körnern weg, aber so schnell kommt es nicht hinaus. Also drücken die Körner auf das Wasser statt aufeinander. Mit jeder Schwingung geht mehr Last an das Wasser über:",
+        "share": "r ist der Anteil, den das Wasser den Körnern abgenommen hat. Für die erste Hälfte braucht es 62 % der Schwingungen, für die zweite nur noch 38 %. Die Kurve stammt aus Laborversuchen mit Sand; bei anderen Böden verläuft sie anders.",
+        "after": "Bei r = 1 drücken die Körner nicht mehr aufeinander. Der Sand verhält sich dann wie eine dicke Flüssigkeit: So wird fester Boden flüssig, ohne dass etwas schmilzt. Später presst der Druck Wasser und Sand nach oben, und an der Oberfläche bleiben kleine Sandvulkane zurück. Das rechnet das Modell nicht.",
+        "floats": "In der Suppe gilt, was im Wasser gilt: Schweres sinkt ein, Leichtes schwimmt auf. Beim Chūetsu-Beben von 2004 in Japan stieg ein Kanalschacht durch den Strassenbelag nach oben. Der Schacht hier ist 3 m tief und wiegt im Mittel 12 kN je Kubikmeter. Das ist angenommen: mehr als Wasser mit 9.8, weniger als nasser Sand mit 19.6.",
+        "shaft": "Unter dem Fuss des Schachts drückt die Suppe so stark wie die ganze Last in dieser Tiefe. Er steigt, bis dieser Druck gerade noch sein Gewicht trägt. Mit Grundwasser in 0.5 m Tiefe ragt er in diesem Modell am Ende 1.1 m heraus. Höher als die Suppe kommt sein Fuss nie; darum sind es in Kawagishi-cho 0.9 m.",
+        "link_archimedes": "Warum Leichtes schwimmt:",
+        "link_quicksand": "Derselbe Zustand ohne Erdbeben:"
+      },
+      "computed": {
+        "intro": "Wie viele Schwingungen der Sand aushält, schätzen Fachleute mit Formeln, die aus Beobachtungen an 230 Orten nach wirklichen Beben und aus Laborversuchen stammen. Zuerst die Beanspruchung:",
+        "shear": "S vergleicht die Scherspannung einer Schwingung mit der Last auf den Körnern. In Kawagishi-cho ist S in 3.8 m Tiefe 0.136. Steht das Grundwasser hoch, tragen die Körner wenig, und S ist gross. Für r_d gibt es eine eigene Formel: Dort sind es 0.98 in 3.8 m und 0.88 in 12 m Tiefe.",
+        "strength": "R ist die Beanspruchung, die der Sand 15 Schwingungen lang aushält. Sie folgt aus den Schlägen der Sonde: 0.097 bei 6.8 Schlägen und zweieinhalbmal so viel bei 22.7. Die Kurve ist vorsichtig durch die Orte gelegt, an denen der Boden flüssig wurde oder nicht.",
+        "length": "Ein stärkeres Beben dauert länger. In gleichmässige Schwingungen umgerechnet zählt Magnitude 5.5 hier als 3, Magnitude 7.5 als 15 und Magnitude 9 als 49 Schwingungen. Bei wirklichen Beben um Magnitude 7.5 streut diese Zahl um das Zwei- bis Dreifache.",
+        "cycles": "Ist die Beanspruchung kleiner, hält der Sand viel länger durch. K berichtigt für die Last darüber und wird höchstens 1.1. In Kawagishi-cho ergibt das in 3.8 m Tiefe 6.4 Schwingungen, an der Stelle in der Altstadt in 7 m Tiefe 42.",
+        "safety": "Dasselbe als eine einzige Zahl, wie sie Fachleute verwenden: Unter 1 wird der Sand flüssig, bevor das Beben vorbei ist. Kawagishi-cho kommt auf 0.73, die Stelle in der Altstadt auf 1.4.",
+        "assumed": "Angenommen ist, dass der Sand in jeder Tiefe gleich dicht liegt. In Kawagishi-cho war er ab etwa 7 m Tiefe dichter; dort reicht die Suppe im Modell also wohl zu tief. Gerechnet ist der Boden ohne die Last des Hauses.",
+        "left_out": "Nicht gerechnet: Wasser, das zwischen den Schichten strömt, das Absacken danach, die Reibung am Schacht und dass flüssiger Boden die Schwingungen schlechter weitergibt. Einen wirklichen Baugrund beurteilt diese Seite nicht.",
+        "link_quake": "Was das Beben mit den Häusern selbst macht:"
+      },
+      "sweet": {
+        "trick": "Der Boden wird nicht nasser. Kein Tropfen Wasser kommt dazu. Dasselbe Wasser trägt nur plötzlich, was vorher die Körner trugen, und Wasser lässt sich verschieben.",
+        "loose": "Darum kommt es darauf an, wie dicht der Sand liegt. Eine Stelle in der Altstadt von Niigata gilt nach demselben Beben als Ort ohne Verflüssigung: An der Oberfläche ist keine Spur davon bekannt. Der Sand dort lag dichter: 22.7 Schläge statt 6.8. Im Modell hätte er in 7 m Tiefe 42 Schwingungen ausgehalten, und das Beben zählt nur als 16.",
+        "long": "Auch die Dauer zählt. Stellen Sie in Kawagishi-cho die Magnitude auf 5.5 und lassen Sie den stärksten Stoss gleich: Nach 3 Schwingungen ist es vorbei. In 3.8 m Tiefe hat das Wasser den Körnern erst 38 % ihrer Last abgenommen, und im Modell hält der Boden."
+      },
+      "symbols": {
+        "grains": "Last, die die Körner tragen",
+        "grains0": "Last der Körner vor dem Beben",
+        "load": "ganze Last des Bodens darüber",
+        "u": "Druck des Wassers zwischen den Körnern",
+        "g1": "Gewicht des Sandes über dem Grundwasser, 18.1",
+        "g2": "Gewicht des nassen Sandes darunter, 19.6",
+        "d": "Tiefe des Grundwassers",
+        "z": "betrachtete Tiefe",
+        "r": "Anteil der Körnerlast, den das Wasser übernommen hat",
+        "q": "Hilfsgrösse",
+        "N": "Schwingungen bisher",
+        "NL": "Schwingungen, bis der Sand Suppe ist",
+        "zs": "Tiefe, in der der Fuss des Schachts zur Ruhe kommt",
+        "gs": "mittleres Gewicht des Schachts, 12",
+        "h": "Höhe des Schachts, 3",
+        "e": "so weit ragt der Schacht heraus",
+        "S": "Beanspruchung durch eine Schwingung",
+        "a": "stärkster Stoss, als Teil der Erdbeschleunigung",
+        "rd": "Anteil des Stosses, der in dieser Tiefe ankommt",
+        "R": "Beanspruchung, die der Sand 15 Schwingungen lang aushält",
+        "B": "Schläge der Sonde für 30 cm",
+        "k": "Faktor für die Dauer des Bebens",
+        "M": "Magnitude",
+        "n": "gleichmässige Schwingungen des Bebens",
+        "K": "Faktor für die Last darüber, höchstens 1.1",
+        "p0": "Druck der Luft, 101.3",
+        "F": "Sicherheit; unter 1 wird der Sand flüssig"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "liquefaction_grains0": "Last der Körner vor dem Beben",
+        "liquefaction_load": "ganze Last des Bodens darüber",
+        "liquefaction_u": "Druck des Wassers zwischen den Körnern",
+        "liquefaction_g1": "Gewicht des Sandes über dem Grundwasser, 18.1",
+        "liquefaction_g2": "Gewicht des nassen Sandes darunter, 19.6",
+        "liquefaction_d": "Tiefe des Grundwassers",
+        "liquefaction_z": "betrachtete Tiefe",
+        "liquefaction_r": "Anteil der Körnerlast, den das Wasser übernommen hat",
+        "liquefaction_q": "Hilfsgrösse",
+        "liquefaction_N": "Schwingungen bisher",
+        "liquefaction_NL": "Schwingungen, bis der Sand Suppe ist",
+        "liquefaction_zs": "Tiefe, in der der Fuss des Schachts zur Ruhe kommt",
+        "liquefaction_gs": "mittleres Gewicht des Schachts, 12",
+        "liquefaction_h": "Höhe des Schachts, 3",
+        "liquefaction_e": "so weit ragt der Schacht heraus",
+        "liquefaction_S": "Beanspruchung durch eine Schwingung",
+        "liquefaction_a": "stärkster Stoss, als Teil der Erdbeschleunigung",
+        "liquefaction_rd": "Anteil des Stosses, der in dieser Tiefe ankommt",
+        "liquefaction_R": "Beanspruchung, die der Sand 15 Schwingungen lang aushält",
+        "liquefaction_k": "Faktor für die Dauer des Bebens",
+        "liquefaction_K": "Faktor für die Last darüber, höchstens 1.1",
+        "liquefaction_F": "Sicherheit; unter 1 wird der Sand flüssig"
+      },
+      "cases": {
+        "liquefaction": {
+          "grains": {
+            "title": "Last auf den Körnern: 53 kPa",
+            "setting": "Kawagishi-cho, 3.8 m Tiefe, vor dem Beben.",
+            "reads": "Was die Körner tragen.",
+            "why": "Prüft das Gewicht des Bodens und den Druck des Wassers. Die Tabelle rundet auf ganze kPa und auf 0.1 m; darum sind 2 % Abweichung erlaubt."
+          },
+          "shear": {
+            "title": "Beanspruchung in Kawagishi-cho: 0.136",
+            "setting": "Kawagishi-cho, 3.8 m Tiefe, vor dem Beben.",
+            "reads": "Die Zahl S; auf der Seite steckt sie in der Sicherheit.",
+            "why": "Prüft, wie stark eine Schwingung den Sand beansprucht. Die Tabelle nennt den Wert für diesen Ort."
+          },
+          "old_town": {
+            "title": "Beanspruchung in der Altstadt: 0.179",
+            "setting": "Altstadt, 7 m Tiefe, vor dem Beben.",
+            "reads": "Die Zahl S; auf der Seite steckt sie in der Sicherheit.",
+            "why": "Prüft dieselbe Formel tiefer im Boden und bei höherem Grundwasser. Der Boden der Tabelle ist dort etwas leichter als im Modell; darum sind 2 % Abweichung erlaubt. Starten Sie danach das Beben: Der Sand hält."
+          },
+          "safety": {
+            "title": "Sicherheit in Kawagishi-cho: 0.73",
+            "setting": "Kawagishi-cho, 3.8 m Tiefe, vor dem Beben.",
+            "reads": "Die Sicherheit; unter 1 wird der Sand flüssig.",
+            "why": "Prüft die ganze Kette bis zur Zahl der Schwingungen. Die drei Faktoren der Tabelle sind gerundet; darum ist 1 % Abweichung erlaubt.",
+            "step": "Die Kurve gibt bei 6.8 Schlägen R = 0.097. Mal 0.97 für die Dauer und 1.05 für die Last, beide aus der Tabelle, geteilt durch 0.136: Das ergibt 0.73."
+          },
+          "half": {
+            "title": "Die halbe Last nach 62 % der Schwingungen",
+            "setting": "Kawagishi-cho, 3.8 m Tiefe, nach 3.9 von 6.4 Schwingungen.",
+            "reads": "Der Anteil r: Die Körner tragen 27 statt 54 kPa.",
+            "why": "Prüft die Kurve in ihrer Mitte. Dort ist q genau ein Halb, der Arkussinus ist null, und r ist genau ein Halb."
+          },
+          "shaft": {
+            "title": "So weit steigt der leere Schacht: 1.125 m",
+            "setting": "Kawagishi-cho, aber mit Grundwasser in 0.5 m Tiefe, am Ende des Bebens.",
+            "reads": "Wie weit der Schacht aus dem Boden ragt.",
+            "why": "Prüft den Auftrieb in der Suppe. Gemessen ist dieser Schacht nicht; sein Gewicht ist angenommen.",
+            "step": "Der Schacht drückt mit 12 · 3 = 36 kPa. Der halbe Meter über dem Grundwasser gibt 9.05 kPa, die übrigen 26.95 kPa gibt nasser Sand nach weiteren 1.375 m. Der Fuss steht also in 1.875 m Tiefe, und 1.125 m ragen heraus."
+          }
+        }
+      }
+    }
+  }
+}

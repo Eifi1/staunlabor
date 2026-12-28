@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "musicbox": {
+      "at": {
+        "drum": "A zenedobozban egy apró tüskékkel kirakott henger forog. Minden tüske megemeli egy acélnyelv hegyét, majd elengedi: a nyelv rezeg és megszólal. Egy fordulat után a dallam elölről kezdődik.",
+        "you": "Itt Ön rakja ki a tüskéket. A hengeren nyolc sáv van, hangonként egy, és körben 16 hely. Kapcsolja be a hangot, forgassa gyorsabban vagy lassabban, és vegye el a fésű tartaléknyelveit."
+      },
+      "view_drum": "Fekvő henger tüskékkel, alatta acélnyelvekből álló fésű, balra a hosszúak a mély, jobbra a rövidek a magas hangokhoz; a megpendített nyelv világít",
+      "notes": {
+        "n0": "C",
+        "n1": "D",
+        "n2": "E",
+        "n3": "F",
+        "n4": "G",
+        "n5": "A",
+        "n6": "H",
+        "n7": "C′"
+      },
+      "play": {
+        "title": "Dallam kirakása",
+        "hint": "Hagyja a dallamot egyszer végigmenni. Aztán rakjon be vagy vegyen ki tüskéket a rácsban, vagy ürítse ki a hengert, és kezdje újra.",
+        "caption": "A henger elölnézetben: a tüskék felülről jönnek lefelé, és alul mindegyik eléri a maga nyelvének hegyét. A nyelv addig világít, amíg rezeg; magát a rezgést nem rajzoltuk le. A szaggatott vonal az illesztés, ahol a dallam újrakezdődik.",
+        "tune": "Dallam",
+        "sound_hint": "Minden tüske akkor szól, amikor elengedi a nyelvét, amíg a henger forog.",
+        "grid": "A kiterített henger: nyolc hang egymás mellett, 16 hely egymás alatt",
+        "place": "{{note}}, hely: {{place}}",
+        "grid_caption": "A kiterített henger, felül a dallam eleje. Pont: egy tüske. Gyűrű: olyan tüske, amely még rezgő nyelvet ér el.",
+        "clear": "Henger kiürítése",
+        "turn": "Egy fordulat",
+        "turn_hint": "Ennyi ideig tart az egész dallam. A hangok gyorsabban vagy lassabban jönnek, a magasságuk marad.",
+        "rest": "Egy nyelv pihenőideje",
+        "rest_hint": "Ha a következő tüske hamarabb jön, a nyelv még rezeg, és a tüske elfojtja a hangot.",
+        "spare": "Tartaléknyelvek",
+        "spare_hint": "Ha egy hang túl hamar tér vissza, a fésű további, ugyanolyan hangú nyelveket kap hozzá.",
+        "pins": "Tüskék",
+        "pins_note": "128 helyen",
+        "teeth": "Nyelvek a fésűben",
+        "teeth_note": "a nyolc hang mindegyikéhez legalább egy",
+        "step": "Helytől helyig",
+        "step_note": "a fordulat tizenhatoda",
+        "soonest": "Legrövidebb visszatérés",
+        "soonest_note": "ugyanannak a hangnak két tüskéje között",
+        "fly": "Légfék",
+        "fly_note": "levegővel fékezi a hengert",
+        "tunes": {
+          "twinkle": "Hull a pelyhes fehér hó",
+          "jacques": "János bácsi",
+          "scale": "Hangsor",
+          "roll": "Mindig ugyanaz a hang"
+        },
+        "status": {
+          "empty": "A hengeren nincs tüske: némán forog.",
+          "caught": "Még rezgő nyelvet elérő tüskék: {{caught}} / {{pins}}. A régi hang ott megszakad.",
+          "spare": "Tartaléknyelvek a fésűben: {{spare}}. Így egyetlen tüske sem ér el még rezgő nyelvet.",
+          "clean": "Hangonként egy nyelv elég: egyetlen tüske sem ér el még rezgő nyelvet."
+        }
+      },
+      "model": {
+        "when_intro": "A henger egyenletesen forog. Így a kerületén egy helyből időpont lesz.",
+        "when": "A dallam elejétől számított m-edik helyen álló tüske a fordulat m tizenhatoda után kerül sorra. 15 s-os fordulatnál két hely között 0,94 s telik el.",
+        "which_intro": "A henger hosszában elfoglalt hely dönti el, melyik nyelvet éri el a tüske. A nyelv egyik végén befogott acélcsík, és a hossza adja a hangot.",
+        "which": "Egy nyelv leglassabb rezgésének frekvenciája. A hossz négyzete a törtvonal alatt áll: egy oktávval magasabb hanghoz elég 29 %-kal rövidebb nyelv.",
+        "which_numbers": "0,5 mm vastag acélból a mély C nyelve (523,3 Hz) 27,9 mm hosszú, a magas C-é (1046,5 Hz) 19,7 mm.",
+        "weights": "A valódi zenedobozokban a mély nyelvek alul súlyt hordanak, amely mélyíti a hangjukat. E súlyok nélkül egy mai, 18 nyelvű szerkezet fésűjének nagyjából 40 %-kal hosszabbnak kellene lennie, mondja Bill Hammack mérnök, aki szétszedett egyet.",
+        "brake": "Hogy a rugó ne pörögjön le egyszerre, a henger fogaskerekeken át egy kis légféket hajt. Hammack szerkezetében ez 869-szer fordul meg, amíg a henger egyszer. Minél gyorsabb, annál erősebben fékezi a levegő. 15 s-os fordulatnál ez percenként 3478 fordulat."
+      },
+      "computed": {
+        "pitch_intro": "Az oldal fésűje dúr hangsort játszik C-től C-ig, zongoraként hangolva.",
+        "pitch": "Tizenkét egyenlő lépés egy oktáv, vagyis a kétszeres. A mély C három félhanggal van a kamarahang, az A fölött, a magas tizenöttel.",
+        "share_intro": "Két tüske csak akkor pengetheti ugyanazt a nyelvet, ha közben eltelik a pihenőidő. Ez az illesztésen át is érvényes.",
+        "share": "a a két tüske távolsága helyekben, a henger körül a rövidebb úton mérve.",
+        "search": "A számítás minden hangnál megpróbálja az összes tüskét egy nyelvre elosztani, aztán kettőre, és így tovább, amíg sikerül. Az eredmény a nyelvek lehető legkisebb száma.",
+        "chosen": "Mi választottuk a 16 helyet, a nyolc hangot és a nyelvek vastagságát, és azt, hogy minden nyelvnek ugyanannyi pihenő kell. A kezdeti 1 s-os pihenőidő egy kereskedő ökölszabálya 18 nyelvű szerkezetekhez.",
+        "left_out": "Kimaradt: a nyelvek alatti súlyok, a tompítók, amelyek a következő tüske előtt megállítják a nyelvet, az idő, amíg a tüske megemeli, a lassan lankadó rugó, és a doboz, amely a fésűt egyáltalán hangossá teszi. A valóságban a mély nyelvek tovább zengenek, mint a magasak.",
+        "sound": "Minden nyelvhez egy tiszta hang szól, gyenge, rövid felhanggal; hogy milyen gyorsan hal el, az a pihenőidőt követi, és a mi választásunk. Egy valódi tüske ráadásul meg is karcolja a rezgő nyelvet. A hang néma, amíg Ön be nem kapcsolja; semmit nem tárolunk és nem küldünk el."
+      },
+      "sweet": {
+        "answer": "Helyekként. A henger hosszában áll, melyik hang jön, körben pedig, hogy mikor. A henger feltekert kotta, és a fésű sorról sorra olvassa.",
+        "places": "A 128 hely mindegyikén van tüske, vagy nincs. Ez 2 a 128. hatványon különböző henger, egy 39 jegyű szám.",
+        "spare": "A dallam a fésűt is meghatározza. A „Hull a pelyhes fehér hó” dallamában hat hang jön kétszer egymás után. 15 s-os fordulatnál csak 0,94 s van köztük, és egyetlen nyelv még rezegne. Ezért e hangok mindegyike kap egy második nyelvet. Ha a henger 16 s alatt vagy lassabban fordul körbe, nyolc nyelv is elég. Az 1911-es Encyclopædia Britannica hangonként három vagy négy nyelvet említ.",
+        "speed": "Ha a henger kétszer olyan gyorsan forog, a dallam feleannyi idő alatt véget ér, de egyetlen hang sem lesz magasabb. A hangmagasság a fésűben van, nem a hengerben.",
+        "shift": "Egy hengerre több dallam is ráfér, ha minden fordulat után egy egészen kicsit oldalra tolják: akkor más tüskék érik el a nyelveket. A Britannica legfeljebb 36 darabról ír.",
+        "vinyl": "A hanglemez a hangjegyek helyett magát a hangot tárolja. Ha gyorsabban forog, a hangok is magasabbak lesznek:",
+        "ruler": "Hogy miért szól magasabban, ami rövidebb, azt egy vonalzó mutatja meg:",
+        "fork": "Két ilyen, egymással szemben rezgő nyelv pedig hangvilla:"
+      },
+      "symbols": {
+        "t": "idő a dallam elejétől a tüskéig",
+        "m": "a tüske helye, 0-tól számolva",
+        "T": "egy fordulat ideje",
+        "f": "frekvencia, rezgés másodpercenként",
+        "d": "a nyelv vastagsága",
+        "L": "a nyelv hossza",
+        "E": "Young-modulus, az acél merevsége",
+        "rho": "az acél sűrűsége",
+        "k": "félhangok a kamarahang, az A fölött",
+        "a": "ugyanazon hang két tüskéjének távolsága, helyekben",
+        "r": "egy nyelv pihenőideje"
+      }
+    },
+    "checks": {
+      "cases": {
+        "musicbox": {
+          "fly": {
+            "title": "A légfék: percenként 3600 fordulat",
+            "setting": "A henger 14,5 s alatt fordul körbe.",
+            "reads": "Bill Hammack megszámolja egy szerkezet fogait: a rugó kereke percenként nagyjából másfélszer fordul meg, a henger 2,75-ször olyan gyorsan, a fék még 5,75 · 6,3 · 24-szer olyan gyorsan.",
+            "why": "A hengertől a légfékig vezető áttételt ellenőrzi. Hammack 3600-ra kerekít, ezért 0,5 % eltérés megengedett."
+          },
+          "high_c": {
+            "title": "A magas C: 1046,502 Hz",
+            "setting": "A hangsor; a legmagasabb hangját mérjük.",
+            "reads": "A Wikipedia ezzel a frekvenciával sorolja fel a zongora 64. billentyűjét, a C6-ot.",
+            "why": "A fésű hangolását ellenőrzi."
+          },
+          "octave": {
+            "title": "Egy oktávval feljebb: 29 %-kal rövidebb",
+            "setting": "A hangsor; a két C nyelvét hasonlítjuk össze.",
+            "reads": "A Wikipedia szerint a befogott rúd hosszának négyzete a törtvonal alatt áll.",
+            "why": "A nyelvek hosszát ellenőrzi.",
+            "step": "Kétszeres frekvenciához a hossz négyzetének fele kell, vagyis a hossz osztva √2-vel: 0,7071-szeres."
+          },
+          "slow": {
+            "title": "17 s egy fordulat: egy nyelv elég",
+            "setting": "„Hull a pelyhes fehér hó”, a henger 17 s alatt fordul körbe.",
+            "reads": "Egy kereskedő azt tanácsolja, hogy a dallamot 17 s-ra írják át, és második nyelvet kér, ha egy hang nagyjából egy másodpercnél hamarabb visszatér.",
+            "why": "Azt ellenőrzi, mikor boldogul egy dallam tartaléknyelvek nélkül.",
+            "step": "Hat hang jön kétszer egymás után, egy hely távolságra. Egy hely 17 s / 16 = 1,0625 s, kicsit több az 1 s-os pihenőidőnél."
+          },
+          "spare": {
+            "title": "15 s egy fordulat: hat tartaléknyelv",
+            "setting": "„Hull a pelyhes fehér hó”, a henger 15 s alatt fordul körbe.",
+            "reads": "Ugyanez a kereskedő fordulatonként 14–18 s-ot ad meg, és a legtöbb fésűben 4–10 megkettőzött nyelvet.",
+            "why": "Azt ellenőrzi, hány nyelvet kíván a dallam.",
+            "step": "Egy hely 0,9375 s, kettő 1,875 s. Csak a közvetlen szomszédok vannak túl közel. A C, D, E, F, G és A hangnak egy-egy ilyen párja van, és egy párhoz elég egy második nyelv."
+          },
+          "four": {
+            "title": "Minden helyen egy hang: négy nyelv",
+            "setting": "Mindig ugyanaz a hang, a henger 8 s alatt fordul körbe, a pihenőidő 1,5 s.",
+            "reads": "Az 1911-es Encyclopædia Britannica hangonként három vagy négy nyelvet ad meg.",
+            "why": "A nyelvek legkisebb számát ellenőrzi az oldal legzsúfoltabb esetében.",
+            "step": "Egy hely 0,5 s, ezért ugyanaz a nyelv csak három hely után kerülhet újra sorra. 16 helyen legfeljebb öt tüskét szolgál ki. 16 tüskéhez ezért négy nyelv kell."
+          }
+        }
+      },
+      "symbols": {
+        "musicbox_T": "a henger egy fordulatának ideje",
+        "musicbox_r": "egy nyelv pihenőideje",
+        "musicbox_s": "idő helytől helyig",
+        "musicbox_n": "a légfék fordulatai percenként",
+        "musicbox_f": "frekvencia, rezgés másodpercenként",
+        "musicbox_k": "a zongorabillentyű száma, a magas C-nél 64",
+        "musicbox_L": "a nyelv hossza"
+      }
+    }
+  }
+}

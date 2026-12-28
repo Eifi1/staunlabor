@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "triplepoint": {
+      "view_scene": "A dish of water under a bell jar with a pump, beside it a diagram of temperature and pressure",
+      "view_halt": "Temperature over time for three runs, all of which stand still at 0.01 °C",
+      "scene": {
+        "pump": "Pump",
+        "ice": "Ice",
+        "liquid": "Water",
+        "vapour": "Vapour",
+        "share_ice": "Ice",
+        "share_liquid": "Liquid water",
+        "share_vapour": "Gone as vapour"
+      },
+      "at": {
+        "jar": "Under a bell jar stands a shallow dish of water. A pump draws off the air. After a short while the water bubbles, although nobody heats it.",
+        "ice": "The boiling water gets colder and colder. Then ice grows on it, and underneath it goes on boiling. Close the valve and watch what the temperature does.",
+        "model": "Everything here is computed: the curves from measurements, the course of events from the heat the vapour takes along."
+      },
+      "play": {
+        "title": "Pump the jar empty",
+        "hint": "Let the pump run until there is ice, then close the valve. The dot in the diagram shows where the water stands.",
+        "caption": "On the left the jar; dots stand for air, later for vapour, of which there is far less than drawn. Time runs 30 times faster. On the right the water’s way, the ring is the triple point. Each figure on the pressure axis is ten times the one below.",
+        "close": "Close the valve",
+        "open": "Open the valve",
+        "halfway": "Half frozen",
+        "leak": "Heat from the room",
+        "leak_hint": "How much heat gets into the dish for every degree of difference from the room at 20 °C. A chosen value.",
+        "water": "Water",
+        "water_hint": "Fresh water, and the jar is full of air again. 10 g are about two teaspoons.",
+        "start": "Temperature at the start",
+        "start_hint": "Warm water boils at a higher pressure already. The jar is full of air again afterwards.",
+        "pressure_tile": "Pressure in the jar",
+        "celsius_tile": "Temperature of the water",
+        "boils_tile": "At this pressure water boils at",
+        "pump_tile": "Heat the vapour takes along",
+        "room_tile": "Heat from the room",
+        "gone_tile": "Pumped off as vapour",
+        "status": {
+          "air_open": "The pump is drawing off air. The water will boil once the pressure is down to {{at}} mbar.",
+          "air_closed": "The valve is closed and there is still air in the jar. Nothing boils.",
+          "boils": "The water is boiling. The vapour takes heat along, so the water gets colder.",
+          "boils_warm": "The water is boiling but will not freeze: at 0.01 °C the room would bring more heat than the pump takes away.",
+          "liquid_closed": "The valve is closed and the boiling stops. Only the room’s heat still changes the temperature.",
+          "three_freezes": "The water is boiling and freezing at once. The temperature stands at 0.01 °C.",
+          "three_melts": "The water is boiling and the ice is melting: the room brings more heat than the pump takes away. The temperature stands at 0.01 °C.",
+          "three_closed": "The valve is closed. The ice melts slowly, and while there is any left it stays at 0.01 °C.",
+          "three_rest": "The valve is closed and no heat comes in: ice, water and vapour stay side by side just as they are.",
+          "ice_open": "All the water is frozen. The ice now turns straight to vapour, without melting.",
+          "ice_closed": "The valve is closed and everything is ice. Only the room’s heat still changes the temperature.",
+          "ice_cold": "The ice is at −30 °C. The run ends here.",
+          "gone": "Almost all the water has been pumped off as vapour. The run ends here."
+        }
+      },
+      "model": {
+        "intro": "Molecules keep leaving the water, and others return. In a vessel without air the two balance at a certain pressure: the vapour pressure. The colder the water, the lower it is, 23.4 mbar at 20 °C, 6.1 mbar at 0.01 °C. Once the pressure in the jar has fallen that low, the water boils. From then on the pump draws off nothing but vapour, and the water supplies more.",
+        "pumped": "The vapour the pump takes away every second: always the same volume, filled with vapour at the water’s vapour pressure.",
+        "balance": "The heat the water loses: what the vapour takes along, less what the room supplies. If more than naught is left, the water gets colder or freezes. At 0.01 °C the vapour here takes 12 W. If the room lets in more than 0.6 W a degree, it never freezes.",
+        "share": "If no heat comes from outside, one gram of vapour is enough to freeze 7.5 grams of water. Starting from 20 °C, 85 % is left as ice.",
+        "freedom_intro": "Why does the temperature stand still? For pure water a rule by Gibbs says how much can still be chosen freely.",
+        "freedom": "With water alone, pressure and temperature are both free. With water and vapour, the temperature fixes the pressure. With ice, water and vapour nothing is free any more: there is only one point, 0.01 °C and 6.1 mbar.",
+        "hundredth": "In air, ice melts at 0 °C, here a hundredth of a degree higher. The air is missing: its pressure lowers the melting point by 0.0075 degrees, and the rest is due to air that dissolves in the water.",
+        "real": "In this model the first ice comes after about a minute. In a demonstration at Rowan University it took about 6 or 7 minutes once the vacuum was reached. Pump, jar and heat are chosen here; a real pump draws less through a thin hose at low pressure."
+      },
+      "computed": {
+        "curves": "The three lines in the diagram are formulas by IAPWS, the International Association for the Properties of Water and Steam. They meet at the triple point.",
+        "over_liquid": "The vapour pressure over liquid water. It holds from the triple point upwards.",
+        "over_ice": "The vapour pressure over ice, below the triple point.",
+        "melting": "The pressure at which ice melts at a given temperature. The line is almost upright: pressure hardly moves the melting point.",
+        "steps": "The program keeps account of the water’s mass and its heat, in steps of a quarter of a second. The heat per gram then says whether it is water, ice or both.",
+        "left_out": "Left out: some water evaporates even before it boils. At the bottom of a dish the pressure is higher, by 1 mbar for every centimetre of depth, so real water boils at the top first. Still water can get colder than 0 °C before the first ice forms. And the first bubbles are often only dissolved air."
+      },
+      "sweet": {
+        "boil": "Yes. Boiling does not mean being hot. Water boils as soon as its own vapour pressure is as large as the pressure from outside. Take the air away, and cold water will do.",
+        "freeze": "Evaporating takes heat. If nobody heats, it comes from the water itself, which gets colder with every bubble. At 0.01 °C the moment has come: the heat the vapour takes along now makes water freeze. It boils and freezes at the same time.",
+        "both": "This point is called the triple point. Only at 0.01 °C and 6.1 mbar, 166 times less than the air’s pressure, do ice, water and vapour last side by side. More heat melts ice, less lets water freeze, but the temperature does not stir.",
+        "caption": "Three computed runs: pump until half is frozen, then close the valve. With more heat from the room the halt is shorter, but always at 0.01 °C.",
+        "kelvin": "A point that settles so precisely by its own nature makes a good reference mark. From 1954 to 2019 the kelvin was tied to it: water’s triple point was exactly 273.16 K. Since then a constant of nature has fixed the kelvin, and the triple point is measured. At the change it was in the same place, to about a ten-thousandth of a degree.",
+        "to_dryice": "Carbon dioxide has its triple point far above the air’s pressure:",
+        "to_pressurecooker": "More pressure instead of less, and water gets hotter than 100 °C:"
+      },
+      "symbols": {
+        "mdot": "vapour leaving every second",
+        "S": "pumping speed, 1 L/s",
+        "pe": "vapour pressure of the water or ice",
+        "M": "mass of a mole of water, 0.018015 kg",
+        "R": "gas constant",
+        "T": "temperature above absolute zero",
+        "P": "heat the water loses every second",
+        "Lv": "heat to evaporate one gram, 2500.8 J/g at 0 °C",
+        "k": "heat from the room, per degree",
+        "Tr": "temperature in the room, 293.15 K",
+        "mi": "water that freezes",
+        "mv": "water that evaporates",
+        "Lf": "heat to melt one gram of ice, 333.55 J/g",
+        "F": "how many quantities are still free",
+        "N": "how many forms are present: ice, water, vapour",
+        "pc": "pressure at the critical point, 220.64 bar",
+        "Tc": "temperature at the critical point, 647.096 K",
+        "tau": "distance from the critical point, as a share",
+        "ai": "fitted numbers, six pairs",
+        "pt": "pressure at the triple point, 611.657 Pa",
+        "Tt": "temperature at the triple point, 273.16 K",
+        "theta": "temperature divided by that of the triple point",
+        "bi": "fitted numbers, three pairs",
+        "pm": "pressure at which ice melts",
+        "ci": "fitted numbers, three pairs"
+      }
+    },
+    "checks": {
+      "cases": {
+        "triplepoint": {
+          "triple": {
+            "title": "The pressure at the triple point",
+            "setting": "The page’s start after 200 seconds: it boils and freezes.",
+            "reads": "Measured are 611.657 Pa, that is 6.11657 mbar, to within 0.01 Pa.",
+            "why": "Checks that the curve over the water ends exactly where the ice begins. The measurement’s own uncertainty is allowed."
+          },
+          "boils": {
+            "title": "Boiling at room temperature",
+            "setting": "Water at 20 °C after 19 seconds of pumping.",
+            "reads": "A steam table gives 2.336 kPa for 20 °C, that is 23.36 mbar.",
+            "why": "Checks at which pressure the water begins to boil. 0.2 % is allowed."
+          },
+          "ice": {
+            "title": "The vapour pressure of cold ice",
+            "setting": "Ice at −20 °C, no heat from the room.",
+            "reads": "A formula from another source gives 103.1 Pa for 253.15 K, that is 1.031 mbar.",
+            "why": "Checks the curve over the ice, along which the frozen water moves on. 0.2 % is allowed."
+          },
+          "vapour": {
+            "title": "How much vapour the pump takes",
+            "setting": "The page’s start after 200 seconds.",
+            "reads": "By the steam table a cubic metre of vapour weighs 4.855 g at 0 °C. At one litre a second that is 4.855 mg/s.",
+            "why": "Checks the reckoning with an ideal gas. A thousandth is allowed."
+          },
+          "left": {
+            "title": "What is left as ice",
+            "setting": "Water at 20 °C without heat from the room, until all is frozen.",
+            "reads": "The sources give 2500.8 J/g for evaporating and 333.55 J/g for freezing. The balance gives 85.3 %.",
+            "why": "Checks the whole run, step by step, against the balance in one go. 0.012 % is allowed, because the run is read only every quarter of a second.",
+            "step": "In cooling the water loses dm and gets colder by dT: m·c·dT = L·dm, where L falls by c − c_v with every degree; summed up, this gives the first factor. In freezing L_v·m_v = L_f·m_i, which gives the second."
+          },
+          "limit": {
+            "title": "When it no longer freezes",
+            "setting": "0.65 W/K from the room, a little above the limit, after 20 minutes: it boils, but no ice.",
+            "reads": "At the triple point a litre of vapour weighs 4.852 mg and takes 2500.8 J/g along. At 1 L/s that is 12.13 W, divided by 19.99 degrees 0.607 W/K.",
+            "why": "Checks the limit from which the page says that it does not freeze.",
+            "step": "It freezes only if the vapour takes more heat at the triple point than the room brings: S·ρ·L_v > k·(T_r − T_t). At the limit the two are equal, solved for k."
+          }
+        }
+      },
+      "symbols": {
+        "triplepoint_pe": "vapour pressure",
+        "triplepoint_T": "temperature above absolute zero",
+        "triplepoint_Lv": "heat to evaporate one gram, 2500.8 J/g",
+        "triplepoint_rho": "mass of a litre of vapour",
+        "triplepoint_S": "pumping speed",
+        "triplepoint_AE": "fitted numbers",
+        "triplepoint_mdot": "vapour leaving every second",
+        "triplepoint_m": "ice at the end, water at the start",
+        "triplepoint_Lf": "heat to melt one gram of ice, 333.55 J/g",
+        "triplepoint_c": "heat per gram and degree: water 4.19, vapour 1.87",
+        "triplepoint_dT": "cooling down to the triple point, 19.99 K",
+        "triplepoint_b": "auxiliary number",
+        "triplepoint_k": "heat from the room, per degree",
+        "triplepoint_TrTt": "temperature in the room and at the triple point"
+      }
+    }
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "experiments": {
+    "morpho": {
+      "at": {
+        "wing": "Blue Morpho butterflies live in Central and South America. On the left of the drawing light falls on the wings from the front, and they shine blue. On the right you hold the butterfly against a bright window, and it is brown.",
+        "drop": "Let a drop fall on the wing: under methanol, an alcohol, the blue turns green. Once the drop has dried, the blue is back. There is no blue dye in the wing."
+      },
+      "view_wings": "A butterfly twice: on the left lit from the front, on the right held against a bright window, with a drop on its fore wing when a liquid is chosen",
+      "view_stack": "The topmost layers of the stack in cross-section and the light that turns back at each layer",
+      "view_chart": "How much light of each wavelength from 380 to 780 nm the stack sends back",
+      "view": {
+        "front": "light from the front",
+        "against": "against the window"
+      },
+      "stack": {
+        "more": "{{more}} more below",
+        "caption": "The topmost layers in cross-section, to scale, four at most. At each of them part of the light turns back. That light bends inside layer and liquid is not drawn."
+      },
+      "chart": {
+        "axis": "wavelength in nm",
+        "caption": "The percentage of the light that the stack sends back. The upright line stands at the colour that comes back in step. Dashed: the same stack with air."
+      },
+      "play": {
+        "title": "Wet the wing",
+        "hint": "Choose what stands between the layers and compare the drop with the dry wing. Then change the gap, the slant and the number of layers.",
+        "caption": "The circle with the white rim is the drop; with air there is none. Gap, slant and number of layers hold for the whole wing. The colours are the model’s; a real wing’s are less pure.",
+        "filling": "Between the layers",
+        "fillings": {
+          "air": "Air",
+          "nitrogen": "Liquid nitrogen",
+          "methanol": "Methanol",
+          "oil": "Oil"
+        },
+        "index": "Refractive index in between",
+        "index_hint": "It says how many times slower light is there than in empty space. Air has 1, chitin 1.56.",
+        "gap": "Gap between two layers",
+        "gap_hint": "For the Morpho it is 142 nm here. A wider gap moves the colour towards red.",
+        "tilt": "Slant of the light",
+        "tilt_hint": "0° means that the light meets the wing square on.",
+        "layers": "Number of layers",
+        "layers_hint": "More layers send back more and separate the colours more sharply.",
+        "centre_tile": "Back in step",
+        "share_tile": "Share of it that turns back",
+        "layer_tile": "Detour through one layer",
+        "gap_tile": "Detour through one gap",
+        "colours": {
+          "violet": "violet",
+          "blue": "blue",
+          "green": "green",
+          "yellow": "yellow",
+          "orange": "orange",
+          "red": "red"
+        },
+        "status": {
+          "one": "One layer alone sends back only a little of every colour and has hardly any of its own.",
+          "hardly": "The layers send back only a little now. From the front the brown behind them shows through.",
+          "unseen": "Light of {{wave}} nm comes back in step: ultraviolet, which we cannot see. At most its violet edge is visible.",
+          "seen": "Light of {{wave}} nm comes back in step: {{colour}}. The layers send back {{share}} % of it."
+        }
+      },
+      "model": {
+        "scales": "Fine ridges stand on the scales of the wing, and each carries a stack of thin layers of chitin, the stuff of an insect’s shell. Between them is air. The page reckons with layers 54 nm thick and gaps of 142 nm. A nanometre, nm, is a millionth of a millimetre.",
+        "step": "At each layer a little light turns back. What turns back only at the next one makes a detour. If the detour is exactly one wavelength long, all these waves come back in step and strengthen each other. For other colours they fall out of step and largely cancel.",
+        "condition": "The colour in step: there and back through one layer and one gap. With air that is 168 + 284 = 452 nm, and light of this wavelength is blue.",
+        "liquid": "When methanol gets into the gaps, light is slower there and the same detour counts for more: now 545 nm is in step, green. In liquid nitrogen it is 509 nm, green as well. A chemist has shown both on real wings.",
+        "oil": "The more the liquid is like chitin, the less light turns back at the layers. In oil of refractive index 1.515 it is still 3 % in the model. Under the microscope, scales without pigment became almost transparent in such a liquid.",
+        "brown": "Behind the layers many blue Morphos have a brown pigment, presumably melanin. It swallows a large part of the light that the layers let through and so keeps the blue rich. Against the window one sees only what layers and pigment let through: brown.",
+        "slant": "If the light comes at a slant, the detour is shorter. In the model 406 nm comes back at a slant of 30°, violet, and at 45° only 351 nm, ultraviolet.",
+        "real": "That is how the model’s smooth stack behaves. The ridges of a real wing are narrow and of unequal height, and so it stays blue over a wide range of angles. The colour is not quite fixed there either: lit at a slant, it moves far into the ultraviolet in the species Morpho aega.",
+        "bubble": "A single thin skin that shimmers in all colours:",
+        "noglare": "A thin layer that cancels light instead of strengthening it:",
+        "cd": "Colours from a track instead of layers:",
+        "dye": "Colour that really comes from a dye:"
+      },
+      "symbols": {
+        "lambda": "wavelength of the light that comes back in step",
+        "n1": "refractive index of chitin, 1.56",
+        "d1": "thickness of a layer, 54 nm",
+        "n2": "refractive index of what fills the gaps",
+        "d2": "width of a gap",
+        "theta1": "angle of the light in the layer, 0° is square on",
+        "theta2": "angle of the light in the gap, 0° is square on",
+        "S": "matrix of a layer (j = 1) or a gap (j = 2)",
+        "ABCD": "the four numbers of the whole stack",
+        "N": "number of layers",
+        "phi": "the light’s way through once, as an angle",
+        "nj": "refractive index of layer or gap",
+        "dj": "thickness of layer or gap",
+        "R": "share of the light that comes back",
+        "M": "share of the light that the pigment lets through once",
+        "k": "how strongly the pigment swallows light",
+        "d": "thickness of the pigment, 160 nm",
+        "wave": "wavelength of the light"
+      },
+      "computed": {
+        "system": "For 81 wavelengths the page works out how much light the stack sends back, and from that the colour for the screen, as the eye makes it from daylight.",
+        "matrix": "Each layer and each gap is a small table of numbers. Multiplied one after another they give the whole stack. Here it stands for light that comes square on.",
+        "share": "From the four numbers follows the share that comes back. All reflections to and fro are counted.",
+        "pigment": "The pigment swallows blue more than red. At 450 nm it lets 12 % through, at 650 nm 50 %.",
+        "sources": "The sizes and refractive indices of the layers come from a teaching experiment by Bober and others (2018), the pigment’s values from Giraldo and Stavenga (2016). Assumed are the eight layers at the start, and that behind the pigment 30 % of the light turns back and passes through it once more.",
+        "left_out": "Left out are the ridges themselves and their disorder, the lower skin of the scale, which reflects blue as well, and the surface of the liquid. The layers of a wing overlap only in part: it sends back up to 70 % of the light, not 99 % like the stack here."
+      },
+      "sweet": {
+        "trick": "The trick is the gap. The chitin of the layers is almost colourless, and so is air. Only the spacing is blue: change it or fill it, and you change the colour.",
+        "many": "That takes many layers. One alone sends back 15 % of the blue light in the model, and a part of every other colour too. Eight in step reach 99 % for blue, and the colours far from it mostly pass through.",
+        "water": "With water the experiment hardly works: it beads off the wing and scarcely gets into the gaps. Alcohol wets it easily."
+      }
+    },
+    "checks": {
+      "cases": {
+        "morpho": {
+          "dry": {
+            "title": "The dry wing: 452 nm",
+            "setting": "Air in gaps of 142 nm, 8 layers, light square on.",
+            "reads": "Twice the way through 54 nm of chitin and 142 nm of air makes one wavelength in the blue.",
+            "why": "Checks where the whole stack sends back most. The page looks for that place with every reflection counted, not with this formula."
+          },
+          "methanol": {
+            "title": "With methanol: 545 nm",
+            "setting": "Methanol in gaps of 142 nm, 8 layers, light square on.",
+            "reads": "The same gaps, filled with a liquid of refractive index 1.326: the colour moves into the green.",
+            "why": "Checks the drop on the wing. The stack’s strongest place is at 544 nm."
+          },
+          "nitrogen": {
+            "title": "In liquid nitrogen: 509 nm",
+            "setting": "Liquid nitrogen in gaps of 142 nm, 8 layers, light square on.",
+            "reads": "Liquid nitrogen has the smaller refractive index 1.200, and the colour moves less far.",
+            "why": "Checks a second liquid. The wing was seen to be brilliant green in it."
+          },
+          "mirror": {
+            "title": "Four layers as a mirror: 89 %",
+            "setting": "Air in gaps of 84 nm, 4 layers, light square on.",
+            "reads": "If each layer and each gap counts exactly a quarter of a wave, there is a short formula for the mirror.",
+            "why": "Checks how much light turns back, and not only which colour."
+          },
+          "slant": {
+            "title": "By hand: a slant of 45°",
+            "setting": "Air in gaps of 142 nm, 8 layers, the light slanted by 45°.",
+            "reads": "The slanting way in layer and gap, less the piece by which the first wave gets ahead outside.",
+            "why": "Checks the colour for slanting light by a second way. It is 351 nm.",
+            "step": "The angles follow from the law of refraction. For each layer and gap the detour is 2·n·d/cos θ less 2·d·tan θ times the sine of the angle outside; added up, 2·n·d·cos θ is left."
+          },
+          "pigment": {
+            "title": "By hand: how much blue does the brown let through?",
+            "setting": "Oil between the layers, so that the pigment shows.",
+            "reads": "A film of the pigment 160 nm thick lets only 12 % of light of 450 nm through.",
+            "why": "Checks the brown behind the layers.",
+            "step": "The thickness and the formula for k are in the paper. At 450 nm k = 0.47, and what gets through follows from the law of absorption, e to the power −4π·k·d/λ."
+          }
+        }
+      },
+      "symbols": {
+        "morpho_lambda": "wavelength of the light",
+        "morpho_n1": "refractive index of chitin",
+        "morpho_d1": "thickness of a layer",
+        "morpho_n2": "refractive index of what fills the gaps",
+        "morpho_d2": "width of a gap",
+        "morpho_R": "share of the light that comes back",
+        "morpho_N": "number of layers",
+        "morpho_theta": "angle of the light outside in the air",
+        "morpho_theta1": "angle of the light in the layer",
+        "morpho_theta2": "angle of the light in the gap",
+        "morpho_M": "share of the light that the pigment lets through once",
+        "morpho_k": "how strongly the pigment swallows light",
+        "morpho_d": "thickness of the pigment"
+      }
+    }
+  }
+}

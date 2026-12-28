@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "zipper": {
+      "at": {
+        "zip": "Dos cintas de tela llevan cada una una fila de dientes. Cada diente tiene un saliente en un lado y un hueco en el otro. Cerrada, cada saliente está en el hueco del diente siguiente. Tirar de lado no sirve, pero con un dedo en el cursor la cremallera se abre.",
+        "page": "Aquí la ve desde arriba, con un cursor transparente. Hágalo correr. Después curve las filas cada vez menos, hasta que se atasque."
+      },
+      "view_scene": "Dos filas de dientes vistas desde arriba: a la izquierda engranan, en el cursor transparente se separan curvándose, a la derecha están abiertas",
+      "view_bars": "Tres barras a la misma escala: el espacio en la fila recta, lo que necesita un diente con su saliente, el espacio en la curva",
+      "view_chart": "Gráfico: el espacio entre dos dientes según el radio de la curva; cuanto más suave la curva, más estrecho el espacio",
+      "scene": {
+        "hooks": "Salientes en su hueco: {{hooks}} de {{all}}"
+      },
+      "bars": {
+        "straight": "Espacio en la fila recta: {{mm}}",
+        "needed": "Un diente con saliente necesita: {{mm}}",
+        "opening": "Espacio en la curva: {{mm}}"
+      },
+      "chart": {
+        "up": "Espacio entre dos dientes en mm",
+        "needed": "discontinua: lo que necesita un diente",
+        "axis": "Radio de la curva en mm",
+        "caption": "El punto es el cursor al abrir la página. En la zona sombreada pasa un diente; más a la derecha el cursor se atasca."
+      },
+      "play": {
+        "title": "Hacer correr el cursor",
+        "hint": "El cursor corre hasta el final y la próxima vez vuelve. Suavice la curva o aumente el saliente y vea cuándo se atasca.",
+        "missing": "Diente que falta",
+        "missings": {
+          "none": "ninguno",
+          "one": "uno"
+        },
+        "kind": "Dientes de",
+        "kinds": {
+          "brass": "latón",
+          "coil": "espiral"
+        },
+        "size": "Tamaño",
+        "closed": "Tramo cerrado",
+        "closed_hint": "Lo que está cerrado, desde el extremo izquierdo. Si el cursor se atasca, tampoco se puede mover aquí.",
+        "bend": "Radio de la curva",
+        "bend_hint": "Cuánto curva el cursor las cintas. Un radio pequeño es una curva cerrada. Marca en 8 mm: el inicio de la página, supuesto.",
+        "knob": "Altura del saliente",
+        "knob_hint": "Cuánto entra un diente en el siguiente. El hueco es igual de profundo. Marca en 0,5 mm: supuesto.",
+        "reach": "Saliente delante de la cinta",
+        "reach_hint": "Cuánto se aleja el saliente del borde de la cinta. Cuanto más afuera en la curva, más se abren los dientes.",
+        "angle": "Ángulo del cursor",
+        "angle_hint": "Con qué inclinación se alejan las paredes del cursor de la fila cerrada. Marca en 25°: supuesto.",
+        "side": "Tirón lateral en cada cinta",
+        "side_hint": "Con qué fuerza separa las cintas junto al cursor, por ejemplo, un bolso lleno: las dos flechas. Marca en 20 N: el peso de dos kilos.",
+        "caption": "En color, los dientes engranados; el siguiente junto al cursor tiene un color propio. Las distancias, los salientes y la curva están a escala; la forma de los dientes está simplificada. La cuña oscura del centro es la lengüeta del cursor.",
+        "bars_caption": "La línea discontinua marca lo que necesita un diente. Si la barra inferior llega hasta ella, el diente pasa.",
+        "tiles": {
+          "widest": "Curva más suave que basta: radio",
+          "tilt": "Ángulo entre dos vecinos",
+          "needed_tilt": "Ángulo necesario",
+          "whole": "Rectos, 20 cm tendrían que alargarse",
+          "holds": "Debe aguantar de lado al menos",
+          "runs": "El cursor puede exigir como máximo",
+          "times": "Aguantar frente a deslizar, veces",
+          "close": "Cerrar contra el tirón lateral",
+          "drift": "El tirón lateral abre el cursor con"
+        },
+        "status": {
+          "stuck": "El cursor se atasca. En esta curva el espacio es de {{opening}} mm; un diente con su saliente necesita {{needed}} mm.",
+          "open": "Abierta: ningún saliente está en su hueco. En el cursor el espacio es de {{opening}} mm; un diente necesita {{needed}} mm.",
+          "closed": "Cerrada: los {{all}} salientes están en sus huecos. En la fila recta, en el modelo, ninguno puede salir.",
+          "way": "{{hooks}} de {{all}} salientes están sujetos. En el cursor el espacio es de {{opening}} mm y un diente necesita {{needed}} mm: pasan uno tras otro."
+        }
+      },
+      "model": {
+        "teeth": "Entre dos vecinos de una fila hay siempre un diente de la otra. En la fila recta apenas tiene holgura. Para salir necesitaría sitio para un saliente a ambos lados: a uno para el suyo, al otro para el del vecino:",
+        "locked": "Aquí la holgura es de 0,14 mm; harían falta dos veces 0,5 mm. El diente está sujeto, y todos los demás también.",
+        "bend": "El cursor curva las dos cintas hacia fuera. Los dientes están en el lado exterior de la curva y se abren como dedos. Junto a la cinta su distancia no cambia; delante, en el saliente, crece:",
+        "opening": "Al empezar la página, el espacio crece de 1,34 a 2,29 mm. En el cursor un diente solo tiene que pasar un saliente cada vez, y para eso necesita 1,70 mm. Pasa.",
+        "missing": "Si falta un diente, quedan sujetos 29 salientes en lugar de 31. Los dos dientes de enfrente solo están sujetos por un lado. En el modelo el cursor sigue corriendo, pues solo necesita un diente cada vez. El modelo no calcula cuánto más débil es ese punto.",
+        "history": "Gideon Sundbäck obtuvo en 1917 la patente de los dientes iguales con hueco y saliente. Puso diez u once por pulgada en lugar de cuatro. Cuando una cremallera ya no cierra, a menudo la causa es un cursor gastado."
+      },
+      "computed": {
+        "closed_form": "Todo son fórmulas cerradas; no interviene el tiempo. Igualando el espacio a lo que necesita un diente se obtiene la curva más suave que aún basta:",
+        "widest": "Aquí son 21,2 mm. Dos vecinos forman entonces un ángulo de 6,9°. Este ángulo solo depende del saliente, de la holgura y de la distancia del saliente a la cinta.",
+        "slider": "El cursor es también una cuña. Si algo separa las cintas de lado, estas aprietan sus paredes inclinadas. Con rozamiento, cerrar exige la fuerza F y, al soltarlo, el tirón lateral lo abre con F′:",
+        "wedge": "Con 20 N en cada cinta y 25° son 29,4 N para cerrar y 9,7 N que lo abren. Si el ángulo es menor que el de rozamiento, 11,3°, el cursor se queda quieto y F′ deja de valer. Por eso muchos cursores llevan un pequeño seguro que entra entre los dientes.",
+        "link_wedge": "Por qué una cuña se queda o se sale lo muestra:",
+        "assumed": "La distancia entre dientes, diez por pulgada, viene de una fuente. Son supuestos su grosor de 1,2 mm, el saliente, la curva, el ángulo y el coeficiente de rozamiento 0,2. Se cuenta un saliente a la vez, porque en el cursor un diente pasa primero a un vecino y luego al otro. Si ambos salientes tuvieran que quedar libres a la vez, el radio solo podría ser de 8,9 mm.",
+        "left_out": "Se deja fuera que los dientes y la cinta ceden. Los dientes reales pueden flexionarse un poco y saltar uno sobre otro. En la de espiral son las vueltas de un hilo de plástico; también ahí se dibujan dientes sueltos. Las fuerzas de aguante y deslizamiento no se calculan: vienen de una tabla para equipos de organismos de EE. UU."
+      },
+      "sweet": {
+        "answer": "Aguanta porque en la fila recta cada diente está sujeto por sus vecinos. Para soltarlos todos a la vez, 20 cm de cremallera tendrían que alargarse 68 mm en el modelo, es decir, un 34 %.",
+        "trick": "El truco es la curva. En el cursor un diente solo tiene que pasar un saliente cada vez, y para eso basta un 14 %. La curva lo consigue en los salientes sin estirar la cinta. Para ello basta con que dos vecinos giren 6,9° uno respecto al otro.",
+        "forces": "Lo grande que puede ser la diferencia lo muestra una tabla de 1998 para compras de organismos de EE. UU. Una cremallera de latón del tamaño 5 debe aguantar de lado al menos 578 N, el peso de 59 kg. Su cursor puede exigir como máximo 11 N, 52 veces menos.",
+        "link_sewing": "Se cose con una costura que también se cierra lazada a lazada:"
+      },
+      "symbols": {
+        "s": "holgura de un diente en la fila recta",
+        "P": "distancia de un diente al siguiente de la misma fila",
+        "t": "grosor de un diente sin el saliente",
+        "h": "altura del saliente",
+        "g": "espacio entre dos vecinos en la curva, junto a los salientes",
+        "w": "distancia del saliente al borde de la cinta",
+        "R": "radio de la curva",
+        "theta": "ángulo entre dos vecinos",
+        "F": "fuerza para cerrar",
+        "Fopen": "fuerza que abre el cursor",
+        "S": "tirón lateral en cada cinta",
+        "alpha": "ángulo de las paredes del cursor",
+        "mu": "coeficiente de rozamiento, 0,2",
+        "phi": "ángulo de rozamiento"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "zipper_P": "distancia de un diente al siguiente de la misma fila",
+        "zipper_t": "grosor de un diente sin el saliente",
+        "zipper_h": "altura del saliente",
+        "zipper_w": "distancia del saliente al borde de la cinta",
+        "zipper_R": "radio de la curva",
+        "zipper_theta": "ángulo entre dos vecinos",
+        "zipper_F": "fuerza para cerrar",
+        "zipper_Fopen": "fuerza que abre el cursor",
+        "zipper_S": "tirón lateral en cada cinta",
+        "zipper_alpha": "ángulo de las paredes del cursor",
+        "zipper_mu": "coeficiente de rozamiento, 0,2",
+        "zipper_n": "dientes por pulgada",
+        "zipper_N": "fuerza perpendicular a cada pared",
+        "zipper_Fq": "fuerza lateral que la cremallera debe aguantar como mínimo",
+        "zipper_Fz": "fuerza que el cursor puede exigir como máximo"
+      },
+      "cases": {
+        "zipper": {
+          "pitch": {
+            "title": "Distancia entre dientes: 2,54 mm",
+            "setting": "El inicio de la página.",
+            "reads": "El ángulo entre dos vecinos por el radio de la curva.",
+            "why": "Comprueba que junto a la cinta se conserva la distancia entre dientes: diez por pulgada."
+          },
+          "holds": {
+            "title": "Latón, tamaño 5: aguanta 578 N de lado",
+            "setting": "El inicio de la página.",
+            "reads": "Lo que la cremallera debe aguantar de lado como mínimo.",
+            "why": "Comprueba que la tabla se lee y se convierte bien a newtons: 130 libras."
+          },
+          "runs": {
+            "title": "Espiral, tamaño 5: cursor, 8,9 N como máximo",
+            "setting": "Como al inicio, con dientes de espiral.",
+            "reads": "Lo que el cursor puede exigir como máximo.",
+            "why": "Comprueba la otra línea de la tabla con el otro tipo de dientes: 2 libras."
+          },
+          "bend": {
+            "title": "La curva más suave: 21,2 mm de radio",
+            "setting": "El inicio de la página.",
+            "reads": "El mayor radio con el que un diente aún pasa.",
+            "why": "Comprueba la condición en que se basa toda la página. Ninguna fuente leída la da como fórmula.",
+            "step": "En los salientes deben caber dos grosores y un saliente: 2·1,2 + 0,5 = 2,9 mm. Junto a la cinta hay 2,54 mm. La diferencia de 0,36 mm sobre una distancia de 3 mm da el ángulo 0,12. El radio es 2,54 mm / 0,12 = 21,2 mm."
+          },
+          "close": {
+            "title": "Cerrar contra 20 N: 29,4 N",
+            "setting": "El inicio de la página.",
+            "reads": "La fuerza para cerrar contra el tirón lateral.",
+            "why": "Comprueba el cursor como cuña con rozamiento en ambas paredes.",
+            "step": "De lado deben sumarse 20 N: N·(cos 25° − 0,2·sen 25°) = 20 N, así que N = 24,3 N. A lo largo, las dos paredes juntas dan 2·24,3 N·(sen 25° + 0,2·cos 25°) = 29,4 N."
+          },
+          "drift": {
+            "title": "El tirón lateral abre el cursor: 9,7 N",
+            "setting": "El inicio de la página.",
+            "reads": "La fuerza con que el tirón lateral abre el cursor.",
+            "why": "Comprueba que ahora el rozamiento frena la apertura. Ya en 1913 Sundbäck describió cómo, al separar los extremos, el cursor baja.",
+            "step": "El rozamiento cambia de sentido: N·(cos 25° + 0,2·sen 25°) = 20 N, así que N = 20,2 N. A lo largo quedan 2·20,2 N·(sen 25° − 0,2·cos 25°) = 9,7 N."
+          }
+        }
+      }
+    }
+  }
+}

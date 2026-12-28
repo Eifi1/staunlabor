@@ -1,0 +1,201 @@
+{
+  "experiments": {
+    "drone": {
+      "at": {
+        "drone": "A small drone hovers in the air. It has no rudder and no flap, only four propellers that pull rigidly upwards. Two turn to the left, two to the right, neighbours always against each other. All that can be changed is how fast each one turns.",
+        "page": "At the top you see the drone from above; the wedge points ahead. The number in each propeller says how much more or less it pulls than in hover. Choose a motion, start, and see which propellers pull harder. What happens when a gust comes?"
+      },
+      "view_scene": "The drone from above over the ground, below it from behind and from the right, with the pull of its four propellers",
+      "view_chart": "Chart: the thrust of the four propellers during the flight, compared with hovering",
+      "view_patterns": "Four small drones from above with plus and minus at their propellers, one for each motion",
+      "scene": {
+        "above": "From above",
+        "behind": "From behind",
+        "side": "From the right"
+      },
+      "chart": {
+        "order": "Order",
+        "gust": "Gust",
+        "time": "Time in s",
+        "front_left": "front left",
+        "front_right": "front right",
+        "back_left": "back left",
+        "back_right": "back right"
+      },
+      "patterns": {
+        "climb": "climb",
+        "pitch": "tilt forward",
+        "roll": "tilt to the right",
+        "turn": "turn to the right"
+      },
+      "play": {
+        "title": "Five seconds of flight",
+        "hint": "Give an order and start the flight. Tilt and climb hold for one second and then, for one second, the other way round, so that the drone brakes again. It turns for both seconds.",
+        "caption": "Shown {{pace}} times slower; the propellers turn far slower still in the picture than in truth. The drone stays in the middle and the ground slides away beneath it: 25 cm from line to line. In the two lower pictures the lines show the height, one every 50 cm.",
+        "chart_caption": "The thrust of each propeller over the whole flight. The line is its thrust in hover: above it the propeller pulls harder, below it less. At the top right stands how much the full swing means.",
+        "orders": {
+          "climb": "Climb",
+          "pitch": "Forward",
+          "roll": "To the right",
+          "turn": "Turn"
+        },
+        "pitch_deg": "Tilt forward",
+        "pitch_deg_hint": "Below zero it tilts backwards.",
+        "roll_deg": "Tilt to the right",
+        "roll_deg_hint": "Below zero it tilts to the left.",
+        "turn_deg_s": "Turn to the right",
+        "turn_deg_s_hint": "Clockwise, seen from above. Below zero it turns to the left.",
+        "climb_m_s2": "Acceleration upwards",
+        "climb_m_s2_hint": "Below zero it sinks.",
+        "brake": "The controller’s brake",
+        "brake_hint": "How strongly the controller holds against any tilting motion, the faster the more. At zero it only sets the drone upright and does not brake.",
+        "air": "Air",
+        "air_gust": "with a gust",
+        "air_calm": "calm",
+        "status": {
+          "ready": "It hovers: all four propellers pull alike.",
+          "first": "First second: the order holds as set.",
+          "second": "Second second: tilt and climb are now ordered the other way round.",
+          "turns": "The order is only: turn.",
+          "none": "No order: it goes on hovering.",
+          "after": "The order is over. Now it is to stay level.",
+          "gust": "A gust pushes it over to the right.",
+          "after_gust": "The gust is over. The controller is to set the drone upright again.",
+          "still": "It hangs level in the air and stands still, {{m}} m from the start.",
+          "drifts": "It hangs level in the air but drifts on at {{v}} m/s.",
+          "sways": "It is still swaying, by up to {{deg}}°.",
+          "tipped": "After {{t}} s it has tipped further than {{deg}}°. Here the model ends."
+        },
+        "tiles": {
+          "hover": "Thrust of each propeller in hover",
+          "rpm": "Propeller speed in hover",
+          "most": "Strongest thrust, hover = 100",
+          "least": "Weakest thrust, hover = 100",
+          "top": "Top speed over the ground",
+          "away": "Distance from the start at the end",
+          "turned": "Turned by the end",
+          "tilt": "Largest tilt from the gust on",
+          "brake": "The least brake the controller needs"
+        }
+      },
+      "model": {
+        "intro": "A propeller pushes air down and is pulled up in return. This force is called thrust. It grows with the square of the speed of turning:",
+        "thrust": "Twice as fast means four times the thrust. The page’s drone weighs 429 g. In hover each propeller carries a quarter of it, 1.05 N, and for that makes some 3450 turns a minute.",
+        "tilt_intro": "If the two propellers at the back pull harder than the two in front, the tail rises and the drone tips forward. This tipping effect is called torque. Sideways it works just the same, with left and right:",
+        "tilt": "The difference tips the drone, it does not hold it: once the wanted tilt is reached, all four pull alike again. At a tilt of 15° each pulls 4 % more than in hover, so that the drone does not sink.",
+        "turn_intro": "Each propeller turns against the resistance of the air and in doing so pushes the body the other way. In hover, two that turn left and two that turn right cancel out. If one pair pulls harder, the drone turns about itself, seen from above against that pair:",
+        "turn": "No long lever helps here. A newton of difference turns the drone about itself with a lever of 3.0 cm but tips it with 12.6 cm. That is why turning needs more difference than tipping: 4.2 times as much for the same torque.",
+        "flight_intro": "No propeller can push forward. For that the whole drone has to tilt: then the thrust points forward at a slant. If it keeps its height meanwhile, it accelerates by",
+        "flight": "At 15° that is 2.6 m/s². Level again, it simply flies on. To stop, it has to tilt back for as long. So in the page’s example it reaches 2.5 m/s and, in calm air, comes to a stand after 2.6 m.",
+        "link_helicopter": "A helicopter has only one large rotor and so needs a second at its tail:"
+      },
+      "computed": {
+        "mix_intro": "The controller reckons the other way round. It knows how much thrust it wants in all and which three torques, and shares them out among the four propellers:",
+        "mix": "The signs are the patterns of plus and minus in the picture in the part on the trick. Each pattern leaves the three other motions untouched. That is why the drone can do everything at once as long as no motor reaches its limit.",
+        "control_intro": "By itself it does not stay upright, for nothing pulls it back to the level. A controller measures tilt and tipping motion all the time and asks for a torque:",
+        "control": "The first part sets upright, the second brakes. The page’s gust tips the drone by 18°, then the controller has it back. But it holds only the tilt, not the place: afterwards the drone drifts sideways at 0.7 m/s. To stay where it is, it would also have to know where it is.",
+        "edge_intro": "With no brake at all it rocks itself up as soon as something nudges it. The reason is that the thrust lags a little behind the order: the motor needs time to turn faster. It calms down only if",
+        "edge": "With the page’s numbers the limit lies at 2.5 per second. At zero the drone tips over after 1.7 s in the page’s example, even without a gust. The condition follows from the criterion of Routh and Hurwitz, as long as no motor hits its limit.",
+        "link_autopilot": "The same idea with three parts keeps a car at its speed on a hill:",
+        "data": "Mass, arms, inertia and thrust come from a table on the Parrot AR.Drone 2.0 (M. Karahan, 2023), the limits of the propellers’ speed from data on the version before it. The motors’ lag, 39 ms, was measured on another small drone. The strength of the controller and of the gust are assumed.",
+        "left_out": "Not reckoned: the air’s drag, which slows a drone in flight; the effect of the three rotations on each other, which counts at large tilts; the propellers’ gyroscopic effect; and the errors of the sensors."
+      },
+      "sweet": {
+        "trick": "The drone steers by differences. If the back ones pull harder, it tips forward and flies ahead. If the left ones pull harder, it goes to the right. If the two that turn left pull harder, which stand diagonally opposite, it turns to the right. And if all four pull harder, it climbs.",
+        "caption": "Plus: more thrust than in hover. Minus: less. The wedge points ahead.",
+        "count": "Four propellers are four numbers one can choose freely, and they are just enough for four motions: climbing, tipping forward and sideways, turning. This drone cannot slide sideways while staying level.",
+        "lost": "If a motor fails and the controller does not answer, this drone tips by a right angle within 0.21 s in the model. If it stops the propeller opposite as well, the drone stays balanced. But the two that are left turn the same way, and nothing holds against them: without the air’s drag it spins three times a second after 0.8 s. Besides, each would have to pull 2.1 N, the most it can.",
+        "real": "Real drones have flown on with three propellers in this way, for instance in trials by the University of Zurich and Delft University of Technology. Their controller gives up the turning and saves tilt and height. The drone whirls about itself at over 20 rad/s meanwhile, more than three turns a second."
+      },
+      "symbols": {
+        "F": "thrust of a propeller",
+        "Kf": "thrust factor of the propeller",
+        "Omega": "angular speed of the propeller",
+        "M": "torque that tips forward",
+        "h": "distance of the propellers from the centre line",
+        "F1": "thrust of the propellers: 1 front right, 2 back right, 3 back left, 4 front left; 1 and 3 turn to the left",
+        "N": "torque that turns to the right",
+        "Km": "torque factor of the propeller",
+        "a": "acceleration forward",
+        "g": "acceleration of free fall",
+        "theta": "tilt",
+        "Fi": "thrust asked of propeller i",
+        "T": "thrust in all",
+        "R": "torque that tips to the right",
+        "I": "moment of inertia about the tipping axis",
+        "KP": "how strongly the controller sets upright",
+        "theta0": "tilt asked for",
+        "KD": "the controller’s brake",
+        "rate": "how fast the tilt changes",
+        "tau": "the motors’ lag"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "drone_g": "acceleration of free fall",
+        "drone_Kf": "thrust factor of the propeller",
+        "drone_theta": "tilt",
+        "drone_KD": "the controller’s brake",
+        "drone_KP": "how strongly the controller sets upright",
+        "drone_tau": "the motors’ lag",
+        "drone_Km": "torque factor of the propeller",
+        "drone_m": "mass of the drone",
+        "drone_s": "way from the start",
+        "drone_t": "length of each half of the order, 1 s",
+        "drone_n": "speed of the propeller",
+        "drone_a": "acceleration upwards",
+        "drone_psi": "angle it has turned by",
+        "drone_r": "speed of turning ordered",
+        "drone_A1": "first swing after the gust",
+        "drone_A2": "next swing to the same side",
+        "drone_alpha": "angular acceleration of the drone",
+        "drone_Iz": "moment of inertia about the upright axis"
+      },
+      "cases": {
+        "drone": {
+          "hover": {
+            "title": "In hover: 3300 turns a minute",
+            "setting": "No order, brake 10, calm air.",
+            "reads": "The propeller speed in hover.",
+            "why": "Checks mass and thrust factor against the speed given for the motors. That figure is for the drone’s first version, the table for the second with its indoor hull. So 5 % are allowed."
+          },
+          "flight": {
+            "title": "10° forward and back: 1.73 m",
+            "setting": "Tilt forward 10°, no other order, brake 10, calm air.",
+            "reads": "How far it is from the start at the end.",
+            "why": "Checks that tilting takes it forward and tilting back stops it. By hand the tilt is there at once; in the model it takes a moment and overshoots a little. So 1 % is allowed.",
+            "step": "9.81 m/s² times tan 10° is 1.73 m/s². A second of speeding up and a second of braking give twice half of that in metres, so 1.73 m."
+          },
+          "climb": {
+            "title": "Climb a second, brake a second: 2 m up",
+            "setting": "Acceleration upwards 2 m/s², no other order, brake 10, calm air.",
+            "reads": "How far it is from the start at the end.",
+            "why": "Checks that four propellers pulling alike only lift, and that the motors’ lag changes nothing about the way.",
+            "step": "2 m/s² for a second gives 1 m of way and 2 m/s of speed. Braking for a second adds another 1 m."
+          },
+          "turn": {
+            "title": "45° a second for two seconds: 90°",
+            "setting": "Turn to the right 45°/s, no other order, brake 10, calm air.",
+            "reads": "By how much it has turned at the end.",
+            "why": "Checks that a difference between the pairs only turns: tilt and height stay as they were.",
+            "step": "What the drone misses while starting to turn it makes up for while stopping. What is left is 45° times two seconds."
+          },
+          "edge": {
+            "title": "Right at the limit: it goes on swaying just as far",
+            "setting": "No order, brake 2.5024, with a gust.",
+            "reads": "The second swing to the right, divided by the first.",
+            "why": "Checks how much brake the controller needs at the least. With less the swaying grows, with more it dies away. The flight is kept fifty times a second, so 1 % is allowed.",
+            "step": "Motor and tipping together give an equation of the third degree. By Routh and Hurwitz it dies away exactly when the brake is greater than 64 per s² times 0.0391 s, that is 2.5024 per second."
+          },
+          "spin": {
+            "title": "Only two propellers: 26 rad/s² of spin",
+            "setting": "No order, brake 10, calm air.",
+            "reads": "How fast the spin builds up when only two opposite propellers carry the drone. The page says it in its text; it does not show this flight.",
+            "why": "Checks why two that turn left and two that turn right are needed: without the one pair nothing cancels the turning effect of the other.",
+            "step": "Together the two carry 4.21 N. Times 0.0301 m, the torque factor over the thrust factor, that is 0.127 N·m. Divided by 0.0048 kg·m² it gives 26.4 rad/s²."
+          }
+        }
+      }
+    }
+  }
+}

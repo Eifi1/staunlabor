@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "birdduet": {
+      "at": {
+        "bird": "Some songbirds give out two notes at once, and the two need not fit together. In an Australian magpie (Gymnorhina tibicen) 1538 Hz were measured on the left and 1775 Hz on the right: about two and a half semitones apart, a step no piano has.",
+        "organ": "A bird’s vocal organ, the syrinx, sits not up in the throat but at the bottom of the windpipe, where it forks into two branches. In songbirds each branch has a pair of fleshy pads of its own, the labia. When breath streams between them, they swing.",
+        "page": "The page shows both: on the left the fork of the windpipe with the swinging labia, on the right the pitches over time, as in a sonogram. Below them stands the sound that both sides make together."
+      },
+      "play": {
+        "title": "Two notes, each on its own",
+        "hint": "Let one note rise and the other fall. Then shut one side.",
+        "way": "The two sides sing",
+        "way_duet": "at once",
+        "way_relay": "in turn",
+        "open": "Open",
+        "open_both": "both",
+        "open_left": "left only",
+        "open_right": "right only",
+        "magpie": "Australian magpie",
+        "mockingbird": "Mockingbird",
+        "semitones": "st",
+        "left_hz": "Left note, start",
+        "left_hz_hint": "How high the left side sings as the syllable begins.",
+        "left_glide": "Left note glides by",
+        "left_glide_hint": "In semitones (st) over the whole syllable; a minus means down. 12 semitones are an octave, twice the frequency.",
+        "right_hz": "Right note, start",
+        "right_hz_hint": "How high the right side sings as the syllable begins.",
+        "right_glide": "Right note glides by",
+        "right_glide_hint": "In semitones (st) over the whole syllable; a minus means down.",
+        "high_hz": "Start, right side",
+        "high_hz_hint": "A northern cardinal begins such syllables at 6 to 7 kHz, that is 6000 to 7000 Hz.",
+        "switch_hz": "Change to the left",
+        "switch_hz_hint": "At this pitch the left side takes over. In the northern cardinal usually between 3500 and 4000 Hz.",
+        "low_hz": "End, left side",
+        "low_hz_hint": "The northern cardinal glides down to about 2000 Hz.",
+        "time": "Moment in the syllable",
+        "time_hint": "The syllable lasts half a second here. That is our choice.",
+        "listen": "Listen",
+        "sound_hint": "Set the volume low first. You hear the syllable at its real pace, made of two pure sine tones. It is no recording of a bird.",
+        "caption": "The syrinx seen from behind, ten times slowed; the labia are drawn a hundred times slower still, and much enlarged. Thick lines: the pitches of the two sides. Dashed: how the right note would run if it were an overtone of the left. Below, ten thousandths of a second of the sound, with its swelling in colour while both sides sound.",
+        "left_tile": "Left side",
+        "right_tile": "Right side",
+        "difference_tile": "Difference",
+        "swell_tile": "From swell to swell",
+        "status": {
+          "moves": "The right note lies {{from}} semitones above the left at first and {{to}} at the end (minus: below). Overtones of a single voice would keep their distance.",
+          "kept": "The right note stays {{from}} semitones above the left (minus: below). From the lines alone they could also be two overtones of a single voice.",
+          "same": "Both sides sing the same note: only one is heard.",
+          "only_left": "Only the left side is open, so one note sounds alone: {{from}} Hz at the start, {{to}} Hz at the end.",
+          "only_right": "Only the right side is open, so one note sounds alone: {{from}} Hz at the start, {{to}} Hz at the end.",
+          "relay_both": "The right side begins at {{high}} kHz; at {{change}} kHz the left takes over and sings down to {{low}} kHz. In this model no seam shows.",
+          "relay_left": "Only the left side is open: the beginning from {{high}} to {{change}} kHz is missing, and only then does it sound, down to {{low}} kHz.",
+          "relay_right": "Only the right side is open: the note glides from {{high}} to {{change}} kHz and breaks off. The part down to {{low}} kHz is missing."
+        }
+      },
+      "view": {
+        "label": "The syrinx, the pitches of its two sides, and the sound",
+        "windpipe": "Windpipe",
+        "left": "left",
+        "right": "right",
+        "sings": "sings",
+        "silent": "silent",
+        "sound": "Sound, 10 ms about the moment"
+      },
+      "model": {
+        "intro": "In the model each side sings a pure sine tone, both equally loud, and neither affects the other. Over the syllable each note glides the way the ear measures steps: by equally many semitones in equal times. In the picture, whose height is divided by octaves, that makes a straight line.",
+        "glide": "The pitch at the time t: after the whole syllable it has moved by g semitones, and twelve of them double the frequency.",
+        "sum": "The sound is the sum of two sine waves. Rewritten, it is one fast swing whose size swells and fades more slowly.",
+        "swell": "The sound swells as often a second as the two frequencies differ. For the Australian magpie that is 1775 − 1538 = 237 times, once every 4.2 ms. The researchers found just this pattern in the recording while both sides sang.",
+        "interval": "The distance between the two notes in semitones. What counts is the ratio of the frequencies, not their difference.",
+        "overtones": "A single voice holds several notes too: its overtones, at two, three, four times the lowest frequency. When the voice glides, all of them glide along and every ratio stays. At the start the right note lies an octave above the left here and could be its first overtone. At the end three semitones are left: one voice alone cannot do that.",
+        "left_out": "Left out are the overtones of each side, what the windpipe and the beak do to the sound, the breath, and any effect of one side on the other. The syllable’s length and course are our choice; measured are only the pairs of notes of the two birds one can pick. In the mockingbird too, the higher note came from the right side."
+      },
+      "computed": {
+        "no_steps": "Nothing is reckoned in time steps: pitch, sound and swelling follow for every moment straight from formulas.",
+        "turns": "How often a side has swung to and fro by the time t: the pitch summed up over time. If the note stays level (g = 0), it is simply frequency times time.",
+        "change": "If the sides sing in turn, this formula says after what part of the syllable the left takes over. From 7 by way of 3.75 down to 2 kHz it is almost exactly half.",
+        "sound": "What you hear is the same sum, worked out value by value; only the beginning and the end are faded so that nothing clicks."
+      },
+      "sweet": {
+        "answer": "The bird has two sources of sound. Its vocal organ sits at the fork of the windpipe, and each of the two branches has labia of its own, set by themselves. That is why one note can rise while the other falls.",
+        "human": "People too can sound two notes at once, in overtone singing. They shape mouth and throat so that one overtone of their own voice stands out loudly. But the second note always remains a multiple of the first.",
+        "relay": "Two sources are of use in turn as well. The northern cardinal sings syllables that begin at 6 or 7 kHz and glide down to 2 kHz in one go. The right side sings the high part, the left the low; it usually changes between 3.5 and 4 kHz, so exactly that neither ear nor sonogram gives the seam away.",
+        "canary": "In the canary too the sides are tuned differently: notes below about 2.6 kHz mostly come from the left, those above about 3.5 kHz from the right.",
+        "caution": "Still, two lines in a sonogram do not prove two sides. In mockingbirds sounds were also found in which a single side gave out two unrelated notes at once. That was certain only once the airflow on each side was measured separately. The model here does not know this case.",
+        "links": "Related:"
+      },
+      "symbols": {
+        "f": "pitch at the time t",
+        "f0": "pitch at the start of the syllable",
+        "g": "glide over the whole syllable, in semitones",
+        "t": "time since the start of the syllable",
+        "T": "length of the syllable",
+        "p": "sound; one side alone swings by 1",
+        "n": "swings up to the time t",
+        "nL": "swings of the left side so far",
+        "nR": "swings of the right side so far",
+        "I": "distance between the notes, in semitones",
+        "fL": "frequency of the left note",
+        "fR": "frequency of the right note",
+        "tw": "moment of the change",
+        "fh": "pitch at the start, right side",
+        "fw": "pitch at the change",
+        "fl": "pitch at the end, left side"
+      }
+    },
+    "checks": {
+      "cases": {
+        "birdduet": {
+          "magpie": {
+            "title": "The Australian magpie, measured",
+            "setting": "Left 1538 Hz, right 1775 Hz, both level.",
+            "reads": "The two notes differ by 237 Hz, and that is how often a second the sound swelled in the recording.",
+            "why": "Checks that the two sides simply add up: so the researchers read their recording too."
+          },
+          "period": {
+            "title": "From swell to swell",
+            "setting": "The same two notes of the Australian magpie.",
+            "reads": "4.2 ms pass between two swells.",
+            "why": "Checks the time one sees at the bottom of the picture. The source gives one decimal, so 1.2 % is allowed."
+          },
+          "mockingbird": {
+            "title": "The mockingbird, measured",
+            "setting": "Left 2145 Hz, right 2695 Hz, both level.",
+            "reads": "The difference is 550 Hz, as much as the swelling that was measured.",
+            "why": "Checks the same with a second bird and other notes."
+          },
+          "interval": {
+            "title": "Between the keys",
+            "setting": "The two notes of the Australian magpie.",
+            "reads": "The right note lies 2.48 semitones above the left, almost midway between two keys and three.",
+            "why": "Checks the distance that the page gives in semitones.",
+            "step": "The source gives only the two frequencies. Sought is what part of an octave their ratio makes: the exponent of 2 is closed in on by repeated halving and multiplied by twelve. The page takes the logarithm."
+          },
+          "relay": {
+            "title": "The cardinal changes half-way",
+            "setting": "In turn: from 7000 Hz by way of 3750 Hz, the middle of the range reported, to 2000 Hz.",
+            "reads": "The right side’s share of the syllable: 0.498, almost exactly half.",
+            "why": "Checks when the colour changes in the picture. That the note falls by equally many semitones in equal times is our assumption.",
+            "step": "The source gives only the start, the change and the end. Here the pitch sinks in equal little steps of one ten-thousandth, and one counts how many it takes to the change and how many to the end."
+          }
+        }
+      },
+      "symbols": {
+        "birdduet_Df": "difference of the two notes",
+        "birdduet_fR": "right note",
+        "birdduet_fL": "left note",
+        "birdduet_Ts": "time from swell to swell",
+        "birdduet_I": "distance between the notes, in semitones",
+        "birdduet_S": "the right side’s share of the syllable",
+        "birdduet_N": "steps down to the pitch f",
+        "birdduet_f": "pitch reached",
+        "birdduet_q": "what a step leaves of the pitch"
+      }
+    }
+  }
+}

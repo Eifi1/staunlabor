@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "steamlocomotive": {
+      "at": {
+        "steam": "Il cilindro di una locomotiva a vapore, aperto. A sinistra entra vapore fresco e spinge il pistone verso destra. A metà corsa la valvola si chiude. Il pistone va avanti lo stesso: il vapore rinchiuso si espande e spinge ancora, solo sempre più debolmente. Al ritorno il vapore spinge da destra.",
+        "diagram": "Sotto, un punto segna quanto preme il vapore a sinistra lungo il tragitto del pistone. L’area che percorre tutt’attorno è il lavoro di un giro su questo lato. Regoli quando si chiude la valvola e confronti il vapore che costa un kilowattora."
+      },
+      "play": {
+        "title": "Chiuda il vapore",
+        "hint": "Scelga dopo quale parte della corsa si chiude la valvola di ammissione.",
+        "cuts_label": "La valvola si chiude",
+        "cutoff": "Valvola chiusa dopo",
+        "cutoff_hint": "In percentuale del tragitto del pistone. I tecnici lo chiamano grado di ammissione.",
+        "pressure": "Pressione del vapore fresco",
+        "pressure_hint": "Misurata da zero; l’aria ha circa 1 bar. Un manometro sulla caldaia segna 1 bar in meno.",
+        "clearance": "Spazio morto",
+        "clearance_hint": "Il posto che resta accanto al pistone e nei condotti quando il pistone è proprio in fondo, in percentuale del volume della corsa. Anche questo va riempito di vapore ogni volta.",
+        "back": "Contropressione",
+        "back_hint": "Quanto preme il vapore usato sull’altra faccia del pistone. All’aria aperta è poco più di 1 bar, verso un condensatore molto meno.",
+        "crank": "Manovella",
+        "crank_hint": "La giri a mano; la macchina si ferma per questo.",
+        "rate": "Vapore per kilowattora",
+        "stroke": "Vapore per corsa",
+        "mean": "Pressione netta media sul pistone",
+        "force": "Forza media sul pistone",
+        "end": "Pressione a fine corsa",
+        "share": "Lavoro dopo la chiusura",
+        "caption": "Il cilindro e il diagramma hanno la stessa larghezza: il punto sta sempre sotto la faccia sinistra del pistone. Più forte è il colore, più alta è la pressione. La ruota è disegnata in piccolo e solo accanto; qui la macchina va molto rallentata.",
+        "cuts": {
+          "whole": "Mai",
+          "start": "Dopo l’85 %",
+          "run": "Dopo il 30 %",
+          "early": "Dopo il 10 %"
+        },
+        "status": {
+          "whole": "La valvola resta aperta per tutta la corsa e il vapore esce a {{end}} bar, forte come è entrato. Un kilowattora costa {{steam}} kg di vapore.",
+          "early": "Chiusa al {{cutoff}} % della corsa. Poi il vapore rinchiuso fornisce ancora il {{share}} % del lavoro. Un kilowattora costa {{steam}} kg di vapore invece di {{full}} kg con la valvola aperta.",
+          "over": "Chiusa al {{cutoff}} % della corsa. Il vapore si espande troppo: alla fine preme con {{end}} bar, meno dei {{back}} bar sull’altro lato, e frena. Un kilowattora costa {{steam}} kg di vapore invece di {{full}} kg con la valvola aperta."
+        }
+      },
+      "scene": {
+        "in": "A sinistra: ammissione aperta",
+        "shut": "A sinistra: chiuso, il vapore si espande",
+        "out": "A sinistra: scarico aperto",
+        "pressure": "Pressione a sinistra del pistone, bar",
+        "way": "Tragitto del pistone, %",
+        "wheel": "Ruota"
+      },
+      "legend": {
+        "open": "lavoro a valvola aperta",
+        "after": "lavoro dopo la chiusura",
+        "loss": "frena alla fine"
+      },
+      "chart": {
+        "up": "kg di vapore per kilowattora",
+        "along": "Valvola chiusa dopo, % della corsa",
+        "measured": "misurato in Illinois",
+        "model": "modello"
+      },
+      "view_cylinder": "Un cilindro a vapore con il pistone; sotto, la pressione lungo il tragitto del pistone",
+      "view_chart": "Vapore per kilowattora secondo quando si chiude la valvola: il modello e sette misure",
+      "model": {
+        "intro": "Finché la valvola è aperta, il vapore preme con tutta la pressione della caldaia. Poi ne resta rinchiusa una quantità fissa, e la sua pressione scende quanto più posto ha: in uno spazio doppio, a circa la metà. Dall’altra parte del pistone lo scarico è aperto.",
+        "expands": "Dopo la chiusura la pressione scende nella stessa misura in cui cresce lo spazio. Conta anche lo spazio morto in fondo al cilindro.",
+        "mean": "La pressione media su tutta la corsa: prima piena, poi la parte con il logaritmo per il vapore che si espande, meno la contropressione. È l’altezza di un rettangolo grande quanto l’area del diagramma.",
+        "rate": "Il vapore per un kilowattora: quello che consuma una corsa, diviso per quello che rende. 36 bar per un metro cubo sono esattamente un kilowattora.",
+        "valve": "Sono disegnati quattro sportelli, due per estremità. In molte locomotive fa tutto un solo cassetto scorrevole, tirato avanti e indietro da un sistema di aste mosso dalla ruota. Il macchinista regola queste aste: decidono il senso di marcia e il momento in cui il vapore viene chiuso.",
+        "history": "James Watt descrisse l’idea in una lettera del 1769 e ottenne un brevetto nel 1782. Il diagramma risale al suo collaboratore John Southern: nel 1796 fece muovere una matita dalla pressione e una tavoletta dal pistone."
+      },
+      "computed": {
+        "intro": "Tutto sta in formule chiuse, senza passi di tempo. Il cilindro è grande come quello della locomotiva misurata in Illinois: 55,9 cm di diametro, 76,2 cm di corsa. Il suo spazio morto era di circa l’11 %, la pressione della caldaia di 14,8 bar.",
+        "steam": "Il vapore fresco per metro cubo di volume della corsa: quello che è nel cilindro alla chiusura, meno il resto che stava ancora nello spazio morto.",
+        "density": "La densità del vapore che ha appena smesso di essere umido. Abbiamo adattato la formula a una tabella del vapore; nel campo di questa pagina se ne scosta al massimo di circa l’uno per cento.",
+        "left_out": "Sono tralasciati: il vapore che diventa acqua sulle pareti del cilindro, le perdite di pressione in tubi e condotti, le valvole che si aprono e si chiudono lentamente, la compressione del vapore rimasto al ritorno, le perdite e l’attrito. Il vapore che lavora inoltre si raffredda e perde un po’ più di pressione che qui. La biella è pensata così lunga che il pistone si muove allo stesso modo in andata e ritorno."
+      },
+      "sweet": {
+        "answer": "Chiude presto il vapore e lascia che si espanda. Se la valvola restasse aperta per tutta la corsa, il vapore uscirebbe dal camino a piena pressione. In questo modello un kilowattora costa allora 21,8 kg di vapore; chiuso dopo il 30 % della corsa sono 11,6 kg, il 47 % in meno. E per meno vapore deve bruciare meno carbone.",
+        "price": "Il prezzo è la forza. In media il pistone spinge con 334 kN a valvola aperta, con 228 se si chiude dopo il 30 %, e dopo il 10 % solo con 134. Per questo una locomotiva parte chiudendo tardi, di solito dopo l’85 % della corsa, e chiude prima quando il treno è in moto.",
+        "real": "Nel modello, a questa pressione, conviene chiudere sempre prima, fino al 10 %. In realtà no. All’Università dell’Illinois una locomotiva merci corse su rulli; il rapporto uscì nel 1915. A 32 km/h consumava meno quando il vapore veniva chiuso dopo il 24-42 % della corsa: da 16,5 a 16,6 kg per kilowattora. Dopo il 17 % erano di nuovo da 18,6 a 18,8 kg.",
+        "caption": "Linea e cerchio: il modello con la sua regolazione qui sopra. Quadrati: sette prove con la locomotiva dell’Illinois; restano fermi, qualunque cosa lei regoli.",
+        "walls": "Alla locomotiva servì da 1,2 a 1,8 volte il vapore del modello, e lo scarto è massimo quando si chiude presto. Una ragione principale: il vapore che esce raffredda il cilindro, e sulle pareti più fredde parte del vapore fresco diventa subito acqua. Meno vapore si lascia entrare, più questo pesa. Anche per questo si fece lavorare il vapore in due o tre cilindri uno dopo l’altro: così in ciascuno la temperatura varia meno.",
+        "coal": "Fu pesato anche il carbone. A 32 km/h la locomotiva ebbe bisogno del 27 % di carbone in meno per lo stesso lavoro quando il vapore veniva chiuso dopo il 24 invece del 57 % della corsa. Sono due prove singole, e solo una piccola parte viene dal cilindro, che risparmiò il 7 % di vapore. Il resto venne dalla caldaia, che con il fuoco più calmo ricavava più vapore da ogni chilogrammo di carbone.",
+        "links": "Come una macchina a vapore mantiene la sua velocità, e che cosa fanno altri motori del calore:"
+      },
+      "symbols": {
+        "p": "la pressione dietro il pistone",
+        "p1": "la pressione del vapore fresco",
+        "p0": "la contropressione dall’altra parte del pistone",
+        "c": "la parte della corsa dopo cui si chiude la valvola",
+        "x": "la parte della corsa percorsa dal pistone, da 0 a 1",
+        "eps": "lo spazio morto, come parte del volume della corsa",
+        "pm": "la pressione netta media sul pistone",
+        "D": "il vapore per un kilowattora",
+        "m": "il vapore fresco di una corsa, per metro cubo del suo volume",
+        "rho": "la densità del vapore fresco"
+      }
+    },
+    "checks": {
+      "cases": {
+        "steamlocomotive": {
+          "quarter": {
+            "title": "Chiuso dopo un quarto: 2,4 volte il lavoro",
+            "setting": "Chiusura dopo il 25 %, senza spazio morto né contropressione.",
+            "reads": "Il lavoro per chilogrammo di vapore, confrontato con la valvola aperta.",
+            "why": "Confronta con il libro di Thurston sulla macchina a vapore, del 1878. Lui arrotonda; la pagina dà 2,39."
+          },
+          "share": {
+            "title": "Dopo la chiusura: 1,4 volte il lavoro di prima",
+            "setting": "Chiusura dopo il 25 %, senza spazio morto né contropressione.",
+            "reads": "Il lavoro dopo la chiusura, diviso per il lavoro di prima.",
+            "why": "Verifica come si divide l’area. Thurston scrive «uno e due quinti»; la pagina dà 1,39."
+          },
+          "simple": {
+            "title": "Scarico all’aria aperta: 3,96 bar in media",
+            "setting": "7,24 bar, chiusura dopo un terzo, 3 % di spazio morto, 1,17 bar di contropressione.",
+            "reads": "La pressione netta media sul pistone.",
+            "why": "Confronta con un esempio svolto di un manuale del 1911. Prende un fattore arrotondato da una tabella; la pagina dà 3,98 bar."
+          },
+          "condensing": {
+            "title": "Con condensatore: 5,14 bar in media",
+            "setting": "10,69 bar, chiusura dopo un sesto, 5 % di spazio morto, 0,21 bar di contropressione.",
+            "reads": "La pressione netta media sul pistone.",
+            "why": "Il secondo esempio dello stesso manuale, con una forte espansione. Il suo fattore 0,5 è arrotondato di più; la pagina dà 5,23 bar."
+          },
+          "density": {
+            "title": "Un metro cubo di vapore a 15,5 bar: 7,87 kg",
+            "setting": "Corsa intera a 15,54 bar, senza spazio morto né contropressione.",
+            "reads": "Il vapore di una corsa, diviso per il volume della corsa.",
+            "why": "Verifica la densità con una tabella del vapore. La pagina dà 7,82 kg per metro cubo, lo 0,6 % in meno."
+          },
+          "mean": {
+            "title": "Fetta per fetta: 9,28 bar in media",
+            "setting": "14,8 bar, chiusura dopo il 30 %, 11 % di spazio morto, 1,2 bar di contropressione.",
+            "reads": "La pressione netta media sul pistone.",
+            "why": "Verifica il logaritmo senza usarlo.",
+            "step": "La corsa è divisa in 20 000 fette uguali. In ciascuna ci sono 14,8 bar o, dopo la chiusura, 14,8 bar per 0,41 diviso per il tragitto più 0,11. La loro media, meno 1,2 bar, è 9,28 bar."
+          }
+        }
+      },
+      "symbols": {
+        "steamlocomotive_c": "la parte della corsa dopo cui si chiude la valvola",
+        "steamlocomotive_p1": "la pressione del vapore fresco",
+        "steamlocomotive_p0": "la contropressione dall’altra parte del pistone",
+        "steamlocomotive_eps": "lo spazio morto, come parte del volume della corsa",
+        "steamlocomotive_pm": "la pressione netta media sul pistone",
+        "steamlocomotive_rho": "la densità del vapore fresco",
+        "steamlocomotive_p": "la pressione dietro il pistone",
+        "steamlocomotive_x": "la parte della corsa percorsa dal pistone, da 0 a 1",
+        "steamlocomotive_g": "quante volte più lavoro fa ogni chilogrammo di vapore",
+        "steamlocomotive_Wa": "il lavoro dopo la chiusura",
+        "steamlocomotive_Wo": "il lavoro a valvola aperta"
+      }
+    }
+  }
+}

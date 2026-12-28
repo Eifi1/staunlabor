@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "camouflage": {
+      "at": {
+        "skin": "On the left lies a square millimetre of a cuttlefish's skin, greatly enlarged. The dots are small sacs full of pigment, yellow, red or brown, called chromatophores. On the right the whole animal lies on its ground: from so far away the dots can no longer be seen, only their mixture.",
+        "play": "Pull the dots open yourself until the animal disappears, or let the page match the ground. Then all the dots move at once: some open, others spring back. Try the green seaweed too.",
+        "real": "A living cuttlefish changes its colour and pattern in less than a second. It needs no new pigment for that: muscles sit round every sac, and the brain controls them through nerves."
+      },
+      "play": {
+        "title": "Skin and ground",
+        "hint": "Choose a ground and move the three sliders, or let the skin match the ground.",
+        "match": "Match",
+        "slack": "Let go",
+        "ground": "Ground",
+        "grounds": {
+          "sand": "Sand",
+          "gravel": "Gravel",
+          "rock": "Rock",
+          "weed": "Seaweed"
+        },
+        "caption": "On the left the dots grow and shrink; where they lie over each other it gets darker. On the right the animal has the calculated mixture all over. This page does not draw patterns such as real animals show.",
+        "yellow": "Yellow dots open",
+        "yellow_hint": "0 % means that the muscles are slack and the dot is small. 100 % means that it is pulled wide open. In between it is the area that counts.",
+        "red": "Red dots open",
+        "red_hint": "As with the yellow ones. Red leaves little green and hardly any blue.",
+        "brown": "Brown dots open",
+        "brown_hint": "As with the yellow ones. Brown swallows nearly all light and makes the skin dark.",
+        "status": {
+          "same": "Difference {{d}}: the skin can hardly be told from the ground.",
+          "lighter": "Difference {{d}}: above all, the skin is lighter than the ground.",
+          "darker": "Difference {{d}}: above all, the skin is darker than the ground.",
+          "tint": "Difference {{d}}: above all, the skin has another colour than the ground.",
+          "nearest": "In this model it comes no nearer."
+        },
+        "tiles": {
+          "covered": "Skin covered by dots",
+          "light": "Light thrown back",
+          "best": "Smallest difference on this ground",
+          "time": "Time to the best match"
+        }
+      },
+      "scene": {
+        "near": "1 mm of skin, close up",
+        "far": "The animal from afar",
+        "slack": "Muscles slack",
+        "pulled": "Muscles pulling"
+      },
+      "view_skin": "On the left a square millimetre of skin with coloured dots, on the right the whole animal on its ground",
+      "view_sac": "The same dot twice: small with slack muscles, and pulled wide open",
+      "model": {
+        "intro": "A dot of colour is an elastic sac full of grains of pigment. When the muscles round it pull, it becomes a wide, thin disc. When they let go, it springs back. The cuttlefish Sepia has 35 to 50 dots on a square millimetre; this page takes 42, of which 11 are yellow, 11 red and 20 brown. That sharing-out is our choice.",
+        "area": "The area of a dot, from the smallest to the largest. Wide open it is 300 µm across. Its area grows by 500 %, that is, to six times; read like this, it is 122 µm across at rest.",
+        "cover": "How much of the skin the dots of one colour cover if they are scattered at random and may overlap.",
+        "cover_numbers": "In this model all three colours together cover 39 % of the skin with slack muscles and 95 % wide open. In the real animal the dots do not lie at random: light and dark ones tend to alternate.",
+        "mix": "What the skin throws back of the light, worked out for red, green and blue each. Under the dots lies a bright layer that throws all colours back alike. Each pigment takes something from the light only where its dots lie.",
+        "grounds": "So in this model the skin goes from 56 % of the light, bright and almost grey, to 11 %, dark brown. It meets sand, gravel and rock to within a difference of 1.0 at most. It fails on the green seaweed, with 24.2: all three pigments let more red through than green. Real animals also have cells under the dots that shimmer blue or blue-green, the iridophores. They are missing here.",
+        "blind": "According to experiments by Lydia Mäthger and others, cuttlefish are colour-blind. Yet the colours of most of the camouflaged animals that Chuan-Chin Chiao and others measured were like those of their ground. How they manage that without seeing colour is not settled. This page searches with colour vision: it shows what the skin can do, not how the animal decides.",
+        "to_morpho": "Colour without any pigment, from thin layers alone:",
+        "to_moth": "Camouflage changed not by one animal but by a species, over generations:"
+      },
+      "symbols": {
+        "a": "area of a dot",
+        "a0": "area at rest",
+        "a1": "area wide open",
+        "x": "how far the dot is open, 0 to 1",
+        "c": "covered share of the skin",
+        "n": "dots on a square millimetre",
+        "R": "share of the light the skin throws back",
+        "R0": "share the bright layer throws back, 0.8",
+        "ci": "share of the skin covered by the dots of colour i",
+        "Ti": "share of the light a dot of colour i lets through",
+        "dE": "difference of two colours",
+        "dL": "difference in lightness, which runs from 0 for black to 100 for white",
+        "dab": "differences between green and red and between blue and yellow",
+        "xt": "how far the dot is open after the time t",
+        "xab": "how far it is open before and after",
+        "t": "time since the muscles were told",
+        "tau": "duration: 0.22 for opening, 0.30 for closing"
+      },
+      "computed": {
+        "difference": "The distance of two colours in the colour space CIELAB, which is modelled on human vision. From about 2.3 a difference is just noticeable. That holds for our eyes; fish see differently.",
+        "match": "To match a ground the page tries out the three openings, first in steps of ten, then round the best in steps of three and of one, and takes those with the smallest difference.",
+        "change": "The area changes evenly until it is there. In films of a sedated Sepia an opening took 4.41 pictures of 0.05 s on average, a closing 5.90; the single times varied widely. Here every dot takes exactly that time, however far it goes. Measured were parts of ten much smaller dots, in movements of various widths; that a whole large dot takes as long is our assumption. The muscles open it; what draws the sac back is its own tension.",
+        "chosen": "The size, the number and the times of the dots come from sources. The colours of the three pigments, of the bright layer and of the four grounds are chosen by us, not measured. So the differences and percentages on this page are the model's too.",
+        "left_out": "Left out are the shimmering cells, the relief of the skin, the patterns, and that a dot can also become paler as it is pulled open. In the real animal a dot changes colour with age, from yellow by way of orange and red to dark."
+      },
+      "sweet": {
+        "trick": "The trick: there is always the same amount of pigment. Only the area it lies on changes. Drawn together, the sac is a small dot that leaves most of the bright skin free. Pulled open, it lies as a colour filter over six times as much.",
+        "caption": "The same dot at rest and wide open, to the same scale, with the same 70 grains of pigment. In reality there are many more. Round every sac sit 10 to 25 muscles, depending on the source; 15 are drawn.",
+        "print": "A printed picture does something similar: from a few colours and dots of different sizes the eye mixes all the others. Only, on paper the dots stand still. On the skin, in this model, each one is set anew in less than a third of a second."
+      }
+    },
+    "checks": {
+      "cases": {
+        "camouflage": {
+          "small": {
+            "title": "A dot at rest is 122 µm across",
+            "setting": "All muscles slack.",
+            "reads": "Width of a dot without any pull.",
+            "why": "Checks that the sources' two figures, the greatest width and the growth, are put together rightly.",
+            "step": "The area grows by 500 %, that is, to six times. The width grows with the square root of that: 300 µm divided by 2.449."
+          },
+          "crowded": {
+            "title": "Wide open, the dots cover 95 % of the skin",
+            "setting": "All three colours wide open.",
+            "reads": "Share of the skin on which at least one dot lies.",
+            "why": "Checks the overlap: laid side by side, the 42 discs would make 2.97 times the skin.",
+            "step": "On a square millimetre, 42 discs 0.3 mm across have an area of 2.97 mm² together. Scattered at random they leave the share e to the power of −2.97 free, about 5 %."
+          },
+          "eight": {
+            "title": "Eight cases give the same colour",
+            "setting": "Yellow wide open, red 21 %, brown 71 %: the best match for gravel.",
+            "reads": "Red light the skin throws back.",
+            "why": "Checks the formula for the mixture by a second road, the printers'.",
+            "step": "Every spot of the skin has or has not a yellow, a red, a brown dot: eight cases. Their areas are products of the single ones, and each case throws back its share of light. Added up, that gives the same as the product."
+          },
+          "opening": {
+            "title": "A dot opens in 0.22 s",
+            "setting": "From quite slack to wide open.",
+            "reads": "Time until the last dot is open.",
+            "why": "Checks that an opening here takes as long as was measured on average on parts of small dots in the film of a Sepia.",
+            "step": "On average 4.41 pictures of the film, each 0.050 s after the one before: 0.2205 s."
+          },
+          "grey": {
+            "title": "Middle grey has the lightness 50",
+            "setting": "The skin on gravel; the sum is done for a grey that throws back 18.4 % of the light.",
+            "reads": "Lightness in the colour space CIELAB.",
+            "why": "Checks the step from light to lightness as the eye feels it. The source rounds, so a thousandth is allowed."
+          },
+          "black_white": {
+            "title": "From black to white it is 100",
+            "setting": "All dots open; pure white and pure black are compared.",
+            "reads": "Difference of the two colours.",
+            "why": "Checks the measure with which this page compares skin and ground, at both its ends."
+          }
+        }
+      },
+      "symbols": {
+        "camouflage_d0": "width of a dot at rest",
+        "camouflage_d1": "width wide open",
+        "camouflage_c": "covered share of the skin",
+        "camouflage_n": "dots on a square millimetre",
+        "camouflage_R": "share of the red light the skin throws back",
+        "camouflage_R0": "share the bright layer throws back, 0.8",
+        "camouflage_j": "number of the case",
+        "camouflage_w": "above: a dot is there; below: no dot",
+        "camouflage_ci": "share covered by the dots of colour i",
+        "camouflage_T": "share of the red light a dot lets through",
+        "camouflage_tau": "duration of the opening",
+        "camouflage_L": "lightness, 0 to 100",
+        "camouflage_Y": "share of the light that comes back",
+        "camouflage_dE": "difference of two colours",
+        "camouflage_dL": "difference in lightness",
+        "camouflage_dab": "differences in colour"
+      }
+    }
+  }
+}

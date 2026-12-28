@@ -1,0 +1,148 @@
+{
+  "experiments": {
+    "cloudform": {
+      "at": {
+        "see": "Sobre unos campos y un lago suben burbujas de aire cálido y se enfrían por el camino. Al principio son invisibles, en el dibujo naranjas. Donde aparece el blanco, su vapor de agua se ha vuelto una nube de gotitas.",
+        "set": "Ajuste la temperatura del aire en el suelo y su punto de rocío, y deje subir las burbujas. El punto de rocío es la temperatura a la que el aire apenas puede retener su vapor: cuanto más húmedo el aire, más alto. Haga después más húmedo el aire sobre el lago."
+      },
+      "view_sky": "Campos y un lago, con burbujas de aire que suben y se vuelven nubes a la altura de su base",
+      "view_chart": "Gráfico: temperatura y punto de rocío de la burbuja según la altura; donde se cruzan las líneas empieza la nube",
+      "scene": {
+        "fields": "Campos",
+        "lake": "Lago",
+        "base": "Base {{height}}"
+      },
+      "chart": {
+        "temp": "Temperatura",
+        "dew": "Punto de rocío",
+        "lake": "Lago",
+        "axis": "°C, hacia arriba la altura"
+      },
+      "play": {
+        "title": "Haga crecer nubes",
+        "hint": "Inicie el ascenso y fíjese dónde empiezan las nubes. Cambie después el aire del suelo.",
+        "caption": "Las líneas discontinuas muestran dónde empiezan las nubes. Las alturas están a escala; la anchura y la forma de las nubes, no. Todo va a cámara rápida.",
+        "chart_caption": "Una burbuja de los campos: su temperatura baja más deprisa que su punto de rocío. Donde se encuentran empieza la nube, y más arriba la burbuja se enfría más despacio. Si el aire sobre el lago es más húmedo, se añaden sus líneas.",
+        "humid": "Aire bochornoso",
+        "dry": "Aire seco",
+        "temp": "Temperatura en el suelo",
+        "dew": "Punto de rocío en el suelo",
+        "dew_hint": "Nunca está por encima de la temperatura. Si son iguales, el aire está saturado.",
+        "lake": "Punto de rocío sobre el lago, más alto en",
+        "lake_hint": "El aire sobre el lago está igual de cálido que sobre los campos, pero más húmedo. No pasa de saturado.",
+        "height": "Altura de las burbujas",
+        "height_hint": "Hasta aquí han subido las burbujas; en la nube, es su borde superior. Hasta dónde llegan las burbujas reales, el modelo no lo dice.",
+        "status": {
+          "fog": "El aire sobre los campos ya está saturado en el suelo: la nube se apoya en él, como niebla.",
+          "clear": "A {{height}} m de altura, la burbuja de los campos está a {{temp}} °C y su punto de rocío a {{dew}} °C. Todavía es invisible.",
+          "cloud": "A {{height}} m de altura, la burbuja de los campos está a {{temp}} °C. Su nube empieza a {{base}} m de altura."
+        },
+        "tiles": {
+          "base": "Base sobre los campos",
+          "rule": "Según la regla práctica",
+          "base_c": "Temperatura en la base",
+          "lower": "Más baja sobre el lago en",
+          "spread": "Temperatura menos punto de rocío",
+          "humidity": "Humedad en el suelo"
+        }
+      },
+      "model": {
+        "intro": "Al subir, el aire queda sometido a menos presión. Se expande y se enfría, aunque nadie le quite calor.",
+        "lapse": "Son 9,8 °C por cada kilómetro, mientras el aire siga claro. Una burbuja que parte con 25 °C tiene a 1000 m de altura 15,2 °C.",
+        "dew": "La burbuja se lleva su vapor de agua. También este se reparte en más espacio, así que el punto de rocío baja igualmente, pero solo unos 1,8 °C por kilómetro. La temperatura lo alcanza.",
+        "meet": "La nube empieza donde el aire apenas puede retener el vapor que trae. A la izquierda está la presión máxima que puede tener el vapor a la temperatura de la base; a la derecha, la que le queda tras el ascenso. Con 25 °C y un punto de rocío de 15 °C ocurre a 1255 m de altura, a 12,7 °C.",
+        "above": "En la nube, el vapor se vuelve gotitas y desprende calor. Por eso la burbuja se enfría allí más despacio; en el gráfico se ve el quiebre. Cómo se calcula está aquí:"
+      },
+      "computed": {
+        "intro": "El modelo solo conoce el aire del suelo: su temperatura y su punto de rocío. Con ellos busca la base partiendo una y otra vez por la mitad el tramo entre 0 y 5000 m. Se cuenta desde el suelo, esté a la altitud que esté.",
+        "magnus": "Esta es la presión máxima que puede tener el vapor de agua a una temperatura, según la fórmula de Magnus: 1702 Pa a 15 °C, 3162 Pa a 25 °C. El aire cálido retiene mucho más vapor que el frío.",
+        "cloud": "Por encima de la base, la temperatura se sigue calculando en pasos de 50 m como máximo, con el método de Runge y Kutta y con la presión del aire sobre un suelo al nivel del mar.",
+        "top": "Dónde acaba una nube por arriba, el modelo no lo dice. Para eso tendría que saber lo cálido que está el aire de alrededor. Por eso en esta página decide usted hasta dónde suben las burbujas. Las nubes reales acaban a alturas muy distintas.",
+        "left_out": "Tampoco se cuenta que las burbujas se mezclan con el aire de alrededor. El aire real se sobresatura un poco antes de formar la nube, lo que supone unos 10 m. Y el aire húmedo necesita algo más de calor que el seco: con eso, la base inicial de esta página estaría cerca de un 1 % más alta."
+      },
+      "sweet": {
+        "answer": "Una nube es plana por debajo porque sus burbujas parten casi iguales. El aire igual de cálido e igual de húmedo llega a su punto de rocío en todas partes a la misma altura, y más abajo sigue invisible. Las pequeñas diferencias se notan enseguida: si el punto de rocío en el suelo es de 16 en vez de 15 °C, la base queda en el modelo, con 25 °C, 124 m más baja.",
+        "rule": "Así se calcula la altura de cabeza: temperatura menos punto de rocío, por 125 m. Pues con cada kilómetro la temperatura se acerca unos 8 °C al punto de rocío. Una diferencia de 10 °C da 1250 m. Dentro del margen de los reguladores, la regla se aparta del modelo un 2,2 % como máximo.",
+        "measured": "¿Y las nubes reales? Unos investigadores compararon unas 400 alturas de nubes medidas en EE. UU. con estos cálculos. Calculada con el aire pegado al suelo, la base salía siempre demasiado baja, con un error medio de unos 260 m. Con el aire medio de los 100 hPa más bajos, cerca de un kilómetro, fue de unos 45 m. Esto indica que las burbujas probablemente traen aire de una capa gruesa.",
+        "edge": "La base no es un borde nítido: quien la atraviesa en avión lo ve de cerca. Y la regla vale para los cúmulos, que nacen de estas burbujas, no para las nubes en capas.",
+        "links": "Qué pasa con el aire cuando tiene que cruzar una montaña, y dónde está el punto de rocío en el baño:"
+      },
+      "symbols": {
+        "T": "la temperatura de la burbuja a la altura z",
+        "T0": "la temperatura del aire en el suelo",
+        "Gd": "lo que se enfría el aire claro al subir; 9,8 por kilómetro",
+        "z": "la altura sobre el suelo",
+        "g": "la aceleración de la gravedad, 9,81",
+        "cp": "el calor que necesita 1 kg de aire seco por grado a presión constante; 1003,5",
+        "es": "la presión máxima que puede tener el vapor de agua a una temperatura",
+        "Tb": "la temperatura en la base de la nube",
+        "Td": "el punto de rocío del aire en el suelo",
+        "R": "la constante del aire seco como gas, 287",
+        "x": "el exponente, una abreviatura",
+        "theta": "la temperatura del vapor",
+        "h": "la altura de la base sobre el suelo",
+        "Gt": "lo que baja el punto de rocío del aire que sube; unos 1,8 por kilómetro"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "cloudform_W": "la rama inferior de la función W de Lambert: el número w menor que −1 para el que w por e elevado a w da el valor entre paréntesis",
+        "cloudform_phi": "la humedad relativa en el suelo, como fracción",
+        "cloudform_ac": "dos números formados con las capacidades caloríficas del aire, el vapor y el agua y el calor de vaporización, según Romps",
+        "cloudform_dh": "lo que está más baja la base sobre el lago",
+        "cloudform_TbS": "la temperatura en la base sobre el lago",
+        "cloudform_h": "la altura de la base sobre el suelo",
+        "cloudform_T0": "la temperatura del aire en el suelo",
+        "cloudform_Td": "el punto de rocío del aire en el suelo",
+        "cloudform_Tb": "la temperatura en la base de la nube",
+        "cloudform_es": "la presión máxima que puede tener el vapor de agua a una temperatura",
+        "cloudform_g": "la aceleración de la gravedad, 9,81",
+        "cloudform_cp": "el calor que necesita 1 kg de aire seco por grado a presión constante; 1003,5",
+        "cloudform_R": "la constante del aire seco como gas, 287",
+        "cloudform_Gt": "lo que baja el punto de rocío del aire que sube; unos 1,8 por kilómetro"
+      },
+      "cases": {
+        "cloudform": {
+          "ten": {
+            "title": "Diez grados de diferencia: 1250 m",
+            "setting": "Aire en el suelo: 20 °C, punto de rocío 10 °C.",
+            "reads": "La altura de la base sobre los campos.",
+            "why": "Comprueba la altura con un ejemplo resuelto de un manual de meteorología. Usa la regla, exacta a un 1 % aproximadamente; la página obtiene 1248,7 m."
+          },
+          "six": {
+            "title": "Seis grados de diferencia: 750 m",
+            "setting": "Aire en el suelo: 20 °C, punto de rocío 14 °C.",
+            "reads": "La altura de la base sobre los campos.",
+            "why": "Comprueba aire más húmedo con un problema de un curso de meteorología para volar. También usa la regla; la página obtiene 753,6 m."
+          },
+          "dewfall": {
+            "title": "El punto de rocío también baja: unos 1,8 K por kilómetro",
+            "setting": "Aire en el suelo: 25 °C, punto de rocío 15 °C.",
+            "reads": "Cuánto baja el punto de rocío del suelo a la base, dividido por la altura.",
+            "why": "Comprueba que el vapor se enrarece al subir. Si el punto de rocío no cambiara, toda nube quedaría demasiado baja. La fuente da de 1,6 a 1,9 K; la página obtiene 1,803 K."
+          },
+          "exact": {
+            "title": "La base según Romps: 1270 m",
+            "setting": "Aire en el suelo: 25 °C, punto de rocío 15 °C.",
+            "reads": "La altura de la base sobre los campos.",
+            "why": "Compara con la fórmula exacta que David Romps halló en 2017, con sus propios números para el vapor y el agua. Él cuenta que el aire húmedo necesita algo más de calor; la página lo omite. Eso supone cerca de un 1 %. Se suman sus números, algo distintos: en total, la página queda un 1,2 % más baja."
+          },
+          "warmth": {
+            "title": "En la base hay 12,74 °C",
+            "setting": "Aire en el suelo: 25 °C, punto de rocío 15 °C.",
+            "reads": "La temperatura en la base.",
+            "why": "Comprueba las divisiones por la mitad de la página por otro camino: sustituir, calcular, volver a sustituir.",
+            "step": "El punto de rocío en el suelo es la primera estimación para la base. Con 15 °C a la derecha, la ecuación da a la izquierda 13,16 °C; con 13,16 °C, 12,82 °C; luego 12,75 °C, y al final se queda en 12,737 °C."
+          },
+          "lake": {
+            "title": "Dos grados más húmedo sobre el lago: 248 m más baja",
+            "setting": "Aire en el suelo: 25 °C, punto de rocío 15 °C sobre los campos y 17 °C sobre el lago.",
+            "reads": "Cuánto más baja está la base sobre el lago.",
+            "why": "Comprueba que las nubes solo empiezan a una misma altura donde el aire del suelo es igual.",
+            "step": "Sustituyendo como en el caso anterior hasta que nada cambia: 15,161 °C sobre el lago, 12,737 °C sobre los campos. La diferencia de 2,4235 K por 102,33 m por kelvin da 248,0 m."
+          }
+        }
+      }
+    }
+  }
+}

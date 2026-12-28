@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "electromagnet": {
+      "at": {
+        "crane": "A crane lowers a round iron disc onto the roof of a car. Current on, and the car hangs from it. Current off, and it falls. Inside the disc is a coil: many turns of copper wire, wrapped in iron. Only while a current flows is it a strong magnet.",
+        "see": "On the left the crane lifts the car. On the right you see the magnet cut open: the iron core in the middle, the coil around it, the iron wall outside, and a piece of the roof below. The wires are coloured while a current flows. The lines show the magnetic field, which runs in a loop through iron and roof."
+      },
+      "view_scene": "A crane magnet above a car or with the car hanging from it, and beside it the magnet cut open with core, coil and field lines",
+      "view_pull": "The pull in tonnes over the current, at the chosen air gap and with no air gap, with the limit of the iron",
+      "scene": {
+        "cut": "Cut open",
+        "gap": "Air gap: {{gap}} mm",
+        "field": "Field: {{field}} T"
+      },
+      "chart": {
+        "along": "Current in amperes",
+        "limit": "Limit of the iron, in tonnes",
+        "flat": "with no air gap, in tonnes",
+        "yours": "your air gap, in tonnes"
+      },
+      "play": {
+        "title": "Current on, current off",
+        "hint": "Lift the car and let it fall. Then change the air gap while it hangs.",
+        "caption": "The more lines, the stronger the field; four on each side mean that the iron is almost full. The roof on the right is drawn much thicker than it is. The crane lifts by 3 m, and the free fall from there takes 0.78 s.",
+        "current": "Current",
+        "turns": "Turns",
+        "turns_hint": "The room for the coil stays the same. So more turns means thinner wire.",
+        "gap": "Air gap",
+        "gap_hint": "Paint, rust, dirt and the curve of the roof, reckoned as equally thick at both poles.",
+        "car": "Car",
+        "turn_on": "Current on",
+        "turn_off": "Current off",
+        "carries": "Can carry",
+        "field": "Magnetic field",
+        "heat": "Heat in the coil",
+        "status": {
+          "off": "No current: in this model the magnet does not pull at all.",
+          "holds": "Current on: the magnet can carry {{pull}} kg. That is enough for the car of {{car}} kg.",
+          "weak": "Current on, but too weak: the magnet can carry only {{pull}} kg, and the car weighs {{car}} kg. With {{turns}} turns and this air gap it would take {{least}} A."
+        }
+      },
+      "model": {
+        "intro": "A current makes a magnetic field around its wire. In a coil the fields of all the turns add up. Iron inside makes the field much stronger: its tiny magnetic domains line up and help.",
+        "loop": "On the left is what the coil drives with: turns times current. On the right is what the field uses up on its way round, first in the iron, then in the two air gaps.",
+        "gap": "Air is expensive. With the values the page starts with, 99 % of the drive goes into the two air gaps of 20 mm each. With no air gap the same magnet would carry 27.6 t in this model instead of 2.2 t, and with 40 mm only 0.56 t.",
+        "steel": "This is how the steel answers, here carbon steel of grade 1010. At first the field grows fast. Once nearly all the domains are lined up, hardly anything is added. The iron is then said to be saturated. The fitted curve ends at 1.69 T; in real steel the field goes on rising slowly.",
+        "pull": "The field pulls at two poles, the core and the rim. Twice the field pulls four times as hard.",
+        "real": "A real car roof is only a thin sheet. It saturates much earlier than the magnet, so it is harder to hold than the thick plate reckoned with here. The load matters in other ways too, as a maker’s table shows: a crane magnet 1.65 m across, taking 12.2 kW, lifts a steel ball of 12.5 t, but only 1.3 t of loose scrap, with much air between its pieces."
+      },
+      "computed": {
+        "intro": "What is worked out is a magnetic circuit with the same field everywhere. The way round and the steel’s curve together give a quadratic equation for the field. It is solved directly, with no steps in time.",
+        "body": "The measures are assumed: a core 40 cm across, the coil out to 80 cm and 20 cm high, a way of 1.2 m through the iron. Of the coil’s room, 60 % is copper. The steel’s curve was fitted to published measurements by two researchers.",
+        "left_out": "Left out are the thin sheet, the field that bulges out beside the gaps or takes a short cut, the warming of the coil, and that the field in real steel goes on rising slowly beyond 1.69 T. In reality the current also takes time to come and to go. And iron without current is not quite unmagnetic: a little remains."
+      },
+      "sweet": {
+        "answer": "As long as the iron is not full, current pays well: with the values the page starts with, the load it can carry rises from 2.2 t to 8.8 t when the current is doubled from 30 A to 60 A. If the roof lies flat against the magnet, though, the iron is almost saturated at 30 A already. Then twice the current brings only 2.8 %.",
+        "pressure": "This is how hard each square metre of pole pulls. As the iron limits the field, it limits this pull too: in this model to 11.6 kg on each square centimetre at most. Good core steel reaches 1.6 to 2 T; at 2 T it would be 16 kg.",
+        "beyond": "So how strong can an electromagnet be? With iron, as strong as its poles are large: twice the area carries twice as much. In this model this magnet never gets beyond 29.1 t. Whoever wants a much stronger field has to leave the iron out and let a very large current flow, for example in superconducting coils.",
+        "pull_caption": "The dot is your setting. The dashed curve climbs steeply and then flattens: the iron is full. With an air gap the same limit comes only at a much larger current.",
+        "heat": "The current holds the car without doing any work, since the car does not move. It still has a price: everything that flows in turns into heat in the wire.",
+        "heat_reads": "At 30 A it is 304 W, at 60 A four times as much, 1216 W. More turns with correspondingly less current save nothing once the room for the coil is full: the wire is then thinner and longer.",
+        "links": "Why iron helps, how a permanent magnet gets a switch, and what a coil does with a falling magnet:"
+      },
+      "symbols": {
+        "N": "the number of turns",
+        "I": "the current",
+        "H": "how hard the current drives the iron, on each metre",
+        "L": "the field’s way through the iron",
+        "g": "the thickness of one air gap",
+        "B": "the magnetic field",
+        "mu0": "the magnetic constant, which holds for air",
+        "alpha": "how much drive the iron needs at the start",
+        "beta": "how early the iron is full: 1/β is the limit of the field",
+        "F": "the force that holds the car",
+        "A": "the area of one pole",
+        "P": "the heat made each second",
+        "rho": "the resistivity of copper",
+        "l": "the mean length of one turn",
+        "ACu": "the cross-section of the copper of all turns together"
+      }
+    },
+    "checks": {
+      "cases": {
+        "electromagnet": {
+          "gap": {
+            "title": "One tesla across a millimetre: 796 A",
+            "setting": "Two air gaps of 0.5 mm, 1 mm together.",
+            "reads": "The drive for the air gaps, divided by the field.",
+            "why": "Checks what the air costs. The source rounds; the page works out 795.8."
+          },
+          "pressure": {
+            "title": "The pull at one tesla: about 4 atmospheres",
+            "setting": "The values the page starts with, converted to 1 T.",
+            "reads": "The pull on each square metre of pole.",
+            "why": "Checks how the force follows from the field. 4 atmospheres are 405 kPa, and the source says “approximately”; the page works out 398."
+          },
+          "steel": {
+            "title": "Carbon steel at 1500 A/m: 1.37 T",
+            "setting": "18 A in 100 turns, no air gap, 1.2 m of iron.",
+            "reads": "The field in the iron.",
+            "why": "Checks the steel’s curve within the magnetic circuit.",
+            "step": "18 · 100 / 1.2 = 1500 A/m. Put into the curve: 1500 / (206.42 + 0.59148 · 1500) = 1.372 T."
+          },
+          "doubled": {
+            "title": "Twice the current once the iron is full: only 2.8 % more",
+            "setting": "No air gap, 60 A instead of 30 A.",
+            "reads": "By how much the pull grows.",
+            "why": "Checks the answer in “The trick”. The source says that more current then adds only a little.",
+            "step": "With no air gap the whole drive goes into the iron: 12500 and 25000 A/m. The curve gives 1.645 and 1.667 T. The force goes with the square: (1.6674 / 1.6448)² = 1.028."
+          },
+          "heat": {
+            "title": "Half the current, twice the turns: the same heat",
+            "setting": "15 A in 1000 turns instead of 30 A in 500.",
+            "reads": "The heat in the coil.",
+            "why": "Checks that the advantage cancels once the room is full.",
+            "step": "For 500 turns: each wire has 0.6 · 0.04 m² / 500 = 48 mm² of copper. It is 500 · 1.885 m = 942 m long and has 0.338 Ω. 30² · 0.338 = 304 W."
+          },
+          "least": {
+            "title": "The least current that holds the car: 22.05 A",
+            "setting": "The values the page starts with. What is set is the next step above, 22.5 A.",
+            "reads": "The pull at exactly this current.",
+            "why": "Checks the current that the status line names when the pull is too small.",
+            "step": "The car weighs 1200 kg · 9.80665 m/s² = 11.77 kN. From this force follows the field, 0.343 T, and from the way round the current. Worked out with it, 11.77 kN has to come out again."
+          }
+        }
+      },
+      "symbols": {
+        "electromagnet_N": "the number of turns",
+        "electromagnet_I": "the current",
+        "electromagnet_H": "how hard the current drives the iron, on each metre",
+        "electromagnet_L": "the field’s way through the iron",
+        "electromagnet_g": "the thickness of one air gap",
+        "electromagnet_B": "the magnetic field",
+        "electromagnet_mu0": "the magnetic constant, which holds for air",
+        "electromagnet_alpha": "how much drive the iron needs at the start",
+        "electromagnet_beta": "how early the iron is full: 1/β is the limit of the field",
+        "electromagnet_F": "the force that holds the car",
+        "electromagnet_A": "the area of one pole",
+        "electromagnet_P": "the heat made each second",
+        "electromagnet_rho": "the resistivity of copper",
+        "electromagnet_l": "the mean length of one turn",
+        "electromagnet_ACu": "the cross-section of the copper of all turns together",
+        "electromagnet_Theta": "the part of the drive that the two air gaps need"
+      }
+    }
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "experiments": {
+    "drone": {
+      "at": {
+        "drone": "Eine kleine Drohne schwebt in der Luft. Sie hat kein Ruder und keine Klappe, nur vier Propeller, die starr nach oben ziehen. Zwei drehen links herum, zwei rechts herum, Nachbarn immer gegeneinander. Verstellen lässt sich nur, wie schnell jeder dreht.",
+        "page": "Oben sehen Sie die Drohne von oben, der Keil zeigt nach vorn. Die Zahl in jedem Propeller sagt, wie viel stärker oder schwächer er zieht als im Schweben. Wählen Sie eine Bewegung, starten Sie, und schauen Sie, welche Propeller zulegen. Was geschieht, wenn eine Böe kommt?"
+      },
+      "view_scene": "Die Drohne von oben über dem Boden, darunter von hinten und von rechts, mit dem Zug der vier Propeller",
+      "view_chart": "Diagramm: der Schub der vier Propeller während des Flugs, verglichen mit dem Schweben",
+      "view_patterns": "Vier kleine Drohnen von oben mit Plus und Minus an den Propellern, eine für jede Bewegung",
+      "scene": {
+        "above": "Von oben",
+        "behind": "Von hinten",
+        "side": "Von rechts"
+      },
+      "chart": {
+        "order": "Auftrag",
+        "gust": "Böe",
+        "time": "Zeit in s",
+        "front_left": "vorn links",
+        "front_right": "vorn rechts",
+        "back_left": "hinten links",
+        "back_right": "hinten rechts"
+      },
+      "patterns": {
+        "climb": "steigen",
+        "pitch": "nach vorn kippen",
+        "roll": "nach rechts kippen",
+        "turn": "nach rechts drehen"
+      },
+      "play": {
+        "title": "Fünf Sekunden Flug",
+        "hint": "Geben Sie einen Auftrag und starten Sie den Flug. Neigung und Steigen gelten eine Sekunde lang und danach eine Sekunde lang umgekehrt, damit die Drohne wieder bremst. Gedreht wird beide Sekunden lang.",
+        "caption": "{{pace}}-mal langsamer gezeigt; die Propeller drehen im Bild noch viel langsamer als in Wirklichkeit. Die Drohne bleibt in der Bildmitte, der Boden zieht unter ihr weg: von Linie zu Linie 25 cm. In den beiden unteren Bildern zeigen die Linien die Höhe, alle 50 cm eine.",
+        "chart_caption": "Der Schub jedes Propellers im ganzen Flug. Die Linie ist sein Schub im Schweben: darüber zieht er stärker, darunter schwächer. Oben rechts steht, wie viel der volle Ausschlag bedeutet.",
+        "orders": {
+          "climb": "Steigen",
+          "pitch": "Vorwärts",
+          "roll": "Nach rechts",
+          "turn": "Drehen"
+        },
+        "pitch_deg": "Neigung nach vorn",
+        "pitch_deg_hint": "Unter null neigt sie sich nach hinten.",
+        "roll_deg": "Neigung nach rechts",
+        "roll_deg_hint": "Unter null neigt sie sich nach links.",
+        "turn_deg_s": "Drehung nach rechts",
+        "turn_deg_s_hint": "Von oben gesehen im Uhrzeigersinn. Unter null dreht sie nach links.",
+        "climb_m_s2": "Beschleunigung nach oben",
+        "climb_m_s2_hint": "Unter null sinkt sie.",
+        "brake": "Bremse des Reglers",
+        "brake_hint": "Wie stark der Regler gegen jede Kippbewegung hält, je schneller, desto mehr. Bei null stellt er die Drohne nur gerade und bremst nicht.",
+        "air": "Luft",
+        "air_gust": "mit Böe",
+        "air_calm": "ruhig",
+        "status": {
+          "ready": "Sie schwebt: Alle vier Propeller ziehen gleich stark.",
+          "first": "Erste Sekunde: Der Auftrag gilt, wie eingestellt.",
+          "second": "Zweite Sekunde: Neigung und Steigen sind nun umgekehrt befohlen.",
+          "turns": "Der Auftrag heisst nur: drehen.",
+          "none": "Kein Auftrag: Sie schwebt weiter.",
+          "after": "Der Auftrag ist vorbei. Jetzt soll sie waagrecht bleiben.",
+          "gust": "Eine Böe drückt sie nach rechts hinüber.",
+          "after_gust": "Die Böe ist vorbei. Der Regler soll die Drohne wieder gerade stellen.",
+          "still": "Sie hängt waagrecht in der Luft und steht still, {{m}} m vom Start.",
+          "drifts": "Sie hängt waagrecht in der Luft, zieht aber mit {{v}} m/s weiter.",
+          "sways": "Sie schaukelt noch, um bis zu {{deg}}°.",
+          "tipped": "Nach {{t}} s ist sie weiter als {{deg}}° gekippt. Hier hört das Modell auf."
+        },
+        "tiles": {
+          "hover": "Schub je Propeller im Schweben",
+          "rpm": "Drehzahl im Schweben",
+          "most": "Stärkster Schub, Schweben = 100",
+          "least": "Schwächster Schub, Schweben = 100",
+          "top": "Höchstes Tempo über Boden",
+          "away": "Am Ende vom Start entfernt",
+          "turned": "Am Ende gedreht um",
+          "tilt": "Grösste Neigung ab der Böe",
+          "brake": "So viel Bremse braucht der Regler mindestens"
+        }
+      },
+      "model": {
+        "intro": "Ein Propeller drückt Luft nach unten und wird dafür nach oben gezogen. Diese Kraft heisst Schub. Sie wächst mit dem Quadrat der Drehzahl:",
+        "thrust": "Doppelt so schnell heisst viermal so viel Schub. Die Drohne der Seite wiegt 429 g. Im Schweben trägt jeder Propeller ein Viertel davon, 1.05 N, und macht dafür rund 3450 Umdrehungen pro Minute.",
+        "tilt_intro": "Ziehen die beiden hinteren Propeller stärker als die beiden vorderen, hebt sich das Heck, und die Drohne kippt nach vorn. Diese Kippwirkung heisst Drehmoment. Zur Seite geht es genauso, mit links und rechts:",
+        "tilt": "Der Unterschied kippt, er hält nicht: Ist die gewünschte Neigung erreicht, ziehen wieder alle vier gleich stark. Bei 15° Neigung sind es je 4 % mehr als im Schweben, damit die Drohne nicht sinkt.",
+        "turn_intro": "Jeder Propeller dreht gegen den Widerstand der Luft und schiebt dabei den Rumpf in die Gegenrichtung. Im Schweben heben sich zwei links- und zwei rechtsdrehende auf. Zieht das eine Paar stärker, dreht sich die Drohne um sich selbst, von oben gesehen gegen dieses Paar:",
+        "turn": "Hier hilft kein langer Hebel. Ein Newton Unterschied dreht die Drohne mit 3.0 cm Hebel um sich selbst, kippt sie aber mit 12.6 cm. Darum braucht das Drehen mehr Unterschied als das Kippen: für dasselbe Drehmoment 4.2-mal so viel.",
+        "flight_intro": "Vorwärts schieben kann kein Propeller. Dafür muss sich die ganze Drohne neigen: Dann zeigt der Schub schräg nach vorn. Hält sie dabei die Höhe, beschleunigt sie mit",
+        "flight": "Bei 15° sind das 2.6 m/s². Wieder waagrecht, fliegt sie einfach weiter. Zum Anhalten muss sie sich gleich lang zurückneigen. So kommt sie im Beispiel der Seite auf 2.5 m/s und bei ruhiger Luft nach 2.6 m zum Stehen.",
+        "link_helicopter": "Ein Helikopter hat nur einen grossen Rotor und braucht deshalb am Heck einen zweiten:"
+      },
+      "computed": {
+        "mix_intro": "Der Regler rechnet umgekehrt. Er weiss, wie viel Schub im Ganzen und welche drei Drehmomente er will, und verteilt sie auf die vier Propeller:",
+        "mix": "Die Vorzeichen sind die Muster aus Plus und Minus im Bild unter «Der Trick». Jedes Muster lässt die drei anderen Bewegungen unberührt. Deshalb kann die Drohne alles gleichzeitig tun, solange kein Motor an seine Grenze kommt.",
+        "control_intro": "Von allein bleibt sie nicht gerade, denn nichts zieht sie in die Waagrechte zurück. Ein Regler misst laufend Neigung und Kippbewegung und verlangt ein Drehmoment:",
+        "control": "Der erste Teil stellt gerade, der zweite bremst. Die Böe der Seite kippt die Drohne um 18°, dann hat der Regler sie wieder. Er hält aber nur die Neigung, nicht den Ort: Sie zieht danach mit 0.7 m/s zur Seite. Um stehen zu bleiben, müsste sie auch wissen, wo sie ist.",
+        "edge_intro": "Ganz ohne Bremse schaukelt sie sich auf, sobald etwas sie anstösst. Der Grund ist, dass der Schub dem Befehl etwas nachhinkt: Der Motor braucht Zeit, um schneller zu drehen. Ruhig wird sie nur, wenn",
+        "edge": "Mit den Zahlen der Seite liegt die Grenze bei 2.5 pro Sekunde. Bei null kippt die Drohne im Beispiel der Seite nach 1.7 s um, auch ohne Böe. Die Bedingung folgt aus dem Kriterium von Routh und Hurwitz, solange kein Motor an seine Grenze stösst.",
+        "link_autopilot": "Derselbe Gedanke mit drei Teilen hält ein Auto am Hang auf Tempo:",
+        "data": "Masse, Arme, Trägheit und Schub stammen aus einer Tabelle zur Parrot AR.Drone 2.0 (M. Karahan, 2023), die Drehzahlgrenzen aus Angaben zu deren Vorgängerin. Der Nachlauf der Motoren, 39 ms, ist an einer anderen kleinen Drohne gemessen. Angenommen sind die Stärke des Reglers und die der Böe.",
+        "left_out": "Nicht gerechnet: der Luftwiderstand, der eine Drohne im Flug bremst, der Einfluss der drei Drehungen aufeinander, der bei grossen Neigungen zählt, die Kreiselwirkung der Propeller und die Fehler der Messfühler."
+      },
+      "sweet": {
+        "trick": "Die Drohne lenkt mit Unterschieden. Ziehen die hinteren stärker, kippt sie nach vorn und fliegt vorwärts. Ziehen die linken stärker, geht es nach rechts. Ziehen die beiden linksdrehenden stärker, die sich schräg gegenüberstehen, dreht sie sich nach rechts. Und ziehen alle vier stärker, steigt sie.",
+        "caption": "Plus: mehr Schub als im Schweben. Minus: weniger. Der Keil zeigt nach vorn.",
+        "count": "Vier Propeller sind vier Zahlen, die man frei wählen kann, und sie reichen genau für vier Bewegungen: steigen, nach vorn und zur Seite kippen, drehen. Zur Seite gleiten und dabei waagrecht bleiben kann diese Drohne nicht.",
+        "lost": "Fällt ein Motor aus und antwortet der Regler nicht, kippt diese Drohne im Modell in 0.21 s um einen rechten Winkel. Stellt er auch den gegenüberliegenden Propeller ab, bleibt sie im Gleichgewicht. Doch die beiden übrigen drehen gleich herum, und nichts hält dagegen: Ohne Luftwiderstand dreht sie sich nach 0.8 s dreimal pro Sekunde. Jeder müsste zudem 2.1 N ziehen, so viel, wie er höchstens schafft.",
+        "real": "Wirkliche Drohnen flogen so schon mit drei Propellern weiter, etwa in Versuchen der Universität Zürich und der Technischen Universität Delft. Ihr Regler gibt das Drehen auf und rettet Neigung und Höhe. Die Drohne wirbelt dabei mit über 20 rad/s um sich selbst, mehr als drei Umdrehungen pro Sekunde."
+      },
+      "symbols": {
+        "F": "Schub eines Propellers",
+        "Kf": "Schubfaktor des Propellers",
+        "Omega": "Winkelgeschwindigkeit des Propellers",
+        "M": "Drehmoment, das nach vorn kippt",
+        "h": "Abstand der Propeller von der Mittellinie",
+        "F1": "Schub der Propeller: 1 vorn rechts, 2 hinten rechts, 3 hinten links, 4 vorn links; 1 und 3 drehen links herum",
+        "N": "Drehmoment, das nach rechts dreht",
+        "Km": "Drehmomentfaktor des Propellers",
+        "a": "Beschleunigung nach vorn",
+        "g": "Fallbeschleunigung",
+        "theta": "Neigung",
+        "Fi": "verlangter Schub des Propellers i",
+        "T": "Schub im Ganzen",
+        "R": "Drehmoment, das nach rechts kippt",
+        "I": "Trägheitsmoment um die Kippachse",
+        "KP": "wie stark der Regler gerade stellt",
+        "theta0": "verlangte Neigung",
+        "KD": "Bremse des Reglers",
+        "rate": "wie schnell sich die Neigung ändert",
+        "tau": "Nachlauf der Motoren"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "drone_g": "Fallbeschleunigung",
+        "drone_Kf": "Schubfaktor des Propellers",
+        "drone_theta": "Neigung",
+        "drone_KD": "Bremse des Reglers",
+        "drone_KP": "wie stark der Regler gerade stellt",
+        "drone_tau": "Nachlauf der Motoren",
+        "drone_Km": "Drehmomentfaktor des Propellers",
+        "drone_m": "Masse der Drohne",
+        "drone_s": "Weg vom Start",
+        "drone_t": "Dauer jeder Hälfte des Auftrags, 1 s",
+        "drone_n": "Drehzahl des Propellers",
+        "drone_a": "Beschleunigung nach oben",
+        "drone_psi": "Winkel, um den sie sich gedreht hat",
+        "drone_r": "befohlene Drehgeschwindigkeit",
+        "drone_A1": "erster Ausschlag nach der Böe",
+        "drone_A2": "nächster Ausschlag zur selben Seite",
+        "drone_alpha": "Winkelbeschleunigung der Drohne",
+        "drone_Iz": "Trägheitsmoment um die senkrechte Achse"
+      },
+      "cases": {
+        "drone": {
+          "hover": {
+            "title": "Im Schweben: 3300 Umdrehungen pro Minute",
+            "setting": "Kein Auftrag, Bremse 10, ruhige Luft.",
+            "reads": "Die Drehzahl im Schweben.",
+            "why": "Prüft Masse und Schubfaktor an der Drehzahl, die zu den Motoren angegeben wird. Die Angabe gilt für die erste Fassung der Drohne, die Tabelle für die zweite mit Schutzrahmen. Darum sind 5 % erlaubt."
+          },
+          "flight": {
+            "title": "10° nach vorn und zurück: 1.73 m",
+            "setting": "Neigung nach vorn 10°, sonst kein Auftrag, Bremse 10, ruhige Luft.",
+            "reads": "Wie weit sie am Ende vom Start entfernt ist.",
+            "why": "Prüft, dass Neigen vorwärts bringt und Zurückneigen anhält. Von Hand ist die Neigung sofort da; im Modell braucht sie einen Moment und schwingt etwas über. Darum ist 1 % erlaubt.",
+            "step": "9.81 m/s² mal tan 10° sind 1.73 m/s². Eine Sekunde beschleunigen und eine Sekunde bremsen gibt zweimal die Hälfte davon in Metern, also 1.73 m."
+          },
+          "climb": {
+            "title": "Eine Sekunde steigen, eine bremsen: 2 m hoch",
+            "setting": "Beschleunigung nach oben 2 m/s², sonst kein Auftrag, Bremse 10, ruhige Luft.",
+            "reads": "Wie weit sie am Ende vom Start entfernt ist.",
+            "why": "Prüft, dass vier gleich starke Propeller nur heben und dass der Nachlauf der Motoren am Weg nichts ändert.",
+            "step": "2 m/s² eine Sekunde lang gibt 1 m Weg und 2 m/s Tempo. Eine Sekunde bremsen gibt noch 1 m."
+          },
+          "turn": {
+            "title": "45° pro Sekunde, zwei Sekunden lang: 90°",
+            "setting": "Drehung nach rechts 45°/s, sonst kein Auftrag, Bremse 10, ruhige Luft.",
+            "reads": "Um wie viel sie sich am Ende gedreht hat.",
+            "why": "Prüft, dass ein Unterschied zwischen den Paaren nur dreht: Neigung und Höhe bleiben, wie sie waren.",
+            "step": "Was die Drohne beim Anfahren verpasst, holt sie beim Anhalten nach. Es bleiben 45° mal zwei Sekunden."
+          },
+          "edge": {
+            "title": "Genau an der Grenze: Sie schaukelt gleich weit weiter",
+            "setting": "Kein Auftrag, Bremse 2.5024, mit Böe.",
+            "reads": "Der zweite Ausschlag nach rechts, geteilt durch den ersten.",
+            "why": "Prüft, wie viel Bremse der Regler mindestens braucht. Mit weniger wächst das Schaukeln, mit mehr klingt es ab. Der Flug wird fünfzigmal pro Sekunde festgehalten, darum ist 1 % erlaubt.",
+            "step": "Motor und Kippen zusammen ergeben eine Gleichung dritten Grades. Nach Routh und Hurwitz klingt sie genau dann ab, wenn die Bremse grösser ist als 64 pro s² mal 0.0391 s, also 2.5024 pro Sekunde."
+          },
+          "spin": {
+            "title": "Nur zwei Propeller: 26 rad/s² Drehung",
+            "setting": "Kein Auftrag, Bremse 10, ruhige Luft.",
+            "reads": "Wie schnell die Drehung zunimmt, wenn nur zwei gegenüberliegende Propeller tragen. Die Seite nennt es im Text, sie zeigt diesen Flug nicht.",
+            "why": "Prüft, warum es zwei links- und zwei rechtsdrehende braucht: Fehlt das eine Paar, hebt nichts die Drehwirkung des anderen auf.",
+            "step": "Zusammen tragen die beiden 4.21 N. Mal 0.0301 m, dem Drehmomentfaktor durch den Schubfaktor, sind das 0.127 N·m. Geteilt durch 0.0048 kg·m² ergibt das 26.4 rad/s²."
+          }
+        }
+      }
+    }
+  }
+}

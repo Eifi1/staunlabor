@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "bullroarer": {
+      "at": {
+        "slat": "Une planchette étroite et plate pend à une cordelette. Qui la fait tournoyer entend bientôt un grondement grave, qui enfle et s’éteint. Le rhombe, c’est son nom, n’a ni tuyau, ni corde qui sonne, ni peau.",
+        "you": "Faites-la tournoyer : à gauche, la planchette décrit son cercle ; à droite, vous la voyez par la tranche, au ralenti, dans le vent de sa course. Elle tourne sur son propre axe long. Changez le bras, la largeur de la planchette et la cordelette, et écoutez le son.",
+        "sacred": "Beaucoup de cultures anciennes se servaient de rhombes dans leurs cérémonies. Pour beaucoup de communautés aborigènes d’Australie, c’est un instrument sacré que seuls les initiés peuvent entendre. C’est pourquoi une simple planchette tourne ici, qui n’imite aucun des leurs."
+      },
+      "view_scene": "Une personne fait tournoyer la planchette ; à côté, sa section dans le vent et la torsion de la cordelette",
+      "view_chart": "Le son pendant une demi-minute",
+      "view_trick": "Un tour de la planchette et les deux ondes de pression qu’il produit",
+      "scene": {
+        "along": "dans l’axe de la planchette",
+        "cord": "cordelette : {{turns}} tours"
+      },
+      "chart": {
+        "tone": "son (Hz)",
+        "free": "sans la cordelette qui tire",
+        "time": "temps (s)",
+        "caption": "En traits forts, ce qu’on a déjà entendu ; en pâle, ce qui vient encore. À zéro, la planchette change de sens. Au-dessous de 20 Hz environ, on n’entend plus de son."
+      },
+      "trick": {
+        "wind": "vent",
+        "pressure": "pression devant la planchette",
+        "turn": "un tour de la planchette",
+        "caption": "Schéma : face au vent, la planchette retient le plus d’air ; de profil, presque pas. Le point marque toujours le même bord."
+      },
+      "play": {
+        "title": "Faire tournoyer la planchette",
+        "hint": "La planchette part du repos, la cordelette tordue de 5 tours à la main. Chaque nouveau réglage recommence la demi-minute.",
+        "caption": "Le bras et la cordelette vont à leur vraie vitesse. Dans le cercle de droite, la planchette et ses ondes sont {{slower}} fois ralenties ; l’écart entre les ondes n’est pas à l’échelle. La barre montre de combien, et dans quel sens, la cordelette est tordue.",
+        "arm_rpm": "Vitesse du bras",
+        "arm_rpm_hint": "tours par minute ; le son a été mesuré de 60 à 96, l’intensité de 72 à 120",
+        "width_mm": "Largeur de la planchette",
+        "width_mm_hint": "mesurée de 40 à 100 mm",
+        "cord_mm": "Épaisseur de la cordelette",
+        "cord_mm_hint": "Une cordelette plus épaisse résiste davantage à la torsion, ici comme la puissance quatre de l’épaisseur.",
+        "tone": "Son sans la cordelette qui tire",
+        "turns": "Planchette sur son axe long",
+        "air": "Planchette dans l’air",
+        "edge": "Bord par rapport au vent",
+        "level": "Niveau à 4 m",
+        "reach": "Audible jusqu’à, en silence total",
+        "hold": "Tours de la cordelette que l’air peut tenir",
+        "every": "Temps d’une inversion à l’autre",
+        "unheard": "à {{metres}} m, sous le seuil d’audition",
+        "not_yet": "moins de deux inversions en {{seconds}} s",
+        "sound_hint": "le son de la planchette à sa vraie hauteur ; un casque rend mieux des sons aussi graves qu’un téléphone",
+        "status": {
+          "ready": "Tout est prêt : la cordelette est tordue de {{twist}} tours et lance la planchette. Si elle ne tirait pas, le son atteindrait {{tone}} Hz.",
+          "slow": "Après {{t}} s : {{turns}} tours par seconde, trop lent pour un son audible. La cordelette est tordue de {{twist}} tours.",
+          "winding": "Après {{t}} s : {{turns}} tours par seconde, un son de {{tone}} Hz. La planchette tord la cordelette, de {{twist}} tours à présent.",
+          "unwinding": "Après {{t}} s : {{turns}} tours par seconde, un son de {{tone}} Hz. La cordelette entraîne la planchette ; elle est encore tordue de {{twist}} tours."
+        }
+      },
+      "model": {
+        "intro": "La planchette fait deux choses : elle tourne autour de la main, une ou deux fois par seconde, et en même temps sur son axe long, bien plus vite. C’est cette seconde rotation qui fait le son. Le vent de la course l’entretient, et une petite impulsion de la cordelette tordue suffit au départ.",
+        "turning": "Le nombre de tours de la planchette par seconde : davantage si le bras va plus vite, moins si la planchette est plus large. Les nombres ont été mesurés sur des lames d’aluminium au bout de 70 cm de ficelle (Fletcher, Tarnopolsky et Lai, 2002). Comme la planchette a deux faces égales, chaque demi-tour fait une onde sonore : le son est deux fois plus haut.",
+        "numbers": "Un bras qui fait 90 tours par minute entraîne la planchette dans l’air à 7,5 m/s. Une planchette de 60 mm de large tourne alors 35 fois par seconde et gronde à 70 Hz. Son bord va à 88 % de la vitesse du vent. Une planchette étroite de 40 mm atteint 110 Hz, une large de 100 mm 38 Hz.",
+        "torque": "Le couple moyen de l’air : nul tant que la planchette est immobile, moteur tant qu’elle tourne moins vite que ω₀, freinant au-delà. Elle trouve ainsi elle-même son allure. Dans ce modèle, elle ne démarre pas seule ; l’instrument en bois le faisait dans l’expérience, à environ 30 tours du bras par minute.",
+        "cord": "À chaque tour, la cordelette se tord davantage et tire plus fort en arrière. La planchette ralentit et le son descend, jusqu’à ce que l’air ne tienne plus contre la cordelette. Celle-ci relance alors la planchette dans l’autre sens, et tout recommence à l’envers.",
+        "held": "La plus grande torsion de la cordelette que l’air puisse tenir. Son couple est le plus grand quand la planchette tourne deux fois moins vite que sans cordelette.",
+        "cord_numbers": "Avec les valeurs du début, cela fait 40 tours. L’élan porte la planchette plus loin, jusqu’à 63. Elle s’inverse toutes les 4,4 s. Peu après, la cordelette l’entraîne, et le son monte un instant à 84 Hz, un cinquième au-dessus des 70 Hz.",
+        "chosen": "Ces nombres sur la cordelette reposent sur des valeurs que nous avons choisies : la raideur de la cordelette, le poids de la planchette et le nombre α, que la mesure laisse ouvert. Elles sont fixées pour que la planchette s’inverse après quelques secondes, comme dans l’expérience. Le son sans la cordelette qui tire n’en dépend pas."
+      },
+      "computed": {
+        "motion": "L’équation du mouvement : à gauche l’inertie de la planchette, à droite l’entraînement de l’air et la traction de la cordelette. Elle est résolue sur 30 s par pas de 5 ms (Runge-Kutta d’ordre quatre). Le graphique, le dessin et le son suivent cette solution.",
+        "reach": "Le niveau à 4 m croît avec la vitesse du bras ; la largeur n’y change rien. On a mesuré 60 dB à 72 et 72 dB à 120 tours par minute. À une distance double, il y a 6 dB de moins. On entend le son jusqu’à ce qu’il passe sous le seuil d’audition à sa hauteur (ISO 226).",
+        "paper": "L’article donne aussi sa mesure sous deux autres formules. Elles ne s’accordent pas avec ses propres graphiques : d’après la première, la planchette du début arriverait à 37 au lieu de 70 Hz. En passant à la vitesse dans l’air, les auteurs semblent avoir multiplié par la longueur de la ficelle au lieu de diviser par elle. C’est aussi pourquoi l’article en déduit que le bord va à peu près à la moitié de la vitesse de l’air ; d’après les points mesurés, c’est environ 88 % pour la planchette du début. Nous utilisons la formule qui passe par les points mesurés.",
+        "left_out": "Laissés de côté : le bras irrégulier, qui fait battre le grondement au rythme des tours ; l’effet Doppler, qui élève et abaisse le son de 2,2 % pour qui se tient dans le plan du cercle ; le profil de la planchette ; une cordelette qui se raidit en se tordant ; le vent, le sol et les bruits sur le trajet du son."
+      },
+      "sweet": {
+        "answer": "Ce n’est pas le bois qui sonne, mais l’air. Le vent de la course fait tourner la planchette sur son axe long comme un moulin. Deux fois par tour, elle se présente de face et pousse l’air devant elle ; deux fois, elle le fend. Cela fait deux ondes de pression par tour : 35 tours par seconde donnent 70 Hz.",
+        "glide": "Les montées et les descentes viennent de la cordelette. Elle se tord, freine la planchette et finit par la renvoyer. Plus large veut dire plus grave, mais pas plus fort. Plus vite veut dire plus fort et plus aigu.",
+        "far": "L’entend-on à des kilomètres ? Dans ce modèle, le son du début porte à environ 130 m en silence total. À 120 tours par minute, c’est quelque 690 m, et avec en plus la planchette la plus étroite, 1,8 km, calculés au-delà de ce qui a été mesuré. Le calcul vaut pour une lame longue de 33,5 cm ; le vent ou le bruissement des feuilles raccourcissent la distance.",
+        "aeolian": "Un fil dans le vent chante aussi, sans tourner ; là, ce sont les tourbillons derrière lui qui font le son :",
+        "flutter": "Qu’un vent régulier attise de plus en plus une rotation peut aussi arriver à un pont :"
+      },
+      "symbols": {
+        "f": "tours de la planchette sur son axe long en une seconde",
+        "F": "tours du bras en une seconde",
+        "W": "largeur de la planchette",
+        "fT": "hauteur du son",
+        "M": "couple de l’air sur la planchette",
+        "alpha": "nombre pour l’effet de l’air, ici 0,1 (choisi)",
+        "rho": "masse volumique de l’air, 1,2 kg/m³",
+        "H": "longueur de la planchette, 0,335 m",
+        "omega": "rotation de la planchette",
+        "omega0": "rotation sans la cordelette qui tire, 2π·f",
+        "thetah": "plus grande torsion de la cordelette que l’air puisse tenir",
+        "kappa": "raideur de la cordelette en torsion",
+        "I": "moment d’inertie de la planchette autour de son axe long",
+        "theta": "torsion de la cordelette",
+        "L4": "niveau sonore à 4 m",
+        "r": "distance jusqu’à laquelle on entend le son",
+        "Lh": "seuil d’audition à cette hauteur"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bullroarer": {
+          "narrow": {
+            "title": "Une lame étroite : 59 tours par seconde",
+            "setting": "40 mm de large, 96 tours du bras par minute.",
+            "reads": "Fletcher, Tarnopolsky et Lai, figure 6 : le point se trouve à environ 56,5 tours par seconde (lu par nous).",
+            "why": "Vérifie la formule sur la lame la plus rapide qu’on ait mesurée. C’est une droite à travers les douze points ; un seul s’en écarte un peu. Permis : 5 %."
+          },
+          "wide": {
+            "title": "Une lame large : 11 tours par seconde",
+            "setting": "100 mm de large, 60 tours du bras par minute.",
+            "reads": "La même figure : le point se trouve à environ 11 tours par seconde (lu par nous).",
+            "why": "Vérifie l’extrémité lente, où le terme −5 retire presque un tiers. Permis : 5 %, la lecture."
+          },
+          "drone": {
+            "title": "Le rhombe : 70 Hz",
+            "setting": "60 mm de large, 90 tours du bras par minute.",
+            "reads": "Le même article : un rhombe du nord de l’Australie grondait à environ 70 Hz pour environ 90 tours par minute, et tournait deux fois moins, 35 fois par seconde.",
+            "why": "Vérifie le facteur deux entre rotation et son. La largeur de cette planchette n’est pas indiquée ; 60 mm est la limite supérieure de ce que l’article dit typique. Permis : 5 %."
+          },
+          "softer": {
+            "title": "Plus lentement : 60 dB",
+            "setting": "72 tours du bras par minute.",
+            "reads": "Le même article : à 4 m, 60 dB à 72 et 72 dB à 120 tours par minute, chacun à environ 1 dB près.",
+            "why": "Vérifie comment le niveau croît avec la vitesse ; il est fixé à 120 tours. Permis : 1 dB."
+          },
+          "held": {
+            "title": "L’air contre la cordelette : 40,1 tours",
+            "setting": "Les valeurs du début de la page.",
+            "reads": "Le même article : l’air entraîne avec un couple proportionnel à W³·ω·V et freine avec un couple proportionnel à W⁴·ω². Wikipédia : un ressort tordu tire en proportion de sa torsion.",
+            "why": "Vérifie jusqu’où l’air peut tenir la cordelette. Permis : 10⁻⁹.",
+            "step": "Entraînement et frein s’annulent à ω₀ ; ensemble, ils valent α·ρ·H·W⁴·ω·(ω₀ − ω). C’est à ω₀/2 le plus grand. Égalé à κ·θ et divisé par 2π, cela donne les tours."
+          },
+          "far": {
+            "title": "Un son de 100 Hz : audible jusqu’à 448 m",
+            "setting": "48 mm de large, 99 tours du bras par minute.",
+            "reads": "Wikipédia : le niveau baisse de 20·lg du rapport des distances. ISO 226 : à 100 Hz, le seuil d’audition est de 26,5 dB.",
+            "why": "Vérifie la portée en air calme, en terrain découvert. Permis : 10⁻⁹.",
+            "step": "Le niveau à 4 m est 72 + 54·lg(99/120) = 67,5 dB. C’est 41 dB au-dessus du seuil, et chaque tranche de 20 dB multiplie la distance par dix."
+          }
+        }
+      },
+      "symbols": {
+        "bullroarer_f": "tours de la planchette en une seconde",
+        "bullroarer_F": "tours du bras en une seconde",
+        "bullroarer_W": "largeur de la planchette",
+        "bullroarer_fT": "hauteur du son",
+        "bullroarer_L4": "niveau sonore à 4 m",
+        "bullroarer_Nh": "tours de la cordelette que l’air peut tenir",
+        "bullroarer_alpha": "nombre pour l’effet de l’air, 0,1",
+        "bullroarer_rho": "masse volumique de l’air, 1,2 kg/m³",
+        "bullroarer_H": "longueur de la planchette, 0,335 m",
+        "bullroarer_omega0": "rotation sans la cordelette qui tire",
+        "bullroarer_kappa": "raideur de la cordelette, 2,5·10⁻⁵ N·m/rad",
+        "bullroarer_r": "distance jusqu’à laquelle on entend le son"
+      }
+    }
+  }
+}

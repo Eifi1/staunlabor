@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "firewheel": {
+      "at": {
+        "wheel": "A wooden bar turns on a pin through its middle. At each end sits a small rocket that blows across the bar, both the same way round. That is a simple Catherine wheel, here as a computed model and not as building instructions.",
+        "watch": "The rockets push equally hard all the time. Yet the wheel gets noticeably faster only in the first few seconds. What holds it back?"
+      },
+      "view_wheel": "The Catherine wheel from the front: a bar with two rockets, their sparks and trails of light",
+      "view_run": "The turns per second from the lighting on",
+      "view_balance": "The torque of one and of two rockets against that of air and friction, at every speed of turning",
+      "scene": {
+        "turns": "{{turns}} turns/s",
+        "rim": "rim {{speed}} km/h"
+      },
+      "chart": {
+        "time": "time after the lighting, s",
+        "turns": "turns per second",
+        "caption": "The whole run; the dot is this moment. The shaded part is the time in which the rockets burn. Dashed, if the wheel comes near it: the speed at which air and friction hold it."
+      },
+      "balance": {
+        "torque": "torque, mN·m",
+        "one": "one rocket",
+        "two": "two rockets",
+        "against": "air and friction",
+        "caption": "Level: the torque of the rockets, the same at every speed. Rising: that of air and friction. Where the lines meet, the wheel gets no faster."
+      },
+      "play": {
+        "title": "Light it and watch",
+        "hint": "Let one rocket fail, or take the air away. Every setting holds for the whole run from the lighting on.",
+        "caption": "Yellow is the trail of light a rocket draws in a twentieth of a second: at 10 turns per second two trails close to a ring. The drawing turns {{slower}} times slower than the wheel, and at most once a second. Size and sparks are not to scale.",
+        "second": "Second rocket burns",
+        "second_hint": "Switched off, it rides along unlit",
+        "air": "Air",
+        "air_hint": "Switched off, the wheel turns in empty space",
+        "thrust_n": "Thrust of one rocket",
+        "thrust_n_hint": "More thrust also takes more powder here",
+        "burn_s": "Burning time",
+        "burn_s_hint": "For so long the rockets push, always equally hard",
+        "radius_m": "From the pin to a rocket",
+        "radius_m_hint": "Half the length of the bar",
+        "bar_mm": "Thickness of the bar",
+        "bar_mm_hint": "At 0 the bar has neither weight nor drag",
+        "friction_mnm": "Friction at the pin",
+        "friction_mnm_hint": "The same at every speed",
+        "push": "Rockets drive",
+        "drag": "Air brakes",
+        "pin": "Friction brakes",
+        "top": "No faster than",
+        "out": "As the rockets go out",
+        "work": "Rockets’ power then",
+        "powder": "Powder in one rocket",
+        "status": {
+          "ready": "The rockets are just lighting; the wheel still stands.",
+          "stuck": "After {{time}} s: the wheel stands still. The thrust cannot overcome the friction at the pin.",
+          "stuck_out": "The rockets are out, and the wheel never turned: the friction at the pin was too great.",
+          "faster": "After {{time}} s: {{turns}} turns per second, {{speed}} km/h at the rim. The wheel is getting faster.",
+          "held": "After {{time}} s: {{turns}} turns per second, {{speed}} km/h at the rim. Air and friction now brake almost as hard as the rockets push.",
+          "held_air": "After {{time}} s: {{turns}} turns per second, {{speed}} km/h at the rim. The air now brakes almost as hard as the rockets push.",
+          "airless": "After {{time}} s: {{turns}} turns per second, {{speed}} km/h at the rim. No air brakes it; the wheel gets faster as long as the rockets burn.",
+          "slower": "After {{time}} s: {{turns}} turns per second, {{speed}} km/h at the rim. The rockets are out, the wheel is slowing down.",
+          "free": "After {{time}} s: {{turns}} turns per second, {{speed}} km/h at the rim. The rockets are out, and nothing brakes the wheel.",
+          "stands": "After {{time}} s the wheel stands still again."
+        }
+      },
+      "model": {
+        "push": "A rocket throws gas out backwards and is pushed forwards for it. At the end of the bar this thrust acts as a torque: thrust times distance from the pin. Two rockets of 0.3 N each at a distance of 30 cm give 0.18 N·m together, that is 180 mN·m.",
+        "balance": "What friction and air leave of the rockets’ torque makes the wheel faster. The moment of inertia I shrinks while the powder burns.",
+        "air": "Drag grows with the square of the speed. The two rockets are right at the rim; along the bar every piece moves at a speed of its own. All the pieces added up give the second part with the quarter.",
+        "bar": "Here about three quarters of the air’s torque fall to the bar, 10 mm thick. If it had neither drag nor weight, the wheel would reach 21.6 turns per second.",
+        "gas": "The gas leaves a rocket that already flies along with the rim, and takes the rim’s momentum with it. So only the thrust stands in the equation, and it is the same at every speed.",
+        "vacuum": "Without air and friction, and with a bar without weight, the rim gets as fast as a rocket flying straight ahead. That is the rocket equation."
+      },
+      "computed": {
+        "solved": "As thrust and friction stay the same, the equation can be solved exactly, without time steps. Instead of the time one counts s: every bit of time, divided by the moment of inertia at that instant.",
+        "course": "This is how the wheel gets faster while the rockets burn and there is air. Afterwards air and friction brake alone; for that, too, there is a formula, with the arctangent.",
+        "figures": "No measurement was found for the rockets of a Catherine wheel. The values used are therefore those of a tested model rocket motor with black powder: an impulse of 8.82 N·s from 10.8 g of powder, so gas at 817 m/s; a case of 9.4 g, 18 mm across. Our own choice are the thrust of 0.3 N, the burning time of 8 s, the wooden bar, the friction and the drag coefficient of 1.15 for bar and rockets. With two such motors (4.74 N, 1.86 s) this wheel would reach 44 turns per second in the model.",
+        "left_out": "Not reckoned with: that a real thrust is uneven, that the rockets fly through air they have already set moving, that drag rises steeply near the speed of sound, and how a single rocket tugs at the pin. Nor does the model say whether bar and rockets hold together."
+      },
+      "sweet": {
+        "answer": "As fast as it takes for the air to brake as hard as the rockets push. Their thrust is the same at every speed, but drag grows with the square of the speed. This wheel gets to 10.9 turns per second that way, 74 km/h at the rim. After only 2 s it has more than nine tenths of it. In this model a heavier wheel would merely take longer to get there, provided the rockets burn long enough.",
+        "top": "At the highest speed both sides are equally large. The wheel’s mass does not appear in it. But the friction at the pin is a fixed setting here; with a heavier wheel it would in reality be greater, and the speed somewhat lower.",
+        "half": "If only one rocket burns, the torque is half as large, but the speed is not: 7.6 turns per second remain, a good two thirds. The other way round, twice the speed takes about four times the thrust.",
+        "size": "A wheel twice as large with the same rockets and an equally thick bar manages only 4.1 turns per second and 56 km/h at the rim, as more bar stands in the wind. The largest Catherine wheel measured 32 m, says Guinness; in Malta in 2011 it turned four times.",
+        "work": "Once the highest speed is reached, all the power the rockets give the wheel, here 12 W, goes into the air and into friction. Without air the wheel would be at 84 turns per second when the rockets go out, 570 km/h at the rim.",
+        "to_sprinkler": "In a lawn sprinkler the water comes from the middle, and its drive weakens the faster it turns. The Catherine wheel carries its powder at the rim:",
+        "to_rocketequation": "The same reckoning for a rocket that flies straight ahead:",
+        "to_fireworks": "Another firework shaped by the air:"
+      },
+      "symbols": {
+        "I": "the wheel’s moment of inertia at this instant",
+        "omega": "the wheel’s angular velocity",
+        "t": "time after the lighting",
+        "n": "number of burning rockets",
+        "F": "thrust of one rocket",
+        "R": "distance of the rockets from the pin",
+        "MZ": "torque of the friction at the pin",
+        "k": "the air’s braking: its torque divided by ω²",
+        "rho": "density of the air",
+        "C": "drag coefficient of bar and rockets",
+        "A": "frontal area of one rocket",
+        "d": "thickness of the bar",
+        "v": "speed of the rim",
+        "u": "speed of the gas, seen from the rocket",
+        "m0": "mass of one rocket with its powder",
+        "m1": "mass of one burnt-out rocket",
+        "omegamax": "highest angular velocity",
+        "s": "time, divided by the moment of inertia",
+        "q": "gas one rocket throws out per second",
+        "I0": "moment of inertia at the lighting"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "firewheel_n": "number of burning rockets",
+        "firewheel_F": "thrust of one rocket",
+        "firewheel_R": "distance of the rockets from the pin",
+        "firewheel_C": "drag coefficient of bar and rockets",
+        "firewheel_A": "frontal area of one rocket",
+        "firewheel_rho": "density of the air",
+        "firewheel_u": "speed of the gas, seen from the rocket",
+        "firewheel_m0": "mass of one rocket with its powder",
+        "firewheel_m1": "mass of one burnt-out rocket",
+        "firewheel_d": "thickness of the bar",
+        "firewheel_v": "speed of the rim",
+        "firewheel_MZ": "torque of the friction at the pin",
+        "firewheel_M": "torque of the rockets",
+        "firewheel_q": "ratio of the highest speeds of turning",
+        "firewheel_omega1": "highest angular velocity with one rocket",
+        "firewheel_omega2": "highest angular velocity with two rockets",
+        "firewheel_omega": "angular velocity as the rockets go out",
+        "firewheel_t": "time from the lighting to the standstill",
+        "firewheel_tB": "burning time"
+      },
+      "cases": {
+        "firewheel": {
+          "torque": {
+            "title": "The torque of two rocket motors",
+            "setting": "Two motors of 4.74 N each, 30 cm from the pin; a bar without weight or drag, no friction.",
+            "reads": "The torque is the thrust times the distance, once for each rocket.",
+            "why": "Checks what drives the wheel. The thrust is that of a tested model rocket motor."
+          },
+          "air": {
+            "title": "Held by the air: 164 m/s",
+            "setting": "The same two motors on the same bar, in air of 1.2 kg/m³.",
+            "reads": "At the highest speed the drag on each rocket is as large as its thrust.",
+            "why": "Checks this page’s answer against the known formula for drag. The distance from the pin drops out."
+          },
+          "vacuum": {
+            "title": "Without air: the rocket equation",
+            "setting": "The same two motors, no air, no friction; the speed of the rim as they go out is compared.",
+            "reads": "The rim gets as fast as the rocket in free flight: the gas’s speed times the logarithm of the ratio of masses.",
+            "why": "Checks that the wheel gets lighter as the powder burns. Thrust times burning time is slightly rounded in the test sheet, so 0.1 % is allowed."
+          },
+          "one": {
+            "title": "One rocket instead of two: 71 % of the speed",
+            "setting": "The page’s wheel without friction; only one rocket burns.",
+            "reads": "The ratio of the highest speeds is the square root of the ratio of the torques.",
+            "why": "Checks that half the drive does not mean half the speed.",
+            "step": "The air’s torque is k·ω². The wheel is held where it equals the rockets’; if that is halved, ω² is halved, and ω drops to 1/√2."
+          },
+          "bar": {
+            "title": "The bar brakes too: half the speed",
+            "setting": "A wheel without friction, a bar 10 mm thick, 30.5 cm to a rocket; compared with the same wheel without the bar’s drag.",
+            "reads": "A quarter of the half bar’s area counts as if it stood right at the rim.",
+            "why": "Checks how the drag is added up along the bar.",
+            "step": "A piece at the distance r brakes with r², its lever arm is r: r³ together. Added up from 0 to R that gives R⁴/4. The distance is chosen so that this part is three times a rocket’s: four times the braking, half the speed."
+          },
+          "coast": {
+            "title": "To the standstill: 71 s",
+            "setting": "Two motors of 4.74 N and 1.86 s, no air, 50 mN·m of friction; a bar without weight.",
+            "reads": "To the burning time comes the time in which the friction takes away all the angular momentum.",
+            "why": "Checks the running down: the torque says how fast the angular momentum changes.",
+            "step": "While burning, the friction takes a fixed share of the drive, 0.05 of 2.844 N·m; by so much smaller is the rocket equation’s speed. Afterwards the angular momentum falls by 0.05 N·m·s every second."
+          }
+        }
+      }
+    }
+  }
+}

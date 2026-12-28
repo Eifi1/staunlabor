@@ -1,0 +1,127 @@
+{
+  "experiments": {
+    "percolate": {
+      "view_layer": "Una capa de granos y poros cortada, con agua encima que entra en los poros",
+      "view_chart": "Proporción de capas que dejan pasar agua, de poros mojados y caudal, según la proporción de poros",
+      "at": {
+        "layer": "Una capa de celdas pequeñas, cortada: en cada una el azar decide si es un grano o un poro. Encima hay agua que empuja hacia dentro. Solo avanza de poro en poro, por un lado común, también de costado y de nuevo hacia arriba.",
+        "try": "Con un 59 % de poros el agua se queda atascada en esta capa. Añada unos pocos poros más y mire qué llega abajo."
+      },
+      "key": {
+        "grain": "grano",
+        "dry": "poro seco",
+        "still": "agua quieta",
+        "flow": "agua que fluye",
+        "caption": "Cuanto más oscuro el azul, más agua pasa por el poro, en comparación con el punto más fuerte de la capa. Mientras el agua aún avanza, todos los poros mojados son claros."
+      },
+      "chart": {
+        "percent": "{{value}} %",
+        "axis": "proporción de poros",
+        "through": "capas que dejan pasar agua",
+        "wet": "poros mojados, de todos los poros",
+        "outflow": "caudal, comparado con una capa sin granos",
+        "caption": "Medias de 40 capas sorteadas de 24 × 24 celdas. Línea vertical: el umbral de una capa infinita, 59,3 %."
+      },
+      "play": {
+        "title": "Echar agua sobre la capa",
+        "hint": "Cambie la proporción de poros, deje entrar el agua de nuevo o sortee otra capa. ¿Cuántos poros hacen falta para que llegue algo abajo?",
+        "again": "Nueva capa",
+        "open": "Proporción de poros",
+        "open_hint": "Con más poros, todos los anteriores siguen en su sitio.",
+        "side": "Celdas por lado",
+        "side_hint": "Las capas pequeñas dejan pasar o retienen el agua más a menudo de lo que haría esperar la proporción de poros.",
+        "pores_tile": "Poros, de todas las celdas",
+        "wet_tile": "Mojados, de todos los poros",
+        "flowing_tile": "Con agua que fluye, de todos los poros",
+        "outflow_tile": "Caudal, comparado con una capa sin granos",
+        "status": {
+          "dry": "El agua está sobre la capa.",
+          "soaking": "Paso {{step}}. Poros mojados: {{wet}}.",
+          "shut": "En la fila superior no hay ningún poro. No entra agua.",
+          "stuck": "El agua se atasca. Poros mojados: {{wet}} de {{pores}}. Fila mojada más baja: {{depth}} de {{side}}.",
+          "through": "El agua pasa. Poros mojados: {{wet}} de {{pores}}. Poros por los que fluye: {{flowing}}. El caudal es el {{outflow}} % del que habría sin granos."
+        }
+      },
+      "sweet": {
+        "answer": "En una capa pequeña, con un 59 % decide el azar. Solo en una capa infinita el límite es nítido: por debajo del 59,3 % de poros, en este modelo todo camino termina en granos; por encima, uno la atraviesa. La capa del principio está elegida para que aguante con un 59 % y deje pasar agua con un 60 %.",
+        "trickle": "Y entonces no sale a chorro, gotea. Con un 60 %, en esta capa hay 656 de 960 poros mojados, pero el agua fluye solo por 351. En los otros 305 está quieta, porque son callejones sin salida. Abajo sale el 2,3 % de lo que saldría sin granos.",
+        "average": "En la media de las 40 capas del gráfico ocurre algo parecido. Con un 60 % de poros, 23 dejan pasar agua, pero el caudal es solo del 4,0 %. Con un 70 % la dejan pasar todas y el caudal sube al 20,3 %; con un 80 %, al 43,5 %.",
+        "mesh": "Esto se midió con corriente eléctrica en lugar de agua. B. P. Watson y P. L. Leath publicaron en 1974 cómo conduce una malla de alambre de 137 × 137 cruces cuando se quitan cruces. Su umbral estaba en un 41,3 ± 0,5 % de cruces quitados, es decir, un 58,7 % restante, justo por debajo del 59,3 % del modelo.",
+        "space": "El suelo y la roca tienen tres dimensiones, y ahí el agua tiene más caminos para rodear un grano. En un modelo de cubos en lugar de cuadrados, el umbral está ya en un 31,2 % de poros."
+      },
+      "model": {
+        "intro": "Cada celda es un poro con la probabilidad p, sean lo que sean sus vecinas. Un poro se moja cuando una cadena de poros lo une con el agua de arriba. Si una cadena llega a la fila inferior, el agua atraviesa la capa. La mueve la presión: 1 encima de la capa y 0 debajo.",
+        "balance": "Un canal une dos poros vecinos. Cuanto más distintas son las dos presiones, más agua pasa por él. En un poro no se acumula nada: lo que entra también sale. Se suma sobre todos los poros vecinos; en los bordes superior e inferior cuenta también el agua de fuera.",
+        "outflow": "El caudal, comparado con la misma capa sin un solo grano. Allí hay L columnas, una junto a otra, cada una con L + 1 canales seguidos.",
+        "rise": "Así crece el caudal de una capa muy grande justo por encima del umbral. De los cálculos de Grassberger resulta t ≈ 1,31; en la malla de alambre se midió 1,38 ± 0,12. Como t es mayor que 1, la curva empieza plana.",
+        "left_out": "No se tienen en cuenta la tercera dimensión, las fuerzas capilares, el aire atrapado, el peso del agua, los poros de distinta anchura ni los granos que se hinchan o son arrastrados.",
+        "forest_link": "El mismo umbral, pero allí arde:"
+      },
+      "symbols": {
+        "Pi": "presión en el poro i, de 0 a 1",
+        "Pj": "presión en un poro vecino j, de 0 a 1",
+        "A": "caudal, como fracción del de la capa sin granos",
+        "Q": "caudal de la capa, si un canal deja pasar 1 con una diferencia de presión de 1",
+        "Q0": "el mismo caudal sin granos",
+        "L": "celdas por lado",
+        "p": "proporción de poros: probabilidad de que una celda sea un poro",
+        "pc": "umbral de la capa infinita, 0,592746",
+        "t": "exponente del caudal"
+      },
+      "computed": {
+        "draws": "La capa sale de un generador de números aleatorios con semilla (Mulberry32): una celda es un poro si su número está por debajo de p. En cada paso el agua avanza de cada poro mojado a sus vecinos. Los pasos no son un tiempo en segundos.",
+        "solve": "Para el flujo hay una ecuación lineal por poro, hasta 3600 con 60 × 60 celdas, resueltas por eliminación. No interviene ninguna ecuación diferencial: se muestra el estado que se alcanza al final.",
+        "sources": "Los umbrales figuran en los artículos de Wikipedia «Percolation theory» y «Percolation threshold». La misma red, con corriente en lugar de agua, la calculó P. Grassberger en 1998 hasta 4096 celdas por lado."
+      }
+    },
+    "checks": {
+      "cases": {
+        "percolate": {
+          "mesh": {
+            "title": "Un grano de cada diez celdas",
+            "setting": "20 capas de 40 × 40 celdas con un 90 % de poros, a partir de la capa inicial. El botón pone la primera.",
+            "reads": "Watson y Leath dan para la conductividad de su malla una aproximación que concuerda con la medición, salvo cerca del umbral.",
+            "why": "Comprueba el flujo con una fórmula que se ajustó a una malla real: 0,6978 en lugar de 0,7015. La media de 20 capas oscila alrededor de un 1 %; se admite un 3 %."
+          },
+          "span": {
+            "title": "¿Con qué frecuencia pasa en el umbral?",
+            "setting": "1000 capas de 16 × 16 celdas con un 59,2746 % de poros, a partir de la capa inicial. El botón pone la primera.",
+            "reads": "Grassberger sorteó 152,9 millones de capas así. Una fracción de 0,518070 dejaba pasar la corriente.",
+            "why": "Comprueba el azar y los caminos: 541 de las 1000 capas dejan pasar agua. Una proporción así oscila alrededor de un 3 %; se admite un 9 %."
+          },
+          "carrying": {
+            "title": "¿Por cuántos poros fluye?",
+            "setting": "Las mismas 1000 capas; solo cuentan las que dejan pasar agua. El botón pone la primera.",
+            "reads": "En las capas que dejan pasar la corriente, Grassberger contó de media 82,7607 celdas que la conducen cuando se aplica una tensión entre arriba y abajo.",
+            "why": "Comprueba qué poros son callejones sin salida: de media el agua fluye por 81,9 de 256 celdas. La media oscila alrededor de un 1,3 %; se admite un 4 %."
+          },
+          "ring": {
+            "title": "Alrededor de un grano",
+            "setting": "Una capa de 3 × 3 celdas en la que solo la central es un grano.",
+            "reads": "Arriba y abajo la red está unida a sendas barras; a izquierda y derecha está abierta.",
+            "why": "Comprueba las ecuaciones a mano: 16/21, es decir, el 76,2 % del caudal sin el grano.",
+            "step": "Izquierda y derecha son iguales, y a media altura la presión es 1/2. De los balances resultan 11/14 en las esquinas superiores y 6/7 entre ellas. Por arriba entran, pues, 2 · 3/14 + 1/7 = 4/7; sin el grano serían 3/4."
+          },
+          "cross": {
+            "title": "Un camino recto con dos callejones sin salida",
+            "setting": "Una capa de 3 × 3 celdas: solo son poros la columna central y la fila central.",
+            "reads": "Arriba y abajo la red está unida a sendas barras. Solo conducen corriente las celdas unidas a ambas por dos caminos separados.",
+            "why": "Comprueba que los callejones no aportan nada: hay cinco poros mojados, el agua fluye por tres y el caudal es un tercio.",
+            "step": "El camino tiene cuatro canales seguidos y deja pasar 1/4. Sin granos hay tres caminos así, es decir, 3/4."
+          }
+        }
+      },
+      "symbols": {
+        "percolate_A": "caudal, como fracción del de la capa sin granos",
+        "percolate_L": "celdas por lado",
+        "percolate_p": "proporción de poros: probabilidad de que una celda sea un poro",
+        "percolate_Q": "caudal de la capa, si un canal deja pasar 1 con una diferencia de presión de 1",
+        "percolate_Q0": "el mismo caudal sin granos",
+        "percolate_pc": "umbral de la capa infinita, 0,592746",
+        "percolate_x": "proporción de granos, 1 − p",
+        "percolate_R": "fracción de las capas que dejan pasar agua",
+        "percolate_N": "celdas por las que fluye algo, de media en las capas que dejan pasar agua"
+      }
+    }
+  }
+}

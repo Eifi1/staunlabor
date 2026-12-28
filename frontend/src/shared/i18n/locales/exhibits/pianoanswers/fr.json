@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "pianoanswers": {
+      "at": {
+        "piano": "Appuyez sur la pédale de droite d’un piano : les étouffoirs quittent les cordes. Chantez alors une note avec force dans la caisse, puis taisez-vous : le piano continue de sonner, sans que personne ait frappé une touche.",
+        "sing": "En haut, les partiels de la voix ; en bas, les 88 touches et, au-dessus de chacune, une barre : la force avec laquelle sa corde vibre. Appuyez sur « Chanter » : les barres montent tant que la voix sonne, puis redescendent lentement.",
+        "helmholtz": "Hermann von Helmholtz décrit l’expérience deux fois dans son livre sur les sensations sonores : avec une seule touche enfoncée sans bruit, puis avec tous les étouffoirs levés. Vous pouvez régler les deux ici. Dans la seconde, même la voyelle chantée revenait."
+      },
+      "play": {
+        "title": "Chantez dans le piano",
+        "hint": "Changez de voyelle et regardez quelle corde répond le plus. Chantez ensuite à quelques cents de la touche.",
+        "sing": "Chanter",
+        "stop": "Arrêter",
+        "voice": "Voix",
+        "voice_whistle": "sifflet",
+        "voice_a": "« a »",
+        "voice_i": "« i »",
+        "voice_u": "« ou »",
+        "free": "Cordes libres",
+        "free_pedal": "toutes (pédale)",
+        "free_one": "une seule touche",
+        "key": "Note chantée",
+        "key_hint": "Comptée comme touche, depuis la gauche. A4 est la touche 49, à 440 Hz ; C4 est le do du milieu. Les noms sont internationaux : A est la, C est do, E est mi.",
+        "cents": "Écart de la voix",
+        "cents_hint": "En cents (ct), centièmes de demi-ton. À ±50, la voix est exactement entre deux touches.",
+        "held": "Touche enfoncée",
+        "held_hint": "Enfoncée lentement, sans frappe : seule cette corde est libre.",
+        "sing_s": "Durée du chant",
+        "sing_hint": "Le temps pendant lequel la voix tient la note, ici parfaitement stable.",
+        "ring_s": "La corde résonne",
+        "ring_hint": "Jusqu’à ce que sa vibration tombe à un dixième, 20 dB. Klaus Wogram a mesuré 3,4 s pour la note D3 d’un petit piano droit ; ici, une même durée vaut pour toutes les cordes.",
+        "sound_hint": "Réglez d’abord le volume bas, puis appuyez sur « Chanter ». Vous entendez des sons sinusoïdaux : d’abord la voix, puis les cordes. Le niveau du piano par rapport à la voix est notre choix.",
+        "caption": "Au repos, l’image montre le moment où la voix se tait. 0 dB : la vibration d’une corde accordée exactement sur la note chantée et entraînée par le partiel le plus fort de la voix. À partir de la ligne en tirets, une corde compte ici comme réponse ; sous −40 dB, rien n’est dessiné.",
+        "tuning_caption": "La corde de la touche chantée, entraînée par un son pur voisin : combien de décibels lui manquent par rapport à l’accord exact. En tirets : où se trouve votre voix.",
+        "sung_tile": "Note chantée",
+        "meets_tile": "Partiel de la voix qui éveille le plus",
+        "gap_tile": "Écart du partiel de la corde",
+        "tenth_tile": "Écart qui laisse un dixième de l’énergie",
+        "status": {
+          "own": "Cordes qui répondent : {{number}}. La plus forte est {{loudest}}, celle de la note chantée, à {{db}} dB.",
+          "other": "Cordes qui répondent : {{number}}. La plus forte est {{loudest}}, à {{db}} dB : le partiel {{string_partial}} de la corde rencontre le partiel {{voice_partial}} de la voix. La corde de la note chantée, {{own}}, atteint {{own_db}} dB.",
+          "none": "Aucune corde n’atteint {{least}} dB. La plus proche est {{loudest}}, à {{db}} dB : aucune paire forte de partiels ne se rencontre d’assez près.",
+          "one_answers": "{{loudest}} répond à {{db}} dB : le partiel {{string_partial}} de la corde rencontre le partiel {{voice_partial}} de la voix.",
+          "one_silent": "{{loudest}} reste presque immobile, {{db}} dB : c’est le partiel {{voice_partial}} de la voix qui agit le plus, sur le partiel {{string_partial}} de la corde ; leur écart est de {{gap}} cents.",
+          "one_weak": "{{loudest}} reste presque immobile, {{db}} dB : c’est le partiel {{voice_partial}} de la voix qui agit le plus, sur le partiel {{string_partial}} de la corde. Mais même avec un accord exact, il est trop faible pour éveiller cette corde."
+        }
+      },
+      "view": {
+        "piano": "Partiels de la voix, clavier et, au-dessus de chaque touche, la force de vibration de sa corde",
+        "tuning": "Force de vibration d’une corde quand le son est à côté d’elle",
+        "voice": "Voix",
+        "stops": "la voix se tait",
+        "sings": "chante depuis {{seconds}} s",
+        "silent": "silence depuis {{seconds}} s",
+        "whole": "vibre tout entière",
+        "parts": "vibre par parties",
+        "beside": "son à côté de la corde, cents"
+      },
+      "model": {
+        "intro": "Une note chantée n’est pas un son unique, mais une série : le fondamental f et ses multiples, les partiels. Une corde aussi vibre d’une série de façons : tout entière, en deux moitiés, en trois parties. Elle répond là où une fréquence d’une série tombe sur une fréquence de l’autre.",
+        "partials": "Les partiels de la corde se trouvent presque aux multiples. L’acier étant un peu raide, ils sont légèrement au-dessus.",
+        "pushes": "La voix secoue la table d’harmonie, et la table l’extrémité de chaque corde. Chacune de ces poussées est minuscule. Si elles arrivent au rythme de la corde, elles s’ajoutent. Sinon, les suivantes annulent les précédentes.",
+        "gathered": "Voilà ce qui s’est accumulé après la durée de chant S, mesuré en secondes de poussée pleine. Pour un accord exact, l’écart δ est nul et G est maximal.",
+        "fading": "La vitesse à laquelle une corde s’éteint découle du temps T au bout duquel sa vibration tombe à un dixième.",
+        "level": "La barre d’une corde : toutes les paires de partiels ensemble, comparées à une corde placée exactement sur la note chantée. Les cordes aiguës gagnent davantage, car les poussées y font plus souvent l’aller-retour.",
+        "voice": "La force des partiels vient du modèle des tubes parlants : avec le même bourdonnement, la bouche forme un a, un i ou un ou en faisant ressortir d’autres partiels. Le sifflet n’en a ici qu’un seul.",
+        "left_out": "Ce qui manque : aucune voix n’est aussi stable que celle-ci ; une vraie voix fluctue et effleure ainsi plus de cordes, chacune moins longtemps. La table d’harmonie reçoit ici tous les sons de la même façon. En réalité, les partiels aigus s’éteignent plus vite, beaucoup de touches ont deux ou trois cordes, les plus hautes n’ont pas d’étouffoir, et les cordes s’éveillent aussi entre elles. La page ne calcule pas le niveau de chacune dans la pièce."
+      },
+      "computed": {
+        "system": "Au lieu de la vibration elle-même, la page calcule ce qui s’y accumule. Une poussée court jusqu’à l’autre bout de la corde, revient après 1/f_k seconde, un peu plus faible, et rencontre la suivante.",
+        "trips": "La somme de tous les allers-retours pendant le chant. Pour A3, cela en fait 440 en deux secondes ; en bonne approximation, la somme donne la formule G ci-dessus.",
+        "solved": "Pour chacune des 88 cordes et chaque partiel de la voix jusqu’à 5000 Hz, la page cherche les deux partiels les plus proches de la corde et les additionne, comme somme de carrés. Quand la voix se tait, toutes les barres descendent à la même vitesse : 20 dB dans le temps T."
+      },
+      "sweet": {
+        "answer": "Le piano répond parce que chaque corde prend dans votre voix exactement ce qu’elle peut elle-même vibrer, et le laisse sonner quand vous vous êtes tu.",
+        "vowels": "Ce n’est donc pas toujours la corde de la note chantée qui répond le plus. Dans ce modèle, le même A3 éveille surtout la corde A3 avec un « i », A4 avec un « ou » et, avec un « a », E4, dont vous n’avez pas du tout chanté la note. Chaque voyelle laisse un autre choix de cordes : la voyelle revient ainsi avec la note.",
+        "patience": "Et plus une corde résonne longtemps, plus il faut la viser juste. Pour A3 et dix secondes de chant, il reste un dixième de l’énergie quand le son est à 28,6 cents et que la corde résonne 0,3 s. À 3,4 s, il suffit de 2,5 cents ; à 10 s, de 0,9 cent. Quand on accumule longtemps, même une petite erreur finit par tout annuler.",
+        "caption": "La même corde A3 avec trois durées de résonance, entraînée chaque fois dix secondes par un son pur. En décibels sous l’accord exact.",
+        "sharp": "Pour un chant long, ceci vaut pour tout corps qui vibre par sympathie : plus il fait seul d’oscillations N avant qu’il ne lui reste qu’un dixième de son énergie, plus la fenêtre Δf est étroite de chaque côté. Helmholtz en donne un tableau.",
+        "third": "On perçoit ainsi aussi l’accord du piano. Le cinquième partiel de la voix forme avec les octaves du fondamental une tierce majeure pure, mais la tierce des touches est plus large de 13,7 cents. Chantez A3 sur « a » : C♯6 reste presque immobile, à −38 dB, alors que sur le papier ce serait le cinquième partiel.",
+        "links": "Pour aller plus loin :"
+      },
+      "symbols": {
+        "fkn": "fréquence du partiel n de la corde k",
+        "n": "numéro du partiel de la corde",
+        "fk": "son le plus grave de la corde k",
+        "k": "touche, comptée depuis la gauche",
+        "B": "raideur de la corde, sans unité",
+        "G": "poussées accumulées",
+        "delta": "écart des deux partiels, en angle par seconde",
+        "alpha": "rapidité d’extinction de la corde",
+        "S": "durée du chant",
+        "i": "unité imaginaire",
+        "m": "numéro du partiel de la voix",
+        "f": "note chantée",
+        "T": "résonance jusqu’à un dixième de la vibration",
+        "Lk": "barre de la corde k",
+        "Ak": "toutes les paires de partiels ensemble",
+        "am": "force du partiel m, le plus fort valant 1",
+        "u": "vitesse de vibration de la corde",
+        "v": "vitesse à laquelle le chevalet la déplace",
+        "j": "numéro de l’aller-retour",
+        "Df": "erreur qui laisse un dixième de l’énergie",
+        "N": "oscillations jusqu’à ce qu’il reste un dixième de l’énergie"
+      }
+    },
+    "checks": {
+      "cases": {
+        "pianoanswers": {
+          "shared": {
+            "title": "L’harmonique commun",
+            "setting": "« a » sur A4, seule E4 enfoncée, résonance 0,3 s.",
+            "reads": "Le troisième partiel de la voix et le quatrième de la corde sont tous deux à 1320 Hz.",
+            "why": "Vérifie que la page trouve la bonne paire. Sur la page, les deux sont à 3,8 cents, car la corde est tempérée et un peu raide : avec 3,4 s de résonance, E4 resterait à −34 dB ; elle est donc courte ici."
+          },
+          "undertone": {
+            "title": "Chanter une douzième plus bas",
+            "setting": "« i » sur F2, seule C4 enfoncée.",
+            "reads": "Le partiel de la voix qui éveille C4 : le troisième.",
+            "why": "Vérifie l’expérience de Helmholtz avec un éclat de bois posé sur la corde : il saute le plus quand on frappe une note dont la corde est un partiel. F (fa) est parmi celles qu’il cite."
+          },
+          "window": {
+            "title": "Le tableau de Helmholtz : un huitième de ton",
+            "setting": "Sifflet sur A2, dix secondes, résonance 0,691 s (affiché 0,7).",
+            "reads": "Si un corps tombe à un dixième de son énergie en 38 oscillations, il n’en reçoit aussi qu’un dixième d’un son écarté d’un huitième de ton : 25 cents.",
+            "why": "Vérifie le lien entre résonance et justesse. Le tableau est arrondi, d’où 1 % de tolérance."
+          },
+          "third": {
+            "title": "La tierce à côté",
+            "setting": "« a » sur A3, seule C♯6 enfoncée.",
+            "reads": "La tierce des touches est plus large de 13,69 cents que la tierce pure, où se trouve le cinquième partiel.",
+            "why": "Vérifie la place des cordes : en tempérament égal, alors que la voix est faite de multiples exacts."
+          },
+          "trips": {
+            "title": "Compté poussée par poussée",
+            "setting": "Sifflet 10 cents au-dessus de A3, seule A3 enfoncée, deux secondes, résonance 3,4 s.",
+            "reads": "La barre de A3 : 17,0 dB sous une corde visée juste.",
+            "why": "Vérifie la formule des poussées accumulées par une seconde voie.",
+            "step": "Helmholtz dit seulement qu’un très grand nombre de petites poussées doit s’accumuler. Ici, chacune fait seule l’aller-retour, perd un peu et compte avec sa phase ; la même somme pour une corde placée sur le son sifflé est le zéro. La page prend les poussées comme un flux régulier, d’où 0,1 % de tolérance."
+          }
+        }
+      },
+      "symbols": {
+        "pianoanswers_m": "numéro du partiel de la voix",
+        "pianoanswers_f": "note chantée",
+        "pianoanswers_T": "résonance jusqu’à un dixième de la vibration",
+        "pianoanswers_N": "oscillations jusqu’à ce qu’il reste un dixième de l’énergie",
+        "pianoanswers_S": "durée du chant",
+        "pianoanswers_j": "numéro de l’aller-retour",
+        "pianoanswers_fs": "fréquence commune",
+        "pianoanswers_fC": "son de la corde C4",
+        "pianoanswers_Delta": "tierce des touches au-dessus de la pure",
+        "pianoanswers_L": "barre de A3",
+        "pianoanswers_P": "somme des poussées",
+        "pianoanswers_s": "son de la corde",
+        "pianoanswers_q": "ce qu’un aller-retour laisse d’une poussée"
+      }
+    }
+  }
+}

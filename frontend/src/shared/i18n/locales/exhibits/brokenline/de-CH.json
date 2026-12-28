@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "brokenline": {
+      "at": {
+        "figure": "Eine schräge Linie verschwindet hinter einem aufrechten Balken und kommt auf der anderen Seite wieder hervor. Auch wenn sie mit dem Lineal gezogen ist, scheint das rechte Stück meist zu hoch zu sitzen. Der Physiker Johann Christian Poggendorff wies 1860 darauf hin, daher der Name Poggendorff-Täuschung.",
+        "do": "Schieben Sie das rechte Stück, bis beide wie eine einzige Gerade aussehen, und heben Sie dann den Balken weg. Machen Sie es ein paar Mal, danach auch ohne Balken, und vergleichen Sie.",
+        "private": "Ihre Einstellungen bleiben auf dieser Seite: Nichts wird gespeichert, nichts gesendet. Es ist ein Spiel mit dem Augenmass, kein Sehtest."
+      },
+      "view": {
+        "bar": "Zwei Stücke einer schrägen Linie, dazwischen ein aufrechter Balken",
+        "open": "Zwei Stücke einer schrägen Linie, dazwischen eine leere Lücke",
+        "tries": "Alle Versuche auf einer Achse der Drehung von −10° bis +20°, je Figur eine Zeile",
+        "model": "Eine schräge Gerade hinter einem durchsichtigen Balken und farbig die Fortsetzung, die das Auge erwartet"
+      },
+      "run": {
+        "title": "Machen Sie eine Gerade daraus",
+        "hint": "Das linke Stück ist fest, das rechte schieben Sie mit dem Regler hinauf oder hinunter. Winkel und Breite wechseln von Versuch zu Versuch.",
+        "figure": "Figur",
+        "pick_bar": "Mit Balken",
+        "pick_open": "Ohne Balken",
+        "tell": "Auflösen",
+        "next": "Nächster Versuch",
+        "clear": "Versuche löschen",
+        "height": "Höhe des rechten Stücks",
+        "height_hint": "Gemessen von dort, wo das linke Stück endet, in Einheiten der Zeichnung. Am Anfang ist es abwechselnd zu hoch und zu tief.",
+        "caption_set": "Das linke Stück steht fest, das rechte lässt sich verschieben.",
+        "caption_told": "Gestrichelt: die wirkliche Fortsetzung der linken Linie. Durchgezogen: das Stück, das Ihre beiden Enden verbindet.",
+        "caption_tries": "Jeder Punkt ist ein Versuch: um wie viel das verdeckte Stück gegen die Gerade gedreht ist, plus heisst rechts zu tief. Das helle Band ist der 95-%-Bereich des Mittelwerts. Was über den Rand geht, steht am Rand.",
+        "status": {
+          "set": "Schieben Sie das rechte Stück, bis beide Stücke wie eine einzige Gerade aussehen.",
+          "low": "Um {{offset}} zu tief: Das verdeckte Stück ist um {{turn}}° gedreht, flacher als die Gerade.",
+          "high": "Um {{offset}} zu hoch: Das verdeckte Stück ist um {{turn}}° gedreht, steiler als die Gerade.",
+          "exact": "Praktisch genau getroffen.",
+          "again": "Ein einzelner Versuch kann Zufall sein: Machen Sie noch einen.",
+          "directed": "Im Mittel aus {{n}} Versuchen: {{mean}}° ± {{band}}°. Die Null liegt ausserhalb: Ihr Fehler hat eine Richtung.",
+          "chance": "Im Mittel aus {{n}} Versuchen: {{mean}}° ± {{band}}°. Die Null liegt nicht ausserhalb: Das kann noch Zufall sein.",
+          "full": "Zehn Versuche mit dieser Figur sind genug. Wählen Sie die andere oder löschen Sie die Versuche."
+        }
+      },
+      "play": {
+        "title": "Wo die Linie richtig aussieht",
+        "hint": "Eine Regel mit einer gemessenen Zahl: Das Auge dreht das verdeckte Stück immer um gleich viel. Alle Längen sind Einheiten der Zeichnung.",
+        "own": "Meine Drehung übernehmen",
+        "caption": "Grau: die Gerade. Farbig: wo die Regel sie für das Auge weitergehen lässt. Die Zahl ist der Abstand der beiden am Rand des Balkens.",
+        "angle": "Winkel zur Balkenkante",
+        "angle_hint": "Klein heisst steil. Über 70° geht die Regel nicht, siehe unten.",
+        "width": "Breite des Balkens",
+        "width_hint": "In Einheiten der Zeichnung. Doppelt so breit heisst doppelt so weit daneben.",
+        "turn": "Drehung des verdeckten Stücks",
+        "turn_hint": "Die Täuschung wurde mit 6 bis 8° gemessen; wir lesen das als diese Drehung. Mit Minus ist das verdeckte Stück steiler statt flacher.",
+        "height_tile": "Gerade kommt heraus bei",
+        "expected_tile": "Richtig sieht aus",
+        "offset_tile": "Unterschied",
+        "share_tile": "Teil der Balkenbreite",
+        "status": {
+          "none": "Ohne Drehung sieht die wirkliche Gerade auch gerade aus.",
+          "lower": "Damit die Linie gerade aussieht, muss das rechte Stück nach dieser Regel um {{offset}} zu tief sitzen: {{share}} % der Balkenbreite.",
+          "higher": "Damit die Linie gerade aussieht, muss das rechte Stück nach dieser Regel um {{offset}} zu hoch sitzen: {{share}} % der Balkenbreite."
+        }
+      },
+      "chart": {
+        "share": "Unterschied, % der Balkenbreite",
+        "angle": "Winkel zur Balkenkante, °",
+        "caption": "Der Unterschied nach der Regel, für die eingestellte Drehung. Je steiler die Linie, also je kleiner der Winkel, desto mehr macht dieselbe Drehung aus."
+      },
+      "model": {
+        "answer": "Hinter dem Balken ist nichts zu sehen: Das fehlende Stück muss man sich denken. Dabei gerät es zu flach, ein wenig zum kürzesten Weg quer über den Balken hin gedreht. Man erwartet die Linie deshalb tiefer, als sie wirklich herauskommt, und das richtige Stück scheint zu hoch zu sitzen. Um wie viel, folgt aus dieser Drehung.",
+        "heights": "Hinter dem Balken steigt die Gerade um so viel, wie seine Breite und ihr Winkel vorgeben. Das gedachte Stück ist um einen festen Winkel weiter von der Kante weggedreht und steigt weniger.",
+        "offset": "Der Unterschied der beiden Höhen: Er wächst mit der Breite des Balkens und wird grösser, je steiler die Linie ist.",
+        "numbers": "Michael Morgan und Barbara Dillenburger massen 2016 eine Täuschung von etwa 6 bis 8°. Wir lesen das als Drehung des verdeckten Stücks; gelesen haben wir nur die Kurzfassung. Die Seite beginnt in der Mitte, bei 7°. Eine Linie von 45° muss dann um 21.9 % der Balkenbreite versetzt sein, damit sie gerade aussieht, eine von 30° um 40.5 %, eine von 60° um 15.3 %. Dass die Drehung bei jedem Winkel gleich gross ist, ist unsere Annahme.",
+        "measured": "Andere fanden andere Werte. 2015 schoben Studierende in Ankara das rechte Stück hinter einem 70 mm breiten Bild einer Mauer an seinen Platz: 16.6 mm zu tief bei kleinen Ziegeln, 22.7 mm bei grossen. Das Stück begann dort immer weit unten, was die Werte vergrössern kann. Die Regel gibt mit 7° dafür 15.3 mm. Umgerechnet entsprechen die beiden Mauern 7.7° und 11.0°, ein Versuch aus London von 2009 dagegen 5.5°. Fehlte in London der Balkenrand auf der Seite der Linie, so stimmte das Urteil fast.",
+        "limits": "Bei einer Linie senkrecht zum Balken kann aus Symmetrie nichts daneben liegen; die Regel gäbe dort trotzdem 12.3 % der Breite. Darum endet sie hier bei 70°. Dreht man die ganze Figur, bis die Linie waagrecht liegt, so wird die Täuschung schwächer, was die Regel nicht kennt. Und Menschen unterscheiden sich: Ihre eigene Drehung kann grösser, kleiner oder umgekehrt sein.",
+        "debate": "Warum das gedachte Stück gedreht ist, darüber ist man sich nicht einig. Lange hiess es, das Auge sehe spitze Winkel zu gross. Morgan und Dillenburger massen auch das, fanden aber nur etwa 1° und halten es allein für keine ausreichende Erklärung. Catherine Howe und Kollegen sehen den Grund in der Erfahrung mit Linien in der Natur. Die Gruppe in Ankara meint, der Balken wirke näher und darum schmaler; eine Arbeit von 2022 fand dafür keinen Beleg."
+      },
+      "symbols": {
+        "h": "Höhe, um die die Gerade hinter dem Balken steigt",
+        "seen": "Höhe, bei der das rechte Stück richtig aussieht",
+        "w": "Breite des Balkens",
+        "alpha": "Winkel zwischen Linie und Balkenkante",
+        "delta": "Drehung des verdeckten Stücks",
+        "E": "Unterschied: um so viel zu tief sieht das rechte Stück richtig aus",
+        "D": "halbe Breite des 95-%-Bereichs um das Mittel",
+        "t": "Wert aus der Tabelle der t-Verteilung",
+        "s": "Streuung der Versuche",
+        "n": "Zahl der Versuche"
+      },
+      "computed": {
+        "reading": "So liest die Seite Ihre Einstellung: Aus Höhe und Breite folgt der Winkel des Stücks, das Ihre beiden Enden verbindet; davon geht der Winkel der Linie ab.",
+        "band": "Wie genau man das Mittel mehrerer Versuche kennt, hängt davon ab, wie stark sie streuen und wie viele es sind.",
+        "scatter": "Zwei Linien über eine Lücke hinweg auszurichten, streute in einer Messung mit neun Personen um 2.7°. Streuen Ihre Versuche ebenso, so ist das Mittel aus drei auf ± 6.7° bekannt, gerade genug, um 7° vom Zufall zu unterscheiden, das aus zehn auf ± 1.9°.",
+        "yours": "Die Seite rechnet mit Ihren eigenen Versuchen, nicht mit diesen 2.7°. Das Stück beginnt abwechselnd zu hoch und zu tief, weil man eher in der Nähe des Anfangs stehen bleibt."
+      },
+      "sweet": {
+        "trick": "Wer eine Linie malt, die hinter etwas durchläuft und gerade aussehen soll, muss sie womöglich knicken: das hintere Stück etwas versetzen, wie Sie es oben getan haben. Mit dem Lineal gezogen, sieht sie falsch aus.",
+        "mosaic": "In einem Mosaik des 5. Jahrhunderts in Ravenna, im Mausoleum der Galla Placidia, trägt der heilige Laurentius ein langes Kreuz über der Schulter. Hinter seinem Hals ist der Stab versetzt: Die beiden Teile liegen nicht auf einer Geraden. Olga Daneyko, Natale Stucchi und Daniele Zavagno liessen 2011 Versuchspersonen die Teile am Bildschirm ausrichten; sie versetzten sie in dieselbe Richtung, manche etwa so weit wie das Mosaik. Dass der Künstler die Täuschung absichtlich ausglich, vermuten die drei; belegt ist es nicht.",
+        "misjudge": "Auch Längen stellt das Auge mit Beiwerk falsch ein, und meist in dieselbe Richtung:",
+        "tiles": "Hier sind die Linien wirklich gerade und sehen schief aus:"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "brokenline_seen": "Höhe, bei der das rechte Stück richtig aussieht",
+        "brokenline_w": "Breite des Balkens",
+        "brokenline_alpha": "Winkel zwischen Linie und Balkenkante",
+        "brokenline_delta": "Drehung des verdeckten Stücks",
+        "brokenline_E": "Unterschied: um so viel zu tief sieht das rechte Stück richtig aus",
+        "brokenline_D": "halbe Breite des 95-%-Bereichs um das Mittel",
+        "brokenline_t": "Wert aus der Tabelle der t-Verteilung",
+        "brokenline_s": "Streuung der Versuche",
+        "brokenline_n": "Zahl der Versuche",
+        "brokenline_l": "Teil des Zeigers quer zum Balken, 5.9° · sin 45°"
+      },
+      "cases": {
+        "brokenline": {
+          "bricks": {
+            "title": "Eine Mauer von 70 mm: 16.6 mm gemessen",
+            "setting": "Breite 70, Winkel 45°, Drehung 7°; eine Einheit steht für 1 mm.",
+            "reads": "So weit zu tief setzten Studierende das rechte Stück im Mittel, bei kleinen Ziegeln.",
+            "why": "Hält eine Regel mit der Drehung aus einer Arbeit gegen die Messung einer anderen. Das Mittel der Messung ist nur auf etwa 1.6 mm bekannt, daher die weite Toleranz; bei grossen Ziegeln waren es 22.7 mm, weit mehr als die Regel gibt."
+          },
+          "large": {
+            "title": "Grosse Ziegel: 11.0°",
+            "setting": "Breite 70, Winkel 45°, das rechte Stück 22.7 zu tief.",
+            "reads": "Die Drehung, die zu dieser gemessenen Einstellung gehört.",
+            "why": "Prüft, wie die Seite aus einer Einstellung die Drehung liest.",
+            "step": "Bei 45° steigt die Gerade um die Breite w, das gesetzte Stück um w − E. Der Tangens des Unterschieds der beiden Winkel ist nach dem Additionssatz (w − (w − E))/(w + (w − E)), also E/(2w − E)."
+          },
+          "pointer": {
+            "title": "Der Versuch aus London: 5.5°",
+            "setting": "Ein Zeiger von 5.9° Länge unter 45°, eine Lücke von 8.4°, alles in Grad des Blickfelds. In der Zeichnung hat die Lücke die Breite 84.",
+            "reads": "Die Drehung am Balken, umgerechnet aus dem Fehler, den die Arbeit vom Anfang des Zeigers aus misst.",
+            "why": "Prüft dieselbe Umrechnung an einer zweiten Messung mit einer anderen Grösse.",
+            "step": "Die Quelle nennt 7.1° als Summe zweier Lagen, also 3.55° im Mittel, gesehen vom fernen Ende des Zeigers. Von dort zielt der Strahl unter 48.55° auf den anderen Rand. Vom Rand der Lücke aus gerechnet steigt er nur noch um h′; daraus folgt die Drehung wie bei den Ziegeln."
+          },
+          "steep": {
+            "title": "Eine steile Linie, 30°: 40.5 %",
+            "setting": "Winkel 30°, Drehung 7°.",
+            "reads": "Der Unterschied als Teil der Balkenbreite, mit drei Sinus statt zwei Kotangens.",
+            "why": "Prüft den ersten Punkt der Kurve. Dass steilere Linien stärker täuschen, haben Messungen gezeigt; wie viel genau, ist die Regel dieser Seite.",
+            "step": "Die Differenz zweier Kotangens ist der Sinus der Differenz ihrer Winkel, geteilt durch das Produkt ihrer Sinus."
+          },
+          "small": {
+            "title": "Eine kleine Drehung, 0.5°: 1.7 %",
+            "setting": "Winkel 45°, Drehung 0.5°.",
+            "reads": "Die Drehung, geteilt durch das Quadrat des Sinus: bei 45° also mal zwei.",
+            "why": "Prüft das Ende, an dem der Unterschied verschwindet: Halbe Drehung, halber Unterschied.",
+            "step": "Für kleine Drehungen ist die Änderung des Kotangens seine Steigung, 1/sin² α, mal die Drehung im Bogenmass. Was weggelassen ist, macht hier 0.9 % des Ergebnisses aus."
+          },
+          "tries": {
+            "title": "Drei Versuche: ± 6.7°",
+            "setting": "Drei Versuche um 7° herum, die um 2.7° streuen; die Zeichnung zeigt dazu die Startwerte.",
+            "reads": "Der t-Wert für drei Versuche mal die Streuung, geteilt durch die Wurzel aus drei.",
+            "why": "Prüft, wie viele Versuche es braucht, bis sich eine Drehung von 7° vom Zufall abhebt.",
+            "step": "Drei Versuche haben zwei Freiheitsgrade, die Tabelle nennt dafür 4.303. Die Streuung 2.7° stammt aus einer Messung ohne Balken mit einer anderen Methode; dass sie auch hier gilt, ist angenommen."
+          }
+        }
+      }
+    }
+  }
+}

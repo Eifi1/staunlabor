@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "delayedrover": {
+      "at": {
+        "rover": "You sit on the Earth and drive a rover on Mars. Your screen shows what its camera sees. The picture comes by radio, as fast as light, and still needs minutes: nearly eight on 26 December 2026. Your stop needs the same time again to get back.",
+        "page": "Above is your screen, below is what is happening on Mars at the same moment. The dots on the left are the pictures on their way to you, the square on the right is your stop. Press stop as soon as you see the rock, and keep an eye on the lower picture too."
+      },
+      "view_scene": "Above, the screen on the Earth with the rover’s old picture; below, the rover as it now drives towards the rock; between them the signals",
+      "view_chart": "Chart: how long a signal needs from Mars to the Earth, from 2026 to 2036",
+      "view_ways": "Chart: average speed of three ways to drive, over the delay",
+      "scene": {
+        "screen": "Your screen on the Earth",
+        "there_mars": "On Mars, at the same moment",
+        "there_moon": "On the Moon, at the same moment",
+        "pictures": "pictures",
+        "stop": "stop",
+        "way": "one way: {{t}}",
+        "clock": "{{t}} since the start"
+      },
+      "chart": {
+        "mars": "{{date}}: {{t}}",
+        "moon": "Moon: {{t}} on any day"
+      },
+      "ways": {
+        "creep": "on sight, slowly enough",
+        "stopgo": "drive, stop, look",
+        "auto": "the rover looks for itself",
+        "axis": "Delay for one way in min"
+      },
+      "play": {
+        "title": "Drive up to the rock",
+        "hint": "Start the rover, watch the upper screen and send stop as soon as the rock appears.",
+        "caption": "The way is to scale, the rover and the rock are drawn larger. The pale wedge is what the camera makes out. Time runs {{pace}} times as fast.",
+        "chart_caption": "How long a signal needs from Mars to the Earth. The dot is your day.",
+        "stop": "Send stop",
+        "place": "Place",
+        "place_mars": "Mars",
+        "place_moon": "Moon",
+        "day": "Day, counted from 1 January 2026",
+        "day_hint": "The date is in the chart.",
+        "speed_cm_s": "Speed of the rover",
+        "speed_cm_s_hint": "The rover Perseverance manages 4.2 cm/s at most.",
+        "sight_m": "Rock made out from",
+        "sight_m_hint": "Assumed. Perseverance’s team plans up to 30 m ahead by hand.",
+        "slow": "Slow enough for this delay",
+        "status": {
+          "ready": "The rover stands still. The rock is {{m}} m away.",
+          "blind": "After {{t}}: no rock on your screen yet.",
+          "seen": "There is the rock, on your screen. Send stop!",
+          "sent": "Your stop is on its way for another {{left}}.",
+          "waiting": "It is decided over there. The picture of it arrives in {{left}}.",
+          "stopped": "In time: the rover stands {{m}} m before the rock.",
+          "guess": "The rover stands {{m}} m before the rock. But you pressed before you could see it.",
+          "hit_unseen": "Hit, and that {{early}} before the rock appeared on your screen.",
+          "hit_late": "Hit. Your stop came {{late}} too late.",
+          "hit_none": "Hit. You did not send a stop."
+        },
+        "tiles": {
+          "distance": "Distance",
+          "mkm": "million km",
+          "one_way": "Delay for one way",
+          "behind": "The rover is ahead of its picture by",
+          "blind": "Way from the picture to the halt",
+          "limit": "No faster than this to stop in time",
+          "creep": "Average on sight, slowly enough",
+          "stopgo": "Average with stopping and looking",
+          "auto": "Average when the rover looks for itself"
+        }
+      },
+      "model": {
+        "intro": "Radio signals are as fast as light. How old the picture is depends only on the distance:",
+        "delay": "On 26 December 2026 Mars is 143 million km away. That makes 7 min 58 s for one way. From 2026 to 2036 the delay swings between 3.2 and 22.2 minutes, because the Earth overtakes Mars again and again. To the Moon it is 1.3 s.",
+        "blind_intro": "The delay counts twice. The picture is already old when it arrives, and the stop has to go all the way back. Meanwhile the rover drives on:",
+        "blind": "At 4.2 cm/s, the top speed of the rover Perseverance, that is 40 m. The page assumes that one makes out the rock from 15 m. Then the rover hits it 2 minutes before it even appears on the screen. If one makes it out from 30 m, the rover is still driving at that moment, but the stop comes too late all the same.",
+        "limit_intro": "So steering by hand works only if the rover drives very slowly. During both ways it must not come further than its camera sees:",
+        "limit": "At eight minutes that is 1.6 cm/s at most, and only for someone who reacts at once and never looks away. When Mars is furthest it is 0.6 cm/s. On the Moon the same rover could go at full speed: it comes only 11 cm further before it halts.",
+        "link_shower": "The same trouble with warm water:",
+        "link_mars": "Why Mars is near at one time and far at another, and when one flies there:"
+      },
+      "computed": {
+        "distance_intro": "Where the Earth and Mars stand on a day follows from their orbits, two slightly oval ways around the Sun:",
+        "distance": "The orbits’ data are published by NASA’s Jet Propulsion Laboratory. For the closest approaches of 2027 and 2035 the page differs from published tables by 0.01 % at most.",
+        "stopgo_intro": "There is another way to do it by hand. In experiments by W. R. Ferrell in 1965 people coped with the delay like this: move, stop, wait for the picture, go on. Each time the rover drives as far as the last picture shows:",
+        "stopgo": "At eight minutes that means driving for 6 minutes and waiting for 16, on average 41 m/h. That the time grows evenly with the number of waits was confirmed by J. H. Black in 1970, with remote-controlled gripping arms.",
+        "auto": "For the rover that looks for itself there is a measured value: in March and April 2022 Perseverance drove 5063 m in 24 drives, almost always on its own, at 79.7 m/h on average. That is 53 % of its top speed. The page takes this share for every speed.",
+        "left_out": "Not reckoned: that a person needs time to look and to decide, that the line to Mars is not always open, and that a rover mostly has to stop to use its radio. All this makes steering by hand even slower. The detour over satellites is missing too."
+      },
+      "sweet": {
+        "trick": "A faster rover does not help. Whoever steers from the Earth waits for light’s way twice for every stretch the camera shows. At eight minutes and 15 m of sight, as assumed here, that makes 56 m/h on average at most, even with a motor ten times as fast. With 30 m of sight it would be 113 m/h. Both take somebody who reacts at once and never looks away. Only when the rover looks for rocks itself does the delay no longer count.",
+        "caption": "Average speed in m/h, at 4.2 cm/s and 15 m of sight. The dots stand at the delay of 26 December 2026.",
+        "near": "With a short delay it is the other way round: below some 5.6 minutes, whoever drives slowly on sight is ahead in this model with 15 m of sight, and with 30 m already below some 11.3 minutes, so at eight as well. For the rover needs time to look as well.",
+        "real": "In reality nobody steers by joystick, not even slowly. NASA’s team studies the pictures, plans the way and sends the orders; the rover carries them out on the following day. It is given goals instead of movements and avoids the rocks itself. In this way Perseverance came to 211 m a drive in March and April 2022."
+      },
+      "symbols": {
+        "tau": "delay for one way",
+        "d": "distance between the Earth and the rover",
+        "c": "speed of light",
+        "s": "way from the picture to the halt",
+        "v": "speed of the rover",
+        "vmax": "greatest speed at which the stop is in time",
+        "R": "how far ahead the camera makes out a rock",
+        "vbar": "average speed with stopping and looking",
+        "rM": "place of Mars, seen from the Sun",
+        "rE": "place of the Earth, seen from the Sun"
+      }
+    },
+    "checks": {
+      "cases": {
+        "delayedrover": {
+          "near2027": {
+            "title": "Mars at its nearest in 2027: 101.4 million km",
+            "setting": "Mars, 20 February 2027 (day 415), 4.2 cm/s, rock made out from 15 m.",
+            "reads": "The distance.",
+            "why": "Checks the distance between the Earth and Mars against an observers’ association’s figure. The page reckons with approximate orbits and whole days, so 0.02 % is allowed."
+          },
+          "near2035": {
+            "title": "Mars at its nearest in 2035: 0.380 au",
+            "setting": "Mars, 11 September 2035 (day 3540), 4.2 cm/s, rock made out from 15 m.",
+            "reads": "The distance, divided by 149.6 million km.",
+            "why": "Checks the shortest distance of the ten years against a published table. Again 0.02 % is allowed."
+          },
+          "moon": {
+            "title": "To the Moon: 1.28 s",
+            "setting": "Moon, 4.2 cm/s, rock made out from 15 m.",
+            "reads": "The delay for one way.",
+            "why": "Checks how a distance becomes a delay. The source gives three digits."
+          },
+          "blind": {
+            "title": "28.4 m blind at 5.6 minutes",
+            "setting": "Mars, 20 February 2027 (day 415), 4.2 cm/s, rock made out from 15 m.",
+            "reads": "The way from the picture to the halt.",
+            "why": "Checks that the delay counts twice. One way alone would give half of it.",
+            "step": "101,415,244 km over 299,792 km/s is 338.3 s. Twice that at 0.042 m/s gives 28.4 m."
+          },
+          "limit": {
+            "title": "At the shortest delay: 3.95 cm/s at most",
+            "setting": "Mars, 11 September 2035 (day 3540), 4.2 cm/s, rock made out from 15 m.",
+            "reads": "The greatest speed at which the stop is in time.",
+            "why": "Checks the limit on the day when it is highest. Even then Perseverance at 4.2 cm/s is a little too fast.",
+            "step": "0.38041 au is 56.9 million km, so 189.8 s for one way. 15 m in 379.7 s is 3.95 cm/s."
+          },
+          "stopgo": {
+            "title": "Stop and look: 52.2 m/h",
+            "setting": "Mars, 20 February 2027 (day 415), 4.2 cm/s, rock made out from 15 m.",
+            "reads": "The average speed with stopping and looking.",
+            "why": "Checks that each leg costs a drive and a wait, here on four legs.",
+            "step": "Each 15 m takes 357 s of driving and 677 s of waiting. That gives 52.2 m/h."
+          }
+        }
+      },
+      "symbols": {
+        "delayedrover_tau": "delay for one way",
+        "delayedrover_d": "distance between the Earth and the rover",
+        "delayedrover_c": "speed of light",
+        "delayedrover_s": "way from the picture to the halt",
+        "delayedrover_v": "speed of the rover",
+        "delayedrover_vmax": "greatest speed at which the stop is in time",
+        "delayedrover_R": "how far ahead the camera makes out a rock",
+        "delayedrover_vbar": "average speed with stopping and looking",
+        "delayedrover_rM": "place of Mars, seen from the Sun",
+        "delayedrover_rE": "place of the Earth, seen from the Sun"
+      }
+    }
+  }
+}

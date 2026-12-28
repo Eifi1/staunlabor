@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "dambreak": {
+      "at": {
+        "lake": "Dietro un muro c’è un lago, davanti un terreno piano e asciutto. All’improvviso il muro non c’è più. Che cosa fa l’acqua?",
+        "page": "Qui vede il lago e il terreno di profilo. Due piccole punte di freccia mostrano che cosa si muove: una corre in avanti con l’acqua, l’altra all’indietro nel lago con una conca. Un’asta bianca e rossa misura quando l’acqua la raggiunge e quanto diventa profonda in quel punto."
+      },
+      "view_scene": "Un lago di profilo dopo la scomparsa del muro: davanti l’acqua corre sul terreno verso un’asta, dietro il lago si abbassa",
+      "view_chart": "Diagramma: la profondità dell’acqua dalla rottura in poi, dove stava il muro e all’asta",
+      "view_trick": "L’acqua senza attrito in tre momenti sovrapposti: le tre curve passano per lo stesso punto, dove stava il muro",
+      "scene": {
+        "dip": "Conca: {{value}} m/s",
+        "front": "Fronte: {{value}} m/s",
+        "wall": "Ex muro: {{value}} m",
+        "pole": "Asta: {{value}} m d’acqua",
+        "axis": "Distanza dal muro in m"
+      },
+      "chart": {
+        "axis": "Secondi dalla rottura",
+        "wall": "Profondità dove stava il muro, in m",
+        "pole": "Profondità all’asta, in m"
+      },
+      "trick": {
+        "after": "{{value}} s",
+        "depth": "{{value}} m d’acqua",
+        "wall": "Qui stava il muro",
+        "caption": "Il lago dell’inizio, 3, 6 e 9 s dopo la rottura, senza attrito. Le altezze sono molto ingrandite. La conca va verso sinistra, il fronte verso destra, il punto resta."
+      },
+      "play": {
+        "title": "Tolga il muro",
+        "hint": "Avvii. Poi guardi soltanto il punto dove stava il muro.",
+        "caption": "Le altezze sono disegnate quattro volte più grandi delle larghezze. Ogni campo dell’asta è alto 5 m. A tratti sottili: il lago e il muro prima della rottura e, davanti, l’acqua come correrebbe senza attrito.",
+        "chart_caption": "Ecco che cosa registrano due idrometri. Uno salta al suo valore nel primo istante e vi resta. L’altro sale solo quando il fronte è all’asta.",
+        "time": "Tempo dalla rottura",
+        "time_hint": "Una corsa finisce quando il fronte senza attrito sarebbe a 400 m. Con un lago più profondo succede prima.",
+        "depth": "Profondità del lago",
+        "depth_hint": "È la profondità dell’acqua dietro il muro. Quattro volte più profondo vuol dire due volte più veloce.",
+        "drag": "Coefficiente d’attrito del terreno",
+        "drag_hint": "Quanto il terreno frena l’acqua. Di solito i valori vanno da 0,002 a 0,01. Con 0 nulla la frena.",
+        "place": "Distanza dell’asta",
+        "place_hint": "A questa distanza davanti al muro sta l’asta.",
+        "without_drag": "Senza attrito",
+        "with_drag": "Con attrito",
+        "tiles": {
+          "arrival": "L’acqua raggiunge l’asta dopo",
+          "ideal_arrival": "Senza attrito sarebbero",
+          "ideal_front": "Velocità del fronte senza attrito",
+          "place_speed": "Velocità dell’acqua all’asta",
+          "wall_speed": "Velocità dove stava il muro",
+          "flow": "Deflusso per metro di larghezza",
+          "front": "Fronte ora a"
+        },
+        "status": {
+          "ready": "Il muro è ancora in piedi. Dietro, l’acqua è profonda {{depth}} m.",
+          "coming": "{{time}} s dopo la rottura: il fronte è avanzato di {{front}} m, la conca è entrata nel lago per {{dip}} m. L’acqua raggiunge l’asta dopo {{arrival}} s.",
+          "there": "{{time}} s dopo la rottura: all’asta l’acqua è profonda {{depth}} m, è arrivata dopo {{arrival}} s. Dove stava il muro è ancora profonda {{wall}} m."
+        }
+      },
+      "model": {
+        "intro": "L’acqua contro il muro perde l’appoggio e si mette a correre. Ora l’appoggio manca all’acqua dietro, che corre anch’essa, e così via. Questa notizia risale nel lago come una conca, veloce quanto qualsiasi onda lunga nel lago. Con 20 m di profondità sono 14 m/s. Più indietro il lago non si è ancora accorto di nulla.",
+        "sum": "Senza attrito l’acqua ha ovunque la stessa somma tra la conca e il fronte: la sua velocità più due volte la velocità delle piccole onde sulla sua superficie. Dove è meno profonda deve quindi essere più veloce. A destra c’è il valore nel lago in quiete.",
+        "front": "Sulla punta la profondità è zero, perciò lì l’acqua va due volte più veloce della conca: 28 m/s, circa 100 km/h. Un sasso che cade dall’altezza della superficie del lago arriva giù a soli 20 m/s. Il fronte è più veloce perché l’acqua dietro lo spinge.",
+        "ritter": "Tra la conca e il fronte la superficie è un pezzo di parabola che si allarga sempre più. A. Ritter pubblicò questa soluzione nel 1892. Dove stava il muro, x è zero, e restano quattro noni della vecchia profondità e due terzi di c.",
+        "flow": "È il prodotto dei due: con il lago dell’inizio, attraverso ogni metro di larghezza passano 83 m³ al secondo. Nel modello rimane così, perché il suo lago non ha fine all’indietro.",
+        "friction": "La punta è sottile, e il terreno trattiene facilmente l’acqua sottile. Si accumula in un naso smussato. Con l’attrito che abbiamo scelto per l’inizio, l’acqua raggiunge l’asta, a 150 m, dopo 8,2 s invece di 5,4 s. In media il fronte va allora a 18 m/s.",
+        "measured": "Gli esperimenti mostrano che il fronte di Ritter è troppo veloce. In vasca è avanzato in media da 1,14 a 1,74 volte c, non due volte. Esperimenti più vecchi lo hanno trovato fino al 40 % del valore di Ritter. Con il lago dell’inizio la media è 1,3 volte c. Con un altro coefficiente d’attrito sarebbe un altro valore.",
+        "link_dam": "Come il lago premeva prima sul muro:"
+      },
+      "computed": {
+        "shallow": "Si calcola con le equazioni delle acque basse. Suppongono che l’acqua si estenda molto più di quanto è profonda e che in ogni luogo scorra ugualmente veloce dal fondo alla superficie.",
+        "equations": "La prima riga dice che non si perde acqua. La seconda dice che una superficie inclinata spinge l’acqua e che il terreno la frena, tanto più quanto più è sottile.",
+        "chanson": "Senza attrito la formula di Ritter risolve queste equazioni esattamente. Con attrito la pagina segue un’approssimazione di Hubert Chanson del 2009. Dietro la punta tutto resta come in Ritter. Nella punta l’acqua scorre ovunque alla stessa velocità, e la pendenza della superficie equilibra l’attrito.",
+        "tip": "Ecco quanto è tonda la punta: una parabola coricata su un fianco.",
+        "speed": "La punta tonda deve contenere tanta acqua quanta quella aguzza di Ritter. Ne segue v, che il computer trova dimezzando più e più volte l’intervallo. All’inizio v è 2, poi scende. La seconda riga dice dov’è il fronte.",
+        "assumed": "Sono supposti il lago profondo 20 m, il coefficiente d’attrito di 0,005, preso dall’intervallo usuale, e che il muro sparisca in un istante.",
+        "left_out": "Non sono calcolati: il primissimo istante, in cui l’acqua cade più che scorrere; un muro che cede lentamente o solo in parte; una valle con pendenza, curve e rive; terra, alberi e case che l’acqua trascina con sé; l’altra estremità del lago. La pagina non prevede nulla per una diga reale.",
+        "link_jump": "Se davanti al muro c’è già acqua, avanza un gradino invece di una punta. Un gradino simile si vede anche nel lavello:",
+        "link_tsunami": "Un’onda molto lunga in mare ha la stessa velocità √(g·h):"
+      },
+      "sweet": {
+        "trick": "Il fronte corre via, la conca corre via, il lago si svuota. Solo dove stava il muro non cambia nulla. Fin dal primo istante l’acqua lì è profonda quattro noni di prima, qui 8,9 m su 20.",
+        "why": "Senza attrito l’immagine dell’acqua conserva la forma e si allarga soltanto: dopo il doppio del tempo tutto è due volte più lontano. Solo il luogo a distanza zero resta dov’è. L’attrito qui non cambia nulla, perché nel modello frena solo la punta.",
+        "critical": "C’è un’altra cosa speciale. Lì l’acqua scorre a 9,3 m/s, esattamente veloce quanto le piccole onde sulla sua superficie. Perciò nessuna onda da valle riesce a risalire nel lago contro l’acqua. Ciò che accade davanti al muro non cambia il deflusso in questo modello.",
+        "johnstown": "Quanto sia diversa una valle reale lo mostra il crollo della diga di South Fork in Pennsylvania nel 1889, tre anni prima del lavoro di Ritter. Morirono più di 2000 persone. Presso la diga l’acqua era profonda circa 18 m. Su un terreno piano senza attrito ciò darebbe 96 km/h. Fino a Johnstown, 22,5 km più a valle, la piena impiegò 57 minuti, in media 24 km/h. Lungo il percorso trascinò con sé alberi e case e fu trattenuta per un po’ da un viadotto."
+      },
+      "symbols": {
+        "u": "velocità dell’acqua",
+        "h": "profondità dell’acqua",
+        "g": "accelerazione di gravità, 9,81",
+        "c": "velocità della conca, √(g·h₀)",
+        "h0": "profondità del lago prima della rottura",
+        "x": "distanza dal muro, positiva in avanti",
+        "t": "tempo dalla rottura",
+        "q": "deflusso al secondo per metro di larghezza",
+        "cD": "coefficiente d’attrito del terreno",
+        "xs": "posizione del fronte",
+        "v": "velocità dell’acqua nella punta, divisa per c",
+        "us": "velocità dell’acqua nella punta"
+      }
+    },
+    "checks": {
+      "cases": {
+        "dambreak": {
+          "front": {
+            "title": "Velocità del fronte senza attrito: 28,0 m/s",
+            "setting": "Lago profondo 20 m, coefficiente d’attrito 0, 10 s dopo la rottura.",
+            "reads": "La velocità del fronte nel disegno.",
+            "why": "Verifica il doppio di √(g·h₀). Così la danno Robert Dressler e il Coastal Wiki per la soluzione di Ritter."
+          },
+          "dip": {
+            "title": "La conca dopo 5 s: 70 m dentro il lago",
+            "setting": "Lago profondo 20 m, coefficiente d’attrito 0, 5 s dopo la rottura.",
+            "reads": "La posizione della conca; la riga di stato mostra 70 m. Il meno significa: dietro il muro.",
+            "why": "Verifica fin dove il lago sa già della rottura. La conca corre a √(g·h₀)."
+          },
+          "wall": {
+            "title": "Profondità dove stava il muro: 8,89 m",
+            "setting": "Lago profondo 20 m, coefficiente d’attrito 0, 10 s dopo la rottura.",
+            "reads": "La profondità dove stava il muro; la pagina mostra 8,9 m.",
+            "why": "Verifica i quattro noni su cui si basa il trucco. Valgono in ogni momento dopo la rottura."
+          },
+          "flow": {
+            "title": "Deflusso per metro di larghezza: 83,0 m²/s",
+            "setting": "Lago profondo 20 m, coefficiente d’attrito 0, 10 s dopo la rottura.",
+            "reads": "Il deflusso per metro di larghezza; la pagina mostra 83 m²/s.",
+            "why": "Verifica quanta acqua esce: 83 m³ al secondo su ogni metro di larghezza."
+          },
+          "pole": {
+            "title": "Profondità 100 m davanti al muro dopo 5 s: 0,73 m",
+            "setting": "Lago profondo 20 m, coefficiente d’attrito 0, asta a 100 m, 5 s dopo la rottura.",
+            "reads": "La profondità all’asta; la pagina mostra 0,7 m.",
+            "why": "Verifica la forma della superficie in un punto tra il muro e il fronte."
+          },
+          "friction": {
+            "title": "Il fronte con attrito dopo 11,9 s: a 208 m",
+            "setting": "Lago profondo 20 m, coefficiente d’attrito 0,005, 11,9 s dopo la rottura.",
+            "reads": "La posizione del fronte; la pagina mostra 208 m.",
+            "why": "Verifica la punta frenata in un momento che si può calcolare a mano: allora l’acqua nella punta è veloce esattamente quanto la conca, cioè v = 1."
+          }
+        }
+      },
+      "symbols": {
+        "dambreak_uF": "velocità del fronte",
+        "dambreak_xD": "posizione della conca, negativa dietro il muro",
+        "dambreak_hW": "profondità dove stava il muro",
+        "dambreak_g": "accelerazione di gravità, 9,81",
+        "dambreak_h0": "profondità del lago prima della rottura",
+        "dambreak_t": "tempo dalla rottura",
+        "dambreak_q": "deflusso al secondo per metro di larghezza",
+        "dambreak_h": "profondità dell’acqua all’asta",
+        "dambreak_x": "distanza dell’asta dal muro",
+        "dambreak_c": "velocità della conca",
+        "dambreak_v": "velocità dell’acqua nella punta, divisa per c",
+        "dambreak_cD": "coefficiente d’attrito del terreno",
+        "dambreak_xs": "posizione del fronte",
+        "dambreak_T": "tempo in unità di √(h₀/g)"
+      }
+    }
+  }
+}

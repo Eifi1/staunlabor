@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "feedbackhowl": {
+      "at": {
+        "howl": "Alguien se acerca al altavoz con el micrófono. Nadie habla y, sin embargo, en un instante crece un tono estridente. Un paso atrás y ha desaparecido.",
+        "you": "Aquí ve el camino del sonido, muy ralentizado. El arco es el sonido que va del altavoz al micrófono. Por el cable y el amplificador vuelve sin demora. Las barras de abajo son los tonos que encajan en este camino. Cambie la distancia, la amplificación y la dirección."
+      },
+      "view_howl": "A la izquierda el altavoz, a la derecha el micrófono, entre ellos el sonido y abajo el amplificador; debajo, barras: la fuerza de cada tono que encaja en este momento",
+      "view_loop": "Lo que cada tono gana o pierde en una vuelta, según su frecuencia; puntos en los tonos que encajan en el camino",
+      "scene": {
+        "bars": "Fuerza actual de los tonos que encajan",
+        "turn": "tras {{turns}} vueltas, {{time}} ms"
+      },
+      "chart": {
+        "loop": "Ganancia en una vuelta",
+        "grows": "crece",
+        "fades": "se apaga"
+      },
+      "play": {
+        "title": "Haga que pite",
+        "hint": "¿Qué cree usted: qué ayuda más, dar un paso atrás o girar el micrófono?",
+        "pictures": {
+          "near": "Demasiado cerca",
+          "step_back": "Un paso atrás",
+          "turned": "Girar el micrófono",
+          "edge": "En el límite"
+        },
+        "caption": "Un arco es una vuelta del sonido. La distancia está dibujada comprimida. En color, el tono que más gana o menos pierde. La línea discontinua es lo más fuerte que puede sonar el altavoz.",
+        "loop_caption": "La curva es una suposición nuestra para todo el equipo. Solo en los puntos se ayuda un tono a sí mismo. Si uno queda por encima de la línea cero, va creciendo.",
+        "sliders": {
+          "distance_m": "Distancia",
+          "distance_m_hint": "Del altavoz al micrófono. La mitad de distancia aporta 6 dB.",
+          "gain_db": "Amplificación",
+          "gain_db_hint": "Lo que aporta una vuelta a 1 m de distancia con el micrófono apuntando al altavoz.",
+          "angle_deg": "Micrófono girado",
+          "angle_deg_hint": "0° significa que apunta al altavoz. Con el micrófono omnidireccional, girarlo no cambia nada aquí.",
+          "favourite_hz": "Tono favorito del equipo",
+          "favourite_hz_hint": "El micrófono y el altavoz juntos reproducen mejor este tono."
+        },
+        "pattern": "El micrófono oye",
+        "patterns": {
+          "cardioid": "sobre todo hacia delante (cardioide)",
+          "omni": "en todas direcciones (omnidireccional)"
+        },
+        "status": {
+          "howls": "Pita: el tono de {{tone}} Hz gana {{change}} dB en cada vuelta. Vueltas hasta el tope del altavoz: {{turns}}, es decir, {{time}}.",
+          "howls_slowly": "Pitará, pero despacio: el tono de {{tone}} Hz gana solo {{change}} dB en cada vuelta. Vueltas hasta el tope del altavoz: {{turns}}, es decir, {{time}}. La imagen no dura tanto.",
+          "edge": "Justo en el límite: el tono de {{tone}} Hz vuelve prácticamente igual de fuerte tras cada vuelta.",
+          "fades": "No pita: incluso el tono más fuerte, {{tone}} Hz, pierde {{change}} dB en cada vuelta. Al cabo de {{time}} suena 60 dB más débil."
+        },
+        "tiles": {
+          "tone": "Tono más fuerte",
+          "tone_note": "{{swings}} oscilaciones en una vuelta",
+          "loop": "Ganancia por vuelta",
+          "loop_note": "del tono más fuerte; con signo menos, una pérdida",
+          "rate": "Ganancia por segundo",
+          "rate_note": "hasta el tope",
+          "growing": "Tonos que ganan",
+          "growing_note": "son los que crecen al principio",
+          "turn": "Una vuelta",
+          "turn_note": "el tiempo que el sonido está en camino",
+          "spacing": "De tono a tono",
+          "spacing_note": "la separación de los tonos que encajan",
+          "pattern": "Dirección del micrófono",
+          "pattern_note": "lo que resta al sonido del altavoz",
+          "silent": "Silencio seguro desde",
+          "silent_note": "esta distancia, en el modelo"
+        },
+        "sound_hint": "Baje primero el volumen: el tono es estridente. Oirá los cinco tonos más fuertes como tonos sinusoidales puros en su altura verdadera; solo su crecimiento va ralentizado, como en la imagen. No se usa ningún micrófono, no se guarda ni se envía nada."
+      },
+      "sweet": {
+        "answer": "Del ruido que siempre hay. Un roce o la respiración contienen un poco de todos los tonos. El micrófono lo recoge, el altavoz lo reproduce más fuerte y el micrófono vuelve a oírlo. Si un tono regresa más fuerte tras cada vuelta, crece sin freno hasta que el altavoz no puede más.",
+        "winner": "Que de muchos tonos quede uno es obra de la repetición. Solo si en una vuelta cabe un número entero de oscilaciones se encuentra el tono consigo mismo a compás. Y entre los que encajan gana el que el equipo reproduce mejor. A 50 cm son en el modelo 5,9 dB por vuelta: tras 11 vueltas o 16 ms está en el tope.",
+        "moves": "Por eso cambia el tono al mover el micrófono. A 50 cm son aquí 2746 Hz; a 60 cm, 2288 Hz. A 65 cm ha tomado el relevo otro tono, de 2640 Hz.",
+        "cures": "Contra el pitido ayuda todo lo que baje la ganancia por debajo de cero: más distancia, menos amplificación o un micrófono que oiga mal hacia atrás y no apunte al altavoz. Retroceder de 50 cm a 2 m cuesta 12 dB; girarlo 120°, aquí lo mismo. Y quien habla más cerca del micrófono necesita menos amplificación."
+      },
+      "model": {
+        "loop": "El sonido da vueltas: del altavoz por el aire al micrófono y por el amplificador de vuelta. Dos preguntas deciden qué pasa con un tono. ¿Encaja en la vuelta? ¿Y regresa más fuerte de lo que salió?",
+        "fits": "Un tono encaja si en una vuelta cabe un número entero de sus oscilaciones. Entonces cada vuelta refuerza la anterior.",
+        "gain": "La ganancia de una vuelta es la suma de la amplificación, el camino, la dirección del micrófono y la preferencia del equipo. Por encima de cero el tono crece; por debajo, se apaga.",
+        "numbers": "Al principio el micrófono está a 50 cm del altavoz. El sonido tarda 1,46 ms, así que los tonos que encajan están separados 686 Hz. Seis de ellos ganan, y el de 2746 Hz es el que más.",
+        "rate": "La rapidez con que crece el tono depende también de lo que dura una vuelta. Medio decibelio de más supone ya, con 10 ms, 50 dB por segundo.",
+        "limit": "Nada crece sin fin. Cuando el altavoz llega al tope, la ganancia del tono más fuerte baja a cero y se queda como está. Los demás se quedan atrás. En la realidad las ondas quedan entonces recortadas por arriba y se añaden armónicos.",
+        "real": "Una sala real no tiene un camino, sino miles, por paredes, techo y suelo. Además, el micrófono, el altavoz y la electrónica desplazan las oscilaciones. Por eso los tonos que pitan no están donde aquí, y a menudo pita también lejos del altavoz. La regla sigue siendo la misma: a compás y por encima de cero.",
+        "names": "El pitido se llama también efecto Larsen, por el danés Søren Absalon Larsen. La condición sobre el compás y la ganancia lleva el nombre del físico Heinrich Barkhausen. Los guitarristas provocan el pitido a propósito: se cuenta que Robert Fripp, para «Heroes» de David Bowie, marcó en el suelo dónde salía cada nota.",
+        "to_reverb": "Lo que hace el sonido en una sala sin amplificador lo muestra",
+        "to_microphone": "Cómo el sonido se convierte en tensión lo muestra",
+        "to_loudspeaker": "Y cómo la corriente vuelve a ser sonido lo muestra",
+        "to_silence": "El sonido también puede anularse cuando llega a contratiempo:"
+      },
+      "computed": {
+        "source": "La separación de los tonos que encajan y el crecimiento por segundo siguen una nota técnica de la empresa Rane de 2005, en la que el equipo consta solo de una amplificación y un retardo. El sonido viaja a 343,2 m/s, como a 20 °C.",
+        "pattern": "Un cardioide oye lo que oyen juntos, a partes iguales, un micrófono omnidireccional y uno en forma de ocho. De lado queda la mitad de la presión sonora, es decir, 6 dB menos. Justo por detrás no quedaría nada; ahí contamos con −25 dB, porque ningún micrófono es del todo sordo. En el omnidireccional R es cero.",
+        "fall": "Fuera de su tono favorito el equipo reproduce más débil: 6 dB a una octava, 24 dB a dos. Esta forma es una suposición nuestra.",
+        "levels": "Cada tono empieza 60 dB por debajo del tope y gana lo mismo en cada vuelta. Lo que el más fuerte ganaría más allá del tope se les resta a todos.",
+        "chosen": "Hemos elegido nosotros el comienzo débil, la preferencia del equipo y el tipo de límite: todos los tonos se bajan por igual. El cable y el amplificador no tardan nada aquí. Dejamos fuera los tonos por encima de 8000 Hz.",
+        "left_out": "No están en el modelo los ecos de la sala, el desplazamiento de las oscilaciones en los aparatos, la directividad y el tamaño del altavoz, los armónicos de la saturación ni el retardo de los aparatos digitales."
+      },
+      "symbols": {
+        "fn": "frecuencia del tono número n que encaja",
+        "n": "número entero: oscilaciones en una vuelta",
+        "tau": "duración de una vuelta",
+        "d": "distancia del altavoz al micrófono",
+        "c": "velocidad del sonido",
+        "G": "ganancia en una vuelta",
+        "V": "amplificación: ganancia a 1 m de distancia",
+        "R": "aportación de la dirección del micrófono, cero o negativa",
+        "B": "lo que pierde el equipo fuera de su tono favorito",
+        "lg": "logaritmo de base 10",
+        "r": "crecimiento del nivel en el tiempo",
+        "theta": "ángulo que está girado el micrófono",
+        "f": "frecuencia",
+        "F": "tono favorito del equipo",
+        "Ln": "nivel del tono número n respecto al tope",
+        "k": "número de vueltas",
+        "Gn": "ganancia del tono número n por vuelta",
+        "Gmax": "mayor ganancia de todos los tonos que encajan",
+        "D": "lo que pasaría del tope"
+      }
+    },
+    "checks": {
+      "cases": {
+        "feedbackhowl": {
+          "spacing": {
+            "title": "Una vuelta de 10 ms: un tono cada 100 Hz",
+            "setting": "Distancia 3,432 m, amplificación 11,2 dB, tono favorito 2500 Hz.",
+            "reads": "Uno dividido por la duración de una vuelta da la separación de los tonos que encajan.",
+            "why": "Comprueba qué tonos encajan. Con media oscilación como paso en lugar de una entera saldría la mitad."
+          },
+          "growth": {
+            "title": "Medio decibelio, 50 dB por segundo",
+            "setting": "Distancia 3,432 m, amplificación 11,2 dB, tono favorito 2500 Hz.",
+            "reads": "Ganancia por vuelta dividida por la duración de una vuelta.",
+            "why": "Comprueba el crecimiento. El tono favorito encaja aquí exactamente, así que el equipo no quita nada."
+          },
+          "decay": {
+            "title": "Faltan 3 dB: el tono se apaga",
+            "setting": "Distancia 5,148 m, amplificación 11,2 dB, tono favorito 2000 Hz.",
+            "reads": "La pérdida por vuelta dividida por 15 ms da −200 dB por segundo.",
+            "why": "Comprueba el signo: por debajo de cero el tono debe apagarse."
+          },
+          "half_way": {
+            "title": "La mitad de distancia",
+            "setting": "Distancia 57,2 cm en vez de 114,4 cm, tono favorito 3000 Hz.",
+            "reads": "La mitad de distancia significa el doble de presión sonora, es decir, 6,02 dB más por vuelta.",
+            "why": "Comprueba la ley de la distancia. Quien toma la energía en vez de la presión pero mantiene el factor 20 obtiene 12 dB."
+          },
+          "from_the_side": {
+            "title": "Un cardioide, de lado",
+            "setting": "Cardioide, girado 90°.",
+            "reads": "De lado el cardioide oye la mitad de presión que de frente.",
+            "why": "Comprueba la dirección del micrófono. Una tabla da −6 dB, redondeado.",
+            "step": "La fuente dice que el cardioide se compone de una parte omnidireccional y otra en forma de ocho. A partes iguales eso da de lado ½ · 1 + ½ · 0 = ½, y 20 lg ½ son −6,02 dB."
+          },
+          "turns": {
+            "title": "120 vueltas hasta el tope",
+            "setting": "Distancia 3,432 m, amplificación 11,2 dB, tono favorito 2500 Hz.",
+            "reads": "Desde una milésima de la mayor presión sonora el tono crece vuelta a vuelta.",
+            "why": "Comprueba el número de vueltas contando en lugar de con el logaritmo.",
+            "step": "Las fuentes dicen que el tono crece hasta el tope y dan 0,5 dB por vuelta como ejemplo. El comienzo en −60 dB es elección nuestra. 60 entre 0,5 son 120 vueltas; con 10 ms duran 1,2 s."
+          }
+        }
+      },
+      "symbols": {
+        "feedbackhowl_df": "separación de los tonos que encajan",
+        "feedbackhowl_tau": "duración de una vuelta",
+        "feedbackhowl_G": "ganancia en una vuelta",
+        "feedbackhowl_r": "crecimiento del nivel en el tiempo",
+        "feedbackhowl_dG": "diferencia de ganancia",
+        "feedbackhowl_d": "las dos distancias, d₁ la menor",
+        "feedbackhowl_R": "aportación de la dirección del micrófono",
+        "feedbackhowl_theta": "ángulo que está girado el micrófono",
+        "feedbackhowl_k": "número de vueltas",
+        "feedbackhowl_lg": "logaritmo de base 10"
+      }
+    }
+  }
+}

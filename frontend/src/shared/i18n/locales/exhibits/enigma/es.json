@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "enigma": {
+      "at": {
+        "task": "Con la Enigma, el ejército alemán cifraba sus mensajes de radio antes de la Segunda Guerra Mundial y durante ella. Se pulsa una tecla y una lámpara muestra otra letra. Si se pulsa de nuevo la misma tecla, casi siempre se enciende otra lámpara, porque con cada pulsación gira un rotor.",
+        "page": "Teclee A una y otra vez y fíjese en qué lámpara no se enciende nunca. Después tendrá delante un mensaje interceptado y podrá adivinar dónde hay una palabra en él."
+      },
+      "view_machine": "La máquina: tres ventanillas con las letras de los rotores y, debajo, 26 lámparas, una de ellas encendida",
+      "view_path": "El camino de la corriente desde la tecla, por el tablero de clavijas y los rotores, hasta el reflector, y de vuelta por otros hilos hasta la lámpara",
+      "view_tally": "Diagrama: cuántas veces se enciende cada una de las 26 lámparas al teclear mil veces la misma letra",
+      "view_crib": "Un trozo del mensaje, debajo la palabra supuesta, y una tira con todos los lugares donde podría estar",
+      "play": {
+        "title": "En la máquina",
+        "hint": "Pulse las teclas. Si la deja en marcha, la máquina teclea la última letra una y otra vez.",
+        "caption_machine": "Arriba, las ventanillas de los tres rotores. Amarillo: la lámpara encendida. Con borde de color: la letra pulsada. Su lámpara queda apagada.",
+        "caption_path": "El camino de la corriente en la última pulsación: entra por la derecha desde la tecla, pasa por el reflector, a la izquierda del todo, y vuelve por otros hilos a la lámpara. Los puntos son los contactos de la A a la Z, de arriba abajo.",
+        "status": {
+          "none": "Pulse una tecla.",
+          "lit": "Tecla {{number}}: pulsada {{typed}}, se enciende {{lit}}.",
+          "full": "La hoja está llena. Por último: pulsada {{typed}}, encendida {{lit}}."
+        },
+        "keys": "Teclas",
+        "text": "Texto tecleado",
+        "text_hint": "Solo las letras de la A a la Z, como máximo {{most}}.",
+        "typed": "Tecleado",
+        "lit": "Encendido",
+        "rotor": {
+          "left": "Rotor izquierdo",
+          "middle": "Rotor central",
+          "right": "Rotor derecho"
+        },
+        "start": {
+          "left": "Inicio izquierdo",
+          "middle": "Inicio central",
+          "right": "Inicio derecho"
+        },
+        "cables": "Cables en el tablero",
+        "cables_hint": "Cada cable intercambia dos letras, antes de los rotores y otra vez después. Las parejas las fija la página.",
+        "count": "Tantos cables se pueden enchufar de {{plugs}} maneras. Con los rotores resultan {{total}} ajustes."
+      },
+      "crib": {
+        "title": "Buscar una palabra en el mensaje",
+        "hint": "Deslice la palabra supuesta bajo el mensaje. Donde una letra quede debajo de sí misma, la palabra no puede estar.",
+        "caption": "Enmarcadas: letras que coinciden consigo mismas. La tira de abajo muestra todos los lugares: lleno significa imposible, vacío significa posible. La flecha señala el lugar elegido.",
+        "place": "Lugar de la palabra",
+        "next": "Siguiente lugar posible",
+        "left": "Quedan: {{left}} de {{places}} lugares. Por puro azar serían unos {{expected}}.",
+        "word": "Palabra supuesta",
+        "word_hint": "Solo de la A a la Z, como máximo {{most}} letras.",
+        "words": "Palabras para probar",
+        "message": "Mensaje",
+        "messages": {
+          "own": "De esta máquina",
+          "textbook": "Ejemplo de Wikipedia"
+        },
+        "notes": {
+          "own": "El texto claro lo ha inventado esta página, en alemán: un puesto comunica que no ha pasado nada («Keine besonderen Ereignisse»). Está cifrado con el ajuste de arriba.",
+          "absent": "La página conoce el texto claro, y esta palabra no aparece en él. Un lugar posible, por tanto, aún no demuestra nada.",
+          "textbook": "El ejemplo del artículo sobre el descifrado de la Enigma. Allí se prueban tres lugares, aquí los lugares 3 a 5."
+        },
+        "verdict": {
+          "empty": "Escriba una palabra.",
+          "clash": "Lugar {{at}}: imposible. Coincide consigo misma: {{letters}}.",
+          "free": "Lugar {{at}}: ninguna letra coincide consigo misma. La palabra puede estar aquí.",
+          "true": "Lugar {{at}}: ninguna letra coincide consigo misma, y aquí está de verdad la palabra."
+        }
+      },
+      "chart": {
+        "reflector": "Reflector",
+        "board": "Clavijas",
+        "lit": "Veces que se enciende la lámpara",
+        "lamp": "Lámpara",
+        "message": "Mensaje",
+        "word": "Palabra supuesta",
+        "place": "Lugar de la palabra"
+      },
+      "model": {
+        "intro": "Un rotor es un disco con 26 contactos en cada cara. Por dentro, 26 hilos los unen en desorden, y así cada rotor convierte una letra en otra. Hay tres rotores uno junto a otro, delante el tablero de clavijas y detrás el reflector, que devuelve la corriente a través de todos los rotores.",
+        "steps": "Antes de cada letra, el rotor derecho gira un paso. En un punto determinado arrastra al central, y este del mismo modo al izquierdo. Así, todo el cableado cambia de una letra a otra.",
+        "way": "La corriente entra, el reflector la envía a otro contacto y vuelve por las mismas piezas.",
+        "twice": "Es práctico: si G se convierte en P, en la misma posición P se convierte en G. El receptor ajusta su máquina igual y simplemente teclea el texto cifrado. Pero tiene un precio.",
+        "never": "Para que A saliera como A, la corriente tendría que volver por el mismo hilo por el que llegó. El reflector tendría que unir un contacto consigo mismo. Pero siempre une dos distintos, 13 parejas.",
+        "keys": "El número de ajustes no era el problema. De cinco rotores se eligen tres en un orden, lo que da 60 posibilidades. Cada rotor tiene 26 posiciones, en total 17 576. A eso se suma el tablero de clavijas.",
+        "count": "Con diez cables hay unos 1,59 · 10²⁰ ajustes. Probarlos todos era inviable.",
+        "chance": "¿Cuánto ayuda que ninguna letra coincida consigo misma? En un lugar equivocado, las letras quedan unas sobre otras como al azar. Cada una coincide entonces consigo misma en uno de cada 26 casos.",
+        "left": "De 100 lugares equivocados, una palabra de 4 letras supera unos 85, y una de 25 letras, unos 38. Las palabras largas son, pues, las que más ayudan. Es un promedio; cada mensaje se aparta de él.",
+        "poles": "La Enigma se descifró primero en Polonia. A finales de 1932, el matemático Marian Rejewski dedujo el cableado de los rotores sin haber visto la máquina militar: con las matemáticas de las permutaciones y con documentos de un espía que facilitó el servicio secreto francés. En julio de 1939, los polacos mostraron sus métodos a franceses y británicos.",
+        "bombe": "En Bletchley Park se buscaban después palabras que tenían que estar en el texto claro. Hallado el lugar, la máquina de Alan Turing, la «bombe», revisaba las 17 576 posiciones de un orden de rotores. Una posición que llevaba a una contradicción quedaba descartada. Lo que quedaba lo examinaban personas.",
+        "habits": "Ayudó la costumbre. Un puesto en el norte de África comunicaba con regularidad «Keine besonderen Ereignisse», sin novedad. Sin esos errores de uso, según el criptólogo Robert Churchhouse, casi con seguridad la Enigma no se habría descifrado."
+      },
+      "computed": {
+        "tables": "La página calcula con el cableado publicado de los rotores I a V y del reflector B. Cada uno es una tabla de 26 letras. Cuando un rotor ha girado, su tabla se desplaza:",
+        "shift": "Se avanza lo que ha girado, se lee la tabla y se retrocede lo mismo. En el camino de vuelta, la tabla se lee al revés.",
+        "stepping": "También se incluye una rareza del mecanismo: cuando el propio rotor central está en su punto de arrastre, avanza otra vez con la pulsación siguiente, junto con el izquierdo.",
+        "left_out": "Se han dejado fuera los anillos ajustables de los rotores (aquí están todos en A), la máquina de la marina con cuatro rotores y todo lo que venía tras hallar el lugar. Del lugar a la clave del día quedaba aún mucho trabajo."
+      },
+      "sweet": {
+        "answer": "Con matemáticas, con documentos de un espía, con máquinas y con las costumbres de los radiotelegrafistas. Y con un fallo de la propia Enigma: ninguna letra se convierte jamás en sí misma.",
+        "trick": "El truco es tachar lo imposible. Se supone una palabra que tiene que estar en el mensaje y se desliza por debajo. Si en algún punto una letra coincide consigo misma, la palabra no está ahí. Para eso no hacen falta ni el ajuste ni la máquina, solo papel.",
+        "caption": "{{letter}} tecleada mil veces, con su ajuste de arriba. A trazos: 40, si todo se repartiera por igual entre las otras 25 lámparas. Sobre {{letter}} no hay barra.",
+        "keys": "Un número enorme de ajustes, por tanto, no protege por sí solo. Un pequeño patrón que se cumple siempre revela algo al adversario en cada mensaje.",
+        "link_caesar": "Cómo se descifra una escritura secreta mucho más sencilla:"
+      },
+      "symbols": {
+        "x": "letra pulsada",
+        "e": "letra que se enciende",
+        "w": "el camino de ida: tablero de clavijas y tres rotores",
+        "wback": "el mismo camino de vuelta",
+        "u": "el reflector",
+        "y": "el contacto por el que la corriente llega al reflector, W(x)",
+        "n": "número de cables",
+        "kn": "maneras de enchufar n cables",
+        "z": "número total de ajustes",
+        "f": "lugares que quedan por término medio",
+        "s": "número total de lugares",
+        "m": "número de letras de la palabra",
+        "a": "contacto al que llega la corriente, de 0 a 25",
+        "aback": "contacto por el que sale del rotor",
+        "wiring": "tabla del rotor",
+        "d": "giro del rotor, de 0 a 25 pasos"
+      }
+    },
+    "checks": {
+      "cases": {
+        "enigma": {
+          "lamp": {
+            "title": "G se convierte en P",
+            "setting": "Rotores I, II, III, inicio AAZ, ningún cable, G tecleada.",
+            "reads": "La lámpara amarilla, como número en el alfabeto.",
+            "why": "Comprueba todo el camino de la corriente: Tony Sale, el primer conservador del museo de Bletchley Park, calculó este ejemplo rotor por rotor."
+          },
+          "double": {
+            "title": "El paso doble",
+            "setting": "Rotores I, II, III, inicio ADU, ningún cable, A tecleada tres veces.",
+            "reads": "Las tres ventanillas, BFX, como números en el alfabeto, uno tras otro: 2, 06, 24.",
+            "why": "Comprueba el mecanismo: el rotor central avanza dos veces seguidas, de D a E y enseguida a F."
+          },
+          "plugs": {
+            "title": "Diez cables en el tablero",
+            "setting": "Diez cables.",
+            "reads": "El primer número bajo el control de los cables.",
+            "why": "Comprueba de cuántas maneras se pueden enchufar diez parejas de 26 letras."
+          },
+          "orders": {
+            "title": "Sin cables, solo un millón",
+            "setting": "Ningún cable.",
+            "reads": "El segundo número bajo el control de los cables.",
+            "why": "Comprueba la parte de los rotores: su orden y sus posiciones.",
+            "step": "60 órdenes por 17 576 posiciones dan 1 054 560. Sin cables no se añade nada."
+          },
+          "clashes": {
+            "title": "El ejemplo de Wikipedia",
+            "setting": "Mensaje de Wikipedia, KEINEBESONDERENEREIGNISSE en el lugar 5.",
+            "reads": "El número de letras enmarcadas.",
+            "why": "Comprueba el deslizamiento: en el artículo hay en este lugar tres letras en rojo, O, E y S."
+          },
+          "never": {
+            "title": "A nunca se enciende por A",
+            "setting": "El ajuste inicial, mil veces A.",
+            "reads": "La barra sobre la A en el apartado del truco.",
+            "why": "Comprueba la debilidad que ayudó a buscar palabras supuestas."
+          }
+        }
+      },
+      "symbols": {
+        "enigma_e": "letra que se enciende; P es la 16.ª del alfabeto",
+        "enigma_windows": "las letras de las ventanillas, de izquierda a derecha",
+        "enigma_n": "número de cables, aquí 10",
+        "enigma_kn": "maneras de enchufar n cables",
+        "enigma_z0": "número de ajustes sin cables",
+        "enigma_c5": "letras que coinciden consigo mismas en el lugar 5",
+        "enigma_ha": "veces que se enciende la lámpara A"
+      }
+    }
+  }
+}

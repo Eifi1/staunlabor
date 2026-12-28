@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "treerings": {
+      "at": {
+        "beam": "There is a beam in an old house. Its rings can be counted, but they only say how long the tree grew, not when. The when is in the pattern: a good year makes a wide ring, a bad one a narrow ring, and it does so in many trees of a region at once.",
+        "page": "Here are five woods. Wood 1 is from a living tree, sampled in the winter after 2025, so its last ring grew in 2025. When the others grew, only their pattern tells. Slide them along the calendar one after the other until the rings agree. The computer grew these woods; they are not measurements."
+      },
+      "view_match": "The wood in hand with its rings, and below it its ring widths over the calendar’s",
+      "view_calendar": "The value t for every place on the calendar, and below it the woods as bars over the years",
+      "view_chain": "Four boards, each reaching half its length further back than the one before",
+      "match": {
+        "wood": "Wood {{wood}}",
+        "last": "last ring {{year}}",
+        "calendar": "calendar so far",
+        "hand": "wood in hand"
+      },
+      "whole": {
+        "axis": "t, if the last ring grew in this year",
+        "caption": "Above: how well the wood fits at every place; dashed, t = 3.5. Below: the fixed woods as solid bars, dashed the wood in hand."
+      },
+      "trick": {
+        "today": "today",
+        "back": "further and further back",
+        "caption": "No board has to be old. Where two lie one above the other, both lived through the same years; there their patterns agree."
+      },
+      "play": {
+        "title": "Lay wood against wood",
+        "hint": "Let the wood glide along the calendar with ▶, or slide it yourself. When it fits, fix it; then comes the next, older one.",
+        "caption": "At the top the wood in hand, each ring as thick as it grew. Below, the ring widths, each compared with its neighbours: where both lines go up and down together, the years are right.",
+        "to_best": "To the best place",
+        "fix": "Fix it here",
+        "undo": "Take the last wood off",
+        "another": "Other trees",
+        "again": "Begin at the living tree",
+        "lag": "Moved back by",
+        "lag_hint": "So many years before 2025 the last ring of this wood would have grown. Every place with at least 30 years in common is tried.",
+        "years": "years",
+        "rings": "Rings in each wood",
+        "rings_hint": "The more rings, the further back each wood reaches. A change begins the calendar anew.",
+        "overlap": "Years in common",
+        "overlap_hint": "So many years each wood really shares with the one before. The fewer, the more easily chance deceives.",
+        "share": "The weather’s share",
+        "share_hint": "How much of the rings’ ups and downs all trees have in common. The rest is each tree’s own fate.",
+        "calendar_years": "Calendar so far, years",
+        "t": "t at this place",
+        "r": "Agreement r",
+        "chance_one": "As good at one wrong place",
+        "chance_any": "As good at any of them all",
+        "status": {
+          "lies": "Wood {{wood}}, last ring {{year}}: {{compared}} years compared, t = {{t}}.",
+          "best": "It fits better nowhere.",
+          "weak": "It fits better nowhere, but t is below 3.5: that is not to be relied on.",
+          "chance": "That is 3.5 or more, and yet it fits better at another place.",
+          "none": "That is below 3.5, and it fits better at another place.",
+          "done": "All five woods are in place. By your calendar the oldest ring of wood 5 grew in {{year}}.",
+          "right": "That is right, and the other woods are in their right places too.",
+          "wrong": "Woods in a wrong place: {{wrong}} of {{of}}. In truth this ring grew in {{truth}}."
+        }
+      },
+      "model": {
+        "intro": "A young tree makes wide rings, an old one narrow rings. This slow trend says nothing about the weather. So what counts is not the width itself but whether a ring is wider or narrower than its neighbours.",
+        "index": "Each width is divided by the mean of the five rings it stands in the middle of, and the logarithm of the percentage is taken. M. G. L. Baillie and J. R. Pilcher described it so in Belfast in 1973. The two rings at either end drop out.",
+        "slide": "Then the wood is moved along the calendar year by year. At every place the number r says how well the two rows go up and down together: 1 means exactly alike, 0 means no connection.",
+        "t": "The same r weighs more when more years are compared. That makes t out of it. From t = 3.5 on, the program of 1973 reported a place.",
+        "example": "With the woods from the start, wood 2 fits best if its last ring grew in 1965: 56 years compared, r = 0.61, t = 5.60. Laid flush with the living tree, it only reaches t = 0.33.",
+        "many": "Whoever searches in many places is more likely to find a match by chance. p holds for one wrong place, P for its happening somewhere among M wrong places.",
+        "chance": "In this model a single wrong place with 56 years reaches t = 3.5 in 0.26 % of cases, any one of 91 already in 21 %. At 12,000 places with 100 years each, even t = 5 would come up by chance with 34 %, t = 6 with 1.6 %.",
+        "forests": "A hundred times the computer grew other trees and laid each wood at its best place. With 60 years in common the whole chain was right 76 times, with 30 only 12 times, with 90 every time.",
+        "real": "Specialists do not trust a single t either. The laboratory in Oxford writes that values over 3.5 count as significant, but that false matches with 4 and 5 are common. So it wants to see several values of 5, 6 or more from independent calendars, and compares the curves by eye as well.",
+        "felled": "What is dated is the last ring still there. If there is bark on the outside, it is the year of felling. If the outer sapwood is missing, one has to estimate: for old oak building timber in the north of England the same laboratory reckons with 12 to 45 sapwood rings (for 95 % of the timbers)."
+      },
+      "computed": {
+        "grown": "The five woods grow out of random numbers. For every year the computer draws a weather that meets them all, and for every ring something only this tree goes through.",
+        "width": "The width of a tree of this age, times a random up and down. ρ is the weather’s share. At the right place it is roughly also the r of two single woods.",
+        "calendar": "The calendar is the mean of all woods already fixed, year by year. If one is in a wrong place, the calendar carries the mistake on.",
+        "student": "How often chance reaches a t stands in the tables of Student’s distribution. But comparing with neighbouring rings ties successive years together; so t at wrong places spreads 1.20 times as wide here as in the table, and the page allows for that. It takes the places as independent, which is only roughly true.",
+        "left_out": "Left out: weather that lasts for several years, sapwood and bark, missing and double rings, trees of other species and regions, insect damage. A real calendar also rests on many trees in every year, not on one or two."
+      },
+      "sweet": {
+        "answer": "One does not count the beam, one lays it alongside. Its pattern of wide and narrow rings fits only its own time. In a living tree the year of the last ring is known. A beam that shares years with it reaches further back, and the next one further still.",
+        "length": "So many years are covered by n woods of R rings each, if each shares O years with the one before.",
+        "long": "Five woods as at the start make 360 years. The oaks and pines of the University of Hohenheim make a calendar of 12,460 years that joins on to today. With the woods of this page, 120 rings and 60 years in common, that would be a chain of 207.",
+        "zurich": "The oldest part of the European calendar also rests on finds from Zurich: 253 pine stumps out of the ground. The trees lived for 41 to 506 years and grew at the end of the last ice age.",
+        "links": "What the same tree tells about carbon, why many tries bring chance hits, and how water gets up a tree:"
+      },
+      "symbols": {
+        "x": "value of ring i that is compared",
+        "w": "width of the ring",
+        "m": "mean of the five rings around it",
+        "k": "distance from ring i, in rings",
+        "t": "weight of the agreement",
+        "r": "agreement, −1 to 1",
+        "N": "number of years compared",
+        "P": "probability for any place",
+        "p": "probability for one place",
+        "M": "number of places",
+        "g": "width that belongs to the tree’s age",
+        "z": "the random up and down",
+        "rho": "the weather’s share, 0 to 1",
+        "a": "the year’s weather, the same for all trees",
+        "b": "what only this tree goes through",
+        "L": "length of the calendar",
+        "R": "rings in each wood",
+        "n": "number of woods",
+        "O": "years in common",
+        "years": "years"
+      }
+    },
+    "checks": {
+      "cases": {
+        "treerings": {
+          "table": {
+            "title": "One line of the table: 0.05 %",
+            "setting": "t = 3.390 with 100 degrees of freedom, that is 102 years compared. The start is set up.",
+            "reads": "Wikipedia, table of Student’s distribution: with 100 degrees of freedom t is below 3.390 in 99.95 % of cases, so above it in 0.05 %.",
+            "why": "Checks how the page makes a probability out of t. 0.3 % is allowed, since the table rounds t to three decimals."
+          },
+          "hundred": {
+            "title": "A hundred tries: 99.4 %",
+            "setting": "100 independent tries, each a hit by chance with 5 %. The start is set up.",
+            "reads": "Wikipedia: with 100 independent tests at 5 % each, the probability of at least one false hit is approximately 99.4 %.",
+            "why": "Checks the step from one place to many. 0.05 % is allowed, since the source rounds."
+          },
+          "slope": {
+            "title": "The same t by another way: 5.60",
+            "setting": "The woods from the start, wood 2 at its right place, 60 years back.",
+            "reads": "Baillie and Pilcher: each width becomes a percentage of the mean of five rings, and its logarithm is taken; then t = r · √(N − 2)/√(1 − r²).",
+            "why": "Checks the conversion of the widths, the matching of the years and t together. 10⁻⁹ is allowed.",
+            "step": "For every common year one plots the value of one wood against that of the other and lays the best line through. Its slope divided by the slope’s standard error is exactly this t."
+          },
+          "spread": {
+            "title": "Wrong places spread 1.20 times as wide",
+            "setting": "60 forests without a common weather, every place of wood 2; one of them is set up.",
+            "reads": "Baillie and Pilcher: each width is compared with the mean of the five rings it stands in the middle of.",
+            "why": "Checks how much t varies at wrong places. 4 % is allowed: there are only 60 forests, and Student’s distribution too is a little wider than 1.",
+            "step": "Take the mean of five away from a random row, and years 1, 2, 3 and 4 apart are tied by −0.3, −0.35, 0.1 and 0.05. Comparing two such rows, the spread grows to √(1 + 2 · sum of the squares) = √1.45 = 1.204."
+          },
+          "right": {
+            "title": "At the right place: t = 5.4 on average against 5.5",
+            "setting": "60 forests with 60 % weather, wood 2 at its right place; the one from the start is set up.",
+            "reads": "Baillie and Pilcher: t = r · √(N − 2)/√(1 − r²), with N years compared.",
+            "why": "Checks whether the trees have as much in common as the slider says. 8 % is allowed: a single t varies by more than 1, and 60 are averaged.",
+            "step": "If the weather makes 60 % of the variation and the tree’s own chance 40 %, two trees go together with r = 0.6. Of 60 common years 56 are left to compare: 0.6 · √54/0.8 = 5.51."
+          },
+          "oldest": {
+            "title": "The oldest ring: 1666",
+            "setting": "The woods from the start, each laid at its best place.",
+            "reads": "Wikipedia: when the patterns of successive, overlapping trees match, long calendars can be built up from them.",
+            "why": "Checks the whole chain: if the search put even the last wood one year wrong, another year would come out.",
+            "step": "Each wood has 120 rings and shares 60 with the one before, so it reaches 60 years further back. The last ring of the fifth grew 4 · 60 = 240 years before 2025, its first 119 years earlier: 1666."
+          }
+        }
+      },
+      "symbols": {
+        "treerings_t": "weight of the agreement",
+        "treerings_N": "number of years compared",
+        "treerings_p": "probability for one place",
+        "treerings_P": "probability of at least one hit",
+        "treerings_b": "slope of the best line",
+        "treerings_sb": "standard error of the slope",
+        "treerings_e": "distance of point i from the line",
+        "treerings_x": "value of the one wood in year i",
+        "treerings_xmean": "mean of these values",
+        "treerings_sigma": "spread of t at wrong places",
+        "treerings_rho": "the weather’s share",
+        "treerings_J": "year of the oldest ring",
+        "treerings_R": "rings in each wood",
+        "treerings_O": "years in common"
+      }
+    }
+  }
+}

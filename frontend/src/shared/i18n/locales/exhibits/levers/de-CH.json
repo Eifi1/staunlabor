@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "levers": {
+      "view_scene": "Das Werkzeug von der Seite: zwei Arme an einem Gelenk, die Last dazwischen und als Pfeile die Kräfte der Hand auf die Arme und der Arme auf die Last",
+      "view_chart": "Kraft und Weg der Last als Vielfache von Kraft und Weg der Hand, über dem Platz der Last auf dem Arm",
+      "at": {
+        "tools": "Drei Werkzeuge aus Küche und Bad: eine Schere, ein Nussknacker, eine Pinzette. Jedes besteht aus zwei Armen an einem Gelenk. Sie drücken die Arme an einer Stelle zusammen, und an einer anderen klemmen sie etwas ein.",
+        "points": "Drei Punkte zählen an jedem Arm: der Drehpunkt im Gelenk, die Stelle der Hand und die Stelle der Last. Last heisst hier das, was eingeklemmt wird. Verschieben Sie Hand und Last, und sehen Sie, was dabei aus Kraft und Weg wird."
+      },
+      "play": {
+        "title": "Werkzeug wählen, Last verschieben, zudrücken",
+        "hint": "Schieben Sie die Last am Nussknacker vom Gelenk weg, bis sie an der Hand vorbei ist. Oder tauschen Sie beide mit einem Druck.",
+        "caption": "Massstäblich; die Schere ist kleiner gezeichnet als die beiden anderen. Blass: das offene Werkzeug. Die Pfeile zeigen, wie stark die Hand auf jeden Arm drückt und jeder Arm auf die Last; ihre Längen stehen im Verhältnis der Kräfte. Die Last ist nur angedeutet.",
+        "swap": "Hand und Last tauschen",
+        "tool": "Werkzeug",
+        "tools": {
+          "scissors": "Schere",
+          "nutcracker": "Nussknacker",
+          "tweezers": "Pinzette"
+        },
+        "squeezed": "Zugedrückt",
+        "squeezed_hint": "Wie viel vom Weg der Hand schon zurückgelegt ist. Bei 100 % ist das Werkzeug geschlossen.",
+        "load_cm": "Gelenk bis Last",
+        "load_cm_hint": "Wie weit vom Drehpunkt das liegt, was eingeklemmt wird.",
+        "hand_cm": "Gelenk bis Hand",
+        "hand_cm_hint": "Wie weit vom Drehpunkt die Hand drückt.",
+        "hand_n": "Kraft der Hand",
+        "hand_n_hint": "Auf jeden der beiden Arme. Das Modell lässt sie auf dem ganzen Weg gleich.",
+        "way_mm": "Weg der Hand",
+        "way_mm_hint": "So weit bewegt die Hand jeden der beiden Arme, vom offenen bis zum geschlossenen Werkzeug.",
+        "gain": "Kraft der Last durch Kraft der Hand",
+        "load_n": "Kraft auf die Last",
+        "load_mm": "Weg der Last",
+        "work": "Arbeit je Arm",
+        "joint": "Kraft im Gelenk",
+        "status": {
+          "none": "Hand und Last liegen an derselben Stelle: Keine von beiden ist in der Mitte.",
+          "first": "Erste Art: Der Drehpunkt liegt in der Mitte.",
+          "second": "Zweite Art: Die Last liegt in der Mitte.",
+          "third": "Dritte Art: Die Hand liegt in der Mitte.",
+          "more": "Mehr Kraft, weniger Weg: {{load}} N statt {{hand}} N, aber nur {{way}} mm statt {{hand_way}} mm.",
+          "less": "Weniger Kraft, mehr Weg: nur {{load}} N statt {{hand}} N, dafür {{way}} mm statt {{hand_way}} mm.",
+          "same": "Kraft und Weg sind an beiden Stellen praktisch gleich.",
+          "cracks": "Eine harte Walnuss bräche: Ihr genügen {{nut}} N.",
+          "holds": "Eine harte Walnuss hielte stand: Für sie müsste die Hand mit {{need}} N drücken."
+        }
+      },
+      "scene": {
+        "hand": "Hand:",
+        "load": "Last:",
+        "pivot": "Drehpunkt"
+      },
+      "chart": {
+        "times": "mal so viel wie an der Hand",
+        "place": "Gelenk bis Last in cm",
+        "second": "zweite Art",
+        "third": "dritte Art",
+        "force": "Kraft der Last",
+        "way": "Weg der Last",
+        "caption": "Ein Werkzeug mit dem Gelenk am Ende, die Hand 8 cm davon entfernt (gestrichelte Senkrechte). Links davon ist es ein Nussknacker, rechts eine Pinzette."
+      },
+      "sweet": {
+        "answer": "Beim Nussknacker sitzt die Nuss nah am Gelenk und die Hand weit draussen. Beim Nussknacker der Seite liegt die Hand viermal so weit vom Gelenk wie die Nuss, also macht er aus 70 N in diesem Modell 280 N. Bei der Pinzette ist es umgekehrt: Die Finger drücken nah am Gelenk, die Spitzen sind weit draussen, und aus 70 N werden 28 N. Um dieselbe harte Walnuss zu knacken, bräuchte die Hand am Nussknacker 68.5 N, an der Pinzette 685 N, das Zehnfache.",
+        "order": "Dabei ist es fast dasselbe Werkzeug: zwei Arme, das Gelenk am Ende. Es kommt nur auf die Reihenfolge an. Wer die Last vom Gelenk weg an der Hand vorbeischiebt, macht aus dem Nussknacker eine Pinzette. Beide Kurven schneiden sich genau dort, wo die Hand drückt.",
+        "why": "Schlechter ist die Pinzette deswegen nicht. Was sie an Kraft verliert, bekommt sie als Weg: Jede Spitze geht 20 mm weit, wenn die Finger jeden Arm um 8 mm drücken. So greift sie weit und drückt sanft, und ein Haar oder ein Splitter braucht nicht mehr. Beim Nussknacker bewegt sich jeder Arm an der Nuss dagegen nur um 2 mm."
+      },
+      "model": {
+        "intro": "Ein Hebel ist ein starrer Arm, der sich um einen festen Punkt dreht. Schere, Nussknacker und Pinzette sind je zwei solche Arme, spiegelbildlich an einem Gelenk. Es genügt, einen davon zu rechnen: Die Last wird von beiden Seiten mit der gleichen Kraft gedrückt.",
+        "force": "Kraft mal Abstand vom Drehpunkt, das Drehmoment, ist an beiden Stellen gleich. Wer weiter aussen drückt, braucht weniger Kraft.",
+        "force_numbers": "Am Nussknacker der Seite liegt die Hand 14 cm vom Gelenk, die Nuss 3.5 cm: viermal die Kraft. An der Pinzette sind es 4 cm und 10 cm: das 0.4-Fache. An der Schere 8 cm und 4 cm: das Doppelte. Weiter vorn an der Klinge wird es weniger, bei 8 cm ist der Gewinn weg.",
+        "way": "Beide Stellen drehen sich um den gleichen Winkel, also ist der Weg umso länger, je weiter aussen sie liegen. Kraft mal Weg, die Arbeit, ist dadurch an beiden gleich: Ein Hebel schenkt nichts.",
+        "way_numbers": "Drückt die Hand mit 70 N über 8 mm, sind das 0.56 J je Arm. Der Nussknacker macht daraus 280 N über 2 mm, die Pinzette 28 N über 20 mm, die Schere 140 N über 4 mm.",
+        "first": "Erste Art: Der Drehpunkt liegt zwischen Hand und Last, wie bei Schere, Zange und Wippe. Hier geht beides, mehr Kraft oder mehr Weg, je nachdem, welche Seite länger ist.",
+        "second": "Zweite Art: Die Last liegt zwischen Drehpunkt und Hand, wie bei Nussknacker und Flaschenöffner. Die Hand ist immer weiter aussen, also gewinnt man immer Kraft.",
+        "to_wheelbarrow": "Auch zweite Art, mit dem Rad als Drehpunkt:",
+        "third": "Dritte Art: Die Hand liegt zwischen Drehpunkt und Last, wie bei Pinzette und Grillzange. Man gewinnt immer Weg und verliert Kraft. Auch der Unterkiefer gehört dazu, und der Unterarm.",
+        "to_forearm": "Ein Hebel dritter Art aus Knochen und Muskel:",
+        "joint": "Auch das Gelenk muss halten. Liegt es in der Mitte, trägt es beide Kräfte zusammen, bei der Schere 210 N. Liegt es am Ende, trägt es ihren Unterschied: beim Nussknacker ebenfalls 210 N, bei der Pinzette 42 N.",
+        "left_out": "Weggelassen: die Reibung im Gelenk, Arme, die sich biegen, die Feder, die eine Pinzette öffnet, und Kräfte, die schräg auf den Arm drücken. Im Modell drückt die Hand auf dem ganzen Weg gleich stark; eine echte Nuss wehrt sich erst und bricht dann plötzlich. Die 274 N stammen aus einer Messung an einer hartschaligen Sorte, frei zusammengedrückt. Andere Nüsse brauchen mehr oder weniger, und es kommt darauf an, von welcher Seite man drückt."
+      },
+      "computed": {
+        "system": "Es braucht keine Zeitschritte. Alles folgt aus einem einzigen Verhältnis: Abstand der Hand durch Abstand der Last.",
+        "solved": "Oben die Kraft auf die Last, in der Mitte ihr Weg. Unten die Kraft, die die Hand für die harte Walnuss bräuchte. Die Art des Hebels ergibt sich aus der Reihenfolge der drei Punkte.",
+        "browser": "Der Browser rechnet das bei jeder Bewegung eines Reglers neu."
+      },
+      "symbols": {
+        "F": "Kraft der Hand auf einen Arm",
+        "a": "Abstand der Hand vom Gelenk",
+        "N": "Kraft auf die Last, von jeder Seite",
+        "b": "Abstand der Last vom Gelenk",
+        "sa": "Weg der Hand",
+        "sb": "Weg der Last",
+        "J1": "Kraft im Gelenk, wenn es in der Mitte liegt",
+        "J23": "Kraft im Gelenk, wenn es am Ende liegt",
+        "FW": "Kraft der Hand, die eine harte Walnuss bricht",
+        "W": "Kraft, bei der eine harte Walnuss brach, 273.96 N"
+      }
+    },
+    "checks": {
+      "cases": {
+        "levers": {
+          "nut": {
+            "title": "Der Nussknacker aus einer Lehrbuchaufgabe: 138 Pfund",
+            "setting": "Hand 5.75 Zoll (14.6 cm) vom Gelenk, Nuss 0.75 Zoll (1.9 cm), Kraft der Hand 18 Pfund (80.1 N).",
+            "reads": "Lösung zu Aufgabe 18 aus Den Hartogs «Mechanics»: Aus 18 Pfund werden 138 Pfund, das 7.67-Fache.",
+            "why": "Prüft die Kraft auf die Last gegen eine im Netz veröffentlichte Lösung. 138 Pfund sind 613.9 N. Erlaubt sind 10⁻⁹."
+          },
+          "joint": {
+            "title": "Was das Gelenk hält: 120 Pfund",
+            "setting": "Derselbe Nussknacker: 5.75 und 0.75 Zoll, 18 Pfund.",
+            "reads": "Dieselbe Lösung, Teil b: Das Verbindungsstück am Ende wird mit 120 Pfund gezogen.",
+            "why": "Prüft die Kraft im Gelenk gegen eine im Netz veröffentlichte Lösung. 120 Pfund sind 533.8 N. Erlaubt sind 10⁻⁹."
+          },
+          "scissors": {
+            "title": "Die Schere der Seite: 140 N",
+            "setting": "Hand 8 cm auf der einen Seite des Gelenks, Last 4 cm auf der anderen, 70 N.",
+            "reads": "OpenStax, College Physics 2e, 9.5: Kraft am Ausgang durch Kraft am Eingang ist Hebelarm durch Hebelarm, und das gilt für Hebel allgemein.",
+            "why": "Prüft einen Hebel erster Art gegen das Hebelgesetz des Lehrbuchs. Erlaubt sind 10⁻⁹."
+          },
+          "half": {
+            "title": "Halber Gewinn, doppelte Kraft: 10 N",
+            "setting": "Hand 5 cm vom Gelenk, Last 10 cm, Kraft der Hand 20 N.",
+            "reads": "Arbeitsblatt der Hofstra University: Ein Kraftgewinn von 0.5 heisst, dass man die doppelte Kraft braucht.",
+            "why": "Prüft einen Hebel dritter Art: Für 10 N an der Last muss die Hand 20 N geben. Erlaubt sind 10⁻⁹."
+          },
+          "way": {
+            "title": "Doppelter Weg: 16 mm",
+            "setting": "Derselbe Hebel, 5 und 10 cm; die Hand geht 8 mm.",
+            "reads": "Dasselbe Arbeitsblatt: Der Kraftgewinn ist auch der Weg der Hand durch den Weg der Last.",
+            "why": "Prüft den Weg: Bei einem Kraftgewinn von 0.5 geht die Last doppelt so weit wie die Hand. Erlaubt sind 10⁻⁹."
+          },
+          "walnut": {
+            "title": "Die Walnuss in der Pinzette: 684.9 N",
+            "setting": "Die Pinzette der Seite: Finger 4 cm vom Gelenk, Spitzen 10 cm.",
+            "reads": "Kermani und andere (2023): Die Schale einer harten Walnuss brach frei belastet bei 273.96 N. OpenStax: das Hebelgesetz.",
+            "why": "Prüft die Antwort auf die Frage der Seite: wie stark die Hand an einer Pinzette für eine Nuss drücken müsste. Erlaubt sind 10⁻⁹.",
+            "step": "Das Hebelgesetz, nach der Kraft der Hand aufgelöst: Kraft der Nuss mal 10 cm durch 4 cm, 273.96 N mal 2.5."
+          }
+        }
+      },
+      "symbols": {
+        "levers_F": "Kraft der Hand auf einen Arm",
+        "levers_N": "Kraft auf die Last",
+        "levers_a": "Abstand der Hand vom Gelenk",
+        "levers_b": "Abstand der Last vom Gelenk",
+        "levers_J": "Kraft im Gelenk",
+        "levers_sa": "Weg der Hand",
+        "levers_sb": "Weg der Last",
+        "levers_FW": "Kraft der Hand, die eine harte Walnuss bricht",
+        "levers_W": "Kraft, bei der eine harte Walnuss brach"
+      }
+    }
+  }
+}

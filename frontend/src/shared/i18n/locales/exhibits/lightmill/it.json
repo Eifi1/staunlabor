@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "lightmill": {
+      "at": {
+        "bulb": "Un bulbo di vetro da cui è stata tolta quasi tutta l’aria. Dentro, su una punta, sta una rotellina con quattro palette, ciascuna nera da un lato e a specchio dall’altro. Quando entra la luce gira, e le facce nere si ritirano.",
+        "page": "Accanto al bulbo il disegno mostra una sola paletta vista di taglio, con le due forze che la spingono. Sotto si vede di fronte la sua faccia nera. Faccia entrare aria nel bulbo o la tolga, e osservi quando la ruota gira."
+      },
+      "view_scene": "Un bulbo di vetro con una ruota a quattro palette; accanto, una paletta vista di taglio, che il gas spinge dal lato nero e la luce dal lato dello specchio",
+      "view_chart": "Grafico: la spinta del gas cresce con la pressione, è massima a pochi pascal e poi cala di nuovo; la spinta della luce è uguale a ogni pressione",
+      "view_rim": "Tre palette nere: a 100 Pa il gas spinge solo su un bordo sottile, a 3 Pa su uno largo, a 0,1 Pa su tutta la faccia",
+      "scene": {
+        "gas": "Gas: {{n}} nN",
+        "light": "Luce: {{n}} nN",
+        "rim": "Spinge qui:",
+        "rpm": "giri/min"
+      },
+      "chart": {
+        "gas": "spinta del gas su una paletta, in nN",
+        "light": "spinta della luce, al contrario",
+        "needed": "quanto trattiene il perno",
+        "axis": "pressione nel bulbo in Pa"
+      },
+      "rim": {
+        "caption": "A colori: dove spinge all’incirca il gas, e con che forza, in pieno sole. A 100 Pa il bordo è largo solo 0,09 mm; qui è disegnato più spesso."
+      },
+      "play": {
+        "title": "Svuoti il bulbo",
+        "hint": "Cambi la pressione e guardi con quanta aria la ruota gira. Poi metta l’attrito a 0 e pompi il più possibile.",
+        "pressure": "Pressione nel bulbo",
+        "pressure_hint": "L’aria fuori ha circa 100 000 Pa.",
+        "light": "Luce",
+        "light_hint": "1000 W/m² è il pieno sole. Qui arriva uguale da tutti i lati.",
+        "gap": "Nero più caldo dello specchio, in pieno sole",
+        "gap_hint": "Sono stati misurati da 0,1 a 0,5 K. Meglio isola la paletta, più grande è.",
+        "vane": "Diametro di una paletta",
+        "vane_hint": "I 15 mm li abbiamo scelti noi. Di solito sono lamine di circa 1 cm²; tonde, sarebbero di 11 mm.",
+        "friction": "Attrito nel perno",
+        "friction_hint": "1 nN·m è un valore supposto. A 0 la ruota gira senza alcun attrito.",
+        "to_end": "Velocità finale",
+        "caption": "La freccia del gas punta alla faccia nera, quella della luce allo specchio. Una forza dieci volte maggiore allunga la freccia solo di un pezzo. I punti rappresentano il gas, non sono contati. La ruota non è mai disegnata a più di 45 giri al minuto, ma il numero è giusto.",
+        "chart_caption": "Il punto è il suo mulino. Le facce nere fuggono dove il gas spinge più della luce e del perno insieme. Dove la luce spinge più del gas e del perno insieme, la ruota gira al contrario. Ogni riga vale dieci volte la precedente.",
+        "tiles": {
+          "gas": "Spinta del gas",
+          "light": "Spinta della luce",
+          "end": "Velocità alla fine",
+          "settle": "Tempo per arrivare a due terzi",
+          "path": "Tragitto tra due urti",
+          "best": "Pressione a cui il gas spinge di più"
+        },
+        "status": {
+          "flees": "Il gas spinge {{times}} volte quanto la luce. Le facce nere fuggono, alla fine a {{rpm}} giri al minuto.",
+          "light_wins": "Qui la luce spinge più del gas rimasto. Le facce nere vanno avanti, alla fine a {{rpm}} giri al minuto.",
+          "dark": "Al buio nessuna faccia si scalda più dell’altra, e la ruota resta ferma.",
+          "too_thin": "La ruota resta ferma: c’è troppo poco gas per vincere l’attrito.",
+          "too_dense": "La ruota resta ferma: in un gas così denso è spinto solo il bordo estremo delle palette, e non basta contro l’attrito.",
+          "too_weak": "La ruota resta ferma, e nessun’altra pressione aiuta. Servono più luce, palette più calde o più grandi, oppure meno attrito."
+        }
+      },
+      "model": {
+        "intro": "La luce spinge davvero. Ma spinge lo specchio più della faccia nera, perché sullo specchio rimbalza e nel nero resta. Se fosse la luce a muovere il mulino, le facce nere dovrebbero andare avanti:",
+        "light": "Sullo specchio la luce preme il doppio; resta una volta I/c. In pieno sole sono 3,3 μPa, e 0,59 nN su una paletta di 15 mm. Di più non può essere: qui il nero assorbe tutto e lo specchio rimanda tutto.",
+        "link_lightsail": "Dove la luce serve davvero da motore:",
+        "warm": "Che cosa spinge, allora? Il nero assorbe luce e diventa un po’ più caldo dello specchio. Le molecole che lo toccano ripartono più veloci e gli danno un rinculo più forte. Ma da solo non basta: davanti alla faccia calda il gas è meno denso e la colpiscono meno molecole. In un gas denso le due cose si compensano al centro della paletta.",
+        "rim": "Sul bordo il conto non torna. Lì si incontrano molecole dei due lati, e il gas striscia attorno al taglio dal lato freddo a quello caldo. Su una striscia larga all’incirca quanto il tragitto di una molecola tra due urti avanza una pressione sulla faccia nera.",
+        "gas": "Così forte il gas spinge una paletta, dal lato caldo a quello freddo. Il numero f cresce quanto più l’aria è rada, da quasi nulla fino a 1,57. A 3 Pa e 0,5 K sono 62 nN, circa cento volte la spinta della luce.",
+        "between": "Per questo c’è una pressione migliore. In un gas denso è spinto solo il bordo; in uno rado tutta la faccia, ma di molecole non ne restano quasi più. Nel modello la spinta è massima a circa 3 Pa, circa 34 000 volte meno che fuori. La ruota è più veloce già a 1,5 Pa, perché l’aria più rada frena anche meno. Sotto 0,2 Pa e sopra circa 200 Pa sta ferma; questi limiti dipendono dall’attrito che abbiamo supposto.",
+        "history": "William Crookes costruì il mulino nel 1873 e credette che lo muovesse la luce. Nel 1876 Arthur Schuster osservò sul bulbo una forza in senso opposto. Il motore doveva quindi stare dentro il bulbo. Nel 1901 Pëtr Lebedev mostrò che in un vuoto molto buono le palette restano ferme. Nello stesso anno, con strumenti più fini, fu misurata anche la pressione della luce."
+      },
+      "computed": {
+        "source": "Ricercatori dell’Università di Kyoto hanno calcolato nel 2025 e nel 2026 con che forza un gas spinge e frena un disco sottile e rotondo, dall’aria densa fin quasi al vuoto. Il modello prende le loro tabelle per ciascuna delle quattro palette. Tutto dipende da un numero, che dice quanto è rada l’aria per la paletta:",
+        "thin": "κ è grande quando le molecole volano lontano prima di urtarsi. A 3 Pa sono 2,2 mm.",
+        "end": "La ruota accelera finché l’aria frena tanto quanto spinge il gas, tolti la luce e il perno. Il numero h è la resistenza dell’aria, dalle stesse tabelle. Scritta così vale quando le facce nere fuggono. A 3 Pa dà 14 giri al minuto.",
+        "settles": "La velocità si avvicina alla fine sempre più lentamente. Dopo il tempo τ manca ancora un buon terzo; a 3 Pa succede dopo 31 s.",
+        "assumed": "Tre cose sono supposte: la differenza di temperatura cresce in proporzione alla luce; il perno frena allo stesso modo a ogni velocità; e una paletta pesa quanto un foglio di mica di 0,1 mm.",
+        "real": "Una misura del 1876 concorda solo in parte: a 200 giri al minuto agivano sulle quattro palette circa 2 μN. Con 0,5 K il modello non supera 21 giri a nessuna pressione, nemmeno senza attrito. Con 5 K sono circa 200 a 1 Pa, con 1,8 μN. Forza e velocità vanno quindi d’accordo tra loro, ma solo se quelle palette si scaldarono molto più di quelle misurate in seguito.",
+        "left_out": "Non sono calcolati lo spessore delle palette, la parete di vetro vicina, l’aria che una paletta manda alla successiva, le palette quadrate e la luce da un lato solo. Il calcolo di Kyoto ha un solo numero per la viscosità dell’aria e per come conduce il calore. Abbiamo preso la viscosità; con la conduzione del calore tutte le pressioni sarebbero circa 1,4 volte più alte. E se si raffredda in fretta un mulino, per un po’ gira all’indietro, perché allora le facce nere sono le più fredde. La pagina non lo mostra."
+      },
+      "sweet": {
+        "trick": "Il trucco è il bulbo quasi vuoto. Troppa aria, ed è spinto solo un bordo sottilissimo. Troppo poca, e non resta quasi nessuno a spingere. In mezzo basta mezzo grado di differenza per far girare la ruota:",
+        "light_wins": "E la luce? Metta l’attrito a 0 e scenda a 0,001 Pa. Sotto 0,008 Pa nel modello la luce spinge più del gas, e la ruota gira al contrario. Ma parte appena: a 0,001 Pa impiega otto ore per arrivare a due terzi della velocità finale. Con l’attrito supposto resterebbe ferma, perché trattiene 21 volte quanto spinge la luce.",
+        "link_gasspeeds": "Quanto sono veloci le molecole che spingono:"
+      },
+      "symbols": {
+        "FL": "spinta della luce su una paletta, verso la faccia nera",
+        "I": "luce su ogni faccia, al massimo 1000",
+        "c": "velocità della luce, 299 792 458",
+        "A": "superficie di una paletta",
+        "FG": "spinta del gas su una paletta, via dalla faccia nera",
+        "p": "pressione nel bulbo",
+        "L": "raggio di una paletta, 0,0075",
+        "dT": "quanto è più calda la faccia nera",
+        "T": "temperatura del gas, 293,15",
+        "f": "numero della tabella, secondo κ",
+        "kappa": "quanto è rada l’aria per la paletta",
+        "mu": "viscosità dell’aria, 0,0000182",
+        "v": "misura della velocità delle molecole, 410",
+        "Rs": "costante dell’aria, 287",
+        "ne": "velocità alla fine",
+        "a": "braccio dall’asse al centro di una paletta, 0,02",
+        "FB": "quanto trattiene il perno per paletta",
+        "h": "resistenza dell’aria, dalle tabelle",
+        "M": "momento dell’attrito nel perno",
+        "n": "velocità della ruota",
+        "t": "tempo",
+        "n0": "velocità all’inizio",
+        "tau": "tempo dopo cui manca un buon terzo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lightmill": {
+          "light": {
+            "title": "Spinta della luce su una paletta: 0,59 nN",
+            "setting": "Pieno sole da tutti i lati, palette di 15 mm.",
+            "reads": "La spinta della luce.",
+            "why": "Verifica quanto può spingere al massimo la luce, e in che verso.",
+            "step": "Sullo specchio la luce preme con 2 I/c, sul nero con I/c. Resta I/c: 1000 W/m² diviso per la velocità della luce, per 1,77 cm²."
+          },
+          "push": {
+            "title": "Spinta del gas a κ = 1: 45,4 nN",
+            "setting": "0,996 Pa, pieno sole, 0,5 K.",
+            "reads": "La spinta del gas.",
+            "why": "Verifica la forza su una riga della tabella di Kyoto, dove f = 0,95034."
+          },
+          "thin": {
+            "title": "Quasi senza aria: 0,075 nN",
+            "setting": "0,001 Pa, pieno sole, 0,5 K.",
+            "reads": "La spinta del gas.",
+            "why": "Verifica il caso limite in cui le molecole non si urtano tra loro. Lì f è esattamente π/2, ed è spinta tutta la faccia. A 0,001 Pa manca ancora mezzo millesimo."
+          },
+          "speed": {
+            "title": "Velocità finale senza attrito: 18,8 giri/min",
+            "setting": "1,99 Pa, pieno sole, 0,5 K, attrito 0.",
+            "reads": "La velocità alla fine.",
+            "why": "Verifica la resistenza dell’aria con un secondo articolo: il modello la prende dalla tabella delle velocità del 2026, il valore atteso dalla tabella delle forze del 2025.",
+            "step": "A κ = 0,5 il gas spinge con 58,6 nN e la luce con 0,59 nN in senso opposto. La resistenza h = 5,3814 lo equilibra a 3,9 cm/s, e su un braccio di 2 cm sono 18,8 giri al minuto."
+          },
+          "dense": {
+            "title": "Avvio in un gas denso: 23,4 s",
+            "setting": "300 Pa, palette di 15 mm.",
+            "reads": "Il tempo per arrivare a due terzi della velocità finale.",
+            "why": "Verifica il caso limite dell’aria densa, che frena un disco con 16 μ L U, secondo Stokes. Il modello prolunga la tabella, che al suo estremo sta ancora l’1,2 % sotto."
+          },
+          "best": {
+            "title": "Dove il gas spinge di più: ℓ/2L ≈ 0,1",
+            "setting": "3,26 Pa, palette di 15 mm.",
+            "reads": "Il tragitto tra due urti, diviso per il diametro della paletta.",
+            "why": "Verifica il modello su piastre misurate in argon ed elio. Dà 0,14. La cima è piatta: a 0,1 il gas spinge ancora al 98 %. Per questo è ammesso uno scarto del 40 %."
+          }
+        }
+      },
+      "symbols": {
+        "lightmill_FG": "spinta del gas su una paletta, via dalla faccia nera",
+        "lightmill_FL": "spinta della luce su una paletta, verso la faccia nera",
+        "lightmill_p": "pressione nel bulbo",
+        "lightmill_L": "raggio di una paletta, 0,0075",
+        "lightmill_dT": "quanto è più calda la faccia nera",
+        "lightmill_T": "temperatura del gas, 293,15",
+        "lightmill_a": "braccio dall’asse al centro di una paletta, 0,02",
+        "lightmill_mu": "viscosità dell’aria, 0,0000182",
+        "lightmill_I": "luce su ogni faccia, al massimo 1000",
+        "lightmill_c": "velocità della luce, 299 792 458",
+        "lightmill_f": "numero della tabella, secondo κ",
+        "lightmill_n": "velocità della ruota",
+        "lightmill_h": "resistenza dell’aria, dalle tabelle",
+        "lightmill_v": "misura della velocità delle molecole, 410",
+        "lightmill_tau": "tempo dopo cui manca un buon terzo",
+        "lightmill_sigma": "massa di una paletta per superficie, 0,28",
+        "lightmill_l": "tragitto di una molecola tra due urti"
+      }
+    }
+  }
+}

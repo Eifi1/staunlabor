@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "blackout": {
+      "view_grid": "Mappa di una rete elettrica: centrali e luoghi che riforniscono, uniti da linee con il loro carico",
+      "view_chart": "Parte dei consumi ancora servita dopo la caduta di una linea, in funzione della riserva installata",
+      "percent": "{{value}}%",
+      "at": {
+        "grid": "La mappa di un paese inventato: a nord ci sono tre centrali, sei regioni hanno bisogno di corrente, 14 linee le uniscono. Ogni linea ha un limite. Se viene superato, la linea si stacca.",
+        "try": "Tocchi una linea: cade. La corrente prende subito le vie che restano. Guardi quali linee diventano rosse, perché al giro successivo non ci saranno più."
+      },
+      "key": {
+        "station": "centrale",
+        "town": "servita",
+        "dark": "al buio",
+        "over": "sovraccarica",
+        "off": "staccata",
+        "caption_load": "I numeri dicono quale percentuale del suo limite porta una linea. Più spessa è la linea, maggiore è la potenza; la freccia mostra dove va.",
+        "caption_power": "I numeri sono megawatt. Più spessa è la linea, maggiore è la potenza; la freccia mostra dove va."
+      },
+      "chart": {
+        "axis": "riserva installata in tutta la rete",
+        "even": "la stessa riserva ovunque",
+        "rule": "riserva secondo la regola N−1",
+        "caption": "Parte dei consumi ancora servita dopo la caduta di una linea, nel paese inventato a pieno consumo. Media su tutte le 14 linee, tutte ugualmente probabili."
+      },
+      "play": {
+        "title": "Far cadere una linea",
+        "hint": "Tocchi una linea o ne sorteggi una. Poi cambi i consumi e la riserva: quando la caduta resta senza conseguenze?",
+        "cut": "Linea che cade",
+        "cut_none": "nessuna",
+        "cut_line": "Far cadere la linea {{line}}",
+        "use": "Consumi",
+        "use_hint": "Parte del consumo pieno per cui la rete è costruita.",
+        "rule": "Come è distribuita la riserva",
+        "rules": {
+          "even": "Uguale ovunque",
+          "rule": "Regola N−1"
+        },
+        "reserve": "Riserva",
+        "reserve_hint": {
+          "even": "Ogni linea può portare tanto in più rispetto al proprio carico a pieno consumo.",
+          "rule": "Aggiunta a ciò che ogni linea deve assumere quando cade la peggiore delle altre."
+        },
+        "acts": "Interviene il centro di controllo",
+        "acts_hint": "Toglie dalla rete ovunque la stessa parte dei consumi, quanto basta e prima che si stacchi un’altra linea.",
+        "which": "Rete",
+        "grids": {
+          "country": "Paese inventato",
+          "ring": "Anello con linee doppie"
+        },
+        "shown": "Numeri",
+        "shows": {
+          "load": "Carico",
+          "power": "Megawatt"
+        },
+        "draw": "Sorteggiare una linea",
+        "supplied_tile": "Servito, dei consumi",
+        "shed_tile": "Consumi da togliere subito perché non segua altro",
+        "pulling_tile": "Linee su {{all}} che ne trascinano altre",
+        "built_tile": "Riserva in tutta la rete",
+        "status": {
+          "whole": "Tutte le linee sono in servizio. La più carica porta il {{full}}% del suo limite.",
+          "about": "La linea {{line}} sta per cadere.",
+          "round": "Linee staccate: {{off}}. Sovraccariche: {{over}}. Servito: {{share}}% dei consumi.",
+          "shed": "La linea {{line}} è caduta. Il centro di controllo toglie subito il {{shed}}% dei consumi e nessun’altra linea si stacca.",
+          "held": "La linea {{line}} è caduta. Nessun’altra supera il suo limite e tutti restano serviti.",
+          "partly": "La linea {{line}} è caduta. Staccate in seguito: {{more}}, giri: {{rounds}}. Resta servito il {{share}}% dei consumi.",
+          "dark": "La linea {{line}} è caduta. Staccate in seguito: {{more}}, giri: {{rounds}}. Tutto il paese è al buio."
+        }
+      },
+      "model": {
+        "intro": "Senza apparecchi speciali la corrente non si può mandare su una linea scelta. Si distribuisce su tutte le vie insieme, di più sulle corte che sulle lunghe. Quanto porta ogni linea segue da un numero per ogni luogo, l’angolo di fase: dice di quanto la tensione alternata lì è in anticipo.",
+        "flow": "Una linea porta tanto di più quanto più differiscono gli angoli di fase ai suoi estremi e quanto più è corta. È il consueto calcolo semplificato per le grandi reti; la reattanza di una linea vi è presa proporzionale alla lunghezza.",
+        "balance": "In ogni luogo il conto torna: ciò che vi è immesso se ne va lungo le linee. Dove si consuma, P è negativa.",
+        "rounds": "Se una linea cade, valgono le stesse equazioni senza di essa e tutte le linee portano altro. Chi supera il limite si stacca, poi si ricalcola, giro dopo giro. Se la rete si spezza, ogni parte riceve solo quanto forniscono le sue centrali; una parte senza centrale è al buio.",
+        "even": "La stessa riserva ovunque: ogni linea può portare più che in un giorno normale a pieno consumo, nella stessa proporzione.",
+        "rule": "Regola N−1: si toglie a turno ciascuna delle altre linee. Ogni linea deve poter portare il massimo che così le arriva. Volendo, si aggiunge un supplemento.",
+        "shed": "Se consumi e produzione calano ovunque nella stessa proporzione, cala così anche il carico di ogni linea. La linea più sovraccarica dice quindi quanto va tolto. Se nessuna lo è, non è nulla.",
+        "left_out": "Fuori dal modello: la tensione e il suo collasso, la frequenza di rete, i minuti in cui una linea calda si abbassa, le protezioni che scattano per errore e le centrali che si fermano da sole. Nei veri blackout hanno la loro parte. Nessun limite è scelto sotto i 100 MW.",
+        "mains_link": "Che cosa succede quando non cade una linea ma una centrale:"
+      },
+      "symbols": {
+        "f": "potenza sulla linea dal luogo i al luogo j",
+        "theta": "angolo di fase nel luogo i, in una misura in cui l’equazione non richiede altri fattori",
+        "x": "lunghezza della linea, al posto della sua reattanza",
+        "P": "potenza immessa nel luogo i; negativa dove si consuma",
+        "u": "limite della linea",
+        "r": "riserva, come quota",
+        "f_full": "potenza sulla linea a pieno consumo, con tutte le linee in servizio",
+        "fk": "potenza sulla linea a pieno consumo quando manca la linea k",
+        "s": "parte dei consumi da togliere subito",
+        "f_after": "potenza sulla linea subito dopo la caduta"
+      },
+      "computed": {
+        "solve": "C’è un’equazione per ogni luogo, quindi nove con nove angoli nel paese. Si risolvono per eliminazione, di nuovo dopo ogni giro e per ogni parte della rete ancora unita. Poiché contano solo le differenze, in ogni parte un angolo è posto a zero.",
+        "grid": "Il paese è inventato: 5100 MW da tre centrali, altrettanti consumi in sei regioni, linee da 98 a 132 km. L’anello viene dallo studio: due centrali, quattro luoghi, ogni linea verso una centrale doppia.",
+        "sources": "Equazioni, giri e i due tipi di riserva si trovano in Bernstein, Bienstock, Hay, Uzunoglu e Zussman (2012). Li applicarono a una rete di 14 968 nodi, composta da reti dell’ovest e del centro degli Stati Uniti. Che il centro di controllo tolga ovunque la stessa parte è una scelta di questa pagina."
+      },
+      "sweet": {
+        "answer": "La corrente non cerca la linea che ha ancora posto. Prende tutte le vie insieme, senza badare ai loro limiti. Se una viene meno, le altre ricevono in più la sua parte, che riescano a portarla o no. Ogni linea che per questo si stacca passa il carico allo stesso modo: da una caduta nasce una catena.",
+        "neighbour": "Una linea ha quindi bisogno di riserva per le vicine, non per sé. La centrale C ha solo due linee. B–C porta di solito 610 MW. Se cade C–F, B–C deve portare via tutti i 2200 MW della centrale, 3,6 volte tanto. Lì un 20% in più non aiuta.",
+        "spread": "La stessa quantità di linea, due esiti: costruita secondo la regola N−1, questa rete ha in media il 98% di riserva e nessuna caduta singola trascina un’altra linea. Con lo stesso 98% distribuito in modo uguale, cinque delle 14 linee ne trascinano altre e in media resta servito l’83%. Distribuita in modo uguale ci vorrebbe il 261%. La regola protegge da una caduta, non da due insieme.",
+        "italy": "Il 28 settembre 2003 la linea del Lucomagno, in Svizzera, era carica a circa l’86% quando la corrente saltò su un albero e la linea si staccò. Quella del San Bernardino passò allora a circa il 110%, ammesso per una quindicina di minuti. Dopo 24 minuti cadde anch’essa, contro un albero. Circa 12 secondi più tardi l’Italia era separata dalla rete europea, e due minuti e mezzo dopo la sua rete crollò.",
+        "late": "Secondo il rapporto d’inchiesta la rete prima rispettava la regola N−1, perché erano pronte contromisure. Poi furono chiesti solo 300 MW di importazione in meno, e non bastò. Nel modello l’interruttore «Interviene il centro di controllo» mostra quanto vale agire in tempo: con il 20% di riserva e a pieno consumo, dopo la caduta di E–H basta togliere lo 0,1% dei consumi. Senza intervento resta servito il 7,8%."
+      }
+    },
+    "checks": {
+      "cases": {
+        "blackout": {
+          "twin": {
+            "title": "La gemella assume quasi tutto",
+            "setting": "L’anello, 80% di riserva ovunque. Cade una delle due linee A–C. Imposti i numeri su megawatt.",
+            "reads": "Per un anello di M centrali lo studio indica che cosa porta la linea gemella dopo la caduta. Qui M = 2 e un’unità vale 1000 MW.",
+            "why": "Verifica la nuova distribuzione: 889 MW su A–C′ invece di 500 MW. Il resto arriva lungo l’anello."
+          },
+          "tie": {
+            "title": "Quanto forte dev’essere il collegamento",
+            "setting": "L’anello secondo la regola N−1, senza supplemento. Cade una delle due linee A–C.",
+            "reads": "Perché l’anello regga ogni caduta singola, la linea di collegamento ha bisogno, secondo lo studio, di un nono dell’unità.",
+            "why": "Verifica la regola su una linea che di solito non porta nulla: D–E ha bisogno di 111 MW e dopo questa caduta è carica al 100%."
+          },
+          "factor": {
+            "title": "Un giorno normale con il 20% di riserva",
+            "setting": "Il paese a pieno consumo, 20% di riserva ovunque, nessuna linea cade.",
+            "reads": "Il limite è il carico per un fattore di sicurezza, qui 1,2.",
+            "why": "Verifica i limiti: ogni linea porta l’83% di quanto può."
+          },
+          "rule": {
+            "title": "La regola tiene",
+            "setting": "Il paese secondo la regola N−1, senza supplemento, a pieno consumo. Il pulsante fa cadere C–F; si verificano tutte le 14 linee, una dopo l’altra.",
+            "reads": "Ogni linea è costruita per il carico più grande che le porta la caduta di un’altra. Un singolo evento non deve mettere in pericolo l’esercizio sicuro.",
+            "why": "Verifica insieme limiti e giri: in media su tutte le cadute resta servito l’intero consumo."
+          },
+          "shed": {
+            "title": "Quanto deve togliere il centro di controllo",
+            "setting": "L’anello, 20% di riserva ovunque. Cade una delle due linee A–C e interviene il centro di controllo.",
+            "reads": "Dopo la caduta la gemella porta 8/9 dell’unità. Il suo limite è 1,2 volte il suo carico normale.",
+            "why": "Verifica l’intervento: 32,5% di consumi in meno e nessun’altra linea si stacca.",
+            "step": "La gemella porta di solito 500 MW e può portarne 600. Dopo la caduta sarebbero 888,9 MW. Tutto cala nella stessa proporzione, quindi restano 600/888,9 dei consumi."
+          },
+          "island": {
+            "title": "Una centrale resta isolata",
+            "setting": "Il paese a pieno consumo, 200% di riserva ovunque. Cade C–F.",
+            "reads": "In ogni parte della rete consumi e produzione sono portati al minore dei due, con lo stesso fattore in ogni luogo.",
+            "why": "Verifica la rete spezzata: si stacca anche B–C, la centrale C non è più attaccata a nessuna linea e resta il 56,9% dei consumi.",
+            "step": "B–C potrebbe portare 3 · 610 = 1830 MW, ma dovrebbe assumere tutti i 2200 MW di C. Senza C, A e B forniscono insieme 2900 dei 5100 MW."
+          }
+        }
+      },
+      "symbols": {
+        "blackout_f": "potenza sulla linea gemella dopo la caduta",
+        "blackout_M": "numero di centrali nell’anello",
+        "blackout_u": "limite della linea",
+        "blackout_E": "unità dello studio, qui 1000 MW",
+        "blackout_a": "carico, come parte del limite",
+        "blackout_K": "fattore di sicurezza, 1 più la riserva",
+        "blackout_Y": "parte dei consumi ancora servita",
+        "blackout_s": "parte dei consumi da togliere subito",
+        "blackout_P": "potenza delle centrali A, B e C"
+      }
+    }
+  }
+}

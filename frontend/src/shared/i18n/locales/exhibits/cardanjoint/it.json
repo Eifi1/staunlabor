@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "cardanjoint": {
+      "at": {
+        "shafts": "Tre alberi uno dietro l’altro, uniti da due giunti cardanici. Ogni giunto è fatto di due forcelle con una crociera in mezzo. Così un albero può incontrare il successivo ad angolo e farlo girare lo stesso. Negli autocarri, per esempio, questi alberi cardanici portano la rotazione dal cambio all’asse motore.",
+        "watch": "Il primo albero, l’ingresso, gira in modo del tutto uniforme. Guardi quello di mezzo: due volte per giro va in anticipo e due volte resta indietro. E l’ultimo, l’uscita?"
+      },
+      "shafts": {
+        "drive": "Ingresso",
+        "middle": "Mezzo",
+        "last": "Uscita"
+      },
+      "view_shafts": "Tre alberi con due giunti cardanici e, sotto, per ogni albero una lancetta con la sua velocità in questo istante",
+      "view_speed": "La velocità dei tre alberi in un giro dell’ingresso",
+      "view_lead": "Di quanto ciascuno dei due giunti anticipa o ritarda il suo albero, in un giro",
+      "chart": {
+        "axes": "Angolo di rotazione dell’ingresso",
+        "caption": "Quanto velocemente gira ogni albero rispetto all’ingresso, in un giro di questo; 1,0× vuol dire alla stessa velocità. La linea verticale è questo istante."
+      },
+      "trick": {
+        "first": "1° giunto",
+        "second": "2° giunto",
+        "both": "insieme",
+        "caption": "Di quanto ogni giunto anticipa (sopra) o ritarda (sotto) il suo albero quando entrambi sono piegati di 40°. Insieme fa zero."
+      },
+      "play": {
+        "title": "Girare in modo uniforme",
+        "hint": "Confronti ogni lancetta con quella tratteggiata, che gira in modo uniforme. Poi raddrizzi un giunto, o ruoti tra loro le forcelle dell’albero di mezzo.",
+        "caption": "Sopra, i tre alberi visti di sbieco, una lancetta su ciascuno, le crociere nei giunti. Sotto, le stesse lancette viste lungo l’albero; tratteggiato, dove starebbero con una rotazione uniforme. Un giro dura qui {{seconds}} s, molto più che alla velocità impostata.",
+        "starts": {
+          "pair": "Tutti e due uguali",
+          "single": "Uno solo piegato",
+          "crossed": "Forcelle ruotate",
+          "unequal": "Angoli diversi"
+        },
+        "first_deg": "Angolo al primo giunto",
+        "first_deg_hint": "A 0° l’ingresso e l’albero di mezzo sono in linea retta",
+        "second_deg": "Angolo al secondo giunto",
+        "second_deg_hint": "Piega all’indietro: se sono uguali, l’uscita è parallela all’ingresso",
+        "twist_deg": "Forcelle di mezzo ruotate di",
+        "twist_deg_hint": "A 0° le due forcelle dell’albero di mezzo sono allineate",
+        "rpm": "Velocità dell’ingresso",
+        "rpm_hint": "Giri al minuto, in breve 1/min. Il disegno gira sempre con la stessa lentezza",
+        "middle_low": "Mezzo, al minimo",
+        "middle_high": "Mezzo, al massimo",
+        "last_low": "Uscita, al minimo",
+        "last_high": "Uscita, al massimo",
+        "middle_lead_deg": "Mezzo, anticipo e ritardo",
+        "last_lead_deg": "Uscita, anticipo e ritardo",
+        "like_deg": "Come un solo giunto di",
+        "middle_rad_s2": "Mezzo, accelerazione massima",
+        "status": {
+          "middle_even": "L’albero di mezzo gira in modo uniforme a {{rpm}} 1/min.",
+          "middle_nearly": "L’albero di mezzo gira in modo quasi uniforme a {{rpm}} 1/min.",
+          "middle_varies": "L’albero di mezzo oscilla due volte per giro tra {{low}} e {{high}} 1/min.",
+          "last_even": "L’uscita gira in modo uniforme a {{rpm}} 1/min.",
+          "last_nearly": "L’uscita gira in modo quasi uniforme a {{rpm}} 1/min.",
+          "last_varies": "L’uscita oscilla tra {{low}} e {{high}} 1/min, come dietro un solo giunto piegato di {{like}}°."
+        }
+      },
+      "sweet": {
+        "answer": "Perché il secondo giunto toglie gli strappi del primo. Dietro un giunto cardanico piegato l’albero non gira in modo uniforme: a 40° va in anticipo fino a 7,6° e poi resta indietro di altrettanto. Il secondo giunto fa lo stesso errore, ma sfasato di un quarto di giro. Dove il primo anticipa l’albero, il secondo lo ritarda esattamente di altrettanto.",
+        "set": "Funziona solo se sono vere due cose: angoli uguali, e le due forcelle dell’albero di mezzo allineate. Se sono ruotate di 90°, gli errori si sommano: con due volte 40° l’uscita oscilla tra 587 e 1704 1/min invece di 1000 costanti. Anche gli angoli diversi si pagano. 40° e 30° non agiscono come un resto di 10°, ma come un solo giunto di 27,8°.",
+        "parallel": "Gli angoli sono uguali da soli se l’ingresso e l’uscita sono paralleli. Per questo l’asse di un veicolo può salire e scendere sulle molle: i due angoli cambiano allo stesso modo finché gli alberi restano paralleli.",
+        "still": "L’albero di mezzo continua ad andare a strappi, anche se all’uscita non si nota. A 40° e 1000 1/min viene accelerato fino a 6319 rad/s², e a velocità tripla nove volte tanto. Questo carica i cuscinetti. Nelle ruote anteriori che sterzano e trainano non aiuta nemmeno il secondo giunto: sterzata, la ruota non è più parallela all’ingresso e gli angoli diventano diversi. Per questo lì si usano giunti che girano in modo uniforme da soli.",
+        "to_sundial": "Hooke riconobbe che l’albero dietro un giunto gira in modo irregolare come l’ombra che si sposta su una meridiana. Per una meridiana orizzontale a 47,5° nord il giunto dovrebbe essere piegato di 42,5°. Un’altra meridiana:",
+        "to_gears": "Anche gli ingranaggi vanno a strappi, se i denti hanno la forma sbagliata:",
+        "to_differential": "Dove finisce l’albero cardanico, la rotazione si divide tra due ruote:"
+      },
+      "model": {
+        "cross": "La crociera ha due bracci, sempre ad angolo retto. Uno sta nella forcella dell’albero che traina, l’altro in quella dell’albero trainato. Ogni braccio gira in un piano perpendicolare al suo albero. Se gli alberi formano un angolo, lo formano anche questi piani, e passi uguali nell’uno sono disuguali nell’altro.",
+        "angles": "Poiché i bracci restano ad angolo retto, i due angoli di rotazione sono legati così. Si contano dalla posizione in cui la forcella che traina sta nel piano dei due alberi.",
+        "speeds": "Ne segue quanto velocemente gira l’albero trainato rispetto a quello che traina. È più veloce quando la forcella che traina sta nel piano dei due alberi, più lento un quarto di giro dopo. Entrambe le cose accadono due volte per giro.",
+        "numbers": "A 40° e 1000 1/min l’albero di mezzo oscilla tra 766 e 1305 1/min, circa 33 volte al secondo. I 40° sono scelti così grandi perché si veda. A 10° va solo da 985 a 1015 1/min.",
+        "together": "Due giunti in fila trainano l’uscita come farebbe uno solo con l’angolo βₑ. Caso (a): le forcelle dell’albero di mezzo sono allineate; β₁ è qui l’angolo maggiore. Caso (b): sono ruotate di 90°. In (a), con angoli uguali, βₑ è zero e l’uscita gira in modo uniforme.",
+        "history": "Il giunto cardanico era noto da tempo, e si supponeva che l’albero dietro girasse esattamente come quello davanti. Robert Hooke lo misurò nel XVII secolo e trovò l’oscillazione, come ha descritto Allan Mills nel 2007. Nel 1683 Hooke propose due giunti con un albero in mezzo."
+      },
+      "computed": {
+        "chain": "Per ogni istante la pagina calcola l’angolo dietro il primo giunto e lo inserisce nel secondo. Se le forcelle dell’albero di mezzo sono allineate, il secondo giunto comincia sfasato di un quarto di giro. Niente è approssimato: ogni grandezza ha la sua formula.",
+        "spread": "Ecco quanto oscilla l’uscita: tra e⁻ˣ volte ed eˣ volte la velocità dell’ingresso. Con angoli uguali e forcelle allineate x è zero. Questa formula è ricavata qui; non se n’è trovata una fonte.",
+        "jolt": "Ecco quanto l’albero dietro il primo giunto viene accelerato (più) e frenato (meno). La velocità dell’ingresso conta al quadrato.",
+        "left_out": "Sono trascurati l’attrito, il gioco, la massa degli alberi e la loro torsione. Nel modello l’ingresso gira sempre in modo uniforme; in una macchina gli strappi agiscono anche su di esso. Il disegno mostra l’uscita piegata all’indietro. Se continuasse a piegare nello stesso piano, girerebbe allo stesso modo."
+      },
+      "symbols": {
+        "theta": "angolo della forcella che traina, dal piano dei due alberi",
+        "phi": "angolo di rotazione dell’albero trainato",
+        "beta": "angolo tra i due alberi",
+        "omega1": "velocità angolare dell’albero che traina",
+        "alpha": "accelerazione angolare dell’albero trainato",
+        "omega2": "velocità angolare dell’albero trainato",
+        "beta1": "angolo al primo giunto",
+        "beta2": "angolo al secondo giunto",
+        "betae": "angolo del giunto unico che agisce allo stesso modo",
+        "x": "misura dell’oscillazione dell’uscita",
+        "c1": "coseno del primo angolo",
+        "c2": "coseno del secondo angolo",
+        "delta": "rotazione tra le forcelle dell’albero di mezzo",
+        "A": "parte delle forcelle ruotate",
+        "B": "parte degli angoli diversi"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "cardanjoint_theta": "angolo della forcella che traina, dal piano dei due alberi",
+        "cardanjoint_phi": "angolo di rotazione dell’albero trainato",
+        "cardanjoint_beta": "angolo tra i due alberi",
+        "cardanjoint_omega1": "velocità angolare dell’albero che traina",
+        "cardanjoint_alpha": "accelerazione angolare dell’albero trainato",
+        "cardanjoint_n1": "velocità dell’ingresso",
+        "cardanjoint_nmax": "velocità massima dietro i giunti",
+        "cardanjoint_n3": "velocità dell’uscita",
+        "cardanjoint_q": "oscillazione totale, divisa per la velocità dell’ingresso"
+      },
+      "cases": {
+        "cardanjoint": {
+          "faster": {
+            "title": "Un giunto a 25°: 110,34 invece di 100",
+            "setting": "Solo il primo giunto piegato, 25°; 100 1/min.",
+            "reads": "La velocità massima è quella dell’ingresso divisa per il coseno dell’angolo.",
+            "why": "Verifica l’oscillazione dietro un giunto su un esempio svolto."
+          },
+          "permitted": {
+            "title": "Ammesso ± 6 %: al massimo 19,64°",
+            "setting": "Solo il primo giunto piegato, 19,64° (mostrato 20°); 500 1/min.",
+            "reads": "Gli appunti prendono ± 6 % come oscillazione totale del 12 % e trovano 19,64°.",
+            "why": "Verifica l’oscillazione totale, dalla velocità minima alla massima. L’angolo è arrotondato negli appunti, perciò è ammesso lo 0,2 %."
+          },
+          "flywheel": {
+            "title": "L’accelerazione massima: 3080 rad/s²",
+            "setting": "Entrambi i giunti a 20°, forcelle allineate; 1500 1/min. Si confronta l’albero di mezzo.",
+            "reads": "Gli appunti trovano la posizione di massima accelerazione e lì 3080,29 rad/s².",
+            "why": "Verifica gli strappi dell’albero di mezzo. Gli appunti usano 157 rad/s arrotondati, perciò è ammesso lo 0,2 %."
+          },
+          "double": {
+            "title": "Due giunti uguali: di nuovo 1500 1/min",
+            "setting": "Entrambi i giunti a 20°, forcelle allineate; 1500 1/min.",
+            "reads": "Con angoli uguali e forcelle montate bene l’ultimo albero gira veloce come il primo.",
+            "why": "Verifica la risposta alla domanda di questa pagina: anche la velocità massima dell’uscita è quella dell’ingresso."
+          },
+          "crossed": {
+            "title": "Forcelle ruotate: veloce il doppio",
+            "setting": "Entrambi i giunti a 45°, forcelle ruotate di 90°; 1000 1/min.",
+            "reads": "Dietro un solo giunto di 60° l’albero arriva al doppio della velocità dell’ingresso.",
+            "why": "Verifica che due giunti montati male si rafforzano, e il calcolo con un solo giunto al loro posto.",
+            "step": "Ruotati di 90°, i due giunti sono più veloci nello stesso istante: 1/cos 45° per 1/cos 45° fa 2. È 1/cos 60°, lo stesso che con un giunto di 60°."
+          },
+          "lead": {
+            "title": "Di quanto anticipa l’albero di mezzo: 7,6°",
+            "setting": "Entrambi i giunti a 40°, forcelle allineate; 1000 1/min.",
+            "reads": "Stachel: la tangente dell’angolo di rotazione dietro il giunto è quella dell’angolo davanti, divisa per il coseno dell’angolo del giunto.",
+            "why": "Verifica l’angolo che si vede sulle lancette, non solo la velocità.",
+            "step": "L’albero è più in anticipo quando gira proprio veloce come l’ingresso. Allora tan θ è la radice di cos β, e θ e φ fanno insieme 90°. L’anticipo è quindi 90° meno due volte θ."
+          }
+        }
+      }
+    }
+  }
+}

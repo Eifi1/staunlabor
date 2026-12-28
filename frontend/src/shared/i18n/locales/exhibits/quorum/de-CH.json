@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "quorum": {
+      "at": {
+        "see": "Vor Ihnen liegt ein winziger Würfel Wasser, 0.1 mm breit, mit Leuchtbakterien darin. Die Stäbchen sind die Bakterien, die orangen Punkte ein Signalstoff, den jedes von ihnen abgibt. Zu Beginn wechselt das Wasser einmal in der Stunde, und eines allein bleibt dunkel. Sind genug beisammen, gehen innert weniger Stunden alle Lichter an.",
+        "set": "Lassen Sie die Zeit laufen: Eine Sekunde steht für eine Stunde, und die Bakterien vermehren sich. Werfen Sie danach neun von zehn hinaus, oder stellen Sie ein, wie oft das Wasser wechselt."
+      },
+      "view_cube": "Ein Würfel Wasser mit Bakterien und Punkten für ihren Signalstoff, daneben eine Säule für das Licht",
+      "view_chart": "Diagramm: das Licht am Ende über der Zahl der Bakterien, eine liegende S-Kurve, und ein Punkt für den Würfel jetzt",
+      "view_trick": "Drei Würfel: ein Bakterium allein bleibt dunkel, dreizehn leuchten, und eines allein in fast stillem Wasser leuchtet auch",
+      "scene": {
+        "light": "Licht"
+      },
+      "chart": {
+        "light": "Licht, %",
+        "cells": "Bakterien im Würfel"
+      },
+      "play": {
+        "title": "Lassen Sie es hell werden",
+        "hint": "Starten Sie den Ablauf und achten Sie darauf, wann die Lichter angehen. Eine Sekunde ist eine Stunde.",
+        "caption": "Die Bakterien sind etwas zu gross gezeichnet und gleichmässig verstreut, ihre Zahl ist auf ganze gerundet. Ab 40 nmol/l kommen keine Punkte mehr dazu.",
+        "chart_caption": "So hell wird es am Ende, wenn die Zahl bleibt, wie sie ist. Auf dem gestrichelten Stück hält sich nichts: Darunter wird es dunkel, darüber hell. Der Punkt ist der Würfel jetzt.",
+        "out": "9 von 10 hinaus",
+        "number": "Zahl der Bakterien",
+        "grow": "wächst",
+        "stay": "bleibt gleich",
+        "settle": "Abwarten",
+        "cells": "Bakterien im Würfel",
+        "cells_hint": "Im Mittel, darum sind auch Bruchteile möglich. Eines im Würfel heisst eine Million in jedem Milliliter. Der Regler hält den Ablauf an.",
+        "loss": "So oft wechselt das Wasser",
+        "loss_hint": "Das Wasser nimmt den Signalstoff mit, in diesem Modell aber nicht die Bakterien.",
+        "feedback": "Verstärkung",
+        "feedback_hint": "So viele Mal die Grundmenge gibt ein leuchtendes Bakterium zusätzlich ab. Bei 0 geben alle immer gleich viel ab.",
+        "status": {
+          "dark": "Bakterien im Würfel: {{cells}}. Signalstoff: {{signal}} nmol/l. Es ist dunkel, bei {{light}} % des vollen Lichts.",
+          "dim": "Bakterien im Würfel: {{cells}}. Signalstoff: {{signal}} nmol/l. Es glimmt, bei {{light}} % des vollen Lichts.",
+          "bright": "Bakterien im Würfel: {{cells}}. Signalstoff: {{signal}} nmol/l. Es leuchtet, bei {{light}} % des vollen Lichts.",
+          "closed": "Das Wasser wechselt nie: Der Signalstoff sammelt sich immer weiter an.",
+          "will_light": "Bleiben es so viele, gehen die Lichter noch an.",
+          "will_dark": "Bleiben es so viele, gehen die Lichter wieder aus.",
+          "either": "Bei dieser Zahl ist beides möglich: Dunkle bleiben dunkel, leuchtende leuchten weiter."
+        },
+        "tiles": {
+          "on": "Lichter gehen an ab",
+          "off": "Lichter gehen aus unter",
+          "making": "Signalstoff je Bakterium, mal Grundmenge",
+          "rest": "Licht am Ende bei dieser Zahl",
+          "room": "Würfel für jedes, wenn sie angehen",
+          "alone": "Eines allein leuchtet, wenn das Wasser seltener wechselt als"
+        }
+      },
+      "model": {
+        "intro": "Jedes Bakterium gibt einen Stoff ab, den auch die anderen spüren. Biologen nennen das Quorum Sensing, nach der Mindestzahl für eine gültige Abstimmung. In diesem Modell ist der Würfel gut durchmischt: Alle spüren gleich viel.",
+        "balance": "So schnell ändert sich der Signalstoff: was alle zusammen abgeben, minus was das Wasser fortträgt. Ein dunkles Bakterium gibt in der Stunde 0.178 nmol/l dazu, ein voll leuchtendes zehnmal so viel.",
+        "switch": "So viel vom vollen Licht ist an: bei 4 nmol/l sind es 9 %, bei 10 nmol/l die Hälfte, bei 25 nmol/l 91 %.",
+        "loop": "Das Licht und der Hersteller des Signalstoffs stehen auf demselben Stück Erbgut. Wer leuchtet, gibt darum auch mehr Signalstoff ab, und davon leuchten alle stärker. So wird aus einem langsamen Anstieg fast ein Sprung: Im Ablauf dieser Seite sind nach 9 Stunden erst 4 % des Lichts an, zwei Stunden später 92 %.",
+        "memory": "Zurück geht es anders. Wechselt das Wasser einmal in der Stunde, gehen die Lichter ab 12.3 Bakterien an, aber erst unter 10.2 wieder aus. Dazwischen zählt, was vorher war. Ein solches Gedächtnis hat man gemessen, an Darmbakterien mit Genen des Leuchtbakteriums: Bis 50 nmol/l verhielten sie sich verschieden, je nachdem, ob sie schon eingeschaltet waren. Dort entsteht es aber auf einem anderen Weg, den dieses Modell weglässt.",
+        "source": "Die Zahlen stammen von Burkhard Hense und Kollegen, für das Meeresbakterium Vibrio fischeri. Genau sind sie nicht: Die Schwelle liegt bei ungefähr 10 nmol/l, und das Zehnfache haben sie sich bei einer anderen Art abgeschaut. Den Würfel hat erst diese Seite daraus gemacht."
+      },
+      "computed": {
+        "steps": "Die Zeit läuft in Schritten von höchstens 0.01 h, nach dem Verfahren von Runge und Kutta. Die Bakterien verdoppeln sich alle 2.2 h, wie in der Kultur, aus der die Zahlen stammen. Bei 1000 im Würfel hält das Modell sie an.",
+        "folds": "Zu jeder Menge Signalstoff gehört eine Zahl von Bakterien, die sie gerade aufrechterhält. Diese Zahl steigt mit dem Signalstoff zuerst, fällt dann und steigt wieder. Wo sie umkehrt, springt das Licht. Das sind die zwei Lösungen dieser Gleichung.",
+        "jump": "Einen Sprung gibt es nur, wenn die Verstärkung über 4.4 liegt. Darunter nimmt das Licht mit der Zahl stetig zu.",
+        "left_out": "Weggelassen ist vieles. Echte Bakterien sind verschieden: Bei gleich viel Signalstoff leuchten manche hell und andere kaum. Sie haben noch einen zweiten Signalstoff, und vom Signal bis zum Licht vergeht Zeit. Ausserhalb eines gut gerührten Würfels muss sich der Stoff zudem erst ausbreiten."
+      },
+      "sweet": {
+        "answer": "Sie wissen es nicht, und keines zählt. Jedes spürt nur, wie viel Signalstoff um es herum ist. Viele Bakterien geben viel davon ab. Aber auch um eines allein kann sich genug ansammeln, wenn das Wasser kaum etwas fortträgt.",
+        "rule": "Bei der Verstärkung 9 wächst die Zahl, ab der alle leuchten, im gleichen Mass wie der Wasserwechsel. Bei einem Wechsel in der Stunde sind es 12.3 Bakterien; jedes hat dann einen Würfel von 43 µm für sich. Wechselt das Wasser seltener als etwa alle 12 Stunden, genügt eines.",
+        "single": "Forscher haben es mit einer anderen Art versucht, Pseudomonas aeruginosa. Sie schlossen die Zellen in Tröpfchen von rund 100 µm³ ein, so gross wie ein Würfel von 4.6 µm. Nach 10 h hatten sich 20 % der Gruppen eingeschaltet, die mit einer einzigen Zelle begonnen hatten. Die Biologin Rosemary Redfield schlug schon 2002 vor, dass Bakterien so gar nicht ihre Zahl prüfen, sondern ob das, was sie abgeben, gleich wieder verschwindet.",
+        "squid": "Im offenen Meer sind die Leuchtbakterien so dünn gesät, dass sie dunkel bleiben. Im Leuchtorgan eines kleinen Tintenfischs, Euprymna scolopes, können 1000 bis 10 000 auf einen solchen Würfel kommen. Jeden Morgen stösst er etwa 90 % von ihnen aus, und bis zur Nacht wachsen sie nach. Ihr Licht tarnt ihn: Von unten gesehen wirft er weniger Schatten.",
+        "links": "Andere, die gemeinsam aufleuchten, und ein anderes Licht mit einer Schwelle:"
+      },
+      "trick": {
+        "alone": "1 Bakterium",
+        "company": "13 Bakterien",
+        "still": "1 Bakterium",
+        "water": "Wechsel {{rate}}/h",
+        "light": "Licht {{light}} %",
+        "caption": "So hell wird es im Modell am Ende, wenn die Zahl bleibt. Rechts wechselt das Wasser nur alle 20 Stunden."
+      },
+      "symbols": {
+        "x": "die Konzentration des Signalstoffs im Würfel",
+        "t": "die Zeit",
+        "a": "so viel gibt ein dunkles Bakterium in den Würfel ab; 0.178",
+        "N": "die Zahl der Bakterien im Würfel",
+        "b": "die Verstärkung; 9 am Anfang der Seite",
+        "h": "der Anteil des vollen Lichts, 0 bis 1",
+        "g": "so oft wechselt das Wasser",
+        "K": "die Schwelle: bei so viel Signalstoff ist das halbe Licht an; 10",
+        "n": "wie steil der Schalter ist; 2.5",
+        "u": "eine Abkürzung für den Signalstoff, gemessen an der Schwelle",
+        "Non": "so viele Bakterien im Würfel braucht es, damit alle angehen"
+      }
+    },
+    "checks": {
+      "cases": {
+        "quorum": {
+          "culture": {
+            "title": "Nach 12 Stunden an der Schwelle: 10 nmol/l",
+            "setting": "0.39 Bakterien im Würfel, sie vermehren sich. Kein Wasserwechsel, Verstärkung 0, 12 h.",
+            "reads": "Der Signalstoff nach 12 h.",
+            "why": "Prüft Wachstum und Abgabe an der Kultur, aus der die Grundmenge stammt: Nach 12 h waren 18 Bakterien auf jeden Nanoliter gekommen. Die Quelle lässt die Bakterien vom Anfang weg; die Seite rechnet sie mit und kommt auf 9.79 nmol/l."
+          },
+          "tenfold": {
+            "title": "Eingeschaltet: das Zehnfache",
+            "setting": "1000 Bakterien im Würfel, ihre Zahl bleibt. Das Wasser wechselt einmal in der Stunde, Verstärkung 9.",
+            "reads": "Der Signalstoff am Ende, geteilt durch den am Ende ohne Verstärkung.",
+            "why": "Prüft, dass voll leuchtende Bakterien zehnmal so viel Signalstoff abgeben wie dunkle. So haben es die Autoren des Modells festgelegt."
+          },
+          "on": {
+            "title": "Ab 12.32 Bakterien gehen die Lichter an",
+            "setting": "Das Wasser wechselt einmal in der Stunde, Verstärkung 9. Eingestellt sind 13 Bakterien aus dem Dunkeln, nach 24 h.",
+            "reads": "Die Zahl, ab der es kein Bleiben im Dunkeln gibt.",
+            "why": "Prüft den Umkehrpunkt mit einem anderen Weg: Die grösste Zahl wird gesucht, die sich im Dunkeln hält, ohne die Gleichung der Seite.",
+            "step": "Bei 3.90 nmol/l ist 8.66 % des Lichts an, und jedes Bakterium gibt das 1.779-Fache der Grundmenge ab. 3.90 geteilt durch 0.1778 mal 1.779 gibt 12.32. Mit etwas mehr oder weniger Signalstoff ist die Zahl kleiner."
+          },
+          "off": {
+            "title": "Erst unter 10.22 gehen sie wieder aus",
+            "setting": "Das Wasser wechselt einmal in der Stunde, Verstärkung 9. Eingestellt sind 11 Bakterien, die schon leuchteten, nach 24 h.",
+            "reads": "Die Zahl, unter der es kein Bleiben im Hellen gibt.",
+            "why": "Prüft das Gedächtnis: Mit 11 Bakterien leuchten nur jene weiter, die schon leuchteten.",
+            "step": "Bei 10.22 nmol/l ist 51.3 % des Lichts an, und jedes Bakterium gibt das 5.621-Fache der Grundmenge ab. 10.22 geteilt durch 0.1778 mal 5.621 gibt 10.22. Mit etwas mehr oder weniger Signalstoff ist die Zahl grösser."
+          },
+          "room": {
+            "title": "Platz für jedes: ein Würfel von 43.3 µm",
+            "setting": "Der Anfang der Seite: Das Wasser wechselt einmal in der Stunde, Verstärkung 9.",
+            "reads": "Die Kante des Würfels, den jedes Bakterium für sich hat, wenn die Lichter angehen.",
+            "why": "Prüft die Umrechnung von der Zahl auf den Abstand. Ein Bakterium ist nur einige Mikrometer lang: Es braucht kein Gedränge.",
+            "step": "Die dritte Wurzel aus 12.32 ist 2.310. 100 µm geteilt durch 2.310 gibt 43.3 µm."
+          },
+          "fill": {
+            "title": "Eine Stunde ohne Verstärkung: 1.124 nmol/l",
+            "setting": "10 Bakterien, ihre Zahl bleibt. Das Wasser wechselt einmal in der Stunde, Verstärkung 0, 1 h.",
+            "reads": "Der Signalstoff nach 1 h.",
+            "why": "Prüft die Zeitschritte an einem Fall, der sich von Hand lösen lässt: ein Gefäss, in das gleich viel hineinfliesst, während es leckt.",
+            "step": "Am Ende wären es 10 mal 0.1778, also 1.778 nmol/l. Nach der Zeit eines Wechsels sind davon 63.2 % da: 1.124 nmol/l."
+          }
+        }
+      },
+      "symbols": {
+        "quorum_x": "die Konzentration des Signalstoffs im Würfel",
+        "quorum_a": "so viel gibt ein dunkles Bakterium in den Würfel ab; 0.178",
+        "quorum_N": "die Zahl der Bakterien im Würfel",
+        "quorum_g": "so oft wechselt das Wasser",
+        "quorum_b": "die Verstärkung; 9 am Anfang der Seite",
+        "quorum_h": "der Anteil des vollen Lichts, 0 bis 1",
+        "quorum_t": "die Zeit",
+        "quorum_Non": "so viele Bakterien im Würfel braucht es, damit alle angehen",
+        "quorum_r": "so schnell vermehren sich die Bakterien; 0.32",
+        "quorum_Noff": "unter so vielen Bakterien im Würfel gehen die Lichter aus",
+        "quorum_Nx": "so viele Bakterien halten den Signalstoff x gerade aufrecht",
+        "quorum_d": "die Kante des Würfels, den jedes für sich hat"
+      }
+    }
+  }
+}

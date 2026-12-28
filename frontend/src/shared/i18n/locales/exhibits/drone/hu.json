@@ -1,0 +1,201 @@
+{
+  "experiments": {
+    "drone": {
+      "at": {
+        "drone": "Egy kis drón lebeg a levegőben. Nincs kormánylapátja és nincs fékszárnya, csak négy légcsavarja, amely mereven fölfelé húz. Kettő balra forog, kettő jobbra, a szomszédok mindig egymással szemben. Csak az állítható, hogy melyik milyen gyorsan forog.",
+        "page": "Fent felülről látja a drónt; az ék előre mutat. A légcsavarokban álló szám azt mondja meg, mennyivel húz erősebben vagy gyengébben, mint lebegéskor. Válasszon egy mozgást, indítsa el, és nézze meg, melyik légcsavar húz erősebben. Mi történik, ha széllökés jön?"
+      },
+      "view_scene": "A drón felülről a talaj fölött, alatta hátulról és jobbról, a négy légcsavar húzásával",
+      "view_chart": "Diagram: a négy légcsavar tolóereje repülés közben, a lebegéshez képest",
+      "view_patterns": "Négy kis drón felülről, a légcsavarokon plusz és mínusz, minden mozgáshoz egy",
+      "scene": {
+        "above": "Felülről",
+        "behind": "Hátulról",
+        "side": "Jobbról"
+      },
+      "chart": {
+        "order": "Parancs",
+        "gust": "Széllökés",
+        "time": "Idő, s",
+        "front_left": "bal elöl",
+        "front_right": "jobb elöl",
+        "back_left": "bal hátul",
+        "back_right": "jobb hátul"
+      },
+      "patterns": {
+        "climb": "emelkedés",
+        "pitch": "előredőlés",
+        "roll": "jobbra dőlés",
+        "turn": "jobbra fordulás"
+      },
+      "play": {
+        "title": "Öt másodperc repülés",
+        "hint": "Adjon parancsot, és indítsa el a repülést. A dőlés és az emelkedés egy másodpercig érvényes, utána egy másodpercig fordítva, hogy a drón lefékezzen. Fordulni mindkét másodpercben fordul.",
+        "caption": "{{pace}}-szer lassabban mutatva; a légcsavarok a képen még jóval lassabban forognak, mint a valóságban. A drón középen marad, a talaj csúszik el alatta: vonaltól vonalig 25 cm. A két alsó képen a vonalak a magasságot jelzik, 50 cm-enként egy.",
+        "chart_caption": "Az egyes légcsavarok tolóereje az egész repülés alatt. A vonal a lebegéskori tolóerő: fölötte erősebben húz, alatta gyengébben. Jobbra fent áll, mennyit jelent a teljes kitérés.",
+        "orders": {
+          "climb": "Emelkedés",
+          "pitch": "Előre",
+          "roll": "Jobbra",
+          "turn": "Fordulás"
+        },
+        "pitch_deg": "Dőlés előre",
+        "pitch_deg_hint": "Nulla alatt hátrafelé dől.",
+        "roll_deg": "Dőlés jobbra",
+        "roll_deg_hint": "Nulla alatt balra dől.",
+        "turn_deg_s": "Fordulás jobbra",
+        "turn_deg_s_hint": "Felülről nézve az óramutató járásával egyezően. Nulla alatt balra fordul.",
+        "climb_m_s2": "Gyorsulás fölfelé",
+        "climb_m_s2_hint": "Nulla alatt süllyed.",
+        "brake": "A szabályozó fékje",
+        "brake_hint": "Milyen erősen tart ellen a szabályozó minden billenésnek, annál jobban, minél gyorsabb. Nullánál csak egyenesbe állítja a drónt, de nem fékez.",
+        "air": "Levegő",
+        "air_gust": "széllökéssel",
+        "air_calm": "nyugodt",
+        "status": {
+          "ready": "Lebeg: mind a négy légcsavar egyformán húz.",
+          "first": "Első másodperc: a parancs a beállítás szerint érvényes.",
+          "second": "Második másodperc: a dőlés és az emelkedés parancsa most fordított.",
+          "turns": "A parancs csak ennyi: fordulni.",
+          "none": "Nincs parancs: tovább lebeg.",
+          "after": "A parancsnak vége. Most vízszintesen kell maradnia.",
+          "gust": "Széllökés billenti jobbra.",
+          "after_gust": "A széllökésnek vége. A szabályozónak újra egyenesbe kell állítania a drónt.",
+          "still": "Vízszintesen, mozdulatlanul áll a levegőben, {{m}} m-re a kiindulástól.",
+          "drifts": "Vízszintes, de {{v}} m/s sebességgel tovább sodródik.",
+          "sways": "Még himbálózik, legfeljebb {{deg}}°-kal.",
+          "tipped": "{{t}} s után {{deg}}°-nál jobban megdőlt. A modell itt véget ér."
+        },
+        "tiles": {
+          "hover": "Tolóerő légcsavaronként lebegéskor",
+          "rpm": "Fordulatszám lebegéskor",
+          "most": "Legnagyobb tolóerő, lebegés = 100",
+          "least": "Legkisebb tolóerő, lebegés = 100",
+          "top": "Legnagyobb sebesség a talaj fölött",
+          "away": "Távolság a kiindulástól a végén",
+          "turned": "Összes fordulás a végén",
+          "tilt": "Legnagyobb dőlés a széllökéstől",
+          "brake": "Ennyi fék kell legalább a szabályozónak"
+        }
+      },
+      "model": {
+        "intro": "A légcsavar lefelé nyomja a levegőt, és cserébe fölfelé húzódik. Ezt az erőt tolóerőnek hívják. A forgási sebesség négyzetével nő:",
+        "thrust": "Kétszer olyan gyorsan négyszer akkora tolóerőt jelent. Az oldal drónja 429 g. Lebegéskor mindegyik légcsavar a negyedét tartja, 1,05 N-t, és ehhez percenként mintegy 3450-et fordul.",
+        "tilt_intro": "Ha a két hátsó légcsavar erősebben húz, mint a két elülső, a drón fara megemelkedik, és előrebillen. Ezt a billentő hatást forgatónyomatéknak hívják. Oldalra ugyanígy megy, ballal és jobbal:",
+        "tilt": "A különbség billent, nem tart: ha megvan a kívánt dőlés, mind a négy megint egyformán húz. 15°-os dőlésnél mindegyik 4 %-kal erősebben, mint lebegéskor, hogy a drón ne süllyedjen.",
+        "turn_intro": "Minden légcsavar a levegő ellenállásával szemben forog, és közben az ellenkező irányba tolja a törzset. Lebegéskor két balra és két jobbra forgó kiegyenlíti egymást. Ha az egyik pár erősebben húz, a drón elfordul maga körül, felülről nézve ezzel a párral szemben:",
+        "turn": "Itt nem segít hosszú erőkar. Egy newton különbség 3,0 cm-es karral fordítja el a drónt maga körül, de 12,6 cm-essel billenti. Ezért a forduláshoz nagyobb különbség kell, mint a billenéshez: ugyanakkora nyomatékhoz 4,2-szer annyi.",
+        "flight_intro": "Előre egyik légcsavar sem tud tolni. Ehhez az egész drónnak meg kell dőlnie: ekkor a tolóerő ferdén előre mutat. Ha közben tartja a magasságot, a gyorsulása",
+        "flight": "15°-nál ez 2,6 m/s². Ha újra vízszintes, egyszerűen továbbrepül. A megálláshoz ugyanannyi ideig hátra kell dőlnie. Az oldal példájában így 2,5 m/s-ig jut, és nyugodt levegőben 2,6 m után megáll.",
+        "link_helicopter": "A helikopternek csak egy nagy rotorja van, ezért kell a farkára egy második:"
+      },
+      "computed": {
+        "mix_intro": "A szabályozó fordítva számol. Tudja, mennyi tolóerőt akar összesen és melyik három nyomatékot, és elosztja őket a négy légcsavar között:",
+        "mix": "Az előjelek a trükkről szóló rész képének plusz-mínusz mintái. Mindegyik minta érintetlenül hagyja a másik három mozgást. Ezért tud a drón mindent egyszerre, amíg egyik motor sem éri el a határát.",
+        "control_intro": "Magától nem marad egyenesben, mert semmi sem húzza vissza vízszintesbe. Egy szabályozó folyamatosan méri a dőlést és a billenő mozgást, és nyomatékot kér:",
+        "control": "Az első rész egyenesbe állít, a második fékez. Az oldal széllökése 18°-kal billenti meg a drónt, aztán a szabályozó visszahozza. De csak a dőlést tartja, a helyet nem: a drón utána 0,7 m/s-mal oldalra sodródik. Hogy egy helyben maradjon, azt is tudnia kellene, hol van.",
+        "edge_intro": "Fék nélkül egyre jobban belendül, mihelyt valami meglöki. Ennek az az oka, hogy a tolóerő kissé lemarad a parancstól: a motornak idő kell, hogy felpörögjön. Csak akkor nyugszik meg, ha",
+        "edge": "Az oldal számaival a határ másodpercenként 2,5. Nullánál a példa drónja 1,7 s után felborul, széllökés nélkül is. A feltétel a Routh–Hurwitz-kritériumból következik, amíg egyik motor sem éri el a határát.",
+        "link_autopilot": "Ugyanez a gondolat három résszel egy autó sebességét tartja a lejtőn fölfelé:",
+        "data": "A tömeg, a karok, a tehetetlenség és a tolóerő a Parrot AR.Drone 2.0 egyik táblázatából való (M. Karahan, 2023), a fordulatszám határai az előző változat adataiból. A motorok 39 ms-os késését egy másik kis drónon mérték. A szabályozó és a széllökés erőssége feltevés.",
+        "left_out": "Nem számoltuk: a légellenállást, amely repülés közben fékezi a drónt, a három forgás egymásra hatását, amely nagy dőlésnél számít, a légcsavarok pörgettyűhatását és az érzékelők hibáit."
+      },
+      "sweet": {
+        "trick": "A drón különbségekkel kormányoz. Ha a hátsók húznak erősebben, előrebillen és előrerepül. Ha a bal oldaliak, jobbra megy. Ha az a kettő húz erősebben, amelyik balra forog és átlósan áll egymással szemben, jobbra fordul. Ha pedig mind a négy, akkor emelkedik.",
+        "caption": "Plusz: nagyobb tolóerő, mint lebegéskor. Mínusz: kisebb. Az ék előre mutat.",
+        "count": "Négy légcsavar négy szabadon választható szám, és ez éppen négy mozgásra elég: emelkedni, előre és oldalra billenni, elfordulni. Oldalra csúszni úgy, hogy közben vízszintes marad, ez a drón nem tud.",
+        "lost": "Ha egy motor kiesik, és a szabályozó nem válaszol, ez a drón a modellben 0,21 s alatt derékszögnyit billen. Ha a szemközti légcsavart is leállítja, egyensúlyban marad. Csakhogy a maradék kettő egyfelé forog, és semmi sem tart ellen: légellenállás nélkül 0,8 s után másodpercenként háromszor fordul körbe. Ráadásul mindegyiknek 2,1 N-t kellene húznia, a legtöbbet, amire képes.",
+        "real": "Valódi drónok már repültek így tovább három légcsavarral, például a Zürichi Egyetem és a Delfti Műszaki Egyetem kísérleteiben. A szabályozójuk lemond a fordulásról, és a dőlést meg a magasságot menti. A drón közben 20 rad/s-nál gyorsabban pörög maga körül, másodpercenként több mint három fordulattal."
+      },
+      "symbols": {
+        "F": "egy légcsavar tolóereje",
+        "Kf": "a légcsavar tolóerő-tényezője",
+        "Omega": "a légcsavar szögsebessége",
+        "M": "előrebillentő nyomaték",
+        "h": "a légcsavarok távolsága a középvonaltól",
+        "F1": "a légcsavarok tolóereje: 1 jobb elöl, 2 jobb hátul, 3 bal hátul, 4 bal elöl; az 1. és a 3. balra forog",
+        "N": "jobbra fordító nyomaték",
+        "Km": "a légcsavar nyomatéktényezője",
+        "a": "gyorsulás előre",
+        "g": "nehézségi gyorsulás",
+        "theta": "dőlés",
+        "Fi": "az i. légcsavartól kért tolóerő",
+        "T": "összes tolóerő",
+        "R": "jobbra billentő nyomaték",
+        "I": "tehetetlenségi nyomaték a billenési tengelyre",
+        "KP": "milyen erősen egyenesít a szabályozó",
+        "theta0": "kért dőlés",
+        "KD": "a szabályozó fékje",
+        "rate": "milyen gyorsan változik a dőlés",
+        "tau": "a motorok késése"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "drone_g": "nehézségi gyorsulás",
+        "drone_Kf": "a légcsavar tolóerő-tényezője",
+        "drone_theta": "dőlés",
+        "drone_KD": "a szabályozó fékje",
+        "drone_KP": "milyen erősen egyenesít a szabályozó",
+        "drone_tau": "a motorok késése",
+        "drone_Km": "a légcsavar nyomatéktényezője",
+        "drone_m": "a drón tömege",
+        "drone_s": "út a kiindulástól",
+        "drone_t": "a parancs egy-egy felének hossza, 1 s",
+        "drone_n": "a légcsavar fordulatszáma",
+        "drone_a": "gyorsulás fölfelé",
+        "drone_psi": "az elfordulás szöge",
+        "drone_r": "a parancsolt fordulási sebesség",
+        "drone_A1": "első kilengés a széllökés után",
+        "drone_A2": "következő kilengés ugyanarra az oldalra",
+        "drone_alpha": "a drón szöggyorsulása",
+        "drone_Iz": "tehetetlenségi nyomaték a függőleges tengelyre"
+      },
+      "cases": {
+        "drone": {
+          "hover": {
+            "title": "Lebegéskor percenként 3300 fordulat",
+            "setting": "Nincs parancs, fék 10, nyugodt levegő.",
+            "reads": "A fordulatszám lebegéskor.",
+            "why": "A tömeget és a tolóerő-tényezőt ellenőrzi a motorokhoz megadott fordulatszámon. Az adat a drón első változatára szól, a táblázat a másodikra, beltéri burkolattal. Ezért 5 % eltérés megengedett."
+          },
+          "flight": {
+            "title": "10° előre, majd hátra: 1,73 m",
+            "setting": "Dőlés előre 10°, más parancs nincs, fék 10, nyugodt levegő.",
+            "reads": "Milyen messze van a végén a kiindulástól.",
+            "why": "Azt ellenőrzi, hogy a dőlés előreviszi, a visszadőlés megállítja. Kézzel számolva a dőlés azonnal megvan; a modellben kell hozzá egy pillanat, és kicsit túllendül. Ezért 1 % eltérés megengedett.",
+            "step": "9,81 m/s² szorozva tan 10°-kal 1,73 m/s². Egy másodperc gyorsulás és egy másodperc fékezés kétszer a felét adja méterben, vagyis 1,73 m-t."
+          },
+          "climb": {
+            "title": "Egy másodperc emelkedés, egy fékezés: 2 m magasra",
+            "setting": "Gyorsulás fölfelé 2 m/s², más parancs nincs, fék 10, nyugodt levegő.",
+            "reads": "Milyen messze van a végén a kiindulástól.",
+            "why": "Azt ellenőrzi, hogy négy egyformán húzó légcsavar csak emel, és hogy a motorok késése nem változtat az úton.",
+            "step": "2 m/s² egy másodpercig 1 m utat és 2 m/s sebességet ad. Egy másodperc fékezés még 1 m-t tesz hozzá."
+          },
+          "turn": {
+            "title": "Másodpercenként 45°, két másodpercig: 90°",
+            "setting": "Fordulás jobbra 45°/s, más parancs nincs, fék 10, nyugodt levegő.",
+            "reads": "Mennyit fordult a végére.",
+            "why": "Azt ellenőrzi, hogy a párok közötti különbség csak fordít: a dőlés és a magasság változatlan marad.",
+            "step": "Amit a drón induláskor lekésik, azt megálláskor behozza. Marad 45° szorozva két másodperccel."
+          },
+          "edge": {
+            "title": "Pontosan a határon: ugyanakkorát himbálózik tovább",
+            "setting": "Nincs parancs, fék 2,5024, széllökéssel.",
+            "reads": "A második jobb oldali kilengés osztva az elsővel.",
+            "why": "Azt ellenőrzi, mennyi fék kell legalább a szabályozónak. Kevesebbel nő a himbálózás, többel elhal. A repülést másodpercenként ötvenszer rögzítjük, ezért 1 % eltérés megengedett.",
+            "step": "A motor és a billenés együtt harmadfokú egyenletet ad. Routh és Hurwitz szerint pontosan akkor hal el, ha a fék nagyobb, mint 64 per s² szorozva 0,0391 s-mal, vagyis másodpercenként 2,5024."
+          },
+          "spin": {
+            "title": "Csak két légcsavar: 26 rad/s² pörgés",
+            "setting": "Nincs parancs, fék 10, nyugodt levegő.",
+            "reads": "Milyen gyorsan nő a pörgés, ha csak két szemközti légcsavar tartja a drónt. Az oldal a szövegben mondja el, ezt a repülést nem mutatja.",
+            "why": "Azt ellenőrzi, miért kell két balra és két jobbra forgó: ha az egyik pár hiányzik, semmi sem egyenlíti ki a másik forgató hatását.",
+            "step": "A kettő együtt 4,21 N-t tart. Szorozva 0,0301 m-rel, a nyomaték- és a tolóerő-tényező hányadosával, ez 0,127 N·m. Osztva 0,0048 kg·m²-rel 26,4 rad/s²."
+          }
+        }
+      }
+    }
+  }
+}

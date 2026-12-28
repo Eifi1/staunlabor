@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "password": {
+      "at": {
+        "blocks": "Trois mots de passe sont placés l’un sous l’autre, découpés en morceaux : des mots tirés au sort, des caractères tirés au sort et ce que beaucoup de gens choisissent d’eux-mêmes. Plus un bloc est large, plus il donne de travail à celui qui doit deviner.",
+        "thief": "Ajoutez un mot ou un caractère et lisez à droite combien de temps il faut au voleur. Vous pouvez aussi régler sa vitesse.",
+        "private": "Cette page ne demande aucun mot de passe et n’envoie rien. Ceux qu’elle montre ne sont eux aussi que des exemples fixes."
+      },
+      "view": "Trois mots de passe en rangées de blocs et, dessous, jusqu’où va un voleur en une seconde, un jour et un an",
+      "rows": {
+        "words": "Mots tirés au sort",
+        "characters": "Caractères tirés au sort",
+        "habit": "L’habitude courante"
+      },
+      "examples": {
+        "words": "peigne brume tasse oiseau lettre pré lampe zèbre",
+        "habit": "Soleil"
+      },
+      "marks": {
+        "million": "1 million d’années",
+        "universe": "Âge de l’Univers"
+      },
+      "time": {
+        "under": "moins de 1 seconde",
+        "millions": "{{number}} millions d’années",
+        "billions": "{{number}} milliards d’années",
+        "years": "{{number}} ans"
+      },
+      "status": {
+        "times": "Il faut en moyenne, pour les mots, {{words}} ; pour les caractères, {{characters}}.",
+        "words": "Les mots donnent {{ratio}} fois le travail des caractères.",
+        "characters": "Les caractères donnent {{ratio}} fois le travail des mots.",
+        "even": "Les deux donnent pratiquement le même travail."
+      },
+      "play": {
+        "title": "Laissez le voleur deviner",
+        "hint": "Enlevez d’abord un mot, puis ajoutez-en un. Passez ensuite à la méthode lente, bcrypt.",
+        "more": "Un mot de plus",
+        "caption": "Chaque bloc est un morceau du mot de passe. La bande étroite dans l’habitude indique une majuscule ou une minuscule au début. En tirets : jusqu’où va le voleur en moyenne dans ce temps.",
+        "words": "Nombre de mots",
+        "words_hint": "Chaque mot est tiré d’une liste de 7776, par exemple avec cinq dés.",
+        "length": "Nombre de caractères",
+        "kind": "Caractères tirés parmi",
+        "digits": "Chiffres dans l’habitude",
+        "digits_hint": "L’habitude : un mot, une majuscule ou une minuscule au début, puis des chiffres et, à la fin, un signe spécial.",
+        "rate": "Essais par seconde",
+        "rate_hint": "La vitesse à laquelle le voleur essaie des mots de passe sur une liste volée. Les boutons règlent des valeurs mesurées sur une carte graphique de 2022, pour bcrypt avec 32 tours.",
+        "method": "Une carte graphique contre"
+      },
+      "kinds": {
+        "digits": "chiffres (10)",
+        "lower": "minuscules (26)",
+        "lower_digits": "minuscules et chiffres (36)",
+        "letters_digits": "lettres et chiffres (62)",
+        "all": "tous les caractères d’un clavier anglais (94)"
+      },
+      "methods": {
+        "bcrypt": "bcrypt",
+        "sha256": "SHA-256",
+        "md5": "MD5"
+      },
+      "tiles": {
+        "words": "Mots",
+        "characters": "Caractères",
+        "habit": "Habitude"
+      },
+      "pieces": {
+        "view": "Six barres : par combien un morceau de plus multiplie le travail du voleur",
+        "capital": "Majuscule ou minuscule au début",
+        "digit": "Un chiffre",
+        "letter": "Une minuscule",
+        "sign": "Un signe spécial",
+        "character": "Un des 94 caractères",
+        "word": "Un mot de la liste",
+        "caption": "Par combien un morceau tiré au sort multiplie le travail. À longueur de barre égale, multiplication égale."
+      },
+      "model": {
+        "intro": "Un voleur qui doit deviner essaie toutes les possibilités. Nous supposons qu’il connaît la recette : il sait qu’il y a cinq mots et il a la liste. Il n’ignore que le tirage. Alors, seul compte le nombre de mots de passe que la recette peut donner.",
+        "count": "Chaque morceau est tiré parmi autant de possibilités, donc chaque morceau multiplie. Huit caractères parmi 94 donnent 6 millions de milliards de mots de passe, cinq mots parmi 7776 en donnent 28 milliards de milliards.",
+        "bits": "De tels nombres sont peu maniables. On compte donc combien de fois le travail double, et on appelle cela des bits. Un mot apporte 12,9 bits, un caractère parmi 94 en apporte 6,6. C’est la largeur des blocs dessinés.",
+        "time_intro": "La durée dépend du voleur. Il a une liste volée où figurent, au lieu des mots de passe, leurs empreintes, et il y compare chaque essai.",
+        "time": "En moyenne, il trouve après la moitié de toutes les possibilités. Avec la méthode SHA-256 et une carte graphique, cela fait 1,6 jour pour huit caractères parmi 94 et 20 ans pour cinq mots.",
+        "habit_intro": "Et si l’on invente soi-même le mot de passe ? Beaucoup prennent un mot, lui mettent peut-être une majuscule et ajoutent un chiffre et un signe spécial. Le voleur connaît aussi cette habitude.",
+        "habit": "Un mot parmi 7776, majuscule ou minuscule, les chiffres et un des 32 signes spéciaux : avec un chiffre, 5 millions de possibilités ou 22,2 bits. Il paraît aussi long que huit caractères tirés au sort et, dans ce modèle, contre SHA-256, il est deviné en moins d’une seconde."
+      },
+      "computed": {
+        "intro": "Rien n’est simulé ici, on ne fait que compter et diviser. Les temps valent en moyenne ; le voleur peut aussi avoir de la chance plus tôt.",
+        "rates": "Les trois vitesses ont été mesurées en 2022 par le spécialiste en sécurité Sam Croley sur une carte graphique RTX 4090 : 164 milliards d’essais par seconde contre MD5, 22 milliards contre SHA-256, mais seulement 184 000 contre bcrypt. Cette méthode est lente exprès : elle calcule en de nombreux tours, a été mesurée avec 32, et avec davantage elle prend d’autant plus de temps. Avec 32 tours, les mêmes huit caractères tiendraient 525 ans au lieu de 1,6 jour. Avec plus de cartes ou des cartes plus récentes, cela va plus vite d’autant.",
+        "hashing": "Ce qu’est une telle empreinte, on le voit ici :",
+        "people": "Que tous les mots de l’habitude soient également probables est notre hypothèse, et elle flatte l’habitude. Les vraies gens ont des préférés, et le voleur commence par eux. En 2012, Joseph Bonneau a analysé près de 70 millions de vrais mots de passe sans les voir. Face à un tel voleur, il ne les estime qu’à environ 20 bits.",
+        "login": "Celui qui devine sur la page de connexion elle-même ne va pas si loin. L’institut de normalisation américain NIST y permet au plus 100 échecs de suite. On trouverait ainsi l’habitude avec un chiffre dans un cas sur 50 000, si tous les mots étaient vraiment également probables.",
+        "left_out": "Laissé de côté : tout ce contre quoi la longueur n’aide pas. À qui tape son mot de passe sur une fausse page, même huit mots ne servent à rien. Il en va de même si on l’utilise à deux endroits et que l’un d’eux le perd en clair. Le NIST écrit aussi que des règles comme « au moins un chiffre et un signe spécial » apportent moins qu’on ne le pensait."
+      },
+      "sweet": {
+        "answer": "Un mot de passe n’est pas fort parce qu’il a l’air compliqué. Il est fort s’il a été tiré au sort parmi un très grand nombre de mots de passe également probables. Alors, le voleur peut connaître la recette et même la liste des mots.",
+        "pieces": "Chaque morceau tiré au sort multiplie le travail. Un signe spécial à la fin le rend 32 fois plus grand, un mot 7776 fois.",
+        "longer": "C’est pourquoi la longueur bat la variété : douze minuscules tirées au sort donnent 16 fois le travail de huit caractères pris parmi les 94. Et deux mots valent exactement autant que cinq caractères pris parmi les minuscules et les chiffres. Quatre mots ne suffisent pas tout à fait contre huit caractères parmi 94 ; cinq donnent 4664 fois leur travail.",
+        "lot": "Cela ne vaut que si le sort décide vraiment. Un vers de chanson a aussi cinq mots, mais il y a bien moins de chansons que de tirages.",
+        "entropy": "Comment on mesure ce que contient un message, on le voit ici :",
+        "lock": "Et ce que c’est que d’essayer toute une serrure :"
+      },
+      "symbols": {
+        "Z": "le nombre de mots de passe que la recette peut donner",
+        "N": "parmi combien de possibilités un morceau est tiré : 94 caractères ou 7776 mots",
+        "L": "le nombre de morceaux",
+        "H": "la force : combien de fois le travail double",
+        "t": "le temps qu’il faut en moyenne au voleur",
+        "v": "les essais par seconde",
+        "d": "le nombre de chiffres dans l’habitude"
+      }
+    },
+    "checks": {
+      "cases": {
+        "password": {
+          "letters": {
+            "title": "Dix minuscules : 47,0 bits",
+            "setting": "Dix caractères tirés parmi 26 minuscules.",
+            "reads": "La force des caractères tirés au sort.",
+            "why": "Vérifie si les bits avec lesquels cette page calcule sont justes. La source donne une décimale."
+          },
+          "five_words": {
+            "title": "Cinq mots : 64,6 bits",
+            "setting": "Cinq mots tirés parmi 7776.",
+            "reads": "La force des mots tirés au sort.",
+            "why": "Vérifie la valeur que donne lui-même l’inventeur de la méthode des dés Diceware."
+          },
+          "alphanumeric": {
+            "title": "Huit lettres et chiffres : 252 jours",
+            "setting": "Huit caractères parmi 62, dix millions d’essais par seconde.",
+            "reads": "Le temps qu’il faut pour tout essayer : le double du temps moyen.",
+            "why": "Vérifie le passage des possibilités au temps sur un calcul de 2012, qui donne des jours entiers."
+          },
+          "habit": {
+            "title": "L’habitude courante : environ 20 bits",
+            "setting": "L’habitude avec un chiffre.",
+            "reads": "La force de l’habitude.",
+            "why": "Compare l’habitude que nous supposons à une estimation tirée de près de 70 millions de vrais mots de passe. Elle atteint 22,2 bits, elle est donc plutôt trop favorable."
+          },
+          "four_words": {
+            "title": "Quatre mots contre huit caractères : 0,6",
+            "setting": "Quatre mots parmi 7776, huit caractères parmi 94.",
+            "reads": "Le travail que donnent les mots, rapporté à celui des caractères.",
+            "why": "Vérifie pourquoi le titre dit cinq mots et non quatre. La source les dit à peu près égaux ; le calcul donne une petite avance aux caractères.",
+            "step": "7776 est 6⁵, quatre mots font donc 6²⁰ ou 3,66·10¹⁵. Huit caractères font 94⁸ ou 6,10·10¹⁵. En divisant, on obtient 0,60."
+          },
+          "six_words": {
+            "title": "Six mots contre SHA-256 : 159 000 ans",
+            "setting": "Six mots, une carte graphique de 2022.",
+            "reads": "Le temps qu’il faut en moyenne au voleur.",
+            "why": "Vérifie le temps moyen avec la vitesse mesurée qui est réglée à l’ouverture de la page.",
+            "step": "7776⁶ font 2,21·10²³ mots de passe. La moitié, divisée par 21,98 milliards par seconde, fait 5,03·10¹² secondes, et une année compte 31,6 millions de secondes."
+          }
+        }
+      },
+      "symbols": {
+        "password_H": "la force : combien de fois le travail double",
+        "password_T": "le temps pour toutes les possibilités",
+        "password_Z": "le nombre de mots de passe que la recette peut donner",
+        "password_q": "le travail que donnent les mots, rapporté à celui des caractères",
+        "password_t": "le temps qu’il faut en moyenne au voleur"
+      }
+    }
+  }
+}

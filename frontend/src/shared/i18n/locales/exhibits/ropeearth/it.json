@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "ropeearth": {
+      "at": {
+        "rope": "Immagini una corda tesa intorno all’equatore, lunga circa 40 000 km. Ora la si allunga di un solo metro e la si tiene ovunque alla stessa altezza. Quanto spazio c’è sotto? Lo spessore di un capello?",
+        "page": "Metta la corda intorno alla Terra, al Sole o a un pallone da calcio, e la allunghi. Poi smetta di reggerla tutt’intorno e la tiri su in un solo punto."
+      },
+      "view_rope": "A sinistra una palla intera con la corda intorno, a destra il punto in cui la corda è più alta, con qualcosa accanto per confronto",
+      "view_chart": "Grafico: altezza della corda secondo il raggio della palla; retta tutt’intorno resta uguale, tirata su in un punto cresce con la grandezza della palla",
+      "view_corner": "Un quadrato con una corda a distanza fissa; i quattro quarti di cerchio agli angoli formano insieme un cerchio intero",
+      "chart": {
+        "axis_height": "Altezza della corda",
+        "axis_radius": "Raggio della palla",
+        "even": "uguale tutt’intorno",
+        "point": "tirata su in un punto"
+      },
+      "rope": {
+        "whole": "L’insieme",
+        "scale": "Nel punto più alto, in scala",
+        "beside": {
+          "die": "Dado",
+          "cat": "Gatto",
+          "person": "Persona",
+          "house": "Casa",
+          "minster": "Cattedrale di Berna",
+          "eiffel": "Torre Eiffel"
+        }
+      },
+      "play": {
+        "title": "Allunghi la corda",
+        "hint": "Scelga una palla e allunghi la corda. Poi passi dall’uno all’altro modo di alzarla.",
+        "caption": "A sinistra la palla intera. Se in scala la distanza della corda è piccola, lì è disegnata ingrandita, e moltissimo per le palle grandi. A destra la scala è esatta: la linea verticale sottile è l’altezza della corda, quella tratteggiata la riporta accanto per confronto.",
+        "chart_caption": "Ogni tacca vale mille volte la precedente. I punti sono, da sinistra a destra, il pallone, la sfera dell’Atomium, la Luna, la Terra e il Sole; quello grande è la Sua scelta.",
+        "ball": "La corda circonda",
+        "lift": "Come viene alzata",
+        "extra": "Corda aggiunta",
+        "extra_hint": "Il segno sta a 1 m. Il cursore va da 1 mm a 10 m.",
+        "balls": {
+          "football": "Pallone da calcio",
+          "atomium": "Sfera dell’Atomium",
+          "moon": "Luna",
+          "earth": "Terra",
+          "sun": "Sole"
+        },
+        "lifts": {
+          "even": "Uguale tutt’intorno",
+          "point": "Tirata su in un punto"
+        },
+        "tiles": {
+          "girth": "Circonferenza della palla",
+          "even": "Altezza, tutt’intorno",
+          "point": "Altezza, in un solo punto",
+          "touch": "Da lì fino all’appoggio"
+        },
+        "status": {
+          "even": "{{ball}}: con {{extra}} di corda in più, questa sta sospesa tutt’intorno a {{height}} dalla palla. Con ogni altra palla sarebbe lo stesso.",
+          "point": "{{ball}}: con {{extra}} di corda in più, il punto più alto sta a {{height}} dalla palla. Da ogni lato la corda torna ad appoggiarsi dopo {{touch}}."
+        }
+      },
+      "corner": {
+        "slider": "Grandezza del quadrato",
+        "caption": "I tratti diritti sono lunghi quanto i lati. I quarti di cerchio colorati sono la corda aggiunta. A destra sono riuniti."
+      },
+      "model": {
+        "intro": "Un cerchio di raggio R ha la circonferenza 2πR. Se si alza la corda di h tutt’intorno, essa sta su un cerchio di raggio R + h. Per questo serve il pezzo aggiunto d:",
+        "girth": "A sinistra la corda dopo essere stata alzata, a destra la circonferenza della palla e il pezzo aggiunto.",
+        "drops": "2πR sta da entrambe le parti. Se lo si toglie, la palla è sparita dal calcolo:",
+        "gap": "Un metro in più dà 15,9 cm, per un pallone come per il Sole. Viceversa, per un metro di altezza bastano 6,28 m di corda in più. Un gatto in piedi è alto circa 25 cm. Sotto 15,9 cm deve quindi accucciarsi.",
+        "flight": "Lo stesso calcolo vale per gli aerei. Chi fa il giro della Terra a 10 km di quota percorre solo 63 km in più che al suolo.",
+        "point": "Tutt’altra cosa è tirare su la corda in un punto finché è tesa. Da quel punto scende diritta da entrambi i lati finché tocca la palla, e da lì vi si appoggia. Ogni tratto diritto è un po’ più lungo dell’arco sottostante. Insieme fanno il metro aggiunto:",
+        "tangent": "L’angolo dice a quale distanza dal punto più alto la corda si appoggia. R per la tangente è il tratto diritto, R per l’angolo l’arco sottostante.",
+        "height": "Dall’angolo segue l’altezza. Per la Terra e un metro in più sono 121,5 m, più della cattedrale di Berna. La corda torna ad appoggiarsi solo dopo 39,4 km.",
+        "rough_intro": "Se l’angolo è piccolo, c’è una via diretta:",
+        "rough": "Otto volte tanta corda aggiunta alza il punto quattro volte tanto. Una palla otto volte più grande raddoppia l’altezza. Per palle piccole come il pallone questa approssimazione non vale.",
+        "sun": "Il Sole ha 109 volte il raggio della Terra. Eppure con un metro in più la corda lì arriva solo a 580,5 m, 4,8 volte tanto. E sulla Terra basta un millimetro per tirarla su di 1,2 m in un punto.",
+        "link_eratosthenes": "Come si scoprì quanto è grande la Terra lo mostra"
+      },
+      "computed": {
+        "solve": "Tutt’intorno basta una divisione. Per il singolo punto l’equazione non si può risolvere rispetto all’angolo. La pagina lavora con la sua tangente t e la migliora passo dopo passo con il metodo di Newton:",
+        "newton": "f è l’errore: quanta corda in più di quella che c’è servirebbe con questo t, diviso per 2R. La pagina parte da un t troppo grande e continua finché non diminuisce più.",
+        "digits": "Per la Terra tangente e angolo sono quasi uguali. Se il computer li sottraesse, quasi tutte le cifre andrebbero perse. Perciò sotto t = 0,1 la pagina usa una serie da cui le parti uguali sono già state tolte.",
+        "left_out": "Qui le palle sono lisce e rotonde. Mancano le montagne, i mari e lo schiacciamento della Terra, come pure lo spessore e il peso della corda. Soprattutto, questa corda non si allunga da sé. Un metro è solo un quarantamilionesimo della sua lunghezza; una corda vera cederebbe di altrettanto con una lieve trazione."
+      },
+      "sweet": {
+        "turn": "Un quadrato mostra dove va il metro aggiunto. Lungo i lati la corda è lunga esattamente quanto il quadrato. Ne serve di più solo agli angoli:",
+        "same": "Fare un giro significa ruotare una volta per intero, e questo costa sempre un cerchio completo che ha per raggio la distanza. Che si ruoti in quattro angoli o pian piano intorno alla Terra non cambia nulla. La circonferenza non conta.",
+        "point": "Se si tira su la corda in un punto, la grandezza invece conta. Più la palla è grande, più dolcemente sale la corda: sulla Terra con soli 0,35°. Su una via così piatta il tratto diritto è appena più lungo dell’arco. Perciò lì un metro basta per quasi 79 km."
+      },
+      "symbols": {
+        "R": "raggio della palla",
+        "h": "altezza della corda sopra la palla",
+        "d": "corda aggiunta",
+        "theta": "angolo al centro della palla tra il punto più alto e il punto in cui la corda si appoggia",
+        "t": "tangente dell’angolo cercato",
+        "f": "errore di t",
+        "next": "il valore successivo di t, migliore"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ropeearth": {
+          "cat": {
+            "title": "Un metro in più: 15,9 cm",
+            "setting": "Terra, 1 m di corda in più, uguale tutt’intorno.",
+            "reads": "L’altezza della corda.",
+            "why": "Verifica la risposta nota dell’indovinello: un metro diviso per 2π."
+          },
+          "metre": {
+            "title": "Un metro di altezza: 6,28 m in più",
+            "setting": "Terra, 6,283 m di corda in più, uguale tutt’intorno.",
+            "reads": "L’altezza della corda.",
+            "why": "Verifica la domanda inversa: con 2π metri in più la corda deve stare a un metro di altezza."
+          },
+          "belt": {
+            "title": "Sei metri in più, in un punto: 402 m",
+            "setting": "Terra, 6 m di corda in più, tirata su in un punto.",
+            "reads": "L’altezza del punto più alto.",
+            "why": "Confronta con la soluzione di un indovinello di IBM Research. Lì la Terra ha un raggio di 6400 km, qui di 6378 km, e il risultato di lì è arrotondato al metro; perciò la pagina si scosta di poco meno di un metro."
+          },
+          "football": {
+            "title": "Il pallone: anche qui 15,9 cm",
+            "setting": "Pallone da calcio, 1 m di corda in più, uguale tutt’intorno.",
+            "reads": "L’altezza della corda.",
+            "why": "Verifica se la palla più piccola dà lo stesso risultato della Terra.",
+            "step": "Secondo le regole un pallone da calcio ha una circonferenza da 68 a 70 cm, in mezzo 69 cm. Con un metro in più sono 169 cm. Le due circonferenze divise per 2π danno 26,9 e 11,0 cm, e la differenza è 15,9 cm."
+          },
+          "millimetre": {
+            "title": "Un millimetro in più: 1,2 m",
+            "setting": "Terra, 1 mm di corda in più, tirata su in un punto.",
+            "reads": "L’altezza del punto più alto.",
+            "why": "Confronta il pezzo aggiunto più piccolo con l’affermazione che 0,75 mm bastano per un metro di altezza.",
+            "step": "L’altezza cresce con la corda aggiunta elevata a 2/3. Da 0,75 mm a 1 mm la corda è 4/3 volte tanta, quindi l’altezza è (4/3) elevato a 2/3 = 1,21 volte tanta."
+          },
+          "tent": {
+            "title": "Un metro in più, in un punto: 121,5 m",
+            "setting": "Terra, 1 m di corda in più, tirata su in un punto.",
+            "reads": "L’altezza del punto più alto.",
+            "why": "Verifica il metodo di Newton con un altro: l’angolo si cerca dimezzando cento volte.",
+            "step": "La fonte imposta l’equazione per 6 m in più: ogni tratto diritto è 3 m più lungo del suo arco. Per 1 m sono 0,5 m. Dimezzando si trova l’angolo 0,00617, e da esso l’altezza R(1/cos θ − 1) = 121,5 m."
+          }
+        }
+      },
+      "symbols": {
+        "ropeearth_h": "altezza della corda sopra la palla",
+        "ropeearth_d": "corda aggiunta",
+        "ropeearth_R": "raggio della palla",
+        "ropeearth_theta": "angolo tra il punto più alto e l’appoggio",
+        "ropeearth_U": "circonferenza del pallone, 0,69",
+        "ropeearth_h1": "altezza nella fonte, 1",
+        "ropeearth_d1": "corda aggiunta nella fonte, 0,00075"
+      }
+    }
+  }
+}

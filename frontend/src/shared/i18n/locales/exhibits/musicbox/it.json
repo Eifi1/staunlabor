@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "musicbox": {
+      "at": {
+        "drum": "In un carillon gira un cilindro con piccole puntine. Ogni puntina solleva la punta di una lamella d’acciaio e la lascia andare: la lamella oscilla e suona. Dopo un giro la melodia ricomincia.",
+        "you": "Qui le puntine le mette Lei. Il cilindro ha otto piste, una per nota, e 16 posti tutt’intorno. Accenda il suono, giri più in fretta o più piano, e tolga al pettine le lamelle di riserva."
+      },
+      "view_drum": "Un cilindro coricato pieno di puntine e, sotto, un pettine di lamelle d’acciaio, a sinistra le lunghe per le note gravi, a destra le corte per le acute; una lamella pizzicata si illumina",
+      "notes": {
+        "n0": "do",
+        "n1": "re",
+        "n2": "mi",
+        "n3": "fa",
+        "n4": "sol",
+        "n5": "la",
+        "n6": "si",
+        "n7": "do′"
+      },
+      "play": {
+        "title": "Comporre una melodia",
+        "hint": "Lasci scorrere la melodia una volta per intero. Poi metta o tolga puntine nella griglia, oppure svuoti il cilindro e ricominci.",
+        "caption": "Il cilindro di fronte: le puntine scendono dall’alto e in basso ognuna tocca la punta della sua lamella. La lamella è illuminata finché oscilla; l’oscillazione stessa non è disegnata. La linea tratteggiata è la giuntura dove la melodia ricomincia.",
+        "tune": "Melodia",
+        "sound_hint": "Ogni puntina suona quando lascia andare la sua lamella, finché il cilindro gira.",
+        "grid": "Il cilindro srotolato: otto note una accanto all’altra, 16 posti uno sotto l’altro",
+        "place": "{{note}}, posto {{place}}",
+        "grid_caption": "Il cilindro srotolato, l’inizio della melodia in alto. Punto: una puntina. Anello: una puntina che tocca la sua lamella mentre oscilla ancora.",
+        "clear": "Svuotare il cilindro",
+        "turn": "Un giro",
+        "turn_hint": "Quanto dura tutta la melodia. Le note arrivano più in fretta o più piano, la loro altezza resta.",
+        "rest": "Riposo di una lamella",
+        "rest_hint": "Se la puntina seguente arriva prima, la lamella oscilla ancora e la nota viene soffocata.",
+        "spare": "Lamelle di riserva",
+        "spare_hint": "Se una nota torna troppo presto, il pettine riceve per lei altre lamelle della stessa altezza.",
+        "pins": "Puntine",
+        "pins_note": "su 128 posti",
+        "teeth": "Lamelle del pettine",
+        "teeth_note": "almeno una per ciascuna delle otto note",
+        "step": "Da un posto all’altro",
+        "step_note": "un sedicesimo di giro",
+        "soonest": "Ritorno più breve",
+        "soonest_note": "tra due puntine della stessa nota",
+        "fly": "Freno ad aria",
+        "fly_note": "trattiene il cilindro con l’aria",
+        "tunes": {
+          "twinkle": "Brilla, brilla la stellina",
+          "jacques": "Fra Martino",
+          "scale": "Scala",
+          "roll": "Sempre la stessa nota"
+        },
+        "status": {
+          "empty": "Sul cilindro non c’è nessuna puntina: gira in silenzio.",
+          "caught": "Puntine che toccano la loro lamella mentre oscilla ancora: {{caught}} su {{pins}}. Lì la nota precedente si interrompe.",
+          "spare": "Lamelle di riserva nel pettine: {{spare}}. Così nessuna puntina tocca una lamella che oscilla ancora.",
+          "clean": "Basta una lamella per nota: nessuna puntina ne tocca una che oscilla ancora."
+        }
+      },
+      "model": {
+        "when_intro": "Il cilindro gira in modo uniforme. Così un posto sulla sua circonferenza diventa un tempo.",
+        "when": "La puntina al posto m, contato dall’inizio della melodia, tocca a turno dopo m sedicesimi di giro. Con 15 s ci sono 0,94 s tra due posti.",
+        "which_intro": "Il posto lungo il cilindro decide quale lamella tocca la puntina. Una lamella è una striscia d’acciaio fissata a un’estremità, e la sua lunghezza fa la nota.",
+        "which": "La frequenza dell’oscillazione più lenta di una lamella. La lunghezza sta al quadrato sotto la linea: per salire di un’ottava basta accorciare la lamella del 29 %.",
+        "which_numbers": "In acciaio spesso 0,5 mm la lamella del do grave (523,3 Hz) è lunga 27,9 mm, quella del do acuto (1046,5 Hz) 19,7 mm.",
+        "weights": "Nei carillon veri le lamelle gravi portano sotto un peso che abbassa la loro nota. Senza questi pesi il pettine di un meccanismo odierno a 18 lamelle dovrebbe essere più lungo di circa il 40 %, dice l’ingegnere Bill Hammack, che ne ha smontato uno.",
+        "brake": "Perché la molla non si scarichi di colpo, il cilindro muove con degli ingranaggi un piccolo freno ad aria. Nel meccanismo di Hammack fa 869 giri mentre il cilindro ne fa uno. Più va veloce, più l’aria lo trattiene. Con 15 s per giro sono 3478 giri al minuto."
+      },
+      "computed": {
+        "pitch_intro": "Il pettine della pagina suona una scala maggiore da do a do, accordata come un pianoforte.",
+        "pitch": "Dodici passi uguali fanno un’ottava, cioè il doppio. Il do grave sta tre semitoni sopra il la del diapason, quello acuto quindici.",
+        "share_intro": "Due puntine possono pizzicare la stessa lamella solo se tra loro passa il tempo di riposo. Vale anche attraverso la giuntura.",
+        "share": "a è la distanza tra le due puntine in posti, misurata per la via più breve attorno al cilindro.",
+        "search": "Per ogni nota il calcolo prova a distribuire tutte le puntine su una lamella, poi su due, e così via finché riesce. Ne esce il numero più piccolo possibile di lamelle.",
+        "chosen": "Abbiamo scelto i 16 posti, le otto note e lo spessore delle lamelle, e che tutte abbiano bisogno dello stesso riposo. Il riposo di 1 s dell’inizio è la regola pratica di un venditore per meccanismi a 18 lamelle.",
+        "left_out": "Tralasciati: i pesi sotto le lamelle, gli smorzatori che fermano una lamella prima della puntina seguente, il tempo che una puntina impiega a sollevarla, la molla che a poco a poco si allenta, e la scatola, che è ciò che rende sonoro il pettine. In realtà le lamelle gravi risuonano più a lungo delle acute.",
+        "sound": "Per ogni lamella si sente un suono puro con un armonico debole e breve; quanto in fretta si spegne segue il tempo di riposo ed è una nostra scelta. Una puntina vera, inoltre, gratta su una lamella che oscilla. Il suono resta spento finché non lo accende Lei; nulla viene salvato o inviato."
+      },
+      "sweet": {
+        "answer": "Come posti. Lungo il cilindro sta quale nota arriva, tutt’intorno quando arriva. Il cilindro è uno spartito arrotolato, e il pettine lo legge riga dopo riga.",
+        "places": "Ognuno dei 128 posti ha una puntina o nessuna. Ne risultano 2 alla 128 cilindri diversi, un numero di 39 cifre.",
+        "spare": "La melodia decide anche il pettine. In «Brilla, brilla la stellina» sei note vengono due volte di seguito. Con 15 s per giro ci sono solo 0,94 s tra loro, e una sola lamella oscillerebbe ancora. Perciò ognuna di queste note riceve una seconda lamella. Se il cilindro impiega 16 s o più per un giro, bastano otto lamelle. L’Encyclopædia Britannica del 1911 parla di tre o quattro lamelle per ogni tono.",
+        "speed": "Se il cilindro gira due volte più veloce, la melodia finisce in metà tempo, ma nessuna nota sale. L’altezza sta nel pettine, non nel cilindro.",
+        "shift": "Su un cilindro stanno più melodie, se dopo ogni giro lo si sposta di pochissimo di lato: allora sono altre puntine a toccare le lamelle. La Britannica parla di un massimo di 36 brani.",
+        "vinyl": "Un disco conserva il suono stesso invece delle note. Se gira più in fretta, salgono anche le note:",
+        "ruler": "Perché più corto suona più acuto lo mostra un righello:",
+        "fork": "E due lamelle così che oscillano l’una contro l’altra sono un diapason:"
+      },
+      "symbols": {
+        "t": "tempo dall’inizio della melodia alla puntina",
+        "m": "posto della puntina, contato da 0",
+        "T": "durata di un giro",
+        "f": "frequenza, oscillazioni al secondo",
+        "d": "spessore della lamella",
+        "L": "lunghezza della lamella",
+        "E": "modulo di Young, la rigidezza dell’acciaio",
+        "rho": "densità dell’acciaio",
+        "k": "semitoni sopra il la del diapason",
+        "a": "distanza tra due puntine della stessa nota, in posti",
+        "r": "tempo di riposo di una lamella"
+      }
+    },
+    "checks": {
+      "cases": {
+        "musicbox": {
+          "fly": {
+            "title": "Il freno ad aria: 3600 giri al minuto",
+            "setting": "Il cilindro fa un giro in 14,5 s.",
+            "reads": "Bill Hammack conta i denti di un meccanismo: la ruota della molla fa circa un giro e mezzo al minuto, il cilindro va 2,75 volte più veloce, il freno ancora 5,75 · 6,3 · 24 volte più veloce.",
+            "why": "Verifica gli ingranaggi dal cilindro al freno ad aria. Hammack arrotonda a 3600, perciò è ammesso lo 0,5 %."
+          },
+          "high_c": {
+            "title": "Il do acuto: 1046,502 Hz",
+            "setting": "La scala; si misura la sua nota più alta.",
+            "reads": "Wikipedia dà questa frequenza per il tasto 64 del pianoforte, C6.",
+            "why": "Verifica l’accordatura del pettine."
+          },
+          "octave": {
+            "title": "Un’ottava più su: il 29 % più corta",
+            "setting": "La scala; si confrontano le lamelle dei due do.",
+            "reads": "Secondo Wikipedia la lunghezza della trave incastrata sta al quadrato sotto la linea.",
+            "why": "Verifica le lunghezze delle lamelle.",
+            "step": "Il doppio della frequenza richiede metà del quadrato della lunghezza, quindi la lunghezza divisa per √2: 0,7071 volte."
+          },
+          "slow": {
+            "title": "17 s per giro: basta una lamella",
+            "setting": "«Brilla, brilla la stellina», il cilindro fa un giro in 17 s.",
+            "reads": "Un venditore consiglia di arrangiare una melodia per 17 s e chiede una seconda lamella quando una nota torna in meno di circa un secondo.",
+            "why": "Verifica quando una melodia fa a meno delle lamelle di riserva.",
+            "step": "Sei note vengono due volte di seguito, a un posto di distanza. Un posto dura 17 s / 16 = 1,0625 s, un po’ più del riposo di 1 s."
+          },
+          "spare": {
+            "title": "15 s per giro: sei lamelle di riserva",
+            "setting": "«Brilla, brilla la stellina», il cilindro fa un giro in 15 s.",
+            "reads": "Lo stesso venditore indica da 14 a 18 s per giro e da 4 a 10 lamelle doppie nella maggior parte dei pettini.",
+            "why": "Verifica quante lamelle chiede la melodia.",
+            "step": "Un posto dura 0,9375 s, due durano 1,875 s. Solo i vicini immediati sono troppo vicini. Do, re, mi, fa, sol e la hanno ciascuno una coppia così, e per una coppia basta una seconda lamella."
+          },
+          "four": {
+            "title": "Una nota in ogni posto: quattro lamelle",
+            "setting": "Sempre la stessa nota, il cilindro fa un giro in 8 s, il riposo è di 1,5 s.",
+            "reads": "L’Encyclopædia Britannica del 1911 indica tre o quattro lamelle per ogni tono.",
+            "why": "Verifica il numero più piccolo di lamelle nel caso più fitto della pagina.",
+            "step": "Un posto dura 0,5 s, quindi alla stessa lamella può toccare di nuovo solo dopo tre posti. In 16 posti serve al massimo cinque puntine. Per 16 puntine ci vogliono perciò quattro lamelle."
+          }
+        }
+      },
+      "symbols": {
+        "musicbox_T": "durata di un giro del cilindro",
+        "musicbox_r": "tempo di riposo di una lamella",
+        "musicbox_s": "tempo da un posto all’altro",
+        "musicbox_n": "giri del freno ad aria al minuto",
+        "musicbox_f": "frequenza, oscillazioni al secondo",
+        "musicbox_k": "numero del tasto del pianoforte, 64 per il do acuto",
+        "musicbox_L": "lunghezza della lamella"
+      }
+    }
+  }
+}

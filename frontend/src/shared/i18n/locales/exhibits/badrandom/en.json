@@ -1,0 +1,138 @@
+{
+  "experiments": {
+    "badrandom": {
+      "view_cloud": "A cube full of points, seen from above at a slant; its three edges are marked 1, 2 and 3",
+      "view_slice": "Two squares with points: with RANDU in slanting stripes, with MINSTD scattered everywhere",
+      "at": {
+        "cube": "A computer works out numbers between 0 and 1 that are meant to look random. Every three numbers in a row make a point: the first says how far to the right, the second how far back, the third how far up. So a cube fills with points.",
+        "turn": "Turn the cube. From almost every direction it is full of fog. Only from a few do the points fall into stripes: they all lie on a few planes, and you are seeing those from the edge."
+      },
+      "cloud": {
+        "caption": "Each point stands for three numbers in a row; the digits 1, 2 and 3 name their edges. It is drawn without perspective: what lies at the back is just as large."
+      },
+      "play": {
+        "title": "Turning the cloud of points",
+        "hint": "Let the cube turn, drag it yourself, or set it to the edge of the planes. Then take another machine.",
+        "again": "New start",
+        "to_edge": "To the edge",
+        "machine": "Random machine",
+        "machine_randu": "RANDU",
+        "machine_minstd": "MINSTD",
+        "machine_tiny": "Tiny",
+        "about_randu": "RANDU was in use mainly in the 1960s and 1970s. It takes the last number times 65539 and keeps the remainder after dividing by 2147483648.",
+        "about_minstd": "MINSTD was proposed in 1988 as a minimal standard. The recipe is the same, only with other numbers: times 16807, remainder after dividing by 2147483647.",
+        "about_tiny": "Tiny multiplies by 37, adds 1 and keeps the remainder after dividing by 128. After 128 numbers it starts over, and every further point falls on an old one.",
+        "yaw": "Turn",
+        "tilt": "Tilt",
+        "tilt_hint": "At 90° you look straight down.",
+        "points": "Points",
+        "planes_tile": "Planes with points",
+        "gap_tile": "Gap between planes, share of the edge",
+        "most_tile": "Most planes possible",
+        "sixes_tile": "Share of sixes, fair would be 16.7%",
+        "different_tile": "Different points",
+        "period_tile": "Numbers until it starts over",
+        "status": {
+          "striped": "Seen from the edge: {{points}} different points on {{planes}} planes.",
+          "off": "Your line of sight misses the planes by {{off}}°. Keep turning.",
+          "steep": "Your line of sight misses the planes by {{off}}°. From this high up no turning helps, only less tilt.",
+          "fine": "These points lie on planes too, on {{planes}} at most. The gap between them is {{gap}}% of the edge: too narrow to see."
+        }
+      },
+      "sweet": {
+        "answer": "Not by reckoning alone. Same start, same numbers: whoever knows the recipe and the last number knows all the rest. A good recipe hides this order, a bad one shows it as soon as you look from the right direction.",
+        "third": "With RANDU the order is in three numbers in a row: the third is six times the second minus nine times the first, and of that only the part after the decimal point. The picture below has only points whose second number is almost exactly one half. If you then know the first as well, there is hardly any choice left for the third.",
+        "caption": "A thin slice of the cloud: the first number to the right, the third one up. Of 30,000 points it shows those whose second number lies between 0.49 and 0.51.",
+        "why_hidden": "Why does nobody notice? Counted one by one the numbers are unremarkable: about a sixth would be sixes. And the stripes show only in a narrow range: look about 5° to the side, and each plane already smears as far as the next.",
+        "good": "MINSTD has planes too, like every machine of this kind. But they lie 59 times as close. In the cube they can no longer be seen, yet the numbers can still be predicted."
+      },
+      "model": {
+        "intro": "All three machines follow one recipe, the linear congruential generator: multiply, add, keep the remainder. Nothing else happens, and nothing about it is chance.",
+        "recipe": "This is how one number makes the next. Divided by m it lies between 0 and 1.",
+        "three": "RANDU’s factor is 65539, which is 2¹⁶ + 3. That makes it convenient for a computer. The price shows when it is applied twice in a row:",
+        "square": "Two steps are one multiplication by a². In it 2³² is a multiple of 2³¹ and drops out of the remainder. What is left is a short rule for three numbers in a row.",
+        "planes": "Divided by m the rule says: for every point this sum is a whole number. Each whole number gives a plane. Only the fifteen from −5 to 9 have room in the cube.",
+        "gap": "This is how far it is from one plane to the next, measured in edges of the cube: a little over one eleventh.",
+        "bound": "The points of every machine of this kind fit on at most this many planes. The bound is George Marsaglia’s. For RANDU it would be 2344 instead of 15.",
+        "left_out": "Left out: there are many other recipes, and devices that measure their chance instead of reckoning it. A recipe passes or fails many other tests as well; here it is only about the planes in space.",
+        "quantumdice_link": "Chance that nobody can work out, even knowing the recipe:",
+        "runs_link": "How to tell a made-up random row:",
+        "poissonrain_link": "Why real chance forms clumps:"
+      },
+      "computed": {
+        "exact": "The page reckons with whole numbers and so without rounding errors. For the planes it counts how many different whole numbers k occur among the points shown.",
+        "edge": "At this turn and tilt the line of sight lies exactly in RANDU’s planes. Without tilt it is 56.3°. The button solves the same equation for each machine.",
+        "others": "Each machine has a rule of its own with small whole numbers: 9, −6, 1 for RANDU, 90, −44, 631 for MINSTD, 2, 1, 1 for Tiny. It is the one whose planes lie farthest apart. The page speaks of stripes once a plane smears by less than half the gap across the depth of the cube; that threshold is our choice.",
+        "sources": "The basis is Wikipedia, the number sequence A096555 of the OEIS and a paper by Guy Steele and Sebastiano Vigna (2020), from which Tiny comes too. Its added 1 is our choice. Marsaglia’s paper of 1968, “Random Numbers Fall Mainly in the Planes”, was not read in the original."
+      },
+      "symbols": {
+        "x": "nth number of the machine, a whole number",
+        "u": "the same number divided by m, between 0 and 1",
+        "a": "the machine’s factor",
+        "c": "what is added: 1 for Tiny, otherwise 0",
+        "m": "number divided by",
+        "mod": "remainder of the division",
+        "a_randu": "RANDU’s factor, 65539",
+        "k": "number of the plane, a whole number",
+        "d": "distance from plane to plane, in edges of the cube",
+        "N": "number of planes in the cube",
+        "phi": "turn in degrees",
+        "theta": "tilt in degrees"
+      }
+    },
+    "checks": {
+      "cases": {
+        "badrandom": {
+          "sequence": {
+            "title": "RANDU’s 25th number",
+            "setting": "RANDU with the start 1.",
+            "reads": "Multiply 24 times and keep the remainder.",
+            "why": "Checks the reckoning number by number against the published sequence."
+          },
+          "planes": {
+            "title": "RANDU: 15 planes",
+            "setting": "RANDU, 2000 points.",
+            "reads": "The whole numbers that have room in the cube.",
+            "why": "Checks how many planes the points shown really lie on."
+          },
+          "bound": {
+            "title": "At most 2344 planes possible",
+            "setting": "RANDU, m = 2³¹.",
+            "reads": "The cube root of 6 times m, rounded down.",
+            "why": "Checks Marsaglia’s bound against the source’s value."
+          },
+          "round": {
+            "title": "Tiny repeats after 128 numbers",
+            "setting": "Tiny, 2000 points.",
+            "reads": "The round is as long as m.",
+            "why": "Checks that among 2000 points only 128 are different. 37 and 1 meet the source’s three conditions."
+          },
+          "gap": {
+            "title": "From plane to plane 9.2% of the edge",
+            "setting": "RANDU.",
+            "reads": "One over the length of the arrow (9, −6, 1).",
+            "why": "Checks the distance between the planes.",
+            "step": "The source’s rule, 9 times the first minus 6 times the second plus the third number, gives the arrow (9, −6, 1), which stands at right angles to the planes. Its length is the root of 81 + 36 + 1 = 118, the distance one over that length."
+          },
+          "edge": {
+            "title": "Without tilt, on the edge at 56.31°",
+            "setting": "RANDU, turn 56.31°, tilt 0°.",
+            "reads": "The tangent of the turn is 9 over 6.",
+            "why": "Checks the direction from which the stripes appear.",
+            "step": "The line of sight lies in the planes when it is at right angles to the arrow (9, −6, 1). Level, its direction is (cos φ, sin φ, 0). So 9 cos φ − 6 sin φ = 0."
+          }
+        }
+      },
+      "symbols": {
+        "badrandom_x": "nth number of the machine, a whole number",
+        "badrandom_u": "the same number divided by m, between 0 and 1",
+        "badrandom_m": "number divided by",
+        "badrandom_k": "number of the plane, a whole number",
+        "badrandom_d": "distance from plane to plane, in edges of the cube",
+        "badrandom_N": "number of planes in the cube",
+        "badrandom_phi": "turn in degrees",
+        "badrandom_P": "numbers until the machine starts over"
+      }
+    }
+  }
+}

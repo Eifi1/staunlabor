@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "airhockeyspin": {
+      "at": {
+        "table": "Due dischi uguali stanno su un tavolo da cui esce aria. Galleggiano e scivolano quasi senza attrito. Ciascuno pesa 50 g, è largo 90 mm e porta un listello diritto che passa per il centro. Un martello colpisce il listello: in un disco esattamente al centro, nell’altro di lato.",
+        "guess": "Il secondo disco vola e gira insieme. È per questo più lento? Provi a indovinare prima di lasciar andare i martelli."
+      },
+      "view_scene": "Due corpi uguali visti dall’alto su due corsie; quello in alto è colpito al centro, quello in basso di lato",
+      "view_energy": "L’energia dei due martelli in barre, divisa in volo, rotazione, resto nel martello e calore",
+      "view_chart": "Velocità del volo secondo il punto del colpo, a pari impulso e a pari colpo con tre martelli",
+      "scene": {
+        "middle": "colpito al centro",
+        "beside": "a {{offset}} dal centro"
+      },
+      "play": {
+        "title": "Una volta al centro, una volta di lato",
+        "hint": "Avvii i martelli. Poi passi da «stesso impulso» a «stesso colpo»: ora il corpo in basso resta indietro.",
+        "caption": "Al rallentatore: nell’immagine il corpo in alto impiega sempre {{seconds}} secondi; in basso a sinistra c’è il tempo vero. La velocità dei martelli prima del colpo è solo accennata. Il cerchietto grande è il punto colpito, quello piccolo il centro.",
+        "way": "Uguale per entrambi",
+        "ways": {
+          "push": "stesso impulso",
+          "swing": "stesso colpo"
+        },
+        "shape": "Corpo",
+        "shapes": {
+          "disc": "disco",
+          "bar": "asta"
+        },
+        "offset_mm": "Distanza dal centro",
+        "offset_mm_hint": "A che distanza dal centro il martello colpisce il corpo in basso. Al bordo sono 45 mm.",
+        "hammer_g": "Massa del martello",
+        "hammer_g_hint": "I corpi pesano 50 g. Un martello molto leggero dà quasi lo stesso impulso ovunque.",
+        "speed_cm_s": "Velocità del martello",
+        "speed_cm_s_hint": "La velocità del martello in alto. Con «stesso impulso» quello in basso arriva più veloce, con «stesso colpo» altrettanto veloce.",
+        "bounce": "Coefficiente di restituzione",
+        "bounce_hint": "Quanto bene rimbalza il martello: 1 significa senza perdite, 0 che non rimbalza affatto.",
+        "tiles": {
+          "push_middle": "Impulso al centro",
+          "push_beside": "Impulso di lato",
+          "hammer": "Martello in basso",
+          "spot": "Punto colpito, in basso",
+          "turns": "Giri in 60 cm",
+          "answers": "Quello in basso pesa come"
+        },
+        "status": {
+          "ready_push": "I due corpi ricevono lo stesso impulso, quello in basso a {{offset}} dal centro. Quale percorre per primo {{way}}?",
+          "ready_swing": "I due martelli sono ugualmente veloci, quello in basso colpisce a {{offset}} dal centro. Quale corpo percorre per primo {{way}}?",
+          "centre": "Anche il corpo in basso è stato colpito al centro. Entrambi volano a {{speed}} e nessuno gira.",
+          "push": "Entrambi volano alla stessa velocità, {{speed}}. Quello in basso compie in più {{turns}} giri in {{way}}. Per questo il suo martello è dovuto arrivare a {{faster}} invece che a {{swing}}.",
+          "push_alike": "Entrambi volano alla stessa velocità, {{speed}}. Quello in basso compie in più {{turns}} giri in {{way}}. Per questo il suo martello non è dovuto essere quasi più veloce.",
+          "swing": "Stesso colpo, ma meno impulso: il corpo in basso vola a {{slower}}, quello in alto a {{speed}}. In cambio quello in basso compie {{turns}} giri in {{way}}.",
+          "swing_alike": "Il corpo in basso vola quasi esattamente alla velocità di quello in alto, a {{slower}}, e compie {{turns}} giri in {{way}}."
+        }
+      },
+      "energy": {
+        "middle": "Martello in alto: {{energy}}",
+        "beside": "Martello in basso: {{energy}}",
+        "flight": "volo del corpo",
+        "spin": "rotazione del corpo",
+        "kept": "resta nel martello",
+        "heat": "calore e suono",
+        "caption": "Dove va l’energia di ciascun martello. Una barra più lunga significa che il martello ne portava di più."
+      },
+      "chart": {
+        "push": "stesso impulso",
+        "swing": "martello da {{mass}}",
+        "axis": "distanza dal centro, mm",
+        "caption": "Velocità del volo, confrontata con un colpo al centro, per il disco. A pari impulso il punto non conta. Le altre tre linee mostrano lo stesso colpo. A pari colpo è un martello pesante a perdere di più al bordo."
+      },
+      "sweet": {
+        "answer": "No, non a parità di impulso. La velocità con cui parte il centro di un corpo dipende solo da quanto impulso riceve, non da dove. Se il colpo cade di lato, la rotazione semplicemente si aggiunge.",
+        "source": "Non è gratis. All’inizio la rotazione contiene 14,2 mJ di energia, oltre ai 16 mJ del volo. Viene dal martello. Di lato il punto colpito cede più in fretta, a 151 invece che a 80 cm/s. Per dare comunque lo stesso impulso, il martello deve arrivare più veloce: a 119 invece che a 75 cm/s.",
+        "swing": "Chi invece colpisce entrambe le volte allo stesso modo vede davvero il secondo disco restare indietro. Poiché là fuori cede più facilmente, toglie meno impulso al martello. Con il martello da 100 g e a 30 mm dal centro raggiunge ancora il 63 % della velocità, con 500 g il 55 %.",
+        "bullet": "Da qui nasce un noto indovinello: un proiettile di fucile si conficca in un blocco di legno che colpisce dal basso. Nell’esperimento il blocco sale alla stessa altezza, colpito al centro o di lato, benché nel secondo caso giri. In questo modello il proiettile è un martello molto leggero che non rimbalza. Con 2 g cede quasi tutto il suo impulso anche a 30 mm dal centro: il disco raggiunge il 97 % della velocità, e il centro di massa comune di disco e proiettile vola esattamente alla stessa velocità. L’energia della rotazione manca al calore: il 93 invece del 96 % dell’energia del proiettile.",
+        "to_sweetspot": "Dove colpire con una racchetta perché il manico resti fermo:",
+        "to_baton": "Un bastone che gira mentre il suo centro segue tranquillo la traiettoria:",
+        "to_deadball": "Perché una palla che rimbalza spinge di più:"
+      },
+      "model": {
+        "push_intro": "Un colpo si misura con il suo impulso: forza per durata. Fa due cose che non si disturbano.",
+        "push": "A sinistra il volo del centro: la distanza b non compare. A destra la rotazione: cresce con la distanza ed è zero per un colpo al centro.",
+        "energy_intro": "L’impulso è uguale nei due casi, l’energia no. Il martello spinge davanti a sé il punto colpito, e di lato quel punto è più veloce.",
+        "energy": "L’energia del corpo è metà dell’impulso per la velocità del punto colpito. Si divide tra volo e rotazione. Colpito al bordo del disco, la rotazione ne contiene 2 volte quanto il volo; all’estremità dell’asta, 3 volte.",
+        "hammer_intro": "Quanto impulso dà un martello? Nel punto colpito non sente tutto il corpo, ma una massa più piccola.",
+        "hammer": "Sopra, questa massa più piccola: all’inizio 26,5 invece di 50 g. Sotto, l’impulso. Più lontano dal centro, più è piccolo a parità di velocità del martello.",
+        "light": "Se il martello è molto più leggero del corpo, conta quasi solo 1/M, e il punto del colpo importa poco.",
+        "left_out": "Nel modello mancano l’attrito e la resistenza dell’aria, il colpo non dura nulla e niente si piega. Dopo il primo colpo il martello viene tolto; altrimenti uno pesante seguirebbe il corpo. Il listello è calcolato senza peso. Serve perché una spinta liscia sul bordo di un disco rotondo punta sempre al centro: senza listello solo l’attrito potrebbe farlo girare."
+      },
+      "computed": {
+        "closed": "Qui non servono piccoli passi di tempo: dopo il colpo velocità e rotazione restano uguali, e tutto segue da formule.",
+        "inertia": "Quanto è difficile far girare un corpo: (a) il disco, (b) l’asta. Nell’asta la massa sta in media più vicina al centro.",
+        "heat": "Ciò che si perde in calore e suono. Con un coefficiente di restituzione di 1 è zero.",
+        "turns": "Quanti giri compie il corpo in 60 cm dipende solo dalla sua forma e dal punto colpito. Un colpo più forte rende più veloci volo e rotazione nella stessa misura."
+      },
+      "symbols": {
+        "v": "velocità del centro dopo il colpo",
+        "J": "impulso che il corpo riceve",
+        "m": "massa del corpo",
+        "omega": "velocità di rotazione dopo il colpo",
+        "b": "distanza del punto colpito dal centro",
+        "I": "momento d’inerzia del corpo attorno al suo centro",
+        "E": "energia del corpo dopo il colpo",
+        "mb": "massa che il martello sente in quel punto",
+        "e": "coefficiente di restituzione: velocità di allontanamento divisa per la velocità del martello prima",
+        "u": "velocità del martello prima del colpo",
+        "M": "massa del martello",
+        "B": "larghezza del disco o lunghezza dell’asta",
+        "W": "energia persa in calore e suono"
+      }
+    },
+    "checks": {
+      "cases": {
+        "airhockeyspin": {
+          "same": {
+            "title": "Colpita all’estremità, altrettanto veloce",
+            "setting": "Asta, stesso impulso, a 45 mm dal centro.",
+            "reads": "Il martello al centro dà 40 mN·s. Divisi per 50 g fanno 80 cm/s, e la distanza b non compare.",
+            "why": "Verifica il cuore della pagina: il centro vola altrettanto veloce anche se il colpo cade all’estremità."
+          },
+          "three": {
+            "title": "Tre volte più energia nella rotazione",
+            "setting": "Asta, stesso impulso, a 45 mm dal centro.",
+            "reads": "L’energia della rotazione divisa per quella del volo, per un colpo all’estremità di un’asta.",
+            "why": "Verifica che l’energia della rotazione si aggiunge e non è tolta al volo."
+          },
+          "disc": {
+            "title": "Di quanto gira il disco",
+            "setting": "Disco, stesso impulso, a 45 mm dal centro; percorso di 60 cm.",
+            "reads": "L’angolo in radianti è 2 volte il percorso diviso per il raggio di 45 mm, qui convertito in gradi.",
+            "why": "Verifica la rotazione lungo il percorso con un esperimento su un tavolo ad aria. Là un filo tira il bordo invece di un martello che colpisce; il rapporto è lo stesso."
+          },
+          "lump": {
+            "title": "All’estremità l’asta sembra quattro volte più leggera",
+            "setting": "Asta, a 45 mm dal centro.",
+            "reads": "Per l’asta m·b² all’estremità è 3 volte I. Di 50 g ne restano 12,5.",
+            "why": "Verifica la massa che il martello sente con una pagina sulle spade."
+          },
+          "still": {
+            "title": "L’altra estremità resta ferma",
+            "setting": "Asta, stesso impulso, a 15 mm dal centro, un sesto della lunghezza.",
+            "reads": "All’estremità lontana volo e rotazione si annullano proprio nel primo istante.",
+            "why": "Verifica volo e rotazione insieme nel centro di percussione dell’asta."
+          },
+          "ball": {
+            "title": "Una palla colpisce un’asta",
+            "setting": "Asta, stesso colpo, a 15 mm dal centro; martello da 10 g, 120 cm/s, restituzione 0,6.",
+            "reads": "La velocità dell’asta da quantità di moto, momento angolare e restituzione.",
+            "why": "Verifica lo stesso colpo con un esercizio. Là asta e palla sono cento volte più pesanti e la palla dieci volte più veloce; i rapporti sono gli stessi.",
+            "step": "Le tre equazioni della fonte sono risolte per la velocità dell’asta: 3,03 m/s nell’esercizio, un decimo qui. Il foglio delle soluzioni della fonte dà 3,09 m/s; sbaglia tre volte (0,6 invece di 6, un segno scambiato e una frazione capovolta), perciò qui vale il risultato delle equazioni."
+          }
+        }
+      },
+      "symbols": {
+        "airhockeyspin_v": "velocità del centro dopo il colpo",
+        "airhockeyspin_m": "massa del corpo",
+        "airhockeyspin_B": "lunghezza dell’asta",
+        "airhockeyspin_b": "distanza del punto colpito dal centro",
+        "airhockeyspin_M": "massa del martello",
+        "airhockeyspin_u": "velocità del martello prima del colpo al centro",
+        "airhockeyspin_e": "coefficiente di restituzione",
+        "airhockeyspin_J": "impulso che il corpo riceve",
+        "airhockeyspin_Er": "energia della rotazione",
+        "airhockeyspin_Ev": "energia del volo",
+        "airhockeyspin_phi": "angolo di cui gira il disco",
+        "airhockeyspin_s": "percorso del centro",
+        "airhockeyspin_R": "raggio del disco",
+        "airhockeyspin_mb": "massa che il martello sente in quel punto",
+        "airhockeyspin_I": "momento d’inerzia del corpo attorno al suo centro",
+        "airhockeyspin_omega": "velocità di rotazione dopo il colpo"
+      }
+    }
+  }
+}

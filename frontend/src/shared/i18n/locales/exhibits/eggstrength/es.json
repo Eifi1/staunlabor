@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "eggstrength": {
+      "view_scene": "La punta de un huevo en sección, la cáscara coloreada según tracción y compresión, con la fuerza y las grietas",
+      "view_chart": "La mayor tracción en la cara exterior de la cáscara según la fuerza, desde dentro y desde fuera, con la resistencia de la cáscara",
+      "at": {
+        "stand": "En el suelo hay dos cartones de huevos crudos, todos con la punta hacia el mismo lado. Alguien se sube con cuidado y los huevos aguantan.",
+        "one": "Al lado hay un solo huevo. Presione su extremo desde fuera y luego desde dentro, donde picaría un pollito. ¿Cuánta fuerza hace falta para romper la cáscara?"
+      },
+      "play": {
+        "title": "Cargue un huevo",
+        "hint": "Ponga a alguien sobre los huevos y quite huevos. Después presione un solo huevo, primero desde fuera y luego desde dentro.",
+        "caption": "Los últimos milímetros de un huevo, cortados y muy ampliados, con el grosor de la cáscara a escala. Cuanto más intenso el color, mayor la tensión; a partir de la resistencia de la cáscara ya no se intensifica. Los trazos oscuros muestran dónde empieza una grieta.",
+        "to_fewest": "Los menos huevos posibles",
+        "to_break": "Hasta la rotura",
+        "way": "Carga",
+        "ways": {
+          "stand": "De pie sobre huevos",
+          "press": "Un huevo desde fuera",
+          "peck": "Un huevo desde dentro"
+        },
+        "person_kg": "Masa de la persona",
+        "person_kg_hint": "Aquí el peso se reparte por igual entre todos los huevos.",
+        "eggs": "Número de huevos",
+        "eggs_hint": "Dos cartones de una docena son 24 huevos.",
+        "force_n": "Fuerza sobre el huevo",
+        "force_n_hint": "10 N es más o menos el peso de un kilogramo.",
+        "thickness_mm": "Grosor de la cáscara",
+        "thickness_mm_hint": "Unos 0,38 mm en un huevo de gallina. Con el doble de grosor soporta desde fuera unas cuatro veces más.",
+        "spot_mm": "Ancho de la zona presionada",
+        "spot_mm_hint": "Pequeña como una aguja o más ancha, como la punta de un pico. Desde dentro importa mucho, desde fuera poco.",
+        "radius_mm": "Radio de la curvatura",
+        "radius_mm_hint": "Unos 13 a 15 mm en el extremo puntiagudo, 16 a 18 mm en el romo y 35 a 39 mm en el costado.",
+        "break_n": "El huevo se rompe con",
+        "crack_n": "Primera grieta con",
+        "outer_mpa": "Mayor tracción, cara exterior",
+        "inner_mpa": "Mayor tracción, cara interior",
+        "dent_mm": "Profundidad del hundimiento",
+        "status": {
+          "none": "Todavía no presiona nada sobre el huevo.",
+          "stand": "Cada uno de los {{eggs}} huevos soporta {{force}} N y todos aguantan. En este modelo el límite es de {{limit}} N por huevo.",
+          "stand_broken": "Cada uno de los {{eggs}} huevos tendría que soportar {{force}} N, y es demasiado: en este modelo el límite es de {{limit}} N por huevo. Harían falta al menos {{fewest}} huevos.",
+          "press": "Desde fuera el huevo resiste {{force}} N. En este modelo el límite es de {{limit}} N.",
+          "press_broken": "Con {{force}} N desde fuera el huevo se rompe: la cara exterior se desgarra junto a la zona presionada y la grieta se aleja de ella. En este modelo el límite es de {{limit}} N.",
+          "peck": "Desde dentro el huevo resiste {{force}} N. En este modelo el límite es de {{limit}} N.",
+          "peck_broken": "Con {{force}} N desde dentro el huevo se rompe: la cara exterior se desgarra justo encima de la zona presionada y la grieta la atraviesa. En este modelo el límite es de {{limit}} N.",
+          "cracked": "Por dentro, bajo la carga, la cáscara tiene una grieta fina que se ha detenido."
+        }
+      },
+      "scene": {
+        "force": "Fuerza por huevo:",
+        "limit": "Se rompe con:",
+        "outside": "fuera",
+        "inside": "dentro",
+        "pull": "estirada",
+        "press": "comprimida"
+      },
+      "chart": {
+        "pull": "Mayor tracción exterior en MPa",
+        "force": "Fuerza sobre el huevo en N",
+        "strength": "resistencia de la cáscara",
+        "peck": "desde dentro",
+        "press": "desde fuera",
+        "caption": "El huevo de la página. Donde una línea alcanza la resistencia, el huevo se rompe (puntos). Los círculos muestran dónde se rompieron las medias cáscaras en el ensayo: con 2,6 N desde dentro y 49 N desde fuera."
+      },
+      "sweet": {
+        "inside": "La cáscara de huevo aguanta bien que la compriman y mal que la estiren. Si algo empuja desde dentro, la cáscara se curva hacia fuera y su cara exterior se estira justo encima de esa zona. Allí empieza una grieta, y la atraviesa. En este modelo bastan 2,3 N, más o menos el peso de 240 g.",
+        "outside": "Si algo presiona desde fuera, la que se estira es la cara interior, bajo esa zona. También allí empieza pronto una grieta, en este modelo con 3,4 N. Pero hacia fuera entra en cáscara comprimida y se detiene. El huevo solo se rompe cuando la cara exterior se desgarra a cierta distancia de la zona. Allí la tracción es máxima en todo un anillo; en un punto de él empieza una grieta que se aleja de la carga. Para eso hacen falta 64 N, el peso de 6,5 kg.",
+        "chick": "Así que en este modelo hace falta mucha menos fuerza desde dentro que desde fuera, si se presiona despacio y en una zona igual de ancha. Eso favorece a un pollito que pica desde dentro. Antes de nacer le ayuda algo más: la cáscara de un huevo incubado es un 7,3 % más fina. En este modelo eso reduce la fuerza necesaria en un 12 %. Con qué fuerza pica de verdad un pollito, el modelo no lo dice."
+      },
+      "model": {
+        "intro": "Aquí la cáscara es una esfera hueca y fina de un material uniforme y frágil. La tensión es fuerza entre superficie: 1 MPa es 1 N sobre cada milímetro cuadrado. Si la cáscara se desgarra, lo hace donde la tracción alcanza su resistencia. F. Liu y otros midieron en huevos de gallina 19,9 MPa, con una incertidumbre de 2,5 MPa.",
+        "pull": "La tracción crece con la fuerza y disminuye con el cuadrado del grosor. El número c depende de dónde se mire. En el huevo de la página, empujado desde dentro, es 1,24 en la cara exterior, encima de la carga. Presionado desde fuera es como mucho 0,0451 en la cara exterior, en un anillo a 5,4 mm de la carga.",
+        "first": "Con presión desde fuera, la tracción en la cara interior bajo la carga es mucho mayor que en el anillo. Que la grieta se detiene allí lo mostraron Liu y otros con huevos y con un cálculo más fino. El modelo lo toma de ellos. Cuándo empieza, el modelo lo acierta mal: con 49 N desde fuera, Liu y otros dan 480 MPa en la cara interior bajo la carga; el modelo, 288 MPa. Según ellos, la grieta empezaría ya con unos 2 N y no con 3,4 N.",
+        "breaks": "El huevo se rompe cuando la tracción en la cara exterior alcanza la resistencia. Como c es algo más de 27 veces mayor desde dentro que desde fuera, desde dentro basta una fracción de la fuerza.",
+        "measured": "Liu y otros midieron en medias cáscaras 49 N desde fuera y 2,6 N desde dentro. El modelo da 63,7 N y 2,31 N: por fuera un 30 % de más, por dentro un 11 % de menos. El ancho de la zona presionada, 1 mm, es una suposición nuestra. Entre 0,5 y 3 mm el límite desde dentro sube de 1,7 a 5,0 N; desde fuera, solo de 63 a 70 N.",
+        "stand": "Quien se pone de pie sobre huevos reparte su peso. Si 24 huevos soportan 75 kg por igual, a cada uno le tocan 30,6 N. En este modelo bastarían 12 huevos; con los 49 N medidos serían 16. Los huevos reales no son todos igual de resistentes, y al subirse el peso no se reparte por igual.",
+        "side": "En el costado el huevo es más plano que en los extremos. En el modelo eso apenas cambia nada desde fuera, un 1 % como mucho. I. Křivánek y otros midieron huevos de cuatro razas entre dos placas: presionados de través se rompieron con un 12 a 20 % menos de fuerza que por el extremo puntiagudo.",
+        "to_dome": "También una cúpula de piedras aguanta la compresión, pero no la tracción:",
+        "to_arch": "Cómo un arco lleva una carga solo con compresión:",
+        "to_vinegar": "Lo que queda del huevo cuando la cáscara ha desaparecido:",
+        "left_out": "No se tienen en cuenta: las diferencias de un huevo a otro, los poros y los pequeños defectos, la estructura fina de la cáscara, una zona que crece con la fuerza los golpes y la membrana interior. Esa membrana importa: según un comunicado sobre un trabajo de 2026 en la revista Nature, que examinó huevos de emú, con una carga desde fuera puede quedar entera aunque la cáscara se agriete, y desde dentro se rasga con facilidad."
+      },
+      "computed": {
+        "intro": "Se busca cuánto se hunde la cáscara en cada punto. Dos cosas se oponen: cuesta doblarla y, como es curva, un hundimiento tiene que comprimirla.",
+        "shell": "A la izquierda, la flexión y la curvatura; a la derecha, la presión de la carga. La ecuación vale para hundimientos pequeños frente al grosor de la cáscara. Con 49 N desde fuera, aquí el hundimiento es de 0,08 mm.",
+        "length": "Solo hasta más o menos esta distancia de la carga se dobla la cáscara, 1,4 mm en el huevo de la página. Más lejos soporta la carga solo por su curvatura.",
+        "faces": "Del hundimiento salen la fuerza en la cáscara y el momento flector, ambos por milímetro de ancho. El signo más vale para la cara interior, el menos para la exterior.",
+        "search": "La ecuación no se resuelve por pasos, sino con las funciones de Kelvin, parientes de las de Bessel, como sumas de 45 términos. El navegador busca la mayor tracción a lo largo de la cáscara, de nuevo cada vez que se mueve un control."
+      },
+      "symbols": {
+        "sigma": "mayor tracción en una cara de la cáscara",
+        "c": "número para el lugar y el sentido de la carga",
+        "F": "fuerza sobre un huevo",
+        "t": "grosor de la cáscara",
+        "FB": "fuerza con la que se rompe el huevo",
+        "S": "resistencia de la cáscara a la tracción, 19,9 MPa",
+        "m": "masa de la persona",
+        "g": "aceleración de la caída libre, 9,80665 m/s²",
+        "n": "número de huevos",
+        "D": "rigidez a la flexión, E·t³/(12·(1 − ν²))",
+        "w": "profundidad del hundimiento",
+        "E": "módulo de elasticidad de la cáscara, 30 000 MPa",
+        "R": "radio de la curvatura",
+        "p": "presión de la carga sobre la zona presionada",
+        "l": "longitud de flexión",
+        "nu": "coeficiente de Poisson, 0,3",
+        "N": "fuerza en la cáscara por milímetro de ancho, positiva si es tracción",
+        "M": "momento flector por milímetro de ancho, positivo si estira la cara interior"
+      }
+    },
+    "checks": {
+      "cases": {
+        "eggstrength": {
+          "inside": {
+            "title": "Desde dentro: 25,2 MPa",
+            "setting": "Un huevo empujado desde dentro con 2,6 N, de 0,38 mm de grosor, la zona de 1 mm de ancho.",
+            "reads": "Liu y otros 2024: con 2,6 N la mayor tracción está en la cara exterior, encima de la carga, 25,2 MPa.",
+            "why": "Comprueba la tracción encima de la carga con un cálculo más fino por elementos finitos. Se admite un 15 %: no se indica el ancho de su zona, y aquí importa mucho."
+          },
+          "outside": {
+            "title": "Desde fuera: 17,3 MPa en el anillo",
+            "setting": "Un huevo presionado desde fuera con 49 N.",
+            "reads": "Liu y otros 2024: con 49 N la tracción en la cara exterior, junto a la carga, llega a 17,3 MPa.",
+            "why": "Comprueba la tracción en el anillo, que decide la rotura. Se admite un 15 %: el modelo toma una esfera fina; la fuente, un cuerpo grueso con forma de huevo."
+          },
+          "ring": {
+            "title": "Dónde empieza la grieta: a 15° de la punta",
+            "setting": "Un huevo presionado desde fuera con 49 N, de 18 mm de radio.",
+            "reads": "Liu y otros 2024: una grieta empieza a unos 75°; la punta está a 90°.",
+            "why": "Comprueba el lugar de la mayor tracción con la grieta del ensayo. Se admite un 20 %: el ángulo solo se da aproximado. El cálculo de la fuente sitúa el lugar más cerca de la carga, a 11° de la punta."
+          },
+          "breaks": {
+            "title": "La rotura desde fuera: 49 N",
+            "setting": "Un huevo presionado desde fuera.",
+            "reads": "Liu y otros 2024: las medias cáscaras se rompieron desde fuera con 49,0 N; la resistencia de la cáscara es de 19,9 ± 2,5 MPa.",
+            "why": "Comprueba la fuerza que rompe el huevo con el ensayo. Se admite un 35 %: solo la resistencia ya se conoce con un 13 % de margen, y los huevos reales tienen defectos."
+          },
+          "dent": {
+            "title": "El hundimiento: 0,084 mm",
+            "setting": "Un huevo presionado desde fuera con 49 N, la zona lo más estrecha posible, 0,5 mm.",
+            "reads": "Sun y Paulose 2021: la rigidez de una cáscara esférica con una carga en un punto.",
+            "why": "Comprueba la profundidad del hundimiento con la fórmula de una carga puntual. Se admite un 2 %: la zona de la página nunca es del todo un punto."
+          },
+          "waves": {
+            "title": "La misma tracción por otro camino",
+            "setting": "Un huevo empujado desde dentro con 10 N, la zona de 3 mm de ancho.",
+            "reads": "Sun y Paulose 2021: la rigidez sale de una suma de ondas de todas las longitudes. Liu y otros 2024: módulo de elasticidad y resistencia.",
+            "why": "Comprueba las funciones de Kelvin con un cálculo que prescinde de ellas. Se admite una cienmilésima, lo máximo que falta al cortar la suma.",
+            "step": "La carga se descompone en ondas. Cada onda dobla la cáscara y la comprime, y su parte está en la fracción g. Todas las partes juntas dan 39,7 MPa encima de la carga."
+          }
+        }
+      },
+      "symbols": {
+        "eggstrength_sigma": "mayor tracción en la cara exterior",
+        "eggstrength_c": "número para el lugar y el sentido de la carga",
+        "eggstrength_F": "fuerza sobre el huevo",
+        "eggstrength_t": "grosor de la cáscara",
+        "eggstrength_R": "radio de la curvatura",
+        "eggstrength_nu": "coeficiente de Poisson, 0,3",
+        "eggstrength_phi": "ángulo entre la carga y la grieta",
+        "eggstrength_s": "distancia del anillo a la carga, a lo largo de la cáscara",
+        "eggstrength_FB": "fuerza con la que se rompe el huevo",
+        "eggstrength_S": "resistencia de la cáscara a la tracción",
+        "eggstrength_w": "profundidad del hundimiento",
+        "eggstrength_kappa": "rigidez a la flexión",
+        "eggstrength_Y": "rigidez al estiramiento",
+        "eggstrength_E": "módulo de elasticidad de la cáscara",
+        "eggstrength_k": "número de onda, medido en longitudes de flexión",
+        "eggstrength_m": "mitad del ancho de la zona, dividida por la longitud de flexión",
+        "eggstrength_J1": "función de Bessel de primer orden",
+        "eggstrength_g": "parte de una onda"
+      }
+    }
+  }
+}

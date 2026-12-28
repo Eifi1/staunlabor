@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "magnetswitch": {
+      "at": {
+        "knob": "Un pequeño bloque de hierro sujeta una placa de acero con un peso. Gire el mando y la placa cae. No hay cable ni batería: dentro del bloque hay dos imanes permanentes. Estos imanes conmutables sujetan aparatos a superficies de acero en talleres y laboratorios.",
+        "see": "A la izquierda, el bloque está cortado; a la derecha se ven sus dos imanes desde arriba. El inferior está fijo, el superior gira con el mando. El polo norte es rojo."
+      },
+      "view_scene": "Un bloque de hierro con dos imanes superpuestos sobre una placa de acero con un peso; al lado, los dos imanes desde arriba",
+      "view_pull": "La fuerza de tracción según el ángulo del mando, con el peso de la carga",
+      "view_moment": "El par en el mando según su ángulo, sobre la placa y en el aire",
+      "scene": {
+        "upper": "Arriba: girado {{angle}}°",
+        "lower": "Abajo: fijo"
+      },
+      "chart": {
+        "along": "Ángulo del mando",
+        "pull": "Tracción, respecto a «encendido»",
+        "load": "Peso de la carga",
+        "air": "Par en el aire, N·m",
+        "plate": "Par sobre la placa, N·m"
+      },
+      "play": {
+        "title": "Girar el mando",
+        "hint": "Apague y vuelva a encender, o gire despacio y mire cuándo cae la placa.",
+        "caption": "Las líneas muestran el flujo magnético, cuatro por todo el flujo de un imán. No se dibuja lo que escapa por las ranuras entre las mitades de hierro ni el flujo por una placa que ha caído. El entrehierro está dibujado más ancho de lo que es. Cuando la fuerza vuelve a bastar, la placa se ha colocado de nuevo.",
+        "angle": "Ángulo de giro",
+        "angle_hint": "0° es «encendido»: norte sobre norte. 180° es «apagado»: norte sobre sur.",
+        "load": "Carga con la placa",
+        "gap": "Entrehierro",
+        "gap_hint": "Pintura, óxido o suciedad entre el imán y la placa, igual de gruesos en ambos polos.",
+        "remanence": "Potencia de los imanes",
+        "remanence_hint": "La remanencia: el campo que queda en el material. Los imanes de neodimio tienen de 1 a 1,3 T, la ferrita unos 0,35 T.",
+        "turn_off": "Apagar",
+        "turn_on": "Encender",
+        "turn_half": "Girar a medias",
+        "carries": "Sostiene hasta",
+        "moment": "Par con la placa puesta",
+        "air_moment": "Lo mismo sin placa",
+        "status": {
+          "holds": "Ángulo {{angle}}°: la placa aguanta. El imán tira con {{pull}} N, la carga pesa {{weight}} N.",
+          "falls": "Ángulo {{angle}}°: la placa cae. El imán tira solo con {{pull}} N, la carga pesa {{weight}} N.",
+          "heavy": "Demasiado peso: incluso encendido del todo, el imán tira solo con {{most}} N, la carga pesa {{weight}} N.",
+          "off": "Apagado: el flujo pasa de un imán al otro y ya nada atraviesa la placa."
+        }
+      },
+      "model": {
+        "intro": "De cada imán sale flujo magnético. Sale por el polo norte y tiene que volver al polo sur. El hierro lo conduce mucho mejor que el aire. Por eso las dos mitades de hierro recogen el flujo de ambos imanes y lo llevan abajo, a la placa.",
+        "drop": "Entre las mitades de hierro aparece una diferencia, parecida a la tensión de una pila. Del imán girado solo cuenta la parte que aún apunta de una mitad a la otra. A 180° es tan grande como el fijo, con el signo contrario: la diferencia es cero.",
+        "field": "En el camino por la placa hay dos entrehierros. La diferencia se reparte entre ellos y da el campo que hay dentro.",
+        "pull": "El campo tira de cada una de las dos caras polares. El doble de campo tira cuatro veces más fuerte.",
+        "gap": "Por eso ya un entrehierro fino sale caro. Con los imanes del inicio de la página, el bloque tira con 382 N si el hueco es de 0,05 mm, con 186 N a 1 mm y con 70 N a 3 mm.",
+        "moment": "El par con que el imán superior empuja hacia «apagado». En este modelo es máximo a 60°.",
+        "measured": "En la EPFL de Lausana se construyeron y midieron pequeños imanes conmutables para robots trepadores. Uno de ellos, de 17 g, sujeta con 146 N. Girarlo requiere 95 mN·m en el aire y 30 mN·m sobre hierro, unas tres veces menos. En este modelo la diferencia es mayor, unas doce veces al inicio de la página. El bloque de aquí no es una copia de aquel."
+      },
+      "computed": {
+        "intro": "Se calcula un circuito magnético, casi como uno eléctrico: el flujo es la diferencia por lo bien que lo conduce un camino. Cada ángulo requiere un solo cálculo, sin pasos de tiempo.",
+        "way": "Así de bien conduce el flujo un camino: corto y ancho es mejor que largo y estrecho. Se suman tres caminos: por los propios imanes, por las ranuras entre las mitades de hierro y por la placa.",
+        "body": "Las medidas son supuestas: un bloque cuadrado de 36 mm, dos imanes de 20 mm de diámetro y 10 mm de altura, ranuras de 4 mm.",
+        "left_out": "Se omite el hierro mismo. Aquí conduce cualquier flujo y nunca se satura; en realidad, una chapa fina sujeta peor que una placa gruesa. También faltan el campo que se abomba junto a los entrehierros y el rozamiento del mando. Dos imanes reales nunca son igual de potentes, por eso en «apagado» queda un pequeño resto."
+      },
+      "sweet": {
+        "answer": "El imán no pierde nada de su fuerza. Solo cambia adónde va su flujo. Con norte sobre norte, ambos imanes empujan su flujo hacia la misma mitad de hierro, y tiene que volver por la placa. Con norte sobre sur, cada uno recoge lo que el otro entrega. El flujo circula dentro del bloque y la placa ya no lo nota.",
+        "quarter": "Girar a medias no es quedarse con media fuerza: a 90°, en este modelo queda una cuarta parte.",
+        "pull_caption": "El punto es su ajuste. Donde la curva baja del peso de la carga, la placa cae: con 10 kg y los valores del inicio de la página, poco después de 85°.",
+        "hand": "No sale del todo gratis: en lugar de corriente hace falta la mano. El imán superior empuja siempre hacia «apagado», y al encender se trabaja en su contra.",
+        "work": "Este es el trabajo que cuesta encender. Si la placa conduce bien el flujo, P es grande y girar es fácil. Con los valores del inicio de la página son 73 mJ sobre la placa y 859 mJ en el aire.",
+        "books": "La diferencia, 786 mJ, es en este modelo exactamente el trabajo que costaría arrancar la placa del imán encendido. Quien apaga primero se lo ahorra.",
+        "moment_caption": "Ambas curvas a la misma escala: con qué fuerza empuja el mando hacia «apagado». Los puntos son su ajuste.",
+        "links": "Por qué el hierro sigue tan bien al imán, cómo se repelen los imanes y otra cuenta de trabajo magnético:"
+      },
+      "symbols": {
+        "U": "la diferencia magnética entre las dos mitades de hierro",
+        "Phi": "el flujo que impulsa un imán por sí solo",
+        "theta": "el ángulo del mando, cero en «encendido»",
+        "P": "lo bien que conducen el flujo todos los caminos juntos entre las mitades de hierro",
+        "B": "el campo magnético en el entrehierro",
+        "mu0": "la constante magnética, válida para el aire",
+        "g": "el grosor de un entrehierro",
+        "F": "la fuerza que sujeta la placa",
+        "A": "el área de un polo",
+        "M": "el par en el mando",
+        "F0": "la fuerza en «encendido»",
+        "W": "el trabajo de encender",
+        "P1": "lo bien que un camino conduce el flujo",
+        "mu": "lo bien que el material conduce el flujo, μ₀ para el aire",
+        "Aw": "la sección del camino",
+        "l": "la longitud del camino"
+      }
+    },
+    "checks": {
+      "cases": {
+        "magnetswitch": {
+          "gap": {
+            "title": "Un tesla a través de un milímetro: 796 A",
+            "setting": "Dos entrehierros de 0,5 mm, 1 mm en total, encendido del todo.",
+            "reads": "La diferencia dividida por el campo en el hueco.",
+            "why": "Comprueba el campo en el entrehierro. La fuente redondea; la página obtiene 795,8."
+          },
+          "pressure": {
+            "title": "La tracción a 1,6 teslas: unos 1000 kPa",
+            "setting": "Los valores del inicio de la página, convertidos a 1,6 T.",
+            "reads": "La tracción sobre cada metro cuadrado de polo.",
+            "why": "Comprueba cómo la fuerza sale del campo. La fuente dice «aproximadamente»; la página obtiene 1019."
+          },
+          "off": {
+            "title": "Apagado: ninguna fuerza",
+            "setting": "El mando a 180°.",
+            "reads": "La tracción sobre la placa.",
+            "why": "Comprueba que los dos imanes se anulan. La patente solo dice que el campo exterior es bastante débil.",
+            "step": "El coseno de 180° es −1. El imán girado recoge, pues, tanto flujo como entrega el fijo: 1 − 1 = 0. Sin diferencia no hay campo en el hueco ni fuerza."
+          },
+          "half": {
+            "title": "Girado a medias: un cuarto de la fuerza",
+            "setting": "El mando a 90°.",
+            "reads": "La tracción respecto a la de «encendido».",
+            "why": "Comprueba la curva de «El truco».",
+            "step": "A 90° el imán girado ya no aporta nada. Quedan la mitad del flujo y la mitad del campo. La fuerza crece con el cuadrado: ½ · ½ = ¼, es decir, 25 %."
+          },
+          "hardest": {
+            "title": "A 60° el mando empuja con más fuerza: 47,5 mN·m",
+            "setting": "El mando a 60°, lo demás como al inicio de la página.",
+            "reads": "El par sobre la placa.",
+            "why": "Comprueba el par. Que sobre hierro cuesta menos que en el aire también lo vieron los investigadores de Lausana.",
+            "step": "sin θ · (1 + cos θ) es máximo donde cos θ + cos 2θ = 0, o sea, a 60°. Allí vale 1,299. Φ es 1,2 T · 20 mm · 10 mm = 0,24 mWb. P sale de las medidas de los imanes, de las ranuras y de los dos entrehierros: 1,576 µWb/A. Φ²/P es, pues, 36,55 mJ, y por 1,299 da 47,5 mN·m."
+          },
+          "balance": {
+            "title": "Girar o arrancar, el trabajo es igual: 427 mJ",
+            "setting": "Encendido del todo. Se comparan los huecos de 0,2 mm y 3 mm.",
+            "reads": "Cuánto trabajo más cuesta encender con el hueco mayor.",
+            "why": "Comprueba que el par y la tracción encajan. Si no, se podría sacar trabajo del imán sin fin.",
+            "step": "A mano es el trabajo de separar la placa de 0,2 a 3 mm con el imán encendido: la tracción, sumada a lo largo del camino en 2000 pasos pequeños, da 427 mJ. Encender cuesta 500 mJ a 3 mm y 73 mJ a 0,2 mm, una diferencia de 427 mJ."
+          }
+        }
+      },
+      "symbols": {
+        "magnetswitch_U": "la diferencia magnética entre las dos mitades de hierro",
+        "magnetswitch_Phi": "el flujo que impulsa un imán por sí solo",
+        "magnetswitch_theta": "el ángulo del mando, cero en «encendido»",
+        "magnetswitch_P": "lo bien que conducen el flujo todos los caminos juntos entre las mitades de hierro",
+        "magnetswitch_B": "el campo magnético en el entrehierro",
+        "magnetswitch_mu0": "la constante magnética, válida para el aire",
+        "magnetswitch_g": "el grosor de un entrehierro",
+        "magnetswitch_F": "la fuerza que sujeta la placa",
+        "magnetswitch_A": "el área de un polo",
+        "magnetswitch_M": "el par en el mando",
+        "magnetswitch_F0": "la fuerza en «encendido»",
+        "magnetswitch_W": "el trabajo de encender"
+      }
+    }
+  }
+}

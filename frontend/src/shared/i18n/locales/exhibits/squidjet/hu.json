@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "squidjet": {
+      "at": {
+        "squid": "Egy kalmár lebeg a vízben. Testét izmos zsák, a köpeny veszi körül, amely tele van tengervízzel. Veszély esetén a köpeny összehúzódik: a víz egy rövid csövön, a tölcséren át kilövell, a kalmár pedig az ellenkező irányba szökken, hátsó végével előre.",
+        "act": "Préseltessen vele egyszer, és nézze meg, meddig jut. Aztán adjon neki több vizet, gyorsabb sugarat vagy több lökést egymás után. Két lökés között új vizet kell vennie, és ez fékezi."
+      },
+      "view_scene": "A kalmár oldalról, alatta a megtett út testhosszban",
+      "view_speed": "A kalmár sebessége három másodpercen át",
+      "view_trick": "A sebesség egy ugyanakkora munkájú lökés után, a vízmennyiségtől függően",
+      "ruler": "testhossz a rajttól",
+      "speed": {
+        "axis": "Sebesség (m/s)",
+        "time": "idő (s)",
+        "caption": "A színes sávokban a köpeny présel. Utána vizet szív be, és lassul. Ha nem jön újabb lökés, már csak siklik."
+      },
+      "trick": {
+        "axis": "Sebesség a lökés után (m/s)",
+        "water": "víz, a testtömeg %-ában",
+        "little": "kevés, gyorsan",
+        "much": "sok, lassan",
+        "caption": "A görbe minden pontja ugyanannyi munkába kerül. Minél több vizet lök ki a kalmár, annál lassabb a sugár, és annál gyorsabb ő maga. A pont: az oldal elején látható kalmár."
+      },
+      "play": {
+        "title": "Préselés és kilövés",
+        "hint": "A kalmár nyugalomból, vízzel tele indul. Egy lökés 0,2 s-ig, egy feltöltés 0,3 s-ig tart. Három másodperc látható, lassítva.",
+        "go": "Préselés",
+        "caption": "A kép vele úszik: a kalmár egy helyben marad, a víz és a mérce halad el mellette. Színesen a testben: a köpenyben lévő víz. A nyíl a sebességet mutatja, az adott úszás legnagyobb sebességéhez képest. A kalmár vázlat, a sugár csak jelzés.",
+        "water": "Víz a köpenyben",
+        "water_hint": "a testtömeg százalékában",
+        "jet_m_s": "A sugár sebessége",
+        "jet_m_s_hint": "a kalmárhoz képest",
+        "jets": "Lökések",
+        "jets_hint": "egymás után, közben feltöltéssel",
+        "drag": "Közegellenállási tényező",
+        "drag_hint": "0: ellenállás nélkül; 0,05: áramvonalas; 0,5: tömpe",
+        "top": "Legnagyobb sebesség",
+        "lengths": "Legnagyobb sebesség, testhossz másodpercenként",
+        "second": "Út 1 s után, testhosszban",
+        "end": "Út 3 s után, testhosszban",
+        "thrust": "Tolóerő",
+        "weights": "Tolóerő a test súlyához képest",
+        "work": "Egy lökés munkája",
+        "kept": "Ebből a testben az első lökés után",
+        "efficiency": "Rakétahatásfok a legnagyobb sebességnél",
+        "status": {
+          "ready": "A kalmár nyugalomban van, köpenyében {{water}} g víz, a teste {{body}} g.",
+          "squeeze": "{{t}} s: {{v}} m/s, {{way}} testhossznyira a rajttól. A köpeny vizet présel hátrafelé.",
+          "refill": "{{t}} s: {{v}} m/s, {{way}} testhossznyira a rajttól. Vizet szív be, és lassul.",
+          "glide": "{{t}} s: {{v}} m/s, {{way}} testhossznyira a rajttól. Vízzel tele siklik tovább.",
+          "done": "{{t}} s után: {{way}} testhossznyira a rajttól, sebessége még {{v}} m/s."
+        }
+      },
+      "model": {
+        "intro": "Aki eldob valamit, azt az ellenkező irányba löki a dobás. A rakéta gázt dob ki, a kalmár vizet. Minél több víz távozik másodpercenként, és minél gyorsabb, annál nagyobb a tolóerő.",
+        "push": "A tolóerő a másodpercenként távozó víz tömegének és a sugár sebességének szorzata.",
+        "refill": "A feltöltés: az új víz a tengerben nyugalomban volt, mostantól pedig a kalmárral kell úsznia. A lendület nagyobb tömegen oszlik el, ezért a sebesség csökken; itt a víz ellenállása nélkül számolva.",
+        "numbers": "Az oldal kalmárja 350 g tömegű és 25 cm hosszú. 175 g vizet lök hátra 0,2 s alatt, 7 m/s sebességgel. Ez 6,1 N tolóerőt ad, a szárazföldi súlyának 1,8-szeresét. Ebben a modellben így 2,6 m/s-ra gyorsul, ez másodpercenként 10,1 testhossz. Feltöltés közben 1,6 m/s-ra lassul. Egy másodperc múlva 6,4, három másodperc múlva 16,1 testhossznyira van.",
+        "again": "Minden további lökéssel gyorsabb lesz, de egyre kevesebbet nyer: két lökés után 4,0 m/s, hat után 5,2 m/s. Minél gyorsabb, annál többet vesz vissza ebből az ellenállás és a feltöltés: az első lökés után jó egyharmadot, a hatodik után szinte mindent. Hogy egy igazi kalmár izmai bírnak-e hat teljes lökést három másodperc alatt, azt a modell nem mondja meg.",
+        "measured": "A Loligo opalescens nevű kalmárnál másodpercenként körülbelül 10 köpenyhosszt mértek (Zhu és Xiao, 2022). Ez más mértékegység, mint a miénk: ott csak a köpeny számít, itt az egész állat a karjaival együtt. A köpenyhez mérve a modell kalmárja tehát gyorsabb az igazinál. A sugár sebességét mi választottuk. Kalmároknál 6,7 és 11 m/s közötti csúcsokat becsülnek, ezekkel a modell másodpercenként 9,7 és 15,7 közötti testhosszt ad.",
+        "chosen": "A 350 g, a 0,2 s és a 7 m/s a mi választásunk. A vízmennyiség O’Dor és Webber kalmárkutatók mondatát követi (1991): egy ilyen állat nem tud lélegezni anélkül, hogy testtömegének csaknem a felét meg ne mozgatná."
+      },
+      "computed": {
+        "motion": "Fent a lökés: a sugár tol, a víz visszatart. Lent a feltöltés: a nyugvó víz fékez, mert fel kell gyorsítani a kalmár sebességére. Ha tele van, csak D marad.",
+        "drag": "Az ellenállás a sebesség négyzetével nő. A test itt ellipszoid, üresen ötször olyan hosszú, mint amilyen vastag; a köpenyben lévő víz megvastagítja, és ezzel A is nő.",
+        "steps": "A számítás 600 darab 5 ms-os lépésből áll. A test körüli tengervízből is vele mozog valamennyi, a testtömeg tizede. Ez az érték és a 0,05-os tényező egy polip mintájára épített robotról szóló munkából származik (Weymouth és mások, 2014).",
+        "left_out": "Kimaradt: az igazi sugár felerősödik, majd elhal, itt egyenletes. A teli test több vizet visz magával maga körül, és összehúzódva visszakapja e lendület egy részét; a robotnál ettől az erő a legjobb pillanatban 30 %-kal nagyobb volt a sugár tolóerejénél. Hiányoznak a karok, az úszók, a ferde sugár és az izom veszteségei is."
+      },
+      "sweet": {
+        "answer": "Itt 0,2 s alatt fele annyi vizet lök hátra, mint amennyit a teste e víz nélkül nyom, karcsú az alakja, és ezt rögtön meg is tudja ismételni. A rakétának a rajttól kezdve cipelnie kell az összes hajtóanyagát. A kalmár a sajátjában úszik.",
+        "price": "A gyors sugár azonban drága. Egy lökés itt 4,3 J munkába kerül, és ennek csak 27 %-a marad utána mozgásként a testben. A többi a kilökött vízzel és a kalmár körüli vízzel távozik.",
+        "work": "Ugyanahhoz a p lendülethez kétszer annyi víz esetén csak feleannyi munka kell: a sebesség négyzetesen számít, a tömeg csak egyszeresen.",
+        "same": "Ugyanennyi munkával annyi vizet is kilökhetne, amennyi a saját tömege, mindössze 4,9 m/s sebességgel: 2,6 helyett 3,1 m/s-ra jutna. 20 % vízzel és 11,1 m/s-os sugárral 1,8 m/s lenne. A sok víz mégsem viszi messzebbre: három másodperc után 16,1 helyett 15,5 testhossznál tart, mert az új víz nehézzé teszi.",
+        "fish": "A hal a farkával sok vizet tol el lassan. Webber és O’Dor szerint még a legjobb kalmárnak is kétszer annyi energiára lehet szüksége egy átlagos hal sebességének a feléhez. Maga a menekülő sugár jobb a hírénél: már úszó, kifejlett kalmároknál a sugár munkájának átlagosan 88 %-a jutott az előrehaladásra (York és mások, 2020). Halakra ugyanez a munka 74–97 %-ot említ. A feltöltés ebben nincs benne.",
+        "rocket": "Egy rakéta, amely szintén vizet lök ki:",
+        "rocketequation": "Miért drága magunkkal vinni a hajtóanyagot:",
+        "propeller": "Sokat és lassan tolni a légcsavarnál is takarékosabb:"
+      },
+      "symbols": {
+        "F": "tolóerő",
+        "q": "a köpenyből távozó vagy azt töltő víz másodpercenként",
+        "u": "a sugár sebessége a kalmárhoz képest",
+        "v1": "sebesség a feltöltés előtt",
+        "v2": "sebesség utána",
+        "m": "a test tömege",
+        "w": "a víz tömege a teli köpenyben",
+        "a": "a test körüli, vele úszó víz",
+        "M": "minden, ami együtt mozog: a test, a víz a köpenyben és körülötte",
+        "v": "a kalmár sebessége",
+        "t": "idő",
+        "D": "a víz ellenállása",
+        "rho": "a tengervíz sűrűsége",
+        "C": "közegellenállási tényező",
+        "A": "a test keresztmetszete",
+        "E": "egy lökés munkája",
+        "p": "a víz lendülete a kalmárhoz képest"
+      }
+    },
+    "checks": {
+      "cases": {
+        "squidjet": {
+          "thrust": {
+            "title": "A tolóerő: 6,1 N",
+            "setting": "Az oldal kalmárja: 175 g víz 0,2 s alatt, a sugár 7 m/s.",
+            "reads": "Wikipedia: a tolóerő a másodpercenkénti tömeg és a sugár sebességének szorzata. York és mások: kalmároknál 6,7 és 11 m/s közötti csúcsok.",
+            "why": "Az oldalon látható tolóerőt ellenőrzi. Megengedett: 10⁻⁹."
+          },
+          "efficiency": {
+            "title": "Egy rakéta hatásfoka: 65 %",
+            "setting": "Ugyanez a kalmár a legnagyobb sebességnél.",
+            "reads": "Zhu és Xiao: 2·V·Vⱼ/(V² + Vⱼ²), ugyanaz, mint egy rakétánál.",
+            "why": "A képletet annál a sebességnél ellenőrzi, amelyet maga az oldal számol ki. Megengedett: 10⁻⁹."
+          },
+          "rocket": {
+            "title": "Egy lökés ellenállás nélkül: 2,62 m/s",
+            "setting": "Ugyanez a kalmár, 0 közegellenállási tényezővel.",
+            "reads": "Wikipedia: a rakétaegyenlet. Weymouth és mások: a test körül a tömeg tizede mozog vele.",
+            "why": "A lökés időlépéseit ellenőrzi. Megengedett: 10⁻⁶.",
+            "step": "Az együtt mozgó víz a lökés előtt és után is a tömeghez számít: 350 + 175 + 35 = 560 g az elején, 385 g a végén. 7 m/s szorozva 560/385 természetes logaritmusával 2,62 m/s."
+          },
+          "refill": {
+            "title": "Újra tele: 1,80 m/s",
+            "setting": "Ugyanez a kalmár ellenállás nélkül, 0,5 s után.",
+            "reads": "Wikipedia: a mozgásegyenlet olyan testre, amely tömeget vesz fel.",
+            "why": "A feltöltés időlépéseit ellenőrzi. Megengedett: 10⁻⁶.",
+            "step": "Az új víz nyugalomban van, és nem hoz lendületet, így a tömeg és a sebesség szorzata nem változik. 2,62 m/s szorozva 385/560-nal 1,80 m/s."
+          },
+          "steps": {
+            "title": "Három másodperc apró lépésekben: 16,1 testhossz",
+            "setting": "Az oldal kalmárja ellenállással.",
+            "reads": "Wikipedia: a változó tömegű test mozgásegyenlete és a tengervíz sűrűsége. Weymouth és mások: 0,05-os tényező karcsú ellipszoidra.",
+            "why": "Az egész úszást egy második, egyszerűbb számítással ellenőrzi. Megengedett: 10⁻⁴.",
+            "step": "300 000 lépés, mindegyik egy százezred másodperc: a sugár, az új víz és az ellenállás ereje mindegyikben kissé változtat a sebességen, a sebesség pedig az úton."
+          }
+        }
+      },
+      "symbols": {
+        "squidjet_u": "a sugár sebessége a kalmárhoz képest",
+        "squidjet_v": "a kalmár sebessége",
+        "squidjet_m": "a test tömege",
+        "squidjet_w": "a víz tömege a teli köpenyben",
+        "squidjet_a": "a test körüli, vele úszó víz",
+        "squidjet_v1": "sebesség a lökés után",
+        "squidjet_M": "minden, ami együtt mozog",
+        "squidjet_F": "tolóerő",
+        "squidjet_tau": "egy lökés időtartama",
+        "squidjet_eta": "a sugár hatásfoka",
+        "squidjet_v2": "sebesség a feltöltés után",
+        "squidjet_t": "idő",
+        "squidjet_q": "víz másodpercenként, ki vagy be",
+        "squidjet_D": "a víz ellenállása"
+      }
+    }
+  }
+}

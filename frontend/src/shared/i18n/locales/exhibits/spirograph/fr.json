@@ -1,0 +1,142 @@
+{
+  "experiments": {
+    "spirograph": {
+      "at": {
+        "wheel": "Un anneau est fixé sur le papier, avec des dents à l’intérieur. Une roue dentée plus petite y roule, dent contre dent, sans glisser. Un stylo est planté dans un trou de la roue et dessine en chemin.",
+        "watch": "Chaque fois que le stylo va loin vers l’extérieur, il fait la pointe d’un pétale. À un moment, la ligne retrouve son début. Combien de pétales y a-t-il alors ?"
+      },
+      "view_flower": "Un anneau denté vu de dessus, à l’intérieur une roue dentée avec un stylo et la ligne tracée jusqu’ici",
+      "view_small": "La fleur achevée d’une roue de {{wheel}} dents dans un anneau de {{ring}} dents : {{petals}} pétales",
+      "view_chart": "Le nombre de pétales pour chaque roue, de la moins dentée à la plus dentée",
+      "chart": {
+        "caption": "Combien de pétales chaque roue dessine dans l’anneau choisi, si le stylo n’est pas au milieu. Deux voisines diffèrent d’une dent.",
+        "axis": "Dents de la roue",
+        "chosen": "{{wheel}} dents : {{petals}} pétales"
+      },
+      "trick": {
+        "caption": "D’abord la fleur du début. Dans la deuxième, la roue a une dent de moins ; dans la troisième, l’anneau en a une de plus.",
+        "small": "Roue {{wheel}}, anneau {{ring}} : {{petals}}"
+      },
+      "play": {
+        "title": "Faire rouler une fleur",
+        "hint": "Choisissez une roue et un anneau et devinez combien de pétales il y aura. Changez ensuite le nombre de dents d’une seule.",
+        "caption": "L’anneau est fixe ; la roue y roule dans le sens des aiguilles d’une montre et tourne sur elle-même en sens inverse. Le point est le stylo. Jusqu’à 24 pétales, les pointes sont numérotées dans l’ordre où elles apparaissent.",
+        "finish": "Finir le dessin",
+        "pair": "Roue {{wheel}}, anneau {{ring}}",
+        "wheel_teeth": "Dents de la roue",
+        "wheel_teeth_hint": "Plus de dents, c’est aussi une roue plus grande, car toutes les dents ont la même largeur",
+        "ring_teeth": "Dents de l’anneau",
+        "ring_teeth_hint": "L’anneau est toujours dessiné à la même taille ; plus il a de dents, plus elles sont étroites",
+        "hole_pct": "Distance du trou au milieu de la roue",
+        "hole_pct_hint": "En pour cent du rayon ; près du milieu, les pétales deviennent des ondes à peine visibles",
+        "petals": "Pétales",
+        "rounds": "Tours de l’anneau",
+        "shared": "Plus grand diviseur commun",
+        "own_turns": "Rotations de la roue",
+        "teeth": "Dents parcourues",
+        "step_deg": "D’une pointe à l’autre",
+        "far_pct": "Stylo, au plus loin",
+        "near_pct": "Stylo, au plus près",
+        "status": {
+          "drawing": "Tour {{round}} sur {{rounds}} : {{done}} pétales dessinés sur {{petals}}.",
+          "middle": "Le stylo est exactement au milieu de la roue et ne va jamais plus loin ni plus près.",
+          "circle": "Fermée après un tour, sans pétale : un stylo au milieu de la roue trace un cercle.",
+          "line": "Fermée après un tour : la roue est deux fois plus petite que l’anneau, et depuis son bord elle ne trace qu’un trait droit.",
+          "ellipse": "Fermée après un tour : la roue est deux fois plus petite que l’anneau, et les deux pétales forment ensemble une ellipse.",
+          "closed_one": "La fleur est fermée : {{petals}} pétales après un seul tour.",
+          "closed": "La fleur est fermée : {{petals}} pétales après {{rounds}} tours."
+        }
+      },
+      "sweet": {
+        "answer": "Autant que l’anneau a de dents, divisé par le plus grand nombre qui divise les deux nombres de dents. 96 et 60 se divisent tous deux par 12, et par rien de plus grand. Il y a donc 96 divisé par 12, soit 8 pétales.",
+        "why": "D’une pointe à la suivante, la roue fait passer une fois toutes ses 60 dents. La ligne est fermée quand l’anneau tombe juste lui aussi : après 5 tours, 5 fois 96 dents ont défilé, soit 480, et c’est exactement 8 fois 60.",
+        "less": "Avec 59 dents au lieu de 60, la roue et l’anneau n’ont plus que 1 comme diviseur commun. Il faut alors 59 tours, et il y a 96 pétales, autant que l’anneau a de dents.",
+        "prime": "Et avec une dent de plus à l’anneau, toutes les fleurs deviennent aussi denses. 97 est un nombre premier : aucune roue plus petite n’a de diviseur commun avec lui, sauf un, et chacune dessine 97 pétales.",
+        "trick": "96 a beaucoup de diviseurs, et cet anneau donne donc beaucoup de fleurs différentes : sur les 65 roues de 20 à 84 dents, seules 21 dessinent les 96 pétales. La distance du trou au milieu change la forme des pétales, mais pas leur nombre. Ce n’est que tout au milieu qu’il n’y en a aucun.",
+        "to_epicycles": "La roue et le stylo sont deux cercles, l’un porté par l’autre. Avec assez de cercles, on peut approcher presque n’importe quelle ligne d’aussi près qu’on veut :",
+        "to_cicadas": "Quand deux comptes retombent-ils ensemble ? Cette page pose la même question, et les nombres premiers y jouent aussi un rôle :",
+        "to_harmonograph": "Deux pendules dessinent des fleurs semblables, mais leur ligne s’éteint au lieu de se fermer :"
+      },
+      "model": {
+        "petal": "Un pétale désigne ici le chemin du stylo d’un point le plus extérieur au suivant. Pour cela, la roue fait passer exactement autant de dents qu’elle en a. Les pointes ne viennent pas l’une à côté de l’autre : dans la première fleur, la ligne saute chaque fois plusieurs places, jusqu’à ce que toutes soient prises.",
+        "closing": "La ligne est fermée dès que les deux sont des nombres entiers : les pétales et les tours. On cherche les plus petits nombres entiers pour lesquels autant de dents ont défilé à gauche qu’à droite.",
+        "count": "On trouve ces plus petits nombres en divisant les deux nombres de dents par leur plus grand diviseur commun. L’anneau donne alors les pétales, et la roue les tours.",
+        "same": "Deux roues différentes peuvent dessiner autant de pétales. Dans l’anneau de 96 dents, celles de 32 et de 64 dents en donnent toutes deux trois : la petite après un tour, la grande après deux.",
+        "curve": "Où se trouve le stylo à un instant : la première partie fait tourner le milieu de la roue en cercle, la seconde fait tourner le stylo autour de ce milieu, en sens inverse. Comme toutes les dents ont la même largeur, les nombres de dents tiennent lieu de rayons. Cette courbe s’appelle une hypotrochoïde.",
+        "history": "Les appareils qui tracent de telles lignes sont plus anciens que le jouet : dès 1827, l’architecte Peter Hubert Desvignes faisait la publicité de son Speiragraph. Le célèbre coffret de roues en plastique a été mis au point par l’ingénieur Denys Fisher et se vend depuis 1965. Son nom, Spirograph, est une marque déposée."
+      },
+      "computed": {
+        "euclid": "La page trouve le plus grand diviseur commun comme Euclide : on divise le plus grand nombre par le plus petit, on garde le reste et on continue avec le plus petit et le reste. De 96 et 60 vient 36, puis 24, puis 12. La fois suivante, il ne reste rien : le diviseur est donc 12.",
+        "reach": "Voilà jusqu’où le stylo va vers l’extérieur et vers l’intérieur, depuis le milieu de l’anneau. Les barres verticales veulent dire : sans le signe.",
+        "drawn": "Pour chaque image, la page calcule où sont la roue et le stylo ; rien n’est approché, sauf la ligne, faite de nombreux petits segments droits. Elle dessine plus vite les fleurs à nombreux tours, sinon il faudrait des minutes.",
+        "left_out": "On laisse de côté le jeu entre les dents, l’épaisseur du stylo et une roue qui saute hors de l’anneau. Une vraie roue n’a de trous qu’à certains endroits et aucun tout au bord. Elle peut aussi rouler à l’extérieur de l’anneau ; cette page ne le montre pas."
+      },
+      "symbols": {
+        "R": "dents de l’anneau",
+        "r": "dents de la roue",
+        "p": "nombre de pétales",
+        "u": "tours de la roue dans l’anneau jusqu’à ce que la ligne soit fermée",
+        "d": "distance du stylo au milieu de la roue, dans la même mesure que les rayons",
+        "gcd": "plus grand diviseur commun des deux nombres",
+        "a": "plus grande distance du stylo au milieu de l’anneau",
+        "b": "plus petite distance du stylo au milieu de l’anneau",
+        "xy": "position du stylo depuis le milieu de l’anneau, dans la même mesure que les rayons",
+        "t": "angle parcouru par le milieu de la roue dans l’anneau"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "spirograph_R": "dents de l’anneau",
+        "spirograph_r": "dents de la roue",
+        "spirograph_p": "nombre de pétales",
+        "spirograph_u": "tours de la roue dans l’anneau jusqu’à ce que la ligne soit fermée",
+        "spirograph_d": "distance du stylo au milieu de la roue, dans la même mesure que les rayons",
+        "spirograph_gcd": "plus grand diviseur commun des deux nombres",
+        "spirograph_a": "plus grande distance du stylo au milieu de l’anneau",
+        "spirograph_n": "rotations de la roue vues depuis le papier",
+        "spirograph_e": "excentricité : zéro pour un cercle, un pour un trait"
+      },
+      "cases": {
+        "spirograph": {
+          "eight": {
+            "title": "Roue 60 dans l’anneau 96 : 8 pétales",
+            "setting": "Anneau de 96 dents, roue de 60, trou à 70 %.",
+            "reads": "Un tableau pour de vrais anneaux et roues donne 8 pour cette paire.",
+            "why": "Vérifie la réponse à la question de cette page sur la fleur du début."
+          },
+          "dense": {
+            "title": "Roue 52 dans l’anneau 105 : 105 pétales",
+            "setting": "Anneau de 105 dents, roue de 52, trou à 70 %.",
+            "reads": "Le même tableau donne 105. L’anneau et la roue n’ont que un comme diviseur commun.",
+            "why": "Vérifie la fleur la plus dense qu’un anneau puisse donner : un pétale pour chacune de ses dents."
+          },
+          "twice": {
+            "title": "Trois fois et demie plus grand : 2 tours",
+            "setting": "Anneau de 105 dents, roue de 30, trou à 70 %. On compare les tours.",
+            "reads": "Si l’anneau vaut sept demis de la roue, la ligne se ferme après deux tours complets avec 7 lobes, selon Katie Steckles.",
+            "why": "Vérifie les tours, pas seulement les pétales : après le premier, la ligne est encore ouverte."
+          },
+          "own_turns": {
+            "title": "Combien de fois la roue tourne sur elle-même : 3",
+            "setting": "Anneau de 96 dents, roue de 60, trou à 70 %. On compare les rotations de la roue.",
+            "reads": "Vue depuis le papier, la roue tourne autant de fois que pétales moins tours.",
+            "why": "Vérifie le roulement : si la roue glissait ou tournait dans le mauvais sens, on trouverait un autre nombre."
+          },
+          "ellipse": {
+            "title": "Roue deux fois plus petite : une ellipse",
+            "setting": "Anneau de 96 dents, roue de 48, trou à 25 %.",
+            "reads": "Si la roue est deux fois plus petite que l’anneau, la fleur devient une ellipse. Son excentricité ne dépend que de la place du trou.",
+            "why": "Vérifie ensemble la plus grande et la plus petite distance du stylo ; la page en tire l’excentricité."
+          },
+          "farthest": {
+            "title": "Jusqu’où vont les pointes : 81,25 %",
+            "setting": "Anneau de 96 dents, roue de 60, trou à 70 %. On compare au rayon de l’anneau.",
+            "reads": "Les équations de l’hypotrochoïde disent où est le stylo à chaque instant.",
+            "why": "Vérifie la taille de la fleur dessinée, pas seulement le nombre de ses pétales.",
+            "step": "Au début, à t = 0, les deux cosinus valent un. Les deux longueurs se suivent alors, de 36 et 42 dents, ensemble 78 sur 96."
+          }
+        }
+      }
+    }
+  }
+}

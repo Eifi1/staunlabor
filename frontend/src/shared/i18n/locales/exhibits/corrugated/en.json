@@ -1,0 +1,169 @@
+{
+  "experiments": {
+    "corrugated": {
+      "at": {
+        "sheet": "A sheet of A4 lies across a gap between two tables. Flat, it sags through under its own weight.",
+        "fold": "Fold it into a zigzag, the folds running across the gap, and lay a book on it. Then try a few deep folds, and many fine ones."
+      },
+      "view_sheet": "A sheet of paper across a gap from the side, the book on it, and below it the cut through its folds",
+      "view_chart": "How much the sheet carries, by the number of walls",
+      "view_trick": "Three cuts through the folded sheet: six, thirty and eighty walls",
+      "cut": "Cut: {{walls}} walls, {{height}} mm high",
+      "cut_flat": "Cut: flat",
+      "play": {
+        "title": "Fold it and load it",
+        "hint": "First lay the sheet flat. Then fold it again and look for the number of walls that carries the most.",
+        "fold": "Fold",
+        "flatten": "Lay flat",
+        "best": "Best number",
+        "caption": "Above, the sheet from the side: its upper edge is squeezed, its lower edge stretched, each in its own colour. Below, the cut through the folds, 1.4 times as large. A sheet that gives way is only sketched.",
+        "walls": "Number of walls",
+        "walls_hint": "A wall is the strip between two folds. More walls means narrower walls and lower folds.",
+        "angle": "Slope of the walls",
+        "angle_hint": "0° is flat. The steeper the walls, the higher and narrower the folded sheet.",
+        "load": "Weight of the book",
+        "load_hint": "The model puts all the weight on the middle. That is harsher than a book lying flat.",
+        "span": "Width of the gap",
+        "paper": "Kind of paper",
+        "paper_hint": "Ordinary copy paper weighs 80 g/m². Heavier paper is thicker here in the same measure.",
+        "carries": "Carries at most",
+        "sheet": "The sheet weighs",
+        "stiffer": "Stiffer than flat",
+        "height": "Height of the folds",
+        "wall": "Width of a wall",
+        "wall_note": "best at {{best}}",
+        "stress": "Pressure at the upper edge",
+        "stress_none": "sagged through",
+        "less": "less than {{least}}",
+        "status": {
+          "holds": "Holds: under {{load}} g the sheet bends down by {{sag}}. In the model it carries up to {{carries}} g, {{times}} times its own weight.",
+          "empty": "Holds: under its own weight the sheet bends down by {{sag}}. In the model it carries up to {{carries}} g, {{times}} times its own weight.",
+          "own": "The sheet gives way under its own weight. In the model it carries nothing.",
+          "sag": "Under {{load}} g the sheet sags through. In the model that happens from {{carries}} g on.",
+          "crush": "Under {{load}} g the upper edge is crushed and the sheet folds up. In the model that happens from {{carries}} g on.",
+          "buckle": "Under {{load}} g the thin walls buckle and the sheet folds up. In the model that happens from {{carries}} g on."
+        }
+      },
+      "chart": {
+        "carries": "Carries (g)",
+        "walls": "Number of walls",
+        "buckle": "the walls buckle",
+        "crush": "the upper edge is crushed",
+        "sag": "the sheet sags through",
+        "caption": "What the sheet carries if only the number of walls is changed. The colour says what ends it. Dot: your sheet. Dashed: the book."
+      },
+      "trick": {
+        "row": "{{walls}} walls: {{grams}} g",
+        "caption": "The same sheet, folded equally steeply, across 20 cm: too few walls, the best number, and too many, with what it carries in the model."
+      },
+      "model": {
+        "intro": "When the sheet bends, it is squeezed on top and stretched below. In between lies a line that keeps its length. Paper close to that line hardly helps, paper far from it helps a lot. The second moment of area measures this:",
+        "area": "Every wall counts by its area and the square of the folds’ height. Folds twice as high make the sheet four times as stiff. Flat, only its own thickness is left.",
+        "area_numbers": "The sheet at the start is 0.10 mm thick and has 20 walls, 9.1 mm high. Flat that is 0.020 mm⁴, folded 151 mm⁴: about 7600 times as much. Not a gram of paper was added.",
+        "sag": "The first part is the sag under the sheet’s own weight, the second the sag under the book in the middle.",
+        "sag_numbers": "Folded, 500 g bend the sheet across 20 cm by only 0.8 mm. Flat, the formula gives 26 mm even without a book. It no longer holds that far: more than a tenth of the gap counts as sagged through here.",
+        "buckling_intro": "Being stiff is not enough. The walls are thin, and a thin wall under pressure gives way sideways: it buckles. That happens at this stress at its upper edge:",
+        "buckling": "Walls twice as wide buckle at a quarter of the stress. The number 23.9 is for a long plate bent in its own plane whose edges are free to turn, as at a fold.",
+        "buckling_numbers": "At the start a wall is 10.5 mm wide and buckles at 8.5 MPa. Packaging paper stands about 20 MPa of squeezing; the same is assumed here for copy paper. So the wall buckles first, at 575 g."
+      },
+      "computed": {
+        "intro": "The sheet holds until one of three things happens: it sags by more than a tenth of the gap, its upper edge is crushed, or its walls buckle. For the last two the bending moment in the middle counts:",
+        "moment": "On the left is how hard book and sheet bend it, on the right what the folds stand: the smaller of crushing and buckling.",
+        "solved": "Everything is a closed formula, there are no time steps. For the best number the page tries them all, from 6 to 80.",
+        "paper": "Stiffness and density were measured on a copy paper of 65 g/m². The page takes them for every kind of paper and lays the stiffer direction along the folds. For crushing no value for copy paper was found. The mean of five packaging papers stands in, 19.7 MPa. They were measured at 16.2 to 22.0. With these two values 28 or 32 walls would be best at the start, not 30.",
+        "left_out": "Left out is that a zigzag slides apart under a load and gets flatter. In the model its ends keep their shape, with a strip of tape for instance. Broken fibres at the folds, crooked folds and damp air are missing too. They make the sheet weaker. On the other hand a wall may carry a little more after it has buckled.",
+        "real": "We found no measurement on a folded sheet that states its paper, folds and gap. So the grams are reckoned, not measured. Expect differences."
+      },
+      "sweet": {
+        "answer": "Folding does not make the paper stronger, it stands it up. Flat, all the paper lies close to the line that is neither stretched nor squeezed. In a zigzag much of it lies far above and below, and there it resists the bending. At the start that makes the sheet about 7600 times as stiff as flat.",
+        "limit": "If higher folds were always better, a few deep ones would do. But then the walls are wide and buckle early. Many fine folds do not buckle, but they are low. The best lies in between: in the model 30 walls, 7 mm wide, carry 863 g, 173 times the sheet’s weight.",
+        "board": "Corrugated board uses the same thing. Its most common wave, called C, is 4.0 mm high, with 128 waves to the metre. Reckoned as a zigzag that makes walls of 5.6 mm, about as wide as the best ones here. There, flat sheets glued on keep the wave in shape.",
+        "links": "Why height counts for so much is also shown by the plank. How something thin gives way under pressure is shown by the ruler:"
+      },
+      "symbols": {
+        "I": "the second moment of area of the whole cut",
+        "n": "the number of walls",
+        "s": "the width of a wall",
+        "t": "the thickness of the paper",
+        "h": "the height of the folds",
+        "theta": "the slope of the walls",
+        "w": "the sag in the middle",
+        "q": "the sheet’s weight on a metre of the gap",
+        "L": "the width of the gap",
+        "E": "the paper’s stiffness along the folds (Young’s modulus)",
+        "Eq": "the paper’s stiffness across them",
+        "nu": "the product of the two Poisson’s ratios, 0.049",
+        "F": "the book’s weight as a force",
+        "sigmab": "the stress at which a wall buckles",
+        "sigmad": "the stress at which paper is crushed",
+        "M": "the bending moment the folds stand",
+        "c": "the distance from the middle line to the upper edge"
+      }
+    },
+    "checks": {
+      "cases": {
+        "corrugated": {
+          "zigzag": {
+            "title": "The zigzag: 151 mm⁴",
+            "setting": "20 walls of 10.5 mm at 60°, paper of 80 g/m².",
+            "reads": "The second moment of area of the cut.",
+            "why": "Checks the quantity all the other numbers hang on: how much the folding brings.",
+            "step": "The source’s integral over one sloping wall, 10.5 mm × 0.1046 mm, gives 7.566 mm⁴. Twenty of them make 151.3 mm⁴."
+          },
+          "own_weight": {
+            "title": "Flat across 10 cm: 1.62 mm",
+            "setting": "The flat sheet across a gap of 10 cm, no book.",
+            "reads": "How far it bends down under its own weight.",
+            "why": "Checks the formula for the sheet’s own weight where it still holds: below a tenth of the gap."
+          },
+          "load": {
+            "title": "500 g on the folds: 0.82 mm",
+            "setting": "20 walls at 60°, a gap of 20 cm, 500 g in the middle.",
+            "reads": "How far the book bends the sheet down.",
+            "why": "Checks the formula for a load in the middle."
+          },
+          "buckling": {
+            "title": "The wall buckles at 8.49 MPa",
+            "setting": "Walls of 10.5 mm from paper 0.1046 mm thick.",
+            "reads": "The stress at which they buckle.",
+            "why": "Checks the limit at which the sheet fails at the start.",
+            "step": "6.6 and 2.6 GPa become the root of their product, 4.14 GPa. With 23.9 for the bent plate and (0.1046/10.5)² the plate formula gives 8.49 MPa."
+          },
+          "crushing": {
+            "title": "80 fine walls: 325 g",
+            "setting": "80 walls at 60°, a gap of 20 cm, 500 g in the middle.",
+            "reads": "What the sheet carries.",
+            "why": "Checks the other limit: narrow walls do not buckle, but the upper edge is crushed.",
+            "step": "19.7 MPa at the upper edge, 1.16 mm above the middle, are a moment of 0.160 N·m. The sheet’s own weight comes off that. Across 20 cm the rest equals 325 g in the middle."
+          },
+          "best": {
+            "title": "The best number: 30 walls, 863 g",
+            "setting": "30 walls at 60°, a gap of 20 cm, 500 g in the middle.",
+            "reads": "What the sheet carries with the best number.",
+            "why": "Checks the search for the best number, and so the trick of this page.",
+            "step": "For every number from 6 to 80 the smaller of the two loads counts. With 30 walls it is 863 g to buckling and 882 g to crushing. With 31 it is 892 and 853. So 30 is best."
+          }
+        }
+      },
+      "symbols": {
+        "corrugated_I": "the second moment of area of the whole cut",
+        "corrugated_n": "the number of walls",
+        "corrugated_s": "the width of a wall",
+        "corrugated_t": "the thickness of the paper",
+        "corrugated_h": "the height of the folds",
+        "corrugated_theta": "the slope of the walls",
+        "corrugated_w": "the sag in the middle",
+        "corrugated_q": "the sheet’s weight on a metre of the gap",
+        "corrugated_L": "the width of the gap",
+        "corrugated_E": "the paper’s stiffness along the folds (Young’s modulus)",
+        "corrugated_Eq": "the paper’s stiffness across them",
+        "corrugated_nu": "the product of the two Poisson’s ratios, 0.049",
+        "corrugated_F": "the book’s weight as a force",
+        "corrugated_sigmab": "the stress at which a wall buckles",
+        "corrugated_sigmad": "the stress at which paper is crushed",
+        "corrugated_M": "the bending moment the folds stand",
+        "corrugated_c": "the distance from the middle line to the upper edge"
+      }
+    }
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "shortestflight": {
+      "at": {
+        "globe": "Ön előtt egy földgömb áll. Az egyik gombostű Zürichben van, a másik Tokióban, köztük egy fonal fut. Félúton az Ön ujja tartja. Mellette egy világtérkép, amelyen ugyanezt a fonalat látja.",
+        "you": "Tolja az ujját északra vagy délre, és keresse meg, hol a legrövidebb a fonal. Aztán nézze meg a térképet: mi lett ott a legrövidebb útból?"
+      },
+      "view_flight": "Balra világtérkép, jobbra földgömb, mindkettőn ugyanaz a fonal két város között, egy gyűrű, amely tartja, és szaggatottan a térkép egyenese",
+      "view_chart": "Grafikon: a fonal hossza aszerint, hogy melyik szélességen tartja az ujj; a görbének egyetlen legmélyebb pontja van",
+      "towns": {
+        "zurich": "Zürich",
+        "tokyo": "Tokió",
+        "san_francisco": "San Francisco",
+        "new_york": "New York",
+        "sydney": "Sydney",
+        "valparaiso": "Valparaíso",
+        "shanghai": "Sanghaj",
+        "a": "A",
+        "b": "B"
+      },
+      "scene": {
+        "map": "Térkép",
+        "globe": "Földgömb"
+      },
+      "play": {
+        "title": "Feszítse ki a fonalat",
+        "hint": "A színes fonal a térképen és a földgömbön ugyanaz. A gyűrű az Ön ujja: húzza fel vagy le, akár a térképen, akár a földgömbön.",
+        "start": "Honnan",
+        "goal": "Hová",
+        "tighten": "Kifeszítés",
+        "to_line": "Térképvonal",
+        "caption": "A földgömböt pontosan a legrövidebb út közepe fölül látjuk. Mindkét képen szaggatott az a vonal, amely a térképen egyenes: az az út, amelyik végig ugyanazt az iránytűirányt tartja.",
+        "finger": "Az ujj szélessége",
+        "finger_hint": "Milyen messze északra (plusz) vagy délre (mínusz) tartja az ujj a fonalat az Egyenlítőtől. A két hosszúság közötti középső délkörön marad.",
+        "string": "Az Ön fonala",
+        "great": "Legrövidebb út",
+        "line": "A térkép egyenese",
+        "furthest": "Legrövidebb út: az Egyenlítőtől legtávolabbi szélesség",
+        "leave": "Legrövidebb út: irány induláskor",
+        "arrive": "Legrövidebb út: irány érkezéskor",
+        "course": "A térkép egyenese: irány",
+        "status": {
+          "tight": "{{start}}–{{goal}}: a fonal feszes, a hossza {{km}} km. A gömbön ennél nincs rövidebb út.",
+          "slack": "{{start}}–{{goal}}: az Ön fonala {{km}} km hosszú, {{more}} km-rel hosszabb a szükségesnél.",
+          "line": "A térkép egyenese {{extra}} km-rel hosszabb a legrövidebb útnál.",
+          "line_same": "Itt a térkép egyenese gyakorlatilag ugyanolyan hosszú, mint a legrövidebb út."
+        }
+      },
+      "chart": {
+        "km": "A fonal hossza, km",
+        "lat": "Az ujj szélessége, észak",
+        "on_line": "Térképvonal: {{km}} km",
+        "tight": "feszes: {{km}} km"
+      },
+      "sweet": {
+        "trick": "Az ív valójában nem ív. Pontosan fölülről nézve a kifeszített fonal egyenes, és az a vonal görbe, amelyik a térképen egyenes volt. A térkép azért csal, mert széthúzza az északot és a délt: a 60. szélességi foknál Mercator térképe minden kilométert kétszer olyan hosszúnak rajzol, mint az Egyenlítőnél. Ezért látszik hosszúnak a messzi északon át vezető út, pedig rövid.",
+        "caption": "Milyen hosszú a Zürich és Tokió közötti fonal aszerint, hogy melyik szélességen tartja az ujj. A legmélyebb ponton feszes.",
+        "why": "Ezért repülnek a gépek ilyen íveken: ezek a legrövidebb utak. Zürich és Tokió között ez 9595 km. A térkép egyenese 10 988 km lenne, vagyis 1393 km-rel, nagyjából 15 %-kal több.",
+        "greenland": "És Grönland? A legrövidebb út Tokióba nem fölötte vezet, hanem Szibéria fölött, az északi 65,8. fokig. Grönland fölött a Zürichből San Franciscóba vezető legrövidebb út halad át. Mégis vannak Grönland fölötti járatok Tokióba. A hidegháborúban a Szovjetunió a legtöbbek elől el volt zárva, és sok társaság az alaszkai Anchorage-on át repült, és ott tankolt. Zürichből ez 13 296 km lenne. Ma sem repülhet sok társaság Oroszország fölött, ezért egy London és Tokió közötti útvonal megint Grönland fölött vezet."
+      },
+      "model": {
+        "intro": "A Föld itt 6371 km sugarú gömb. A rajta feszesen fekvő fonal egy főkört követ: olyan kört, amelynek a középpontja a Föld középpontja. Ha a Földet a fonal mentén kettévágjuk, a vágás a közepén megy át.",
+        "great": "Ilyen hosszú a legrövidebb út. Először a két város közötti szög jön, a Föld középpontjából nézve. A Föld sugarával megszorozva ez adja a távolságot.",
+        "line": "Ilyen hosszú a térkép egyenese. Mercator térképe minden szélességet y magasságban rajzol. A két magasságból adódik a β irány, amely az egész úton ugyanaz, abból pedig a hossz. Az ilyen vonalat loxodromának hívják.",
+        "numbers": "Pontosan keletre vagy nyugatra, egy szélességi kör mentén a tört nulla per nulla lesz. Ekkor a vonal hossza egyszerűen R · cos φ · Δλ.",
+        "course": "A legrövidebb úton az irány folyton fordul, kivéve az Egyenlítőn és egy délkör mentén. Ez a szorzat azonban állandó marad. Minél közelebb a sark, annál kisebb a cos φ, és annál inkább keletre vagy nyugatra mutat az irány. Ahol pontosan keletre vagy nyugatra mutat, ott van az út a legmesszebb az Egyenlítőtől.",
+        "course_numbers": "Zürichből Tokióba 37°-os irányban indulunk, északkelet felé, és 150°-osban érkezünk, észak-északnyugat felől. A térkép egyenese végig 97°-ot tart. Az irányt északtól az óramutató járása szerint számoljuk: 90° a kelet, 180° a dél.",
+        "when": "Nem minden ív takarít meg sokat. Zürich és New York között ez 302 km. Tokió és Sydney között kevesebb mint 1 km, mert az út majdnem pontosan délre vezet. Az Egyenlítőn és a délkörök mentén a két vonal ugyanaz. Sokat az Egyenlítőtől távol lehet nyerni, hosszú keleti vagy nyugati utakon: a 60. szélességi foknál a Föld negyedét megkerülni a térkép vonalán 8,7 %-kal hosszabb.",
+        "real": "A valódi járatok csak nagyjából követik a fonalat. Elkerülik a lezárt légtereket, és kihasználják a szelet: Tokió és Los Angeles között például kelet felé megéri a futóárammal repülni, még ha hosszabb is az út, nyugat felé inkább a főkörön.",
+        "map": "Hogy miért nem mutathat egyetlen sík térkép sem minden utat helyesen, azt itt olvashatja:"
+      },
+      "computed": {
+        "string": "Az Ön ujja két részre osztja a fonalat. Mindkettő feszes, és külön-külön egy-egy főkör darabja. Az oldal kiszámítja a két szöget, és összeadja őket.",
+        "length": "Ilyen hosszú a fonal, a kiindulóponttól az ujjig és az ujjtól a célig.",
+        "best": "Itt feszes a fonal: ezen a szélességen metszi a főkör az ujj délkörét. Zürich és Tokió között ez 65,7°. A „Kifeszítés” gomb ide tolja az ujjat.",
+        "way": "Így találja meg az oldal egy fonaldarab minden pontját. A nyilak a Föld középpontjából a két végpontba mutatnak, és úgy keverjük őket, hogy az új nyíl megint a felszínen végződjön.",
+        "left_out": "A városok a repülőtereiket jelentik, csak Valparaíso és Sanghaj van ott, ahová a forrás példája teszi. Kimaradt a Föld lapultsága: a forrás szerint a gömbön számolt távolságok 1 %-on belül pontosak. Kimaradt a szél, a légifolyosók, a lezárt légterek és a repülési magasság is. A partvonalak a Natural Earth közkincs adataiból származnak, és durvák."
+      },
+      "symbols": {
+        "d": "a legrövidebb út hossza",
+        "c": "a két város közötti szög a Föld középpontjából nézve",
+        "phi12": "a kiindulópont és a cél szélessége",
+        "dlam": "a két hosszúság különbsége",
+        "R": "a Föld sugara, 6371 km",
+        "phi": "szélesség",
+        "l": "a térkép egyenesének hossza",
+        "alpha1": "irány induláskor, északtól az óramutató járása szerint",
+        "L": "a fonal hossza",
+        "c12": "a két fonaldarab szöge a Föld középpontjából nézve",
+        "y": "egy szélesség magassága Mercator térképén, a rajzolt Föld sugarában mérve",
+        "beta": "az egyenes iránya északhoz képest",
+        "alpha": "irány az adott helyen, északtól az óramutató járása szerint",
+        "phi1": "a kiindulópont szélessége",
+        "phimax": "az a szélesség, ahol a teljes kör a legmesszebb van az Egyenlítőtől",
+        "phim": "az a szélesség, ahol az ujj a feszes fonalat érinti",
+        "p": "nyíl a Föld középpontjából a fonal egy pontjához, egy földsugár hosszú",
+        "s": "a darab már megtett hányada, 0 és 1 között",
+        "ab": "nyilak a Föld középpontjából a darab két végéhez"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "shortestflight_d": "a legrövidebb út hossza",
+        "shortestflight_c": "a két város közötti szög a Föld középpontjából nézve",
+        "shortestflight_phi12": "a kiindulópont és a cél szélessége",
+        "shortestflight_dlam": "a két hosszúság különbsége",
+        "shortestflight_R": "a Föld sugara, 6371 km",
+        "shortestflight_phi": "szélesség",
+        "shortestflight_l": "a térkép egyenesének hossza",
+        "shortestflight_alpha1": "irány induláskor, északtól az óramutató járása szerint",
+        "shortestflight_L": "a fonal hossza",
+        "shortestflight_c12": "a két fonaldarab szöge a Föld középpontjából nézve",
+        "shortestflight_z": "az irány keleti része",
+        "shortestflight_n": "az irány északi része",
+        "shortestflight_alpha0": "az az irány, amellyel a kör az Egyenlítőt metszi",
+        "shortestflight_sigma": "a körön az Egyenlítőtől megtett út, szögben",
+        "shortestflight_phif": "az ujj szélessége, 60°"
+      },
+      "cases": {
+        "shortestflight": {
+          "distance": {
+            "title": "Majdnem a fél Föld körül",
+            "setting": "Valparaísóból Sanghajba.",
+            "reads": "168,56° · π / 180° · 6371 km = 18 743 km.",
+            "why": "A legrövidebb utat a forrás kiszámolt példáján ellenőrzi."
+          },
+          "course": {
+            "title": "Az irány induláskor",
+            "setting": "Valparaísóból Sanghajba.",
+            "reads": "360° − 94,41° = 265,59°, majdnem pontosan nyugat.",
+            "why": "Azt ellenőrzi, merre indul a feszes fonal. A forrás nyugat felé negatívan számol, az oldal északtól az óramutató járása szerint."
+          },
+          "sixty_great": {
+            "title": "Negyed kör az északi 60. foknál, feszesen",
+            "setting": "A-ból (északi 60°, 0° hosszúság) B-be (északi 60°, keleti 90°).",
+            "reads": "2485 tengeri mérföld · 1,852 km = 4602 km. Az oldalon 4605 km áll.",
+            "why": "Két azonos szélességen fekvő hely legrövidebb útját ellenőrzi. A forrás Földje kissé kisebb, ezért 0,1 % eltérés megengedett."
+          },
+          "sixty_line": {
+            "title": "Ugyanaz a negyed, a térképen egyenesen",
+            "setting": "A-ból (északi 60°, 0° hosszúság) B-be (északi 60°, keleti 90°).",
+            "reads": "2700 tengeri mérföld · 1,852 km = 5000 km. Az oldalon 5004 km áll.",
+            "why": "A térkép egyenesét ellenőrzi, amely itt maga a szélességi kör. 8,7 %-kal hosszabb a legrövidebb útnál. A forrás 8,5 %-ot ír, de a saját két hossza 8,7 %-ot ad."
+          },
+          "furthest": {
+            "title": "A déli fordulópont",
+            "setting": "Valparaísóból Sanghajba.",
+            "reads": "sin φ = −cos 56,74° = −0,5484, tehát φ = −33,26°.",
+            "why": "Az Egyenlítőtől legtávolabbi szélességet ellenőrzi. Valparaísóból az út előbb még egy kicsit délre megy.",
+            "step": "A forrás a körön megtett utat az Egyenlítőtől számítja: σ = −96,76°-nál kezdődik, és 71,8°-nál ér véget. Közte van a −90°, a legdélebbi pont. Ott alkalmazzuk a forrás képletét."
+          },
+          "string": {
+            "title": "A megtört fonal",
+            "setting": "Zürichből Tokióba, az ujj az északi 60. foknál.",
+            "reads": "4348 km + 5315 km = 9663 km.",
+            "why": "Egy második képlettel ellenőrzi a fonal hosszát, amikor az ujj tartja.",
+            "step": "A forrás két hely közötti szöget ad meg. Itt kétszer számoljuk ki, Zürichtől az ujjig és az ujjtól Tokióig, mindkétszer a hosszúságkülönbség felével, 65,92°-kal. Maga az oldal egy másik képlettel számol."
+          }
+        }
+      }
+    }
+  }
+}

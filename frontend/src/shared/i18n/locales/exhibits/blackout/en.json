@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "blackout": {
+      "view_grid": "Map of a power grid: power stations and the places they supply, joined by lines marked with their load",
+      "view_chart": "Share of consumption still supplied after one line has failed, plotted against the reserve built in",
+      "percent": "{{value}}%",
+      "at": {
+        "grid": "The map of an invented country: three power stations stand in the north, six regions need the power, 14 lines join them. Every line has a limit. If it is exceeded, the line switches off.",
+        "try": "Tap a line: it drops out. At once the power takes the ways that are left. Watch which lines turn red, for they are gone in the next round."
+      },
+      "key": {
+        "station": "power station",
+        "town": "supplied",
+        "dark": "dark",
+        "over": "overloaded",
+        "off": "switched off",
+        "caption_load": "The numbers say how many per cent of its limit a line carries. The thicker the line, the more power; the arrow shows where it flows.",
+        "caption_power": "The numbers are megawatts. The thicker the line, the more power; the arrow shows where it flows."
+      },
+      "chart": {
+        "axis": "reserve built into the whole grid",
+        "even": "the same reserve everywhere",
+        "rule": "reserve by the N−1 rule",
+        "caption": "Share of consumption still supplied after one line has failed, in the invented country at full consumption. Average over all 14 lines, each equally likely."
+      },
+      "play": {
+        "title": "Let a line drop out",
+        "hint": "Tap a line or draw one at random. Then change the consumption and the reserve: when does the failure have no consequences?",
+        "cut": "Line that drops out",
+        "cut_none": "none",
+        "cut_line": "Let line {{line}} drop out",
+        "use": "Consumption",
+        "use_hint": "Share of the full consumption the grid is built for.",
+        "rule": "How the reserve is spread",
+        "rules": {
+          "even": "Same everywhere",
+          "rule": "N−1 rule"
+        },
+        "reserve": "Reserve",
+        "reserve_hint": {
+          "even": "Every line may carry this much more than its own load at full consumption.",
+          "rule": "Extra on top of what each line has to take over when the worst other line fails."
+        },
+        "acts": "Control room steps in",
+        "acts_hint": "It takes the same share of consumption off the grid everywhere, just enough and before another line switches off.",
+        "which": "Grid",
+        "grids": {
+          "country": "Invented country",
+          "ring": "Ring with double lines"
+        },
+        "shown": "Numbers",
+        "shows": {
+          "load": "Load",
+          "power": "Megawatts"
+        },
+        "draw": "Draw a line",
+        "supplied_tile": "Supplied, of consumption",
+        "shed_tile": "Consumption that would have to go at once for nothing to follow",
+        "pulling_tile": "Lines of {{all}} that pull others along",
+        "built_tile": "Reserve in the whole grid",
+        "status": {
+          "whole": "All lines are in service. The fullest carries {{full}}% of its limit.",
+          "about": "Line {{line}} is about to drop out.",
+          "round": "Lines switched off: {{off}}. Overloaded: {{over}}. Supplied: {{share}}% of consumption.",
+          "shed": "Line {{line}} has dropped out. The control room takes {{shed}}% of consumption off the grid at once, and no other line switches off.",
+          "held": "Line {{line}} has dropped out. No other goes above its limit, and everyone stays supplied.",
+          "partly": "Line {{line}} has dropped out. Switched off after it: {{more}}, rounds: {{rounds}}. {{share}}% of consumption stays supplied.",
+          "dark": "Line {{line}} has dropped out. Switched off after it: {{more}}, rounds: {{rounds}}. The whole country is dark."
+        }
+      },
+      "model": {
+        "intro": "Without special equipment, power cannot be sent down one chosen line. It spreads over all ways at once, more on short ones than on long ones. How much each line carries follows from one number for each place, the phase angle: it says how far ahead the alternating voltage is there.",
+        "flow": "A line carries more the more the phase angles at its ends differ, and the shorter it is. This is the usual simplified calculation for large grids; a line’s reactance is taken as proportional to its length.",
+        "balance": "At every place the sum works out: what is fed in there flows away over the lines. Where power is used, P is negative.",
+        "rounds": "If a line drops out, the same equations hold without it, and every line carries something different. Those above their limit switch off, then it is worked out again, round after round. If the grid falls into parts, each part gets only as much as its power stations deliver; a part without a station is dark.",
+        "even": "The same reserve everywhere: each line may carry more than on an ordinary day at full consumption, by the same share.",
+        "rule": "N−1 rule: one other line after another is taken away. Each line must be able to carry the most that this brings upon it. An extra can be added on top.",
+        "shed": "If consumption and generation fall by the same share everywhere, so does the load of every line. The most overloaded line therefore says how much has to go. If none is overloaded, it is nothing.",
+        "left_out": "Not in the model: voltage and its collapse, the grid’s frequency, the minutes in which a hot line sags, protection that trips wrongly, and power stations that shut themselves down. In real blackouts they play their part. No line’s limit is chosen below 100 MW.",
+        "mains_link": "What happens when a power station fails instead of a line:"
+      },
+      "symbols": {
+        "f": "power on the line from place i to place j",
+        "theta": "phase angle at place i, in a measure in which the equation needs no further factor",
+        "x": "length of the line, standing for its reactance",
+        "P": "power fed in at place i; negative where it is used",
+        "u": "limit of the line",
+        "r": "reserve, as a share",
+        "f_full": "power on the line at full consumption, all lines in service",
+        "fk": "power on the line at full consumption when line k is missing",
+        "s": "share of consumption that has to go at once",
+        "f_after": "power on the line right after the failure"
+      },
+      "computed": {
+        "solve": "There is one equation for each place, so nine with nine angles in the country. They are solved by elimination, anew after every round and for every part of the grid that still hangs together. Since only differences count, one angle in each part is set to zero.",
+        "grid": "The country is invented: 5100 MW from three power stations, as much consumption in six regions, lines of 98 to 132 km. The ring comes from the study: two power stations, four places, every line to a power station double.",
+        "sources": "The equations, the rounds and both kinds of reserve are in Bernstein, Bienstock, Hay, Uzunoglu and Zussman (2012). They used them on a grid of 14,968 nodes, put together from grids in the west and the middle of the United States. That the control room takes the same share off everywhere is chosen here."
+      },
+      "sweet": {
+        "answer": "Power does not look for the line that still has room. It takes all ways at once, regardless of their limits. If one is lost, the others get its share on top, whether they can carry it or not. Every line that switches off because of this passes its load on in the same way: one failure becomes a chain.",
+        "neighbour": "So a line needs reserve for its neighbours, not for itself. Power station C has only two lines. B–C usually carries 610 MW. If C–F fails, B–C has to carry off all 2200 MW of the station, 3.6 times as much. An extra 20% is no help there.",
+        "spread": "The same amount of line, two outcomes: built by the N−1 rule, this grid has 98% reserve on average, and no single failure pulls another line along. With the same 98% spread evenly, five of the 14 lines pull others along, and on average 83% stays supplied. Spread evenly, it would take 261%. The rule protects against one failure, not against two at once.",
+        "italy": "On 28 September 2003 the line over the Lukmanier pass in Switzerland was loaded to about 86% when the current jumped to a tree and the line switched off. The line over the San Bernardino then ran at around 110%, which was allowed for about 15 minutes. After 24 minutes it too failed at a tree. About 12 seconds later Italy was cut off from the European grid, and two and a half minutes after that its grid collapsed.",
+        "late": "According to the investigation report the grid met the N−1 rule beforehand, because countermeasures had been prepared. Then only 300 MW less import was asked for, and that was not enough. In the model the switch “Control room steps in” shows what acting in time is worth: at 20% reserve and full consumption, taking off 0.1% of consumption is enough after E–H has failed. Without it, 7.8% stays supplied."
+      }
+    },
+    "checks": {
+      "cases": {
+        "blackout": {
+          "twin": {
+            "title": "The twin takes over nearly all",
+            "setting": "The ring, 80% reserve everywhere. One of the two lines A–C drops out. Set the numbers to megawatts.",
+            "reads": "For a ring of M power stations the study gives what the twin line carries after the failure. Here M = 2, and one unit is 1000 MW.",
+            "why": "Checks how the power spreads anew: 889 MW on A–C′ instead of 500 MW. The rest comes round the ring."
+          },
+          "tie": {
+            "title": "How strong the tie has to be",
+            "setting": "The ring by the N−1 rule, nothing on top. One of the two lines A–C drops out.",
+            "reads": "For the ring to survive any single failure, the study says, the tie line needs a ninth of the unit.",
+            "why": "Checks the rule on a line that carries nothing on ordinary days: D–E needs 111 MW and is loaded to 100% after this failure."
+          },
+          "factor": {
+            "title": "An ordinary day with 20% reserve",
+            "setting": "The country at full consumption, 20% reserve everywhere, no line drops out.",
+            "reads": "The limit is the load times a factor of safety, here 1.2.",
+            "why": "Checks the limits: every line carries 83% of what it may."
+          },
+          "rule": {
+            "title": "The rule holds",
+            "setting": "The country by the N−1 rule, nothing on top, at full consumption. The button lets C–F drop out; all 14 lines are checked, one after another.",
+            "reads": "Every line is built for the largest load that the failure of another brings it. A single incident should not endanger secure operation.",
+            "why": "Checks limits and rounds together: on average over all failures the whole consumption stays supplied."
+          },
+          "shed": {
+            "title": "What the control room has to take off",
+            "setting": "The ring, 20% reserve everywhere. One of the two lines A–C drops out, the control room steps in.",
+            "reads": "After the failure the twin carries 8/9 of the unit. Its limit is 1.2 times its ordinary load.",
+            "why": "Checks the intervention: 32.5% less consumption, and no other line switches off.",
+            "step": "The twin ordinarily carries 500 MW and may carry 600 MW. After the failure it would be 888.9 MW. Everything falls in the same proportion, so 600/888.9 of the consumption is left."
+          },
+          "island": {
+            "title": "A power station is cut off",
+            "setting": "The country at full consumption, 200% reserve everywhere. C–F drops out.",
+            "reads": "In each part of the grid consumption and generation are brought to the smaller of the two, by the same factor at every place.",
+            "why": "Checks the grid in pieces: B–C switches off too, power station C hangs on no line any more, and 56.9% of consumption is left.",
+            "step": "B–C could carry 3 · 610 = 1830 MW but would have to take all 2200 MW of C. Without C, A and B together deliver 2900 of the 5100 MW."
+          }
+        }
+      },
+      "symbols": {
+        "blackout_f": "power on the twin line after the failure",
+        "blackout_M": "number of power stations in the ring",
+        "blackout_u": "limit of the line",
+        "blackout_E": "the study’s unit, here 1000 MW",
+        "blackout_a": "load, as a share of the limit",
+        "blackout_K": "factor of safety, 1 plus the reserve",
+        "blackout_Y": "share of consumption still supplied",
+        "blackout_s": "share of consumption that has to go at once",
+        "blackout_P": "power of the stations A, B and C"
+      }
+    }
+  }
+}

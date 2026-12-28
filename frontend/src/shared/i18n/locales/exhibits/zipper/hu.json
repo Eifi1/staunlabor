@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "zipper": {
+      "at": {
+        "zip": "Két szövetszalagon egy-egy sor fog ül. Minden fog egyik oldalán bütyök van, a másikon mélyedés. Zárt állapotban minden bütyök a következő fog mélyedésében ül. Keresztben hiába húzzuk, de egy ujjal a kocsit húzva a cipzár kinyílik.",
+        "page": "Itt felülről látja, a kocsi átlátszó. Indítsa el. Azután hajlítsa egyre kevésbé a sorokat, amíg a kocsi meg nem akad."
+      },
+      "view_scene": "Két fogsor felülről: balra egymásba kapaszkodnak, az átlátszó kocsiban szétívelnek, jobbra nyitva vannak",
+      "view_bars": "Három sáv azonos léptékben: a rés az egyenes sorban, amennyi egy bütykös fognak kell, a rés az íven",
+      "view_chart": "Diagram: két fog közötti rés az ív sugarának függvényében; minél enyhébb az ív, annál szűkebb a rés",
+      "scene": {
+        "hooks": "Bütykök a mélyedésben: {{hooks}} / {{all}}"
+      },
+      "bars": {
+        "straight": "Rés az egyenes sorban: {{mm}}",
+        "needed": "Egy bütykös fognak kell: {{mm}}",
+        "opening": "Rés az íven: {{mm}}"
+      },
+      "chart": {
+        "up": "Két fog közötti rés, mm",
+        "needed": "szaggatott: ennyi kell egy fognak",
+        "axis": "Az ív sugara, mm",
+        "caption": "A pont a kocsi az oldal indulásakor. A színezett sávban egy fog átfér, attól jobbra a kocsi megakad."
+      },
+      "play": {
+        "title": "A kocsi mozgatása",
+        "hint": "A kocsi a végéig fut, legközelebb pedig vissza. Tegye enyhébbé az ívet vagy magasabbá a bütyköt, és nézze meg, mikor akad meg.",
+        "missing": "Hiányzó fog",
+        "missings": {
+          "none": "egy sem",
+          "one": "egy"
+        },
+        "kind": "A fogak anyaga",
+        "kinds": {
+          "brass": "sárgaréz",
+          "coil": "spirál"
+        },
+        "size": "Méret",
+        "closed": "Behúzott hossz",
+        "closed_hint": "Ennyi van behúzva a bal végtől. Ha a kocsi megakad, itt sem mozdítható.",
+        "bend": "Az ív sugara",
+        "bend_hint": "Ennyire hajlítja meg a kocsi a szalagokat. A kis sugár szűk ívet jelent. Jelölés 8 mm-nél: az oldal kezdőértéke, feltevés.",
+        "knob": "A bütyök magassága",
+        "knob_hint": "Ilyen mélyen nyúlik egy fog a következőbe. A mélyedés ugyanilyen mély. Jelölés 0,5 mm-nél: feltevés.",
+        "reach": "A bütyök távolsága a szalagtól",
+        "reach_hint": "Ilyen messze áll a bütyök a szalag szélétől. Minél kijjebb van az íven, annál jobban szétnyílnak a fogak.",
+        "angle": "A kocsi szöge",
+        "angle_hint": "Ilyen meredeken távolodnak a kocsi falai a zárt sortól. Jelölés 25°-nál: feltevés.",
+        "side": "Keresztirányú húzás szalagonként",
+        "side_hint": "Ekkora erővel húzza szét például egy teli táska a szalagokat a kocsinál: a két nyíl. Jelölés 20 N-nál: két kilogramm súlya.",
+        "caption": "Színesek az egymásba kapaszkodó fogak, más színű a kocsinál következő. A távolságok, a bütykök és az ív méretarányosak, a fogak alakja egyszerűsített. A sötét ék középen a kocsi nyelve.",
+        "bars_caption": "A szaggatott vonal mutatja, mennyi kell egy fognak. Ha a legalsó sáv eléri, a fog átfér.",
+        "tiles": {
+          "widest": "A még elegendő legenyhébb ív sugara",
+          "tilt": "Két szomszéd közötti szög",
+          "needed_tilt": "Szükséges szög",
+          "whole": "Egyenesen 20 cm-nek ennyit kellene nyúlnia",
+          "holds": "Keresztben legalább ennyit kell bírnia",
+          "runs": "A kocsihoz legfeljebb ennyi kellhet",
+          "times": "Tartás a húzáshoz képest, ennyiszer",
+          "close": "Behúzás a keresztirányú húzás ellen",
+          "drift": "A húzás ekkora erővel nyitja a kocsit"
+        },
+        "status": {
+          "stuck": "A kocsi megakad. Ezen az íven a rés {{opening}} mm, egy bütykös fognak {{needed}} mm kell.",
+          "open": "Nyitva: egyetlen bütyök sem ül mélyedésben. A kocsinál a rés {{opening}} mm, egy fognak {{needed}} mm kell.",
+          "closed": "Zárva: mind a(z) {{all}} bütyök a mélyedésében ül. Az egyenes sorból a modellben egyik sem tud kijönni.",
+          "way": "{{all}} bütyökből {{hooks}} van rögzítve. A kocsinál a rés {{opening}} mm, egy fognak {{needed}} mm kell: egyik a másik után átfér."
+        }
+      },
+      "model": {
+        "teeth": "Az egyik sor két szomszédja között mindig a másik sor egy foga áll. Az egyenes sorban alig van játéka. Hogy kijusson, mindkét oldalon egy bütyöknyi hely kellene neki, az egyiken a sajátjának, a másikon a szomszédjáénak:",
+        "locked": "Itt a játék 0,14 mm, kétszer 0,5 mm kellene. A fog rögzítve van, és a többi is.",
+        "bend": "A kocsi mindkét szalagot kifelé hajlítja. A fogak az ív külső oldalán állnak, és szétnyílnak, mint az ujjak. A szalagnál a távolságuk változatlan, elöl, a bütyöknél nő:",
+        "opening": "Az oldal indulásakor a rés 1,34 mm-ről 2,29 mm-re nő. A kocsinál egy fognak egyszerre mindig csak egy bütyök mellett kell elférnie, ehhez 1,70 mm kell. Átfér.",
+        "missing": "Ha hiányzik egy fog, 31 helyett 29 bütyök van rögzítve. A két szemközti fogat már csak az egyik oldalon tartja valami. A modellben a kocsi így is továbbfut, mert egyszerre mindig csak egy fogra van szüksége. Hogy a hely mennyivel gyengébb, azt a modell nem számolja.",
+        "history": "Gideon Sundbäck 1917-ben kapott szabadalmat az egyforma, mélyedéses és bütykös fogakra. Hüvelykenként négy helyett tízet vagy tizenegyet tett fel. Ha egy cipzár már nem zár, gyakran a kopott kocsi az oka."
+      },
+      "computed": {
+        "closed_form": "Minden zárt képletekben áll, idő nem szerepel. Ha a rést egyenlővé tesszük azzal, ami egy fognak kell, megkapjuk a még elegendő legenyhébb ívet:",
+        "widest": "Itt ez 21,2 mm. Két szomszéd ekkor 6,9°-os szöget zár be. Ez a szög csak a bütyöktől, a játéktól és a bütyök szalagtól mért távolságától függ.",
+        "slider": "A kocsi ék is. Ha valami széthúzza a szalagokat, azok a ferde falait nyomják. Súrlódással a behúzáshoz F erő kell, elengedve pedig a keresztirányú húzás F′ erővel nyitja:",
+        "wedge": "Szalagonként 20 N-nal és 25°-nál a behúzáshoz 29,4 N kell, a nyitást pedig 9,7 N hajtja. Ha a szög kisebb a 11,3°-os súrlódási szögnél, a kocsi állva marad, és F′ már nem érvényes. Ezért van sok kocsin kis zár, amely a fogak közé nyúl.",
+        "link_wedge": "Hogy egy ék miért marad benn vagy csúszik ki, azt ez mutatja:",
+        "assumed": "A fogak távolsága, hüvelykenként tíz, forrásból való. Feltevés az 1,2 mm-es vastagság, a bütyök, az ív, a szög és a 0,2-es súrlódási együttható. Egyszerre egy bütyköt számolunk, mert a kocsinál egy fog előbb az egyik, aztán a másik szomszédon halad át. Ha mindkét bütyöknek egyszerre kellene szabadnak lennie, a sugár csak 8,9 mm lehetne.",
+        "left_out": "Kimarad, hogy a fogak és a szalag engednek. Az igazi fogak kissé rugózhatnak, és átpattanhatnak egymáson. A spirálcipzárnál a fogak egy műanyag szál menetei; a rajz ott is különálló fogakat mutat. A tartás és a húzás erejét nem számoljuk: amerikai hivatalok felszerelésének táblázatából valók."
+      },
+      "sweet": {
+        "answer": "Azért tart, mert az egyenes sorban minden fogat fognak a szomszédai. Ahhoz, hogy mind egyszerre kiszabaduljon, 20 cm cipzárnak a modellben 68 mm-rel, azaz 34 %-kal kellene megnyúlnia.",
+        "trick": "A trükk az ív. A kocsinál egy fognak egyszerre mindig csak egy bütyök mellett kell elférnie, ehhez 14 % is elég. Az ív ezt a bütyköknél a szalag nyújtása nélkül adja meg. Ehhez két szomszédnak csupán 6,9°-kal kell elfordulnia egymáshoz képest.",
+        "forces": "Hogy mekkora lehet a különbség, azt egy 1998-as táblázat mutatja, amely amerikai hivatalok beszerzéseihez készült. Egy 5-ös méretű sárgaréz cipzárnak keresztben legalább 578 N-t kell bírnia, 59 kg súlyát. A kocsijához legfeljebb 11 N kellhet, ez 52-szer kevesebb.",
+        "link_sewing": "Olyan varrással varrják fel, amely szintén hurokról hurokra zárul:"
+      },
+      "symbols": {
+        "s": "egy fog játéka az egyenes sorban",
+        "P": "egy sor két szomszédos fogának távolsága",
+        "t": "egy fog vastagsága bütyök nélkül",
+        "h": "a bütyök magassága",
+        "g": "két szomszéd közötti rés az íven, a bütyköknél",
+        "w": "a bütyök távolsága a szalag szélétől",
+        "R": "az ív sugara",
+        "theta": "két szomszéd közötti szög",
+        "F": "a behúzás ereje",
+        "Fopen": "a kocsit nyitó erő",
+        "S": "keresztirányú húzás szalagonként",
+        "alpha": "a kocsi falainak szöge",
+        "mu": "súrlódási együttható, 0,2",
+        "phi": "súrlódási szög"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "zipper_P": "egy sor két szomszédos fogának távolsága",
+        "zipper_t": "egy fog vastagsága bütyök nélkül",
+        "zipper_h": "a bütyök magassága",
+        "zipper_w": "a bütyök távolsága a szalag szélétől",
+        "zipper_R": "az ív sugara",
+        "zipper_theta": "két szomszéd közötti szög",
+        "zipper_F": "a behúzás ereje",
+        "zipper_Fopen": "a kocsit nyitó erő",
+        "zipper_S": "keresztirányú húzás szalagonként",
+        "zipper_alpha": "a kocsi falainak szöge",
+        "zipper_mu": "súrlódási együttható, 0,2",
+        "zipper_n": "fogak hüvelykenként",
+        "zipper_N": "az egyes falakra merőleges erő",
+        "zipper_Fq": "keresztirányú erő, amelyet a cipzárnak legalább bírnia kell",
+        "zipper_Fz": "a kocsi húzásához legfeljebb megengedett erő"
+      },
+      "cases": {
+        "zipper": {
+          "pitch": {
+            "title": "A fogak távolsága: 2,54 mm",
+            "setting": "Az oldal kezdőértékei.",
+            "reads": "Két szomszéd szöge szorozva az ív sugarával.",
+            "why": "Azt ellenőrzi, hogy a szalagnál a fogak távolsága megmarad: hüvelykenként tíz."
+          },
+          "holds": {
+            "title": "Sárgaréz, 5-ös méret: keresztben 578 N",
+            "setting": "Az oldal kezdőértékei.",
+            "reads": "Amennyit a cipzárnak keresztben legalább bírnia kell.",
+            "why": "Azt ellenőrzi, hogy a táblázatot jól olvassuk és váltjuk át newtonra: 130 font."
+          },
+          "runs": {
+            "title": "Spirál, 5-ös méret: a kocsihoz legfeljebb 8,9 N",
+            "setting": "Mint a kezdéskor, spirál fogakkal.",
+            "reads": "Amennyi a kocsihoz legfeljebb kellhet.",
+            "why": "A táblázat másik sorát ellenőrzi a másik fajta foggal: 2 font."
+          },
+          "bend": {
+            "title": "A legenyhébb ív: 21,2 mm sugár",
+            "setting": "Az oldal kezdőértékei.",
+            "reads": "A legnagyobb sugár, amelynél egy fog még átfér.",
+            "why": "Azt a feltételt ellenőrzi, amelyen az egész oldal alapul. Egyetlen olvasott forrás sem adja meg képletként.",
+            "step": "A bütyköknél két fogvastagságnak és egy bütyöknek kell elférnie: 2·1,2 + 0,5 = 2,9 mm. A szalagnál 2,54 mm van. A 0,36 mm különbség 3 mm távolságon 0,12 szöget ad. A sugár 2,54 mm / 0,12 = 21,2 mm."
+          },
+          "close": {
+            "title": "Behúzás 20 N ellen: 29,4 N",
+            "setting": "Az oldal kezdőértékei.",
+            "reads": "A behúzás ereje a keresztirányú húzás ellen.",
+            "why": "A kocsit ellenőrzi mint éket, mindkét falán súrlódással.",
+            "step": "Keresztben 20 N-nak kell összejönnie: N·(cos 25° − 0,2·sin 25°) = 20 N, tehát N = 24,3 N. Hosszában a két fal együtt 2·24,3 N·(sin 25° + 0,2·cos 25°) = 29,4 N."
+          },
+          "drift": {
+            "title": "A keresztirányú húzás nyitja a kocsit: 9,7 N",
+            "setting": "Az oldal kezdőértékei.",
+            "reads": "Az erő, amellyel a keresztirányú húzás nyitja a kocsit.",
+            "why": "Azt ellenőrzi, hogy a súrlódás most a nyitást fékezi. Sundbäck már 1913-ban leírta, hogy a végek széthúzása lefuttatja a kocsit.",
+            "step": "A súrlódás irányt vált: N·(cos 25° + 0,2·sin 25°) = 20 N, tehát N = 20,2 N. Hosszában 2·20,2 N·(sin 25° − 0,2·cos 25°) = 9,7 N marad."
+          }
+        }
+      }
+    }
+  }
+}

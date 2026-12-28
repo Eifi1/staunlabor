@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "magnetswitch": {
+      "at": {
+        "knob": "Egy kis vastömb acéllemezt tart, rajta egy súllyal. Fordítsa el a gombot, és a lemez leesik. Nincs se kábel, se elem: a tömbben két állandó mágnes van. Ilyen kapcsolható mágnesek rögzítenek eszközöket acélfelületekhez műhelyekben és laborokban.",
+        "see": "Balra a tömb felvágva látszik, jobbra a két mágnese felülről. Az alsó rögzített, a felső a gombbal együtt fordul. A piros az északi pólus."
+      },
+      "view_scene": "Vastömb két egymás fölötti mágnessel egy súlyt tartó acéllemez fölött, mellette a két mágnes felülről",
+      "view_pull": "A húzóerő a gomb szöge szerint, a teher súlyával",
+      "view_moment": "A gomb forgatónyomatéka a szöge szerint, a lemezen és a levegőben",
+      "scene": {
+        "upper": "Fent: {{angle}}° fordulat",
+        "lower": "Lent: rögzített"
+      },
+      "chart": {
+        "along": "A gomb szöge",
+        "pull": "Húzóerő, a «be» álláshoz képest",
+        "load": "A teher súlya",
+        "air": "Nyomaték a levegőben, N·m",
+        "plate": "Nyomaték a lemezen, N·m"
+      },
+      "play": {
+        "title": "A gomb elfordítása",
+        "hint": "Kapcsolja ki, majd újra be, vagy fordítsa lassan, és figyelje, mikor esik le a lemez.",
+        "caption": "A vonalak a mágneses fluxust mutatják, négy vonal egy mágnes teljes fluxusa. Nincs berajzolva, ami a vasfelek közti réseken elszökik, és a leesett lemezen átmenő fluxus sem. A légrés szélesebbre van rajzolva a valódinál. Ha az erő ismét elég, a lemez újra a helyén van.",
+        "angle": "Elfordítás szöge",
+        "angle_hint": "0° a «be»: észak van észak fölött. 180° a «ki»: észak van dél fölött.",
+        "load": "Teher a lemezzel",
+        "gap": "Légrés",
+        "gap_hint": "Festék, rozsda vagy kosz a mágnes és a lemez között, mindkét pólusnál egyforma vastag.",
+        "remanence": "A mágnesek erőssége",
+        "remanence_hint": "A remanencia: az anyagban megmaradó mező. A neodímium mágneseké 1–1,3 T, a ferrité körülbelül 0,35 T.",
+        "turn_off": "Kikapcsolás",
+        "turn_on": "Bekapcsolás",
+        "turn_half": "Félig fordítás",
+        "carries": "Ennyit bír el",
+        "moment": "Nyomaték, ha a lemez a helyén van",
+        "air_moment": "Ugyanez lemez nélkül",
+        "status": {
+          "holds": "Szög: {{angle}}°. A lemez tart. A mágnes húzóereje {{pull}} N, a teher súlya {{weight}} N.",
+          "falls": "Szög: {{angle}}°. A lemez leesik. A mágnes húzóereje már csak {{pull}} N, a teher súlya {{weight}} N.",
+          "heavy": "Túl nehéz: a mágnes húzóereje teljesen bekapcsolva is csak {{most}} N, a teher súlya {{weight}} N.",
+          "off": "Kikapcsolva: a fluxus az egyik mágnesből a másikba megy, a lemezen már semmi sem halad át."
+        }
+      },
+      "model": {
+        "intro": "Minden mágnesből mágneses fluxus indul ki. Az északi pólusnál lép ki, és vissza kell jutnia a délihez. A vas sokkal jobban vezeti, mint a levegő. Ezért a két vasfél összegyűjti mindkét mágnes fluxusát, és levezeti a lemezhez.",
+        "drop": "A vasfelek között különbség alakul ki, hasonlóan egy elem feszültségéhez. Az elfordított mágnesnek csak az a része számít, amely még egyik féltől a másik felé mutat. 180°-nál ez éppen akkora, mint a rögzítetté, ellentétes előjellel: a különbség nulla.",
+        "field": "A lemezen át vezető úton két légrés van. A különbség megoszlik köztük, és ez adja a bennük lévő mezőt.",
+        "pull": "A mező mindkét pólusfelületet húzza. Kétszer akkora mező négyszer olyan erősen húz.",
+        "gap": "Ezért már egy vékony légrés is sokba kerül. Az oldal kezdő mágneseivel a tömb 0,05 mm résnél 382 N, 1 mm-nél 186 N, 3 mm-nél 70 N erővel húz.",
+        "moment": "Az a forgatónyomaték, amellyel a felső mágnes a «ki» állás felé törekszik. Ebben a modellben 60°-nál a legnagyobb.",
+        "measured": "A lausanne-i EPFL-en kis kapcsolható mágneseket építettek és mértek meg mászórobotokhoz. Az egyik, amely 17 g tömegű, 146 N erővel tart. Az elfordításához a levegőben 95 mN·m, vason 30 mN·m kell, vagyis körülbelül háromszor kevesebb. Ebben a modellben a különbség nagyobb, az oldal elején körülbelül tizenkétszeres. Az itteni tömb nem annak a másolata."
+      },
+      "computed": {
+        "intro": "Egy mágneses kört számolunk, majdnem úgy, mint egy áramkört: a fluxus a különbség szorozva azzal, milyen jól vezeti egy út. Minden szöghöz egyetlen számítás kell, időlépések nélkül.",
+        "way": "Ilyen jól vezeti egy út a fluxust: a rövid és széles jobb, mint a hosszú és keskeny. Három utat adunk össze: magukon a mágneseken, a vasfelek közti réseken és a lemezen át.",
+        "body": "A méretek feltételezettek: 36 mm-es négyzetes tömb, két 20 mm átmérőjű és 10 mm magas mágnes, 4 mm-es rések.",
+        "left_out": "Kimarad maga a vas. Itt akármennyi fluxust elvezet, és sosem telítődik; a valóságban a vékony lemez rosszabbul tart, mint a vastag. Hiányzik a légrések mellett kidudorodó mező és a gomb súrlódása is. Két valódi mágnes sosem egészen egyforma erős, ezért «ki» állásban marad egy kis húzás."
+      },
+      "sweet": {
+        "answer": "A mágnes semmit sem veszít az erejéből. Csak az változik, merre megy a fluxusa. Ha észak van észak fölött, mindkét mágnes ugyanabba a vasfélbe tolja a fluxusát, és annak a lemezen át kell visszajutnia. Ha észak van dél fölött, mindegyik felveszi, amit a másik lead. A fluxus a tömbben jár körbe, és a lemez már nem érez belőle semmit.",
+        "quarter": "A félig fordítás nem fél erő: 90°-nál ebben a modellben a negyede marad meg.",
+        "pull_caption": "A pont az Ön beállítása. Ahol a görbe a teher súlya alá süllyed, a lemez leesik: 10 kg-mal és az oldal kezdőértékeivel kevéssel 85° után.",
+        "hand": "Egészen ingyen azért nincs: áram helyett kéz kell hozzá. A felső mágnes mindig a «ki» állás felé törekszik, és bekapcsoláskor ez ellen dolgozunk.",
+        "work": "Ennyi munka kell a bekapcsoláshoz. Ha a lemez jól vezeti a fluxust, P nagy, és könnyű fordítani. Az oldal kezdőértékeivel ez a lemezen 73 mJ, a levegőben 859 mJ.",
+        "books": "A különbség, 786 mJ, ebben a modellben pontosan az a munka, amellyel a bekapcsolt mágnesről le kellene tépni a lemezt. Aki előbb kikapcsolja, megspórolja ezt.",
+        "moment_caption": "Mindkét görbe azonos léptékű: ilyen erősen törekszik a gomb a «ki» állás felé. A pontok az Ön beállítását mutatják.",
+        "links": "Miért követi a vas olyan jól a mágnest, hogyan taszítják egymást a mágnesek, és még egy számvetés mágneses munkával:"
+      },
+      "symbols": {
+        "U": "a mágneses különbség a két vasfél között",
+        "Phi": "a fluxus, amelyet egy mágnes magától hajt",
+        "theta": "a gomb szöge, «be» állásban nulla",
+        "P": "milyen jól vezeti a fluxust a vasfelek közti összes út együtt",
+        "B": "a mágneses mező a légrésben",
+        "mu0": "a mágneses állandó, a levegőre érvényes",
+        "g": "egy légrés vastagsága",
+        "F": "a lemezt tartó erő",
+        "A": "egy pólus felülete",
+        "M": "a forgatónyomaték a gombon",
+        "F0": "az erő «be» állásban",
+        "W": "a bekapcsolás munkája",
+        "P1": "milyen jól vezeti egy út a fluxust",
+        "mu": "milyen jól vezeti az anyag a fluxust, levegőre μ₀",
+        "Aw": "az út keresztmetszete",
+        "l": "az út hossza"
+      }
+    },
+    "checks": {
+      "cases": {
+        "magnetswitch": {
+          "gap": {
+            "title": "Egy tesla egy milliméteren át: 796 A",
+            "setting": "Két 0,5 mm-es légrés, együtt 1 mm, teljesen bekapcsolva.",
+            "reads": "A különbség osztva a résben lévő mezővel.",
+            "why": "A légrésben lévő mezőt ellenőrzi. A forrás kerekít; az oldal 795,8-at számol."
+          },
+          "pressure": {
+            "title": "A húzás 1,6 teslánál: körülbelül 1000 kPa",
+            "setting": "Az oldal kezdőértékei, 1,6 T-ra átszámítva.",
+            "reads": "A húzóerő a pólus minden négyzetméterén.",
+            "why": "Azt ellenőrzi, hogyan következik az erő a mezőből. A forrás azt írja, «nagyjából»; az oldal 1019-et számol."
+          },
+          "off": {
+            "title": "Kikapcsolva: nincs erő",
+            "setting": "A gomb 180°-on.",
+            "reads": "A lemezre ható húzóerő.",
+            "why": "Azt ellenőrzi, hogy a két mágnes kioltja egymást. A szabadalom csak annyit mond, hogy a külső mező elég gyenge.",
+            "step": "180° koszinusza −1. Az elfordított mágnes tehát éppen annyi fluxust vesz fel, amennyit a rögzített lead: 1 − 1 = 0. Különbség nélkül nincs mező a résben, és nincs erő sem."
+          },
+          "half": {
+            "title": "Félig elfordítva: az erő negyede",
+            "setting": "A gomb 90°-on.",
+            "reads": "A húzóerő a «be» állás erejéhez képest.",
+            "why": "«A trükk» görbéjét ellenőrzi.",
+            "step": "90°-nál az elfordított mágnes már semmit sem ad hozzá. A fluxus fele és a mező fele marad. Az erő a négyzettel nő: ½ · ½ = ¼, vagyis 25 %."
+          },
+          "hardest": {
+            "title": "60°-nál a legerősebb a gomb nyomatéka: 47,5 mN·m",
+            "setting": "A gomb 60°-on, egyébként az oldal kezdőértékei.",
+            "reads": "A forgatónyomaték a lemezen.",
+            "why": "A forgatónyomatékot ellenőrzi. Hogy vason könnyebb fordítani, mint a levegőben, azt a lausanne-i kutatók is így találták.",
+            "step": "sin θ · (1 + cos θ) ott a legnagyobb, ahol cos θ + cos 2θ = 0, vagyis 60°-nál. Ott 1,299. Φ = 1,2 T · 20 mm · 10 mm = 0,24 mWb. P a mágnesek, a rések és a két légrés méreteiből adódik: 1,576 µWb/A. Φ²/P tehát 36,55 mJ, és ezt 1,299-cel szorozva 47,5 mN·m jön ki."
+          },
+          "balance": {
+            "title": "Fordítás vagy letépés, a munka ugyanannyi: 427 mJ",
+            "setting": "Teljesen bekapcsolva. A 0,2 mm-es és a 3 mm-es rést hasonlítjuk össze.",
+            "reads": "Mennyivel több munka kell a bekapcsoláshoz a nagyobb résnél.",
+            "why": "Azt ellenőrzi, hogy a nyomaték és a húzóerő összeillik. Másképp vég nélkül lehetne munkát kivenni a mágnesből.",
+            "step": "Kézzel számolva ez a munka, amellyel a lemezt «be» állásban 0,2-ről 3 mm-re húzzuk: a húzóerő az út mentén 2000 kis lépésben összeadva 427 mJ. A bekapcsolás 3 mm-nél 500 mJ, 0,2 mm-nél 73 mJ, a különbség 427 mJ."
+          }
+        }
+      },
+      "symbols": {
+        "magnetswitch_U": "a mágneses különbség a két vasfél között",
+        "magnetswitch_Phi": "a fluxus, amelyet egy mágnes magától hajt",
+        "magnetswitch_theta": "a gomb szöge, «be» állásban nulla",
+        "magnetswitch_P": "milyen jól vezeti a fluxust a vasfelek közti összes út együtt",
+        "magnetswitch_B": "a mágneses mező a légrésben",
+        "magnetswitch_mu0": "a mágneses állandó, a levegőre érvényes",
+        "magnetswitch_g": "egy légrés vastagsága",
+        "magnetswitch_F": "a lemezt tartó erő",
+        "magnetswitch_A": "egy pólus felülete",
+        "magnetswitch_M": "a forgatónyomaték a gombon",
+        "magnetswitch_F0": "az erő «be» állásban",
+        "magnetswitch_W": "a bekapcsolás munkája"
+      }
+    }
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "movingtrain": {
+      "at": {
+        "car": "In una carrozza una pinza sotto il soffitto tiene una palla. Il treno corre, la pinza si apre, la palla cade. Qui tutto è calcolato; in un treno vero basta una pallina morbida lasciata cadere dalla mano.",
+        "watch": "Mentre la palla cade, il treno avanza di molti metri. La palla resta indietro? L’immagine in alto mostra la caduta come la si vede in carrozza, quella in basso la stessa caduta dalla banchina."
+      },
+      "view_car": "La palla che cade vista in carrozza: pinza, verticale e pavimento con tacche, alberi fuori dai finestrini",
+      "view_platform": "La stessa caduta dalla banchina: la carrozza va verso destra, la palla cade lungo una parabola",
+      "scene": {
+        "inside": "Nel treno",
+        "outside": "Dalla banchina",
+        "direction": "senso di marcia →",
+        "time": "{{time}} s",
+        "foot": "proprio sotto",
+        "ahead": "{{way}} cm più avanti",
+        "behind": "{{way}} cm più indietro",
+        "axis": "strada dal rilascio, m"
+      },
+      "play": {
+        "title": "Lasciare la palla",
+        "hint": "Lasci cadere la palla a qualunque velocità, anche in un treno che frena. Ogni regolazione vale per tutta la caduta.",
+        "caption": "In carrozza tutto è fermo; cade solo la palla, e fuori scorre il paesaggio. Rallentato {{slower}} volte; palle sbiadite ogni 0,1 s, tacche sul pavimento ogni 10 cm. Gli alberi sono solo un’immagine.",
+        "caption_platform": "Dalla banchina: il pezzo di carrozza in movimento con la pinza. Tratteggiata, la verticale sotto la pinza, adesso e ogni 0,1 s; su di essa o accanto, la palla. Più lunga è la strada, più l’immagine è compressa nel senso di marcia.",
+        "ride": "Il treno, dal rilascio in poi",
+        "rides": {
+          "steady": "corre uniforme",
+          "brakes": "frena",
+          "gains": "accelera"
+        },
+        "speed_km_h": "Velocità del treno",
+        "speed_km_h_hint": "Nel momento in cui la palla è lasciata",
+        "change_m_s2": "Intensità della frenata o dell’accelerazione",
+        "change_m_s2_hint": "La velocità cambia di tanto ogni secondo; senza effetto in corsa uniforme",
+        "height_m": "Altezza sul pavimento",
+        "height_m_hint": "Di quanto cade la palla",
+        "fall": "Tempo di caduta",
+        "train": "Strada del treno",
+        "ball": "Strada della palla in avanti",
+        "ahead": "Cade più avanti di",
+        "end": "Velocità del treno all’arrivo",
+        "status": {
+          "ready": "La pinza tiene ancora la palla.",
+          "below": "Dopo {{time}} s: la palla è proprio sotto la pinza.",
+          "ahead": "Dopo {{time}} s: la palla è {{way}} cm più avanti della pinza.",
+          "behind": "Dopo {{time}} s: la palla è {{way}} cm più indietro della pinza.",
+          "landed_below": "A terra dopo {{time}} s, proprio sotto la pinza.",
+          "landed_ahead": "A terra dopo {{time}} s, {{way}} cm più avanti della pinza: il treno ha frenato, la palla no.",
+          "landed_behind": "A terra dopo {{time}} s, {{way}} cm più indietro della pinza: il treno ha accelerato, la palla no."
+        }
+      },
+      "model": {
+        "keeps": "Finché la pinza tiene la palla, questa viaggia con il treno. Quando è lasciata non perde quella velocità: niente la frena, la gravità la tira solo verso il basso. Cade, dunque, e intanto prosegue.",
+        "fall": "Dalla banchina: in avanti in modo uniforme, verso il basso sempre più in fretta. Insieme fanno mezza parabola.",
+        "inside": "Nel treno che corre uniforme: il treno percorre la stessa strada della palla. Se la si toglie, resta solo la caduta, in verticale.",
+        "both": "Verticale o parabola: tutte e due le immagini sono giuste, mostrano la stessa caduta da due punti di vista. In questo modello nessun esperimento con palle che cadono rivela se una carrozza chiusa è ferma o corre uniforme.",
+        "brake": "Se il treno frena dal rilascio in poi, resta indietro rispetto alla sua corsa uniforme; la palla no. Di tanto la palla è avanti. Se il treno accelera, la palla resta indietro di altrettanto.",
+        "line": "Il vantaggio e il tratto caduto crescono entrambi con il quadrato del tempo. Perciò nel treno che frena non si vede una curva ma una traiettoria dritta e inclinata, finché il treno non è fermo."
+      },
+      "computed": {
+        "closed": "Qui tutto è in formule chiuse, senza passi di tempo: la strada del treno, quella della palla e la loro differenza in ogni istante.",
+        "time": "Tanto dura la caduta, che il treno corra o sia fermo. Da un’altezza di 1,5 m sono 0,55 s.",
+        "stands": "Se un treno lento frena tanto da fermarsi prima che la palla tocchi terra, resta lì, e la palla prosegue alla sua vecchia velocità. Anche questo è calcolato.",
+        "figures": "La gravità è quella standard, 9,80665 m/s². La frenata iniziale, 1,15 m/s², è secondo Wikipedia quella normale dei treni S Stock della metropolitana di Londra; in emergenza è 1,4 m/s². Velocità, altezza e carrozza sono una nostra scelta.",
+        "left_out": "Tralasciati: l’aria, che frena un poco la palla, curve e scossoni, il rimbalzo sul pavimento e la rotazione della Terra. Con la regolazione iniziale della pagina, 100 km/h e 1,5 m, questa sposta la palla di meno di un millimetro."
+      },
+      "sweet": {
+        "answer": "No, finché il treno corre uniforme. A 100 km/h percorre sì 15,4 m mentre la palla cade per 0,55 s. Ma la palla aveva già in mano la velocità del treno e la conserva: avanza anch’essa di 15,4 m e cade proprio sotto la mano. A 300 km/h non è diverso.",
+        "ship": "Galileo lo spiegò con un veliero: una pietra lasciata in cima all’albero cade ai piedi dell’albero. Rispondeva così all’obiezione che, su una Terra in moto, ciò che cade dovrebbe restare indietro. In una lettera del 1624 scrisse di aver fatto l’esperimento; nel «Dialogo» del 1632 lo descrive senza affermarlo. Più tardi Pierre Gassendi fece davvero cadere dei pesi dall’albero di una nave in moto.",
+        "brake": "Il treno si tradisce solo quando cambia velocità. Se frena a 1,15 m/s² dal rilascio in poi, la palla cade da 1,5 m di altezza 17,6 cm più avanti; a 1,4 m/s² sono 21,4 cm. Anche qui la velocità non conta, finché il treno non si ferma prima dell’arrivo della palla. E non importa se frenava già prima: al rilascio palla e treno hanno ancora la stessa velocità.",
+        "landing": "Il vantaggio all’arrivo sta all’altezza come la frenata sta alla gravità. La velocità non compare.",
+        "tilt": "Nel treno che frena il «basso» è come inclinato: a 1,15 m/s², di 6,7° in avanti. In quella direzione cade la palla, e dello stesso angolo penderebbe nel modello una lampada appesa a un filo, una volta ferma.",
+        "air": "In una carrozza chiusa l’aria viaggia insieme. Su un carro aperto sarebbe diverso: lì il vento della corsa spinge la palla indietro. Dipende dall’aria, non dal fatto che la palla perda la sua velocità quando è lasciata.",
+        "to_fallingapple": "Anche qui cadere e volare non si disturbano:",
+        "to_spinhabitat": "In un anello che gira la palla lasciata cade accanto, anche se l’anello gira in modo uniforme:",
+        "to_coriolis": "Due punti di vista, due traiettorie, questa volta sulla giostra:"
+      },
+      "symbols": {
+        "v": "velocità del treno al rilascio",
+        "g": "accelerazione di gravità",
+        "h": "altezza da cui cade la palla",
+        "a": "variazione di velocità al secondo in frenata o in accelerazione",
+        "d": "distanza della palla dal punto sotto la pinza",
+        "T": "tempo di caduta fino a terra",
+        "x": "strada della palla in avanti, vista dalla banchina",
+        "y": "altezza della palla sul pavimento",
+        "t": "tempo dal rilascio",
+        "xin": "posizione della palla nel senso di marcia, misurata in carrozza dalla pinza"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "movingtrain_v": "velocità del treno al rilascio",
+        "movingtrain_g": "accelerazione di gravità",
+        "movingtrain_h": "altezza da cui cade la palla",
+        "movingtrain_a": "variazione di velocità al secondo in frenata o in accelerazione",
+        "movingtrain_d": "distanza della palla dal punto sotto la pinza",
+        "movingtrain_T": "tempo di caduta fino a terra",
+        "movingtrain_x": "strada della palla in avanti, vista dalla banchina",
+        "movingtrain_y": "altezza della palla sul pavimento"
+      },
+      "cases": {
+        "movingtrain": {
+          "fall": {
+            "title": "Tempo di caduta da 1,5 m: 0,55 s",
+            "setting": "1,5 m di altezza, 100 km/h, corsa uniforme.",
+            "reads": "Il tempo dipende solo dall’altezza e dalla gravità.",
+            "why": "Controlla l’orologio da cui dipendono tutte le strade di questa pagina."
+          },
+          "foot": {
+            "title": "L’albero di Galileo: proprio ai piedi",
+            "setting": "300 km/h, 2 m di altezza, corsa uniforme.",
+            "reads": "Treno e palla percorrono la stessa strada durante la caduta; la distanza è zero.",
+            "why": "Controlla la risposta di questa pagina alla velocità massima: Galileo prevede i piedi dell’albero."
+          },
+          "way": {
+            "title": "La strada in avanti: 15,4 m",
+            "setting": "100 km/h, 1,5 m di altezza, corsa uniforme.",
+            "reads": "Vista dalla banchina, la palla avanza alla velocità del treno durante la caduta.",
+            "why": "Controlla che la caduta non cambi la strada in avanti."
+          },
+          "quarter": {
+            "title": "Metà strada, un quarto di caduta",
+            "setting": "100 km/h, 1,5 m di altezza; si confronta l’altezza dopo metà del tempo di caduta.",
+            "reads": "Dopo metà del tempo manca solo un quarto dell’altezza.",
+            "why": "Controlla la forma della parabola tra gli estremi.",
+            "step": "Il tratto caduto cresce con il quadrato del tempo: metà tempo dà un quarto, restano tre quarti di 1,5 m."
+          },
+          "brake": {
+            "title": "Nel treno che frena: 17,6 cm avanti",
+            "setting": "100 km/h, 1,5 m di altezza; dal rilascio in poi il treno frena a 1,15 m/s².",
+            "reads": "Il vantaggio è l’altezza per il rapporto tra frenata e gravità.",
+            "why": "Controlla ciò che tradisce il treno, con la frenata di una vera metropolitana.",
+            "step": "Rispetto alla corsa uniforme il treno perde nel tempo T la strada a·T²/2; la palla non perde nulla. Con T² = 2h/g diventa a·h/g."
+          },
+          "stands": {
+            "title": "Il treno si ferma prima dell’arrivo",
+            "setting": "3,6 km/h, cioè 1 m/s, 1,5 m di altezza; frenata a 2,5 m/s².",
+            "reads": "La palla avanza per tutta la caduta; il treno arriva solo fin dove si ferma.",
+            "why": "Controlla il caso in cui la formula semplice non vale più, perché un treno fermo non frena oltre.",
+            "step": "Lo spazio di frenata è v²/(2a) = 0,2 m, la palla avanza di 0,553 m. La differenza è 0,353 m."
+          }
+        }
+      }
+    }
+  }
+}

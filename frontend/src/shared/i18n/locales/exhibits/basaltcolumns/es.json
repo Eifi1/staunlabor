@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "basaltcolumns": {
+      "at": {
+        "task": "En la Calzada del Gigante, en Irlanda del Norte, se alzan unas 40 000 columnas de basalto muy juntas, la mayoría con seis esquinas. Nadie las esculpió: la lava se enfrió, se encogió y se agrietó. Pero en un lago de lava reciente las grietas suelen encontrarse en ángulo recto, como en el barro seco. ¿De dónde salen entonces las seis esquinas?",
+        "page": "Aquí usted ve las grietas desde arriba. Empiezan al pie de la colada y crecen paso a paso hacia arriba, dentro de la roca caliente. La imagen muestra el corte donde están ahora sus puntas; el número de cada pieza cuenta sus esquinas. Debajo hay una sola columna, extraída."
+      },
+      "view_ground": "Las grietas desde arriba: 48 piezas, cada una con su número de esquinas, coloreadas las de seis",
+      "view_column": "Una sola columna desde el suelo hasta las puntas de las grietas, con una escala de altura al lado",
+      "view_chart": "Diagrama: las esquinas de una pieza en promedio, del suelo hasta arriba, y en línea discontinua los vecinos en promedio",
+      "corners": "{{corners}} esquinas",
+      "play": {
+        "title": "Dejar crecer las grietas",
+        "hint": "Deje subir las grietas o mueva el control de los pasos. Toque una pieza para extraer su columna.",
+        "again": "Suelo nuevo",
+        "next_column": "Otra columna",
+        "material": "Qué se agrieta",
+        "materials": {
+          "lava": "Lava de basalto",
+          "starch": "Pasta de almidón"
+        },
+        "striae": "Pasos de las grietas",
+        "striae_hint": "Las grietas crecen a tirones. En el basalto cada paso deja una banda en las columnas.",
+        "width": "Anchura de las columnas",
+        "width_hint": "El diámetro de un círculo de la misma área. En la realidad, el ritmo del enfriamiento fija la anchura; aquí usted elige la anchura y el ritmo se deduce de ella.",
+        "caption_ground": "En color: piezas con seis esquinas. Con contorno: la columna de la imagen siguiente. Cuenta como esquina un ángulo menor de 150°. Lo que sale por un lado vuelve a entrar por el opuesto.",
+        "caption_column": "La columna del contorno, abajo el suelo, arriba las puntas de las grietas. La altura está comprimida a cerca de un quinto; entre dos líneas finas hay cinco pasos.",
+        "caption_starch": "Con el almidón la imagen está al revés: la pasta se seca desde arriba y las grietas crecen hacia abajo.",
+        "caption_chart": "Desde la primera imagen, una pieza tiene en promedio seis vecinos. Las esquinas los alcanzan en el camino hacia arriba.",
+        "status": {
+          "ground": "En el suelo todas las grietas se encuentran en ángulo recto: cada una de las {{pieces}} piezas tiene cuatro esquinas.",
+          "lava": "A {{height}} m sobre el suelo, una pieza tiene en promedio {{corners}} esquinas. Tienen exactamente seis {{six}} de {{pieces}} piezas.",
+          "starch": "A {{height}} mm de profundidad en la pasta, una pieza tiene en promedio {{corners}} esquinas. Tienen exactamente seis {{six}} de {{pieces}} piezas."
+        },
+        "tiles": {
+          "y_share": "Ángulos entre 105° y 135°",
+          "stria": "Altura de un paso",
+          "speed": "Avance de las grietas en un día",
+          "days": "Tiempo hasta aquí",
+          "hours": "Tiempo hasta aquí"
+        }
+      },
+      "chart": {
+        "axis_y": "Número en promedio",
+        "neighbours": "Vecinos",
+        "corners": "Esquinas",
+        "axis_x": "Altura, en anchuras de columna"
+      },
+      "model": {
+        "tension": "El basalto que se enfría quiere encogerse, pero la roca de al lado lo sujeta. Así se tensa hasta que se agrieta. Una grieta alivia la tensión sobre todo de través, mucho menos a lo largo.",
+        "tee": "Por eso una grieta posterior se curva hasta encontrar en ángulo recto a una anterior, y allí termina. La unión parece una T. Así está roto el suelo en el modelo: seis grietas lo cruzan por completo y todas las demás terminan en otra.",
+        "euler": "En cada unión se encuentran tres tramos de grieta, y cada tramo separa a dos vecinos. La fórmula de Euler da con ello seis vecinos en promedio, estén o no las grietas en ángulo recto. El cero vale para un suelo sin borde; con muchas piezas, un borde apenas cambia el promedio.",
+        "corners": "A cada pieza le corresponden dos uniones. En una T solo dos de las tres piezas tienen una esquina; el borde de la tercera pasa recto: 2 · 2 = 4 esquinas. En una estrella de tres ángulos parecidos la tienen las tres: 2 · 3 = 6.",
+        "climb": "Cada paso de las grietas sigue al anterior, pero no exactamente. Qué grieta llega primero a una unión cambia una y otra vez. A la larga ninguna de las tres tiene ventaja, y la unión se desplaza hasta que los ángulos son iguales, de 120° cada uno. Así lo explica el físico Lucas Goehring. Midió este desplazamiento en grietas de arcilla que mojaba y secaba una y otra vez.",
+        "width": "La anchura de las columnas depende del ritmo. Si el frío entra despacio en la lava, la capa en tensión es gruesa y las grietas quedan lejos unas de otras. Si entra deprisa, las columnas son estrechas.",
+        "speed": "El ritmo por el radio de la columna, dividido por la difusividad térmica, da más o menos el mismo número en columnas estrechas y anchas: 0,3 ± 0,1 en columnas de basalto junto al río Columbia. Para columnas de 50 cm de ancho son 6,7 cm al día.",
+        "kilauea": "Lo aproximada que es la regla lo muestra el lago de lava Kilauea Iki, en Hawái: allí el frente avanzó 0,6 cm al día, y las columnas de la zona tienen de 1 a 2 m de radio. Para ellas el cálculo da de 1,7 a 0,8 cm al día.",
+        "starch": "El almidón de maíz mojado se agrieta al secarse en columnas iguales, solo que aquí avanza la sequedad y no el frío. En un experimento las columnas tenían unos 2 mm de ancho y las grietas avanzaban 1,6 cm al día. Con el número 0,2, que procede del mismo experimento y solo es seguro dentro de un factor dos, el cálculo da 1,8 cm.",
+        "link_voronoi": "Otra red de fronteras rectas, construida alrededor de puntos, se ve en"
+      },
+      "computed": {
+        "start": "El suelo es un cuadrado sin borde. Seis grietas lo cruzan, 24 quedan entre ellas y otras 24 parten cada vez la pieza más grande; dónde exactamente, lo decide el azar. Después cada unión se desplaza 130 veces.",
+        "drift": "Cada unión se mueve hacia donde apuntan juntas sus tres grietas. Con tres ángulos iguales, las tres direcciones se anulan. El segundo término frena: se opone a que las piezas grandes crezcan y las pequeñas mengüen.",
+        "height": "Un paso mide 0,14 lados de altura, como se midió en columnas junto al río Columbia. Tras 130 pasos las grietas están a unas diez anchuras de columna: 5,0 m en columnas de 50 cm de ancho, y eso tras 74 días.",
+        "ours": "La ley del desplazamiento es nuestra; las fuentes describen la dirección y la causa, no una fórmula. Su ritmo se eligió para que la red quede ordenada tras cinco a diez anchuras de columna, como en la lava y el almidón, y el freno para que las áreas de arriba varíen más o menos como en la Calzada del Gigante: cerca del 31 % de media en muchos suelos, frente al 32 %.",
+        "left_out": "Quedan fuera la tensión misma, las grietas que se detienen, las columnas que se unen o nacen de nuevo y las uniones que cambian de sitio. Cerca del suelo la lava se enfría más deprisa y los pasos son más bajos; en el modelo ritmo y paso son iguales en todas partes. En la lava real las piezas son al principio de tamaños muy distintos y se van igualando; aquí ya son parecidas en el suelo."
+      },
+      "sweet": {
+        "answer": "La lava no busca hexágonos. Ya tras las primeras grietas, en ángulo recto, una pieza tiene en promedio seis vecinos, tantos como un ladrillo en un muro. Solo que no se nota: donde una grieta termina en el borde de una pieza, ese borde sigue recto.",
+        "count": "Al seguir creciendo, cada unión adquiere tres ángulos parecidos. El borde recto se dobla allí, y cada vecino recibe un lado propio. No hace falta mucho: en el suelo con el que empieza la página, una unión se desplaza en promedio 0,16 anchuras de columna y como máximo 0,26. Arriba, cada pieza tiene allí tantas esquinas como vecinos, y 26 de las 48 piezas tienen exactamente seis.",
+        "real": "Tampoco en la naturaleza salen solo hexágonos. En la Calzada del Gigante el 70 % de los ángulos está entre 105° y 135°, arriba en el modelo cerca del 80 %, algo más o menos según el suelo: casi siempre sale más ordenado que la piedra. En columnas de unos 20 cm de ancho en Hawái, el paso de la T a la estrella llevó cerca de 1 m, es decir, cinco anchuras.",
+        "link_honeycomb": "Por qué las abejas construyen hexágonos se ve en"
+      },
+      "symbols": {
+        "V": "número de uniones",
+        "E": "número de tramos de grieta entre las uniones",
+        "F": "número de piezas",
+        "n": "vecinos de una pieza en promedio",
+        "e": "esquinas de una pieza en promedio",
+        "t": "parte de las uniones que son una T",
+        "v": "velocidad de las puntas de las grietas",
+        "Pe": "número de Péclet, 0,3 en la lava",
+        "kappa": "difusividad térmica del basalto, 6,5 · 10⁻⁷",
+        "b": "anchura de la columna",
+        "dx": "desplazamiento de una unión en un paso",
+        "u": "direcciones de las tres grietas, cada una de longitud 1",
+        "Ai": "área de la pieza i junto a la unión; el área media es 1",
+        "grad": "desplazamiento con el que esta área crece más deprisa",
+        "h": "altura de las puntas de las grietas sobre el suelo",
+        "k": "número de pasos",
+        "w": "lado del hexágono con el área de la columna"
+      }
+    },
+    "checks": {
+      "cases": {
+        "basaltcolumns": {
+          "tees": {
+            "title": "En el suelo: cuatro esquinas",
+            "setting": "El suelo antes del primer paso.",
+            "reads": "Las esquinas de las 48 piezas, en promedio.",
+            "why": "Comprueba que las grietas en ángulo recto dan piezas de cuatro esquinas, aunque cada una tenga en promedio seis vecinos.",
+            "step": "Según la fórmula de Euler, tres grietas en cada unión dan dos uniones por pieza. En una T dos de las tres piezas tienen una esquina. Son 2 · 2 = 4."
+          },
+          "neighbours": {
+            "title": "Desde el principio: seis vecinos",
+            "setting": "El suelo antes del primer paso.",
+            "reads": "Los vecinos de las 48 piezas, en promedio; en el diagrama, la línea discontinua.",
+            "why": "Comprueba la red con la fórmula de Euler: donde siempre se encuentran tres grietas, una pieza tiene en promedio exactamente seis vecinos."
+          },
+          "causeway": {
+            "title": "Arriba: ángulos como en la Calzada del Gigante",
+            "setting": "Lava de basalto, columnas de 50 cm de ancho, tras 130 pasos.",
+            "reads": "De todos los ángulos en las uniones, la parte entre 105° y 135°.",
+            "why": "Compara el modelo con la piedra. Sale más ordenado: le falta lo que perturba las columnas en la naturaleza."
+          },
+          "speed": {
+            "title": "Para columnas de 50 cm de ancho: 6,7 cm al día",
+            "setting": "Lava de basalto, columnas de 50 cm de ancho.",
+            "reads": "El ritmo de las grietas a partir de la anchura de las columnas.",
+            "why": "Comprueba la relación entre anchura y ritmo.",
+            "step": "Pe = v·R/κ, despejada la velocidad: 0,3 · 6,5 · 10⁻⁷ m²/s entre 0,25 m son 7,8 · 10⁻⁷ m/s. Por 86 400 s al día son 6,7 cm."
+          },
+          "height": {
+            "title": "130 pasos: unos 10 m de altura",
+            "setting": "Lava de basalto, columnas de 1 m de ancho, tras 130 pasos.",
+            "reads": "La altura a partir del número de pasos y del lado del hexágono.",
+            "why": "Comprueba la altura de los pasos: en promedio, una banda de la columna mide 0,14 lados de altura.",
+            "step": "Un hexágono con el área de un círculo de 1 m de diámetro tiene un lado de 0,55 m. De eso, 0,14 son 7,7 cm, y 130 veces más son 10,0 m."
+          },
+          "starch": {
+            "title": "En almidón: 1,6 cm al día medidos",
+            "setting": "Pasta de almidón, columnas de 1,9 mm de ancho, tras 130 pasos.",
+            "reads": "El ritmo de las grietas a partir del área de las columnas.",
+            "why": "Compara el cálculo con un experimento en almidón de maíz: 0,18 µm por segundo con columnas de 2,9 mm². El número de Péclet solo es seguro dentro de un factor dos."
+          }
+        }
+      },
+      "symbols": {
+        "basaltcolumns_e": "esquinas de una pieza en promedio",
+        "basaltcolumns_n": "vecinos de una pieza en promedio",
+        "basaltcolumns_E": "número de tramos de grieta entre las uniones",
+        "basaltcolumns_F": "número de piezas",
+        "basaltcolumns_y": "parte de los ángulos entre 105° y 135°",
+        "basaltcolumns_Ny": "número de ángulos entre 105° y 135°",
+        "basaltcolumns_N": "número de todos los ángulos",
+        "basaltcolumns_v": "avance de las grietas en un día",
+        "basaltcolumns_Pe": "número de Péclet: 0,3 en la lava, 0,2 en el almidón",
+        "basaltcolumns_kappa": "difusividad térmica del basalto, 6,5 · 10⁻⁷",
+        "basaltcolumns_b": "anchura de la columna",
+        "basaltcolumns_h": "altura tras 130 pasos",
+        "basaltcolumns_w": "lado del hexágono con el área de la columna",
+        "basaltcolumns_D": "rapidez con que el agua se reparte en el almidón que se seca, 10⁻⁹",
+        "basaltcolumns_A": "área de una columna, 2,9 · 10⁻⁶"
+      }
+    }
+  }
+}

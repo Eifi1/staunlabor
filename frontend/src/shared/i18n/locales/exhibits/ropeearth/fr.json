@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "ropeearth": {
+      "at": {
+        "rope": "Imaginez une corde tendue autour de l’équateur, longue d’environ 40 000 km. On l’allonge d’un seul mètre et on la tient à la même hauteur sur tout le tour. Combien de place y a-t-il dessous ? L’épaisseur d’un cheveu ?",
+        "page": "Passez la corde autour de la Terre, du Soleil ou d’un ballon de football, et allongez-la. Cessez ensuite de la tenir sur tout le tour et tirez-la vers le haut en un seul point."
+      },
+      "view_rope": "À gauche, une boule entière entourée de la corde ; à droite, l’endroit où la corde est la plus haute, avec un objet à côté pour comparer",
+      "view_chart": "Graphique : hauteur de la corde selon le rayon de la boule ; tenue sur tout le tour, elle ne change pas ; tirée en un point, elle croît avec la taille de la boule",
+      "view_corner": "Un carré entouré d’une corde à distance fixe ; les quatre quarts de cercle des coins forment ensemble un cercle entier",
+      "chart": {
+        "axis_height": "Hauteur de la corde",
+        "axis_radius": "Rayon de la boule",
+        "even": "même hauteur partout",
+        "point": "tirée en un point"
+      },
+      "rope": {
+        "whole": "L’ensemble",
+        "scale": "Au point le plus haut, à l’échelle",
+        "beside": {
+          "die": "Dé",
+          "cat": "Chat",
+          "person": "Personne",
+          "house": "Maison",
+          "minster": "Collégiale de Berne",
+          "eiffel": "Tour Eiffel"
+        }
+      },
+      "play": {
+        "title": "Allongez la corde",
+        "hint": "Choisissez une boule et allongez la corde. Passez ensuite d’une façon de la soulever à l’autre.",
+        "caption": "À gauche, la boule entière. Si l’écart de la corde est petit à l’échelle, il y est dessiné agrandi, et très fortement pour les grandes boules. À droite, l’échelle est juste : le trait vertical fin est la hauteur de la corde, le trait pointillé la reporte à côté pour comparer.",
+        "chart_caption": "Chaque repère vaut mille fois le précédent. Les points sont, de gauche à droite, le ballon, la sphère de l’Atomium, la Lune, la Terre et le Soleil ; le grand est votre choix.",
+        "ball": "La corde entoure",
+        "lift": "Façon de la soulever",
+        "extra": "Corde ajoutée",
+        "extra_hint": "Le repère est à 1 m. Le curseur va de 1 mm à 10 m.",
+        "balls": {
+          "football": "Ballon de football",
+          "atomium": "Sphère de l’Atomium",
+          "moon": "Lune",
+          "earth": "Terre",
+          "sun": "Soleil"
+        },
+        "lifts": {
+          "even": "Même hauteur partout",
+          "point": "Tirée en un point"
+        },
+        "tiles": {
+          "girth": "Tour de la boule",
+          "even": "Hauteur, tenue partout",
+          "point": "Hauteur, tirée en un point",
+          "touch": "De là jusqu’à l’appui"
+        },
+        "status": {
+          "even": "{{ball}} : avec {{extra}} de corde en plus, elle flotte sur tout le tour à {{height}} de la boule. Avec toute autre boule, ce serait pareil.",
+          "point": "{{ball}} : avec {{extra}} de corde en plus, le point le plus haut est à {{height}} de la boule. De chaque côté, la corde se repose après {{touch}}."
+        }
+      },
+      "corner": {
+        "slider": "Taille du carré",
+        "caption": "Les parties droites sont aussi longues que les côtés. Les quarts de cercle colorés sont la corde ajoutée. À droite, ils sont réunis."
+      },
+      "model": {
+        "intro": "Un cercle de rayon R a pour tour 2πR. Si l’on soulève la corde de h partout, elle suit un cercle de rayon R + h. Il faut pour cela le morceau ajouté d :",
+        "girth": "À gauche, la corde une fois soulevée ; à droite, le tour de la boule et le morceau ajouté.",
+        "drops": "2πR figure des deux côtés. Si on l’enlève, la boule a disparu du calcul :",
+        "gap": "Un mètre de plus donne 15,9 cm, pour un ballon comme pour le Soleil. À l’inverse, un mètre de hauteur ne demande que 6,28 m de corde en plus. Un chat debout mesure environ 25 cm. Sous 15,9 cm, il doit donc se baisser.",
+        "flight": "Le même calcul vaut pour les avions. Qui fait le tour de la Terre à 10 km d’altitude ne parcourt que 63 km de plus qu’au sol.",
+        "point": "C’est tout autre chose si l’on tire la corde vers le haut en un point jusqu’à ce qu’elle soit tendue. De ce point, elle descend tout droit de chaque côté jusqu’à toucher la boule, puis repose dessus. Chaque partie droite est un peu plus longue que l’arc situé dessous. À elles deux, elles font le mètre ajouté :",
+        "tangent": "L’angle dit à quelle distance du point le plus haut la corde se pose. R fois la tangente est la partie droite, R fois l’angle l’arc situé dessous.",
+        "height": "La hauteur découle de l’angle. Pour la Terre et un mètre de plus, c’est 121,5 m, davantage que la collégiale de Berne. La corde ne se repose qu’après 39,4 km.",
+        "rough_intro": "Si l’angle est petit, il y a un chemin direct :",
+        "rough": "Huit fois plus de corde ajoutée monte le point quatre fois plus haut. Une boule huit fois plus grande double la hauteur. Pour de petites boules comme le ballon, cette approximation ne vaut pas.",
+        "sun": "Le Soleil a 109 fois le rayon de la Terre. Pourtant, avec un mètre de plus, la corde n’y atteint que 580,5 m, 4,8 fois plus. Et sur la Terre, un seul millimètre suffit pour la soulever de 1,2 m en un point.",
+        "link_eratosthenes": "Comment on a découvert la taille de la Terre, c’est ce que montre"
+      },
+      "computed": {
+        "solve": "Sur tout le tour, une division suffit. Pour un seul point, on ne peut pas isoler l’angle dans l’équation. La page travaille avec sa tangente t et l’améliore pas à pas par la méthode de Newton :",
+        "newton": "f est l’erreur : la longueur de corde qu’il faudrait pour ce t en plus de celle qu’on a, divisée par 2R. La page part d’un t trop grand et continue jusqu’à ce qu’il ne diminue plus.",
+        "digits": "Pour la Terre, la tangente et l’angle sont presque égaux. Si l’ordinateur les soustrayait, la plupart des chiffres seraient perdus. Au-dessous de t = 0,1, la page prend donc une série d’où les parties égales sont déjà ôtées.",
+        "left_out": "Ici, les boules sont lisses et rondes. Il manque les montagnes, les mers et l’aplatissement de la Terre, ainsi que l’épaisseur et le poids de la corde. Surtout, cette corde ne s’étire pas. Un mètre n’est qu’un quarante-millionième de sa longueur ; une vraie corde céderait d’autant sous une légère traction."
+      },
+      "sweet": {
+        "turn": "Un carré montre où va le mètre ajouté. Le long des côtés, la corde est exactement aussi longue que le carré lui-même. Il n’en faut davantage que dans les coins :",
+        "same": "Faire un tour, c’est tourner une fois complètement, et cela coûte toujours un cercle entier dont le rayon est l’écart. Que l’on tourne à quatre coins ou très progressivement autour de la Terre ne change rien. Le tour de la boule ne compte pas.",
+        "point": "Si l’on tire la corde en un point, la taille compte bel et bien. Plus la boule est grande, plus la corde monte doucement : sur la Terre, à 0,35° seulement. Sur un chemin aussi plat, la partie droite est à peine plus longue que l’arc. C’est pourquoi un mètre y suffit pour presque 79 km."
+      },
+      "symbols": {
+        "R": "rayon de la boule",
+        "h": "hauteur de la corde au-dessus de la boule",
+        "d": "corde ajoutée",
+        "theta": "angle au centre de la boule entre le point le plus haut et le point où la corde se pose",
+        "t": "tangente de l’angle cherché",
+        "f": "erreur de t",
+        "next": "la valeur suivante de t, meilleure"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ropeearth": {
+          "cat": {
+            "title": "Un mètre de plus : 15,9 cm",
+            "setting": "Terre, 1 m de corde en plus, même hauteur partout.",
+            "reads": "La hauteur de la corde.",
+            "why": "Vérifie la réponse connue de l’énigme : un mètre divisé par 2π."
+          },
+          "metre": {
+            "title": "Un mètre de haut : 6,28 m de plus",
+            "setting": "Terre, 6,283 m de corde en plus, même hauteur partout.",
+            "reads": "La hauteur de la corde.",
+            "why": "Vérifie la question inverse : avec 2π mètres de plus, la corde doit être à un mètre de haut."
+          },
+          "belt": {
+            "title": "Six mètres de plus, en un point : 402 m",
+            "setting": "Terre, 6 m de corde en plus, tirée en un point.",
+            "reads": "La hauteur du point le plus haut.",
+            "why": "Compare avec la solution d’une énigme d’IBM Research. La Terre y a un rayon de 6400 km, ici de 6378 km, et le résultat y est arrondi au mètre ; la page s’en écarte donc d’un peu moins d’un mètre."
+          },
+          "football": {
+            "title": "Le ballon : 15,9 cm aussi",
+            "setting": "Ballon de football, 1 m de corde en plus, même hauteur partout.",
+            "reads": "La hauteur de la corde.",
+            "why": "Vérifie si la plus petite boule donne le même résultat que la Terre.",
+            "step": "Selon les lois du jeu, un ballon de football a 68 à 70 cm de tour, soit 69 cm au milieu. Avec un mètre de plus, cela fait 169 cm. Divisés par 2π, les deux tours donnent 26,9 et 11,0 cm, et la différence est de 15,9 cm."
+          },
+          "millimetre": {
+            "title": "Un millimètre de plus : 1,2 m",
+            "setting": "Terre, 1 mm de corde en plus, tirée en un point.",
+            "reads": "La hauteur du point le plus haut.",
+            "why": "Compare le plus petit morceau ajouté avec l’affirmation que 0,75 mm suffit pour un mètre de hauteur.",
+            "step": "La hauteur croît comme la corde ajoutée à la puissance 2/3. De 0,75 mm à 1 mm, il y a 4/3 fois plus de corde, donc (4/3) à la puissance 2/3 = 1,21 fois plus de hauteur."
+          },
+          "tent": {
+            "title": "Un mètre de plus, en un point : 121,5 m",
+            "setting": "Terre, 1 m de corde en plus, tirée en un point.",
+            "reads": "La hauteur du point le plus haut.",
+            "why": "Vérifie la méthode de Newton par une autre : l’angle est cherché en divisant cent fois par deux.",
+            "step": "La source pose l’équation pour 6 m de plus : chaque partie droite est plus longue de 3 m que son arc. Pour 1 m, c’est 0,5 m. En divisant par deux, on trouve l’angle 0,00617, et de là la hauteur R(1/cos θ − 1) = 121,5 m."
+          }
+        }
+      },
+      "symbols": {
+        "ropeearth_h": "hauteur de la corde au-dessus de la boule",
+        "ropeearth_d": "corde ajoutée",
+        "ropeearth_R": "rayon de la boule",
+        "ropeearth_theta": "angle entre le point le plus haut et l’appui",
+        "ropeearth_U": "tour du ballon, 0,69",
+        "ropeearth_h1": "hauteur dans la source, 1",
+        "ropeearth_d1": "corde ajoutée dans la source, 0,00075"
+      }
+    }
+  }
+}

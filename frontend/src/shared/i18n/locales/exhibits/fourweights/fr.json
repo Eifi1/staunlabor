@@ -1,0 +1,136 @@
+{
+  "experiments": {
+    "fourweights": {
+      "view_scene": "Balance à deux plateaux : la charge à gauche, les poids à gauche, à droite et de côté ; dessous, les charges de 1 à 40 kg",
+      "view_stair": "Quatre barres sur un axe de 0 à 40 kg : les charges que chaque nouveau poids ajoute, sans trou",
+      "at": {
+        "balance": "Sur le plateau gauche se trouve une charge, un nombre entier de kilogrammes. Vous avez quatre poids. Chacun peut aller à droite, à gauche à côté de la charge, ou rester de côté.",
+        "places": "Mettez la balance en équilibre. Pour 4 kg, il suffit de poser 1 et 3 à droite. Pour 5 kg, il faut penser autrement."
+      },
+      "play": {
+        "title": "Choisir la charge, placer les poids",
+        "hint": "Touchez un poids pour le déplacer, et un nombre en bas pour poser cette charge. L’animation pèse les charges l’une après l’autre, à partir de celle qui est réglée.",
+        "caption": "Tous les nombres sont en kilogrammes. Le sac est la charge. La balance penche du côté le plus lourd ; de combien, le dessin ne fait que le suggérer.",
+        "lay": "Poser la solution",
+        "set": "Poids en kg",
+        "load": "Charge",
+        "load_hint": "Ce qui se trouve sur le plateau gauche, en kilogrammes entiers.",
+        "weight": "Poids de {{kg}} kg",
+        "place": {
+          "left": "gauche",
+          "aside": "retiré",
+          "right": "droite"
+        },
+        "left": "Plateau gauche",
+        "right": "Plateau droit",
+        "right_only_to": "Toute charge jusqu’à, poids à droite seulement",
+        "both_to": "Toute charge jusqu’à, poids des deux côtés",
+        "status": {
+          "level": "En équilibre : {{left}} = {{right}}.",
+          "left_heavy": "Le plateau gauche est trop lourd de {{over}} kg : {{left}} kg contre {{right}} kg.",
+          "right_heavy": "Le plateau droit est trop lourd de {{over}} kg : {{right}} kg contre {{left}} kg.",
+          "can_right": "Pour cette charge, des poids sur le plateau droit suffisent.",
+          "can_both": "Cette charge ne peut être pesée qu’avec des poids à côté d’elle aussi.",
+          "cannot": "Ces quatre poids ne permettent pas de peser cette charge."
+        }
+      },
+      "scene": {
+        "aside": "de côté"
+      },
+      "key": {
+        "right": "des poids à droite suffisent",
+        "both": "seulement avec des poids à gauche aussi",
+        "none": "impossible"
+      },
+      "stair": {
+        "axis": "Charges en kg",
+        "caption": "Le point est le nouveau poids, la barre les charges qu’il ajoute : du poids moins tout ce qui était déjà possible au poids plus tout cela."
+      },
+      "sweet": {
+        "answer": "On pose des poids à côté de la charge aussi. Là, ils comptent en moins. Pour 5 kg, le 9 va à droite, le 1 et le 3 vont à gauche avec la charge : 5 + 1 + 3 = 9. Ainsi, 1, 3, 9 et 27 kg pèsent tout nombre entier de kilogrammes jusqu’à 40.",
+        "grow": "Pourquoi justement ces quatre ? Avec 1 et 3, tout est possible jusqu’à 4 kg. Un nouveau poids de 9 kg porte alors 4 kg plus bas et 4 kg plus haut : de 5 à 13. Cela s’enchaîne exactement. Avec 10 kg, il y aurait un trou à 5 ; avec 8 kg, les 4 kg seraient couverts deux fois. Après 13 vient donc 27, qui va de 14 à 40.",
+        "right_only": "Si les mêmes quatre poids sont à droite seulement, 15 des 40 charges à peine sont possibles, et 2 kg manque déjà. Qui veut n’utiliser qu’un plateau fait mieux avec 1, 2, 4 et 8 kg : ils pèsent toute charge jusqu’à 15 kg, mais pas plus."
+      },
+      "model": {
+        "intro": "Une balance à deux bras égaux compare : elle est en équilibre quand les deux plateaux portent autant. Un poids à droite tire contre la charge, un poids à gauche l’aide.",
+        "balance": "À l’équilibre, la charge est la somme des poids de droite moins la somme des poids de gauche. Chaque poids a l’un de trois rôles.",
+        "balance_numbers": "Pour 20 kg, 27 et 3 sont à droite, 9 et 1 à gauche : 20 = 27 − 9 + 3 − 1. Chaque plateau porte alors 30 kg.",
+        "next": "Si toute charge jusqu’à R est déjà possible, un nouveau poids w couvre tout de w − R à w + R. On continue sans trou si w − R vaut au plus R + 1.",
+        "next_numbers": "Ainsi, R = 0 donne w = 1, 1 donne 3, 4 donne 9 et 13 donne 27. Avec un cinquième poids de 81 kg, on irait jusqu’à 121 kg.",
+        "count": "Voici le plus grand nombre de charges différentes avec n poids : en haut avec un plateau, où chaque poids est là ou non, en bas avec les deux. Des trois possibilités par poids, on retire le cas où tout est de côté, et la moitié du reste ne fait qu’échanger la gauche et la droite.",
+        "count_numbers": "Pour quatre poids, cela fait 15 et 40, pour cinq 31 et 121. Le troisième jeu de la page, 1, 2, 5 et 10 kg, ne va que jusqu’à 18 kg avec les deux plateaux, car beaucoup de charges sont possibles de plusieurs façons.",
+        "unique": "Pour 40 kg, il n’y a pas d’autre jeu de quatre poids, et trois ne suffisent pas. Le problème porte le nom de Bachet, qui l’a noté au début du XVIIe siècle ; selon le mathématicien Edwin O’Shea, il figure déjà chez Fibonacci, en 1202.",
+        "to_cards": "Les puissances de deux, 1, 2, 4, 8, se cachent aussi derrière ce tour de cartes :",
+        "left_out": "Laissés de côté : les erreurs d’une vraie balance et de vrais poids, des bras de longueur inégale et tout ce qui se trouve entre les kilogrammes entiers."
+      },
+      "computed": {
+        "trial": "Le navigateur essaie les 81 façons de placer quatre poids et en garde une pour chaque charge. S’il y en a plusieurs, il prend celle qui a le moins de poids à côté de la charge, puis celle qui a le moins de poids en tout.",
+        "division": "Pour 1, 3, 9 et 27, cela se fait aussi à la main : divisez la charge par 3 encore et encore, et n’admettez comme reste que −1, 0 ou 1. Ici pour 20 kg.",
+        "digits": "Les restes, lus de haut en bas, disent où vont 1, 3, 9 et 27 : −1 veut dire à gauche, 0 retiré, 1 à droite. Ce sont les chiffres de la charge dans le « système ternaire équilibré », qui a les chiffres −1, 0, 1 au lieu de 0, 1, 2.",
+        "to_coins": "Ici aussi la balance a trois réponses, et ce sont encore les puissances de trois qui comptent :"
+      },
+      "symbols": {
+        "L": "charge",
+        "d": "rôle d’un poids : 1 à droite, −1 à gauche à côté de la charge, 0 retiré",
+        "wi": "les différents poids",
+        "w": "nouveau poids",
+        "R": "toute charge jusque-là est déjà possible",
+        "N1": "charges, poids à droite seulement",
+        "N2": "charges, poids sur les deux plateaux",
+        "n": "nombre de poids",
+        "q": "nombre entier obtenu en divisant par 3",
+        "r": "reste : −1, 0 ou 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "fourweights": {
+          "forty": {
+            "title": "Quatre poids vont jusqu’à 40 kg",
+            "setting": "1, 3, 9 et 27 kg, charge de 40 kg.",
+            "reads": "O’Shea (2010) : pour 1 à 40, il ne faut pas plus que les quatre poids 1, 3, 9 et 27.",
+            "why": "Vérifie la réponse à la question de la page : toute charge entière de 1 à 40 kg doit être possible. Admis : 10⁻⁹."
+          },
+          "twenty": {
+            "title": "20 kg : 30 kg à droite",
+            "setting": "1, 3, 9 et 27 kg, charge de 20 kg.",
+            "reads": "O’Shea (2010) : 20 = −1 + 3 − 9 + 27.",
+            "why": "Vérifie que la page place les poids comme la source. Admis : 10⁻⁹."
+          },
+          "fifteen": {
+            "title": "Un plateau, quatre poids : 15 kg",
+            "setting": "1, 2, 4 et 8 kg, charge de 15 kg, poids à droite seulement.",
+            "reads": "O’Shea (2010) : pour un seul plateau et 15, l’unique solution est 1 + 2 + 4 + 8.",
+            "why": "Vérifie jusqu’où l’on va avec un plateau. Admis : 10⁻⁹."
+          },
+          "sixty": {
+            "title": "60 avec cinq poids : 90 à droite",
+            "setting": "1, 3, 9, 27 et 81 ; la page n’a pas de cinquième poids, il n’y a donc rien à régler ici.",
+            "reads": "Wikipédia : 81 et 9 dans l’autre plateau, 27 et 3 avec la charge de 60 g, 1 de côté.",
+            "why": "Vérifie le placement des poids sur un cas hors de la page. Grammes ou kilogrammes, cela ne change rien. Admis : 10⁻⁹."
+          },
+          "five": {
+            "title": "Cinq poids vont jusqu’à 121 kg",
+            "setting": "Cinq fois de suite le poids le plus lourd qui ne laisse pas de trou ; rien à régler sur la page.",
+            "reads": "O’Shea (2010) : les puissances de trois sont l’unique solution pour ½(3ⁿ⁺¹ − 1), avec n + 1 poids.",
+            "why": "Vérifie la règle « le double de ce qui était possible, plus un » avec la formule. Admis : 10⁻⁹."
+          },
+          "alone": {
+            "title": "Les mêmes poids à droite seulement : 15 charges",
+            "setting": "1, 3, 9 et 27 kg, charge de 13 kg.",
+            "reads": "O’Shea (2010) : avec 1, 3, 9 et 27, chaque charge de 1 à 40 est possible d’une seule façon.",
+            "why": "Vérifie combien compte le plateau gauche : 15 charges au lieu de 40. Admis : 10⁻⁹.",
+            "step": "Chacun des quatre poids est à droite ou non : 2⁴ = 16 possibilités. Comme chaque charge n’a qu’une façon, toutes sont différentes. Sans le plateau vide, il en reste 15."
+          }
+        }
+      },
+      "symbols": {
+        "fourweights_R": "toute charge jusque-là est possible",
+        "fourweights_R1": "toute charge jusque-là est possible, poids à droite seulement",
+        "fourweights_S": "poids sur le plateau droit",
+        "fourweights_n": "nombre de poids",
+        "fourweights_N1": "charges, poids à droite seulement"
+      }
+    }
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "roast": {
+      "at": {
+        "thermometer": "Ein Stück Rindfleisch kommt aus dem Ofen, in der Mitte steckt ein Thermometer. Der Ofen ist weg, und trotzdem steigt die Anzeige weiter.",
+        "page": "Hier ist der Braten eine Kugel, und Sie sehen in ihn hinein: Die Farbe zeigt, wie warm er an jeder Stelle ist. Achten Sie auf den gestrichelten Ring, die heisseste Stelle. Die Seite erklärt das Prinzip, sie ist keine Anleitung zum Garen."
+      },
+      "view_scene": "Ein Braten als Kugel, durchgeschnitten und nach Temperatur gefärbt; ein Ring zeigt, wo er am heissesten ist",
+      "view_chart": "Diagramm: Nach dem Ofen fällt die Temperatur der Oberfläche sofort, die der Mitte steigt noch weiter und fällt erst später",
+      "view_trick": "Diagramm: die Temperatur von der Mitte bis zum Rand zu vier Zeiten; die heisseste Stelle wandert vom Rand in die Mitte",
+      "scene": {
+        "oven": "Im Ofen, {{temp}} °C",
+        "table": "Auf dem Tisch, 20 °C",
+        "middle": "Mitte",
+        "hottest": "Heisseste Stelle",
+        "surface": "Oberfläche"
+      },
+      "chart": {
+        "middle": "Mitte",
+        "surface": "Oberfläche",
+        "door": "aus dem Ofen",
+        "axis": "Minuten, seit der Braten in den Ofen kam",
+        "caption": "An der gestrichelten Linie kommt der Braten heraus. Der Kreis zeigt, wann die Mitte am wärmsten ist, der Punkt den Moment oben im Bild."
+      },
+      "trick": {
+        "after": "Zeit nach dem Ofen",
+        "middle": "Mitte",
+        "rim": "Rand",
+        "axis": "Abstand von der Mitte, bis {{radius}} cm",
+        "caption": "1.5 kg aus dem Ofen von 180 °C. Der Punkt auf jeder Kurve ist die heisseste Stelle."
+      },
+      "play": {
+        "title": "Aus dem Ofen auf den Tisch",
+        "hint": "Nehmen Sie den Braten heraus und schauen Sie, wohin der Ring wandert. Ändern Sie dann den Ofen und das Gewicht: Was ändert, wie viel wärmer die Mitte wird, und was nur, wie lange es dauert?",
+        "mass_kg": "Gewicht des Bratens",
+        "mass_kg_hint": "Eine Kugel dieses Gewichts. Ein flaches oder langes Stück ist schneller durch.",
+        "oven_c": "Temperatur des Ofens",
+        "oven_c_hint": "Je heisser der Ofen, desto weiter sind die äusseren Schichten der Mitte voraus.",
+        "pull_c": "Mitte beim Herausnehmen",
+        "pull_c_hint": "Bei dieser Temperatur in der Mitte kommt der Braten aus dem Ofen.",
+        "take_out": "Herausnehmen",
+        "put_in": "Von Anfang an",
+        "ovens": {
+          "gentle": "Sanfter Ofen, 120 °C",
+          "usual": "Ofen, 180 °C",
+          "hot": "Heisser Ofen, 240 °C"
+        },
+        "speed": "{{minutes}} min je s",
+        "caption": "Der Braten durchgeschnitten, massstäblich zu seinem Gewicht. Der gestrichelte Ring ist die heisseste Stelle. Im Ofen ist das meist die Oberfläche selbst, dann fehlt er; hat er die Mitte erreicht, verschwindet er.",
+        "tiles": {
+          "rise": "So viel wärmer wird die Mitte",
+          "climb": "So lange steigt sie",
+          "peak": "Höchste Temperatur der Mitte",
+          "oven": "Zeit im Ofen",
+          "mean": "Durchschnitt beim Herausnehmen",
+          "diameter": "Durchmesser"
+        },
+        "status": {
+          "oven": "{{min}} min im Ofen: in der Mitte {{middle}} °C, an der Oberfläche {{surface}} °C.",
+          "door": "Gerade aus dem Ofen: in der Mitte {{middle}} °C, weiter aussen bis {{hottest}} °C.",
+          "climbing": "{{min}} min nach dem Ofen: in der Mitte {{middle}} °C, das sind {{rise}} °C mehr als beim Herausnehmen. Es steigt noch.",
+          "peak": "{{min}} min nach dem Ofen ist die Mitte am wärmsten: {{middle}} °C, das sind {{rise}} °C mehr als beim Herausnehmen.",
+          "after": "Am wärmsten war die Mitte nach {{climb}} min, mit {{peak}} °C. Jetzt, nach {{min}} min, sind es {{middle}} °C."
+        }
+      },
+      "model": {
+        "intro": "Wärme fliesst im Fleisch immer vom Wärmeren zum Kälteren, von Schicht zu Schicht. Wie schnell sich dabei die Temperatur an einer Stelle ändert, sagt die Wärmeleitungsgleichung, hier für eine Kugel:",
+        "heat": "Eine Stelle wird wärmer, solange von aussen mehr Wärme ankommt, als sie nach innen weitergibt.",
+        "diffusivity": "Fleisch leitet Wärme schlecht und braucht viel davon, um warm zu werden. Darum geht alles langsam: Die Temperaturleitfähigkeit ist hier 1.22·10⁻⁷ m²/s.",
+        "surface": "An der Oberfläche gibt die Luft Wärme ab, und Wasser, das verdunstet, nimmt einen Teil davon wieder mit. Auf dem Tisch kühlen beide:",
+        "balance": "Die Wärme, die durch die Oberfläche hineingeht: was die Luft gibt, weniger, was die Verdunstung nimmt. Ist sie negativ, geht Wärme hinaus.",
+        "wet": "Eine Zahl darin ist gewählt, nicht gemessen: Die Oberfläche verdunstet hier wie ein Tuch, das zu 14 % nass ist. So stimmt das Modell mit einem gemessenen Braten überein, 260 g Rind aus einem Ofen von 149 °C: Seine Mitte stieg um 4.7 °C, im Modell sind es 4.8 °C. Wörtlich genommen verdunsteten so vom Braten der Seite, 1.5 kg bei 180 °C, schon im Ofen 31 % des Gewichts; im Modell bleibt die Masse aber gleich. Die Zahl ist also ein Ausgleichswert und steht wohl auch für anderes, was hier fehlt.",
+        "measured": "Alles andere ist dann eine Vorhersage. Aus einem Ofen von 218 °C stieg ein ähnliches Stück Rind um 7.3 °C; das Modell sagt 10.5 °C. Es hat also recht, dass der heissere Ofen mehr nachgart, und übertreibt, wie viel.",
+        "size": "Das Gewicht ändert in diesem Modell vor allem die Zeit. Mit 0.75 kg steigt die Mitte 32 min lang um 12.0 °C, mit 3 kg 74 min lang um 11.7 °C. Gemessen wurde etwas anderes: Zwei Stücke Schwein aus dem Ofen von 218 °C, 150 g und 1329 g, stiegen um 6.4 °C und 8.6 °C. Das kleine war ein flaches Kotelett, keine Kugel.",
+        "scaling": "Die Faustregel: Die Zeit wächst mit dem Quadrat des Radius. Viermal so schwer wäre 2.5-mal so lang; das Modell gibt 2.3-mal, weil aussen auch der Tisch mitredet."
+      },
+      "computed": {
+        "shells": "Die Kugel ist in 30 gleich dicke Schalen geteilt. In jedem Zeitschritt bekommt jede Schale, was aussen hereinkommt, und gibt ab, was innen weitergeht:",
+        "step": "Die neue Temperatur einer Schale ist die alte, dazu der Überschuss, geteilt durch ihren Rauminhalt. Bei der äussersten kommt der Fluss von der Oberfläche.",
+        "numbers": "Der Braten kommt mit 5 °C in den Ofen. Dort gibt die Luft 33.4 W je m² und Grad, ein Wert, der in einem Umluftofen gemessen wurde; auf dem Tisch sind 10 W angenommen. Mit doppelt so vielen Schalen ändert sich der Anstieg um weniger als 0.1 °C.",
+        "left_out": "Weggelassen sind: die Form (ein langes oder flaches Stück ist schneller), Knochen und Fett, das Schrumpfen, der Saft, der austritt, die Wärme, die das Eiweiss beim Gerinnen braucht, eine Kruste, die mit der Zeit trockener wird, sowie Blech und Folie."
+      },
+      "sweet": {
+        "answer": "Beim Herausnehmen ist nur die Mitte bei 50 °C. Im Durchschnitt hat der Braten schon 70 °C. Die Wärme, die noch in die Mitte kommt, steckt also bereits im Fleisch.",
+        "hump": "Auf dem Tisch kühlt der Rand. Damit liegt die heisseste Stelle im Innern, und von ihr fliesst Wärme nach beiden Seiten: hinaus und hinein. Sie wandert dabei zur Mitte. Solange sie unterwegs ist, wird die Mitte wärmer. Nach 48 min ist sie da, die Mitte hat 61.9 °C, und ab jetzt kühlt der ganze Braten.",
+        "oven": "Ein heisser Ofen treibt Rand und Mitte weiter auseinander. Aus 240 °C steigt die Mitte in diesem Modell um 16.3 °C, aus 120 °C nur um 5.9 °C. Dafür dauert es im sanften Ofen länger: 153 statt 116 min bei 180 °C.",
+        "juice": "Ob das Ruhen auch den Saft im Fleisch hält, ist umstritten; diese Seite rechnet nur mit der Wärme.",
+        "egg": "Dieselbe Rechnung für eine kleinere Kugel, die im Wasser liegt:"
+      },
+      "symbols": {
+        "T": "Temperatur an einer Stelle",
+        "t": "Zeit",
+        "r": "Abstand von der Mitte",
+        "alpha": "Temperaturleitfähigkeit des Fleisches",
+        "k": "Wärmeleitfähigkeit, 0.47",
+        "rho": "Dichte, 1056",
+        "c": "spezifische Wärmekapazität, 3642",
+        "q": "Wärme, die je Sekunde durch einen Quadratmeter hineingeht",
+        "h": "Wärmeübergang: 33.4 im Ofen, 10 auf dem Tisch",
+        "TL": "Temperatur der Luft",
+        "TO": "Temperatur der Oberfläche",
+        "w": "nasser Anteil der Oberfläche, 0.14, gewählt",
+        "pO": "Dampfdruck von Wasser bei der Temperatur der Oberfläche",
+        "pL": "Dampfdruck in der Küchenluft, 1165",
+        "gamma": "Psychrometerkonstante, 67.4: wie viel Dampfdruck so viel zählt wie ein Grad",
+        "R": "Radius des Bratens",
+        "M": "Masse des Bratens",
+        "Ti": "Temperatur der Schale i",
+        "Tnew": "dieselbe, einen Zeitschritt später",
+        "i": "Nummer der Schale, von der Mitte aus ab 0",
+        "Fi": "was durch die innere Grenze der Schale i fliesst, als Zahl"
+      }
+    },
+    "checks": {
+      "cases": {
+        "roast": {
+          "diffusivity": {
+            "title": "So schlecht leitet Rindfleisch: 1.33·10⁻⁷ m²/s",
+            "setting": "1.5 kg, Ofen 180 °C, heraus bei 50 °C.",
+            "reads": "Die Temperaturleitfähigkeit im mathematischen Hintergrund.",
+            "why": "Prüft das Fleisch des Modells, das aus Wasser, Eiweiss, Fett und Kohlenhydraten berechnet ist. Die Tabelle nennt für ein Stück aus der Keule 1.33, für eines aus der Schulter 1.23; so weit gehen die Sorten auseinander."
+          },
+          "ball": {
+            "title": "Eine Kugel, aussen auf 80 °C gehalten: 27.0 °C in der Mitte",
+            "setting": "Eine Kugel von 1.5 kg und 5 °C, aussen fest auf 80 °C, nach einem Zehntel der Zeit τ₀. Diesen Ofen gibt es auf der Seite nicht; der Knopf stellt den Braten von 1.5 kg ein.",
+            "reads": "Die Temperatur der innersten Schale.",
+            "why": "Prüft die Wärmeleitung in den 30 Schalen allein, ohne Luft und Verdunstung, gegen eine exakte Lösung. Sie steht in Notizen zum Eierkochen und gilt für jede Kugel."
+          },
+          "evaporation": {
+            "title": "Was ein Grad im Dampfdruck zählt: 67 Pa/K",
+            "setting": "1.5 kg, Ofen 180 °C, heraus bei 50 °C.",
+            "reads": "Die Psychrometerkonstante im mathematischen Hintergrund.",
+            "why": "Prüft, wie viel Wärme die Verdunstung nimmt. Die Tabelle der Welternährungsorganisation FAO nennt für Meereshöhe 0.067 kPa/°C, auf zwei Stellen gerundet."
+          },
+          "cool_oven": {
+            "title": "Rind aus dem Ofen von 149 °C: 4.7 °C mehr",
+            "setting": "0.26 kg, Ofen 148.9 °C, heraus bei 60 °C.",
+            "reads": "Um wie viel die Mitte nach dem Herausnehmen wärmer wird.",
+            "why": "Kein Beweis: Nach diesem gemessenen Stück ist der nasse Anteil der Oberfläche gewählt. Der Fall zeigt, dass die Wahl auf zwei Stellen passt."
+          },
+          "hot_oven": {
+            "setting": "0.286 kg, Ofen 218.3 °C, heraus bei 60 °C.",
+            "reads": "Um wie viel die Mitte nach dem Herausnehmen wärmer wird.",
+            "title": "Rind aus dem Ofen von 218 °C: 7.3 °C mehr",
+            "why": "Die erste echte Vorhersage. Das Modell sagt 10.5 °C, 44 % zu viel: Die Richtung stimmt, die Grösse nur grob. Ein wirkliches Stück ist keine Kugel, und seine Kruste trocknet im heissen Ofen."
+          },
+          "loin": {
+            "setting": "1.329 kg, Ofen 218.3 °C, heraus bei 60 °C.",
+            "reads": "Um wie viel die Mitte nach dem Herausnehmen wärmer wird.",
+            "title": "1.3 kg Schweinslende: 8.6 °C mehr",
+            "why": "Prüft ein fast fünfmal so schweres Stück. Das Modell sagt 10.3 °C, 20 % zu viel. Es rechnet mit einer Kugel aus Rind; gemessen wurde ein Stück Schwein, das keine Kugel ist."
+          }
+        }
+      },
+      "symbols": {
+        "roast_alpha": "Temperaturleitfähigkeit des Fleisches",
+        "roast_T": "Temperatur in der Mitte",
+        "roast_T0": "Temperatur der Kugel am Anfang",
+        "roast_T1": "Temperatur, auf der die Oberfläche gehalten wird",
+        "roast_S": "Summe der Reihe",
+        "roast_N": "Nummer des Glieds",
+        "roast_t": "Zeit",
+        "roast_tau0": "Quadrat des Radius durch die Temperaturleitfähigkeit",
+        "roast_gamma": "Psychrometerkonstante",
+        "roast_cp": "Wärmekapazität der Luft, 1013",
+        "roast_P": "Luftdruck auf Meereshöhe, 101 325",
+        "roast_eps": "Molmasse von Wasserdampf durch die der Luft, 0.622",
+        "roast_lambda": "Verdampfungswärme von Wasser, 2.45·10⁶",
+        "roast_z": "Höhe über dem Meer",
+        "roast_dT": "Anstieg in der Mitte nach dem Herausnehmen",
+        "roast_Tmax": "höchste gemessene Temperatur der Mitte",
+        "roast_Tout": "Temperatur der Mitte beim Herausnehmen, 60 °C"
+      }
+    }
+  }
+}

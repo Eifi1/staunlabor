@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "granitefountain": {
+      "at": {
+        "ball": "Eine Granitkugel, einen Meter gross und 1.4 Tonnen schwer, liegt in einer Schale, die genau zu ihr passt. Rundum quillt Wasser über den Rand. Legen Sie die Hand auf die Kugel und schieben Sie: Sie setzt sich in Bewegung und dreht weiter, wenn die Hand längst weg ist.",
+        "page": "Hier sehen Sie die Schale aufgeschnitten. Sie schieben die Kugel an, stellen die Pumpe ab und wählen, wie gross die Kugel ist und wie viel Wasser kommt."
+      },
+      "view_scene": "Die Kugel in ihrer aufgeschnittenen Schale, mit dem Wasserfilm und dem Druck darunter",
+      "view_chart": "Die Dicke des Films, je nachdem, wie viel die Pumpe drückt",
+      "view_trick": "Wie die Drehung in einer halben Stunde abnimmt",
+      "scene": {
+        "rpm": "{{n}} U/min",
+        "film": "Film",
+        "dry": "kein Wasser",
+        "mean": "im Mittel"
+      },
+      "chart": {
+        "creeping": "ohne Trägheit des Wassers",
+        "inertia": "mit Trägheit (grobe Schätzung)",
+        "measured": "gemessen an einer Kugel von 1 m",
+        "axis_flow": "Pumpe (L/min)",
+        "axis_film": "Film (mm)"
+      },
+      "trick": {
+        "upright": "senkrechte Achse (Modell)",
+        "level": "waagrechte Achse (Modell)",
+        "measured": "waagrechte Achse, gemessen in Patras",
+        "axis_time": "Minuten nach dem Loslassen",
+        "axis_share": "Drehung (%)",
+        "caption": "Was von der Drehung bleibt, nachdem die Hand weg ist, für die Kugel von einem Meter: nach einer halben Stunde im Modell 61 % um die senkrechte Achse und 7 % um eine waagrechte. Gestrichelt die echte Kugel in Patras, die viel schneller langsamer wird: Gemessen sind rund 40 Umdrehungen, etwa fünf Minuten. Gepunktet geht die Kurve so weiter, wie es dieses Gesetz erwarten lässt."
+      },
+      "play": {
+        "title": "Schieben und zuschauen",
+        "hint": "«Anschieben» schiebt drei Sekunden lang mit Ihrer Kraft, in Echtzeit. Danach läuft die Zeit so schnell, wie Sie wählen, bis eine halbe Stunde um ist. «Pumpe aus» setzt die Kugel auf den Stein.",
+        "push": "Anschieben",
+        "pump_off": "Pumpe aus",
+        "pump_on": "Pumpe ein",
+        "axis": "Drehen um die Achse",
+        "axis_level": "waagrecht, wie ein Rad",
+        "axis_upright": "senkrecht, wie ein Kreisel",
+        "diameter_m": "Durchmesser der Kugel",
+        "diameter_m_hint": "Eine doppelt so grosse Kugel wiegt achtmal so viel. Die Marke: 1 m, 1.44 t.",
+        "flow_l_min": "Pumpe",
+        "flow_l_min_hint": "Wie viel Wasser die Pumpe in die Schale drückt. Die Marke: 90 L/min.",
+        "push_n": "Ihre Kraft",
+        "push_n_hint": "Wie stark Ihre Hand schiebt, drei Sekunden lang. Die Marke: 50 N, etwa das Gewicht von 5 kg.",
+        "caption": "Die Kugel, immer gleich gross gezeichnet, in ihrer aufgeschnittenen Schale. Ihre Flecken drehen sich mit, auf dem Bild höchstens eine halbe Umdrehung pro Sekunde. Blau ist das Wasser, sein Film viel zu dick gezeichnet. Die Pfeile unter der Kugel zeigen den Druck, der sie trägt; der Pfeil an der Kugel ist Ihre Hand.",
+        "chart_caption": "Wie dick der Film wird, je nachdem, wie viel die Pumpe drückt. Die Punkte sind Ihre Einstellung. Der helle Streifen erscheint nur bei einem Meter Durchmesser: Dort wurden 0.30 ± 0.05 mm gemessen; der Durchfluss dazu ist nicht angegeben.",
+        "rpm_unit": "U/min",
+        "pump_stopped": "Pumpe aus",
+        "tiles": {
+          "mass": "Masse",
+          "buoyancy": "Vom Auftrieb getragen",
+          "mean": "Druck im Mittel",
+          "film": "Film",
+          "estimate": "Film mit Trägheit",
+          "pushed": "Nach einem Stoss",
+          "hold": "Bremskraft danach",
+          "tau": "Fällt auf ein gutes Drittel in"
+        },
+        "speeds": {
+          "1": "Echtzeit",
+          "10": "Zehnfach",
+          "60": "1 min pro Sekunde"
+        },
+        "status": {
+          "dry": "Ohne Wasser liegt Stein auf Stein. Gegen bis zu {{friction}} kN Reibung richten Ihre {{push}} N nichts aus.",
+          "floating": "Die Kugel liegt auf {{film}} mm Wasser, getragen von {{bar}} bar im Mittel. Schieben Sie sie an.",
+          "flooded": "Einfach gerechnet liegt die Kugel auf {{film}} mm Wasser, mit der Trägheit geschätzt nur auf {{estimate}} mm. Über {{most}} L/min hebt mehr Wasser sie nach dieser Schätzung nicht mehr höher.",
+          "pushing": "Ihre Hand schiebt mit {{push}} N: {{rpm}} U/min.",
+          "running": "Seit {{min}} min ohne Hand: Im Modell dreht die Kugel noch mit {{rpm}} U/min."
+        }
+      },
+      "model": {
+        "float": "Schwimmen kann die Kugel nicht. Granit ist 2.75-mal so dicht wie Wasser, und nur die Kappe in der Schale taucht ein: Der Auftrieb trägt 0.8 % des Gewichts.",
+        "intro": "Eine Pumpe drückt Wasser durch ein Loch unten in die Schale. Es muss zwischen Kugel und Schale zum Rand, und weil der Spalt so eng ist, braucht es dafür Druck. Dieser Druck hebt die Kugel. Steigt sie, wird der Spalt weiter, das Wasser fliesst leichter ab, der Druck sinkt, und sie kommt wieder herunter. So stellt sich der Film von selbst ein.",
+        "mean": "Der Druck, der den der Luft übersteigt, muss im Mittel so gross sein wie das Gewicht, verteilt auf die Öffnung der Schale. Wie viel Wasser fliesst, spielt dafür keine Rolle.",
+        "mean_numbers": "Die Kugel von einem Meter wiegt 1440 kg, das sind 14.1 kN. Auf die 0.26 m² der Öffnung verteilt ergibt das 0.55 bar.",
+        "pressure": "Nahe am Loch ist der Druck am höchsten, zum Rand hin fällt er auf den der Luft. Der Winkel θ zählt vom tiefsten Punkt aus. Im Loch selbst gilt die Formel nicht.",
+        "film": "Über die Schale summiert trägt dieser Druck genau das Gewicht. Das legt die Dicke des Films fest.",
+        "film_numbers": "Mit 90 L/min sind es 0.31 mm. An einer Kugel dieser Grösse in Patras wurden 0.30 ± 0.05 mm gemessen. Für einen doppelt so dicken Film braucht es achtmal so viel Wasser.",
+        "size": "Eine Kugel von zwei Metern wiegt achtmal so viel, 11.5 t. Bei gleicher Pumpe ist ihr Film nur ein Fünftel dünner; der Druck im Mittel ist doppelt so hoch, 1.09 bar.",
+        "turning": "Dreht die Kugel, schleppt sie das Wasser im Film mit. Das bremst sie, und zwar umso stärker, je schneller sie dreht (c·ω). Ihre Hand schiebt im Abstand R von der Achse.",
+        "turning_numbers": "Nach drei Sekunden mit 50 N dreht die Kugel mit 5.0 U/min, ihre Oberfläche läuft mit 26 cm/s. Das Wasser hält dann mit 0.22 N dagegen.",
+        "stone": "Dasselbe unter einem flachen Fuss zeigt"
+      },
+      "symbols": {
+        "W": "Gewicht der Kugel",
+        "R": "Radius der Kugel",
+        "rho": "Dichte von Granit, 2750 kg/m³",
+        "g": "Fallbeschleunigung",
+        "mean": "mittlerer Überdruck unter der Kugel",
+        "theta_m": "Winkel vom tiefsten Punkt zum Schalenrand, 35°",
+        "p": "Überdruck des Wassers beim Winkel θ",
+        "theta": "Winkel vom tiefsten Punkt aus",
+        "mu": "Viskosität des Wassers, 1.00 mPa·s",
+        "Q": "Durchfluss der Pumpe",
+        "h": "Dicke des Films",
+        "L": "reine Zahl, am Rand 1",
+        "I": "Trägheitsmoment der Kugel",
+        "omega": "Winkelgeschwindigkeit der Kugel",
+        "t": "Zeit",
+        "F": "Kraft Ihrer Hand",
+        "c": "Bremsmoment des Films je Winkelgeschwindigkeit",
+        "M": "Masse der Kugel",
+        "k": "reine Zahl: ↑ für die senkrechte, → für eine waagrechte Achse",
+        "K": "Abkürzung, eine reine Zahl",
+        "A": "Tragkraft des Films mal h³, je Durchfluss",
+        "B": "Sog der Trägheit mal h², je Durchfluss im Quadrat",
+        "rho_w": "Dichte des Wassers, 1000 kg/m³",
+        "s0sm": "Sinus von θ am Rand des Lochs (0.05 rad) und am Schalenrand"
+      },
+      "computed": {
+        "source": "Druck und Film stammen aus dem Aufsatz «Physics of the granite sphere fountain» von Snoeijer und van der Weele (2014), ebenso die Dichte, die Viskosität und der Winkel des Schalenrands. Wie der Film eine Kugel bremst, geben sie nur als Grössenordnung an; hier ist die Reibung im Wasser über die ganze Schale aufsummiert.",
+        "drag": "Je näher die benetzte Fläche an der Achse liegt, desto kleiner ist k. Unter einer Kugel, die wie ein Kreisel dreht, liegt sie rund um die Achse: Dort bremst das Wasser 5.4-mal schwächer.",
+        "inertia": "Auf dem Weg zum Rand wird das Wasser langsamer. Nach Bernoullis Gesetz ist der Druck dort kleiner, wo es schnell ist, und das zieht die Kugel hinunter. Die Autoren geben dafür einen Term für zwei flache Scheiben an; hier ist er über die Kugel summiert.",
+        "inertia_numbers": "Für die Kugel von einem Meter bei 90 L/min bleiben so 0.27 statt 0.31 mm, und über 125 L/min wird der Film wieder dünner. Das ist eine grobe Schätzung: Sie hängt vom Radius des Lochs ab, hier angenommen 2.5 cm, und dicht am Loch ergibt sie einen Druck unter dem des Vakuums, was nicht sein kann.",
+        "solved": "Alles sind geschlossene Formeln, ohne Zeitschritte. Ist die Hand weg, nimmt die Drehung exponentiell ab.",
+        "left_out": "Weggelassen: die Drehung, die das abfliessende Wasser mitnimmt; ein Loch neben der Mitte, das eine Kugel von selbst drehen lässt; eine Mulde in der Schale; Rauheit, Spritzer und Luft. Gezeigt und zum Bremsen benutzt wird der Film ohne Trägheit. Stoppt die Pumpe, liegt die Kugel sofort auf dem Stein, mit 0.6 mal ihrem Gewicht als Reibung."
+      },
+      "sweet": {
+        "trick": "Stein auf Stein hielte die Kugel mit bis zu 8.5 kN fest. Mit dem Film reibt kein Stein mehr an Stein. Es verschiebt sich nur Wasser gegen Wasser, und das bremst die eben angeschobene Kugel mit 0.22 N. Im Modell dauert es um eine waagrechte Achse 11 Minuten, bis die Drehung auf gut ein Drittel gefallen ist, um die senkrechte 61.",
+        "measured": "Die echte Kugel wird viel schneller langsamer. In Patras verfolgten Snoeijer und van der Weele sie um eine waagrechte Achse über rund 40 Umdrehungen und fanden statt der 11 Minuten 220 s, ein Drittel davon. Der Film allein erklärt also nur einen Teil der Bremsung. Die Autoren weisen darauf hin, dass das Wasser auf der einen Seite kräftiger austritt als auf der anderen; das fehlt im Modell. Eine Messung um die senkrechte Achse nennen sie nicht."
+      }
+    },
+    "checks": {
+      "cases": {
+        "granitefountain": {
+          "virginia": {
+            "title": "Die Kugel in Virginia: 27 Tonnen",
+            "setting": "Eine Kugel von 2.65 m Durchmesser.",
+            "reads": "Snoeijer und van der Weele: Der Grand Kugel in Richmond, Virginia, misst 2.65 m und wiegt etwa 27 Tonnen.",
+            "why": "Prüft die Masse, die die Seite zeigt: 26.8 t. Die Quelle sagt «etwa» und nennt zwei Ziffern; erlaubt sind 2 %."
+          },
+          "weight": {
+            "title": "Der Druck trägt das Gewicht",
+            "setting": "Die Kugel der Seite: 1 m, 90 L/min.",
+            "reads": "Snoeijer und van der Weele: Der Druck nach Gleichung 26, über die Schale summiert, hält dem Gewicht die Waage.",
+            "why": "Prüft den Druck, den die Seite unter der Kugel zeichnet: vom Rand des Lochs (0.05 rad) bis zum Schalenrand Ring für Ring summiert, 13 529 N. Das ist das Gewicht ohne den Teil, der nach der Formel über dem Loch liegt. Erlaubt sind 10⁻⁹."
+          },
+          "film": {
+            "title": "Der Film: 0.31 mm",
+            "setting": "Die Kugel der Seite, 90 L/min.",
+            "reads": "Snoeijer und van der Weele: Bei 1.5 L/s ergibt ihre Gleichung 28 einen Film von 0.31 mm, gemessen haben sie 0.30 ± 0.05 mm.",
+            "why": "Prüft den Film der Seite, 0.307 mm, gegen die Zahl der Quelle. Sie hat zwei Ziffern; erlaubt sind 2 %."
+          },
+          "thin": {
+            "title": "Weniger Wasser: 0.18 mm",
+            "setting": "Die Kugel der Seite, 18 L/min.",
+            "reads": "Snoeijer und van der Weele: Bei 0.3 L/s ergibt Gleichung 28 einen Spalt von etwa 0.18 mm.",
+            "why": "Prüft, wie der Film mit dem Durchfluss wächst: ein Fünftel des Wassers, 0.179 mm. Erlaubt sind 2 %."
+          },
+          "inertia": {
+            "title": "Mit der Trägheit des Wassers: 0.2655 mm",
+            "setting": "Die Kugel der Seite, 90 L/min.",
+            "reads": "Snoeijer und van der Weele geben nach Armengol und Mitautoren den Druck zwischen zwei Scheiben mit einem Term für die Trägheit an, der mit Q² wächst und nach unten zieht.",
+            "why": "Prüft die Schätzung der Seite gegen dieselbe Bilanz, Ring für Ring summiert und durch Halbieren gelöst. Erlaubt sind 10⁻⁶.",
+            "step": "Der Term gilt für Scheiben. Mit r = R·sin θ wird er auf die Kugel übertragen und vom Rand des Lochs bis zum Schalenrand summiert; was der Film nach Gleichung 27 trägt, weniger dieser Sog, ist das Gewicht."
+          },
+          "turning": {
+            "title": "Zehn Minuten nach dem Stoss: 0.2149 rad/s",
+            "setting": "Die Kugel der Seite, 3 s lang mit 50 N um eine waagrechte Achse angeschoben.",
+            "reads": "Snoeijer und van der Weele: Die Geschwindigkeit wächst gleichmässig über den Film, und das Drehmoment ist die Summe der Reibung über die benetzte Fläche. Für die Kugel geben sie T ∼ μR⁴ω/h an, ohne Vorfaktor.",
+            "why": "Prüft die Drehung der Seite gegen die Gleichung, in kleinen Schritten von Hand gelöst (Runge-Kutta). Erlaubt sind 10⁻⁹.",
+            "step": "Der Vorfaktor der Kugel: Die Reibung μ·v/h wird Ring für Ring über die Schale summiert, mit dem mittleren Abstand zur waagrechten Achse. Dazu kommt das Drehmoment F·R der Hand, solange sie schiebt."
+          }
+        }
+      },
+      "symbols": {
+        "granitefountain_rho": "Dichte von Granit, 2750 kg/m³",
+        "granitefountain_R": "Radius der Kugel",
+        "granitefountain_h": "Dicke des Films",
+        "granitefountain_Q": "Durchfluss der Pumpe",
+        "granitefountain_mu": "Viskosität des Wassers, 1.00 mPa·s",
+        "granitefountain_theta_m": "Winkel vom tiefsten Punkt zum Schalenrand, 35°",
+        "granitefountain_p": "Überdruck des Wassers beim Winkel θ",
+        "granitefountain_W": "Gewicht der Kugel",
+        "granitefountain_M": "Masse der Kugel",
+        "granitefountain_pi": "Druckabfall durch die Trägheit des Wassers",
+        "granitefountain_rho_w": "Dichte des Wassers, 1000 kg/m³",
+        "granitefountain_omega": "Winkelgeschwindigkeit der Kugel",
+        "granitefountain_t": "Zeit",
+        "granitefountain_F": "Kraft Ihrer Hand",
+        "granitefountain_c": "Bremsmoment des Films je Winkelgeschwindigkeit"
+      }
+    }
+  }
+}

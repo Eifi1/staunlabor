@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "birdduet": {
+      "at": {
+        "bird": "Algunos pájaros cantores emiten dos notas a la vez, y las dos no tienen por qué encajar. En una urraca australiana (Gymnorhina tibicen) se midieron 1538 Hz a la izquierda y 1775 Hz a la derecha: unos dos semitonos y medio de distancia, un paso que ningún piano tiene.",
+        "organ": "El órgano vocal de las aves, la siringe, no está arriba en la garganta, sino abajo, donde la tráquea se divide en dos ramas. En los pájaros cantores cada rama tiene su propio par de almohadillas carnosas, los labios. Cuando pasa el aire entre ellos, vibran.",
+        "page": "La página muestra ambas cosas: a la izquierda, la bifurcación de la tráquea con los labios que vibran; a la derecha, las alturas a lo largo del tiempo, como en un sonograma. Debajo está el sonido que forman juntos los dos lados."
+      },
+      "play": {
+        "title": "Dos notas, cada una por su cuenta",
+        "hint": "Haga subir una nota y bajar la otra. Luego cierre un lado.",
+        "way": "Los dos lados cantan",
+        "way_duet": "a la vez",
+        "way_relay": "por turnos",
+        "open": "Abierto",
+        "open_both": "ambos",
+        "open_left": "solo izquierdo",
+        "open_right": "solo derecho",
+        "magpie": "Urraca australiana",
+        "mockingbird": "Sinsonte",
+        "semitones": "st",
+        "left_hz": "Nota izquierda, inicio",
+        "left_hz_hint": "La altura a la que canta el lado izquierdo al empezar la sílaba.",
+        "left_glide": "La nota izquierda se desliza",
+        "left_glide_hint": "En semitonos (st) a lo largo de la sílaba; un signo menos significa hacia abajo. 12 semitonos son una octava, el doble de frecuencia.",
+        "right_hz": "Nota derecha, inicio",
+        "right_hz_hint": "La altura a la que canta el lado derecho al empezar la sílaba.",
+        "right_glide": "La nota derecha se desliza",
+        "right_glide_hint": "En semitonos (st) a lo largo de la sílaba; un signo menos significa hacia abajo.",
+        "high_hz": "Inicio, lado derecho",
+        "high_hz_hint": "El cardenal norteño empieza estas sílabas entre 6 y 7 kHz, es decir, entre 6000 y 7000 Hz.",
+        "switch_hz": "Paso a la izquierda",
+        "switch_hz_hint": "A esta altura toma el relevo el lado izquierdo. En el cardenal norteño, casi siempre entre 3500 y 4000 Hz.",
+        "low_hz": "Final, lado izquierdo",
+        "low_hz_hint": "El cardenal norteño baja hasta unos 2000 Hz.",
+        "time": "Momento de la sílaba",
+        "time_hint": "Aquí la sílaba dura medio segundo. Es una elección nuestra.",
+        "listen": "Escuchar",
+        "sound_hint": "Baje primero el volumen. Oirá la sílaba a su ritmo real, hecha de dos tonos sinusoidales puros. No es la grabación de un pájaro.",
+        "caption": "La siringe vista por detrás, a cámara lenta (diez veces); los labios se dibujan otras cien veces más lentos y muy ampliados. Líneas gruesas: las alturas de los dos lados. A trazos: cómo iría la nota derecha si fuera un armónico de la izquierda. Abajo, diez milésimas de segundo del sonido, con su crecer y menguar en color cuando suenan ambos lados.",
+        "left_tile": "Lado izquierdo",
+        "right_tile": "Lado derecho",
+        "difference_tile": "Diferencia",
+        "swell_tile": "De un máximo al siguiente",
+        "status": {
+          "moves": "La nota derecha está primero {{from}} y al final {{to}} semitonos por encima de la izquierda (menos: por debajo). Los armónicos de una sola voz mantendrían su distancia.",
+          "kept": "La nota derecha se mantiene {{from}} semitonos por encima de la izquierda (menos: por debajo). Solo por las líneas, también podrían ser dos armónicos de una sola voz.",
+          "same": "Los dos lados cantan la misma nota: solo se oye una.",
+          "only_left": "Solo está abierto el lado izquierdo, así que suena una sola nota: {{from}} Hz al principio, {{to}} Hz al final.",
+          "only_right": "Solo está abierto el lado derecho, así que suena una sola nota: {{from}} Hz al principio, {{to}} Hz al final.",
+          "relay_both": "El lado derecho empieza en {{high}} kHz; en {{change}} kHz lo releva el izquierdo y baja hasta {{low}} kHz. En este modelo no se ve ninguna costura.",
+          "relay_left": "Solo está abierto el lado izquierdo: falta el comienzo, de {{high}} a {{change}} kHz, y solo después suena, hasta {{low}} kHz.",
+          "relay_right": "Solo está abierto el lado derecho: la nota baja de {{high}} a {{change}} kHz y se corta. Falta el tramo hasta {{low}} kHz."
+        }
+      },
+      "view": {
+        "label": "La siringe, las alturas de sus dos lados y el sonido",
+        "windpipe": "Tráquea",
+        "left": "izq.",
+        "right": "der.",
+        "sings": "canta",
+        "silent": "calla",
+        "sound": "Sonido, 10 ms en torno al momento"
+      },
+      "model": {
+        "intro": "En el modelo cada lado canta un tono sinusoidal puro, ambos igual de fuertes, y ninguno influye en el otro. A lo largo de la sílaba cada nota se desliza como el oído mide los pasos: en tiempos iguales, los mismos semitonos. En la imagen, cuya altura está dividida en octavas, resulta una línea recta.",
+        "glide": "La altura en el instante t: al cabo de toda la sílaba se ha movido g semitonos, y doce de ellos duplican la frecuencia.",
+        "sum": "El sonido es la suma de dos ondas sinusoidales. Reescrita, es una oscilación rápida cuya amplitud crece y mengua más despacio.",
+        "swell": "El sonido crece tantas veces por segundo como difieren las dos frecuencias. En la urraca australiana son 1775 − 1538 = 237 veces, una cada 4,2 ms. Justo este patrón hallaron los investigadores en la grabación mientras cantaban ambos lados.",
+        "interval": "La distancia entre las dos notas en semitonos. Lo que cuenta es la razón de las frecuencias, no su diferencia.",
+        "overtones": "También una sola voz contiene varias notas: sus armónicos, al doble, el triple o el cuádruple de la frecuencia más baja. Si la voz se desliza, todos se deslizan con ella y cada razón se conserva. Al principio la nota derecha está aquí una octava por encima de la izquierda y podría ser su primer armónico superior. Al final quedan tres semitonos: eso no lo puede hacer una sola voz.",
+        "left_out": "Quedan fuera los armónicos propios de cada lado, lo que la tráquea y el pico hacen con el sonido, la respiración y todo efecto de un lado sobre el otro. La duración y el curso de la sílaba son elección nuestra; medidos están solo los pares de notas de las dos aves que se pueden elegir. También en el sinsonte la nota más alta vino del lado derecho."
+      },
+      "computed": {
+        "no_steps": "Nada se calcula por pasos de tiempo: la altura, el sonido y su crecer salen de fórmulas para cada instante.",
+        "turns": "Cuántas veces ha oscilado un lado hasta el instante t: la altura sumada a lo largo del tiempo. Si la nota no cambia (g = 0), es simplemente la frecuencia por el tiempo.",
+        "change": "Si los lados cantan por turnos, esta fórmula dice tras qué parte de la sílaba toma el relevo el izquierdo. De 7 a 2 kHz, pasando por 3,75, es casi exactamente la mitad.",
+        "sound": "Lo que oye es la misma suma, calculada valor por valor; solo el principio y el final están suavizados para que no haya chasquidos."
+      },
+      "sweet": {
+        "answer": "El pájaro tiene dos fuentes de sonido. Su órgano vocal está en la bifurcación de la tráquea, y cada una de las dos ramas tiene sus propios labios, que se ajustan por separado. Por eso una nota puede subir mientras la otra baja.",
+        "human": "También las personas pueden hacer sonar dos notas a la vez, en el canto de armónicos. Dan forma a la boca y la faringe de modo que un armónico de su propia voz destaque con fuerza. Pero la segunda nota sigue siendo siempre un múltiplo de la primera.",
+        "relay": "Dos fuentes sirven también por turnos. El cardenal norteño canta sílabas que empiezan en 6 o 7 kHz y bajan de un tirón hasta 2 kHz. La parte aguda la canta el lado derecho; la grave, el izquierdo. Suele cambiar entre 3,5 y 4 kHz, con tanta exactitud que ni el oído ni el sonograma delatan la costura.",
+        "canary": "También en el canario los lados están afinados de forma distinta: las notas por debajo de unos 2,6 kHz vienen casi siempre de la izquierda; las que pasan de unos 3,5 kHz, de la derecha.",
+        "caution": "Aun así, dos líneas en un sonograma no prueban que haya dos lados. En los sinsontes se hallaron también sonidos en los que un solo lado producía a la vez dos notas sin relación. Solo fue seguro al medir por separado la corriente de aire de cada lado. El modelo de aquí no conoce este caso.",
+        "links": "Relacionado:"
+      },
+      "symbols": {
+        "f": "altura en el instante t",
+        "f0": "altura al empezar la sílaba",
+        "g": "deslizamiento en toda la sílaba, en semitonos",
+        "t": "tiempo desde el inicio de la sílaba",
+        "T": "duración de la sílaba",
+        "p": "sonido; un lado solo oscila con amplitud 1",
+        "n": "oscilaciones hasta el instante t",
+        "nL": "oscilaciones del lado izquierdo hasta ahora",
+        "nR": "oscilaciones del lado derecho hasta ahora",
+        "I": "distancia entre las notas, en semitonos",
+        "fL": "frecuencia de la nota izquierda",
+        "fR": "frecuencia de la nota derecha",
+        "tw": "momento del cambio",
+        "fh": "altura al principio, lado derecho",
+        "fw": "altura en el cambio",
+        "fl": "altura al final, lado izquierdo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "birdduet": {
+          "magpie": {
+            "title": "La urraca australiana, medida",
+            "setting": "Izquierda 1538 Hz, derecha 1775 Hz, ambas constantes.",
+            "reads": "Las dos notas difieren en 237 Hz, y otras tantas veces por segundo crecía el sonido en la grabación.",
+            "why": "Comprueba que los dos lados simplemente se suman: así leyeron también los investigadores su grabación."
+          },
+          "period": {
+            "title": "De un máximo al siguiente",
+            "setting": "Las mismas dos notas de la urraca australiana.",
+            "reads": "Entre dos máximos pasan 4,2 ms.",
+            "why": "Comprueba el tiempo que se ve abajo en la imagen. La fuente da un decimal, por eso se admite un 1,2 %."
+          },
+          "mockingbird": {
+            "title": "El sinsonte, medido",
+            "setting": "Izquierda 2145 Hz, derecha 2695 Hz, ambas constantes.",
+            "reads": "La diferencia es de 550 Hz, lo mismo que el crecer medido.",
+            "why": "Comprueba lo mismo con otra ave y otras notas."
+          },
+          "interval": {
+            "title": "Entre las teclas",
+            "setting": "Las dos notas de la urraca australiana.",
+            "reads": "La nota derecha está 2,48 semitonos por encima de la izquierda, casi a medio camino entre dos y tres teclas.",
+            "why": "Comprueba la distancia que la página da en semitonos.",
+            "step": "La fuente solo da las dos frecuencias. Se busca qué parte de una octava forma su razón: el exponente de 2 se acota partiendo una y otra vez por la mitad y se multiplica por doce. La página usa el logaritmo."
+          },
+          "relay": {
+            "title": "El cardenal cambia a la mitad",
+            "setting": "Por turnos: de 7000 Hz a 2000 Hz pasando por 3750 Hz, el centro del intervalo indicado.",
+            "reads": "La parte de la sílaba que canta el lado derecho: 0,498, casi exactamente la mitad.",
+            "why": "Comprueba cuándo cambia el color en la imagen. Que la nota baje los mismos semitonos en tiempos iguales es una suposición nuestra.",
+            "step": "La fuente solo da el inicio, el cambio y el final. Aquí la altura baja en pequeños pasos iguales de una diezmilésima, y se cuenta cuántos hacen falta hasta el cambio y cuántos hasta el final."
+          }
+        }
+      },
+      "symbols": {
+        "birdduet_Df": "diferencia de las dos notas",
+        "birdduet_fR": "nota derecha",
+        "birdduet_fL": "nota izquierda",
+        "birdduet_Ts": "tiempo de un máximo al siguiente",
+        "birdduet_I": "distancia entre las notas, en semitonos",
+        "birdduet_S": "parte del lado derecho en la sílaba",
+        "birdduet_N": "pasos hasta bajar a la altura f",
+        "birdduet_f": "altura alcanzada",
+        "birdduet_q": "lo que un paso deja de la altura"
+      }
+    }
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "experiments": {
+    "chemgarden": {
+      "at": {
+        "glass": "Un grand verre contient du verre soluble, une solution limpide de silicate de sodium. On y laisse tomber un grain d’un sel métallique coloré. Peu après, des tiges colorées en sortent et montent, en quelques minutes aussi longues qu’un doigt.",
+        "page": "Ici, un grain de sulfate de cuivre repose au fond, et une seule tige pousse. Vous réglez combien de liquide y entre et combien de sulfate de cuivre y est dissous."
+      },
+      "view_garden": "Un verre avec un grain au fond, d’où monte une tige bleue ; à côté, sa pointe sous une loupe",
+      "view_steps": "Quatre croquis : une peau se forme autour du grain, de l’eau entre, la peau éclate en haut, une paroi solide se forme autour du jet qui monte",
+      "view_chart": "Diagramme : largeur de la tige selon le débit ; la ligne d’un tuyau rigide est loin au-dessus de celle d’un jet libre, les points mesurés un peu en dessous de celle-ci",
+      "play": {
+        "title": "Laissez pousser",
+        "hint": "Regardez la pointe sous la loupe, puis passez de « Jet continu » à « Gouttes ».",
+        "caption": "Le verre et la loupe sont à l’échelle, seule la tige dans le verre est dessinée quatre fois trop épaisse. L’image ne montre pas à quelle vitesse montent le jet et les gouttes. Sous la loupe, trois gouttes au plus se détachent en deux secondes, même si en accéléré il y en aurait davantage.",
+        "steps_caption": "Le début : quatre croquis, pas à l’échelle.",
+        "speeds": {
+          "x1": "Temps réel",
+          "x20": "20 fois plus vite",
+          "x60": "60 fois plus vite"
+        },
+        "liquids": {
+          "jet": "Jet continu",
+          "drops": "Gouttes",
+          "thin": "Trop diluée"
+        },
+        "flow": "Débit vers la tige",
+        "flow_hint": "Avec un grain, la peau aspire l’eau ; au laboratoire, une seringue pousse la solution.",
+        "copper": "Sulfate de cuivre dissous",
+        "copper_hint": "0,1 mol/L, c’est 25 g de cristaux bleus dans un litre.",
+        "tiles": {
+          "width": "Largeur de la tige",
+          "grows": "Elle pousse",
+          "inside": "Liquide dans la tige",
+          "up": "Jusqu’à la surface",
+          "lighter": "Plus léger que le verre soluble",
+          "every": "Une goutte toutes les"
+        },
+        "no_stalk": "pas de tige",
+        "no_drops": "pas de gouttes",
+        "status": {
+          "none": "Cette solution est trop diluée : aucune tige ne se forme. Il faut au moins 0,02 mol/L.",
+          "jet": "Après {{t}} min, la tige est haute de {{h}} mm. Du liquide sort de sa pointe sans interruption.",
+          "drops": "Après {{t}} min, la tige est haute de {{h}} mm. Une goutte se détache de sa pointe toutes les {{every}} s.",
+          "top": "Après {{t}} min, la tige a atteint la surface, 100 mm au-dessus du fond."
+        }
+      },
+      "scene": {
+        "lens": "pointe, agrandie",
+        "lens_grain": "près du grain, agrandi",
+        "wall": "paroi solide",
+        "liquid": "solution de cuivre"
+      },
+      "steps": {
+        "skin": "Une peau se forme",
+        "swells": "De l’eau entre",
+        "bursts": "La peau éclate",
+        "sets": "Le jet prend une paroi"
+      },
+      "chart": {
+        "stiff": "calculé : tuyau rigide",
+        "jet": "calculé : jet libre",
+        "measured": "mesuré",
+        "axis": "Débit en mL par heure ; à gauche, largeur en mm"
+      },
+      "model": {
+        "answer": "La tige est un tube qui se forme autour d’un jet de liquide. Le grain se dissout. La solution est plus légère que le verre soluble et monte, et là où les deux se touchent, un solide se forme aussitôt. Rien n’y est vivant.",
+        "skin": "Le cuivre du grain et le silicate du verre soluble s’unissent en une substance qui ne se dissout pas. Elle forme une mince peau autour du grain. La formule est simplifiée : la paroi contient aussi de l’hydroxyde de cuivre.",
+        "pumps": "La peau laisse passer l’eau, mais presque pas les sels dissous. Comme il y a plus de substance dissoute dedans que dehors, de l’eau entre : c’est l’osmose. V est ce qui s’accumule à l’intérieur.",
+        "bursts": "La pression osmotique de telles solutions est d’environ 100 bars, soit 10 millions de pascals. La peau ne supporte que 10 à 1000 pascals. Elle gonfle et éclate.",
+        "rises": "Dans le trou, la solution de cuivre rencontre le verre soluble. Un litre de cette solution, telle que la page commence, pèse environ 120 g de moins, c’est pourquoi elle monte. À son bord se forme une nouvelle peau, qui reste debout comme un tube. Le tube est ouvert en haut, et c’est là que cela continue.",
+        "tips": "Ce qui se passe à la pointe dépend du sulfate de cuivre. En dessous de 0,02 mol/L, on n’a pas trouvé de tiges. Jusqu’à 0,1 mol/L, un jet continu s’écoule. Au-delà, la pointe se referme sans cesse et gonfle en une goutte, jusqu’à ce que celle-ci se détache : à 0,25 mol/L et 7 mL/h, toutes les 2,5 s, et chaque fois la tige est plus longue de 0,36 mm."
+      },
+      "computed": {
+        "syringe": "La quantité d’eau qu’un grain aspire ne se règle pas, et elle diminue à mesure que le grain se dissout. Stephanie Thouvenel-Romans et Oliver Steinbock ont donc remplacé le grain par une seringue qui pousse régulièrement une solution de sulfate de cuivre dans du verre soluble. Cette page calcule avec leurs mesures de 2003 et 2004.",
+        "jet": "Voilà combien de liquide passe par un jet de rayon R que seule sa poussée entraîne. Le facteur k tient compte du verre soluble que le jet emporte autour de lui. La page cherche le R qui correspond au débit réglé.",
+        "grows": "La vitesse à laquelle la tige pousse est mesurée, non calculée : 0,062 mm/s à 3 mL/h, et un débit double la fait pousser deux fois plus vite. On l’a mesurée sur des tiges à gouttes ; avec un jet continu, elle était très semblable.",
+        "drop": "La goutte se détache dès que sa poussée atteint la force F que sa peau peut encore retenir. F est ajustée aux mesures : 2 micronewtons, autant que le poids de 0,2 mg.",
+        "beat": "Voilà le temps qu’il faut pour que la goutte suivante soit pleine.",
+        "wide": "Pour la largeur des tiges à gouttes, il n’y a pas de modèle ici. La page prend une droite passant par les points mesurés à 7 mL/h et la convertit par la règle mesurée selon laquelle la largeur croît comme Q à la puissance 0,18.",
+        "left_out": "Ne sont pas calculés l’aspiration à travers la peau, la résistance de celle-ci, l’épaississement de la paroi ni plusieurs tiges côte à côte. Tout vaut pour du verre soluble à 1 mol/L et 25 °C, dans un verre large de 22 mm. Un vrai jardin pousse irrégulièrement, avec des coudes et des branches, et au-delà de 0,4 mol/L il fait de gros bourgeons au lieu de gouttes."
+      },
+      "sweet": {
+        "through": "Presque tout ce qui entre dans la tige la traverse. À 7 mL/h et 0,05 mol/L, le liquide du modèle monte à 28 mm/s, mais la tige ne pousse que de 0,14 mm/s, presque 200 fois plus lentement. Seul un demi pour cent environ du liquide y reste.",
+        "jet_first": "Et tant que le jet est continu, ce n’est pas la paroi qui décide de la largeur du jet, mais le jet qui décide de la largeur du tube. À la pointe, la peau est encore si faible que le verre soluble est entraîné. À 7 mL/h et 0,05 mol/L, un jet de 0,30 mm suffit donc. Les tiges mesurées là n’avaient qu’environ 0,2 mm de large, un tiers de moins que le calcul. Dans un tuyau rigide, autant de liquide ne passerait que s’il était large de 0,50 mm.",
+        "chart_caption": "À 0,075 mol/L. Les points sont lus sur le diagramme des chercheurs. Les vraies tiges sont de 14 à 25 % plus étroites que le jet calculé ; aucune valeur du calcul n’a été ajustée.",
+        "stiff": "Pour comparer, le tuyau rigide, qui n’entraîne rien : la loi de Hagen et Poiseuille.",
+        "fourth": "La tige ne s’élargit guère quand il passe plus de liquide. Un débit double, 14 au lieu de 7 mL/h, ne la rend que 20 % plus large dans le modèle. Dans les mesures, la largeur croissait comme Q à la puissance 0,27 ; dans le modèle, c’est presque pareil.",
+        "life": "Johann Rudolf Glauber a décrit de tels jardins dès 1646. Plus tard, on les a pris à tort pour des modèles simples du vivant. Sans pesanteur, il n’y a plus de haut : dans des expériences dans l’espace, les tiges ont poussé dans n’importe quelle direction.",
+        "link_osmosis": "Comment l’osmose remplit une peau jusqu’à la tendre :",
+        "link_lamp": "Ici aussi monte ce qui est plus léger que ce qui l’entoure :"
+      },
+      "symbols": {
+        "Cu": "ion cuivre du grain",
+        "SiO3": "ion silicate du verre soluble",
+        "CuSiO3": "silicate de cuivre, solide",
+        "Vin": "volume à l’intérieur de la peau",
+        "t": "temps",
+        "kappa": "perméabilité de la peau à l’eau",
+        "A": "surface de la peau",
+        "PiI": "pression osmotique à l’intérieur",
+        "PiO": "pression osmotique à l’extérieur",
+        "Q": "débit",
+        "dRho": "masse volumique du verre soluble moins celle de la solution de cuivre",
+        "g": "accélération de la pesanteur",
+        "R": "rayon du jet",
+        "etaI": "viscosité de la solution de cuivre",
+        "etaO": "viscosité du verre soluble",
+        "k": "facteur pour le verre soluble entraîné",
+        "Rc": "rayon intérieur du verre",
+        "Vdrop": "volume de la goutte",
+        "F": "force à laquelle elle se détache",
+        "dRhoT": "masse volumique du verre soluble moins celle de la goutte",
+        "T": "temps d’une goutte à l’autre",
+        "Rstiff": "rayon d’un tuyau rigide"
+      }
+    },
+    "checks": {
+      "cases": {
+        "chemgarden": {
+          "power": {
+            "title": "La largeur croît comme Q à la puissance 0,27",
+            "setting": "Débit 15 mL/h, sulfate de cuivre 0,075 mol/L.",
+            "reads": "L’exposant, d’après les largeurs à 2 et à 15 mL/h.",
+            "why": "Vérifie combien la largeur dépend peu du débit. La mesure donne 0,27 ± 0,02, et c’est ce qui est admis."
+          },
+          "width": {
+            "title": "Une tige de 240 micromètres",
+            "setting": "Débit 5 mL/h, sulfate de cuivre 0,05 mol/L.",
+            "reads": "La largeur de la tige.",
+            "why": "Vérifie la largeur sur une seule tige mesurée. Elle poussait vers un second petit tube qui aspirait autant de liquide. Le modèle donne des tiges trop larges ; 20 % sont admis. Une série de mesures du même laboratoire s’en écarte davantage : à 7 mL/h, environ 0,2 mm au lieu des 0,30 mm calculés."
+          },
+          "period": {
+            "title": "Une goutte toutes les 5,6 secondes",
+            "setting": "Débit 3 mL/h, sulfate de cuivre 0,25 mol/L.",
+            "reads": "Le temps d’une goutte à l’autre.",
+            "why": "Vérifie le volume et le rythme des gouttes. La valeur mesurée est une moyenne, les temps isolés varient de 2,6 s ; 10 % sont admis."
+          },
+          "jet": {
+            "title": "Le jet, calculé avec tout l’écoulement",
+            "setting": "Le début de la page.",
+            "reads": "Le rayon de la tige.",
+            "why": "Vérifie la formule courte de la page avec l’écoulement complet dans le verre fermé. Un demi pour mille est admis.",
+            "step": "Dehors et dedans, une solution de l’équation de l’écoulement. Contre le verre, le verre soluble est au repos ; au bord du jet, vitesse et frottement sont égaux ; dans l’ensemble, le verre soluble ne s’écoule nulle part. À 148,5 µm, il passe exactement 7 mL/h."
+          },
+          "step": {
+            "title": "À chaque goutte, 0,35 mm de plus",
+            "setting": "Débit 3 mL/h, sulfate de cuivre 0,25 mol/L.",
+            "reads": "De combien la tige pousse d’une goutte à l’autre.",
+            "why": "Vérifie ensemble les gouttes et la croissance. La page calcule avec une force et une masse volumique arrondies ; 2 % sont admis.",
+            "step": "Goutte : 1/(0,61 − 1,6 · 0,25) = 4,76 mm³. À 3 mL/h, soit 0,833 mm³/s, cela prend 5,71 s. Fois 0,062 mm/s : 0,354 mm."
+          },
+          "rise": {
+            "title": "À la surface en 11,5 minutes",
+            "setting": "Le début de la page.",
+            "reads": "Le temps jusqu’à la surface.",
+            "why": "Vérifie que la tige pousse plus vite dans le même rapport que le débit augmente.",
+            "step": "0,062 mm/s · 7/3 = 0,145 mm/s. 100 mm divisés par 0,145 mm/s font 691 s, soit 11,5 min."
+          }
+        }
+      },
+      "symbols": {
+        "chemgarden_Q": "débit",
+        "chemgarden_R": "rayon du jet",
+        "chemgarden_v": "croissance de la tige",
+        "chemgarden_T": "temps d’une goutte à l’autre",
+        "chemgarden_V": "volume de la goutte",
+        "chemgarden_g": "accélération de la pesanteur",
+        "chemgarden_dRho": "masse volumique du verre soluble moins celle de la solution de cuivre",
+        "chemgarden_etaI": "viscosité de la solution de cuivre",
+        "chemgarden_etaO": "viscosité du verre soluble",
+        "chemgarden_Rc": "rayon intérieur du verre",
+        "chemgarden_alpha": "exposant",
+        "chemgarden_R12": "rayon à petit et à grand débit",
+        "chemgarden_Q12": "petit et grand débit",
+        "chemgarden_k": "facteur pour le verre soluble entraîné",
+        "chemgarden_F": "force à laquelle la goutte se détache",
+        "chemgarden_dRhoT": "masse volumique du verre soluble moins celle de la goutte",
+        "chemgarden_u": "vitesse dans le verre soluble et dans le jet",
+        "chemgarden_r": "distance au milieu",
+        "chemgarden_abc": "constantes, fixées par les bords",
+        "chemgarden_s": "croissance à chaque goutte",
+        "chemgarden_ab": "0,61 par mm³ et −1,6 par mm³ et mol/L",
+        "chemgarden_c": "sulfate de cuivre dans la solution",
+        "chemgarden_t": "temps jusqu’à la surface",
+        "chemgarden_H": "profondeur du verre soluble, 100 mm",
+        "chemgarden_v0": "mesuré : 0,062 mm/s à 3 mL/h"
+      }
+    }
+  }
+}

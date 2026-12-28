@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "bloodtype": {
+      "at": {
+        "family": "Une mère du groupe sanguin A, un père du groupe B, et leur enfant est O, ni l’un ni l’autre. Ce n’est pas une erreur : chacun porte le gène du groupe sanguin en double et transmet aussi ce qui ne se voit pas chez lui.",
+        "play": "Vous choisissez ce que portent les parents et voyez leurs enfants possibles. En dessous figure quel sang convient à qui et combien les groupes sont fréquents."
+      },
+      "view_family": "Un carré de quatre cases : ce que portent la mère et le père et quels groupes sanguins leurs enfants peuvent avoir",
+      "view_giving_cells": "Un tableau : les globules rouges de qui conviennent à qui",
+      "view_giving_plasma": "Un tableau : le plasma de qui convient à qui",
+      "view_people": "La fréquence des quatre groupes sanguins, d’après le modèle et telle que comptée en Suisse",
+      "names": {
+        "O": "O",
+        "A": "A",
+        "B": "B",
+        "AB": "AB",
+        "AA": "AA",
+        "AO": "AO",
+        "BB": "BB",
+        "BO": "BO",
+        "OO": "OO"
+      },
+      "family": {
+        "mother": "Mère",
+        "father": "Père",
+        "group": "groupe {{group}}",
+        "caption": "Au bord, ce que porte chaque parent ; dans les cases, les quatre enfants également probables. En tirets : un O. Il passe inaperçu si un A ou un B est à côté."
+      },
+      "giving": {
+        "donor": "Donneur",
+        "receiver": "Receveur",
+        "against": "anti-{{mark}}",
+        "none": "aucun",
+        "caption_cells": "Coche : convient. Croix : un anticorps du receveur rencontre son marqueur. Les triangles sont le marqueur A, les carrés le B, un Y est un anticorps. Le receveur choisi est encadré. Le facteur Rhésus manque ici.",
+        "caption_plasma": "Coche : convient. Croix : un anticorps du donneur rencontre son marqueur chez le receveur. Les triangles sont le marqueur A, les carrés le B, un Y est un anticorps. Le receveur choisi est encadré."
+      },
+      "people": {
+        "counted": "compté : {{share}}",
+        "caption": "Barres : parts d’après le modèle avec vos valeurs pour A et B. Losanges : comptage parmi des recrues de l’armée suisse entre 2004 et 2015. En couleur, les groupes dont le receveur choisi pourrait recevoir quelque chose."
+      },
+      "play": {
+        "title": "Choisissez les parents et le receveur",
+        "hint": "Donnez aux deux parents un O caché, puis retirez-le. Cherchez ensuite un couple dont les enfants n’ont jamais le groupe d’un parent. Passez des globules rouges au plasma : le tableau se retourne.",
+        "mother": "La mère porte",
+        "father": "Le père porte",
+        "receiver": "Groupe du receveur",
+        "product": "On donne",
+        "products": {
+          "cells": "Globules rouges",
+          "plasma": "Plasma"
+        },
+        "a": "Fréquence de la forme A",
+        "a_hint": "On compte les gènes, pas les personnes : sur cent gènes du groupe sanguin, tant sont des A. Repère : la Suisse.",
+        "b": "Fréquence de la forme B",
+        "b_hint": "Ce qui n’est ni A ni B est O. Repère : la Suisse.",
+        "tiles": "Ce qui ne se voit pas",
+        "unknown": "Enfant O si l’on ne connaît des parents que A et B",
+        "unknown_note": "en moyenne sur tous ces couples dans le modèle",
+        "hidden_a": "Personnes A qui cachent un O",
+        "hidden_b": "Personnes B qui cachent un O",
+        "two": "AB si A et B étaient deux gènes séparés",
+        "two_note": "le modèle a un gène à trois formes",
+        "status": {
+          "children": "Groupes possibles des enfants : {{chances}}.",
+          "foreign": "Présent chez aucun des parents : {{groups}}.",
+          "familiar": "Tout cela existe aussi chez les parents.",
+          "cells": "À {{receiver}} conviennent les globules rouges de {{donors}}, dans le modèle {{share}} des personnes.",
+          "plasma": "À {{receiver}} convient le plasma de {{donors}}, dans le modèle {{share}} des personnes."
+        }
+      },
+      "model": {
+        "answer": "Le gène du groupe sanguin existe sous trois formes : A, B et O. Chacun en a deux, une de la mère et une du père. A et B se manifestent tous les deux, O seulement si rien d’autre n’est à côté. Qui porte AO est donc du groupe A et cache un O. Si les deux parents en cachent un, un enfant peut hériter deux fois de O, et il est alors du groupe O.",
+        "child": "Chaque parent transmet l’une de ses deux formes, chacune avec la même chance. Si chacun porte exactement un O, la chance est de ½ fois ½, soit 25 %. Le cas inverse : des parents AB et OO n’ont que des enfants A ou B, jamais de leur propre groupe.",
+        "cells": "A et B sont des marqueurs sur les globules rouges. Dans le plasma, le liquide du sang, se trouvent des anticorps contre celui des deux marqueurs que l’on n’a pas soi-même. Des globules rouges conviennent si le receveur n’a pas d’anticorps contre eux. Ceux de O ne portent ni A ni B, ils conviennent donc aux quatre groupes. À AB conviennent les globules rouges des quatre.",
+        "plasma": "Pour le plasma, c’est l’inverse, car là les anticorps viennent du donneur. Le plasma de AB n’en contient aucun des deux et convient aux quatre groupes. Celui de O contient les deux et ne convient qu’à O.",
+        "real": "C’est le principe, pas un mode d’emploi. Le facteur Rhésus, par exemple, manque ici. Transfusion CRS Suisse précise que, lors d’une transfusion, il est indispensable de tenir compte des groupes sanguins du donneur et du receveur.",
+        "link_peas": "La même hérédité avec seulement deux formes :"
+      },
+      "computed": {
+        "intro": "La page compte les quatre cases du carré. La fréquence des groupes découle de celle des trois formes A, B et O parmi tous les gènes de la population. Elles s’appellent ici p, q et r et font 1 ensemble.",
+        "shares": "C’est la règle de Hardy et Weinberg : chacun tire deux fois dans le même pot. Le groupe A réunit AA et AO, et AO se forme de deux manières, d’où le deux. La règle vaut si les couples se forment sans égard au groupe sanguin et que personne n’arrive ni ne part. Dans les formules, 0 désigne O.",
+        "unknown": "Chaque fraction est la chance qu’un parent A ou B transmette un O. Avec les valeurs de départ, 81,6 % des personnes A et 94,6 % des personnes B cachent un O dans le modèle. Si l’on ne connaît des parents que A et B, leur enfant est du groupe O avec une chance de 19,3 %.",
+        "counted": "Au départ, il y a 28,8 % de A et 7,3 % de B, calculés à partir des groupes sanguins de 122 925 recrues de l’armée suisse. Le modèle en tire 40,8 % de O, 45,1 % de A, 9,9 % de B et 4,2 % de AB. Le comptage a donné 40,9, 45,2, 9,8 et 4,1 %.",
+        "left_out": "Sont laissés de côté le facteur Rhésus et tous les autres systèmes de groupes sanguins, les sous-groupes de A et B, les mutations nouvelles et des formes rares comme le type Bombay et cis-AB. Avec de telles formes, même un parent AB peut avoir un enfant O. Un groupe sanguin surprenant ne prouve donc à lui seul rien sur la filiation."
+      },
+      "sweet": {
+        "puzzle": "Emil von Dungern et Ludwik Hirszfeld ont montré dans des familles que les groupes sanguins sont héréditaires. Ils pensaient à deux gènes séparés, un pour A et un pour B. Cela expliquait presque tout.",
+        "two": "Avec deux gènes séparés, A n’aurait rien à voir avec B. La part de AB serait alors un produit : tous ceux qui ont A, fois tous ceux qui ont B. Avec les chiffres suisses, cela donnerait 6,9 % de AB. On en a compté 4,1 %.",
+        "bernstein": "En 1924, le mathématicien Felix Bernstein proposa un seul gène à trois formes. Un simple comptage permet de le vérifier : les groupes O, A et B donnent la fréquence de chaque forme, et les trois valeurs doivent faire 1 ensemble. Les familles lui donnaient aussi raison : avec deux gènes, des parents AB pourraient facilement avoir un enfant O, et cela ne s’est pas trouvé.",
+        "roots": "Le groupe O réunit r² des personnes, r en est donc la racine. A et O ensemble font (p + r)², B et O ensemble (q + r)². Pour les recrues, p + q + r donne ainsi 1,000.",
+        "wartime": "Tous les comptages ne concordent pas aussi bien. Pour 275 664 membres de l’armée suisse et de la défense aérienne civile des années 1940 à 1945, la somme est de 1,004. Au lieu des quelque 10 300 personnes AB attendues, on en a trouvé 8327, soit 3,0 % au lieu de 3,7 %. Les auteurs de l’étude jugent possible que davantage de groupes aient alors été mal déterminés ; ils ne peuvent pas le chiffrer."
+      },
+      "symbols": {
+        "P0": "chance d’avoir un enfant du groupe O",
+        "n1": "combien de O porte la mère : 0, 1 ou 2",
+        "n2": "combien de O porte le père : 0, 1 ou 2",
+        "S0": "part des personnes du groupe O",
+        "SA": "part des personnes du groupe A",
+        "SB": "part des personnes du groupe B",
+        "SAB": "part des personnes du groupe AB",
+        "p": "fréquence de la forme A parmi les gènes",
+        "q": "fréquence de la forme B parmi les gènes",
+        "r": "fréquence de la forme O parmi les gènes",
+        "P": "chance d’avoir un enfant O si l’on ne connaît des parents que A et B"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bloodtype": {
+          "quarter": {
+            "title": "A et B, et un enfant sur quatre est O",
+            "setting": "Mère AO, père BO.",
+            "reads": "La chance d’avoir un enfant du groupe O.",
+            "why": "Vérifie le carré sur le couple dont parle la page.",
+            "step": "La mère transmet son O avec une chance de ½, le père le sien de même. Les deux se rencontrent chez un enfant sur quatre : ½ · ½ = 25 %."
+          },
+          "neither": {
+            "title": "AB et O : aucun enfant comme ses parents",
+            "setting": "Mère OO, père AB.",
+            "reads": "La chance d’avoir un enfant A ou B.",
+            "why": "Vérifie le cas inverse avec le tableau de Transfusion CRS Suisse : pour O et AB, il n’indique que « A ou B »."
+          },
+          "ab": {
+            "title": "4,1 % sont AB",
+            "setting": "Les valeurs de départ, 28,8 % de A et 7,3 % de B.",
+            "reads": "La part des personnes AB.",
+            "why": "Vérifie la règle de Hardy et Weinberg sur le groupe le plus rare. La page donne 4,2 %, le comptage parmi les recrues suisses 4,1 %."
+          },
+          "cells": {
+            "title": "Globules rouges pour A : de 86,1 %",
+            "setting": "Receveur A, globules rouges.",
+            "reads": "La part des personnes dont ils conviennent.",
+            "why": "Vérifie ensemble le tableau et les parts : A et O conviennent, parmi les recrues 45,2 et 40,9 %. La page donne 85,9 %."
+          },
+          "plasma": {
+            "title": "Plasma pour B : de 13,9 %",
+            "setting": "Receveur B, plasma.",
+            "reads": "La part des personnes dont il convient.",
+            "why": "Vérifie le tableau retourné : B et AB conviennent, parmi les recrues 9,8 et 4,1 %. La page donne 14,1 %."
+          },
+          "unknown": {
+            "title": "Seuls A et B sont connus : 19,3 % de O",
+            "setting": "Les valeurs de départ, 28,8 % de A et 7,3 % de B.",
+            "reads": "La chance d’avoir un enfant O, en moyenne sur tous les couples A et B.",
+            "why": "Vérifie combien de fois un O est caché.",
+            "step": "Les personnes A sont AA (p²) ou AO (2pr). Seules les secondes transmettent un O, une fois sur deux : pr divisé par p² + 2pr donne r/(p + 2r), ici 0,408. Pour B, c’est de même 0,473. Le produit est 0,193."
+          }
+        }
+      },
+      "symbols": {
+        "bloodtype_PA": "chance d’avoir un enfant du groupe A",
+        "bloodtype_PB": "chance d’avoir un enfant du groupe B",
+        "bloodtype_DA": "part des personnes dont les globules rouges conviennent à A",
+        "bloodtype_DB": "part des personnes dont le plasma convient à B",
+        "bloodtype_P0": "chance d’avoir un enfant du groupe O",
+        "bloodtype_S0": "part des personnes du groupe O",
+        "bloodtype_SA": "part des personnes du groupe A",
+        "bloodtype_SB": "part des personnes du groupe B",
+        "bloodtype_SAB": "part des personnes du groupe AB",
+        "bloodtype_p": "fréquence de la forme A parmi les gènes",
+        "bloodtype_q": "fréquence de la forme B parmi les gènes",
+        "bloodtype_r": "fréquence de la forme O parmi les gènes",
+        "bloodtype_P": "chance d’avoir un enfant O si l’on ne connaît des parents que A et B"
+      }
+    }
+  }
+}

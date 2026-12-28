@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "birdduet": {
+      "at": {
+        "bird": "Certains oiseaux chanteurs émettent deux notes à la fois, et rien ne les oblige à s’accorder. Chez un cassican flûteur (Gymnorhina tibicen) d’Australie, on a mesuré 1538 Hz à gauche et 1775 Hz à droite : environ deux demi-tons et demi d’écart, un pas qu’aucun piano ne possède.",
+        "organ": "L’organe vocal des oiseaux, la syrinx, ne se trouve pas en haut de la gorge, mais en bas, là où la trachée se divise en deux branches. Chez les oiseaux chanteurs, chaque branche possède sa propre paire de coussinets charnus, les labia. Quand l’air y passe, ils vibrent.",
+        "page": "La page montre les deux : à gauche la fourche de la trachée et ses labia qui vibrent, à droite les hauteurs au fil du temps, comme dans un sonagramme. En dessous figure le son que les deux côtés produisent ensemble."
+      },
+      "play": {
+        "title": "Deux notes, chacune pour soi",
+        "hint": "Faites monter une note et descendre l’autre. Fermez ensuite un côté.",
+        "way": "Les deux côtés chantent",
+        "way_duet": "ensemble",
+        "way_relay": "tour à tour",
+        "open": "Ouvert",
+        "open_both": "les deux",
+        "open_left": "gauche seul",
+        "open_right": "droit seul",
+        "magpie": "Cassican flûteur",
+        "mockingbird": "Moqueur polyglotte",
+        "semitones": "dt",
+        "left_hz": "Note gauche, début",
+        "left_hz_hint": "La hauteur du côté gauche au début de la syllabe.",
+        "left_glide": "La note gauche glisse de",
+        "left_glide_hint": "En demi-tons (dt) sur toute la syllabe ; un signe moins veut dire vers le bas. 12 demi-tons font une octave, le double de la fréquence.",
+        "right_hz": "Note droite, début",
+        "right_hz_hint": "La hauteur du côté droit au début de la syllabe.",
+        "right_glide": "La note droite glisse de",
+        "right_glide_hint": "En demi-tons (dt) sur toute la syllabe ; un signe moins veut dire vers le bas.",
+        "high_hz": "Début, côté droit",
+        "high_hz_hint": "Le cardinal rouge commence ces syllabes entre 6 et 7 kHz, soit 6000 à 7000 Hz.",
+        "switch_hz": "Passage à gauche",
+        "switch_hz_hint": "À cette hauteur, le côté gauche prend le relais. Chez le cardinal rouge, le plus souvent entre 3500 et 4000 Hz.",
+        "low_hz": "Fin, côté gauche",
+        "low_hz_hint": "Le cardinal rouge descend jusqu’à 2000 Hz environ.",
+        "time": "Moment de la syllabe",
+        "time_hint": "La syllabe dure ici une demi-seconde. C’est notre choix.",
+        "listen": "Écouter",
+        "sound_hint": "Réglez d’abord le volume bas. Vous entendez la syllabe à son vrai rythme, faite de deux sons sinusoïdaux purs. Ce n’est pas un enregistrement d’oiseau.",
+        "caption": "La syrinx vue de derrière, ralentie dix fois ; les labia sont dessinés encore cent fois plus lents, et très agrandis. Lignes épaisses : les hauteurs des deux côtés. En tirets : le trajet de la note droite si elle était une harmonique de la gauche. En bas, dix millièmes de seconde du son, avec ses renflements en couleur quand les deux côtés sonnent.",
+        "left_tile": "Côté gauche",
+        "right_tile": "Côté droit",
+        "difference_tile": "Différence",
+        "swell_tile": "D’un renflement à l’autre",
+        "status": {
+          "moves": "La note droite se trouve d’abord {{from}}, à la fin {{to}} demi-tons au-dessus de la gauche (moins : en dessous). Les harmoniques d’une seule voix garderaient leur écart.",
+          "kept": "La note droite reste {{from}} demi-tons au-dessus de la gauche (moins : en dessous). D’après les seules lignes, ce pourraient être aussi deux harmoniques d’une même voix.",
+          "same": "Les deux côtés chantent la même note : on n’en entend qu’une.",
+          "only_left": "Seul le côté gauche est ouvert, une seule note sonne donc : {{from}} Hz au début, {{to}} Hz à la fin.",
+          "only_right": "Seul le côté droit est ouvert, une seule note sonne donc : {{from}} Hz au début, {{to}} Hz à la fin.",
+          "relay_both": "Le côté droit commence à {{high}} kHz ; à {{change}} kHz, le gauche prend le relais et descend jusqu’à {{low}} kHz. Dans ce modèle, aucune couture n’apparaît.",
+          "relay_left": "Seul le côté gauche est ouvert : le début, de {{high}} à {{change}} kHz, manque, et le son ne vient qu’ensuite, jusqu’à {{low}} kHz.",
+          "relay_right": "Seul le côté droit est ouvert : la note glisse de {{high}} à {{change}} kHz et s’interrompt. La partie jusqu’à {{low}} kHz manque."
+        }
+      },
+      "view": {
+        "label": "La syrinx, les hauteurs de ses deux côtés et le son",
+        "windpipe": "Trachée",
+        "left": "gauche",
+        "right": "droite",
+        "sings": "chante",
+        "silent": "muet",
+        "sound": "Son, 10 ms autour de l’instant"
+      },
+      "model": {
+        "intro": "Dans le modèle, chaque côté chante un son sinusoïdal pur, tous deux aussi forts, et aucun n’influence l’autre. Pendant la syllabe, chaque note glisse comme l’oreille mesure les pas : d’autant de demi-tons en des temps égaux. Dans l’image, dont la hauteur est divisée en octaves, cela donne une ligne droite.",
+        "glide": "La hauteur à l’instant t : après toute la syllabe, elle s’est déplacée de g demi-tons, et douze d’entre eux doublent la fréquence.",
+        "sum": "Le son est la somme de deux sinusoïdes. Réécrite, c’est une oscillation rapide dont l’amplitude enfle et diminue plus lentement.",
+        "swell": "Le son enfle autant de fois par seconde que les deux fréquences diffèrent. Pour le cassican flûteur, cela fait 1775 − 1538 = 237 fois, soit toutes les 4,2 ms. C’est ce motif que les chercheurs ont trouvé dans l’enregistrement pendant que les deux côtés chantaient.",
+        "interval": "L’écart des deux notes en demi-tons. C’est le rapport des fréquences qui compte, non leur différence.",
+        "overtones": "Une seule voix contient elle aussi plusieurs notes : ses harmoniques, au double, au triple, au quadruple de la fréquence la plus basse. Quand la voix glisse, toutes glissent avec elle et chaque rapport demeure. Au début, la note droite se trouve ici une octave au-dessus de la gauche et pourrait en être la première harmonique supérieure. À la fin, il reste trois demi-tons : une voix seule ne le peut pas.",
+        "left_out": "Sont laissés de côté les harmoniques propres à chaque côté, l’effet de la trachée et du bec sur le son, le souffle et toute action d’un côté sur l’autre. La durée et le tracé de la syllabe sont notre choix ; seules sont mesurées les paires de notes des deux oiseaux que l’on peut choisir. Chez le moqueur aussi, la note la plus haute venait du côté droit."
+      },
+      "computed": {
+        "no_steps": "Rien n’est calculé pas à pas : hauteur, son et renflement découlent à chaque instant directement de formules.",
+        "turns": "Combien de fois un côté a oscillé jusqu’à l’instant t : la hauteur, additionnée au fil du temps. Si la note reste égale (g = 0), c’est simplement la fréquence fois le temps.",
+        "change": "Si les côtés chantent tour à tour, cette formule dit après quelle part de la syllabe le gauche prend le relais. De 7 à 2 kHz en passant par 3,75, c’est presque exactement la moitié.",
+        "sound": "Ce que vous entendez est la même somme, calculée valeur par valeur ; seuls le début et la fin sont adoucis, pour éviter un claquement."
+      },
+      "sweet": {
+        "answer": "L’oiseau a deux sources sonores. Son organe vocal se trouve à la fourche de la trachée, et chacune des deux branches a ses propres labia, réglés séparément. C’est pourquoi une note peut monter pendant que l’autre descend.",
+        "human": "Les humains aussi peuvent faire entendre deux notes à la fois, dans le chant diphonique. Ils façonnent la bouche et le pharynx de sorte qu’une harmonique de leur propre voix ressorte. Mais la seconde note reste toujours un multiple de la première.",
+        "relay": "Deux sources servent aussi l’une après l’autre. Le cardinal rouge chante des syllabes qui commencent à 6 ou 7 kHz et glissent d’un trait jusqu’à 2 kHz. Le côté droit chante la partie aiguë, le gauche la partie grave ; il change le plus souvent entre 3,5 et 4 kHz, avec tant de précision que ni l’oreille ni le sonagramme ne trahissent la couture.",
+        "canary": "Chez le canari aussi, les côtés sont accordés différemment : les notes au-dessous de 2,6 kHz environ viennent le plus souvent de la gauche, celles au-dessus de 3,5 kHz environ de la droite.",
+        "caution": "Deux lignes dans un sonagramme ne prouvent pourtant pas deux côtés. Chez les moqueurs, on a aussi trouvé des sons où un seul côté produisait à la fois deux notes sans rapport. On n’en fut sûr qu’en mesurant séparément le flux d’air de chaque côté. Le modèle ne connaît pas ce cas.",
+        "links": "À voir aussi :"
+      },
+      "symbols": {
+        "f": "hauteur à l’instant t",
+        "f0": "hauteur au début de la syllabe",
+        "g": "glissement sur toute la syllabe, en demi-tons",
+        "t": "temps depuis le début de la syllabe",
+        "T": "durée de la syllabe",
+        "p": "son ; un côté seul a l’amplitude 1",
+        "n": "oscillations jusqu’à l’instant t",
+        "nL": "oscillations du côté gauche jusqu’ici",
+        "nR": "oscillations du côté droit jusqu’ici",
+        "I": "écart des notes, en demi-tons",
+        "fL": "fréquence de la note gauche",
+        "fR": "fréquence de la note droite",
+        "tw": "moment du passage",
+        "fh": "hauteur au début, côté droit",
+        "fw": "hauteur au passage",
+        "fl": "hauteur à la fin, côté gauche"
+      }
+    },
+    "checks": {
+      "cases": {
+        "birdduet": {
+          "magpie": {
+            "title": "Le cassican flûteur, mesuré",
+            "setting": "Gauche 1538 Hz, droite 1775 Hz, toutes deux constantes.",
+            "reads": "Les deux notes diffèrent de 237 Hz, et c’est autant de fois par seconde que le son enflait dans l’enregistrement.",
+            "why": "Vérifie que les deux côtés s’additionnent simplement : c’est ainsi que les chercheurs ont lu leur enregistrement."
+          },
+          "period": {
+            "title": "D’un renflement à l’autre",
+            "setting": "Les deux mêmes notes du cassican flûteur.",
+            "reads": "4,2 ms s’écoulent entre deux renflements.",
+            "why": "Vérifie la durée visible au bas de l’image. La source donne une décimale, d’où 1,2 % de tolérance."
+          },
+          "mockingbird": {
+            "title": "Le moqueur polyglotte, mesuré",
+            "setting": "Gauche 2145 Hz, droite 2695 Hz, toutes deux constantes.",
+            "reads": "La différence est de 550 Hz, autant que le renflement mesuré.",
+            "why": "Vérifie la même chose sur un second oiseau, avec d’autres notes."
+          },
+          "interval": {
+            "title": "Entre les touches",
+            "setting": "Les deux notes du cassican flûteur.",
+            "reads": "La note droite se trouve 2,48 demi-tons au-dessus de la gauche, presque à mi-chemin entre deux et trois touches.",
+            "why": "Vérifie l’écart que la page donne en demi-tons.",
+            "step": "La source ne donne que les deux fréquences. On cherche quelle part d’octave forme leur rapport : l’exposant de 2 est cerné par dichotomie, puis multiplié par douze. La page prend le logarithme."
+          },
+          "relay": {
+            "title": "Le cardinal change à mi-chemin",
+            "setting": "Tour à tour : de 7000 Hz à 2000 Hz en passant par 3750 Hz, le milieu de la plage indiquée.",
+            "reads": "La part de la syllabe qui revient au côté droit : 0,498, presque exactement la moitié.",
+            "why": "Vérifie à quel moment la couleur change dans l’image. Que la note descende d’autant de demi-tons en des temps égaux est notre hypothèse.",
+            "step": "La source ne donne que le début, le passage et la fin. Ici, la hauteur baisse par petits pas égaux d’un dix-millième, et l’on compte combien il en faut jusqu’au passage et jusqu’à la fin."
+          }
+        }
+      },
+      "symbols": {
+        "birdduet_Df": "différence des deux notes",
+        "birdduet_fR": "note droite",
+        "birdduet_fL": "note gauche",
+        "birdduet_Ts": "temps d’un renflement à l’autre",
+        "birdduet_I": "écart des notes, en demi-tons",
+        "birdduet_S": "part du côté droit dans la syllabe",
+        "birdduet_N": "pas jusqu’à la hauteur f",
+        "birdduet_f": "hauteur atteinte",
+        "birdduet_q": "ce qu’un pas laisse de la hauteur"
+      }
+    }
+  }
+}

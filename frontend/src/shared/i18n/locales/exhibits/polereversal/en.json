@@ -1,0 +1,169 @@
+{
+  "experiments": {
+    "polereversal": {
+      "at": {
+        "turned": "A compass needle points north. It was not always so. The earth’s magnetic field has reversed hundreds of times, most recently some 773,000 years ago. Before that, the same needle would have pointed south.",
+        "page": "How do we know? The sea floor kept a record, and here you can watch it being written. Beside it turn two discs whose current changes direction without anyone stepping in."
+      },
+      "view_sea": "The sea floor at a ridge from above, the same stripes on both sides, a compass over it",
+      "view_discs": "Two discs with coils and a compass between them, below them the course of the current and its reversals as stripes",
+      "play": {
+        "title": "Watch the floor keep its record",
+        "hint_sea": "Press start, and six million years go by in half a minute. Then move the ship to another place.",
+        "hint_discs": "Start the machine and keep an eye on the needle. Then change the difference in speed.",
+        "part": "View",
+        "parts": {
+          "sea": "Sea floor",
+          "discs": "Two discs"
+        },
+        "rate": "Speed of the ridge",
+        "rate_unit": "cm/year",
+        "rate_hint": "How fast the two sides move apart.",
+        "ship": "Ship, distance from the ridge",
+        "ship_hint": "How far from the ridge the ship lies today. The sentence above says how old the floor beneath it is.",
+        "apart": "Difference in speed p",
+        "apart_hint": "How much more slowly the right disc turns. The difference never changes, since both are driven equally hard and braked equally hard.",
+        "caption_sea": "The coloured line in the middle is the ridge. Floor is made there and moves away to both sides. Strong stripes were made while the compass pointed north, pale ones while it pointed south. What is older than six million years stays empty. The scale adapts to the speed.",
+        "caption_discs": "Each disc’s current flows through the coil under the other. The needle follows the left disc’s current. At the bottom its direction is shown as stripes, and below them the same run with a thousandth more current at the start. The discs turn four times more slowly here than reckoned.",
+        "status": {
+          "here": "The ship lies over the ridge. The floor is only just being made here and keeps today’s direction.",
+          "north": "The floor beneath the ship is {{age}} million years old. Back then the compass pointed north, as it does today.",
+          "south": "The floor beneath the ship is {{age}} million years old. Back then the compass pointed south.",
+          "older": "The floor beneath the ship is older than the {{span}} million years this page shows.",
+          "past_north": "{{age}} million years ago: the compass points north. Reversals since the start: {{turns}}.",
+          "past_south": "{{age}} million years ago: the compass points south. Reversals since the start: {{turns}}.",
+          "none": "In this time the current does not reverse even once.",
+          "shared": "Reversals in this time: {{turns}}. The run with a thousandth more current goes along with all of them.",
+          "parted": "Reversals in this time: {{turns}}. With a thousandth more current at the start, things go differently from time {{time}} on.",
+          "run_same": "Time {{time}}: the current flows as at the start. Reversals so far: {{turns}}.",
+          "run_other": "Time {{time}}: the current flows the opposite way to the start. Reversals so far: {{turns}}."
+        },
+        "tiles": {
+          "centre": "Width of the innermost stripe",
+          "grown": "New floor in 6 million years",
+          "turns": "Reversals in 6 million years",
+          "flips": "Reversals",
+          "shortest": "Shortest time between",
+          "longest": "Longest time between",
+          "balance": "Current in balance k"
+        }
+      },
+      "scene": {
+        "n": "N",
+        "s": "S",
+        "ago": "{{age}} million years ago",
+        "today": "today",
+        "north_now": "The needle points north",
+        "south_now": "The needle points south"
+      },
+      "chart": {
+        "km": "Distance from the ridge (km)",
+        "current": "Current of the left disc",
+        "nudged": "0.1% more current at the start:",
+        "time": "Time (in the machine’s units)"
+      },
+      "model": {
+        "record": "In the middle of the oceans, plates drift apart. Hot rock rises into the gap, sets and becomes new floor. As it cools, its magnetism lines up with the earth’s field, and so it stays. If the field flips later, the next floor becomes magnetic the other way round.",
+        "age": "How old the floor is at the distance d: each side moves at half the speed. One centimetre a year is ten kilometres in a million years. At 2.5 cm a year and a distance of 30 km that makes 2.4 million years.",
+        "scale": "When the field flipped is known from rock whose age can be determined. In the last six million years it happened 23 times. The shortest stretch lasted 32,000 years, today’s has already lasted 773,000. In the last 83 million years there were at least 183 reversals, one every 450,000 years on average. Yet once the field kept the same direction for some 37 million years.",
+        "link_curie": "That metal loses its magnetism in the heat and gets it back as it cools is shown by",
+        "discs": "The earth’s field comes from currents in the liquid iron of its core. Why should they reverse? In 1958 the geophysicist Tsuneji Rikitake thought up a simple machine: two metal discs, both driven equally hard. Each turns in the other’s magnetic field. That makes a current in it, and this current in turn makes the field for the other.",
+        "currents": "The currents of the two discs. The dot means: change over time. Each current grows with the other disc’s current times its own disc’s speed, and the resistance eats away at it. The quantities are chosen so that they need no units.",
+        "speed": "The speed. The drive, here 1, speeds the discs up, both currents together brake them.",
+        "wander": "When the current is weak, the discs speed up and it swells. When it is strong, it brakes them and collapses. So it swings about one of two values, one for each direction. If the swings get too large, it slips through zero and flows the other way. At a difference of 3.75 this happens twelve times in 100 units of time, once after only 2.6 units, another time not until 35 have passed.",
+        "link_homopolar": "The counterpart, where a current in a magnetic field sets something turning, is shown by"
+      },
+      "computed": {
+        "ages": "The times of the reversals come from a list, as known in 2020. The page assumes that both sides of a ridge move equally fast and that their speed never changes.",
+        "steps": "The page works the machine out in 20,000 small steps of 0.005 units of time each, by the Runge–Kutta method.",
+        "balance": "At this current the left disc could run steadily for ever, the right one at 1/k, and in both directions. For p = 3.75, k is exactly 2. At p = 0 this page’s run starts right there and stays. Otherwise the current only circles these values.",
+        "rounding": "Small differences grow, and so do those of the calculation itself. For a difference of 3.75 we checked with steps half as long: all twelve reversals came, and none was more than 0.05 units off. For much longer runs one could no longer rely on that.",
+        "left_out": "Left out: a real reversal takes thousands of years, here the needle flips at once. The field is weak meanwhile, but not gone. Short excursions, after which it soon came back, are missing too. Real ridges spread unevenly, and a ship measures no sharp stripes but a blurred up and down. The discs lack the friction of their bearings.",
+        "no_core": "The two discs are no model of the earth’s core. Researchers who work with them call them highly simplified and expressly do not compare their reversals with the earth’s. Nor does one of the machine’s units of time stand for any number of years. It shows just one thing: a reversal needs no push from outside."
+      },
+      "sweet": {
+        "trick": "Reverse both currents in the discs’ equations, so that x becomes −x and y becomes −y. Out come the same equations, because in the product x · y the two minus signs cancel. The machine prefers no direction. No preference has been found for the earth either: north is no more right than south.",
+        "read": "The sea floor gives away something else, namely how fast it moves. All ridges carry the same pattern, narrow at the slow ones, wide at the fast ones. One measures how far the edge of the innermost stripe is from the ridge, and knows its age: 773,000 years.",
+        "speed": "The speed from the distance of the latest reversal. Times two because both sides move. Ten kilometres in a million years is one centimetre a year.",
+        "table": {
+          "caption": "Where the latest reversal lies, worked out from the known speed; near Easter Island both figures are lower limits",
+          "ridge": "Ridge",
+          "speed": "Speed (cm/year)",
+          "edge": "Distance (km)",
+          "atlantic": "Mid-Atlantic Ridge",
+          "pacific": "East Pacific Rise, in the north",
+          "easter": "East Pacific Rise, near Easter Island"
+        },
+        "history": "Fred Vine and Drummond Matthews published this explanation of the stripes in 1963. Lawrence Morley had come to the same idea independently, but two journals turned his text down. In 1965 Vine and Tuzo Wilson read some 3 cm a year from the stripes of the Juan de Fuca Ridge off the west coast of North America.",
+        "chance": "And when will the compass flip again? No one can say. The times between reversals look random, so even after the long pause none is “overdue”. And it would not come overnight.",
+        "link_chaos": "How two almost equal beginnings soon go quite different ways is shown by"
+      },
+      "symbols": {
+        "T": "age of the floor",
+        "d": "distance from the ridge",
+        "v": "speed at which the two sides move apart",
+        "xy": "currents of the left and the right disc",
+        "z": "speed of the left disc",
+        "p": "how much more slowly the right disc turns",
+        "brake": "braking by the two currents",
+        "k": "current of the left disc in balance",
+        "d1": "distance of the latest reversal from the ridge",
+        "T1": "age of the latest reversal, 0.773 Ma"
+      }
+    },
+    "checks": {
+      "cases": {
+        "polereversal": {
+          "atlantic": {
+            "title": "Mid-Atlantic Ridge: 1 million years",
+            "setting": "2.5 cm a year, ship 12.5 km from the ridge.",
+            "reads": "The age of the floor beneath the ship.",
+            "why": "Checks the age: in a million years 25 km of floor are made here, 12.5 km on each side."
+          },
+          "juan": {
+            "title": "Juan de Fuca Ridge: 4 million years",
+            "setting": "3 cm a year, ship 60 km from the ridge.",
+            "reads": "The age of the floor beneath the ship.",
+            "why": "Checks the age against the reading of 1965: the central 120 km were made in 4 million years, so the edge lies 60 km out."
+          },
+          "centre": {
+            "title": "The innermost stripe: 85.0 km",
+            "setting": "11 cm a year, as in the north of the East Pacific Rise.",
+            "reads": "The width of the innermost stripe.",
+            "why": "Checks the stripes: the innermost one reaches to the latest reversal on both sides.",
+            "step": "Each side moves at half the speed, and the two halves add up to the whole. 11 cm a year is 110 km in a million years, times 0.773 makes 85.03 km."
+          },
+          "still": {
+            "title": "The balance: 2",
+            "setting": "Difference in speed 3.75.",
+            "reads": "The current in balance k.",
+            "why": "Checks the value the current circles. For 3.75 the sum comes out even: √(3.75² + 4) = 4.25."
+          },
+          "alike": {
+            "title": "Two discs alike: it stays at 1",
+            "setting": "Difference in speed 0.",
+            "reads": "The current at the end of the run.",
+            "why": "Checks the run: with two discs equally fast, the start already is the balance, and there the current must stay."
+          },
+          "mirror": {
+            "title": "Reversed start: difference 0",
+            "setting": "Difference in speed 3.75. The check also works out a second run that begins with both currents reversed.",
+            "reads": "How far the second run is from the mirror image of the first, at most. The picture shows only the first.",
+            "why": "Checks that the machine prefers no direction: the reversed run is the exact mirror image at every step."
+          }
+        }
+      },
+      "symbols": {
+        "polereversal_b": "width of the innermost stripe",
+        "polereversal_d": "distance from the ridge",
+        "polereversal_v": "speed at which the two sides move apart",
+        "polereversal_p": "how much more slowly the right disc turns",
+        "polereversal_k": "current of the left disc in balance",
+        "polereversal_T": "age of the floor",
+        "polereversal_T1": "age of the latest reversal, 0.773 Ma",
+        "polereversal_xy": "currents of the left and the right disc",
+        "polereversal_z": "speed of the left disc"
+      }
+    }
+  }
+}

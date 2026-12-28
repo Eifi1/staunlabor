@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "movingtrain": {
+      "at": {
+        "car": "In einem Eisenbahnwagen hält ein Greifer unter der Decke einen Ball. Der Zug fährt, der Greifer öffnet sich, der Ball fällt. Hier ist das alles gerechnet; im echten Zug genügt ein kleiner weicher Ball aus der eigenen Hand.",
+        "watch": "Während der Ball fällt, fährt der Zug viele Meter weiter. Bleibt der Ball dabei zurück? Das obere Bild zeigt den Fall, wie man ihn im Wagen sieht, das untere denselben Fall vom Bahnsteig aus."
+      },
+      "view_car": "Der fallende Ball, im Wagen gesehen: Greifer, Lot und Boden mit Marken, vor den Fenstern Bäume",
+      "view_platform": "Derselbe Fall vom Bahnsteig aus: Der Wagen fährt nach rechts, der Ball fällt auf einer Parabel",
+      "scene": {
+        "inside": "Im Zug",
+        "outside": "Vom Bahnsteig",
+        "direction": "Fahrtrichtung →",
+        "time": "{{time}} s",
+        "foot": "genau darunter",
+        "ahead": "{{way}} cm weiter vorn",
+        "behind": "{{way}} cm weiter hinten",
+        "axis": "Weg seit dem Loslassen, m"
+      },
+      "play": {
+        "title": "Den Ball loslassen",
+        "hint": "Lassen Sie den Ball fallen, bei jedem Tempo, auch im bremsenden Zug. Jede Einstellung gilt für den ganzen Fall.",
+        "caption": "Im Wagen steht alles still, nur der Ball fällt und draussen zieht das Land vorbei. {{slower}}-mal verlangsamt; blasse Bälle alle 0.1 s, Marken am Boden alle 10 cm. Die Bäume sind nur Bild.",
+        "caption_platform": "Vom Bahnsteig aus: das bewegte Stück Wagen mit dem Greifer. Gestrichelt das Lot unter dem Greifer, jetzt und alle 0.1 s; auf ihm oder daneben der Ball. Je länger der Weg, desto stärker ist das Bild in der Fahrtrichtung gestaucht.",
+        "ride": "Der Zug ab dem Loslassen",
+        "rides": {
+          "steady": "fährt gleichmässig",
+          "brakes": "bremst",
+          "gains": "wird schneller"
+        },
+        "speed_km_h": "Tempo des Zugs",
+        "speed_km_h_hint": "In dem Moment, in dem der Ball losgelassen wird",
+        "change_m_s2": "Stärke des Bremsens oder Anfahrens",
+        "change_m_s2_hint": "Um so viel ändert sich das Tempo in jeder Sekunde; bei gleichmässiger Fahrt ohne Wirkung",
+        "height_m": "Höhe über dem Boden",
+        "height_m_hint": "So tief fällt der Ball",
+        "fall": "Fallzeit",
+        "train": "Weg des Zugs dabei",
+        "ball": "Weg des Balls nach vorn",
+        "ahead": "Landet weiter vorn um",
+        "end": "Tempo des Zugs bei der Landung",
+        "status": {
+          "ready": "Der Greifer hält den Ball noch.",
+          "below": "Nach {{time}} s: Der Ball ist genau unter dem Greifer.",
+          "ahead": "Nach {{time}} s: Der Ball ist {{way}} cm weiter vorn als der Greifer.",
+          "behind": "Nach {{time}} s: Der Ball ist {{way}} cm weiter hinten als der Greifer.",
+          "landed_below": "Nach {{time}} s gelandet, genau unter dem Greifer.",
+          "landed_ahead": "Nach {{time}} s gelandet, {{way}} cm weiter vorn als der Greifer: Der Zug hat gebremst, der Ball nicht.",
+          "landed_behind": "Nach {{time}} s gelandet, {{way}} cm weiter hinten als der Greifer: Der Zug wurde schneller, der Ball nicht."
+        }
+      },
+      "model": {
+        "keeps": "Solange der Greifer den Ball hält, fährt der Ball mit dem Zug. Beim Loslassen verliert er dieses Tempo nicht: Nichts bremst ihn, nur die Schwerkraft zieht ihn nach unten. Er fällt also und fährt zugleich weiter.",
+        "fall": "Vom Bahnsteig aus: nach vorn gleichmässig, nach unten immer schneller. Beides zusammen ist eine halbe Parabel.",
+        "inside": "Im gleichmässig fahrenden Zug: Der Zug legt denselben Weg zurück wie der Ball. Zieht man ihn ab, bleibt nur das Fallen, senkrecht nach unten.",
+        "both": "Senkrecht oder Parabel: Beide Bilder stimmen, sie zeigen denselben Fall von zwei Standpunkten aus. In diesem Modell verrät kein Versuch mit fallenden Bällen, ob ein geschlossener Wagen steht oder gleichmässig fährt.",
+        "brake": "Bremst der Zug ab dem Loslassen, bleibt er hinter seiner gleichmässigen Fahrt zurück, der Ball nicht. Um so viel ist der Ball voraus. Wird der Zug schneller, liegt der Ball um ebenso viel zurück.",
+        "line": "Vorsprung und Fallweg wachsen beide mit dem Quadrat der Zeit. Darum sieht man im bremsenden Zug keinen Bogen, sondern eine gerade, schräge Bahn, solange der Zug noch nicht steht."
+      },
+      "computed": {
+        "closed": "Alles hier sind geschlossene Formeln, ohne Zeitschritte: der Weg des Zugs, der Weg des Balls und ihr Unterschied zu jedem Zeitpunkt.",
+        "time": "So lange fällt der Ball, ob der Zug fährt oder steht. Aus 1.5 m Höhe sind es 0.55 s.",
+        "stands": "Bremst ein langsamer Zug so stark, dass er vor der Landung steht, bleibt er dort stehen, und der Ball fliegt mit seinem alten Tempo weiter. Auch das ist gerechnet.",
+        "figures": "Die Erdbeschleunigung ist die Normfallbeschleunigung, 9.80665 m/s². Das Bremsen beim Start, 1.15 m/s², ist laut Wikipedia die normale Bremsung der S-Stock-Züge der Londoner U-Bahn; bei einer Notbremsung sind es 1.4 m/s². Tempo, Höhe und Wagen sind unsere Wahl.",
+        "left_out": "Weggelassen: die Luft, die den Ball ein wenig bremst, Kurven und Stösse, das Aufspringen am Boden und die Drehung der Erde. Diese verschiebt den Ball beim Start der Seite, bei 100 km/h und 1.5 m, um weniger als einen Millimeter."
+      },
+      "sweet": {
+        "answer": "Nein, solange der Zug gleichmässig fährt. Bei 100 km/h fährt er zwar 15.4 m weit, während der Ball 0.55 s lang fällt. Doch der Ball hatte schon in der Hand das Tempo des Zugs und behält es: Er kommt ebenfalls 15.4 m nach vorn und landet genau unter der Hand. Bei 300 km/h ist es nicht anders.",
+        "ship": "Galilei erklärte es am Segelschiff: Ein Stein, der oben am Mast losgelassen wird, landet am Fuss des Mastes. Damit entkräftete er den Einwand, auf einer bewegten Erde müsste Fallendes zurückbleiben. In einem Brief von 1624 schrieb er, er habe den Versuch gemacht; im «Dialog» von 1632 beschreibt er ihn ohne diese Behauptung. Später liess Pierre Gassendi tatsächlich Gewichte vom Mast eines fahrenden Schiffs fallen.",
+        "brake": "Verraten wird der Zug erst, wenn er sein Tempo ändert. Bremst er ab dem Loslassen mit 1.15 m/s², landet der Ball aus 1.5 m Höhe 17.6 cm weiter vorn, bei 1.4 m/s² sind es 21.4 cm. Das Tempo spielt auch hier keine Rolle, solange der Zug nicht vor der Landung steht. Und es ist gleich, ob er schon vorher gebremst hat: Beim Loslassen haben Ball und Zug noch dasselbe Tempo.",
+        "landing": "Der Vorsprung bei der Landung verhält sich zur Höhe wie das Bremsen zur Erdbeschleunigung. Das Tempo kommt nicht vor.",
+        "tilt": "Im bremsenden Zug ist «unten» gleichsam gekippt, bei 1.15 m/s² um 6.7° nach vorn. In dieser Richtung fällt der Ball, und um denselben Winkel hinge im Modell auch eine Lampe an einer Schnur schräg, wenn sie ausgependelt hat.",
+        "air": "Im geschlossenen Wagen fährt die Luft mit. Auf einem offenen Wagen wäre das anders: Dort bläst der Fahrtwind den Ball nach hinten. Das liegt an der Luft und nicht daran, dass der Ball sein Tempo beim Loslassen verlöre.",
+        "to_fallingapple": "Auch hier stören sich Fallen und Fliegen nicht:",
+        "to_spinhabitat": "In einem drehenden Ring landet der losgelassene Ball daneben, obwohl der Ring gleichmässig dreht:",
+        "to_coriolis": "Zwei Standpunkte, zwei Bahnen, diesmal auf dem Karussell:"
+      },
+      "symbols": {
+        "v": "Tempo des Zugs beim Loslassen",
+        "g": "Erdbeschleunigung",
+        "h": "Höhe, aus der der Ball fällt",
+        "a": "Änderung des Tempos je Sekunde beim Bremsen oder Anfahren",
+        "d": "Abstand des Balls von der Stelle unter dem Greifer",
+        "T": "Fallzeit bis zur Landung",
+        "x": "Weg des Balls nach vorn, vom Bahnsteig aus",
+        "y": "Höhe des Balls über dem Boden",
+        "t": "Zeit seit dem Loslassen",
+        "xin": "Ort des Balls in der Fahrtrichtung, im Wagen gemessen vom Greifer aus"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "movingtrain_v": "Tempo des Zugs beim Loslassen",
+        "movingtrain_g": "Erdbeschleunigung",
+        "movingtrain_h": "Höhe, aus der der Ball fällt",
+        "movingtrain_a": "Änderung des Tempos je Sekunde beim Bremsen oder Anfahren",
+        "movingtrain_d": "Abstand des Balls von der Stelle unter dem Greifer",
+        "movingtrain_T": "Fallzeit bis zur Landung",
+        "movingtrain_x": "Weg des Balls nach vorn, vom Bahnsteig aus",
+        "movingtrain_y": "Höhe des Balls über dem Boden"
+      },
+      "cases": {
+        "movingtrain": {
+          "fall": {
+            "title": "Fallzeit aus 1.5 m: 0.55 s",
+            "setting": "1.5 m Höhe, 100 km/h, gleichmässige Fahrt.",
+            "reads": "Die Zeit folgt aus Höhe und Erdbeschleunigung allein.",
+            "why": "Prüft die Uhr, an der alle Wege dieser Seite hängen."
+          },
+          "foot": {
+            "title": "Galileis Mast: genau am Fuss",
+            "setting": "300 km/h, 2 m Höhe, gleichmässige Fahrt.",
+            "reads": "Zug und Ball legen in der Fallzeit denselben Weg zurück; der Abstand ist null.",
+            "why": "Prüft die Antwort dieser Seite beim höchsten Tempo: Galilei sagt den Fuss des Mastes voraus."
+          },
+          "way": {
+            "title": "Der Weg nach vorn: 15.4 m",
+            "setting": "100 km/h, 1.5 m Höhe, gleichmässige Fahrt.",
+            "reads": "Vom Bahnsteig aus fliegt der Ball während der Fallzeit mit dem Tempo des Zugs nach vorn.",
+            "why": "Prüft, dass das Fallen den Weg nach vorn nicht verändert."
+          },
+          "quarter": {
+            "title": "Halber Weg, ein Viertel gefallen",
+            "setting": "100 km/h, 1.5 m Höhe; verglichen wird die Höhe nach der halben Fallzeit.",
+            "reads": "Nach der halben Zeit fehlt erst ein Viertel der Höhe.",
+            "why": "Prüft die Form der Parabel zwischen Anfang und Ende.",
+            "step": "Der Fallweg wächst mit dem Quadrat der Zeit: Die halbe Zeit gibt ein Viertel, es bleiben drei Viertel von 1.5 m."
+          },
+          "brake": {
+            "title": "Im bremsenden Zug: 17.6 cm voraus",
+            "setting": "100 km/h, 1.5 m Höhe; ab dem Loslassen bremst der Zug mit 1.15 m/s².",
+            "reads": "Der Vorsprung ist die Höhe mal dem Verhältnis von Bremsen und Erdbeschleunigung.",
+            "why": "Prüft, was den Zug verrät, mit der Bremsung einer echten U-Bahn.",
+            "step": "Gegen die gleichmässige Fahrt verliert der Zug in der Zeit T den Weg a·T²/2; der Ball verliert nichts. Mit T² = 2h/g wird daraus a·h/g."
+          },
+          "stands": {
+            "title": "Der Zug steht vor der Landung",
+            "setting": "3.6 km/h, also 1 m/s, 1.5 m Höhe; Bremsen mit 2.5 m/s².",
+            "reads": "Der Ball fliegt die ganze Fallzeit weiter; der Zug kommt nur bis zu seinem Halt.",
+            "why": "Prüft den Fall, in dem die einfache Formel nicht mehr gilt, weil ein stehender Zug nicht weiter bremst.",
+            "step": "Der Bremsweg ist v²/(2a) = 0.2 m, der Ball kommt 0.553 m weit. Der Unterschied ist 0.353 m."
+          }
+        }
+      }
+    }
+  }
+}

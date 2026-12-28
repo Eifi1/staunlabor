@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "sudoku": {
+      "at": {
+        "rule": "Ein Sudoku hat 81 Zellen, einige davon sind schon gefüllt. In jede Zeile, jede Spalte und jeden Block aus drei mal drei Zellen gehört jede Ziffer von 1 bis 9 genau einmal.",
+        "page": "Hier sehen Sie einem Computer beim Lösen zu, Ziffer um Ziffer. Manchmal muss er raten. Dann merkt er erst später, dass er falsch lag, und nimmt alles bis dorthin zurück. Sie wählen, wie weit er mitdenkt, und können auch ein eigenes Rätsel eingeben.",
+        "history": "Die heutige Form hat höchstwahrscheinlich der Amerikaner Howard Garns entworfen, ein pensionierter Architekt. Sie erschien 1979 zum ersten Mal, unter dem Namen «Number Place». Der Name Sudoku kommt aus Japan."
+      },
+      "view_board": "Sudoku mit 81 Zellen: die Vorgaben und die Ziffern, welche die Suche gesetzt hat",
+      "view_trail": "Diagramm: wie viele Zellen nach jedem der letzten Schritte gefüllt waren",
+      "view_ways": "Balken für vier Rätsel und drei Arten zu suchen: wie viele Ziffern bis zur Lösung gesetzt werden",
+      "trail_axis": "die letzten 200 Schritte",
+      "cell": {
+        "empty": "Zeile {{row}}, Spalte {{column}}: leer",
+        "clue": "Zeile {{row}}, Spalte {{column}}: {{digit}}, vorgegeben",
+        "found": "Zeile {{row}}, Spalte {{column}}: {{digit}}, von der Suche gesetzt"
+      },
+      "place": "Zeile {{row}}, Spalte {{column}}",
+      "units": {
+        "row": "Zeile {{number}}",
+        "column": "Spalte {{number}}",
+        "box": "Block {{number}}"
+      },
+      "puzzles": {
+        "easy": "Leicht",
+        "medium": "Mittel",
+        "hard": "17 Vorgaben",
+        "trap": "Die Falle",
+        "empty": "Leer"
+      },
+      "ways": {
+        "turn": "Der Reihe nach",
+        "fewest": "Engste Zelle",
+        "think": "Mitdenken"
+      },
+      "play": {
+        "title": "Dem Computer zusehen",
+        "hint": "Lassen Sie das Rätsel lösen, zuerst langsam. Wählen Sie dann eine andere Art zu suchen und vergleichen Sie, wie oft der Computer zurück muss.",
+        "solve": "Lösen lassen",
+        "clues_only": "Zurück zu den Vorgaben",
+        "finish": "Bis zur Lösung",
+        "puzzle": "Rätsel",
+        "way": "Wo setzt er als Nächstes?",
+        "pace": "Tempo",
+        "paces": {
+          "slow": "Zum Zusehen",
+          "fast": "Schnell",
+          "full": "Sehr schnell"
+        },
+        "board_caption": "Fett: Vorgaben. Farbig: von der Suche gesetzt, umrandet dort, wo mehrere Ziffern passten. Rot: Sackgasse, bei schnellem Tempo erst beim Anhalten gezeigt.",
+        "trail_caption": "So viele Zellen sind gefüllt. Jeder Knick nach unten ist ein Rückzug aus einer Sackgasse.",
+        "own": "Eigenes Rätsel: Zelle antippen, dann eine Ziffer. Graue Ziffern passen dort nicht.",
+        "pad": "Ziffer für die gewählte Zelle",
+        "erase": "Vorgabe löschen",
+        "given": "Vorgaben",
+        "given_note": "für genau eine Lösung mindestens 17",
+        "sets": "Gesetzte Ziffern",
+        "sets_note": "alle, auch die falschen",
+        "tries": "Versuche",
+        "tries_note": "Ziffern in Zellen, in die mehrere passten",
+        "backs": "Zurückgenommen",
+        "backs_note": "weil es nicht weiterging",
+        "ways_left": "Füllt man aus, was ohne Raten folgt, und gibt jeder übrigen Zelle eine der Ziffern, die dort noch passen, so gibt es dafür {{ways}} Arten.",
+        "ways_none": "Dieses Rätsel geht ohne Raten auf.",
+        "status": {
+          "start": "Los geht es bei den Vorgaben.",
+          "turn": "{{place}}: Die {{digit}} ist die kleinste Ziffer, die hier passt.",
+          "digit": "{{place}}: Hier passt nur noch die {{digit}}.",
+          "place": "{{place}}: In {{unit}} hat die {{digit}} nur noch hier Platz.",
+          "guess": "{{place}}: Hier passen {{many}} Ziffern. Versucht wird die {{digit}}.",
+          "next": "{{place}}: Nun kommt die {{digit}} an die Reihe.",
+          "back": "{{place}}: Die {{digit}} wird zurückgenommen.",
+          "stuck": "Sackgasse. {{place}}: Hier passt keine Ziffer mehr.",
+          "stuck_unit": "Sackgasse. In {{unit}} hat die {{digit}} keinen Platz mehr.",
+          "solved": "Gelöst. Gesetzte Ziffern: {{sets}}, davon zurückgenommen: {{backs}}.",
+          "none_found": "Alles versucht: Dieses Rätsel hat keine Lösung. Gesetzte Ziffern: {{sets}}.",
+          "long": "Schon {{sets}} Ziffern gesetzt, und noch keine Lösung. Die Suche kann weitergehen.",
+          "full": "Alle 81 Zellen sind gefüllt, und alles stimmt.",
+          "one": "Vorgaben: {{given}}. Es gibt genau eine Lösung.",
+          "none": "Vorgaben: {{given}}. So gibt es keine Lösung mehr, auch wenn sich noch keine zwei Ziffern stören.",
+          "several": "Vorgaben: {{given}}. Es gibt mehr als eine Lösung.",
+          "several_few": "Vorgaben: {{given}}. Es gibt mehr als eine Lösung. Unter 17 Vorgaben ist sie nie eindeutig.",
+          "open": "Vorgaben: {{given}}. Wie viele Lösungen es gibt, hat die Seite in vernünftiger Zeit nicht herausgefunden."
+        }
+      },
+      "sweet": {
+        "answer": "So löst ein Computer ein Sudoku: Er setzt eine Ziffer, die nach den Regeln passt, und macht weiter, bis nichts mehr geht. Dann nimmt er die letzten Ziffern zurück, bis zu einer Zelle, in der noch eine andere möglich war, und versucht diese. Er lässt dabei nichts aus. Gibt es eine Lösung, so findet er sie irgendwann.",
+        "where": "Der Trick steckt in der Frage, wo er als Nächstes setzt. «Der Reihe nach» nimmt immer die erste leere Zelle. «Engste Zelle» nimmt die, in die am wenigsten Ziffern passen: Wer dort rät, liegt seltener falsch. «Mitdenken» sucht vor jedem Raten auch noch nach einer Ziffer, die in einer Zeile, einer Spalte oder einem Block nur noch einen Platz hat.",
+        "caption": "Gesetzte Ziffern bis zur Lösung. Von links bis zum Ende des längsten Balkens nimmt die Zahl fünfmal auf das Zehnfache zu. Grau: nach 100 000 Ziffern abgebrochen.",
+        "hard": "Beim Rätsel «17 Vorgaben» ist die Suche der Reihe nach auch nach 100 000 Ziffern nicht am Ziel. Mit der engsten Zelle sind es 481 Ziffern, mit Mitdenken 127, und nur 25 davon sind Versuche.",
+        "trap": "«Die Falle» ist gegen die Suche der Reihe nach gebaut. Die erste Zeile ist ganz leer, und ihre Lösung lautet 987654321. Wer mit den kleinen Ziffern beginnt, kommt dort zuletzt an: Nach 100 000 Ziffern steht in der ersten Zelle noch immer eine 2. Auch die engste Zelle hilft wenig, sie braucht 45 267 Ziffern. Wer mitdenkt, muss kein einziges Mal raten.",
+        "link_queens": "Dieselbe Art zu suchen, auf einem Schachbrett und als Baum gezeichnet:"
+      },
+      "model": {
+        "rule": "Zwei gleiche Ziffern dürfen nicht in derselben Zeile, Spalte oder im selben Block stehen. Für jede Zelle zählen also nur die Zellen, die sie «sieht».",
+        "peers": "Jede Zelle sieht 20 andere: 8 in ihrer Zeile, 8 in ihrer Spalte und 4 weitere in ihrem Block. Tippen Sie eine Zelle an, dann sind sie grau unterlegt.",
+        "open": "In eine Zelle passt, was keine dieser 20 schon enthält. Bleibt eine einzige Ziffer, so steht sie fest. Bleibt keine, so ist die Suche in einer Sackgasse.",
+        "fillings": "So viele Arten gibt es beim Rätsel «17 Vorgaben», jeder leeren Zelle eine der Ziffern zu geben, die dort noch passen, nachdem alles ausgefüllt ist, was ohne Raten folgt. Alle durchzugehen ist aussichtslos. Doch jede gesetzte Ziffer schliesst bei 20 Nachbarn etwas aus, und eine Sackgasse erledigt auf einen Schlag alle Arten, die so beginnen.",
+        "proper": "Ein richtiges Sudoku hat genau eine Lösung. Das lässt sich mit derselben Suche prüfen: Man lässt sie nach der ersten Lösung weiterlaufen und schaut, ob eine zweite kommt.",
+        "seventeen": "Dafür können 17 Vorgaben genügen, aber nicht irgendwelche 17. Nehmen Sie beim Rätsel «17 Vorgaben» eine beliebige weg, und es gibt sofort mehrere Lösungen.",
+        "proof": "Dass 16 nie genügen, haben Gary McGuire, Bastian Tugemann und Gilles Civario 2012 bekannt gegeben. Sie liessen Computer jedes fertig ausgefüllte Sudoku nach einem Rätsel mit 16 Vorgaben absuchen, wobei gleichwertige nur einmal drankamen, und fanden keines. Diese Seite rechnet das nicht nach."
+      },
+      "computed": {
+        "step": "Ein Schritt setzt eine Ziffer, nimmt eine zurück oder stellt eine Sackgasse fest. Zu jeder gesetzten Ziffer merkt sich die Suche, welche anderen in der Zelle noch möglich wären. Beim Rückzug nimmt sie Ziffer um Ziffer zurück, die letzte zuerst, bis so eine wartet. In der Informatik heisst das Backtracking.",
+        "balance": "Am Ende sind alle 81 Zellen voll. Die zweite Zeile gilt für das Rätsel «17 Vorgaben» mit Mitdenken.",
+        "count": "Die Regeln fürs Mitdenken stammen aus einem Programm von Peter Norvig. Er zählt beim selben Rätsel 25 Möglichkeiten in 9 Zellen, und so viele sind es auch hier. Ob ein eigenes Rätsel genau eine Lösung hat, prüft die Seite nach jeder Ziffer neu; nach 10 000 gesetzten Ziffern gibt sie auf.",
+        "left_out": "Weggelassen sind feinere Überlegungen, etwa mit zwei Zellen, in die nur dieselben beiden Ziffern passen, und schnellere Programme. Menschen lösen Sudokus meist mit solchen Überlegungen und raten ungern."
+      },
+      "symbols": {
+        "n": "Zahl der Zellen, die eine Zelle sieht",
+        "M": "Ziffern, die in die Zelle z passen",
+        "S": "Ziffern, die in den 20 gesehenen Zellen schon stehen",
+        "z": "eine leere Zelle",
+        "P": "Zahl der Arten, die leeren Zellen zu füllen",
+        "m": "Zahl der Ziffern, die in die Zelle z passen",
+        "v": "Zahl der Vorgaben",
+        "g": "gesetzte Ziffern",
+        "r": "zurückgenommene Ziffern"
+      }
+    },
+    "checks": {
+      "cases": {
+        "sudoku": {
+          "peers": {
+            "title": "Zwanzig Zellen im Blick",
+            "setting": "Rätsel «17 Vorgaben», die Zelle in der Mitte gewählt.",
+            "reads": "Gezählt sind die grau unterlegten Zellen, im Mittel über alle 81 Zellen: 20 (Norvig).",
+            "why": "Prüft Zeilen, Spalten und Blöcke, auf denen die ganze Suche beruht."
+          },
+          "fillings": {
+            "title": "Eine Zahl mit 39 Stellen",
+            "setting": "Rätsel «17 Vorgaben», noch ohne Suche.",
+            "reads": "Norvig multipliziert für jede Zelle die Zahl der möglichen Ziffern und erhält 4.628 · 10³⁸.",
+            "why": "Prüft, welche Ziffern in jede Zelle passen: Eine einzige zu viel oder zu wenig ergäbe eine andere Zahl."
+          },
+          "guesses": {
+            "title": "25 Versuche genügen",
+            "setting": "Rätsel «17 Vorgaben», Mitdenken, bis zur Lösung.",
+            "reads": "Norvigs Programm sieht sich bei diesem Rätsel 25 Möglichkeiten an.",
+            "why": "Prüft die ganze Suche: wo sie rät, in welcher Reihenfolge und wann sie umkehrt."
+          },
+          "easy": {
+            "title": "Ganz ohne Raten",
+            "setting": "Rätsel «Leicht», Mitdenken, bis zur Lösung.",
+            "reads": "Norvig löst dieses Rätsel allein mit den beiden Regeln, also mit 0 Versuchen.",
+            "why": "Prüft, dass die Suche nicht rät, wo etwas feststeht."
+          },
+          "trap": {
+            "title": "Neun, acht, sieben …",
+            "setting": "Rätsel «Die Falle», Mitdenken, bis zur Lösung.",
+            "reads": "Die erste Zeile der Lösung, als eine Zahl gelesen: 987 654 321 (Wikipedia).",
+            "why": "Prüft, dass am Ende die richtige Lösung dasteht."
+          },
+          "sixteen": {
+            "title": "Sechzehn genügen nie",
+            "setting": "Rätsel «17 Vorgaben», eine Vorgabe weggenommen.",
+            "reads": "Jede der 17 Vorgaben wird einmal weggelassen. Von den 17 Rätseln mit 16 Vorgaben hat keines genau eine Lösung (McGuire, Tugemann und Civario).",
+            "why": "Prüft das Zählen der Lösungen an einem bewiesenen Satz. Den Satz selbst beweist die Seite nicht."
+          }
+        }
+      },
+      "symbols": {
+        "sudoku_n": "Zahl der Zellen, die eine Zelle sieht",
+        "sudoku_p": "Zahl der Arten, die leeren Zellen zu füllen",
+        "sudoku_m": "Zahl der Ziffern, die in die Zelle z passen",
+        "sudoku_t": "Versuche: Ziffern in Zellen, in die mehrere passten",
+        "sudoku_z": "erste Zeile der Lösung als Zahl",
+        "sudoku_e": "Rätsel mit 16 Vorgaben und genau einer Lösung"
+      }
+    }
+  }
+}

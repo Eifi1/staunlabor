@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "delayedrover": {
+      "at": {
+        "rover": "Sie sitzen auf der Erde und fahren einen Rover auf dem Mars. Ihr Bildschirm zeigt, was seine Kamera sieht. Das Bild kommt per Funk, so schnell wie das Licht, und braucht trotzdem Minuten: am 26. Dezember 2026 fast acht. Ihr Stopp braucht für den Rückweg noch einmal so lange.",
+        "page": "Oben ist Ihr Bildschirm, unten, was im selben Moment auf dem Mars geschieht. Die Punkte links sind die Bilder auf dem Weg zu Ihnen, das Quadrat rechts ist Ihr Stopp. Drücken Sie Stopp, sobald Sie den Stein sehen, und achten Sie dabei auch auf das untere Bild."
+      },
+      "view_scene": "Oben der Bildschirm auf der Erde mit dem alten Bild des Rovers, unten der Rover, wie er jetzt vor dem Stein fährt, dazwischen die Signale",
+      "view_chart": "Diagramm: wie lange ein Signal vom Mars zur Erde braucht, von 2026 bis 2036",
+      "view_ways": "Diagramm: Durchschnittstempo von drei Fahrweisen, je nach Verspätung",
+      "scene": {
+        "screen": "Ihr Bildschirm auf der Erde",
+        "there_mars": "Auf dem Mars, im selben Moment",
+        "there_moon": "Auf dem Mond, im selben Moment",
+        "pictures": "Bilder",
+        "stop": "Stopp",
+        "way": "ein Weg: {{t}}",
+        "clock": "{{t}} seit dem Start"
+      },
+      "chart": {
+        "mars": "{{date}}: {{t}}",
+        "moon": "Mond: {{t}} an jedem Tag"
+      },
+      "ways": {
+        "creep": "auf Sicht, langsam genug",
+        "stopgo": "fahren, halten, schauen",
+        "auto": "der Rover schaut selbst",
+        "axis": "Verspätung für einen Weg in min"
+      },
+      "play": {
+        "title": "Fahren bis zum Stein",
+        "hint": "Starten Sie den Rover, schauen Sie auf den oberen Bildschirm, und senden Sie Stopp, sobald der Stein erscheint.",
+        "caption": "Der Weg ist massstäblich, Rover und Stein sind grösser gezeichnet. Der helle Keil ist, was die Kamera erkennt. Die Zeit läuft {{pace}}-mal so schnell.",
+        "chart_caption": "So lange braucht ein Signal vom Mars zur Erde. Der Punkt ist Ihr Tag.",
+        "stop": "Stopp senden",
+        "place": "Ort",
+        "place_mars": "Mars",
+        "place_moon": "Mond",
+        "day": "Tag, gezählt ab 1. Januar 2026",
+        "day_hint": "Das Datum steht im Diagramm.",
+        "speed_cm_s": "Tempo des Rovers",
+        "speed_cm_s_hint": "Der Rover Perseverance schafft höchstens 4.2 cm/s.",
+        "sight_m": "Stein erkennbar ab",
+        "sight_m_hint": "Angenommen. Das Team von Perseverance plant bis zu 30 m von Hand voraus.",
+        "slow": "Langsam genug für diese Verspätung",
+        "status": {
+          "ready": "Der Rover steht. Bis zum Stein sind es {{m}} m.",
+          "blind": "Nach {{t}}: noch kein Stein auf Ihrem Bildschirm.",
+          "seen": "Da ist der Stein, auf Ihrem Bildschirm. Senden Sie Stopp!",
+          "sent": "Ihr Stopp ist noch {{left}} unterwegs.",
+          "waiting": "Dort ist es entschieden. Das Bild davon kommt in {{left}}.",
+          "stopped": "Rechtzeitig: Der Rover steht {{m}} m vor dem Stein.",
+          "guess": "Der Rover steht {{m}} m vor dem Stein. Gedrückt haben Sie aber, bevor Sie ihn sehen konnten.",
+          "hit_unseen": "Aufgefahren, und zwar {{early}} bevor der Stein auf Ihrem Bildschirm erschien.",
+          "hit_late": "Aufgefahren. Ihr Stopp kam {{late}} zu spät.",
+          "hit_none": "Aufgefahren. Sie haben keinen Stopp gesendet."
+        },
+        "tiles": {
+          "distance": "Entfernung",
+          "mkm": "Mio. km",
+          "one_way": "Verspätung für einen Weg",
+          "behind": "Der Rover ist seinem Bild voraus um",
+          "blind": "Weg vom Bild bis zum Halt",
+          "limit": "Höchstens so schnell, damit es reicht",
+          "creep": "Im Schnitt auf Sicht, langsam genug",
+          "stopgo": "Im Schnitt mit Halten und Schauen",
+          "auto": "Im Schnitt, wenn der Rover selbst schaut"
+        }
+      },
+      "model": {
+        "intro": "Funksignale sind so schnell wie das Licht. Wie alt das Bild ist, hängt nur von der Entfernung ab:",
+        "delay": "Am 26. Dezember 2026 ist der Mars 143 Millionen km entfernt. Das macht 7 min 58 s für einen Weg. Von 2026 bis 2036 schwankt die Verspätung zwischen 3.2 und 22.2 Minuten, weil die Erde den Mars immer wieder überholt. Zum Mond sind es 1.3 s.",
+        "blind_intro": "Die Verspätung zählt doppelt. Das Bild ist schon alt, wenn es ankommt, und der Stopp muss den ganzen Weg zurück. So lange fährt der Rover weiter:",
+        "blind": "Mit 4.2 cm/s, dem Höchsttempo des Rovers Perseverance, sind das 40 m. Die Seite nimmt an, dass man den Stein ab 15 m erkennt. Dann fährt der Rover auf, 2 Minuten bevor der Stein überhaupt auf dem Bildschirm erscheint. Erkennt man ihn ab 30 m, fährt der Rover dann zwar noch, aber der Stopp kommt trotzdem zu spät.",
+        "limit_intro": "Von Hand lenken geht also nur, wenn der Rover sehr langsam fährt. Während beider Wege darf er nicht weiter kommen, als seine Kamera sieht:",
+        "limit": "Bei acht Minuten sind das höchstens 1.6 cm/s, und auch das nur für jemanden, der sofort reagiert und nie wegschaut. Ist der Mars am fernsten, sind es 0.6 cm/s. Auf dem Mond dürfte derselbe Rover sein volles Tempo fahren: Er kommt bis zum Halt nur 11 cm weiter.",
+        "link_shower": "Dieselbe Mühe mit warmem Wasser:",
+        "link_mars": "Warum der Mars einmal nah und einmal fern ist und wann man hinfliegt:"
+      },
+      "computed": {
+        "distance_intro": "Wo Erde und Mars an einem Tag stehen, folgt aus ihren Bahnen, zwei leicht ovalen Wegen um die Sonne:",
+        "distance": "Die Bahndaten veröffentlicht das Jet Propulsion Laboratory der NASA. Bei den grössten Annäherungen von 2027 und 2035 weicht die Seite um höchstens 0.01 % von veröffentlichten Tabellen ab.",
+        "stopgo_intro": "Von Hand geht es auch anders. In Versuchen von W. R. Ferrell kamen die Leute 1965 mit der Verspätung so zurecht: bewegen, anhalten, auf das Bild warten, weiter. Der Rover fährt dabei jedes Mal so weit, wie das letzte Bild zeigt:",
+        "stopgo": "Bei acht Minuten heisst das 6 Minuten fahren und 16 Minuten warten, im Schnitt 41 m/h. Dass die Zeit gleichmässig mit der Zahl der Pausen wächst, hat J. H. Black 1970 mit ferngesteuerten Greifarmen bestätigt.",
+        "auto": "Für den Rover, der selbst schaut, steht ein Messwert: Im März und April 2022 fuhr Perseverance 5063 m in 24 Fahrten, fast immer selbständig, mit durchschnittlich 79.7 m/h. Das sind 53 % seines Höchsttempos. Diesen Anteil nimmt die Seite für jedes Tempo.",
+        "left_out": "Nicht gerechnet: dass ein Mensch Zeit zum Schauen und Entscheiden braucht, dass die Verbindung zum Mars nicht immer steht und dass ein Rover zum Funken meist anhalten muss. All das macht das Lenken von Hand noch langsamer. Auch der Umweg über Satelliten fehlt."
+      },
+      "sweet": {
+        "trick": "Ein schnellerer Rover hilft nicht. Wer von der Erde aus lenkt, wartet für jedes Stück, das die Kamera zeigt, zweimal den Weg des Lichts ab. Bei acht Minuten und 15 m Sicht, wie hier angenommen, kommen so im Schnitt höchstens 56 m/h heraus, auch mit einem zehnmal so schnellen Motor. Mit 30 m Sicht wären es 113 m/h. Beides schafft nur, wer sofort reagiert und nie wegschaut. Erst wenn der Rover selbst nach Steinen schaut, zählt die Verspätung nicht mehr.",
+        "caption": "Durchschnittstempo in m/h, bei 4.2 cm/s und 15 m Sicht. Die Punkte stehen bei der Verspätung vom 26. Dezember 2026.",
+        "near": "Ist die Verspätung kurz, dreht es sich um: Unter etwa 5.6 Minuten ist in diesem Modell bei 15 m Sicht voraus, wer langsam auf Sicht fährt, bei 30 m Sicht schon unter etwa 11.3 Minuten, also auch bei acht. Denn auch der Rover braucht Zeit zum Schauen.",
+        "real": "In Wirklichkeit lenkt niemand mit dem Joystick, auch nicht langsam. Das Team der NASA studiert die Bilder, plant den Weg und sendet die Befehle; der Rover führt sie am nächsten Tag aus. Er bekommt Ziele statt Lenkbewegungen und weicht den Steinen selbst aus. So kam Perseverance im März und April 2022 auf 211 m pro Fahrt."
+      },
+      "symbols": {
+        "tau": "Verspätung für einen Weg",
+        "d": "Entfernung zwischen Erde und Rover",
+        "c": "Lichtgeschwindigkeit",
+        "s": "Weg vom Bild bis zum Halt",
+        "v": "Tempo des Rovers",
+        "vmax": "höchstes Tempo, bei dem der Stopp reicht",
+        "R": "so weit voraus erkennt die Kamera einen Stein",
+        "vbar": "Durchschnittstempo mit Halten und Schauen",
+        "rM": "Ort des Mars, von der Sonne aus",
+        "rE": "Ort der Erde, von der Sonne aus"
+      }
+    },
+    "checks": {
+      "cases": {
+        "delayedrover": {
+          "near2027": {
+            "title": "Mars am nächsten im Jahr 2027: 101.4 Mio. km",
+            "setting": "Mars, 20. Februar 2027 (Tag 415), 4.2 cm/s, Stein erkennbar ab 15 m.",
+            "reads": "Die Entfernung.",
+            "why": "Prüft den Abstand von Erde und Mars an der Angabe einer Beobachtervereinigung. Die Seite rechnet mit genäherten Bahnen und ganzen Tagen, darum sind 0.02 % erlaubt."
+          },
+          "near2035": {
+            "title": "Mars am nächsten im Jahr 2035: 0.380 au",
+            "setting": "Mars, 11. September 2035 (Tag 3540), 4.2 cm/s, Stein erkennbar ab 15 m.",
+            "reads": "Die Entfernung, geteilt durch 149.6 Mio. km.",
+            "why": "Prüft die kürzeste Entfernung der zehn Jahre an einer veröffentlichten Tabelle. Erlaubt sind wieder 0.02 %."
+          },
+          "moon": {
+            "title": "Zum Mond: 1.28 s",
+            "setting": "Mond, 4.2 cm/s, Stein erkennbar ab 15 m.",
+            "reads": "Die Verspätung für einen Weg.",
+            "why": "Prüft, wie aus einer Entfernung eine Verspätung wird. Die Quelle nennt drei Ziffern."
+          },
+          "blind": {
+            "title": "28.4 m blind bei 5.6 Minuten",
+            "setting": "Mars, 20. Februar 2027 (Tag 415), 4.2 cm/s, Stein erkennbar ab 15 m.",
+            "reads": "Der Weg vom Bild bis zum Halt.",
+            "why": "Prüft, dass die Verspätung doppelt zählt. Mit einem Weg allein käme die Hälfte heraus.",
+            "step": "101 415 244 km durch 299 792 km/s sind 338.3 s. Zweimal so lange mit 0.042 m/s ergibt 28.4 m."
+          },
+          "limit": {
+            "title": "Bei der kürzesten Verspätung: höchstens 3.95 cm/s",
+            "setting": "Mars, 11. September 2035 (Tag 3540), 4.2 cm/s, Stein erkennbar ab 15 m.",
+            "reads": "Das höchste Tempo, bei dem der Stopp reicht.",
+            "why": "Prüft die Grenze an dem Tag, an dem sie am höchsten liegt. Selbst dann ist Perseverance mit 4.2 cm/s etwas zu schnell.",
+            "step": "0.38041 au sind 56.9 Mio. km, also 189.8 s für einen Weg. 15 m in 379.7 s sind 3.95 cm/s."
+          },
+          "stopgo": {
+            "title": "Halten und schauen: 52.2 m/h",
+            "setting": "Mars, 20. Februar 2027 (Tag 415), 4.2 cm/s, Stein erkennbar ab 15 m.",
+            "reads": "Das Durchschnittstempo mit Halten und Schauen.",
+            "why": "Prüft, dass jede Etappe eine Fahrt und eine Pause kostet, hier an vier Etappen.",
+            "step": "Je 15 m dauern 357 s Fahrt und 677 s Warten. Das ergibt 52.2 m/h."
+          }
+        }
+      },
+      "symbols": {
+        "delayedrover_tau": "Verspätung für einen Weg",
+        "delayedrover_d": "Entfernung zwischen Erde und Rover",
+        "delayedrover_c": "Lichtgeschwindigkeit",
+        "delayedrover_s": "Weg vom Bild bis zum Halt",
+        "delayedrover_v": "Tempo des Rovers",
+        "delayedrover_vmax": "höchstes Tempo, bei dem der Stopp reicht",
+        "delayedrover_R": "so weit voraus erkennt die Kamera einen Stein",
+        "delayedrover_vbar": "Durchschnittstempo mit Halten und Schauen",
+        "delayedrover_rM": "Ort des Mars, von der Sonne aus",
+        "delayedrover_rE": "Ort der Erde, von der Sonne aus"
+      }
+    }
+  }
+}

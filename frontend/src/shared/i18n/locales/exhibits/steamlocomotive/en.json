@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "steamlocomotive": {
+      "at": {
+        "steam": "The cylinder of a steam locomotive, cut open. Fresh steam flows in on the left and pushes the piston to the right. In mid-stroke the valve shuts. The piston keeps going all the same: the trapped steam expands and still pushes, only ever more weakly. On the way back the steam pushes from the right.",
+        "diagram": "Below, a dot records how hard the steam on the left presses, over the piston’s way. The area it goes round is the work of one turn on this side. Set when the valve shuts, and compare the steam that a kilowatt-hour costs."
+      },
+      "play": {
+        "title": "Shut off the steam",
+        "hint": "Choose after which part of the stroke the inlet valve shuts.",
+        "cuts_label": "The valve shuts",
+        "cutoff": "Valve shut after",
+        "cutoff_hint": "In per cent of the piston’s way. Engineers call it the cut-off.",
+        "pressure": "Pressure of the fresh steam",
+        "pressure_hint": "Measured from naught; the air has about 1 bar. A gauge on the boiler shows 1 bar less.",
+        "clearance": "Clearance",
+        "clearance_hint": "The room left beside the piston and in the ports when the piston stands at the very end, in per cent of the stroke’s volume. It too must be filled with steam every time.",
+        "back": "Back pressure",
+        "back_hint": "How hard the used steam presses on the other side of the piston. Into the open air it is a little over 1 bar, into a condenser much less.",
+        "crank": "Crank",
+        "crank_hint": "Turn it by hand; the engine stops for it.",
+        "rate": "Steam per kilowatt-hour",
+        "stroke": "Steam per stroke",
+        "mean": "Mean net pressure on the piston",
+        "force": "Mean force on the piston",
+        "end": "Pressure at the end of the stroke",
+        "share": "Work after the shut-off",
+        "caption": "Cylinder and diagram are equally wide: the dot always stands below the left side of the piston. The stronger the colour, the higher the pressure. The wheel is drawn small and only beside it; the engine runs much slowed down here.",
+        "cuts": {
+          "whole": "Never",
+          "start": "After 85%",
+          "run": "After 30%",
+          "early": "After 10%"
+        },
+        "status": {
+          "whole": "The valve stays open for the whole stroke, and the steam leaves at {{end}} bar, as strong as it came in. A kilowatt-hour costs {{steam}} kg of steam.",
+          "early": "Shut after {{cutoff}}% of the stroke. After that the trapped steam still does {{share}}% of the work. A kilowatt-hour costs {{steam}} kg of steam instead of {{full}} kg with the valve open.",
+          "over": "Shut after {{cutoff}}% of the stroke. The steam expands too far: at the end it presses with {{end}} bar, less than the {{back}} bar on the other side, and brakes. A kilowatt-hour costs {{steam}} kg of steam instead of {{full}} kg with the valve open."
+        }
+      },
+      "scene": {
+        "in": "Left: inlet open",
+        "shut": "Left: shut off, the steam expands",
+        "out": "Left: outlet open",
+        "pressure": "Pressure left of the piston, bar",
+        "way": "The piston’s way, %",
+        "wheel": "Wheel"
+      },
+      "legend": {
+        "open": "work with the valve open",
+        "after": "work after the shut-off",
+        "loss": "brakes at the end"
+      },
+      "chart": {
+        "up": "kg of steam per kilowatt-hour",
+        "along": "Valve shut after, % of the stroke",
+        "measured": "measured in Illinois",
+        "model": "model"
+      },
+      "view_cylinder": "A steam cylinder with its piston, below it the pressure over the piston’s way",
+      "view_chart": "Steam per kilowatt-hour by when the valve shuts: the model and seven measurements",
+      "model": {
+        "intro": "While the valve is open, the steam presses with the full pressure of the boiler. After that a fixed amount is trapped, and its pressure falls the more room it gets: in twice the room to about half. On the other side of the piston the outlet stands open.",
+        "expands": "After the shut-off the pressure falls in the measure in which the room grows. The clearance at the cylinder’s end counts as room too.",
+        "mean": "The mean pressure over the whole stroke: full at first, then the part with the logarithm for the steam that expands, less the back pressure. It is the height of a rectangle as large as the area in the diagram.",
+        "rate": "The steam for a kilowatt-hour: what a stroke uses, divided by what it does. 36 bar times one cubic metre are exactly one kilowatt-hour.",
+        "valve": "Four flaps are drawn, two at each end. In many locomotives a single sliding valve does all of it, drawn to and fro by rods from the wheel. The driver shifts these rods: they set the direction of travel and the moment at which the steam is shut off.",
+        "history": "James Watt described the idea in a letter of 1769 and was granted a patent on it in 1782. The diagram goes back to his employee John Southern: in 1796 he had a pencil moved by the pressure and a board by the piston."
+      },
+      "computed": {
+        "intro": "Everything is in closed formulas, without time steps. The cylinder is as large as that of the locomotive measured in Illinois: 55.9 cm across, with a stroke of 76.2 cm. Its clearance was about 11%, the pressure in its boiler 14.8 bar.",
+        "steam": "The fresh steam for each cubic metre of the stroke’s volume: what is in the cylinder at the shut-off, less the rest that still stood in the clearance.",
+        "density": "The density of steam that has only just stopped being wet. We laid the formula through a steam table; over this page’s range it is off by about one per cent at most.",
+        "left_out": "Left out are: steam that turns to water on the cylinder’s walls, pressure lost in pipes and ports, valves that open and shut slowly, the squeezing of leftover steam on the way back, leaks and friction. Steam that does work also cools and loses a little more pressure than here. The connecting rod is taken to be so long that the piston moves alike on both ways."
+      },
+      "sweet": {
+        "answer": "It shuts the steam off early and lets it expand. If the valve stayed open for the whole stroke, the steam would go out of the chimney at full pressure. In this model a kilowatt-hour then costs 21.8 kg of steam; shut off after 30% of the stroke it is 11.6 kg, 47% less. And for less steam, less coal has to burn.",
+        "price": "The price is force. On average the piston pushes with 334 kN with the valve open, with 228 when shut off after 30%, and after 10% with only 134. That is why a locomotive starts with a late shut-off, typically after 85% of the stroke, and shuts off earlier once the train is rolling.",
+        "real": "In the model, at this steam pressure, every earlier shut-off pays, right down to 10%. In reality it does not. At the University of Illinois a goods locomotive ran on rollers; the report came out in 1915. At 32 km/h it needed least when the steam was shut off after 24 to 42% of the stroke: 16.5 to 16.6 kg per kilowatt-hour. After 17% it was 18.6 to 18.8 kg again.",
+        "caption": "Line and circle: the model at your setting above. Squares: seven tests of the locomotive in Illinois; they stay where they are whatever you set.",
+        "walls": "The locomotive needed 1.2 to 1.8 times as much steam as the model, and the model is furthest off for an early shut-off. One main reason: the steam flowing out cools the cylinder, and on the cooler walls part of the fresh steam turns to water at once. The less steam is let in, the more this counts. That is also why steam was made to work in two or three cylinders one after the other: the temperature in each then varies less.",
+        "coal": "The coal was weighed too. At 32 km/h the locomotive needed 27% less coal for the same work when the steam was shut off after 24 instead of 57% of the stroke. These are two single tests, and only a small part comes from the cylinder: that saved 7% of the steam. The rest came from the boiler, which with the calmer fire made more steam from each kilogram of coal.",
+        "links": "How a steam engine keeps its speed, and what other engines make of heat:"
+      },
+      "symbols": {
+        "p": "the pressure behind the piston",
+        "p1": "the pressure of the fresh steam",
+        "p0": "the back pressure on the other side of the piston",
+        "c": "the part of the stroke after which the valve shuts",
+        "x": "the part of the stroke the piston has gone, from 0 to 1",
+        "eps": "the clearance, as a part of the stroke’s volume",
+        "pm": "the mean net pressure on the piston",
+        "D": "the steam for a kilowatt-hour",
+        "m": "the fresh steam for one stroke, per cubic metre of the stroke’s volume",
+        "rho": "the density of the fresh steam"
+      }
+    },
+    "checks": {
+      "cases": {
+        "steamlocomotive": {
+          "quarter": {
+            "title": "Shut off after a quarter: 2.4 times the work",
+            "setting": "Shut-off after 25%, no clearance, no back pressure.",
+            "reads": "The work per kilogram of steam, compared with the valve open.",
+            "why": "Compares with Thurston’s book on the steam engine of 1878. He rounds, the page has 2.39."
+          },
+          "share": {
+            "title": "After the shut-off: 1.4 times the work before it",
+            "setting": "Shut-off after 25%, no clearance, no back pressure.",
+            "reads": "The work after the shut-off, divided by the work before it.",
+            "why": "Tests how the area is divided. Thurston writes “one and two-fifths”, the page has 1.39."
+          },
+          "simple": {
+            "title": "Exhaust into the open: 3.96 bar on average",
+            "setting": "7.24 bar, shut-off after a third, 3% of clearance, 1.17 bar of back pressure.",
+            "reads": "The mean net pressure on the piston.",
+            "why": "Compares with a worked example in a textbook of 1911. It takes a rounded factor from a table; the page has 3.98 bar."
+          },
+          "condensing": {
+            "title": "With a condenser: 5.14 bar on average",
+            "setting": "10.69 bar, shut-off after a sixth, 5% of clearance, 0.21 bar of back pressure.",
+            "reads": "The mean net pressure on the piston.",
+            "why": "The second example of the same book, with a large expansion. Its factor of 0.5 is rounded more coarsely; the page has 5.23 bar."
+          },
+          "density": {
+            "title": "A cubic metre of steam at 15.5 bar: 7.87 kg",
+            "setting": "Whole stroke at 15.54 bar, no clearance, no back pressure.",
+            "reads": "The steam of a stroke, divided by the stroke’s volume.",
+            "why": "Tests the density against a steam table. The page has 7.82 kg per cubic metre, 0.6% less."
+          },
+          "mean": {
+            "title": "Slice by slice: 9.28 bar on average",
+            "setting": "14.8 bar, shut-off after 30%, 11% of clearance, 1.2 bar of back pressure.",
+            "reads": "The mean net pressure on the piston.",
+            "why": "Tests the logarithm without using it.",
+            "step": "The stroke is cut into 20,000 equal slices. In each there are 14.8 bar or, after the shut-off, 14.8 bar times 0.41 divided by the way plus 0.11. Their mean, less 1.2 bar, is 9.28 bar."
+          }
+        }
+      },
+      "symbols": {
+        "steamlocomotive_c": "the part of the stroke after which the valve shuts",
+        "steamlocomotive_p1": "the pressure of the fresh steam",
+        "steamlocomotive_p0": "the back pressure on the other side of the piston",
+        "steamlocomotive_eps": "the clearance, as a part of the stroke’s volume",
+        "steamlocomotive_pm": "the mean net pressure on the piston",
+        "steamlocomotive_rho": "the density of the fresh steam",
+        "steamlocomotive_p": "the pressure behind the piston",
+        "steamlocomotive_x": "the part of the stroke the piston has gone, from 0 to 1",
+        "steamlocomotive_g": "how many times as much work each kilogram of steam does",
+        "steamlocomotive_Wa": "the work after the shut-off",
+        "steamlocomotive_Wo": "the work with the valve open"
+      }
+    }
+  }
+}

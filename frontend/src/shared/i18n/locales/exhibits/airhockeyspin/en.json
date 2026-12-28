@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "airhockeyspin": {
+      "at": {
+        "table": "Two equal discs lie on a table with air streaming out of it. They float on it and glide almost without friction. Each weighs 50 g, is 90 mm wide and carries a straight ledge across its middle. A hammer strikes this ledge: on one disc exactly in the middle, on the other beside it.",
+        "guess": "The second disc flies and spins at once. Is it slower for that? Make your guess before you let the hammers go."
+      },
+      "view_scene": "Two equal bodies from above on two lanes; the upper one is struck in the middle, the lower one beside it",
+      "view_energy": "The energy of the two hammers as bars, divided into flight, spin, what the hammer keeps, and heat",
+      "view_chart": "Speed of flight by the place of the blow, for the same push and for the same swing with three hammers",
+      "scene": {
+        "middle": "struck in the middle",
+        "beside": "{{offset}} beside the middle"
+      },
+      "play": {
+        "title": "Once in the middle, once beside it",
+        "hint": "Start the hammers. Then switch from “same push” to “same swing”: now the lower body falls behind.",
+        "caption": "Slow motion: in the picture the upper body always takes {{seconds}} seconds; the true time stands at the lower left. The hammers’ speed before the blow is only hinted at. The large dot is the place that was struck, the small one the middle.",
+        "way": "The same for both",
+        "ways": {
+          "push": "same push",
+          "swing": "same swing"
+        },
+        "shape": "Body",
+        "shapes": {
+          "disc": "disc",
+          "bar": "bar"
+        },
+        "offset_mm": "Distance from the middle",
+        "offset_mm_hint": "How far beside its middle the hammer strikes the lower body. At the very edge it is 45 mm.",
+        "hammer_g": "Mass of the hammer",
+        "hammer_g_hint": "The bodies weigh 50 g. A very light hammer gives almost the same push everywhere.",
+        "speed_cm_s": "Speed of the hammer",
+        "speed_cm_s_hint": "How fast the upper hammer comes. With “same push” the lower one comes faster, with “same swing” equally fast.",
+        "bounce": "Restitution",
+        "bounce_hint": "How well the hammer springs back: 1 means without loss, 0 means it does not spring back at all.",
+        "tiles": {
+          "push_middle": "Impulse in the middle",
+          "push_beside": "Impulse beside it",
+          "hammer": "Lower hammer",
+          "spot": "Struck place, lower body",
+          "turns": "Turns within 60 cm",
+          "answers": "Lower body feels like"
+        },
+        "status": {
+          "ready_push": "Both bodies get the same push, the lower one {{offset}} beside its middle. Which is the first to get {{way}} far?",
+          "ready_swing": "Both hammers are equally fast, the lower one strikes {{offset}} beside the middle. Which body is the first to get {{way}} far?",
+          "centre": "The lower body was struck in the middle, too. Both fly at {{speed}}, and neither spins.",
+          "push": "Both fly equally fast, at {{speed}}. The lower one also turns {{turns}} times within {{way}}. For that its hammer had to come at {{faster}} instead of {{swing}}.",
+          "push_alike": "Both fly equally fast, at {{speed}}. The lower one also turns {{turns}} times within {{way}}. For that its hammer hardly had to be faster.",
+          "swing": "The same swing, but less push: the lower body flies at {{slower}}, the upper one at {{speed}}. In return the lower one turns {{turns}} times within {{way}}.",
+          "swing_alike": "The lower body flies almost exactly as fast as the upper one, at {{slower}}, and turns {{turns}} times within {{way}}."
+        }
+      },
+      "energy": {
+        "middle": "Upper hammer: {{energy}}",
+        "beside": "Lower hammer: {{energy}}",
+        "flight": "flight of the body",
+        "spin": "spin of the body",
+        "kept": "stays in the hammer",
+        "heat": "heat and sound",
+        "caption": "Where each hammer’s energy goes. A longer bar means that the hammer brought more."
+      },
+      "chart": {
+        "push": "same push",
+        "swing": "hammer of {{mass}}",
+        "axis": "distance from the middle, mm",
+        "caption": "Speed of flight, compared with a hit in the middle, for the disc. For the same push the place does not matter. The three other lines are the same swing. For the same swing a heavy hammer loses most at the edge."
+      },
+      "sweet": {
+        "answer": "No, not for the same push. How fast a body’s middle flies off depends only on how much impulse it gets, not on where. If the push lands beside the middle, the spin simply comes on top.",
+        "source": "It is not free. At the start the spin holds 14.2 mJ of energy, on top of the 16 mJ of the flight. It comes from the hammer. Beside the middle the struck place gives way faster, at 151 instead of 80 cm/s. To hand over the same push all the same, the hammer has to come faster: at 119 instead of 75 cm/s.",
+        "swing": "But if you strike equally hard both times, you do see the second disc fall behind. Because it gives way to the hammer more easily out there, it takes less impulse from it. With the hammer of 100 g and 30 mm beside the middle it still reaches 63% of the speed, with 500 g still 55%.",
+        "bullet": "This is behind a well-known puzzle: a rifle bullet lodges in a wooden block that it hits from below. In the experiment the block rises equally high whether it is hit in the middle or beside it, although in the second case it spins. In this model the bullet is a very light hammer that does not spring back. With 2 g it hands over almost its whole impulse even 30 mm beside the middle: the disc reaches 97% of the speed, and the common centre of mass of disc and bullet flies exactly as fast. The energy of the spin is missing from the heat: 93 instead of 96% of the bullet’s energy.",
+        "to_sweetspot": "Where to hit with a racket so that the handle stays quiet:",
+        "to_baton": "A stick that spins while its middle calmly follows its path:",
+        "to_deadball": "Why a ball that bounces back pushes harder:"
+      },
+      "model": {
+        "push_intro": "A push is measured by its impulse: force times duration. It does two things that do not disturb each other.",
+        "push": "On the left the flight of the middle: the distance b does not occur in it. On the right the spin: it grows with the distance and is zero for a hit in the middle.",
+        "energy_intro": "The impulse is the same in both cases, the energy is not. The hammer pushes the struck place along in front of it, and beside the middle that place is faster.",
+        "energy": "The body’s energy is half the impulse times the speed of the struck place. It is shared between flight and spin. Struck at the disc’s edge, the spin holds 2 times as much as the flight; at the end of the bar, 3 times as much.",
+        "hammer_intro": "How much push does a hammer hand over? At the struck place it does not feel the whole body but a smaller mass.",
+        "hammer": "Above, this smaller mass: 26.5 instead of 50 g at the start. Below it, the impulse. The farther out, the smaller it is for the same speed of the hammer.",
+        "light": "If the hammer is much lighter than the body, almost only 1/M counts, and the place of the hit hardly matters.",
+        "left_out": "The model leaves out friction and air drag, the blow takes no time, and nothing bends. After the first blow the hammer is taken away; a heavy one would otherwise run after the body. The ledge is reckoned as weightless. It is needed because a smooth push on the rim of a round disc always points to its middle: without the ledge only friction could turn it."
+      },
+      "computed": {
+        "closed": "No small time steps are needed here: after the blow, speed and spin stay the same, and everything follows from formulas.",
+        "inertia": "How hard a body is to turn: (a) the disc, (b) the bar. In the bar the mass lies closer to the middle on average.",
+        "heat": "What is lost as heat and sound. With a restitution of 1 it is zero.",
+        "turns": "How often the body turns within 60 cm depends only on its shape and on the struck place. A harder blow makes flight and spin faster in the same measure."
+      },
+      "symbols": {
+        "v": "speed of the middle after the push",
+        "J": "impulse the body gets",
+        "m": "mass of the body",
+        "omega": "rate of turning after the push",
+        "b": "distance of the struck place from the middle",
+        "I": "moment of inertia of the body about its middle",
+        "E": "energy of the body after the push",
+        "mb": "mass the hammer feels at this place",
+        "e": "restitution: speed of parting divided by the hammer’s speed before",
+        "u": "speed of the hammer before the blow",
+        "M": "mass of the hammer",
+        "B": "width of the disc or length of the bar",
+        "W": "energy lost as heat and sound"
+      }
+    },
+    "checks": {
+      "cases": {
+        "airhockeyspin": {
+          "same": {
+            "title": "Struck at its end, equally fast",
+            "setting": "Bar, same push, 45 mm beside the middle.",
+            "reads": "The hammer in the middle hands over 40 mN·s. Divided by 50 g that is 80 cm/s, and the distance b does not occur.",
+            "why": "Checks the heart of the page: the middle flies equally fast even if the push lands at the very end."
+          },
+          "three": {
+            "title": "Three times as much energy in the spin",
+            "setting": "Bar, same push, 45 mm beside the middle.",
+            "reads": "The energy of the spin divided by the energy of the flight, for a push at the end of a bar.",
+            "why": "Checks that the energy of the spin comes on top and is not taken from the flight."
+          },
+          "disc": {
+            "title": "How far the disc turns",
+            "setting": "Disc, same push, 45 mm beside the middle; way 60 cm.",
+            "reads": "The angle in radians is 2 times the way divided by the radius of 45 mm, here converted to degrees.",
+            "why": "Checks the turning along the way against an experiment on an air table. There a string pulls at the rim instead of a hammer striking; the ratio is the same."
+          },
+          "lump": {
+            "title": "At its end the bar feels four times lighter",
+            "setting": "Bar, 45 mm beside the middle.",
+            "reads": "For the bar, m·b² at the end is 3 times as large as I. Of 50 g, 12.5 g remain.",
+            "why": "Checks the mass the hammer feels against a page about swords."
+          },
+          "still": {
+            "title": "The other end stays where it is",
+            "setting": "Bar, same push, 15 mm beside the middle, a sixth of its length.",
+            "reads": "At the far end flight and spin just cancel in the first instant.",
+            "why": "Checks flight and spin together at the bar’s centre of percussion."
+          },
+          "ball": {
+            "title": "A ball hits a bar",
+            "setting": "Bar, same swing, 15 mm beside the middle; hammer 10 g, 120 cm/s, restitution 0.6.",
+            "reads": "The bar’s speed from momentum, angular momentum and restitution.",
+            "why": "Checks the same swing against an exercise. There bar and ball are a hundred times heavier and the ball ten times faster; the ratios are the same.",
+            "step": "The source’s three equations are solved for the bar’s speed: 3.03 m/s in the exercise, a tenth of it here. The source’s solution sheet gives 3.09 m/s; it slips three times (0.6 instead of 6, a wrong sign, a fraction upside down), so the result of the equations is used here."
+          }
+        }
+      },
+      "symbols": {
+        "airhockeyspin_v": "speed of the middle after the push",
+        "airhockeyspin_m": "mass of the body",
+        "airhockeyspin_B": "length of the bar",
+        "airhockeyspin_b": "distance of the struck place from the middle",
+        "airhockeyspin_M": "mass of the hammer",
+        "airhockeyspin_u": "speed of the hammer before the blow in the middle",
+        "airhockeyspin_e": "restitution",
+        "airhockeyspin_J": "impulse the body gets",
+        "airhockeyspin_Er": "energy of the spin",
+        "airhockeyspin_Ev": "energy of the flight",
+        "airhockeyspin_phi": "angle the disc turns by",
+        "airhockeyspin_s": "way of the middle",
+        "airhockeyspin_R": "radius of the disc",
+        "airhockeyspin_mb": "mass the hammer feels at this place",
+        "airhockeyspin_I": "moment of inertia of the body about its middle",
+        "airhockeyspin_omega": "rate of turning after the push"
+      }
+    }
+  }
+}

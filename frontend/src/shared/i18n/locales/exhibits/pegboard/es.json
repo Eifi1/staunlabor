@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "pegboard": {
+      "at": {
+        "board": "En un tablero hay 9 por 9 clavos en una cuadrícula. Una goma elástica rodea algunos de ellos. ¿Qué área encierra? La medida es el cuadrado entre cuatro clavos vecinos.",
+        "you": "Aquí usted lleva la goma de clavo en clavo y cuenta: ¿cuántos clavos hay dentro, cuántos en la goma? Después puede cortar el área en triángulos pequeños o dar a cada clavo su trozo de disco. Las dos imágenes muestran por qué basta con contar."
+      },
+      "views": {
+        "nails": "Tablero de clavos: una goma alrededor de algunos clavos, los de dentro rellenos, los de la goma como anillos",
+        "halves": "Tablero de clavos: el área dentro de la goma, cortada en triángulos con clavos solo en los vértices",
+        "turns": "Tablero de clavos: alrededor de cada clavo de dentro un disco entero, en cada clavo de la goma solo el trozo que está dentro del área"
+      },
+      "play": {
+        "title": "Tensar la goma",
+        "hint": "Arrastre un vértice numerado a otro clavo, o saque un vértice nuevo del medio de la goma; una goma no admite más de 20. Un vértice que usted deja en línea recta desaparece al soltarlo.",
+        "shapes": "Empezar con esta forma",
+        "shape": {
+          "fish": "Pez",
+          "star": "Estrella",
+          "splinter": "Astilla",
+          "frame": "Marco",
+          "round": "Forma redonda"
+        },
+        "look": "Dibujado en el área",
+        "looks": {
+          "nails": "Clavos",
+          "halves": "Triángulos",
+          "turns": "Trozos de disco"
+        },
+        "corner": "Vértice número",
+        "corner_hint": "Este vértice se mueve con los dos controles de abajo. La goma no debe tocarse a sí misma, y un agujero debe quedar dentro de la goma exterior: donde no fuera así, el vértice no se mueve.",
+        "column": "Su columna, desde la izquierda",
+        "row": "Su fila, desde abajo",
+        "again": "Sortear una forma",
+        "caption": {
+          "nails": "Rellenos: los clavos de dentro. Anillos: los clavos de la goma, también aquellos por los que solo pasa. Círculos con número: sus vértices, que cuentan igualmente como clavos de la goma.",
+          "halves": "Cada triángulo tiene clavos solo en los vértices, ninguno dentro y ninguno en los lados. Por distintos que parezcan, cada uno mide medio cuadrado.",
+          "turns": "Un disco entero vale un cuadrado entero, medio disco, medio cuadrado. Todos los trozos juntos dan el área."
+        },
+        "circle": "A trazos: el círculo de radio 4. Encierra 50,3 cuadrados; la goma alrededor de todos los clavos que contiene, solo 42.",
+        "status": {
+          "nails": "Dentro {{inside}}, en la goma {{band}}: {{inside}} + {{half}} − 1 = {{area}} cuadrados.",
+          "hole": "Dentro {{inside}}, en las dos gomas {{band}}: {{inside}} + {{half}} − 1 + 1 = {{area}} cuadrados. El agujero devuelve el uno.",
+          "halves": "Número de triángulos pequeños: {{triangles}}. Cada uno mide medio cuadrado, en total {{area}}.",
+          "turns": "Discos enteros: {{inside}}. Con los trozos en los {{band}} clavos de la goma son {{area}} discos, tantos como cuadrados."
+        },
+        "tiles": {
+          "inside": "Clavos dentro",
+          "on_band": "Clavos en la goma",
+          "counted": "Área, contada",
+          "measured": "Área, calculada con los vértices"
+        }
+      },
+      "model": {
+        "intro": "La goma es aquí un polígono cuyos vértices están en clavos y que no se toca a sí mismo en ningún punto. No hace falta más, su forma es libre. Se mide en cuadrados entre cuatro clavos.",
+        "rule": "La regla: cuente los clavos de dentro, sume la mitad de los clavos de la goma y reste 1.",
+        "fish": "En el pez del comienzo hay 23 clavos dentro y 14 en la goma. Eso da 23 + 7 − 1 = 29 cuadrados.",
+        "cut": "Por qué es así lo muestra el corte. Se unen clavos con líneas rectas que no se cruzan, hasta que no cabe ninguna más. Quedan triángulos con clavos solo en los vértices.",
+        "half": "Cada uno de estos triángulos mide exactamente medio cuadrado. El área es, pues, la mitad del número de triángulos.",
+        "why": "Eso vale también para la astilla, que mide 10,6 distancias entre clavos. Si se junta un triángulo así con una copia girada 180°, sale un paralelogramo. Con él se puede cubrir toda la cuadrícula sin huecos, y toca uno por clavo. Pero también toca un cuadrado por clavo: el paralelogramo y el cuadrado miden lo mismo, y el triángulo es la mitad.",
+        "link_voronoi": "Otra manera de dar a cada punto su trozo de terreno se muestra en",
+        "hole": "Con un agujero cambia la regla. El agujero es una segunda goma dentro de la primera, y los clavos de las dos gomas cuentan como borde.",
+        "holes": "Cada agujero suma uno. Con un agujero, pues, los dos unos se anulan.",
+        "frame": "El marco tiene 12 clavos en el área y 32 en las dos gomas: 12 + 16 − 1 + 1 = 28. Para comprobarlo: el cuadrado grande mide 36, el agujero 8.",
+        "pick": "Georg Pick describió la regla en 1899. Los tableros con clavos y gomas, llamados geoplanos, los llevó a la enseñanza Caleb Gattegno en los años 1950."
+      },
+      "computed": {
+        "count": "La página recorre los 81 clavos: ¿está en la goma? Si no, ¿está dentro? Para saberlo cuenta cuántas veces cruza la goma una línea que va del clavo hacia la derecha. Si el número es impar, el clavo está dentro.",
+        "shoelace": "Como control calcula el área por segunda vez sin contar ningún clavo, solo con la columna y la fila de los vértices. Esta fórmula vale también para vértices que no están en clavos. Si hay un agujero, se resta su área.",
+        "both": "Los dos caminos llevan siempre al mismo número. Lo muestran los dos últimos valores junto al tablero, haga usted lo que haga con la goma.",
+        "lines": "Para los triángulos la página toma primero las líneas más cortas. En otro orden el corte tendría otro aspecto, pero habría el mismo número de triángulos.",
+        "band": "La goma es aquí una línea por el centro de los clavos. Una de verdad es gruesa y pasa por fuera de clavos gruesos, así que encierra algo más. Y la regla necesita vértices en clavos: en un círculo, contar da solo una estimación. En el círculo de radio 4 alrededor de un clavo hay 49 clavos, incluidos los de su borde; su área es 50,3.",
+        "solid": "Para los cuerpos en el espacio no hay una regla así. John Reeve lo mostró en 1957 con cuerpos de cuatro caras que solo tienen puntos de la cuadrícula en sus cuatro vértices y aun así llegan a ser tan grandes como se quiera.",
+        "link_needle": "Cómo contar acerca incluso al número π se muestra en"
+      },
+      "sweet": {
+        "turn": "¿Cuánto vale un clavo? Imagine que está de pie sobre él y da una vuelta. Dentro ve área por todos lados: es una vuelta entera. En un lado recto de la goma es media vuelta; en un vértice, el ángulo de ese vértice.",
+        "sum": "Si se suman todos los ángulos y se divide por 360°, sale el área.",
+        "triangle": "La razón son los triángulos pequeños: los tres ángulos de un triángulo suman 180°, media vuelta, y el triángulo mide medio cuadrado. Media vuelta y medio cuadrado van juntos en cada triángulo, y por tanto en toda el área.",
+        "band": "Ahora también está claro de dónde sale el 1. Si cada clavo de la goma valiera media vuelta, saldría la mitad de su número. Pero la goma tiene que dar una vuelta completa, y para eso a sus vértices les falta en total exactamente una vuelta entera.",
+        "hole": "Alrededor de un agujero es al revés: sus vértices ven más área que media vuelta, en total exactamente una vuelta entera de más. Por eso cada agujero suma uno.",
+        "caption": "El pez con los trozos de disco: 23 discos enteros, y en los 14 clavos de la goma seis en total."
+      },
+      "symbols": {
+        "A": "área, en cuadrados entre cuatro clavos",
+        "i": "número de clavos dentro",
+        "b": "número de clavos en la goma; con un agujero, en las dos gomas",
+        "T": "número de triángulos pequeños",
+        "h": "número de agujeros",
+        "xk": "columna y fila del vértice número k; tras el último viene otra vez el primero",
+        "p": "un clavo dentro o en la goma",
+        "alpha": "ángulo con el que el clavo p ve el área"
+      }
+    },
+    "checks": {
+      "cases": {
+        "pegboard": {
+          "fish": {
+            "title": "El pez: 29 cuadrados",
+            "setting": "Pez, con los clavos dibujados.",
+            "reads": "El área: 23 clavos dentro, 14 en la goma.",
+            "why": "Comprueba la regla con el área calculada a partir de los vértices, que no cuenta clavos."
+          },
+          "splinter": {
+            "title": "La astilla: medio cuadrado",
+            "setting": "Astilla, con los triángulos dibujados.",
+            "reads": "El área de un triángulo con clavos solo en los vértices.",
+            "why": "Comprueba que un triángulo así mide medio cuadrado también cuando es largo y fino."
+          },
+          "star": {
+            "title": "La estrella: 32 triángulos",
+            "setting": "Estrella, con los triángulos dibujados.",
+            "reads": "El número de triángulos pequeños para un área de 16 cuadrados: el cuadrado del centro tiene 4, cada una de las cuatro puntas 3.",
+            "why": "Comprueba el corte: no falta ningún triángulo y ninguno está dos veces."
+          },
+          "frame": {
+            "title": "El marco: 28 cuadrados a pesar del agujero",
+            "setting": "Marco, con los clavos dibujados.",
+            "reads": "El área entre las dos gomas: 12 clavos dentro, 32 en las gomas, un agujero.",
+            "why": "Comprueba la regla con agujero con el área calculada a partir de los vértices de las dos gomas."
+          },
+          "round": {
+            "title": "La forma redonda: 42 discos",
+            "setting": "Forma redonda, con los trozos de disco dibujados.",
+            "reads": "Todos los trozos juntos: 37 discos enteros y los ángulos en doce vértices.",
+            "why": "Comprueba los ángulos dibujados: juntos tienen que dar el área.",
+            "step": "Los ángulos de un polígono con n vértices suman (n − 2) · 180°. Son (n − 2)/2 vueltas, cinco con doce vértices. 37 + 5 = 42."
+          },
+          "hole": {
+            "title": "El marco en trozos de disco: 28 discos",
+            "setting": "Marco, con los trozos de disco dibujados.",
+            "reads": "Todos los trozos juntos: 12 discos enteros, 24 clavos en la goma exterior y 8 en el agujero.",
+            "why": "Comprueba que el agujero añade justo lo que falta en la goma exterior.",
+            "step": "En la goma exterior los ángulos suman 24/2 − 1 = 11 vueltas. En el agujero cuenta el otro lado de la goma: en lugar de 8/2 − 1 son 8 − (8/2 − 1) = 8/2 + 1 = 5. En total 12 + 11 + 5 = 28."
+          }
+        }
+      },
+      "symbols": {
+        "pegboard_A": "área, en cuadrados entre cuatro clavos",
+        "pegboard_i": "número de clavos dentro",
+        "pegboard_b": "número de clavos en la goma; con un agujero, en las dos gomas",
+        "pegboard_h": "número de agujeros",
+        "pegboard_T": "número de triángulos pequeños",
+        "pegboard_n": "número de vértices; hay uno en cada clavo de la goma",
+        "pegboard_b1": "número de clavos en la goma exterior",
+        "pegboard_b2": "número de clavos en el borde del agujero"
+      }
+    }
+  }
+}

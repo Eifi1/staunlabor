@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "riverwave": {
+      "at": {
+        "river": "Un fiume si lancia oltre una soglia e giù per una rampa. In fondo l’acqua sottile e veloce incontra acqua profonda e lenta, e al confine sta un’onda. Una surfista la cavalca e non avanza.",
+        "page": "Qui vede il fiume di lato, a metà della sua velocità reale. I fiocchi chiari vanno con l’acqua, da sinistra a destra. L’onda corre loro incontro finché ha trovato il suo posto sulla rampa."
+      },
+      "view_scene": "Un fiume in sezione longitudinale: acqua sottile scende veloce per una rampa e incontra acqua profonda; sull’onda in mezzo sta una surfista",
+      "view_chart": "Grafico: la velocità dell’acqua e quella dell’onda in ogni punto della rampa; dove le linee si incrociano, l’onda è ferma",
+      "view_heights": "Grafico: più il fiume è profondo ai piedi della rampa, più bassa è l’onda ferma",
+      "scene": {
+        "water": "Acqua, a valle: {{speed}} m/s",
+        "wave": "Onda, a monte: {{speed}} m/s",
+        "depths": "Fondo davanti {{thin}} m, dietro {{deep}} m",
+        "gone": "Nessuna onda, ormai"
+      },
+      "chart": {
+        "axis": "Distanza dall’estremità alta della rampa, m",
+        "water": "Velocità dell’acqua verso valle, m/s",
+        "wave": "Velocità dell’onda controcorrente, m/s"
+      },
+      "heights": {
+        "axis": "Profondità del fiume ai piedi della rampa, m",
+        "height": "Altezza dell’onda ferma, m",
+        "caption": "Il fiume dell’inizio. Tra le linee tratteggiate l’onda resta ferma. A sinistra l’acqua la porta via, a destra scappa oltre la soglia."
+      },
+      "play": {
+        "title": "Tenga l’onda al suo posto",
+        "hint": "Aspetti che l’onda sia ferma. Cambi poi la profondità ai piedi della rampa e guardi dove va l’onda.",
+        "caption": "Il letto e le profondità dell’acqua sono in scala. La curva dell’onda, la schiuma e la surfista sono disegnate liberamente. Più l’acqua e l’onda sono veloci, più lunghe sono le loro frecce: se sono lunghe uguali, l’onda è ferma.",
+        "chart_caption": "Dove le linee si incrociano, l’onda è ferma. A sinistra l’acqua è più veloce e la porta giù; a destra è più veloce l’onda, e risale. I punti sono l’onda adesso, la riga grigia è la fine della rampa. L’immagine finisce a 8 m/s.",
+        "level": "Profondità ai piedi della rampa",
+        "level_hint": "Quanto è profondo il fiume oltre la rampa. In un fiume vero dipende dal letto più a valle.",
+        "flow": "Portata per metro di larghezza",
+        "flow_hint": "2 m²/s significa che per ogni metro di larghezza passano 2 m³ al secondo. Qui la profondità in basso resta come la imposta Lei; in un fiume vero salirebbe anch’essa.",
+        "ramp": "Altezza della rampa",
+        "ramp_hint": "Di quanto il letto è più basso all’estremità inferiore. La rampa è lunga 4 m.",
+        "bring_back": "Riportare l’onda",
+        "tiles": {
+          "lowest": "L’onda sta ferma da una profondità di",
+          "highest": "e fino a una profondità di",
+          "step": "Altezza dell’onda ferma",
+          "froude": "Numero di Froude davanti a essa",
+          "power": "Potenza che inghiotte"
+        },
+        "status": {
+          "drowned": "Il fiume è troppo profondo in basso: l’onda ha risalito la rampa e superato la soglia. Può stare ferma fino a {{highest}} m.",
+          "swept": "Il fiume è troppo poco profondo in basso: l’acqua ha portato via l’onda. Può stare ferma da {{lowest}} m.",
+          "stands": "L’onda è ferma. L’acqua le si lancia contro a {{water}} m/s, e altrettanto veloce essa corre controcorrente.",
+          "creeps": "A {{water}} m/s l’onda e l’acqua sono veloci quasi uguali. L’onda ormai striscia soltanto.",
+          "climbs": "L’onda corre a {{wave}} m/s contro l’acqua, che va solo a {{water}} m/s. Così guadagna terreno verso monte.",
+          "falls": "L’acqua arriva a {{water}} m/s, l’onda le corre contro solo a {{wave}} m/s. Viene portata a valle."
+        }
+      },
+      "model": {
+        "intro": "Qui l’onda è un gradino nell’acqua: sottile e veloce a sinistra, profonda e lenta a destra. Un gradino così non resta semplicemente dov’è. L’acqua profonda spinge più di quella sottile, e così il gradino corre verso monte. Quanto veloce segue dal fatto che acqua e quantità di moto si conservano:",
+        "wave": "È la velocità dell’onda rispetto all’acqua che le viene incontro. Più alto è il gradino, più veloce corre. Se fosse minuscolo, andrebbe a √(g·h₁), come ogni onda lunga in acqua bassa.",
+        "stands": "Intanto l’acqua la porta a valle. Se è più veloce dell’acqua, avanza. Se è più lenta, va alla deriva. Se sono veloci uguali è ferma, vista dalla riva. Nel fiume dell’inizio questo accade 3,0 m sotto la soglia: lì l’acqua arriva a 5,1 m/s ed è profonda 39 cm, e dietro l’onda è profonda 1,25 m.",
+        "place": "Che poi resti lì è merito della rampa. Se l’onda scivola più in basso, l’acqua dietro di essa è più profonda. Diventa più veloce, ai piedi corre a 6,1 m/s contro 5,5 m/s, e risale. Se arriva troppo in alto, l’acqua dietro di essa è meno profonda. Allora è più lenta del fiume e viene portata giù.",
+        "level": "Oltre la rampa il letto è piano, e niente tiene l’onda in un punto. Perciò in questo modello sta ferma solo se il fiume in basso è profondo tra 1,33 e 1,85 m. Se lo è meno, viene portata via. Se lo è di più, scappa oltre la soglia.",
+        "froude": "Il numero di Froude confronta la velocità dell’acqua con quella di un’onda minuscola sopra di essa. Sopra 1 nessuna onda minuscola riesce più a risalire, solo un gradino. Nel fiume dell’inizio vale 2,6. L’ingegnere idraulico Peter Rutschmann, dell’Università tecnica di Monaco, disse nel 2014 nella rivista TEC21 che l’onda migliore per il surf si ha probabilmente tra 1,7 e 4,5. Oltre, disse, comincia il rullo di schiuma.",
+        "surfer": "E la surfista? L’onda è inclinata, e lei vi scivola di continuo verso il basso, cioè verso monte. L’acqua che sfreccia sotto la tavola la trascina a valle. Quando le due cose si compensano, resta sul posto. Il modello calcola solo l’acqua, non lei.",
+        "link_jump": "Lo stesso gradino, come anello nel lavello:"
+      },
+      "computed": {
+        "sill": "Alla fine della soglia l’acqua è veloce proprio quanto un’onda minuscola sopra di essa: il numero di Froude è 1. A 2 m²/s lì è profonda 74 cm. Sulla rampa diventa più veloce e più sottile:",
+        "ramp": "A sinistra sta l’altezza a cui la sua energia potrebbe sollevare l’acqua. A destra la stessa altezza alla soglia, più la discesa. L’equazione ha una seconda soluzione, profonda. Calcolata dal fiume in basso risalendo la rampa, dà la profondità dietro l’onda.",
+        "belanger": "Quando l’onda è ferma, la prima formula diventa l’equazione di Bélanger. Dice quanto più profonda è l’acqua dietro il gradino. Nel fiume dell’inizio lo è 3,2 volte tanto.",
+        "power": "Un’onda ferma ha bisogno di energia di continuo. Trasforma il dislivello del fiume in vortici e calore: nel fiume dell’inizio 6,3 kW per ogni metro di larghezza.",
+        "held": "L’onda avanza a piccoli passi, di 0,02 s al massimo: la differenza tra la sua velocità e quella dell’acqua, per il tempo.",
+        "assumed": "Circa 5 m/s e a volte solo 40 cm di profondità: così Wikipedia descrive l’acqua all’onda dell’Eisbach, a Monaco di Baviera, e così è scelto il fiume dell’inizio. La rampa e la profondità in basso sono supposte, perché non abbiamo trovato alcun rilievo del letto. Finché l’onda si sposta, il modello conta dietro di essa tanta acqua quanta davanti.",
+        "left_out": "Non calcolati: la forma dell’onda, e quindi nemmeno se è liscia o schiumante. Mancano anche l’attrito, l’aria nell’acqua, le rive e gli elementi che deviano l’acqua verso l’alto alla fine della rampa. La pressione nell’acqua è presa come se fosse in quiete.",
+        "link_swell": "Onde che viaggiano davvero lontano:"
+      },
+      "sweet": {
+        "trick": "L’onda non si è affatto fermata. Corre, e il fiume le scorre via sotto, come un tapis roulant sotto una podista.",
+        "edge": "Nel modello l’onda è tanto più alta quanto meno profondo è il fiume in basso: 47 cm con una profondità di 1,80 m, 96 cm con 1,35 m. Sotto 1,33 m non c’è più. L’onda più alta sta dunque a un passo dallo sparire.",
+        "eisbach": "Quanto sia delicata un’onda di fiume si è visto a Monaco di Baviera. Dopo la pulizia dell’Eisbach nell’autunno 2025 non si formò più alcuna onda adatta al surf. La città, i surfisti e gli scienziati ritennero che si fosse tolto troppo sedimento. A Pasqua 2026 degli ignoti ammucchiarono di nuovo ghiaia, e l’onda tornò. Se contasse la profondità dietro l’onda, come nel modello, non lo sappiamo."
+      },
+      "symbols": {
+        "c": "velocità dell’onda rispetto all’acqua davanti a essa",
+        "g": "accelerazione di gravità, 9,81",
+        "h1": "profondità dell’acqua davanti all’onda",
+        "h2": "profondità dell’acqua dietro l’onda",
+        "Fr": "numero di Froude dell’acqua davanti all’onda",
+        "u": "velocità dell’acqua davanti all’onda",
+        "q": "portata al secondo per metro di larghezza",
+        "hc": "profondità alla fine della soglia",
+        "z": "di quanto il letto è più basso della soglia",
+        "P": "potenza per metro di larghezza che va in vortici",
+        "rho": "densità dell’acqua, 1000"
+      }
+    },
+    "checks": {
+      "cases": {
+        "riverwave": {
+          "eisbach": {
+            "title": "Altezza dell’onda dell’Eisbach: da mezzo metro a un metro",
+            "setting": "2 m²/s, rampa di 0,8 m, in basso 1,52 m di profondità.",
+            "reads": "L’altezza dell’onda ferma; la pagina mostra 0,84 m.",
+            "why": "Verifica se un’acqua a 5 m/s e profonda 40 cm dà un’onda come quella nota a Monaco. La Wikipedia inglese parla di circa un metro, quella tedesca di circa mezzo metro. Si confronta con il valore di mezzo, 0,75 m; è ammesso uno scarto di un terzo, che arriva a entrambe. Così si verifica solo l’ordine di grandezza."
+          },
+          "ratio": {
+            "title": "Con numero di Froude 2,5, dietro è 3,1 volte più profonda",
+            "setting": "2 m²/s, rampa di 0,8 m, in basso 1,53 m di profondità.",
+            "reads": "Le due profondità del disegno: 1,24 m diviso 0,40 m.",
+            "why": "Verifica il gradino con la tabella dei risalti idraulici. La tabella è arrotondata; la formula dà 3,07."
+          },
+          "surge": {
+            "title": "Velocità dell’onda oltre la rampa: 6,15 m/s",
+            "setting": "2 m²/s, rampa di 0,8 m, in basso 1,50 m di profondità; l’onda a 5 m dalla soglia.",
+            "reads": "La velocità dell’onda nel disegno.",
+            "why": "Verifica quanto veloce il gradino corre contro l’acqua. La formula viene da una lezione sulle onde di piena."
+          },
+          "lowest": {
+            "title": "Il fiume dev’essere profondo almeno: 1,33 m",
+            "setting": "2 m²/s, rampa di 0,8 m, in basso 1,33 m di profondità; l’onda ai piedi della rampa.",
+            "reads": "La minima profondità a cui l’onda sta ferma; la pagina la arrotonda per eccesso.",
+            "why": "Verifica dove l’onda perde il suo appoggio. È ai piedi della rampa, dove l’acqua è più veloce."
+          },
+          "foot": {
+            "title": "Velocità dell’acqua ai piedi della rampa: 5,51 m/s",
+            "setting": "2 m²/s, rampa di 0,8 m, in basso 1,50 m di profondità; l’onda ai piedi della rampa.",
+            "reads": "La velocità dell’acqua nel disegno.",
+            "why": "Verifica quanta velocità la rampa dà all’acqua.",
+            "step": "Alla soglia l’acqua è profonda 0,742 m, e una volta e mezza questo è la sua altezza d’energia: 1,112 m. La rampa aggiunge 0,8 m, in tutto 1,912 m. L’acqua veloce con quell’altezza d’energia è profonda 0,363 m, e 2 m²/s diviso 0,363 m fa 5,51 m/s."
+          },
+          "power": {
+            "title": "Quanto inghiotte l’onda: 6,31 kW al metro",
+            "setting": "2 m²/s, rampa di 0,8 m, in basso 1,50 m di profondità; l’onda è ferma.",
+            "reads": "La potenza che inghiotte; la pagina mostra 6,3 kW/m.",
+            "why": "Verifica la potenza per una seconda via: l’energia che manca al fiume dietro l’onda.",
+            "step": "Davanti all’onda l’altezza d’energia è 1,9124 m, nel fiume in basso 1,5906 m. Mancano 0,3218 m. Per 2000 kg/s per metro di larghezza e per 9,80665 m/s² fanno 6,31 kW."
+          }
+        }
+      },
+      "symbols": {
+        "riverwave_c": "velocità dell’onda rispetto all’acqua davanti a essa",
+        "riverwave_g": "accelerazione di gravità, 9,81",
+        "riverwave_h1": "profondità dell’acqua davanti all’onda",
+        "riverwave_h2": "profondità dell’acqua dietro l’onda",
+        "riverwave_Fr": "numero di Froude dell’acqua davanti all’onda",
+        "riverwave_u": "velocità dell’acqua davanti all’onda",
+        "riverwave_q": "portata al secondo per metro di larghezza",
+        "riverwave_hc": "profondità alla fine della soglia",
+        "riverwave_z": "di quanto il letto è più basso della soglia",
+        "riverwave_P": "potenza per metro di larghezza che va in vortici",
+        "riverwave_rho": "densità dell’acqua, 1000",
+        "riverwave_E1": "altezza d’energia davanti all’onda, sopra il letto ai piedi della rampa",
+        "riverwave_E2": "altezza d’energia del fiume ai piedi della rampa",
+        "riverwave_H": "profondità del fiume ai piedi della rampa"
+      }
+    }
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "capturefish": {
+      "view": "A sinistra il lago con i pesci rimasti dopo la pesca, a destra la rete con quelli presi; i pesci marcati sono colorati",
+      "axes": {
+        "lake": "ancora nel lago: {{fish}}",
+        "net": "nella rete: {{fish}}",
+        "with_mark": "con segno: {{fish}}"
+      },
+      "at": {
+        "lake": "In un lago inventato nuotano 1000 pesci, ma nessuno lo sa. Il primo giorno se ne prendono 100, si mette un segno a ciascuno e lo si libera. Quando si sono mescolati agli altri, una seconda rete ne tira su di nuovo 100. Si conta solo quanti di questi hanno il segno.",
+        "do": "Tirate su una rete dopo l’altra: quanto si disperdono le stime? Poi fate cadere dei segni, o fate evitare la rete ai pesci marcati. Una rete più grande serve a qualcosa?"
+      },
+      "play": {
+        "title": "La seconda rete",
+        "hint": "All’avvio si aggiunge una rete dopo l’altra, prima una alla volta, poi a passi più grandi. Prima di ogni rete tutti i pesci sono di nuovo nel lago.",
+        "caption": "A sinistra il lago, a destra la rete. Pieno di colore: con segno. Solo contorno: ha perso il segno e conta come non marcato. Grigio: mai preso prima.",
+        "next": "Ancora una rete",
+        "fish": "Pesci nel lago",
+        "fish_hint": "Il numero che in realtà nessuno conosce. La stima non lo usa.",
+        "marked": "Pesci marcati",
+        "caught": "Pesci nella seconda rete",
+        "ready": "I marcati entrano nella rete",
+        "ready_hint": "Quante volte più facilmente un pesce marcato viene preso rispetto a un altro. A 1 sono tutti uguali; sotto, i marcati evitano la rete; sopra, ne sono attirati.",
+        "lost": "Segni persi",
+        "lost_hint": "Quota dei segni che si staccano prima della seconda rete."
+      },
+      "status": {
+        "latest": "Rete {{number}}: {{found}} pesci su {{caught}} con il segno, cioè {{fish}} pesci nel lago.",
+        "none": "Rete {{number}}: nessuno dei {{caught}} pesci ha il segno. Così non c’è stima, perché si dividerebbe per zero.",
+        "truth": "In verità sono {{fish}}."
+      },
+      "nets": {
+        "view": "Colonne per le stime di tutte le reti finora, una linea per quanto ci si aspetta a lungo andare e una linea verticale al numero vero",
+        "truth": "in verità: {{fish}}",
+        "axis": "pesci stimati",
+        "caption": "Colonne: quante volte le reti finora hanno dato ciascun numero. Linea: ciò che danno moltissime reti. Triangolo: l’ultima rete. All’estrema destra sta tutto dal triplo in su, anche le reti senza segni."
+      },
+      "figures": {
+        "many_title": "Moltissime reti",
+        "mean": "Segni nella rete, in media",
+        "centre": "Stima che ne risulta",
+        "low": "95 % centrale: da",
+        "high": "95 % centrale: a",
+        "no_end": "senza limite in alto: ci sono anche reti senza segni",
+        "corrected_mean": "Stima corretta, in media",
+        "held": "L’intervallo contiene il vero"
+      },
+      "own": {
+        "title": "Con numeri vostri",
+        "hint": "Non servono pesci: vanno bene i fagioli in un vaso. Segnatene una manciata, mescolate bene, prendetene un’altra.",
+        "marked": "Marcati",
+        "caught": "Presi dopo",
+        "found": "Di cui con segno",
+        "result": "Risultato",
+        "estimate": "Stima",
+        "no_mark": "nessuna: si dividerebbe per zero",
+        "corrected": "Stima corretta",
+        "low": "Intervallo al 95 %: da",
+        "high": "Intervallo al 95 %: a"
+      },
+      "effort": {
+        "view": "Barre per il 95 per cento centrale delle stime con reti da 100 a 500 pesci: con 300 pesci marcati sono molto più corte che con 100",
+        "up": "pesci stimati",
+        "axis": "pesci nella seconda rete",
+        "marked": "{{fish}} marcati",
+        "caption": "Nel lago di 1000 pesci, tutti ugualmente facili da prendere: dove sta il 95 % centrale delle stime."
+      },
+      "model": {
+        "intro": "Il segno rende riconoscibile una parte dei pesci di cui si conosce la grandezza. Se i segni sono ben distribuiti, la loro quota nella rete è uguale a quella nel lago. Da qui segue il numero di tutti i pesci.",
+        "share": "La quota dei segni nella rete è all’incirca quella nel lago. Ricavando il numero di tutti i pesci si ha la stima: marcati per presi, diviso i ripresi.",
+        "lean": "Questa stima semplice risulta in media un po’ troppo grande, e senza neppure un segno nella rete non esiste. Una piccola correzione rimedia a entrambe le cose.",
+        "corrected": "La correzione di Chapman. Se tutti i pesci sono ugualmente facili da prendere, in media è esatta quando marcati e presi insieme superano i pesci del lago, e quasi esatta altrimenti, purché tornino abbastanza segni.",
+        "swing": "Ecco quanto oscilla il numero dei segni nella rete rispetto alla sua media. Conta soprattutto quanti segni tornano: per metà oscillazione ne servono circa quattro volte tanti.",
+        "swing_numbers": "Con 100 marcati e 100 presi su 1000 tornano in media 10 segni, e il loro numero oscilla del 28 %. Con 300 e 300 sono 90, e oscilla del 7 %.",
+        "range": "Così ogni rete dà un proprio intervallo, senza conoscere il vero. Se tutti i pesci sono ugualmente facili da prendere e ogni segno tiene, deve contenere il numero vero per circa 95 reti su 100; all’inizio della pagina sono 96.",
+        "stray": "Se cadono dei segni o i pesci marcati evitano la rete, le stime si raccolgono intorno a un numero sbagliato. La formula vale per una rete piccola rispetto al lago."
+      },
+      "symbols": {
+        "N": "numero di tutti i pesci del lago",
+        "M": "numero dei pesci marcati",
+        "C": "numero dei pesci nella seconda rete",
+        "R": "numero dei pesci con segno nella seconda rete",
+        "guess": "numero stimato di tutti i pesci",
+        "NC": "stima corretta del numero di tutti i pesci",
+        "s": "dispersione del numero di segni nella rete",
+        "mean": "numero di segni nella rete, in media su molte reti",
+        "ends": "estremi superiore e inferiore dell’intervallo, in pesci",
+        "S": "tutti i pesci avuti in mano, meno mezzo: M + C − R − ½",
+        "a": "pesci senza segno nella rete, più mezzo: C − R + ½",
+        "b": "marcati che non sono nella rete, più mezzo: M − R + ½",
+        "c": "marcati nella rete, più mezzo: R + ½",
+        "sigma": "incertezza della stima su scala logaritmica, senza unità",
+        "v": "quota dei segni persi",
+        "w": "quante volte più facilmente si prende un pesce marcato"
+      },
+      "computed": {
+        "draw": "Un generatore casuale nel browser riempie ogni rete pesce per pesce, tra quelli ancora nel lago. Nessuno viene preso due volte. Dove nuota un pesce nel disegno è decorazione; quanti sono di ogni tipo è calcolato.",
+        "chances": "Per la linea e le cifre su moltissime reti non si tira a sorte: la probabilità di ogni possibile numero di segni è calcolata esattamente, pesce per pesce, poi si tolgono i segni persi. Se tutti sono ugualmente facili da prendere, è la distribuzione ipergeometrica.",
+        "left_out": "Manca molto di ciò che rende difficile un lago: pesci che muoiono, nascono o se ne vanno tra una rete e l’altra, segni che sfuggono e pesci marcati ancora raggruppati. In pratica si pesca spesso più di due volte; per questo ci sono altri metodi."
+      },
+      "sweet": {
+        "answer": "Non si contano i pesci, ma i segni. Se 10 pesci su 100 nella rete hanno il segno, probabilmente lo ha anche circa uno su dieci nel lago. Poiché là fuori ci sono 100 segni, devono nuotarci circa 1000 pesci. È giusto solo se un pesce marcato finisce nella rete facilmente come ogni altro e conserva il segno.",
+        "scatter": "Una singola rete può sbagliare di molto. Con 100 pesci marcati e 100 presi il 95 % centrale delle stime sta tra 625 e 2000, con 300 e 300 tra 874 e 1169. Più segni aiutano quanto una rete più grande.",
+        "lean": "La grandezza non aiuta contro un errore comune a tutte le reti. Se in questo modello cade un segno su cinque, le stime si raccolgono intorno a 1250 invece di 1000; con 300 pesci e 300 il 95 % centrale sta allora tra 1071 e 1500, e il vero non è più compreso. Se i pesci marcati entrano nella rete con metà della facilità, con 100 e 100 i 1000 pesci diventano circa 1850.",
+        "never": "Per questo i ricercatori danno a volte due segni a un animale: quanti tornano con uno solo rivela quanti li hanno persi entrambi. E ciò che non finisce mai in una rete non compare nel conto: una rete trattiene solo pesci da una certa grandezza in su, e i più piccoli non li conta nessuno.",
+        "history": "Il biologo della pesca danese C. G. J. Petersen fu il primo ad applicare il metodo agli animali, nel 1896. Con la stessa idea John Graunt aveva stimato già nel 1662 la popolazione di Londra.",
+        "poll_link": "Anche chi fa un sondaggio passa da pochi a tutti:",
+        "guess_link": "Senza segni, solo a occhio:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "capturefish": {
+          "hares": {
+            "title": "Lepri nel Minnesota: 2383",
+            "setting": "948 animali marcati, 421 presi dopo, 167 dei quali con segno.",
+            "reads": "La stima corretta.",
+            "why": "Verifica la correzione di Chapman su un conteggio dell’inverno 1932/33. La fonte dà lepri intere, perciò ne è ammessa mezza."
+          },
+          "turtles": {
+            "title": "Tartarughe: l’intervallo arriva a 65",
+            "setting": "10 tartarughe marcate, 15 prese dopo, 5 delle quali con segno.",
+            "reads": "L’estremo superiore dell’intervallo al 95 %.",
+            "why": "Verifica l’intervallo dove è molto ampio: la stima è 30, l’intervallo al 95 % va da 22 a 65. La fonte arrotonda ad animali interi, perciò è ammesso lo 0,8 %."
+          },
+          "salamanders": {
+            "title": "Uno stagno di cui si conoscevano le salamandre",
+            "setting": "552 larve di salamandra tigre marcate, 312 prese dopo, 200 delle quali con segno.",
+            "reads": "La stima, confrontata con gli 875 animali dello stagno.",
+            "why": "Verifica il metodo stesso su animali vivi il cui numero era noto. Il solo caso disperde qui del 3,5 %; è ammesso il doppio. Uno stagno non dimostra che vada sempre così bene."
+          },
+          "thousand": {
+            "title": "500 campioni da mille animali",
+            "setting": "1000 animali, 400 marcati, 400 nella seconda cattura, tutti ugualmente facili da prendere.",
+            "reads": "Quota delle stime sotto 910 o sopra 1105.",
+            "why": "Verifica quanto si disperdono le stime. Nella fonte 22 su 500 estratte erano fuori. Così poche oscillano a loro volta di un quinto; è ammesso il doppio."
+          },
+          "lost": {
+            "title": "Un segno su cinque perso: 1250",
+            "setting": "1000 pesci, 100 marcati, 20 % dei segni persi, 100 nella seconda rete.",
+            "reads": "«Stima che ne risulta» con moltissime reti.",
+            "why": "Verifica ciò che la fonte presuppone: che nessun segno si stacchi. Se qualcuno si stacca, la stima risulta troppo grande.",
+            "step": "Di 100 segni ne restano 80. Tra 100 pesci su 1000 ce ne sono in media 100 · 80/1000 = 8. Ma si calcola con i 100 segni messi: 100 · 100/8 = 1250."
+          },
+          "shy": {
+            "title": "I marcati evitano la rete: 1900",
+            "setting": "1000 pesci, 100 marcati, la metà facili da prendere rispetto agli altri, 20 nella seconda rete.",
+            "reads": "«Stima che ne risulta» con moltissime reti.",
+            "why": "Verifica la condizione più importante: che animali marcati e non marcati siano ugualmente facili da prendere. La formula vale per una rete molto piccola; con 20 pesci è ammesso l’1 %.",
+            "step": "La metà facili da prendere significa che 100 marcati contano come 50 nella pesca. La loro quota nella rete è 50/(50 + 900). La stima è 100 diviso questa quota: 100 · 950/50 = 1900."
+          }
+        }
+      },
+      "symbols": {
+        "capturefish_N": "numero stimato di tutti gli animali",
+        "capturefish_NC": "stima corretta del numero di tutti gli animali",
+        "capturefish_Nplus": "estremo superiore dell’intervallo al 95 %, in animali",
+        "capturefish_sigma": "incertezza della stima su scala logaritmica, senza unità",
+        "capturefish_P": "quota delle stime fuori dai limiti"
+      }
+    }
+  }
+}

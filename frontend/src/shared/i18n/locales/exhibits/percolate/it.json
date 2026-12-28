@@ -1,0 +1,127 @@
+{
+  "experiments": {
+    "percolate": {
+      "view_layer": "Uno strato di grani e pori in sezione, con sopra acqua che entra nei pori",
+      "view_chart": "Quota di strati che lasciano passare l’acqua, di pori bagnati e portata, secondo la quota di pori",
+      "at": {
+        "layer": "Uno strato di piccole celle, in sezione: per ognuna il caso decide se è un grano o un poro. Sopra c’è acqua che preme per entrare. Va solo di poro in poro, attraverso un lato comune, anche di fianco e di nuovo in su.",
+        "try": "Con il 59 % di pori l’acqua resta bloccata in questo strato. Aggiunga qualche poro e guardi che cosa arriva in basso."
+      },
+      "key": {
+        "grain": "grano",
+        "dry": "poro asciutto",
+        "still": "acqua ferma",
+        "flow": "acqua che scorre",
+        "caption": "Più il blu è scuro, più acqua passa nel poro, rispetto al punto più forte dello strato. Finché l’acqua avanza ancora, tutti i pori bagnati sono chiari."
+      },
+      "chart": {
+        "percent": "{{value}} %",
+        "axis": "quota di pori",
+        "through": "strati che lasciano passare l’acqua",
+        "wet": "pori bagnati, su tutti i pori",
+        "outflow": "portata, rispetto a uno strato senza grani",
+        "caption": "Medie di 40 strati sorteggiati di 24 × 24 celle. Linea verticale: la soglia di uno strato infinito, 59,3 %."
+      },
+      "play": {
+        "title": "Versare l’acqua sullo strato",
+        "hint": "Cambi la quota di pori, lasci entrare di nuovo l’acqua o sorteggi un altro strato. Quanti pori servono perché in basso arrivi qualcosa?",
+        "again": "Nuovo strato",
+        "open": "Quota di pori",
+        "open_hint": "Con più pori, tutti quelli di prima restano al loro posto.",
+        "side": "Celle per lato",
+        "side_hint": "Gli strati piccoli lasciano passare o trattengono l’acqua più spesso di quanto la quota di pori farebbe pensare.",
+        "pores_tile": "Pori, su tutte le celle",
+        "wet_tile": "Bagnati, su tutti i pori",
+        "flowing_tile": "Con acqua che scorre, su tutti i pori",
+        "outflow_tile": "Portata, rispetto a uno strato senza grani",
+        "status": {
+          "dry": "L’acqua sta sopra lo strato.",
+          "soaking": "Passo {{step}}. Pori bagnati: {{wet}}.",
+          "shut": "Nella fila in alto non c’è nessun poro. L’acqua non entra.",
+          "stuck": "L’acqua resta bloccata. Pori bagnati: {{wet}} su {{pores}}. Fila bagnata più bassa: {{depth}} su {{side}}.",
+          "through": "L’acqua passa. Pori bagnati: {{wet}} su {{pores}}. Pori in cui scorre: {{flowing}}. La portata è il {{outflow}} % di quella senza grani."
+        }
+      },
+      "sweet": {
+        "answer": "In uno strato piccolo, al 59 % decide il caso. Solo in uno strato infinito il limite diventa netto: sotto il 59,3 % di pori, in questo modello ogni via finisce contro dei grani; sopra, una attraversa lo strato. Lo strato iniziale è scelto in modo che tenga al 59 % e perda al 60 %.",
+        "trickle": "E allora l’acqua non scroscia, gocciola. Al 60 %, in questo strato sono bagnati 656 pori su 960, ma l’acqua scorre solo in 351. Negli altri 305 è ferma, perché sono vicoli ciechi. In basso esce il 2,3 % di quello che uscirebbe senza grani.",
+        "average": "Nella media dei 40 strati del grafico è simile. Al 60 % di pori 23 lasciano passare l’acqua, ma la portata è solo del 4,0 %. Al 70 % la lasciano passare tutti e la portata sale al 20,3 %, all’80 % al 43,5 %.",
+        "mesh": "È stato misurato con la corrente elettrica invece che con l’acqua. Nel 1974 B. P. Watson e P. L. Leath riferirono quanto conduce ancora una rete metallica di 137 × 137 incroci quando se ne tolgono alcuni. La loro soglia era al 41,3 ± 0,5 % di incroci tolti, cioè al 58,7 % rimasto, appena sotto il 59,3 % del modello.",
+        "space": "Il suolo e la roccia hanno tre dimensioni, e lì l’acqua ha più vie per girare attorno a un grano. In un modello fatto di cubi invece che di quadrati la soglia è già al 31,2 % di pori."
+      },
+      "model": {
+        "intro": "Ogni cella è un poro con la probabilità p, qualunque cosa siano le vicine. Un poro si bagna quando una catena di pori lo collega all’acqua di sopra. Se una catena arriva alla fila in basso, l’acqua attraversa lo strato. La spinge la pressione: 1 sopra lo strato e 0 sotto.",
+        "balance": "Un canale collega due pori vicini. Più le due pressioni sono diverse, più acqua ci passa. In un poro non si accumula nulla: ciò che entra esce. Si somma su tutti i pori vicini; ai bordi in alto e in basso conta anche l’acqua di fuori.",
+        "outflow": "La portata, confrontata con lo stesso strato senza un solo grano. Lì ci sono L colonne affiancate, ognuna con L + 1 canali in fila.",
+        "rise": "Così cresce la portata di uno strato molto grande appena sopra la soglia. Dai calcoli di Grassberger risulta t ≈ 1,31; sulla rete metallica si misurò 1,38 ± 0,12. Poiché t è maggiore di 1, la curva parte piatta.",
+        "left_out": "Sono tralasciati la terza dimensione, le forze capillari, l’aria intrappolata, il peso dell’acqua, i pori di larghezza diversa e i grani che si gonfiano o vengono trascinati via.",
+        "forest_link": "La stessa soglia, ma lì brucia:"
+      },
+      "symbols": {
+        "Pi": "pressione nel poro i, da 0 a 1",
+        "Pj": "pressione in un poro vicino j, da 0 a 1",
+        "A": "portata, come quota di quella dello strato senza grani",
+        "Q": "portata dello strato, se un canale lascia passare 1 con una differenza di pressione di 1",
+        "Q0": "la stessa portata senza grani",
+        "L": "celle per lato",
+        "p": "quota di pori: probabilità che una cella sia un poro",
+        "pc": "soglia dello strato infinito, 0,592746",
+        "t": "esponente della portata"
+      },
+      "computed": {
+        "draws": "Lo strato viene da un generatore di numeri casuali con seme (Mulberry32): una cella è un poro se il suo numero è sotto p. A ogni passo l’acqua avanza da ogni poro bagnato ai vicini. I passi non sono un tempo in secondi.",
+        "solve": "Per il flusso c’è un’equazione lineare per ogni poro, fino a 3600 con 60 × 60 celle, risolte per eliminazione. Non c’è nessuna equazione differenziale: si mostra lo stato che si stabilisce alla fine.",
+        "sources": "Le soglie si trovano negli articoli di Wikipedia «Percolation theory» e «Percolation threshold». Lo stesso reticolo, con la corrente al posto dell’acqua, fu calcolato da P. Grassberger nel 1998 fino a 4096 celle per lato."
+      }
+    },
+    "checks": {
+      "cases": {
+        "percolate": {
+          "mesh": {
+            "title": "Un grano ogni dieci celle",
+            "setting": "20 strati di 40 × 40 celle con il 90 % di pori, a partire dallo strato iniziale. Il pulsante imposta il primo.",
+            "reads": "Watson e Leath danno per la conduttività della loro rete un’approssimazione che concorda con la misura, tranne vicino alla soglia.",
+            "why": "Verifica il flusso con una formula che si adattava a una rete vera: 0,6978 invece di 0,7015. La media di 20 strati oscilla di circa l’1 %; è ammesso il 3 %."
+          },
+          "span": {
+            "title": "Quante volte passa alla soglia?",
+            "setting": "1000 strati di 16 × 16 celle con il 59,2746 % di pori, a partire dallo strato iniziale. Il pulsante imposta il primo.",
+            "reads": "Grassberger sorteggiò 152,9 milioni di strati simili. Una quota di 0,518070 lasciava passare la corrente.",
+            "why": "Verifica il caso e le vie: 541 dei 1000 strati lasciano passare l’acqua. Una quota così oscilla di circa il 3 %; è ammesso il 9 %."
+          },
+          "carrying": {
+            "title": "In quanti pori scorre?",
+            "setting": "Gli stessi 1000 strati; contano solo quelli che lasciano passare l’acqua. Il pulsante imposta il primo.",
+            "reads": "Negli strati che lasciano passare la corrente Grassberger contò in media 82,7607 celle che la conducono quando si applica una tensione tra alto e basso.",
+            "why": "Verifica quali pori sono vicoli ciechi: in media l’acqua scorre in 81,9 celle su 256. La media oscilla di circa l’1,3 %; è ammesso il 4 %."
+          },
+          "ring": {
+            "title": "Attorno a un grano",
+            "setting": "Uno strato di 3 × 3 celle in cui solo quella centrale è un grano.",
+            "reads": "In alto e in basso il reticolo è collegato a una barra; a sinistra e a destra è aperto.",
+            "why": "Verifica le equazioni a mano: 16/21, cioè il 76,2 % della portata senza il grano.",
+            "step": "Sinistra e destra sono uguali, e a metà altezza la pressione è 1/2. Dai bilanci risultano 11/14 negli angoli in alto e 6/7 tra di essi. In alto entrano quindi 2 · 3/14 + 1/7 = 4/7; senza il grano sarebbero 3/4."
+          },
+          "cross": {
+            "title": "Una via diritta con due vicoli ciechi",
+            "setting": "Uno strato di 3 × 3 celle: sono pori solo la colonna centrale e la fila centrale.",
+            "reads": "In alto e in basso il reticolo è collegato a una barra. Conducono corrente solo le celle collegate a entrambe da due vie separate.",
+            "why": "Verifica che i vicoli ciechi non aggiungono nulla: cinque pori sono bagnati, l’acqua scorre in tre e la portata è un terzo.",
+            "step": "La via ha quattro canali in fila e lascia passare 1/4. Senza grani ci sono tre vie così, cioè 3/4."
+          }
+        }
+      },
+      "symbols": {
+        "percolate_A": "portata, come quota di quella dello strato senza grani",
+        "percolate_L": "celle per lato",
+        "percolate_p": "quota di pori: probabilità che una cella sia un poro",
+        "percolate_Q": "portata dello strato, se un canale lascia passare 1 con una differenza di pressione di 1",
+        "percolate_Q0": "la stessa portata senza grani",
+        "percolate_pc": "soglia dello strato infinito, 0,592746",
+        "percolate_x": "quota di grani, 1 − p",
+        "percolate_R": "quota di strati che lasciano passare l’acqua",
+        "percolate_N": "celle in cui scorre qualcosa, in media sugli strati che lasciano passare l’acqua"
+      }
+    }
+  }
+}

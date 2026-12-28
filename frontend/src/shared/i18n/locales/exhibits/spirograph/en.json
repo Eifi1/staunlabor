@@ -1,0 +1,142 @@
+{
+  "experiments": {
+    "spirograph": {
+      "at": {
+        "wheel": "A ring lies fixed on the paper, with teeth on its inside. In it rolls a smaller cogwheel, tooth in tooth, without slipping. A pen stands in a hole of the wheel and draws as it goes.",
+        "watch": "Each time the pen comes far out it makes the tip of a petal. At some point the line meets its own beginning again. How many petals are there by then?"
+      },
+      "view_flower": "A toothed ring from above, in it a cogwheel with a pen and the line the pen has drawn so far",
+      "view_small": "The finished flower of a wheel with {{wheel}} teeth in a ring with {{ring}} teeth: {{petals}} petals",
+      "view_chart": "The number of petals for every wheel from the fewest teeth to the most",
+      "chart": {
+        "caption": "How many petals each wheel draws in the chosen ring if the pen is not in its middle. Neighbours differ by one tooth.",
+        "axis": "Teeth of the wheel",
+        "chosen": "{{wheel}} teeth: {{petals}} petals"
+      },
+      "trick": {
+        "caption": "First the flower from the start. In the second the wheel has one tooth less, in the third the ring has one more.",
+        "small": "Wheel {{wheel}}, ring {{ring}}: {{petals}}"
+      },
+      "play": {
+        "title": "Roll a flower",
+        "hint": "Choose a wheel and a ring and guess how many petals there will be. Then change the teeth by a single one.",
+        "caption": "The ring lies fixed; the wheel rolls round in it clockwise and turns the other way as it does. The dot is the pen. Up to 24 petals, the tips are numbered in the order they appear.",
+        "finish": "Draw the rest",
+        "pair": "Wheel {{wheel}}, ring {{ring}}",
+        "wheel_teeth": "Teeth of the wheel",
+        "wheel_teeth_hint": "More teeth also mean a larger wheel, since all teeth are equally wide",
+        "ring_teeth": "Teeth of the ring",
+        "ring_teeth_hint": "The ring is always drawn the same size; with more teeth they get narrower",
+        "hole_pct": "Distance of the hole from the wheel’s middle",
+        "hole_pct_hint": "In per cent of the radius; near the middle the petals become waves one hardly sees",
+        "petals": "Petals",
+        "rounds": "Rounds of the ring",
+        "shared": "Greatest common divisor",
+        "own_turns": "Turns of the wheel",
+        "teeth": "Teeth rolled past",
+        "step_deg": "From tip to tip",
+        "far_pct": "Pen, farthest out",
+        "near_pct": "Pen, farthest in",
+        "status": {
+          "drawing": "Round {{round}} of {{rounds}}: {{done}} of {{petals}} petals drawn.",
+          "middle": "The pen is exactly in the wheel’s middle and never comes farther out or in.",
+          "circle": "Closed after one round, with no petal: a pen in the wheel’s middle draws a circle.",
+          "line": "Closed after one round: the wheel is half the ring’s size, and from its rim it draws only a straight line.",
+          "ellipse": "Closed after one round: the wheel is half the ring’s size, and the two petals together make an ellipse.",
+          "closed_one": "The flower is closed: {{petals}} petals after a single round.",
+          "closed": "The flower is closed: {{petals}} petals after {{rounds}} rounds."
+        }
+      },
+      "sweet": {
+        "answer": "As many as the ring has teeth, divided by the greatest number that goes into both counts of teeth. 96 and 60 can both be divided by 12 and by nothing greater. So there are 96 divided by 12, which is 8 petals.",
+        "why": "From one tip to the next the wheel rolls off all its 60 teeth once. The line is closed when the ring comes out even too: after 5 rounds 5 times 96 teeth have gone by, that is 480, and that is exactly 8 times 60.",
+        "less": "With 59 teeth instead of 60, wheel and ring have only 1 left as a common divisor. Now it takes 59 rounds, and there are 96 petals, as many as the ring has teeth.",
+        "prime": "And with one tooth more on the ring every flower gets as dense as that. 97 is a prime number: no smaller wheel shares a divisor with it except one, and each draws 97 petals.",
+        "trick": "96 has many divisors, and so this ring gives many different flowers: of the 65 wheels with 20 to 84 teeth only 21 draw all 96 petals. How far the hole is from the middle changes the petals’ shape, but not their number. Only right in the middle there are none.",
+        "to_epicycles": "Wheel and pen are two circles, one riding on the other. With enough circles one can come as close as one likes to almost any line:",
+        "to_cicadas": "When two counts fall together again is what this page asks too, and prime numbers play a part there as well:",
+        "to_harmonograph": "Two pendulums draw similar flowers, but their line dies away instead of closing:"
+      },
+      "model": {
+        "petal": "A petal here means the pen’s way from one outermost point to the next. For that the wheel rolls off exactly as many teeth as it has itself. The tips do not come one beside the other: in the first flower the line jumps over several places each time, until all are taken.",
+        "closing": "The line is closed as soon as both are whole numbers: the petals and the rounds. Wanted are the smallest whole numbers for which as many teeth have rolled by on the left as on the right.",
+        "count": "One finds these smallest numbers by dividing both counts of teeth by their greatest common divisor. The ring then gives the petals, the wheel the rounds.",
+        "same": "Two different wheels can draw the same number of petals. In the ring of 96 teeth, 32 and 64 teeth both give three: the small wheel after one round, the large one after two.",
+        "curve": "Where the pen is at a moment: the first part takes the wheel’s middle round in a circle, the second takes the pen round the wheel’s middle, the opposite way. As all teeth are equally wide, the counts of teeth stand for the radii here. This curve is called a hypotrochoid.",
+        "history": "Devices that draw such lines are older than the toy: as early as 1827 the architect Peter Hubert Desvignes advertised his Speiragraph. The well-known set of plastic wheels was developed by the engineer Denys Fisher and has been sold since 1965. Its name, Spirograph, is a registered trademark."
+      },
+      "computed": {
+        "euclid": "The page finds the greatest common divisor as Euclid did: divide the larger number by the smaller, keep the remainder, and go on with the smaller number and the remainder. From 96 and 60 comes 36, then 24, then 12. The next time nothing remains, so 12 is the divisor.",
+        "reach": "This far out and this far in the pen comes, from the ring’s middle. The upright bars mean: without its sign.",
+        "drawn": "For every picture the page works out where wheel and pen are; nothing is approximated but the line, which is made of many short straight pieces. It draws flowers of many rounds faster, or they would take minutes.",
+        "left_out": "Left out are the play between the teeth, the pen’s thickness and a wheel that jumps out of the ring. A real wheel has holes only at certain places and none right at the rim. It can also roll round the outside of the ring; this page does not show that."
+      },
+      "symbols": {
+        "R": "teeth of the ring",
+        "r": "teeth of the wheel",
+        "p": "number of petals",
+        "u": "rounds of the wheel in the ring until the line is closed",
+        "d": "distance of the pen from the wheel’s middle, in the same measure as the radii",
+        "gcd": "greatest common divisor of the two numbers",
+        "a": "greatest distance of the pen from the ring’s middle",
+        "b": "smallest distance of the pen from the ring’s middle",
+        "xy": "place of the pen from the ring’s middle, in the same measure as the radii",
+        "t": "angle by which the wheel’s middle has gone round in the ring"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "spirograph_R": "teeth of the ring",
+        "spirograph_r": "teeth of the wheel",
+        "spirograph_p": "number of petals",
+        "spirograph_u": "rounds of the wheel in the ring until the line is closed",
+        "spirograph_d": "distance of the pen from the wheel’s middle, in the same measure as the radii",
+        "spirograph_gcd": "greatest common divisor of the two numbers",
+        "spirograph_a": "greatest distance of the pen from the ring’s middle",
+        "spirograph_n": "turns of the wheel as seen from the paper",
+        "spirograph_e": "eccentricity: naught for a circle, one for a line"
+      },
+      "cases": {
+        "spirograph": {
+          "eight": {
+            "title": "Wheel 60 in ring 96: 8 petals",
+            "setting": "Ring of 96, wheel of 60 teeth, hole at 70 %.",
+            "reads": "A table for real rings and wheels gives 8 for this pair.",
+            "why": "Checks the answer to this page’s question on the flower it starts with."
+          },
+          "dense": {
+            "title": "Wheel 52 in ring 105: 105 petals",
+            "setting": "Ring of 105, wheel of 52 teeth, hole at 70 %.",
+            "reads": "The same table gives 105. Ring and wheel have only one as a common divisor.",
+            "why": "Checks the densest flower a ring can give: a petal for each of its teeth."
+          },
+          "twice": {
+            "title": "Three and a half times as large: 2 rounds",
+            "setting": "Ring of 105, wheel of 30 teeth, hole at 70 %. The rounds are compared.",
+            "reads": "If the ring is seven halves the wheel’s size, the line closes after two full rounds with 7 lobes, says Katie Steckles.",
+            "why": "Checks the rounds, not only the petals: after the first round the line is still open."
+          },
+          "own_turns": {
+            "title": "How often the wheel itself turns: 3 times",
+            "setting": "Ring of 96, wheel of 60 teeth, hole at 70 %. The wheel’s own turns are compared.",
+            "reads": "Seen from the paper, the wheel turns as often as petals minus rounds.",
+            "why": "Checks the rolling: if the wheel slipped or turned the wrong way, another number would come out."
+          },
+          "ellipse": {
+            "title": "Wheel half as large: an ellipse",
+            "setting": "Ring of 96, wheel of 48 teeth, hole at 25 %.",
+            "reads": "If the wheel is half the ring’s size, the flower becomes an ellipse. Its eccentricity depends only on where the hole is.",
+            "why": "Checks the pen’s greatest and smallest distance together; the page works out the eccentricity from both."
+          },
+          "farthest": {
+            "title": "How far out the tips lie: 81.25 %",
+            "setting": "Ring of 96, wheel of 60 teeth, hole at 70 %. Compared with the ring’s radius.",
+            "reads": "The hypotrochoid’s equations say where the pen is at every moment.",
+            "why": "Checks the size of the flower drawn, not only the number of its petals.",
+            "step": "At the start, at t = 0, both cosines are one. The two lengths then lie one behind the other, 36 and 42 teeth long, together 78 of 96."
+          }
+        }
+      }
+    }
+  }
+}

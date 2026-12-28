@@ -1,0 +1,201 @@
+{
+  "experiments": {
+    "drone": {
+      "at": {
+        "drone": "Un pequeño dron flota en el aire. No tiene timón ni alerones, solo cuatro hélices fijas que tiran hacia arriba. Dos giran a la izquierda y dos a la derecha, siempre al revés que sus vecinas. Lo único que se puede cambiar es la velocidad de cada una.",
+        "page": "Arriba ve el dron desde lo alto; la cuña señala hacia delante. El número de cada hélice dice cuánto más o menos tira que en vuelo estacionario. Elija un movimiento, ponga en marcha y mire qué hélices tiran más. ¿Qué pasa cuando llega una ráfaga?"
+      },
+      "view_scene": "El dron desde arriba sobre el suelo; debajo, desde atrás y desde la derecha, con el tiro de sus cuatro hélices",
+      "view_chart": "Gráfico: el empuje de las cuatro hélices durante el vuelo, comparado con el vuelo estacionario",
+      "view_patterns": "Cuatro drones pequeños desde arriba con más y menos en las hélices, uno por movimiento",
+      "scene": {
+        "above": "Desde arriba",
+        "behind": "Desde atrás",
+        "side": "Desde la derecha"
+      },
+      "chart": {
+        "order": "Orden",
+        "gust": "Ráfaga",
+        "time": "Tiempo en s",
+        "front_left": "del. izq.",
+        "front_right": "del. der.",
+        "back_left": "tras. izq.",
+        "back_right": "tras. der."
+      },
+      "patterns": {
+        "climb": "subir",
+        "pitch": "inclinarse adelante",
+        "roll": "inclinarse a la derecha",
+        "turn": "girar a la derecha"
+      },
+      "play": {
+        "title": "Cinco segundos de vuelo",
+        "hint": "Dé una orden e inicie el vuelo. La inclinación y la subida valen un segundo y después, otro segundo, al revés, para que el dron vuelva a frenar. El giro dura los dos segundos.",
+        "caption": "Mostrado {{pace}} veces más lento; en el dibujo las hélices giran aún mucho más despacio que en la realidad. El dron queda en el centro y el suelo se desliza debajo: 25 cm de línea a línea. En las dos imágenes de abajo las líneas indican la altura, una cada 50 cm.",
+        "chart_caption": "El empuje de cada hélice durante todo el vuelo. La línea es su empuje en vuelo estacionario: por encima tira más, por debajo menos. Arriba a la derecha está lo que vale la desviación máxima.",
+        "orders": {
+          "climb": "Subir",
+          "pitch": "Adelante",
+          "roll": "A la derecha",
+          "turn": "Girar"
+        },
+        "pitch_deg": "Inclinación adelante",
+        "pitch_deg_hint": "Por debajo de cero se inclina hacia atrás.",
+        "roll_deg": "Inclinación a la derecha",
+        "roll_deg_hint": "Por debajo de cero se inclina a la izquierda.",
+        "turn_deg_s": "Giro a la derecha",
+        "turn_deg_s_hint": "En el sentido de las agujas del reloj, visto desde arriba. Por debajo de cero gira a la izquierda.",
+        "climb_m_s2": "Aceleración hacia arriba",
+        "climb_m_s2_hint": "Por debajo de cero desciende.",
+        "brake": "Freno del regulador",
+        "brake_hint": "Con qué fuerza se opone el regulador a todo movimiento de vuelco, tanto más cuanto más rápido. En cero solo endereza el dron, sin frenar.",
+        "air": "Aire",
+        "air_gust": "con ráfaga",
+        "air_calm": "en calma",
+        "status": {
+          "ready": "Flota: las cuatro hélices tiran igual.",
+          "first": "Primer segundo: la orden vale tal como está puesta.",
+          "second": "Segundo segundo: la inclinación y la subida se ordenan ahora al revés.",
+          "turns": "La orden es solo girar.",
+          "none": "Sin orden: sigue flotando.",
+          "after": "La orden ha terminado. Ahora debe quedarse horizontal.",
+          "gust": "Una ráfaga la vuelca hacia la derecha.",
+          "after_gust": "La ráfaga ha pasado. El regulador debe enderezar el dron.",
+          "still": "Está horizontal en el aire y quieto, a {{m}} m del punto de partida.",
+          "drifts": "Está horizontal en el aire, pero sigue avanzando a {{v}} m/s.",
+          "sways": "Todavía se balancea, hasta {{deg}}°.",
+          "tipped": "A los {{t}} s se ha inclinado más de {{deg}}°. Aquí termina el modelo."
+        },
+        "tiles": {
+          "hover": "Empuje por hélice en vuelo estacionario",
+          "rpm": "Velocidad de giro en vuelo estacionario",
+          "most": "Empuje máximo, estacionario = 100",
+          "least": "Empuje mínimo, estacionario = 100",
+          "top": "Velocidad máxima sobre el suelo",
+          "away": "Distancia final al punto de partida",
+          "turned": "Giro total al final",
+          "tilt": "Inclinación máxima desde la ráfaga",
+          "brake": "Freno mínimo que necesita el regulador"
+        }
+      },
+      "model": {
+        "intro": "Una hélice empuja aire hacia abajo y a cambio es llevada hacia arriba. Esa fuerza se llama empuje. Crece con el cuadrado de la velocidad de giro:",
+        "thrust": "El doble de rápido significa cuatro veces más empuje. El dron de la página pesa 429 g. En vuelo estacionario cada hélice sostiene un cuarto, 1,05 N, y para ello da unas 3450 vueltas por minuto.",
+        "tilt_intro": "Si las dos hélices de atrás tiran más que las dos de delante, la cola sube y el dron se vuelca hacia delante. Este efecto de vuelco se llama par. Hacia los lados funciona igual, con izquierda y derecha:",
+        "tilt": "La diferencia vuelca, no sostiene: alcanzada la inclinación deseada, las cuatro vuelven a tirar igual. Con 15° de inclinación cada una tira un 4 % más que en vuelo estacionario, para que el dron no baje.",
+        "turn_intro": "Cada hélice gira contra la resistencia del aire y empuja el cuerpo en sentido contrario. En vuelo estacionario, dos que giran a la izquierda y dos a la derecha se compensan. Si una pareja tira más, el dron gira sobre sí mismo, visto desde arriba en contra de esa pareja:",
+        "turn": "Aquí no ayuda ningún brazo largo. Un newton de diferencia hace girar el dron con un brazo de 3,0 cm, pero lo vuelca con 12,6 cm. Por eso girar exige más diferencia que volcar: 4,2 veces más para el mismo par.",
+        "flight_intro": "Ninguna hélice puede empujar hacia delante. Para eso tiene que inclinarse todo el dron: entonces el empuje apunta en oblicuo hacia delante. Si mantiene la altura, acelera con",
+        "flight": "Con 15° son 2,6 m/s². Otra vez horizontal, simplemente sigue volando. Para detenerse tiene que inclinarse hacia atrás el mismo tiempo. Así, en el ejemplo de la página, alcanza 2,5 m/s y, con aire en calma, se para a los 2,6 m.",
+        "link_helicopter": "Un helicóptero tiene un solo rotor grande y por eso necesita otro en la cola:"
+      },
+      "computed": {
+        "mix_intro": "El regulador calcula al revés. Sabe cuánto empuje total y qué tres pares quiere, y los reparte entre las cuatro hélices:",
+        "mix": "Los signos son los patrones de más y menos de la imagen en la parte sobre el truco. Cada patrón deja intactos los otros tres movimientos. Por eso el dron puede hacerlo todo a la vez mientras ningún motor llegue a su límite.",
+        "control_intro": "Por sí solo no se mantiene derecho, pues nada lo devuelve a la horizontal. Un regulador mide sin cesar la inclinación y el movimiento de vuelco y pide un par:",
+        "control": "La primera parte endereza, la segunda frena. La ráfaga de la página inclina el dron 18°, y el regulador lo recupera. Pero solo mantiene la inclinación, no el lugar: después el dron se va de lado a 0,7 m/s. Para quedarse en su sitio también tendría que saber dónde está.",
+        "edge_intro": "Sin freno alguno se balancea cada vez más en cuanto algo la toca. La razón es que el empuje va un poco por detrás de la orden: el motor necesita tiempo para girar más deprisa. Solo se calma si",
+        "edge": "Con los números de la página, el límite está en 2,5 por segundo. En cero, el dron del ejemplo vuelca a los 1,7 s, incluso sin ráfaga. La condición se deduce del criterio de Routh y Hurwitz, mientras ningún motor llegue a su límite.",
+        "link_autopilot": "La misma idea, con tres partes, mantiene la velocidad de un coche en una cuesta:",
+        "data": "La masa, los brazos, la inercia y el empuje proceden de una tabla del Parrot AR.Drone 2.0 (M. Karahan, 2023); los límites de giro, de datos de su versión anterior. El retraso de los motores, 39 ms, se midió en otro dron pequeño. La fuerza del regulador y la de la ráfaga son supuestas.",
+        "left_out": "No se calcula: la resistencia del aire, que frena un dron en vuelo; la influencia mutua de los tres giros, que cuenta con grandes inclinaciones; el efecto giroscópico de las hélices y los errores de los sensores."
+      },
+      "sweet": {
+        "trick": "El dron se dirige con diferencias. Si las de atrás tiran más, se inclina y vuela hacia delante. Si tiran más las de la izquierda, va a la derecha. Si tiran más las dos que giran a la izquierda, situadas en diagonal, gira a la derecha. Y si las cuatro tiran más, sube.",
+        "caption": "Más: más empuje que en vuelo estacionario. Menos: menos. La cuña señala hacia delante.",
+        "count": "Cuatro hélices son cuatro números que se pueden elegir libremente, y bastan justo para cuatro movimientos: subir, inclinarse adelante y a un lado, girar. Este dron no puede deslizarse de lado y seguir horizontal.",
+        "lost": "Si falla un motor y el regulador no responde, este dron vuelca un ángulo recto en 0,21 s según el modelo. Si para también la hélice opuesta, queda en equilibrio. Pero las dos restantes giran en el mismo sentido y nada las contrarresta: sin resistencia del aire, a los 0,8 s da tres vueltas por segundo. Además, cada una tendría que tirar 2,1 N, lo máximo que puede.",
+        "real": "Drones reales ya han seguido volando así con tres hélices, por ejemplo en ensayos de la Universidad de Zúrich y la Universidad Técnica de Delft. Su regulador renuncia al giro y salva la inclinación y la altura. Entretanto el dron da vueltas sobre sí mismo a más de 20 rad/s, más de tres vueltas por segundo."
+      },
+      "symbols": {
+        "F": "empuje de una hélice",
+        "Kf": "factor de empuje de la hélice",
+        "Omega": "velocidad angular de la hélice",
+        "M": "par que inclina hacia delante",
+        "h": "distancia de las hélices a la línea central",
+        "F1": "empuje de las hélices: 1 delante a la derecha, 2 detrás a la derecha, 3 detrás a la izquierda, 4 delante a la izquierda; 1 y 3 giran a la izquierda",
+        "N": "par que hace girar a la derecha",
+        "Km": "factor de par de la hélice",
+        "a": "aceleración hacia delante",
+        "g": "aceleración de la gravedad",
+        "theta": "inclinación",
+        "Fi": "empuje pedido a la hélice i",
+        "T": "empuje total",
+        "R": "par que inclina a la derecha",
+        "I": "momento de inercia respecto al eje de vuelco",
+        "KP": "con qué fuerza endereza el regulador",
+        "theta0": "inclinación pedida",
+        "KD": "freno del regulador",
+        "rate": "rapidez con que cambia la inclinación",
+        "tau": "retraso de los motores"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "drone_g": "aceleración de la gravedad",
+        "drone_Kf": "factor de empuje de la hélice",
+        "drone_theta": "inclinación",
+        "drone_KD": "freno del regulador",
+        "drone_KP": "con qué fuerza endereza el regulador",
+        "drone_tau": "retraso de los motores",
+        "drone_Km": "factor de par de la hélice",
+        "drone_m": "masa del dron",
+        "drone_s": "distancia desde la salida",
+        "drone_t": "duración de cada mitad de la orden, 1 s",
+        "drone_n": "velocidad de giro de la hélice",
+        "drone_a": "aceleración hacia arriba",
+        "drone_psi": "ángulo que ha girado",
+        "drone_r": "velocidad de giro ordenada",
+        "drone_A1": "primera oscilación tras la ráfaga",
+        "drone_A2": "siguiente oscilación al mismo lado",
+        "drone_alpha": "aceleración angular del dron",
+        "drone_Iz": "momento de inercia respecto al eje vertical"
+      },
+      "cases": {
+        "drone": {
+          "hover": {
+            "title": "En vuelo estacionario: 3300 vueltas por minuto",
+            "setting": "Sin orden, freno 10, aire en calma.",
+            "reads": "La velocidad de giro en vuelo estacionario.",
+            "why": "Comprueba la masa y el factor de empuje con la velocidad indicada para los motores. El dato es de la primera versión del dron; la tabla, de la segunda con carcasa de interior. Por eso se permite un 5 %."
+          },
+          "flight": {
+            "title": "10° adelante y atrás: 1,73 m",
+            "setting": "Inclinación adelante 10°, ninguna otra orden, freno 10, aire en calma.",
+            "reads": "A qué distancia de la salida está al final.",
+            "why": "Comprueba que inclinarse hace avanzar e inclinarse atrás detiene. A mano, la inclinación llega al instante; en el modelo tarda un momento y se pasa un poco. Por eso se permite un 1 %.",
+            "step": "9,81 m/s² por tan 10° son 1,73 m/s². Un segundo acelerando y otro frenando dan dos veces la mitad de eso en metros, es decir, 1,73 m."
+          },
+          "climb": {
+            "title": "Un segundo subiendo, otro frenando: 2 m de altura",
+            "setting": "Aceleración hacia arriba 2 m/s², ninguna otra orden, freno 10, aire en calma.",
+            "reads": "A qué distancia de la salida está al final.",
+            "why": "Comprueba que cuatro hélices iguales solo elevan y que el retraso de los motores no cambia el recorrido.",
+            "step": "2 m/s² durante un segundo dan 1 m de recorrido y 2 m/s de velocidad. Frenar un segundo añade otro 1 m."
+          },
+          "turn": {
+            "title": "45° por segundo durante dos segundos: 90°",
+            "setting": "Giro a la derecha 45°/s, ninguna otra orden, freno 10, aire en calma.",
+            "reads": "Cuánto ha girado al final.",
+            "why": "Comprueba que una diferencia entre las parejas solo hace girar: inclinación y altura quedan igual.",
+            "step": "Lo que el dron pierde al empezar a girar lo recupera al parar. Quedan 45° por dos segundos."
+          },
+          "edge": {
+            "title": "Justo en el límite: sigue balanceándose igual",
+            "setting": "Sin orden, freno 2,5024, con ráfaga.",
+            "reads": "La segunda oscilación a la derecha, dividida por la primera.",
+            "why": "Comprueba cuánto freno necesita como mínimo el regulador. Con menos, el balanceo crece; con más, se apaga. El vuelo se registra cincuenta veces por segundo; por eso se permite un 1 %.",
+            "step": "El motor y el vuelco juntos dan una ecuación de tercer grado. Según Routh y Hurwitz se apaga justo cuando el freno es mayor que 64 por s² por 0,0391 s, es decir, 2,5024 por segundo."
+          },
+          "spin": {
+            "title": "Solo dos hélices: 26 rad/s² de giro",
+            "setting": "Sin orden, freno 10, aire en calma.",
+            "reads": "Con qué rapidez aumenta el giro cuando solo sostienen dos hélices opuestas. La página lo dice en el texto; no muestra ese vuelo.",
+            "why": "Comprueba por qué hacen falta dos que giren a la izquierda y dos a la derecha: sin una pareja, nada compensa el efecto de giro de la otra.",
+            "step": "Entre las dos sostienen 4,21 N. Por 0,0301 m, el factor de par entre el factor de empuje, son 0,127 N·m. Dividido por 0,0048 kg·m² da 26,4 rad/s²."
+          }
+        }
+      }
+    }
+  }
+}

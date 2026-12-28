@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "twentytests": {
+      "view_study": "By how much each colour of sweet seems to make people faster or slower, with the two lines between which chance mostly stays",
+      "view_lot": "A hundred studies as squares, filled if they have at least one hit",
+      "view_risk": "How likely at least one false alarm is, by the number of colours tested",
+      "at": {
+        "sweets": "Do sweets make you faster? In this computed experiment, for every colour 50 people eat a sweet and 50 others eat none. Then all press a button as fast as they can. The higher a sweet stands in the picture, the faster its group was on average. In truth not one of the colours works.",
+        "try": "Green lies beyond the dashed line and so counts as a hit. Test the green sweets once more on new people. Then run further studies and watch how often some colour sticks out again."
+      },
+      "colours": {
+        "red": "Red",
+        "orange": "Orange",
+        "yellow": "Yellow",
+        "green": "Green",
+        "turquoise": "Turquoise",
+        "blue": "Blue",
+        "purple": "Purple",
+        "pink": "Pink",
+        "brown": "Brown",
+        "black": "Black",
+        "white": "White",
+        "grey": "Grey",
+        "beige": "Beige",
+        "gold": "Gold",
+        "silver": "Silver",
+        "olive": "Olive",
+        "wine": "Wine red",
+        "sky": "Sky blue",
+        "peach": "Peach",
+        "mint": "Mint"
+      },
+      "view": {
+        "faster": "ms faster",
+        "slower": "ms slower",
+        "caption": "Each sweet is one colour, its height the difference from the people without a sweet. Whatever lies beyond the dashed lines counts as a hit and has a ring. The diamond shows a hit’s second test."
+      },
+      "lot": {
+        "caption": "A hundred studies like this one; the framed one is the one above. Those with at least one hit are filled: {{alarmed}} of 100. Hits in all: {{hits}}. Of these, confirmed by a second test: {{held}}."
+      },
+      "chart": {
+        "axis": "Number of colours tested",
+        "strict": "with Bonferroni’s line",
+        "caption": "How often a study reports at least one hit although nothing works. In the upper curve chance may pass the line in 5 % of the tests of every colour."
+      },
+      "play": {
+        "title": "Which colour makes you faster?",
+        "hint": "How many colours do you have to test before nearly every study finds something?",
+        "next": "New study",
+        "again": "Retest hits",
+        "tests": "Colours tested",
+        "level": "How often chance may pass the line",
+        "line": "Counted per",
+        "line_plain": "colour",
+        "line_strict": "whole study (Bonferroni)",
+        "number": "No. {{number}}",
+        "hits": "Hits: {{names}}.",
+        "held": "Confirmed: {{names}}.",
+        "single_tile": "false alarm for a single colour",
+        "any_tile": "at least one false alarm in the study",
+        "average_tile": "false alarms per study, on average",
+        "found_tile": "a colour that works would be found",
+        "found_note": "The figure for a colour that works assumes that it makes people faster by 22.4 ms.",
+        "status": {
+          "none": "No colour lies beyond the lines. The study reports nothing, and rightly so.",
+          "faster": "“{{name}} makes you faster!” By {{ms}} ms on average. Chance alone brings about a difference at least this large in {{chance}} % of tests.",
+          "slower": "“{{name}} makes you slower!” By {{ms}} ms on average. Chance alone brings about a difference at least this large in {{chance}} % of tests.",
+          "several": "{{hits}} colours lie beyond the lines, and each would make a headline. Yet none of them works.",
+          "again_none": "Tested once more on new people: no hit is confirmed. It was chance.",
+          "again_held": "Tested once more on new people and confirmed: {{held}} of {{hits}}. Even twice in a row it can be chance, for no colour works here."
+        }
+      },
+      "sweet": {
+        "answer": "By searching in many places and showing only the hit. With a single colour, chance sets off the alarm in 5 % of tests. With twenty colours it has twenty opportunities: the study then reports at least one colour in 64.2 % of cases, although none works. From as few as 14 colours on, a false alarm is likelier than none.",
+        "again": "Checking again helps. Whoever repeats the hit with new people asks only one question instead of twenty. With the 5 % line, a false alarm passes this second test in only one case in 40, for it would have to stick out on the same side once more.",
+        "strict": "Or one draws the line more strictly. Bonferroni’s rule shares the 5 % out among the twenty colours, 0.25 % for each. Then the whole study errs in only 4.9 % of cases. This has its price: a colour that really made people faster by 22.4 ms would be found in only 41 of 100 studies instead of 80.",
+        "salmon": "This is not just a game. Craig Bennett and his team put a dead salmon into a brain scanner and showed it photos of people. A typical image from such a scanner consists of some 130,000 points, and each is tested on its own. Without correction a few points in the fish’s brain cavity lit up, as if it were thinking along. With correction none was left.",
+        "comic": "The idea of the twenty colours comes from a comic by Randall Munroe, “Significant” (xkcd 882, 2011). There jelly beans are said to cause acne, and there too it is green that gets the blame."
+      },
+      "model": {
+        "intro": "Reaction times vary from person to person. So two groups are never exactly as fast as each other on average, even if what they eat has no effect at all. A test asks whether the difference is larger than chance mostly makes it.",
+        "error": "This is how much the difference of two groups varies by chance, 8 ms here. At 5 % the line lies at 1.96 times that, so at 15.7 ms up and down.",
+        "any": "That one colour gives no false alarm has the probability 1 − α. That all stay silent is the product of m such numbers. The rest is the probability of at least one false alarm. This holds if every colour is tested on people of its own.",
+        "average": "This many false alarms a study gives on average. With 20 colours and 5 % it is exactly one.",
+        "strict": "Bonferroni’s rule: every single colour gets a stricter line, which chance passes in only α′ of the tests. Then the risk of the whole study stays at α at most.",
+        "bayestest_link": "Why a single alarm can be false even with a good test is shown by:",
+        "planeholes_link": "What happens when one gets to see only part of the cases is shown by:"
+      },
+      "computed": {
+        "invented": "The people, their reaction times and the colour that works are invented; nobody was tested. The assumption is that individual people’s times scatter about their mean by 40 ms. Another scatter shifts the lines in milliseconds but does not change how often chance passes them.",
+        "draw": "For every colour the computer draws the difference of the two groups straight from a bell curve about zero, and a second one for the retest. Every study has a number, so the same hundred studies come back if you change only the line. The percentages in the tiles are not counted but computed from the formulas.",
+        "left_out": "Left out is that real studies often question the same people several times; then false alarms come in clusters, and the formula no longer holds exactly. There are also milder rules than Bonferroni’s that overlook fewer real effects. And whoever goes on measuring until there is a hit does not even need several colours."
+      },
+      "symbols": {
+        "s": "scatter of the difference of two groups",
+        "sigma": "scatter of individual people’s times, 40 ms here",
+        "n": "people in each group, 50 here",
+        "P": "probability of at least one false alarm",
+        "alpha": "share of tests in which chance passes the line",
+        "m": "number of colours tested",
+        "strict": "stricter share for every single colour",
+        "k": "false alarms per study, on average"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "twentytests_s": "scatter of the difference of two groups",
+        "twentytests_sigma": "scatter of individual people’s times, 40 ms here",
+        "twentytests_n": "people in each group, 50 here",
+        "twentytests_P": "probability of at least one false alarm",
+        "twentytests_alpha": "share of tests in which chance passes the line",
+        "twentytests_m": "number of colours tested",
+        "twentytests_strict": "stricter share for every single colour",
+        "twentytests_L": "line beyond which a difference counts as a hit",
+        "twentytests_Q": "probability of finding a colour that works",
+        "twentytests_Phi": "share of the bell curve below a value",
+        "twentytests_d": "effect of the colour that works, 22.4 ms",
+        "twentytests_N": "expected studies with a false alarm, of a hundred"
+      },
+      "cases": {
+        "twentytests": {
+          "hundred": {
+            "title": "A hundred tests: 99.4 %",
+            "setting": "100 colours, 5 % per colour.",
+            "reads": "One minus the product of a hundred factors of 0.95.",
+            "why": "Checks the risk with very many tests: a false alarm is then almost certain."
+          },
+          "strict": {
+            "title": "Bonferroni with twenty colours: 0.25 %",
+            "setting": "20 colours, 5 % for the whole study.",
+            "reads": "5 % divided by 20.",
+            "why": "Checks how rarely chance may pass the stricter line."
+          },
+          "twenty": {
+            "title": "Twenty colours: 64.2 %",
+            "setting": "20 colours, 5 % per colour.",
+            "reads": "One minus the product of twenty factors of 0.95.",
+            "why": "Checks the page’s most important number.",
+            "step": "The source’s formula with m = 20: 0.95 to the power of 20 is 0.3585, the rest up to 1 is 0.6415."
+          },
+          "line": {
+            "title": "Where the line lies: 15.7 ms",
+            "setting": "5 % per colour.",
+            "reads": "1.96 times the scatter of the difference.",
+            "why": "Checks the height of the dashed lines.",
+            "step": "One source gives the scatter of the difference: 40 ms times √(2/50) is 8 ms. The other gives the factor 1.96 for 95 % of the bell curve. Together 15.68 ms."
+          },
+          "found": {
+            "title": "Finding a colour that works: 80 %",
+            "setting": "5 % per colour; assumed effect 22.4 ms.",
+            "reads": "The share of a bell curve shifted by 22.4 ms that lies beyond the line.",
+            "why": "Checks how often a test notices a real effect.",
+            "step": "The source tests upwards only and so takes 1.64. Here the line holds on both sides, hence 1.96. With 22.4/8 = 2.8 this leaves 1 − Φ(1.96 − 2.8) = 1 − Φ(−0.84) = 0.7995."
+          },
+          "lot": {
+            "title": "A hundred studies counted",
+            "setting": "20 colours, 5 % per colour, the page’s hundred studies.",
+            "reads": "A hundred times the probability of at least one false alarm.",
+            "why": "Checks whether the drawn studies raise the alarm as often as the formula says.",
+            "step": "The source’s formula gives 0.6415, so 64.15 for a hundred studies. A count varies by about 5; twice that is allowed."
+          }
+        }
+      }
+    }
+  }
+}

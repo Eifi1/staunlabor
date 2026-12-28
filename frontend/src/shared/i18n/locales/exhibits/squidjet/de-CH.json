@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "squidjet": {
+      "at": {
+        "squid": "Ein Kalmar schwebt im Wasser. Sein Körper steckt in einem muskulösen Sack, dem Mantel, und der ist voll Meerwasser. Droht Gefahr, zieht sich der Mantel zusammen: Das Wasser schiesst durch ein kurzes Rohr, den Trichter, hinaus, und der Kalmar schnellt in die andere Richtung, mit dem Hinterende voran.",
+        "act": "Lassen Sie ihn einmal pressen und sehen Sie, wie weit er kommt. Geben Sie ihm dann mehr Wasser, einen schnelleren Strahl oder mehrere Stösse hintereinander. Zwischen zwei Stössen muss er neues Wasser holen, und das bremst."
+      },
+      "view_scene": "Der Kalmar von der Seite, darunter der Weg in Körperlängen",
+      "view_speed": "Das Tempo des Kalmars über drei Sekunden",
+      "view_trick": "Das Tempo nach einem Stoss mit gleicher Arbeit, je nach Wassermenge",
+      "ruler": "Körperlängen vom Start",
+      "speed": {
+        "axis": "Tempo (m/s)",
+        "time": "Zeit (s)",
+        "caption": "Farbig hinterlegt: der Mantel presst. Danach saugt er Wasser an und wird langsamer. Folgt kein Stoss mehr, gleitet er nur noch."
+      },
+      "trick": {
+        "axis": "Tempo nach dem Stoss (m/s)",
+        "water": "Wasser, in % der Körpermasse",
+        "little": "wenig, schnell",
+        "much": "viel, langsam",
+        "caption": "Jeder Punkt der Kurve kostet gleich viel Arbeit. Je mehr Wasser der Kalmar wirft, desto langsamer ist der Strahl und desto schneller wird er selbst. Der Punkt: der Kalmar vom Anfang der Seite."
+      },
+      "play": {
+        "title": "Pressen und davonschiessen",
+        "hint": "Der Kalmar beginnt in Ruhe und voll Wasser. Jeder Stoss dauert 0.2 s, das Nachfüllen 0.3 s. Gezeigt werden drei Sekunden, verlangsamt.",
+        "go": "Pressen",
+        "caption": "Das Bild schwimmt mit: Der Kalmar bleibt stehen, Wasser und Massstab ziehen vorbei. Farbig im Körper: das Wasser im Mantel. Der Pfeil zeigt das Tempo, gemessen am höchsten dieses Laufs. Der Kalmar ist eine Skizze, der Strahl nur angedeutet.",
+        "water": "Wasser im Mantel",
+        "water_hint": "in Prozent der Körpermasse",
+        "jet_m_s": "Tempo des Strahls",
+        "jet_m_s_hint": "vom Kalmar aus gesehen",
+        "jets": "Stösse",
+        "jets_hint": "hintereinander, dazwischen füllt er nach",
+        "drag": "Widerstandsbeiwert",
+        "drag_hint": "0: ohne Widerstand; 0.05: Stromlinie; 0.5: plump",
+        "top": "Höchstes Tempo",
+        "lengths": "Höchstes Tempo, in Körperlängen pro Sekunde",
+        "second": "Weg nach 1 s, in Körperlängen",
+        "end": "Weg nach 3 s, in Körperlängen",
+        "thrust": "Schub",
+        "weights": "Schub, verglichen mit dem Körpergewicht",
+        "work": "Arbeit eines Stosses",
+        "kept": "Davon im Körper nach dem ersten Stoss",
+        "efficiency": "Raketen-Wirkungsgrad beim höchsten Tempo",
+        "status": {
+          "ready": "Der Kalmar steht still, {{water}} g Wasser im Mantel, bei {{body}} g Körper.",
+          "squeeze": "{{t}} s: {{v}} m/s, {{way}} Körperlängen vom Start. Der Mantel presst Wasser nach hinten.",
+          "refill": "{{t}} s: {{v}} m/s, {{way}} Körperlängen vom Start. Er saugt Wasser an und wird langsamer.",
+          "glide": "{{t}} s: {{v}} m/s, {{way}} Körperlängen vom Start. Voll Wasser gleitet er weiter.",
+          "done": "Nach {{t}} s: {{way}} Körperlängen vom Start, noch {{v}} m/s."
+        }
+      },
+      "model": {
+        "intro": "Wer etwas wegwirft, wird in die Gegenrichtung gestossen. Eine Rakete wirft Gas, der Kalmar Wasser. Je mehr Wasser in jeder Sekunde hinausgeht und je schneller es ist, desto stärker der Schub.",
+        "push": "Der Schub ist die Wassermasse pro Sekunde mal das Tempo des Strahls.",
+        "refill": "Das Nachfüllen: Das neue Wasser ruhte im Meer und muss ab jetzt mitschwimmen. Der Schwung verteilt sich auf mehr Masse, also sinkt das Tempo, hier ohne den Widerstand des Wassers gerechnet.",
+        "numbers": "Der Kalmar der Seite wiegt 350 g und ist 25 cm lang. Er wirft 175 g Wasser in 0.2 s mit 7 m/s nach hinten. Das gibt 6.1 N Schub, 1.8-mal sein Gewicht an Land. So kommt er in diesem Modell auf 2.6 m/s, 10.1 Körperlängen pro Sekunde. Beim Nachfüllen fällt er auf 1.6 m/s. Nach einer Sekunde ist er 6.4 Körperlängen weit, nach drei Sekunden 16.1.",
+        "again": "Mit jedem weiteren Stoss wird er schneller, aber immer weniger: 4.0 m/s nach zwei, 5.2 m/s nach sechs Stössen. Je schneller er ist, desto mehr davon nehmen Widerstand und Nachfüllen wieder weg: nach dem ersten Stoss gut ein Drittel, nach dem sechsten fast alles. Ob die Muskeln eines echten Kalmars sechs volle Stösse in drei Sekunden schaffen, sagt das Modell nicht.",
+        "measured": "Gemessen sind beim Kalmar Loligo opalescens rund 10 Mantellängen pro Sekunde (Zhu und Xiao, 2022). Das ist eine andere Einheit als unsere: Dort zählt nur der Mantel, hier das ganze Tier mit den Armen. Am Mantel gemessen ist der Kalmar im Modell also schneller als der echte. Das Tempo des Strahls haben wir gewählt. Für Kalmare werden Spitzen von 6.7 bis 11 m/s geschätzt, und damit ergibt das Modell 9.7 bis 15.7 Körperlängen pro Sekunde.",
+        "chosen": "Von uns gewählt sind die 350 g, die 0.2 s und die 7 m/s. Die Wassermenge folgt einem Satz der Kalmarforscher O’Dor und Webber (1991): Ein solches Tier könne nicht atmen, ohne fast die Hälfte seiner Körpermasse zu bewegen."
+      },
+      "computed": {
+        "motion": "Oben der Stoss: Der Strahl schiebt, das Wasser hält zurück. Unten das Nachfüllen: Das ruhende Wasser bremst, weil es auf das Tempo des Kalmars kommen muss. Ist er voll, bleibt nur D.",
+        "drag": "Der Widerstand wächst mit dem Quadrat des Tempos. Der Körper ist hier ein Ellipsoid, leer fünfmal so lang wie dick; das Wasser im Mantel macht ihn dicker, und damit wächst A.",
+        "steps": "Gerechnet wird in 600 Schritten von 5 ms. Mitbewegt wird auch etwas Meerwasser rund um den Körper, ein Zehntel der Körpermasse. Dieser Wert und der Beiwert 0.05 stammen aus einer Arbeit über einen Roboter nach dem Vorbild des Kraken (Weymouth und andere, 2014).",
+        "left_out": "Weggelassen: Der echte Strahl schwillt an und ab, hier ist er gleichmässig. Ein voller Körper nimmt mehr Wasser rundherum mit und bekommt beim Schrumpfen einen Teil des Schwungs zurück; beim Roboter war die Kraft dadurch im besten Moment 30 % grösser als der Schub des Strahls. Arme, Flossen und ein schräger Strahl fehlen ebenso, und auch die Verluste im Muskel."
+      },
+      "sweet": {
+        "answer": "Er wirft hier in 0.2 s halb so viel Wasser nach hinten, wie sein Körper ohne dieses Wasser wiegt, hat eine schlanke Form und kann es gleich wieder tun. Eine Rakete muss ihren ganzen Treibstoff vom Start an mitschleppen. Der Kalmar schwimmt in seinem.",
+        "price": "Der schnelle Strahl ist aber teuer. Ein Stoss kostet hier 4.3 J, und nur 27 % davon stecken danach als Bewegung im Körper. Der Rest treibt mit dem weggeworfenen Wasser und dem Wasser um den Kalmar davon.",
+        "work": "Für denselben Schwung p braucht doppelt so viel Wasser nur halb so viel Arbeit: Das Tempo zählt im Quadrat, die Masse nur einfach.",
+        "same": "Mit gleich viel Arbeit könnte er so viel Wasser werfen, wie er selbst wiegt, mit nur 4.9 m/s: Er käme auf 3.1 statt 2.6 m/s. Mit 20 % Wasser und 11.1 m/s wären es 1.8 m/s. Weit kommt er mit viel Wasser trotzdem nicht: Nach drei Sekunden sind es 15.5 Körperlängen statt 16.1, denn das neue Wasser macht ihn schwer.",
+        "fish": "Ein Fisch schiebt mit der Schwanzflosse viel Wasser langsam weg. Nach Webber und O’Dor kann selbst der beste Kalmar für das halbe Tempo eines durchschnittlichen Fisches doppelt so viel Energie brauchen. Der Fluchtstrahl selbst ist besser als sein Ruf: Bei ausgewachsenen Kalmaren, die schon schwammen, gingen im Mittel 88 % der Strahlarbeit in den Vortrieb (York und andere, 2020). Für Fische nennt dieselbe Arbeit 74 bis 97 %. Das Nachfüllen ist dabei nicht mitgezählt.",
+        "rocket": "Eine Rakete, die ebenfalls Wasser wirft:",
+        "rocketequation": "Warum es teuer ist, den Treibstoff mitzunehmen:",
+        "propeller": "Viel und langsam schieben spart auch beim Propeller:"
+      },
+      "symbols": {
+        "F": "Schub",
+        "q": "Wasser, das pro Sekunde den Mantel verlässt oder füllt",
+        "u": "Tempo des Strahls, vom Kalmar aus gesehen",
+        "v1": "Tempo vor dem Nachfüllen",
+        "v2": "Tempo danach",
+        "m": "Masse des Körpers",
+        "w": "Masse des Wassers im vollen Mantel",
+        "a": "Wasser rundherum, das mitschwimmt",
+        "M": "alles, was sich mitbewegt: Körper, Wasser im Mantel und rundherum",
+        "v": "Tempo des Kalmars",
+        "t": "Zeit",
+        "D": "Widerstand des Wassers",
+        "rho": "Dichte des Meerwassers",
+        "C": "Widerstandsbeiwert",
+        "A": "Querschnitt des Körpers",
+        "E": "Arbeit eines Stosses",
+        "p": "Schwung (Impuls) des Wassers, vom Kalmar aus gesehen"
+      }
+    },
+    "checks": {
+      "cases": {
+        "squidjet": {
+          "thrust": {
+            "title": "Der Schub: 6.1 N",
+            "setting": "Der Kalmar der Seite: 175 g Wasser in 0.2 s, Strahl 7 m/s.",
+            "reads": "Wikipedia: Schub ist Masse pro Sekunde mal Strahltempo. York und andere: Spitzen von 6.7 bis 11 m/s bei Kalmaren.",
+            "why": "Prüft den Schub, den die Seite zeigt. Erlaubt: 10⁻⁹."
+          },
+          "efficiency": {
+            "title": "Der Wirkungsgrad einer Rakete: 65 %",
+            "setting": "Derselbe Kalmar beim höchsten Tempo.",
+            "reads": "Zhu und Xiao: 2·V·Vⱼ/(V² + Vⱼ²), gleich wie bei einer Rakete.",
+            "why": "Prüft die Formel am Tempo, das die Seite selbst ausrechnet. Erlaubt: 10⁻⁹."
+          },
+          "rocket": {
+            "title": "Ein Stoss ohne Widerstand: 2.62 m/s",
+            "setting": "Derselbe Kalmar, Widerstandsbeiwert 0.",
+            "reads": "Wikipedia: die Raketengleichung. Weymouth und andere: Ein Zehntel der Masse bewegt sich rundherum mit.",
+            "why": "Prüft die Zeitschritte des Stosses. Erlaubt: 10⁻⁶.",
+            "step": "Das mitbewegte Wasser zählt vor und nach dem Stoss zur Masse: 350 + 175 + 35 = 560 g am Anfang, 385 g am Ende. 7 m/s mal der natürliche Logarithmus von 560/385 gibt 2.62 m/s."
+          },
+          "refill": {
+            "title": "Nachgefüllt: 1.80 m/s",
+            "setting": "Derselbe Kalmar ohne Widerstand, nach 0.5 s.",
+            "reads": "Wikipedia: die Bewegungsgleichung für einen Körper, der Masse aufnimmt.",
+            "why": "Prüft die Zeitschritte des Nachfüllens. Erlaubt: 10⁻⁶.",
+            "step": "Das neue Wasser ruht und bringt keinen Schwung mit, also bleibt Masse mal Tempo gleich. 2.62 m/s mal 385/560 gibt 1.80 m/s."
+          },
+          "steps": {
+            "title": "Drei Sekunden in kleinen Schritten: 16.1 Körperlängen",
+            "setting": "Der Kalmar der Seite mit Widerstand.",
+            "reads": "Wikipedia: die Bewegungsgleichung mit veränderlicher Masse und die Dichte des Meerwassers. Weymouth und andere: Beiwert 0.05 für ein schlankes Ellipsoid.",
+            "why": "Prüft den ganzen Lauf mit einer zweiten, einfacheren Rechnung. Erlaubt: 10⁻⁴.",
+            "step": "300 000 Schritte von einem Hunderttausendstel einer Sekunde: In jedem ändert die Kraft von Strahl, neuem Wasser und Widerstand das Tempo ein wenig, und das Tempo den Weg."
+          }
+        }
+      },
+      "symbols": {
+        "squidjet_u": "Tempo des Strahls, vom Kalmar aus gesehen",
+        "squidjet_v": "Tempo des Kalmars",
+        "squidjet_m": "Masse des Körpers",
+        "squidjet_w": "Masse des Wassers im vollen Mantel",
+        "squidjet_a": "Wasser rundherum, das mitschwimmt",
+        "squidjet_v1": "Tempo nach dem Stoss",
+        "squidjet_M": "alles, was sich mitbewegt",
+        "squidjet_F": "Schub",
+        "squidjet_tau": "Dauer eines Stosses",
+        "squidjet_eta": "Wirkungsgrad des Strahls",
+        "squidjet_v2": "Tempo nach dem Nachfüllen",
+        "squidjet_t": "Zeit",
+        "squidjet_q": "Wasser pro Sekunde, hinaus oder hinein",
+        "squidjet_D": "Widerstand des Wassers"
+      }
+    }
+  }
+}

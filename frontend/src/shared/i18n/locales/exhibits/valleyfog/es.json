@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "valleyfog": {
+      "at": {
+        "valley": "Un valle en otoño, cortado de lado a lado, con un pueblo en el fondo y un refugio 600 m más arriba. Azul es el aire más frío que al anochecer: cuanto más azul, más frío. Gris es la niebla. La línea discontinua es la tapa: hasta ahí hace más calor al subir; por encima, otra vez más frío.",
+        "page": "Deje pasar tres noches y tres días, dos horas en cada segundo. Fíjese en la temperatura del pueblo y del refugio. Después ponga diciembre."
+      },
+      "view_scene": "Un valle en corte: abajo aire frío y niebla sobre el pueblo, encima un refugio en la ladera",
+      "view_profile": "Gráfico: temperatura y punto de rocío del aire desde el fondo del valle hasta 1000 m más arriba",
+      "view_days": "Gráfico: hasta dónde llegan el aire frío y la niebla en tres noches y días",
+      "scene": {
+        "night": "Noche {{number}}, {{h}} h tras la puesta de sol",
+        "day": "Día {{number}}, {{h}} h tras la salida del sol"
+      },
+      "chart": {
+        "now": "Temperatura ahora",
+        "evening": "Temperatura la primera tarde",
+        "dew": "Punto de rocío: por debajo hay niebla",
+        "celsius": "°C",
+        "lid": "Tapa del aire frío, m sobre el fondo",
+        "fog": "Niebla",
+        "night": "Noche",
+        "hours": "Horas tras la primera puesta de sol"
+      },
+      "play": {
+        "title": "Tres noches en el valle",
+        "hint": "Ponga en marcha el reloj. Compare luego octubre y diciembre, y haga el valle estrecho o ancho por abajo.",
+        "caption": "Las alturas están a escala; la anchura del valle, las casas, el sol y la luna están dibujados libremente. Por encima de los bordes no se calcula nada.",
+        "profile_caption": "Los puntos son el pueblo y el refugio. En la zona gris el aire está más frío que su punto de rocío de la tarde: ahí hay niebla.",
+        "days_caption": "La línea vertical muestra dónde está el reloj.",
+        "month": "Mes",
+        "gap": "Aire de la tarde sobre su punto de rocío",
+        "gap_hint": "Es lo que tiene que enfriarse el aire del fondo del valle para que se forme niebla. Número pequeño: aire húmedo.",
+        "albedo": "Luz del sol que devuelve la niebla",
+        "albedo_hint": "Con niebla densa es del 60 al 90 %, según el manual de Roland Stull.",
+        "floor": "Anchura del fondo del valle",
+        "floor_hint": "Comparada con la anchura entre los bordes. 100 % significa una llanura, sin valle.",
+        "hours": "Tiempo tras la primera puesta de sol",
+        "tiles": {
+          "night": "Duración de la noche",
+          "lid": "Tapa en la primera salida del sol",
+          "floor": "En el pueblo en la primera salida del sol",
+          "plain": "Lo mismo en una llanura",
+          "loss": "Calor que pierde el suelo en 24 h",
+          "sun": "Sol de un día despejado"
+        },
+        "status": {
+          "none": "No hay aire frío en el valle: en el pueblo hay {{floor}} °C, en el refugio {{hut}} °C.",
+          "pool": "El aire frío alcanza {{lid}} m de altura en el valle, sin niebla. En el pueblo hay {{floor}} °C, en el refugio {{hut}} °C.",
+          "fog_day": "En el pueblo está gris y hay {{floor}} °C; en el refugio brilla el sol, con {{hut}} °C. La niebla llega a {{fog}} m de altura.",
+          "fog_night": "La niebla llega a {{fog}} m de altura. En el pueblo hay {{floor}} °C, en el refugio, bajo las estrellas, {{hut}} °C.",
+          "hut_in_fog": "La niebla llega a {{fog}} m de altura y también cubre el refugio. En el pueblo hay {{floor}} °C, en el refugio {{hut}} °C."
+        },
+        "first_fog": {
+          "none": "En estos tres días no se forma niebla.",
+          "stays": "La primera niebla llega {{from}} h después de la primera puesta de sol y se queda hasta el final de los tres días.",
+          "gone": "La primera niebla llega {{from}} h después de la primera puesta de sol y {{until}} h después de esa puesta ya no está."
+        }
+      },
+      "model": {
+        "night": "En una tarde corriente hace más frío arriba que abajo. En una noche despejada el suelo cede calor al cielo, y el aire que lo toca se enfría con él. El aire frío pesa más que el cálido. Baja por las laderas y se queda en el valle.",
+        "tub": "El valle se llena como una bañera. Al aire de más arriba no le falta calor; queda como estaba por la tarde. Así se invierte el orden: desde el pueblo hacia arriba primero hace más calor. Los especialistas lo llaman inversión.",
+        "profile": "La temperatura a la altura z, mientras z esté por debajo de la tapa h. En el modelo, ahí sube 1,5 °C cada 100 m, y por encima de la tapa baja 0,65 °C cada 100 m. Al final de la primera noche de octubre hay 1,1 °C en el pueblo, 7,3 °C en la tapa, a 410 m de altura, y 6,1 °C en el refugio.",
+        "lid": "¿Por qué no se mezcla? El aire pesado ya está abajo. Si se levanta, llega a un aire más ligero y vuelve a hundirse. Por eso también el humo y los gases de escape se quedan bajo la tapa.",
+        "fog": "Hasta esta altura llega la niebla, pero nunca por encima de la tapa. La niebla se forma donde el aire se enfría por debajo de su punto de rocío: entonces ya no puede retener todo el vapor, y este se convierte en gotitas. En octubre son 288 m en el modelo al final de la primera noche.",
+        "sun": "De día el sol tiene que devolver el calor. La niebla se defiende: es blanca y aquí devuelve tres cuartas partes de la luz. En el modelo, en octubre basta el resto, y 4,7 h después de la salida del sol la niebla ha desaparecido. En diciembre deja pasar solo 1,8 MJ de un día despejado por metro cuadrado, pero el suelo pierde 2,1 MJ en 24 h. Así, en el modelo la niebla crece de noche en noche, de 320 m a 366 m y 408 m.",
+        "link_mountain": "Por qué normalmente hace más frío al subir:"
+      },
+      "computed": {
+        "start": "Se calcula con el calor que le falta al aire desde la tarde. Decide hasta dónde llega el aire frío:",
+        "deficit": "A la izquierda, el calor que falta por metro cuadrado entre los bordes del valle. La primera línea es el enfriamiento, sumado capa por capa; arriba el valle es más ancho, de ahí las dos partes. La segunda línea se añade: el vapor que se convierte en gotitas cede calor, y la noche tiene que llevarse otro tanto.",
+        "halving": "Se busca la tapa h para un calor conocido. La página divide por la mitad la altura entre el fondo y el borde una y otra vez, hasta que la cuenta sale.",
+        "balance": "Así cambia el calor que falta en un día con niebla. El suelo pierde siempre lo mismo, también de día. El segundo término cuenta desde la salida hasta la puesta del sol y es la luz que la niebla deja pasar. Se calcula en pasos de una décima de hora; sin niebla el suelo devuelve todavía el 23 %.",
+        "assumed": "Se suponen 10 °C en el pueblo la primera tarde, una pérdida de 24 W/m² según un ejemplo del manual de Stull, un aumento del calor bajo la tapa dentro de lo medido en valles del oeste de Estados Unidos y un cielo sin nubes a 47° norte. Todo el calor de la luz que pasa va al aire; en realidad una parte se queda en el suelo y en secarlo.",
+        "left_out": "No se calcula: el viento, sobre todo la bise, el viento frío del nordeste de la meseta suiza; el aire cálido que pasa sobre el valle o desciende en un anticiclón; la sombra de las montañas; la nieve; ni que la niebla gruesa se enfría desde arriba, se mezcla y puede despegarse como niebla alta. El modelo no dice cuán densa es la niebla.",
+        "link_cloudform": "Dónde alcanza el aire su punto de rocío cuando sube en vez de quedarse quieto:"
+      },
+      "sweet": {
+        "trick": "El truco está en la forma. En una llanura el mismo frío se reparte entre mucho aire. En el valle confluye donde hay poco sitio. La misma noche de octubre que enfría el pueblo hasta 1,1 °C dejaría una llanura, en el modelo, solo en 3,9 °C.",
+        "shape": "Diciembre muestra lo reñida que está la lucha entre el sol y la niebla: si la niebla devuelve solo el 70 % de la luz en vez del 75, en el modelo desaparece la primera tarde. Aquí pequeñas diferencias deciden un día entero.",
+        "real": "La niebla de verdad obedece a más cosas que este modelo. Con un anticiclón sobre los Alpes, según MeteoSuiza, su límite superior se sitúa entre 800 y 900 m sobre el mar, y la bise lo eleva. En una gran cuenca de Estados Unidos, en invierno fueron sobre todo masas de aire cálido por encima las que formaron la tapa, no noches despejadas sueltas. El 28 de diciembre de 2025 un globo midió sobre Payerne −6 °C en el punto más frío y +8 °C unos cientos de metros más arriba.",
+        "link_foehn": "Cómo el viento que cruza las montañas calienta el valle:"
+      },
+      "symbols": {
+        "Tz": "temperatura a la altura z",
+        "z": "altura sobre el fondo del valle",
+        "T0": "temperatura en el fondo del valle por la tarde, 10",
+        "a": "descenso de la temperatura con la altura por la tarde, 0,0065",
+        "h": "altura de la tapa sobre el fondo del valle",
+        "k": "cuánto más frío que por la tarde hace con cada metro bajo la tapa, 0,0217",
+        "zN": "límite superior de la niebla sobre el fondo del valle",
+        "dT": "distancia del aire de la tarde a su punto de rocío",
+        "b": "descenso del punto de rocío con la altura, 0,0018",
+        "Q": "calor que le falta al aire, por metro cuadrado",
+        "rho": "densidad del aire, 1,2",
+        "cp": "capacidad calorífica del aire, 1003,5",
+        "f": "anchura del fondo del valle frente a la anchura entre los bordes",
+        "H": "altura de los bordes sobre el fondo del valle, 1000",
+        "L": "calor que cede el vapor al condensarse, 2 501 000",
+        "W": "agua que se ha condensado, por metro cuadrado",
+        "Qt": "calor que falta en el instante t",
+        "t": "tiempo tras la puesta de sol",
+        "q": "calor que pierde el suelo, 24",
+        "A": "parte de la luz que devuelve la niebla",
+        "S": "calor del sol en un día despejado",
+        "ta": "hora de la salida del sol",
+        "D": "duración del día"
+      }
+    },
+    "checks": {
+      "cases": {
+        "valleyfog": {
+          "sunlight": {
+            "title": "Sol por encima del aire: 32,2 MJ/m²",
+            "setting": "El ejemplo de la FAO: 3 de septiembre, 20° sur. La página calcula con 47° norte.",
+            "reads": "En la página está el valor del mes tras atravesar aire despejado: el sol de un día despejado.",
+            "why": "Comprueba cuánto calor puede traer el sol en un día. La FAO, la organización de la ONU para la agricultura, lo calcula paso a paso."
+          },
+          "daylight": {
+            "title": "Duración del día: 11,7 h",
+            "setting": "El mismo ejemplo: 3 de septiembre, 20° sur.",
+            "reads": "En la página está la duración de la noche; día y noche suman 24 h.",
+            "why": "Comprueba cuánto duran el día y la noche. De eso depende quién gana, el sol o la niebla."
+          },
+          "clears": {
+            "title": "La niebla desaparece a las 17,9 h",
+            "setting": "El ejemplo de Stull: día de 12 h, niebla desde 3 h después de la puesta de sol, 60 % devuelto. La página solo ajusta el 60 %.",
+            "reads": "Cuándo desaparece la primera niebla. En la página sale otro tiempo, porque el día, el sol y el comienzo son otros.",
+            "why": "Comprueba el balance entre pérdida y sol: a las 17,9 h el sol ha dado tanto como ha perdido el suelo."
+          },
+          "rises": {
+            "title": "Bajo la tapa hace 1,52 K más cada 100 m",
+            "setting": "Octubre, en la primera salida del sol.",
+            "reads": "La pendiente de la temperatura bajo la tapa.",
+            "why": "Comprueba que en el lago de aire frío de verdad hace más calor al subir, y no solo menos frío del que tocaría.",
+            "step": "Lo medido es la temperatura que tendría el aire si se llevara a una misma altura: sube de 0,020 a 0,035 K por metro, aquí 0,025. Al levantarlo, el aire se enfría 9,80665/1003,5 = 0,00977 K por metro. Quedan 0,01523 K por metro."
+          },
+          "plain": {
+            "title": "Aire frío en una llanura seca: 322 m de altura",
+            "setting": "Diciembre, fondo del valle 100 %, punto de rocío 10 K más bajo, en la primera salida del sol.",
+            "reads": "La tapa en la primera salida del sol.",
+            "why": "Comprueba las divisiones por la mitad: sin laderas ni niebla, la altura se despeja a mano.",
+            "step": "La noche dura 15,67 h. Con 24,08 W/m² faltan al final 1,359 MJ/m². El doble, dividido por 1,2 · 1003,5 · 0,02173, y de ahí la raíz: 322,3 m."
+          },
+          "pool": {
+            "title": "A un lago de aire frío de 400 m le faltan 1,093 MJ/m²",
+            "setting": "Octubre, 4 K sobre el punto de rocío, fondo del valle 30 %, 12,6 h tras la puesta de sol.",
+            "reads": "La tapa del dibujo está entonces a 400 m.",
+            "why": "Comprueba la suma con ladera y niebla por otro camino.",
+            "step": "Sumado centímetro a centímetro: el calor que le falta a cada capa, más el calor del vapor que se ha condensado en ella, por su anchura. La página hace lo primero con una fórmula y lo segundo en 20 tramos."
+          }
+        }
+      },
+      "symbols": {
+        "valleyfog_phi": "latitud, negativa en el sur",
+        "valleyfog_delta": "altura del sol sobre el ecuador celeste, como ángulo",
+        "valleyfog_omega": "mitad del arco diurno del sol, como ángulo",
+        "valleyfog_Q": "calor que le falta al aire, por metro cuadrado",
+        "valleyfog_h": "altura de la tapa sobre el suelo",
+        "valleyfog_k": "cuánto más frío que por la tarde hace con cada metro bajo la tapa, 0,0217",
+        "valleyfog_rho": "densidad del aire, 1,2",
+        "valleyfog_cp": "capacidad calorífica del aire, 1003,5",
+        "valleyfog_Ra": "calor del sol en un día, por encima del aire",
+        "valleyfog_G": "calor del sol en un minuto, 0,0820",
+        "valleyfog_d": "efecto de la distancia al sol, cercano a 1",
+        "valleyfog_D": "duración del día",
+        "valleyfog_t": "tiempo buscado tras la puesta de sol",
+        "valleyfog_t0": "momento en que se forma la niebla",
+        "valleyfog_ta": "hora de la salida del sol",
+        "valleyfog_q": "pérdida del suelo como enfriamiento por altura, 0,02",
+        "valleyfog_A": "parte de la luz que devuelve la niebla",
+        "valleyfog_S": "calor del sol del día, expresado del mismo modo",
+        "valleyfog_rise": "aumento de la temperatura con la altura",
+        "valleyfog_gamma": "aumento de la temperatura, llevada a una misma altura, 0,025",
+        "valleyfog_g": "aceleración de la gravedad, 9,80665",
+        "valleyfog_z": "altura sobre el fondo del valle",
+        "valleyfog_L": "calor que cede el vapor al condensarse, 2 501 000",
+        "valleyfog_w": "agua condensada en un metro cúbico",
+        "valleyfog_b": "anchura del valle a la altura z frente a la anchura entre los bordes"
+      }
+    }
+  }
+}

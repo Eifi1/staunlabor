@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "hashing": {
+      "at": {
+        "task": "Kapott egy fájlt: szerződést, programot, fényképet. Vajon pontosan olyan-e még, amilyennek elküldték? Mindent betűről betűre összevetni fáradságos, és az eredeti sokszor nincs is kéznél.",
+        "page": "Ezért van a fájloknak ujjlenyomata: egy eljárás bármilyen hosszú szövegből mindig 256 bites számot készít, vagyis 256 nullát és egyest. Változtasson meg lent egyetlen betűt, és nézze meg, mi marad az ujjlenyomatból."
+      },
+      "view_prints": "Két négyzet, egyenként 256 mezővel: a két szöveg ujjlenyomata, és egy harmadik, amely az eltérő mezőket mutatja",
+      "view_course": "Diagram: hány bitben tér el a két ujjlenyomat az egyes körök után, szaggatott vonallal a felénél",
+      "view_trail": "Két tábla, körönként egy sorral: mely bitekben tér el a két szöveg új A és E szava",
+      "view_search": "Diagram: átlagosan hány próba kell, amíg egy rövid ujjlenyomat másodszor is előfordul, a hosszától függően",
+      "play": {
+        "title": "Egy betű megváltoztatása",
+        "hint": "Írjon saját szövegeket, vagy válasszon egy változtatást. Az ujjlenyomat 64 körben készül el; egyenként is végignézheti őket.",
+        "text": "1. szöveg",
+        "text_hint": "Legfeljebb {{most}} bájt. Egy ékezet nélküli betű egyet foglal el, az ü kettőt, egy kínai írásjegy hármat.",
+        "changed": "2. szöveg",
+        "change": "A 2. szöveg az 1. szöveg, de …",
+        "changes": {
+          "letter": "más az utolsó betű",
+          "swap": "két betű helyet cserél",
+          "stop": "pont van a végén",
+          "none": "nincs változás"
+        },
+        "rounds": "Kiszámolt körök",
+        "rounds_hint": "64 kör után kész az ujjlenyomat. Előtte a folyamatban lévő számításba lát bele.",
+        "caption_prints": "Minden mező egy bit, kitöltve, ha egyes. Jobbra azok a mezők vannak kitöltve, ahol a két ujjlenyomat eltér.",
+        "hex_first": "Az 1. szöveg ujjlenyomata, ahogy leírják",
+        "hex_second": "A 2. szöveg ujjlenyomata; félkövér: más, mint a másikban",
+        "caption_course": "Hány bit tér el az egyes körök után. Szaggatott vonal: a fele, 256-ból 128.",
+        "status": {
+          "same": "Kétszer ugyanaz a szöveg, kétszer ugyanaz az ujjlenyomat.",
+          "none": "Kész körök: {{round}} a 64-ből. A megváltoztatott hely még nem került sorra: nincs eltérés.",
+          "some": "Kész körök: {{round}} a 64-ből. Eltérő bitek: {{bits}} a 256-ból.",
+          "full": "Kész: eltérő bitek: {{bits}} a 256-ból, ez {{share}} %. A két szöveg nem azonos."
+        },
+        "tiles": {
+          "bits": "Eltérő bitek",
+          "share": "Arány",
+          "first_sum": "Az 1. szöveg betűösszege",
+          "second_sum": "A 2. szöveg betűösszege"
+        }
+      },
+      "search": {
+        "title": "Hasonmás keresése",
+        "hint": "Rövidítse az ujjlenyomatot az első néhány bitjére. Akkor hamar akad másik szöveg ugyanolyannal. Az oldal sorban kipróbálja az „1”, „2”, „3” és a további szövegeket.",
+        "caption": "Vonalak: átlagosan ennyi próba kell. Pontok: itt ennyi kellett. A bal oldali skála tízszeres lépésekben halad.",
+        "short": "Hossz bitben",
+        "short_hint": "Egy bittel több kétszer annyi lehetséges ujjlenyomatot jelent. A teljes ujjlenyomat 256 bites.",
+        "own": "Az 1. szöveg rövid ujjlenyomata:",
+        "match": "Ugyanilyen ujjlenyomatú szám: {{number}}. Ennyi próba kellett; átlagosan ennyi volna: {{mean}}.",
+        "twins": "Egy tetszőleges egyező pár jóval hamarabb jön: {{one}} és {{other}}. A próbák száma {{other}}; átlagosan ennyi volna: {{mean}}."
+      },
+      "chart": {
+        "first": "1. szöveg",
+        "second": "2. szöveg",
+        "apart": "Eltérés",
+        "bits": "Eltérő bitek",
+        "rounds": "Kiszámolt körök",
+        "word_a": "új A szó",
+        "word_e": "új E szó",
+        "tries": "Próbák",
+        "match": "mint az 1. szövegé",
+        "twins": "tetszőleges pár",
+        "short": "Az ujjlenyomat hossza bitben"
+      },
+      "model": {
+        "intro": "A számítás az SHA-256, az amerikai szabványügyi hivatal, a NIST közzétett eljárása. Nincs benne titok: bárki kiszámolhatja egy szöveg ujjlenyomatát, és ugyanazt kapja.",
+        "words": "A szöveget bitek soraként írjuk le, és 64 darab 32 bites szóra bővítjük, körönként egyre. Mellettük további nyolc szó áll, a-tól h-ig, amelyek rögzített számokkal indulnak. Minden körben mindegyik egy hellyel továbblép, kettőt pedig újra kiszámolunk:",
+        "round": "Az összegek túlcsordulnak: ami 32 biten túlmegy, elvész. Így minden kör behoz egy szót a szövegből, és összekeveri mindazzal, ami előtte volt.",
+        "turns": "A forgatás és az összekapcsolás egy megváltozott bitet három helyre oszt szét.",
+        "spread": "Egy példa: a „Staunlabor” és a „Staunlabos” egyetlen bitben tér el. Ez a 3. körben kerül sorra, utána 3 bit más. A 4. kör után 21, az 5. kör után 61, a 7. kör után már 127. A szám tovább nem nő, a fele körül ingadozik.",
+        "half": "A felénél nagyobb eltérés megint minta volna: ha minden bit megfordulna, mindent tudnánk. Ha minden bit olyan, mint egy pénzfeldobás, átlagosan 128 tér el, és a szám többnyire legfeljebb mintegy 8-cal más ennél.",
+        "exist": "Hasonmásoknak lenniük kell, hiszen több szöveg van, mint ujjlenyomat. Csak az a kérdés, meddig kell keresni. Vagy egy adott ujjlenyomathoz keresünk szöveget:",
+        "match": "12 bitnél ez 4096 próba.",
+        "twins": "Vagy bármilyen pár megteszi. Akkor minden új szöveg az összes korábbival szemben számít, és sokkal gyorsabban megy: 12 bitnél átlagosan 81 próba után.",
+        "whole": "A teljes ujjlenyomatnak 2²⁵⁶ lehetősége van, ez 78 jegyű szám. Tegyük fel, hogy valaki másodpercenként egybillió szöveget próbál ki: az első párig átlagosan több mint 10¹⁹ évre volna szüksége, ez 20 jegyű szám.",
+        "older": "Ez addig igaz, amíg nincs jobb módszer a próbálkozásnál. A régebbi SHA-1 eljáráshoz találtak rövidebb utat: 2017-ben kutatók két különböző fájlt mutattak be azonos ujjlenyomattal. A Wikipédia szerint a teljes SHA-256 ellen nem ismert ilyen támadás.",
+        "link_birthday": "Hogy miért jön egy tetszőleges pár annyival hamarabb, azt itt láthatja:"
+      },
+      "computed": {
+        "block": "Egy legfeljebb 55 bájtos szöveg belefér egy 64 bájtos blokkba, egy végjellel és a hosszával együtt. A hosszabb fájlokat blokkonként dolgozzák fel; ez az oldal egynél marad, hogy az egész számítás látszódjék.",
+        "look": "A végén a nyolc szóhoz hozzáadjuk a rögzített kezdőszámokat. Az oldal ezt minden korábbi kör után is megteszi. Ezek a köztes állapotok a mi betekintésünk a számításba; SHA-256-ujjlenyomat csak az utolsó.",
+        "count": "Így számolja meg az oldal, hány bit tér el r kör után.",
+        "search": "A kereséshez az oldal valóban egymás után kiszámolja az ujjlenyomatokat. Az átlagok felteszik, hogy minden ujjlenyomat olyan, mintha sorsolták volna.",
+        "left_out": "Nem mutatjuk: a több blokkból álló fájlokat, a jelszavakhoz való, szándékosan lassú eljárásokat és a digitális aláírásokat."
+      },
+      "sweet": {
+        "answer": "Az ujjlenyomatból látszik: újra kiszámoljuk, és összevetjük a korábban feljegyzettel. Ha más, a fájl megváltozott. Ha ugyanaz, akkor gyakorlatilag biztosan a fájl is ugyanaz, és ehhez nem kellett az eredeti.",
+        "trick": "A titok a lavina. A megváltozott bit eleinte csak két új szóban van benne. Minden kör ezekből építi a következőket, és néhány kör után az eltérés mindenütt ott van. Ezért egy kis változás nem látszik kicsinek, és senki sem tapogatózhat egy kívánt ujjlenyomat felé.",
+        "caption": "A lavina az Ön két szövegére, körönként egy sor, a választott körig: kitöltve, ahol az új szavak bitjei eltérnek.",
+        "sweep": "Csak véletlen volna ennél az egy változtatásnál? Az oldal az 1. szöveg mind a {{flips}} bitjét egyenként megfordította. Az ujjlenyomat eltérő bitjeinek száma mindig {{low}} és {{high}} közé esett, átlagosan {{mean}} volt.",
+        "trust": "Egy feltétel marad: a feljegyzett ujjlenyomatnak olyan helyről kell származnia, amelyben Ön megbízik. Aki a fájlt is, a mellette álló ujjlenyomatot is kicseréli, észrevétlen marad.",
+        "passwords": "A jelszavakat is ujjlenyomatként tárolják, hogy egy ellopott lista ne árulja el rögtön őket. Ehhez azonban az SHA-256 egymagában túl gyors: túl sok jelszót lehetne végigpróbálni. Szándékosan lassú eljárásokat használnak, és minden jelszóhoz saját véletlen számot kevernek.",
+        "link_barcode": "A betűk összege a legegyszerűbb ellenőrzés, de nem veszi észre, ha két betű helyet cserél: a „Staunlabor” és a „Staunlabro” összege egyaránt 1051. Egy ellenőrző számjegy, amely sok ilyet észrevesz:",
+        "link_blockchain": "Ujjlenyomatok, amelyek egymást rögzítik:"
+      },
+      "symbols": {
+        "words": "a nyolc szó a kör előtt, egyenként 32 bit",
+        "fresh": "a két új szó",
+        "wt": "a szövegnek az a szava, amely a t. körben sorra kerül",
+        "kt": "a t. kör rögzített száma, egy prímszám köbgyökéből",
+        "ch": "választás: ahol e egyes, ott f bitje számít, különben g-é",
+        "maj": "többség: az a bit, amely a-ban, b-ben és c-ben legalább kétszer szerepel",
+        "sums": "részösszegek",
+        "turned": "az a szó, n hellyel jobbra forgatva; ami jobbra kiesik, balról visszajön",
+        "xor": "vagy-vagy: egyes, ahol a bitek különböznek",
+        "nbar": "az eltérő bitek átlagos száma",
+        "s": "szokásos eltérés ettől",
+        "n1": "átlagosan ennyi próba, amíg egy szövegnek az adott ujjlenyomata van",
+        "n2": "átlagosan ennyi próba, amíg két szöveg egyezik",
+        "b": "az ujjlenyomat hossza bitben",
+        "nr": "az eltérő bitek száma r kör után",
+        "xy": "az 1. és a 2. szöveg i. szava r kör után",
+        "hi": "rögzített kezdőszám, egy prímszám gyökéből",
+        "ones": "megszámolja egy szó egyeseit"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hashing": {
+          "abc": {
+            "title": "A szabványügyi hivatal példája: „abc”",
+            "setting": "Az 1. szöveg „abc”, mind a 64 kör.",
+            "reads": "Az 1. szöveg ujjlenyomatának első nyolc jele, ba7816bf, számként olvasva.",
+            "why": "Az egész számítást ellenőrzi: a NIST közzétette az „abc” ujjlenyomatát. Egyetlen hiba a 64 körben, és semmi sem egyezne."
+          },
+          "empty": {
+            "title": "A semminek is van ujjlenyomata",
+            "setting": "Az 1. szöveg üres, mind a 64 kör.",
+            "reads": "Az 1. szöveg ujjlenyomatának első nyolc jele, e3b0c442, számként olvasva.",
+            "why": "A végjelet és a hosszt ellenőrzi: üres szövegnél a blokk csak ezekből áll."
+          },
+          "halfway": {
+            "title": "A számítás közepén: a 32. kör után",
+            "setting": "Az 1. szöveg „abc”, 32 kör.",
+            "reads": "Az 1. szöveg ujjlenyomatának első nyolc jele a 32. körnél, ddbd225c, számként olvasva.",
+            "why": "A körök csúszkáját ellenőrzi: a NIST minden köztes állapotot is közzétett.",
+            "step": "A NIST szerint az A szó a 32. kör után 73b33bf5. Ehhez, mint a végén, hozzáadjuk a 6a09e667 kezdőszámot; az eredmény ddbd225c."
+          },
+          "half": {
+            "title": "Az összes bit fele: 128",
+            "setting": "Az 1. szöveg „Staunlabor”, mind a 80 bitje egyszer megfordítva.",
+            "reads": "Az átlag a trükkről szóló részben.",
+            "why": "A lavinát ellenőrzi: jó eljárásnál minden bit fél valószínűséggel változik. 80 számlálás átlaga 1,4 %-kal térhet el.",
+            "step": "256 bit, mindegyik ½ valószínűséggel más: átlagosan 256 · ½ = 128."
+          },
+          "match": {
+            "title": "Az 1. szöveg hasonmása: 4096 próba",
+            "setting": "Az ujjlenyomat 12 bitre rövidítve.",
+            "reads": "Az átlag a hossz csúszkája alatti első mondatban.",
+            "why": "A diagram felső vonalát ellenőrzi.",
+            "step": "Minden próba 2⁻¹² valószínűséggel talál. Az első találatig átlagosan ennek a reciproka kell: 4096."
+          },
+          "twins": {
+            "title": "Tetszőleges pár: 81 próba",
+            "setting": "Az ujjlenyomat 12 bitre rövidítve.",
+            "reads": "Az átlag a hossz csúszkája alatti második mondatban.",
+            "why": "A diagram alsó vonalát ellenőrzi, a születésnap-problémát 4096 napos évvel.",
+            "step": "Az oldal tagonként adja össze az összeget; itt Ramanujan matematikus sora áll helyette, M = 4096 értékkel. Az eredmény 80,88."
+          }
+        }
+      },
+      "symbols": {
+        "hashing_f0": "az ujjlenyomat első 32 bitje",
+        "hashing_f32": "ugyanez 32 kör után",
+        "hashing_h0": "rögzített kezdőszám, 6a09e667",
+        "hashing_a32": "az A szó a 32. kör után",
+        "hashing_nbar": "az eltérő bitek átlagos száma",
+        "hashing_n1": "átlagosan ennyi próba egy adott ujjlenyomatú szövegig",
+        "hashing_n2": "átlagosan ennyi próba egy tetszőleges egyező párig",
+        "hashing_b": "az ujjlenyomat hossza bitben, itt 12",
+        "hashing_m": "a lehetséges ujjlenyomatok száma"
+      }
+    }
+  }
+}

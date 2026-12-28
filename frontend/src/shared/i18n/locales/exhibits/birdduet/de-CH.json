@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "birdduet": {
+      "at": {
+        "bird": "Manche Singvögel geben zwei Töne zugleich von sich, und die beiden müssen nicht zusammenpassen. Bei einem Flötenvogel (Gymnorhina tibicen) aus Australien wurden links 1538 Hz und rechts 1775 Hz gemessen: ein Abstand von rund zweieinhalb Halbtönen, den es auf dem Klavier nicht gibt.",
+        "organ": "Das Stimmorgan der Vögel, die Syrinx, sitzt nicht oben in der Kehle, sondern unten, wo sich die Luftröhre in zwei Äste teilt. Bei Singvögeln steht in jedem Ast ein eigenes Paar Gewebepolster, die Labien. Streicht Atemluft hindurch, so schwingen sie.",
+        "page": "Die Seite zeigt beides: links die Gabel der Luftröhre mit den schwingenden Labien, rechts die Tonhöhen über der Zeit, wie in einem Sonagramm. Darunter steht der Schall, den beide Seiten zusammen ergeben."
+      },
+      "play": {
+        "title": "Zwei Töne, jeder für sich",
+        "hint": "Lassen Sie den einen Ton steigen und den anderen fallen. Schliessen Sie dann eine Seite.",
+        "way": "Die beiden Seiten singen",
+        "way_duet": "zugleich",
+        "way_relay": "nacheinander",
+        "open": "Offen",
+        "open_both": "beide",
+        "open_left": "nur links",
+        "open_right": "nur rechts",
+        "magpie": "Flötenvogel",
+        "mockingbird": "Spottdrossel",
+        "semitones": "HT",
+        "left_hz": "Linker Ton, Anfang",
+        "left_hz_hint": "So hoch singt die linke Seite zu Beginn der Silbe.",
+        "left_glide": "Linker Ton gleitet um",
+        "left_glide_hint": "In Halbtönen (HT) über die ganze Silbe; ein Minus heisst abwärts. 12 Halbtöne sind eine Oktave, die doppelte Frequenz.",
+        "right_hz": "Rechter Ton, Anfang",
+        "right_hz_hint": "So hoch singt die rechte Seite zu Beginn der Silbe.",
+        "right_glide": "Rechter Ton gleitet um",
+        "right_glide_hint": "In Halbtönen (HT) über die ganze Silbe; ein Minus heisst abwärts.",
+        "high_hz": "Anfang, rechte Seite",
+        "high_hz_hint": "Der Rotkardinal beginnt solche Silben bei 6 bis 7 kHz, also 6000 bis 7000 Hz.",
+        "switch_hz": "Wechsel nach links",
+        "switch_hz_hint": "Bei dieser Tonhöhe übernimmt die linke Seite. Beim Rotkardinal meist zwischen 3500 und 4000 Hz.",
+        "low_hz": "Ende, linke Seite",
+        "low_hz_hint": "Der Rotkardinal gleitet bis etwa 2000 Hz hinunter.",
+        "time": "Zeitpunkt in der Silbe",
+        "time_hint": "Die Silbe dauert hier eine halbe Sekunde. Das ist frei gewählt.",
+        "listen": "Anhören",
+        "sound_hint": "Stellen Sie die Lautstärke zuerst niedrig ein. Sie hören die Silbe im wirklichen Tempo, aus zwei reinen Sinustönen. Eine Vogelaufnahme ist es nicht.",
+        "caption": "Syrinx von hinten gesehen, in zehnfacher Zeitlupe; die Labien sind noch hundertmal langsamer und stark vergrössert gezeichnet. Dicke Linien: die Tonhöhen beider Seiten. Gestrichelt: So verliefe der rechte Ton, wenn er ein Oberton des linken wäre. Unten zehn Tausendstelsekunden des Schalls, farbig sein Anschwellen, wenn beide Seiten klingen.",
+        "left_tile": "Linke Seite",
+        "right_tile": "Rechte Seite",
+        "difference_tile": "Unterschied",
+        "swell_tile": "Von Schwellung zu Schwellung",
+        "status": {
+          "moves": "Der rechte Ton liegt zuerst {{from}}, am Ende {{to}} Halbtöne über dem linken (Minus: darunter). Obertöne einer einzigen Stimme würden ihren Abstand behalten.",
+          "kept": "Der rechte Ton bleibt {{from}} Halbtöne über dem linken (Minus: darunter). Nach den Linien allein könnten es auch zwei Obertöne einer einzigen Stimme sein.",
+          "same": "Beide Seiten singen denselben Ton: Zu hören ist nur einer.",
+          "only_left": "Nur die linke Seite ist offen, also klingt ein Ton allein: am Anfang {{from}} Hz, am Ende {{to}} Hz.",
+          "only_right": "Nur die rechte Seite ist offen, also klingt ein Ton allein: am Anfang {{from}} Hz, am Ende {{to}} Hz.",
+          "relay_both": "Rechts beginnt bei {{high}} kHz, bei {{change}} kHz übernimmt links und singt bis {{low}} kHz hinunter. In diesem Modell ist keine Naht zu sehen.",
+          "relay_left": "Nur die linke Seite ist offen: Der Anfang von {{high}} bis {{change}} kHz fehlt, erst danach klingt es bis {{low}} kHz.",
+          "relay_right": "Nur die rechte Seite ist offen: Der Ton gleitet von {{high}} bis {{change}} kHz und bricht ab. Das Stück bis {{low}} kHz fehlt."
+        }
+      },
+      "view": {
+        "label": "Die Syrinx, die Tonhöhen ihrer beiden Seiten und der Schall",
+        "windpipe": "Luftröhre",
+        "left": "links",
+        "right": "rechts",
+        "sings": "singt",
+        "silent": "still",
+        "sound": "Schall, 10 ms um den Zeitpunkt"
+      },
+      "model": {
+        "intro": "Im Modell singt jede Seite einen reinen Sinuston, beide gleich laut, und keine beeinflusst die andere. Über die Silbe gleitet jeder Ton so, wie das Ohr Schritte misst: in gleichen Zeiten um gleich viele Halbtöne. Im Bild, dessen Höhe nach Oktaven geteilt ist, wird daraus eine gerade Linie.",
+        "glide": "Die Tonhöhe zur Zeit t: Nach der ganzen Silbe ist sie um g Halbtöne gewandert, und zwölf davon verdoppeln die Frequenz.",
+        "sum": "Der Schall ist die Summe zweier Sinusschwingungen. Umgeformt ist es eine schnelle Schwingung, deren Ausschlag langsamer an- und abschwillt.",
+        "swell": "Der Schall schwillt so oft in der Sekunde an, wie sich die beiden Frequenzen unterscheiden. Beim Flötenvogel sind es 1775 − 1538 = 237 Mal, also alle 4.2 ms. Genau dieses Muster fanden die Forschenden in der Aufnahme, während beide Seiten sangen.",
+        "interval": "Der Abstand der beiden Töne in Halbtönen. Es kommt auf das Verhältnis der Frequenzen an, nicht auf ihren Unterschied.",
+        "overtones": "Auch eine einzige Stimme enthält mehrere Töne: ihre Obertöne beim Zwei-, Drei-, Vierfachen der Grundfrequenz. Gleitet die Stimme, so gleiten alle mit, und jedes Verhältnis bleibt. Zu Beginn liegt der rechte Ton hier eine Oktave über dem linken und könnte sein erster Oberton sein. Am Ende sind es noch drei Halbtöne: Das kann eine Stimme allein nicht.",
+        "left_out": "Weggelassen sind die eigenen Obertöne jeder Seite, der Einfluss von Luftröhre und Schnabel auf den Klang, der Atem und jede Wirkung der einen Seite auf die andere. Länge und Verlauf der Silbe sind frei gewählt, gemessen sind nur die Tonpaare der beiden Vögel, die sich wählen lassen. Auch bei der Spottdrossel kam der höhere Ton von der rechten Seite."
+      },
+      "computed": {
+        "no_steps": "Nichts wird in Zeitschritten gerechnet: Tonhöhe, Schall und Anschwellen folgen für jeden Zeitpunkt direkt aus Formeln.",
+        "turns": "Wie oft eine Seite bis zur Zeit t hin und her geschwungen ist: die Tonhöhe, über die Zeit aufsummiert. Bleibt der Ton gleich (g = 0), so ist es einfach die Frequenz mal die Zeit.",
+        "change": "Singen die Seiten nacheinander, so sagt diese Formel, nach welchem Teil der Silbe die linke übernimmt. Von 7 über 3.75 bis 2 kHz ist es fast genau die Hälfte.",
+        "sound": "Was Sie hören, ist dieselbe Summe, Wert für Wert ausgerechnet; nur der Anfang und das Ende sind weich ein- und ausgeblendet, damit es nicht knackt."
+      },
+      "sweet": {
+        "answer": "Der Vogel hat zwei Schallquellen. Sein Stimmorgan sitzt an der Gabel der Luftröhre, und jeder der beiden Äste hat eigene Labien, die er für sich einstellt. Darum kann der eine Ton steigen, während der andere fällt.",
+        "human": "Auch Menschen können zwei Töne zugleich hören lassen: im Obertongesang. Dabei formen sie Mund und Rachen so, dass ein Oberton der eigenen Stimme laut heraustritt. Der zweite Ton bleibt aber immer ein Vielfaches des ersten.",
+        "relay": "Zwei Quellen nützen auch nacheinander. Der Rotkardinal singt Silben, die bei 6 oder 7 kHz beginnen und in einem Zug bis 2 kHz hinabgleiten. Den hohen Teil singt die rechte Seite, den tiefen die linke; meist wechselt er zwischen 3.5 und 4 kHz, so genau, dass weder Ohr noch Sonagramm die Naht verraten.",
+        "canary": "Auch beim Kanarienvogel sind die Seiten verschieden gestimmt: Töne unter etwa 2.6 kHz kommen meist von links, solche über etwa 3.5 kHz von rechts.",
+        "caution": "Zwei Linien im Sonagramm sind trotzdem kein Beweis für zwei Seiten. Bei Spottdrosseln fand man auch Laute, in denen eine einzige Seite zwei Töne zugleich hervorbrachte, die nicht zusammengehörten. Sicher war das erst, als man den Luftstrom auf jeder Seite einzeln mass. Das Modell hier kennt diesen Fall nicht.",
+        "links": "Verwandt:"
+      },
+      "symbols": {
+        "f": "Tonhöhe zur Zeit t",
+        "f0": "Tonhöhe am Anfang der Silbe",
+        "g": "Gleiten über die ganze Silbe, in Halbtönen",
+        "t": "Zeit seit dem Anfang der Silbe",
+        "T": "Dauer der Silbe",
+        "p": "Schall; der Ausschlag einer Seite allein ist 1",
+        "n": "Schwingungen bis zur Zeit t",
+        "nL": "Schwingungen der linken Seite bisher",
+        "nR": "Schwingungen der rechten Seite bisher",
+        "I": "Abstand der Töne, in Halbtönen",
+        "fL": "Frequenz des linken Tons",
+        "fR": "Frequenz des rechten Tons",
+        "tw": "Zeitpunkt des Wechsels",
+        "fh": "Tonhöhe am Anfang, rechte Seite",
+        "fw": "Tonhöhe beim Wechsel",
+        "fl": "Tonhöhe am Ende, linke Seite"
+      }
+    },
+    "checks": {
+      "cases": {
+        "birdduet": {
+          "magpie": {
+            "title": "Der Flötenvogel, gemessen",
+            "setting": "Links 1538 Hz, rechts 1775 Hz, beide gleichbleibend.",
+            "reads": "Der Unterschied der beiden Töne ist 237 Hz, und so oft in der Sekunde schwoll der Schall in der Aufnahme an.",
+            "why": "Prüft, dass sich die beiden Seiten einfach addieren: So lasen es auch die Forschenden aus ihrer Aufnahme."
+          },
+          "period": {
+            "title": "Von Schwellung zu Schwellung",
+            "setting": "Dieselben zwei Töne des Flötenvogels.",
+            "reads": "Zwischen zwei Schwellungen vergehen 4.2 ms.",
+            "why": "Prüft die Zeit, die im Bild unten zu sehen ist. Die Quelle nennt eine Nachkommastelle, darum sind 1.2 % erlaubt."
+          },
+          "mockingbird": {
+            "title": "Die Spottdrossel, gemessen",
+            "setting": "Links 2145 Hz, rechts 2695 Hz, beide gleichbleibend.",
+            "reads": "Der Unterschied ist 550 Hz, so viel wie das gemessene Schwellen.",
+            "why": "Prüft dasselbe an einem zweiten Vogel und mit anderen Tönen."
+          },
+          "interval": {
+            "title": "Zwischen den Tasten",
+            "setting": "Die zwei Töne des Flötenvogels.",
+            "reads": "Der rechte Ton liegt 2.48 Halbtöne über dem linken, fast genau zwischen zwei und drei Tasten.",
+            "why": "Prüft den Abstand, den die Seite in Halbtönen angibt.",
+            "step": "Die Quelle nennt nur die beiden Frequenzen. Gesucht ist, zum Wievielfachen einer Oktave sich ihr Verhältnis fügt: Der Exponent von 2 wird durch fortgesetztes Halbieren eingekreist und mit zwölf malgenommen. Die Seite rechnet ihn mit dem Logarithmus."
+          },
+          "relay": {
+            "title": "Der Rotkardinal wechselt in der Mitte",
+            "setting": "Nacheinander: von 7000 Hz über 3750 Hz, die Mitte des gemessenen Bereichs, bis 2000 Hz.",
+            "reads": "Der Anteil der rechten Seite an der Silbe: 0.498, fast genau die Hälfte.",
+            "why": "Prüft, wann im Bild die Farbe wechselt. Dass der Ton in gleichen Zeiten um gleich viele Halbtöne fällt, ist unsere Annahme.",
+            "step": "Die Quelle nennt nur Anfang, Wechsel und Ende. Hier sinkt die Tonhöhe in lauter gleichen kleinen Schritten von einem Zehntausendstel. Gezählt wird, wie viele es bis zum Wechsel braucht und wie viele bis zum Ende."
+          }
+        }
+      },
+      "symbols": {
+        "birdduet_Df": "Unterschied der beiden Töne",
+        "birdduet_fR": "rechter Ton",
+        "birdduet_fL": "linker Ton",
+        "birdduet_Ts": "Zeit von Schwellung zu Schwellung",
+        "birdduet_I": "Abstand der Töne, in Halbtönen",
+        "birdduet_S": "Anteil der rechten Seite an der Silbe",
+        "birdduet_N": "Schritte bis hinunter zur Tonhöhe f",
+        "birdduet_f": "erreichte Tonhöhe",
+        "birdduet_q": "was ein Schritt von der Tonhöhe lässt"
+      }
+    }
+  }
+}

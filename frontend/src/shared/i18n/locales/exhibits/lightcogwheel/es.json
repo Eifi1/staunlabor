@@ -1,0 +1,141 @@
+{
+  "experiments": {
+    "lightcogwheel": {
+      "at": {
+        "light": "Una lámpara ilumina, a través del hueco de una rueda dentada, un espejo situado a 8,6 km. Desde allí la luz vuelve, por la misma rueda, hasta el ojo. Si la rueda gira despacio, aún pasa por el mismo hueco; si gira lo bastante rápido, para entonces ya hay un diente delante.",
+        "find": "Así cronometró la luz Hippolyte Fizeau en 1849. Usted hace girar su rueda: ¿a qué velocidad se apaga la estrella en el telescopio?"
+      },
+      "view_light": "Rueda dentada, espejo y la luz entre ambos, muy ralentizada; abajo, la estrella que ve el ojo",
+      "view_chart": "Brillo de la estrella según las vueltas por segundo",
+      "scene": {
+        "lamp": "Lámpara",
+        "eye": "Ojo",
+        "wheel": "Rueda dentada",
+        "mirror": "Espejo",
+        "out": "ida",
+        "back": "vuelta",
+        "star": "Estrella en el telescopio: {{brightness}} %",
+        "turns": "{{turns}} vueltas por segundo"
+      },
+      "chart": {
+        "up": "Brillo, % de la luz más intensa",
+        "along": "Vueltas por segundo",
+        "fizeau": "Fizeau: hasta {{most}}"
+      },
+      "play": {
+        "title": "Gire hasta que se haga la oscuridad",
+        "hint": "Cambie las vueltas y observe la estrella de abajo. El movimiento de arriba va a cámara lenta y se puede detener.",
+        "caption": "El borde de la rueda dentada, desenrollado: los bloques oscuros son dientes y bajan a través del haz. En naranja, la luz de ida; debajo, en otro color, la de vuelta. Todo está muy ralentizado y el trayecto, acortado; con la rueda rápida, la cámara lenta va aún más despacio.",
+        "chart_caption": "El punto es su velocidad de giro. En la franja gris de abajo del todo, el ojo da la estrella por apagada; su altura, 5 %, es una suposición.",
+        "turns": "Vueltas",
+        "turns_hint": "Vueltas de la rueda por segundo. La de Fizeau llegaba a algo menos de 41.",
+        "distance": "Distancia al espejo",
+        "distance_hint": "Solo ida. En el caso de Fizeau eran 8,633 km, de Suresnes a Montmartre.",
+        "teeth": "Dientes",
+        "teeth_hint": "Dientes de toda la rueda, con huecos igual de anchos. La de Fizeau tenía 720.",
+        "travel": "Luz, ida y vuelta",
+        "tooth": "De hueco a diente",
+        "widths": "Avance de la rueda, en anchos de diente",
+        "flashes": "Destellos de luz",
+        "blur": "Margen en la oscuridad n.º {{order}}, ±",
+        "status": {
+          "exact": "Oscuridad n.º {{order}}: de esta velocidad de giro resultan {{speed}} km/s para la luz. El error es de menos de una décima de punto porcentual.",
+          "over": "Oscuridad n.º {{order}}: la estrella parece apagada. Quien lea ahora obtiene {{speed}} km/s para la luz, un {{error}} % de más.",
+          "under": "Oscuridad n.º {{order}}: la estrella parece apagada. Quien lea ahora obtiene {{speed}} km/s para la luz, un {{error}} % de menos.",
+          "never": "La luz vuelve demasiado pronto. La oscuridad completa no llegaría hasta {{first}} vueltas por segundo, y aquí el límite es {{most}}. Hace falta más distancia o más dientes.",
+          "darker": "Cuando la luz vuelve, la rueda ha avanzado {{widths}} anchos de diente. Una parte de la luz choca con un diente; si la rueda gira más rápido, se oscurece más.",
+          "brighter": "Cuando la luz vuelve, la rueda ha avanzado {{widths}} anchos de diente. Una parte de la luz pasa por un hueco posterior; si la rueda gira más rápido, brilla más."
+        }
+      },
+      "model": {
+        "intro": "La luz es tan rápida que solo necesita 58 millonésimas de segundo para recorrer 8,6 km de ida y vuelta. La rueda es el reloj que mide tiempos tan cortos: tiene 720 dientes y otros tantos huecos, y a 12 vueltas por segundo un diente ocupa el lugar del hueco al cabo de solo 58 millonésimas de segundo.",
+        "travel": "El tiempo de ida y vuelta es el doble de la distancia dividido por la velocidad de la luz.",
+        "tooth": "Esto tarda en haber un diente donde hace un momento había un hueco. El 2 está ahí porque a cada diente le corresponde un hueco.",
+        "dark": "Si ambos tiempos son iguales, toda la luz choca con un diente y la estrella se apaga por primera vez. Entonces la velocidad de la luz resulta de tres cosas que se pueden contar y medir.",
+        "history": "Fizeau vio la primera oscuridad a unas 12,6 vueltas por segundo; al doble, la estrella volvía a brillar, y al triple desaparecía de nuevo. Con 12,6 la fórmula da 313 274 km/s. Él mismo indicó, como media de 28 observaciones, un valor que equivale a unos 315 300 km/s. Hoy se da 299 792 km/s para el espacio vacío, y en el aire algo menos de 90 km/s por debajo."
+      },
+      "computed": {
+        "intro": "Todo resulta de un número: cuántos anchos de diente ha avanzado la rueda cuando vuelve la luz.",
+        "widths": "Con un número impar hay un diente ante la luz; con uno par, un hueco.",
+        "brightness": "Entre medias pasa una parte. «mod 2» significa: el resto de dividir por 2. El brillo baja y sube en línea recta, porque el hueco y el destello se deslizan uno sobre otro de manera uniforme. 1 es la luz más intensa con la rueda en marcha.",
+        "left_out": "Fuera del modelo: la mancha de luz en la rueda no es infinitamente pequeña, los dientes dispersan luz y el aire tiembla. Por eso, en la realidad las puntas de la curva son redondeadas y casi nunca se hace la oscuridad completa. Se calcula con la luz en el aire, un 0,03 % más lenta que en el espacio vacío."
+      },
+      "sweet": {
+        "answer": "La luz se cronometra con una rueda dentada. Se la hace girar más rápido hasta que la luz que vuelve choca con un diente y desaparece. Entonces la luz ha tardado en ir y volver justo lo que la rueda tarda de un hueco al diente siguiente, y ese tiempo se conoce por las vueltas.",
+        "fizeau": "Lo difícil es el instante de la oscuridad. Con el valor actual de la luz, la primera estaría en 12,05 vueltas, no en 12,6. En este modelo, a 12,6 queda todavía un 4,5 % de la luz más intensa. Que el ojo tome tan poco por oscuridad es una suposición nuestra, elegida para que el número de Fizeau entre aún por poco. Con ello no queda demostrado de dónde vino su error: tampoco la distancia y las vueltas se conocían con exactitud.",
+        "later": "La salida: seguir acelerando. El intervalo oscuro es siempre igual de ancho, pero las vueltas son más. En la primera oscuridad, en este modelo, uno se equivoca hasta en un 5 %; en la segunda, a 36,2 vueltas, hasta en un 1,7 %.",
+        "order": "En la oscuridad n.º k la rueda no ha avanzado un ancho de diente, sino 2k − 1. El número se halla contando desde la rueda parada.",
+        "blur": "En el mismo factor se reduce el error que comete el ojo.",
+        "cornu": "Alfred Cornu lo aprovechó de 1872 a 1876: observó hasta la oscuridad número 21, al final en un trayecto casi tres veces más largo, y no estimó el punto más oscuro, sino que leyó a ambos lados de él. Su resultado, 300 400 km/s, era todavía un 0,2 % demasiado alto.",
+        "links": "Cómo se había medido antes en el cielo, y cómo se miden hoy habitaciones con el tiempo que tarda la luz:"
+      },
+      "symbols": {
+        "c": "Velocidad de la luz en el aire",
+        "d": "Distancia de la rueda al espejo",
+        "N": "Número de dientes",
+        "f": "Vueltas de la rueda por segundo",
+        "k": "Número de la oscuridad, contado desde la rueda parada",
+        "w": "Anchos de diente que ha avanzado la rueda cuando vuelve la luz",
+        "t": "Tiempo de la luz en ir y volver",
+        "tau": "Tiempo hasta que hay un diente en el lugar del hueco",
+        "B": "Brillo como parte de la luz más intensa",
+        "dc": "Error de la velocidad medida",
+        "s": "Parte de la luz más intensa que el ojo toma por oscuridad, aquí 0,05 (supuesto)"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lightcogwheel": {
+          "product": {
+            "title": "Los números de Fizeau, multiplicados",
+            "setting": "12,6 vueltas por segundo, 8,633 km, 720 dientes. Se comprueba la velocidad de la línea de estado.",
+            "reads": "Wikipedia calcula con el doble de vueltas, cuando vuelve a haber luz: 2 × 8633 m × 720 × 25,2/s = 313 274 304 m/s.",
+            "why": "Comprueba la fórmula con la que la página convierte las vueltas en velocidad."
+          },
+          "error": {
+            "title": "Cuánto se desvió",
+            "setting": "De nuevo 12,6 vueltas. Se comprueba la desviación de la línea de estado.",
+            "reads": "Wikipedia: el valor de Fizeau era un 4,5 % demasiado alto.",
+            "why": "Comprueba la comparación con el valor actual. La página compara con la luz en el aire, la fuente con el espacio vacío; por eso se admite un 1 % del valor."
+          },
+          "first": {
+            "title": "La primera oscuridad",
+            "setting": "La rueda y la distancia de Fizeau. Se comprueba con cuántas vueltas tiene el modelo su primera oscuridad.",
+            "reads": "Fizeau 1849: el primer eclipse se produce a unas 12,6 vueltas por segundo.",
+            "why": "Contrasta el modelo, con la luz de hoy, con su medición. Difieren en algo más de un 4 %, tanto como él se desvió; se admite un 5 %."
+          },
+          "marseille": {
+            "title": "Una rueda para Marsella",
+            "setting": "360 agujeros en vez de dientes, 2,423 km, 85,9 vueltas. Se comprueban las vueltas de la primera oscuridad.",
+            "reads": "Morizot y otros 2010: la rueda solo tiene que girar unas 85 veces por segundo.",
+            "why": "Comprueba el modelo con otra rueda y otra distancia. Al final midieron sin rueda dentada, porque dispersaba demasiada luz."
+          },
+          "travel": {
+            "title": "El tiempo que la luz está en camino",
+            "setting": "8,633 km hasta el espejo. Se comprueba la casilla «Luz, ida y vuelta».",
+            "reads": "Morizot y otros calculan con un índice de refracción del aire de 1,000296.",
+            "why": "Comprueba el tiempo en el que se basa todo.",
+            "step": "Dos veces 8633 m, dividido por 299 792 458 m/s y multiplicado por 1,000296, da 57,61 millonésimas de segundo."
+          },
+          "counted": {
+            "title": "Destellos contados",
+            "setting": "6 vueltas, 8,633 km, 720 dientes. Se comprueba el brillo de la estrella.",
+            "reads": "Morizot y otros: cuanto más rápida la rueda, más luz de vuelta corta el diente siguiente.",
+            "why": "Comprueba contando la fórmula del brillo, que no figura en ninguna de las fuentes.",
+            "step": "Se reparten 20 000 instantes de manera uniforme por un hueco. Para cada uno se mira si al cabo de 57,61 millonésimas de segundo vuelve a haber un hueco. En el 50,2 % es así."
+          }
+        }
+      },
+      "symbols": {
+        "lightcogwheel_c": "Velocidad de la luz en el aire",
+        "lightcogwheel_d": "Distancia de la rueda al espejo",
+        "lightcogwheel_N": "Número de dientes",
+        "lightcogwheel_f": "Vueltas de la rueda por segundo",
+        "lightcogwheel_e": "Desviación del valor actual, como fracción",
+        "lightcogwheel_t": "Tiempo de la luz en ir y volver",
+        "lightcogwheel_B": "Brillo como parte de la luz más intensa",
+        "lightcogwheel_w": "Anchos de diente que ha avanzado la rueda cuando vuelve la luz"
+      }
+    }
+  }
+}

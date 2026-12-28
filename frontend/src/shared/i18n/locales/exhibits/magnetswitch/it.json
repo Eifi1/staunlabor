@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "magnetswitch": {
+      "at": {
+        "knob": "Un piccolo blocco di ferro regge una piastra d’acciaio con un peso. Giri la manopola e la piastra cade. Non ci sono cavi né batterie: nel blocco ci sono due magneti permanenti. Magneti commutabili come questo fissano apparecchi alle superfici d’acciaio in officine e laboratori.",
+        "see": "A sinistra il blocco è tagliato, a destra si vedono i suoi due magneti dall’alto. Quello inferiore è fisso, quello superiore gira con la manopola. Il polo nord è rosso."
+      },
+      "view_scene": "Un blocco di ferro con due magneti sovrapposti sopra una piastra d’acciaio con un peso; accanto, i due magneti dall’alto",
+      "view_pull": "La trazione secondo l’angolo della manopola, con il peso del carico",
+      "view_moment": "La coppia alla manopola secondo il suo angolo, sulla piastra e in aria",
+      "scene": {
+        "upper": "Sopra: girato di {{angle}}°",
+        "lower": "Sotto: fisso"
+      },
+      "chart": {
+        "along": "Angolo della manopola",
+        "pull": "Trazione, rispetto ad «acceso»",
+        "load": "Peso del carico",
+        "air": "Coppia in aria, N·m",
+        "plate": "Coppia sulla piastra, N·m"
+      },
+      "play": {
+        "title": "Girare la manopola",
+        "hint": "Spenga e riaccenda, oppure giri piano e guardi quando cade la piastra.",
+        "caption": "Le linee mostrano il flusso magnetico, quattro per tutto il flusso di un magnete. Non sono disegnati ciò che sfugge dalle fessure tra le metà di ferro e il flusso attraverso una piastra caduta. Il traferro è disegnato più largo di quanto sia. Quando la forza basta di nuovo, la piastra è stata rimessa a posto.",
+        "angle": "Angolo di rotazione",
+        "angle_hint": "0° è «acceso»: nord sopra nord. 180° è «spento»: nord sopra sud.",
+        "load": "Carico con la piastra",
+        "gap": "Traferro",
+        "gap_hint": "Vernice, ruggine o sporco tra magnete e piastra, dello stesso spessore ai due poli.",
+        "remanence": "Forza dei magneti",
+        "remanence_hint": "La rimanenza: il campo che resta nel materiale. I magneti al neodimio hanno da 1 a 1,3 T, la ferrite circa 0,35 T.",
+        "turn_off": "Spegnere",
+        "turn_on": "Accendere",
+        "turn_half": "Girare a metà",
+        "carries": "Regge fino a",
+        "moment": "Coppia con la piastra a posto",
+        "air_moment": "La stessa senza piastra",
+        "status": {
+          "holds": "Angolo {{angle}}°: la piastra tiene. Il magnete tira con {{pull}} N, il carico pesa {{weight}} N.",
+          "falls": "Angolo {{angle}}°: la piastra cade. Il magnete tira solo con {{pull}} N, il carico pesa {{weight}} N.",
+          "heavy": "Troppo pesante: anche acceso del tutto, il magnete tira solo con {{most}} N, il carico pesa {{weight}} N.",
+          "off": "Spento: il flusso passa da un magnete all’altro e nulla attraversa più la piastra."
+        }
+      },
+      "model": {
+        "intro": "Da ogni magnete esce flusso magnetico. Esce dal polo nord e deve tornare al polo sud. Il ferro lo conduce molto meglio dell’aria. Perciò le due metà di ferro raccolgono il flusso di entrambi i magneti e lo portano giù, alla piastra.",
+        "drop": "Tra le metà di ferro si forma un dislivello, simile alla tensione di una pila. Del magnete girato conta solo la parte che punta ancora da una metà all’altra. A 180° è grande quanto quello fisso, con il segno opposto: il dislivello è zero.",
+        "field": "Sul percorso attraverso la piastra ci sono due traferri. Il dislivello si divide tra loro e dà il campo al loro interno.",
+        "pull": "Il campo tira su ciascuna delle due facce polari. Un campo doppio tira quattro volte più forte.",
+        "gap": "Per questo già un traferro sottile costa caro. Con i magneti dell’inizio della pagina, il blocco tira con 382 N se il traferro è di 0,05 mm, con 186 N a 1 mm e con 70 N a 3 mm.",
+        "moment": "La coppia con cui il magnete superiore spinge verso «spento». In questo modello è massima a 60°.",
+        "measured": "Al Politecnico di Losanna (EPFL) sono stati costruiti e misurati piccoli magneti commutabili per robot arrampicatori. Uno di essi, di 17 g, tiene con 146 N. Per girarlo servono 95 mN·m in aria e 30 mN·m sul ferro, circa tre volte meno. In questo modello la differenza è maggiore, circa dodici volte all’inizio della pagina. Il blocco qui non ne è una copia."
+      },
+      "computed": {
+        "intro": "Si calcola un circuito magnetico, quasi come uno elettrico: il flusso è il dislivello per quanto bene un percorso lo conduce. Ogni angolo richiede un solo calcolo, senza passi di tempo.",
+        "way": "Ecco quanto bene un percorso conduce il flusso: corto e largo è meglio di lungo e stretto. Si sommano tre percorsi: attraverso i magneti stessi, attraverso le fessure tra le metà di ferro e attraverso la piastra.",
+        "body": "Le misure sono ipotizzate: un blocco quadrato di 36 mm, due magneti di 20 mm di diametro e 10 mm di altezza, fessure di 4 mm.",
+        "left_out": "È tralasciato il ferro stesso. Qui conduce qualsiasi flusso e non si satura mai; in realtà una lamiera sottile tiene peggio di una piastra spessa. Mancano anche il campo che si gonfia accanto ai traferri e l’attrito della manopola. Due magneti veri non sono mai forti uguali, perciò in posizione «spento» resta una piccola trazione."
+      },
+      "sweet": {
+        "answer": "Il magnete non perde nulla della sua forza. Cambia solo dove va il suo flusso. Con nord sopra nord, i due magneti spingono il flusso nella stessa metà di ferro, e deve tornare attraverso la piastra. Con nord sopra sud, ciascuno riprende ciò che l’altro dà. Il flusso circola nel blocco e la piastra non lo sente più.",
+        "quarter": "Girare a metà non lascia metà della forza: a 90°, in questo modello ne resta un quarto.",
+        "pull_caption": "Il punto è la Sua impostazione. Dove la curva scende sotto il peso del carico, la piastra cade: con 10 kg e i valori dell’inizio della pagina, poco dopo 85°.",
+        "hand": "Non è del tutto gratis: al posto della corrente serve la mano. Il magnete superiore spinge sempre verso «spento», e accendere significa lavorare contro di esso.",
+        "work": "Questo è il lavoro che serve per accendere. Se la piastra conduce bene il flusso, P è grande e girare è facile. Con i valori dell’inizio della pagina sono 73 mJ sulla piastra e 859 mJ in aria.",
+        "books": "La differenza, 786 mJ, è in questo modello esattamente il lavoro che servirebbe per strappare la piastra dal magnete acceso. Chi prima spegne se lo risparmia.",
+        "moment_caption": "Le due curve hanno la stessa scala: con quanta forza la manopola spinge verso «spento». I punti sono la Sua impostazione.",
+        "links": "Perché il ferro segue così bene il magnete, come i magneti si respingono e un altro bilancio di lavoro magnetico:"
+      },
+      "symbols": {
+        "U": "il dislivello magnetico tra le due metà di ferro",
+        "Phi": "il flusso che un magnete fornisce da solo",
+        "theta": "l’angolo della manopola, zero ad «acceso»",
+        "P": "quanto bene conducono il flusso tutti insieme i percorsi tra le metà di ferro",
+        "B": "il campo magnetico nel traferro",
+        "mu0": "la costante magnetica, valida per l’aria",
+        "g": "lo spessore di un traferro",
+        "F": "la forza che regge la piastra",
+        "A": "l’area di un polo",
+        "M": "la coppia alla manopola",
+        "F0": "la forza ad «acceso»",
+        "W": "il lavoro per accendere",
+        "P1": "quanto bene un percorso conduce il flusso",
+        "mu": "quanto bene il materiale conduce il flusso, μ₀ per l’aria",
+        "Aw": "la sezione del percorso",
+        "l": "la lunghezza del percorso"
+      }
+    },
+    "checks": {
+      "cases": {
+        "magnetswitch": {
+          "gap": {
+            "title": "Un tesla attraverso un millimetro: 796 A",
+            "setting": "Due traferri di 0,5 mm, 1 mm in tutto, acceso del tutto.",
+            "reads": "Il dislivello diviso per il campo nel traferro.",
+            "why": "Verifica il campo nel traferro. La fonte arrotonda; la pagina ottiene 795,8."
+          },
+          "pressure": {
+            "title": "La trazione a 1,6 tesla: circa 1000 kPa",
+            "setting": "I valori dell’inizio della pagina, convertiti a 1,6 T.",
+            "reads": "La trazione su ogni metro quadrato di polo.",
+            "why": "Verifica come la forza segue dal campo. La fonte dice «all’incirca»; la pagina ottiene 1019."
+          },
+          "off": {
+            "title": "Spento: nessuna forza",
+            "setting": "La manopola a 180°.",
+            "reads": "La trazione sulla piastra.",
+            "why": "Verifica che i due magneti si annullano. Il brevetto dice solo che il campo esterno è piuttosto debole.",
+            "step": "Il coseno di 180° è −1. Il magnete girato riprende quindi tanto flusso quanto ne dà quello fisso: 1 − 1 = 0. Senza dislivello non c’è campo nel traferro né forza."
+          },
+          "half": {
+            "title": "Girato a metà: un quarto della forza",
+            "setting": "La manopola a 90°.",
+            "reads": "La trazione rispetto a quella ad «acceso».",
+            "why": "Verifica la curva di «Il trucco».",
+            "step": "A 90° il magnete girato non contribuisce più. Restano metà del flusso e metà del campo. La forza cresce con il quadrato: ½ · ½ = ¼, cioè 25 %."
+          },
+          "hardest": {
+            "title": "A 60° la manopola spinge di più: 47,5 mN·m",
+            "setting": "La manopola a 60°, per il resto i valori dell’inizio della pagina.",
+            "reads": "La coppia sulla piastra.",
+            "why": "Verifica la coppia. Che sul ferro si giri più facilmente che in aria lo hanno trovato anche i ricercatori di Losanna.",
+            "step": "sin θ · (1 + cos θ) è massimo dove cos θ + cos 2θ = 0, cioè a 60°. Lì vale 1,299. Φ è 1,2 T · 20 mm · 10 mm = 0,24 mWb. P segue dalle misure dei magneti, delle fessure e dei due traferri: 1,576 µWb/A. Φ²/P è quindi 36,55 mJ, e per 1,299 dà 47,5 mN·m."
+          },
+          "balance": {
+            "title": "Girare o strappare, il lavoro è lo stesso: 427 mJ",
+            "setting": "Acceso del tutto. Si confrontano i traferri di 0,2 mm e 3 mm.",
+            "reads": "Quanto lavoro in più serve per accendere con il traferro più largo.",
+            "why": "Verifica che coppia e trazione vadano d’accordo. Altrimenti si potrebbe ricavare lavoro dal magnete senza fine.",
+            "step": "A mano è il lavoro per allontanare la piastra da 0,2 a 3 mm con il magnete acceso: la trazione, sommata lungo il percorso in 2000 piccoli passi, dà 427 mJ. Accendere richiede 500 mJ a 3 mm e 73 mJ a 0,2 mm, una differenza di 427 mJ."
+          }
+        }
+      },
+      "symbols": {
+        "magnetswitch_U": "il dislivello magnetico tra le due metà di ferro",
+        "magnetswitch_Phi": "il flusso che un magnete fornisce da solo",
+        "magnetswitch_theta": "l’angolo della manopola, zero ad «acceso»",
+        "magnetswitch_P": "quanto bene conducono il flusso tutti insieme i percorsi tra le metà di ferro",
+        "magnetswitch_B": "il campo magnetico nel traferro",
+        "magnetswitch_mu0": "la costante magnetica, valida per l’aria",
+        "magnetswitch_g": "lo spessore di un traferro",
+        "magnetswitch_F": "la forza che regge la piastra",
+        "magnetswitch_A": "l’area di un polo",
+        "magnetswitch_M": "la coppia alla manopola",
+        "magnetswitch_F0": "la forza ad «acceso»",
+        "magnetswitch_W": "il lavoro per accendere"
+      }
+    }
+  }
+}

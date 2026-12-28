@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "valleyfog": {
+      "at": {
+        "valley": "Une vallée en automne, coupée d’un bord à l’autre, avec un village au fond et une cabane 600 m plus haut. En bleu, l’air plus froid que le soir : plus il est bleu, plus il est froid. En gris, le brouillard. La ligne en tirets est le couvercle : jusque-là, il fait plus chaud en montant ; au-dessus, de nouveau plus froid.",
+        "page": "Laissez passer trois nuits et trois jours, deux heures à chaque seconde. Observez la température au village et à la cabane. Réglez ensuite sur décembre."
+      },
+      "view_scene": "Une vallée en coupe : en bas, de l’air froid et du brouillard sur le village ; au-dessus, une cabane sur le versant",
+      "view_profile": "Diagramme : température et point de rosée de l’air, du fond de la vallée à 1000 m plus haut",
+      "view_days": "Diagramme : jusqu’où montent l’air froid et le brouillard pendant trois nuits et trois jours",
+      "scene": {
+        "night": "Nuit {{number}}, {{h}} h après le coucher du soleil",
+        "day": "Jour {{number}}, {{h}} h après le lever du soleil"
+      },
+      "chart": {
+        "now": "Température maintenant",
+        "evening": "Température le premier soir",
+        "dew": "Point de rosée : au-dessous, du brouillard",
+        "celsius": "°C",
+        "lid": "Couvercle de l’air froid, m sur le fond",
+        "fog": "Brouillard",
+        "night": "Nuit",
+        "hours": "Heures après le premier coucher du soleil"
+      },
+      "play": {
+        "title": "Trois nuits dans la vallée",
+        "hint": "Lancez l’horloge. Comparez ensuite octobre et décembre, et rendez le bas de la vallée étroit ou large.",
+        "caption": "Les hauteurs sont à l’échelle ; la largeur de la vallée, les maisons, le soleil et la lune sont dessinés librement. Au-dessus des bords, rien n’est calculé.",
+        "profile_caption": "Les points sont le village et la cabane. Dans la zone grise, l’air est plus froid que son point de rosée du soir : c’est là qu’est le brouillard.",
+        "days_caption": "La ligne verticale montre où en est l’horloge.",
+        "month": "Mois",
+        "gap": "Air du soir au-dessus de son point de rosée",
+        "gap_hint": "C’est ce dont l’air du fond de la vallée doit se refroidir pour que le brouillard se forme. Petit nombre : air humide.",
+        "albedo": "Lumière du soleil renvoyée par le brouillard",
+        "albedo_hint": "Pour un brouillard dense, c’est 60 à 90 %, selon le manuel de Roland Stull.",
+        "floor": "Largeur du fond de la vallée",
+        "floor_hint": "Par rapport à la largeur entre les bords. 100 % signifie une plaine, sans vallée.",
+        "hours": "Temps après le premier coucher du soleil",
+        "tiles": {
+          "night": "Durée de la nuit",
+          "lid": "Couvercle au premier lever du soleil",
+          "floor": "Au village au premier lever du soleil",
+          "plain": "La même chose dans une plaine",
+          "loss": "Chaleur que le sol perd en 24 h",
+          "sun": "Soleil d’une journée claire"
+        },
+        "status": {
+          "none": "Pas d’air froid dans la vallée : il fait {{floor}} °C au village et {{hut}} °C à la cabane.",
+          "pool": "L’air froid monte à {{lid}} m dans la vallée, sans brouillard. Il fait {{floor}} °C au village et {{hut}} °C à la cabane.",
+          "fog_day": "Au village, il fait gris et {{floor}} °C ; à la cabane, le soleil brille, par {{hut}} °C. Le brouillard monte à {{fog}} m.",
+          "fog_night": "Le brouillard monte à {{fog}} m. Il fait {{floor}} °C au village et, sous les étoiles à la cabane, {{hut}} °C.",
+          "hut_in_fog": "Le brouillard monte à {{fog}} m et recouvre aussi la cabane. Il fait {{floor}} °C au village et {{hut}} °C à la cabane."
+        },
+        "first_fog": {
+          "none": "Pendant ces trois jours, aucun brouillard ne se forme.",
+          "stays": "Le premier brouillard arrive {{from}} h après le premier coucher du soleil et reste jusqu’à la fin des trois jours.",
+          "gone": "Le premier brouillard arrive {{from}} h après le premier coucher du soleil et a disparu {{until}} h après ce même coucher."
+        }
+      },
+      "model": {
+        "night": "Un soir ordinaire, il fait plus froid en haut qu’en bas. Par nuit claire, le sol cède de la chaleur au ciel, et l’air qui le touche se refroidit avec lui. L’air froid est plus lourd que l’air chaud. Il coule le long des versants et reste au fond de la vallée.",
+        "tub": "La vallée se remplit comme une baignoire. À l’air plus haut, il ne manque pas de chaleur ; il reste tel qu’il était le soir. L’ordre se renverse donc : à partir du village, il fait d’abord plus chaud en montant. Les spécialistes parlent d’une inversion.",
+        "profile": "La température à la hauteur z, tant que z est sous le couvercle h. Dans le modèle, il y fait 1,5 °C de plus tous les 100 m, et au-dessus du couvercle 0,65 °C de moins tous les 100 m. À la fin de la première nuit d’octobre, il fait 1,1 °C au village, 7,3 °C au couvercle, à 410 m de hauteur, et 6,1 °C à la cabane.",
+        "lid": "Pourquoi cela ne se mélange-t-il pas ? L’air lourd est déjà en bas. Si on le soulève, il arrive dans un air plus léger et redescend. C’est pourquoi la fumée et les gaz d’échappement restent eux aussi sous le couvercle.",
+        "fog": "Le brouillard monte jusqu’à cette hauteur, mais jamais au-dessus du couvercle. Il se forme là où l’air devient plus froid que son point de rosée : il ne peut alors plus retenir toute sa vapeur, qui se change en gouttelettes. En octobre, c’est 288 m dans le modèle à la fin de la première nuit.",
+        "sun": "Le jour, le soleil doit rendre la chaleur. Le brouillard se défend : il est blanc et renvoie ici les trois quarts de la lumière. Dans le modèle, le reste suffit en octobre, et 4,7 h après le lever du soleil le brouillard a disparu. En décembre, il ne laisse passer que 1,8 MJ d’une journée claire par mètre carré, alors que le sol perd 2,1 MJ en 24 h. Dans le modèle, le brouillard grandit donc de nuit en nuit, de 320 m à 366 m puis 408 m.",
+        "link_mountain": "Pourquoi il fait d’ordinaire plus froid en montant :"
+      },
+      "computed": {
+        "start": "On calcule avec la chaleur qui manque à l’air depuis le soir. Elle décide de la hauteur de l’air froid :",
+        "deficit": "À gauche, la chaleur manquante par mètre carré entre les bords de la vallée. La première ligne est le refroidissement, additionné couche par couche ; la vallée est plus large en haut, d’où les deux parties. La deuxième ligne s’y ajoute : la vapeur qui se change en gouttelettes cède de la chaleur, et la nuit doit en emporter d’autant plus.",
+        "halving": "On cherche le couvercle h pour une chaleur connue. La page divise par deux, encore et encore, la hauteur entre le fond et le bord, jusqu’à ce que le compte soit juste.",
+        "balance": "Voici comment change la chaleur manquante un jour de brouillard. Le sol perd toujours autant, le jour aussi. Le second terme compte du lever au coucher du soleil ; c’est la lumière que le brouillard laisse passer. Le calcul avance par dixièmes d’heure ; sans brouillard, le sol renvoie encore 23 %.",
+        "assumed": "On suppose 10 °C au village le premier soir, une perte de 24 W/m² d’après un exemple du manuel de Stull, une hausse de la chaleur sous le couvercle comprise dans ce qui a été mesuré dans des vallées de l’ouest des États-Unis, et un ciel sans nuages à 47° nord. Toute la chaleur de la lumière qui passe va à l’air ; en réalité, une partie va dans le sol et sert à le sécher.",
+        "left_out": "Non calculés : le vent, surtout la bise ; l’air chaud qui passe au-dessus de la vallée ou descend dans un anticyclone ; l’ombre des montagnes ; la neige ; et le fait qu’un brouillard épais se refroidit par le haut, se brasse et peut se soulever en stratus. Le modèle ne dit pas à quel point le brouillard est dense.",
+        "link_cloudform": "Où l’air atteint son point de rosée quand il monte au lieu de rester en place :"
+      },
+      "sweet": {
+        "trick": "L’astuce est dans la forme. Dans une plaine, le même froid se répartit dans beaucoup d’air. Dans la vallée, il se rassemble là où il y a peu de place. La même nuit d’octobre qui refroidit le village à 1,1 °C n’amènerait une plaine, dans le modèle, qu’à 3,9 °C.",
+        "shape": "Décembre montre combien la lutte entre soleil et brouillard est serrée : si le brouillard ne renvoie que 70 % de la lumière au lieu de 75, il disparaît dans le modèle dès le premier après-midi. De petites différences décident ici d’une journée entière.",
+        "real": "Le vrai brouillard obéit à plus de choses que ce modèle. Avec un anticyclone sur les Alpes, selon MétéoSuisse, sa limite supérieure s’établit entre 800 et 900 m d’altitude, et la bise la fait monter. Dans un grand bassin des États-Unis, ce sont surtout des masses d’air chaud au-dessus qui formaient le couvercle en hiver, pas des nuits claires isolées. Le 28 décembre 2025, un ballon a mesuré au-dessus de Payerne −6 °C au point le plus froid et +8 °C quelques centaines de mètres plus haut.",
+        "link_foehn": "Comment le vent qui passe les montagnes réchauffe la vallée :"
+      },
+      "symbols": {
+        "Tz": "température à la hauteur z",
+        "z": "hauteur au-dessus du fond de la vallée",
+        "T0": "température au fond de la vallée le soir, 10",
+        "a": "baisse de la température avec la hauteur le soir, 0,0065",
+        "h": "hauteur du couvercle au-dessus du fond de la vallée",
+        "k": "de combien il fait plus froid que le soir à chaque mètre sous le couvercle, 0,0217",
+        "zN": "limite supérieure du brouillard au-dessus du fond de la vallée",
+        "dT": "écart de l’air du soir à son point de rosée",
+        "b": "baisse du point de rosée avec la hauteur, 0,0018",
+        "Q": "chaleur qui manque à l’air, par mètre carré",
+        "rho": "masse volumique de l’air, 1,2",
+        "cp": "capacité thermique de l’air, 1003,5",
+        "f": "largeur du fond de la vallée par rapport à la largeur entre les bords",
+        "H": "hauteur des bords au-dessus du fond de la vallée, 1000",
+        "L": "chaleur que la vapeur cède en se condensant, 2 501 000",
+        "W": "eau condensée, par mètre carré",
+        "Qt": "chaleur manquante à l’instant t",
+        "t": "temps après le coucher du soleil",
+        "q": "chaleur que le sol perd, 24",
+        "A": "part de la lumière que le brouillard renvoie",
+        "S": "chaleur du soleil d’une journée claire",
+        "ta": "heure du lever du soleil",
+        "D": "durée du jour"
+      }
+    },
+    "checks": {
+      "cases": {
+        "valleyfog": {
+          "sunlight": {
+            "title": "Soleil au-dessus de l’air : 32,2 MJ/m²",
+            "setting": "L’exemple de la FAO : 3 septembre, 20° sud. La page elle-même calcule à 47° nord.",
+            "reads": "La page donne la valeur du mois après le trajet dans l’air clair : le soleil d’une journée claire.",
+            "why": "Vérifie combien de chaleur le soleil peut apporter en un jour. La FAO, l’organisation de l’ONU pour l’agriculture, en donne le calcul."
+          },
+          "daylight": {
+            "title": "Durée du jour : 11,7 h",
+            "setting": "Le même exemple : 3 septembre, 20° sud.",
+            "reads": "La page donne la durée de la nuit ; jour et nuit font ensemble 24 h.",
+            "why": "Vérifie la durée du jour et de la nuit. C’est elle qui décide qui gagne, le soleil ou le brouillard."
+          },
+          "clears": {
+            "title": "Le brouillard a disparu au bout de 17,9 h",
+            "setting": "L’exemple de Stull : jour de 12 h, brouillard dès 3 h après le coucher du soleil, 60 % renvoyés. La page ne règle que les 60 %.",
+            "reads": "Quand le premier brouillard a disparu. La page arrive à un autre moment, car le jour, le soleil et le début sont autres.",
+            "why": "Vérifie le va-et-vient entre perte et soleil : au bout de 17,9 h, le soleil a donné autant que le sol a perdu."
+          },
+          "rises": {
+            "title": "Sous le couvercle, il fait 1,52 K de plus tous les 100 m",
+            "setting": "Octobre, au premier lever du soleil.",
+            "reads": "La pente de la température sous le couvercle.",
+            "why": "Vérifie que dans le lac d’air froid il fait vraiment plus chaud en montant, et pas seulement moins froid que prévu.",
+            "step": "On a mesuré la température que l’air aurait si on l’amenait à une même hauteur : elle monte de 0,020 à 0,035 K par mètre, ici 0,025. Quand on le soulève, l’air se refroidit de 9,80665/1003,5 = 0,00977 K par mètre. Restent 0,01523 K par mètre."
+          },
+          "plain": {
+            "title": "Air froid sur une plaine sèche : 322 m de hauteur",
+            "setting": "Décembre, fond de la vallée 100 %, point de rosée 10 K plus bas, au premier lever du soleil.",
+            "reads": "Le couvercle au premier lever du soleil.",
+            "why": "Vérifie les divisions par deux : sans versants et sans brouillard, la hauteur se calcule à la main.",
+            "step": "La nuit dure 15,67 h. Avec 24,08 W/m², il manque à la fin 1,359 MJ/m². Le double, divisé par 1,2 · 1003,5 · 0,02173, puis la racine : 322,3 m."
+          },
+          "pool": {
+            "title": "À un lac d’air froid de 400 m, il manque 1,093 MJ/m²",
+            "setting": "Octobre, 4 K au-dessus du point de rosée, fond de la vallée 30 %, 12,6 h après le coucher du soleil.",
+            "reads": "Le couvercle du dessin est alors à 400 m.",
+            "why": "Vérifie la somme, versants et brouillard compris, par une autre voie.",
+            "step": "Additionné centimètre par centimètre : la chaleur qui manque à chaque couche, plus celle de la vapeur qui s’y est condensée, fois sa largeur. La page fait le premier calcul par une formule et le second en 20 tranches."
+          }
+        }
+      },
+      "symbols": {
+        "valleyfog_phi": "latitude, négative au sud",
+        "valleyfog_delta": "hauteur du soleil au-dessus de l’équateur céleste, en angle",
+        "valleyfog_omega": "moitié de l’arc diurne du soleil, en angle",
+        "valleyfog_Q": "chaleur qui manque à l’air, par mètre carré",
+        "valleyfog_h": "hauteur du couvercle au-dessus du sol",
+        "valleyfog_k": "de combien il fait plus froid que le soir à chaque mètre sous le couvercle, 0,0217",
+        "valleyfog_rho": "masse volumique de l’air, 1,2",
+        "valleyfog_cp": "capacité thermique de l’air, 1003,5",
+        "valleyfog_Ra": "chaleur du soleil en un jour, au-dessus de l’air",
+        "valleyfog_G": "chaleur du soleil en une minute, 0,0820",
+        "valleyfog_d": "effet de la distance au soleil, proche de 1",
+        "valleyfog_D": "durée du jour",
+        "valleyfog_t": "temps cherché après le coucher du soleil",
+        "valleyfog_t0": "moment où le brouillard se forme",
+        "valleyfog_ta": "heure du lever du soleil",
+        "valleyfog_q": "perte du sol, en refroidissement fois hauteur, 0,02",
+        "valleyfog_A": "part de la lumière que le brouillard renvoie",
+        "valleyfog_S": "chaleur du soleil du jour, exprimée de même",
+        "valleyfog_rise": "hausse de la température avec la hauteur",
+        "valleyfog_gamma": "hausse de la température, ramenée à une même hauteur, 0,025",
+        "valleyfog_g": "accélération de la pesanteur, 9,80665",
+        "valleyfog_z": "hauteur au-dessus du fond de la vallée",
+        "valleyfog_L": "chaleur que la vapeur cède en se condensant, 2 501 000",
+        "valleyfog_w": "eau condensée dans un mètre cube",
+        "valleyfog_b": "largeur de la vallée à la hauteur z par rapport à la largeur entre les bords"
+      }
+    }
+  }
+}

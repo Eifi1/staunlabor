@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "glassfibre": {
+      "at": {
+        "cable": "Két földrész között kábel fekszik a tengerfenéken. Üvegszálak vannak benne. Az egyikben egy rövid fényvillanás, egy impulzus fut végig. Sok ilyen impulzus egymás után egy üzenet.",
+        "page": "Az üveg minden kilométeren elvesz valamennyi fényt az impulzusból. A kábelben ülő erősítők felfrissíthetik. Indítson el egy impulzust, és nézze meg, meddig jut. Aztán derítse ki, milyen kevés erősítő elég az óceánhoz."
+      },
+      "view_scene": "A tenger két part között, a fenekén kábel erősítőkkel; egy fényimpulzus fut benne balról jobbra",
+      "view_level": "Diagram: az impulzus fotonjai az út mentén, minden szakaszon kevesebb, minden erősítőnél újra annyi, mint az elején; mellette az erősítők saját fénye",
+      "view_loss": "Diagram: a kilométerenkénti veszteség a fény hullámhossza szerint; körülbelül 1570 nm-ig csökken, utána újra nő",
+      "scene": {
+        "time": "{{ms}} ms óta úton",
+        "photons": "Fotonok az impulzusban: {{n}}",
+        "noise": "Az erősítők saját fénye: {{n}}"
+      },
+      "level": {
+        "pulse": "Fotonok az impulzusban",
+        "noise": "Az erősítők saját fénye, fotonban",
+        "axis": "Út km-ben"
+      },
+      "loss": {
+        "up": "Veszteség dB/km-ben",
+        "least": "szaggatott: legtisztább {{nm}} nm-nél",
+        "axis": "Hullámhossz nm-ben"
+      },
+      "play": {
+        "title": "Impulzus küldése a kábelen",
+        "hint": "Először erősítő nélkül futtassa az impulzust. Aztán adjon hozzá erősítőket, amíg át nem ér.",
+        "amplifiers": "Erősítők a kábelben",
+        "amplifiers_hint": "Egyenlő távolságra állnak. A modellben mindegyik pontosan azt pótolja, amit az előtte lévő szakasz elvett, bármely színnél. A valódi, erbiumos erősítők erre csak 1550 nm közelében képesek.",
+        "length": "A kábel hossza",
+        "length_hint": "Jelölés 6600 km-nél: körülbelül ilyen hosszú a MAREA kábel Spanyolország és az Egyesült Államok között.",
+        "wave": "A fény hullámhossza",
+        "wave_hint": "Jelölések 650 nm-nél (vörös fény), valamint 1310 és 1550 nm-nél (láthatatlan infravörös, üvegszálakban szokásos).",
+        "caption": "A pont az impulzus: minél nagyobb, annál több a foton. A kábelen a vonások az erősítők, színesek a már elhagyottak. A szaggatott kör azt mutatja, hol vész el az impulzus. A lassítás úgy van megválasztva, hogy minden futás hat másodpercig tartson; a valódi idő ms-ban a képen áll.",
+        "level_caption": "Felfelé minden vonal az előző százszorosa. Halvány az impulzus teljes útja, erős a már megtett. Ahol a szaggatott vonal eléri a csúcsok magasságát, az impulzus elvész az erősítők saját fényében.",
+        "loss_caption": "A pont az Ön fénye. Balra az üveg erősen szórja, jobbra elnyeli a fényt. Eggyel magasabb vonal tízszer annyi decibelt jelent kilométerenként.",
+        "tiles": {
+          "loss": "A szál vesztesége",
+          "kilometre": "Marad egy kilométer után",
+          "hundredth": "Egy század marad ennyi után",
+          "photon": "Utolsó foton erősítő nélkül ennyi után",
+          "span": "Egy szakasz erősítő nélkül",
+          "delay": "Futásidő a túlsó partig"
+        },
+        "status": {
+          "ready": "Egy {{photons}} fotonból álló impulzus indulásra kész. A túlsó part {{km}} km-re van.",
+          "way": "{{km}} km után az impulzusban {{photons}} foton van. Erősítők eddig: {{passed}}.",
+          "dark_shore": "{{km}} km után átlagosan egyetlen foton marad. A túlsó part {{span}} km-nél van.",
+          "dark_amplifier": "{{km}} km után átlagosan egyetlen foton marad. Az első erősítő csak {{span}} km-nél áll.",
+          "drowned": "{{km}} km után, a(z) {{passed}}. számú erősítőnél az erősítők saját fénye olyan erős, mint az impulzus, amely elvész benne.",
+          "alone": "{{ms}} ms után megérkezett, erősítő nélkül: {{sent}} fotonból {{photons}} maradt.",
+          "arrives": "{{ms}} ms után megérkezett. Az impulzus {{times}}-szer olyan erős, mint az erősítők saját fénye."
+        }
+      },
+      "model": {
+        "guided": "A szálnak vékony magja és kissé más üvegből való köpenye van. Ha a fény laposan éri a határt, teljes egészében visszaverődik. Így követ minden enyhe kanyart. Ugyanez történik egy vízsugárban:",
+        "share": "Nem minden kilométer ugyanannyi fényt vesz el, hanem ugyanakkora hányadot. 1550 nm-nél a modellben egy kilométer után 95,5 % marad, 100 km után egy század, 200 km után ennek is egy százada, vagyis egy tízezred:",
+        "falls": "Így csökken a teljesítmény az út mentén. Az α veszteség decibel per kilométerben áll: 10 dB egy tizedet hagy meg, 20 dB egy századot.",
+        "why": "Miért veszít fényt a tiszta üveg is? Nem mindenhol egyformán sűrű. Ezek a parányi ingadozások oldalra szórják a fényt, a rövid hullámokat sokkal jobban, mint a hosszúakat. Nagyon hosszú hullámoknál maga az üveg nyeli el a fényt. A kettő között egy ablak nyílik:",
+        "window": "Az első tag a szórás, a második a szál hibáiból ered, a harmadik az elnyelés. A modell 1573 nm-nél a legtisztább, közel a hosszú kábelekben szokásos 1550 nm-hez.",
+        "link_sky": "A 650 nm-es vörös fény 32-szer olyan erősen szóródik, mint az 1550 nm-es. A modellben már 3,7 km után egy századára csökken. Ugyanez a szórás színezi az eget:",
+        "history": "Az üveg nem volt mindig ilyen tiszta. Az első szálakban 20 méter után a fény egy százada maradt meg. Charles Kao és George Hockham azt a célt tűzte ki, hogy egy század egy egész kilométerre eljusson. 1966-ban Kao megmutatta, hogy mindenekelőtt az üvegnek kell tisztábbnak lennie. Ezért 2009-ben Nobel-díjat kapott."
+      },
+      "computed": {
+        "pulse": "A fény egyes adagokban, fotonokban érkezik. Feltevésünk egy ezredwattos impulzus, amely a másodperc tízmilliárdod részéig tart. Ennyi foton van benne:",
+        "photons": "1550 nm-nél ez körülbelül 780 000. Erősítő nélkül 295 km után átlagosan egy marad belőlük. Egy kétszer olyan fényes impulzus csak 15 km-rel jutna messzebb.",
+        "amplifier": "Az erősítőben egy darab erbiumos szál van. Egy lézer gerjeszti az erbiumatomokat, és minden arra haladó foton kicsalhat belőlük egy vele azonosat. Néhány atom azonban magától is világít. Ez a saját fény az impulzussal együtt fut tovább, és vele együtt erősödik:",
+        "noise": "G azt mondja meg, hányszorosára növeli az erősítő a fényt. R az utolsó mögötti saját fény, foton per impulzusban. A számítás a lehető legkisebb saját fénnyel dolgozik; a valódi erősítőké gyakran két-háromszor ennyi.",
+        "delay": "Üvegben az impulzus 1,468-szor lassabb, mint az üres térben. 6600 km-hez 32 ms kell neki, oda-vissza 65 ms. Az üres térben egy út 22 ms volna.",
+        "assumed": "A és B úgy van megválasztva, hogy a görbe 1310 és 1550 nm-nél azt a legnagyobb veszteséget adja, amelyet egy gyártó a közönséges szálánál megenged: 0,35 és 0,20 dB/km. A mélytengeri szálak tisztábbak; a tömör üvegszálak legjobb mért értéke 0,14 dB/km.",
+        "left_out": "Nem számoltunk a csatlakozókkal és kötésekkel, a régebbi szálak üvegében lévő vízzel, amely 1383 nm körül fényt nyel el, és azzal, hogy az impulzusok útközben kiszélesednek. Az erős fény meg is változtatja az üveget, amelyen áthalad, ezért az impulzus nem lehet tetszőlegesen fényes. A vevőnek pedig többre van szüksége, mint döntetlenre a saját fénnyel, hogy biztosan olvassa az üzenetet."
+      },
+      "sweet": {
+        "answer": "Meddig jut tehát a fény egy üvegszálban? Ebben a modellben segítség nélkül körülbelül 300 km-re, akkor átlagosan egy foton marad. A valóságban 2014-ben voltak legfeljebb 380 km hosszú tenger alatti kábelek árammal táplált erősítők nélkül. De ezeket is segítette 100 km-enként egy-egy áram nélkül működő erősítő. Egy óceán ennél sokkal szélesebb.",
+        "trick": "A fogás az, hogy a fényt korán kell felfrissíteni. A modellben 29 erősítő éppen átviszi az impulzust 6600 km-en. Ekkor mindegyiknek körülbelül 25 000-szeresére kell növelnie a fényt, és a saját fénye is ennek megfelelően erős. 58-cal elég a 170-szeres. Kétszer annyi erősítő, és az impulzus 73-szor jobban kiemelkedik.",
+        "real": "A valódi MAREA kábelben 56 km-enként áll egy erősítő. 6600 km-en ez 117 volna, és a modellben az impulzus 552-szer olyan erős volna, mint a saját fény. A tengerfenéki erősítők az áramot magán a kábelen át kapják, a partok felől.",
+        "link_decibel": "Hogy mi a decibel, azt hallani is lehet:"
+      },
+      "symbols": {
+        "PL": "teljesítmény az L út után",
+        "P0": "az impulzus teljesítménye az elején, 0,001",
+        "alpha": "a szál vesztesége",
+        "L": "az út hossza",
+        "lambda": "a fény hullámhossza",
+        "A": "a szórás erőssége, 0,97",
+        "B": "a szál hibáiból eredő veszteség, 0,02",
+        "C": "az üvegbeli elnyelés erőssége, 6,65 billió",
+        "D": "milyen gyorsan nő az elnyelés a hullámhosszal, 52,67",
+        "N0": "fotonok az impulzusban az elején",
+        "G": "hányszorosára növeli az erősítő a fényt",
+        "ell": "út egyik erősítőtől a másikig",
+        "m": "az erősítők száma",
+        "t": "futásidő",
+        "n": "hányszor lassabb az impulzus üvegben, mint az üres térben, 1,4679",
+        "ckm": "a fény sebessége az üres térben, 299 792",
+        "tau": "az impulzus hossza, egy tízmilliárdod",
+        "h": "Planck-állandó, 6,626·10⁻³⁴",
+        "c": "a fény sebessége az üres térben, 2,998·10⁸",
+        "R": "az erősítők saját fénye, foton per impulzusban"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "glassfibre_alpha": "a szál vesztesége",
+        "glassfibre_L": "az út hossza",
+        "glassfibre_lambda": "a fény hullámhossza",
+        "glassfibre_A": "a szórás erőssége, 0,97",
+        "glassfibre_B": "a szál hibáiból eredő veszteség, 0,02",
+        "glassfibre_C": "az üvegbeli elnyelés erőssége, 6,65 billió",
+        "glassfibre_D": "milyen gyorsan nő az elnyelés a hullámhosszal, 52,67",
+        "glassfibre_N0": "fotonok az impulzusban az elején",
+        "glassfibre_G": "hányszorosára növeli az erősítő a fényt",
+        "glassfibre_ell": "út egyik erősítőtől a másikig",
+        "glassfibre_m": "az erősítők száma",
+        "glassfibre_t": "futásidő",
+        "glassfibre_n": "hányszor lassabb az impulzus üvegben, mint az üres térben, 1,4679",
+        "glassfibre_ckm": "a fény sebessége az üres térben, 299 792",
+        "glassfibre_q": "a megmaradó fény hányada",
+        "glassfibre_L1": "út, amely után átlagosan egy foton marad",
+        "glassfibre_S": "hányszor olyan erős az impulzus, mint a saját fény"
+      },
+      "cases": {
+        "glassfibre": {
+          "kilometre": {
+            "title": "Egy kilométer után marad: 95 %",
+            "setting": "1550 nm, 6600 km, erősítő nélkül.",
+            "reads": "Az egy kilométer után megmaradó hányad.",
+            "why": "Az 1550 nm-es veszteséget ellenőrzi. A Svéd Tudományos Akadémia 95 százalékot ad meg."
+          },
+          "window": {
+            "title": "A legtisztább 1560 nm közelében",
+            "setting": "1560 nm, 6600 km, erősítő nélkül.",
+            "reads": "A veszteség diagramjának szaggatott vonala.",
+            "why": "Azt ellenőrzi, hol nő az elnyelés ugyanolyan gyorsan, ahogy a szórás csökken. Az értéket egy másik, tisztább szálon mérték, ezért 1 % eltérés megengedett."
+          },
+          "infrared": {
+            "title": "Veszteség 1625 nm-nél: legfeljebb 0,23 dB/km",
+            "setting": "1625 nm, 6600 km, erősítő nélkül.",
+            "reads": "A szál vesztesége.",
+            "why": "Az ablakon túli emelkedést ellenőrzi, amelyhez A-t és B-t nem igazítottuk. Az adatlap a legnagyobb megengedett veszteséget adja meg; a modell legfeljebb 7 %-kal lehet alatta."
+          },
+          "delay": {
+            "title": "Sydneytől New Yorkig: 80 ms",
+            "setting": "1550 nm, 16 000 km, erősítő nélkül.",
+            "reads": "A futásidő a túlsó partig.",
+            "why": "Az impulzus tempóját ellenőrzi. A másodpercenkénti 200 000 km-es ökölszabály kerekített, ezért 3 % eltérés megengedett."
+          },
+          "photon": {
+            "title": "Az utolsó foton: 295 km után",
+            "setting": "1550 nm, 6600 km, erősítő nélkül.",
+            "reads": "Meddig jut az impulzus.",
+            "why": "A láncot ellenőrzi a fotonok számától a veszteségen át az útig. A feltételezett impulzustól függ.",
+            "step": "Az impulzus 10⁻¹³ J-t visz, egy foton 1,28·10⁻¹⁹ J-t: ez 780 000 foton. Egyig 58,9 dB a csökkenés. 0,1997 dB/km mellett ez 295 km."
+          },
+          "clear": {
+            "title": "65 erősítő: 122-szer olyan erős, mint a saját fény",
+            "setting": "1550 nm, 6600 km, 65 erősítő, a túlsó partig.",
+            "reads": "A rajz melletti mondat: hányszor olyan erős az impulzus.",
+            "why": "Azt ellenőrzi, hogyan adódik össze a lánc saját fénye. A valódi erősítők jobban világítanak.",
+            "step": "65 erősítő 66 darab 100 km-es szakaszra osztja a 6600 km-t. Mindegyik 19,97 dB-t vesz el, így minden erősítő 99,25-szeresére növeli a fényt, és 98,25 fotont ad hozzá. Ennek 65-szöröse 6386. Az impulzusban 780 000 foton van, ennek 122-szerese."
+          }
+        }
+      }
+    }
+  }
+}

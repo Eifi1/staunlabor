@@ -1,0 +1,169 @@
+{
+  "experiments": {
+    "corrugated": {
+      "at": {
+        "sheet": "Un foglio A4 è posato sul vuoto fra due tavoli. Disteso, sprofonda già sotto il proprio peso.",
+        "fold": "Lo pieghi a zigzag, con le pieghe da un bordo all’altro del vuoto, e ci metta sopra un libro. Provi poi poche pieghe profonde e tante pieghe fini."
+      },
+      "view_sheet": "Un foglio di carta sopra un vuoto visto di lato, con il libro sopra, e sotto il taglio attraverso le pieghe",
+      "view_chart": "Quanto regge il foglio secondo il numero di pareti",
+      "view_trick": "Tre tagli attraverso il foglio piegato: sei, trenta e ottanta pareti",
+      "cut": "Taglio: {{walls}} pareti, alte {{height}} mm",
+      "cut_flat": "Taglio: disteso",
+      "play": {
+        "title": "Pieghi e carichi",
+        "hint": "Prima distenda il foglio. Poi lo pieghi di nuovo e cerchi il numero di pareti che regge di più.",
+        "fold": "Piegare",
+        "flatten": "Distendere",
+        "best": "Numero migliore",
+        "caption": "In alto il foglio di lato: il bordo superiore è compresso, quello inferiore stirato, ognuno nel suo colore. In basso il taglio attraverso le pieghe, 1,4 volte più grande. Un foglio che cede è solo abbozzato.",
+        "walls": "Numero di pareti",
+        "walls_hint": "Una parete è la striscia fra due pieghe. Più pareti vuol dire pareti più strette e pieghe più basse.",
+        "angle": "Pendenza delle pareti",
+        "angle_hint": "0° è disteso. Più ripide sono le pareti, più il foglio piegato è alto e stretto.",
+        "load": "Peso del libro",
+        "load_hint": "Il modello mette tutto il peso al centro. È più severo di un libro appoggiato di piatto.",
+        "span": "Larghezza del vuoto",
+        "paper": "Tipo di carta",
+        "paper_hint": "La comune carta da fotocopie pesa 80 g/m². Una carta più pesante qui è più spessa nella stessa misura.",
+        "carries": "Regge al massimo",
+        "sheet": "Il foglio pesa",
+        "stiffer": "Più rigido che disteso",
+        "height": "Altezza delle pieghe",
+        "wall": "Larghezza di una parete",
+        "wall_note": "al meglio {{best}}",
+        "stress": "Pressione al bordo superiore",
+        "stress_none": "sprofondato",
+        "less": "meno di {{least}}",
+        "status": {
+          "holds": "Tiene: sotto {{load}} g il foglio si flette di {{sag}}. Nel modello regge fino a {{carries}} g, {{times}} volte il proprio peso.",
+          "empty": "Tiene: sotto il proprio peso il foglio si flette di {{sag}}. Nel modello regge fino a {{carries}} g, {{times}} volte il proprio peso.",
+          "own": "Il foglio cede già sotto il proprio peso. Nel modello non regge nulla.",
+          "sag": "Sotto {{load}} g il foglio sprofonda. Nel modello succede da {{carries}} g in su.",
+          "crush": "Sotto {{load}} g il bordo superiore viene schiacciato e il foglio si piega. Nel modello succede da {{carries}} g in su.",
+          "buckle": "Sotto {{load}} g le pareti sottili si imbozzano e il foglio si piega. Nel modello succede da {{carries}} g in su."
+        }
+      },
+      "chart": {
+        "carries": "Regge (g)",
+        "walls": "Numero di pareti",
+        "buckle": "le pareti si imbozzano",
+        "crush": "il bordo superiore viene schiacciato",
+        "sag": "il foglio sprofonda",
+        "caption": "Quanto regge il foglio se cambia solo il numero di pareti. Il colore dice che cosa lo fa cedere. Punto: il Suo foglio. Tratteggio: il libro."
+      },
+      "trick": {
+        "row": "{{walls}} pareti: {{grams}} g",
+        "caption": "Lo stesso foglio, piegato con la stessa pendenza, su 20 cm: troppo poche pareti, il numero migliore e troppe, con quanto regge nel modello."
+      },
+      "model": {
+        "intro": "Quando il foglio si flette, sopra viene compresso e sotto stirato. In mezzo c’è una linea che conserva la sua lunghezza. La carta vicina a quella linea aiuta poco, quella lontana aiuta molto. Lo misura il momento quadratico di superficie:",
+        "area": "Ogni parete conta per la sua area e per il quadrato dell’altezza delle pieghe. Pieghe alte il doppio rendono il foglio quattro volte più rigido. Disteso, resta solo il suo spessore.",
+        "area_numbers": "Il foglio all’inizio è spesso 0,10 mm e ha 20 pareti, alte 9,1 mm. Disteso sono 0,020 mm⁴, piegato 151 mm⁴: circa 7600 volte tanto. Non si è aggiunto nemmeno un grammo di carta.",
+        "sag": "La prima parte è la flessione sotto il proprio peso, la seconda quella sotto il libro al centro.",
+        "sag_numbers": "Piegato, 500 g flettono il foglio su 20 cm di soli 0,8 mm. Disteso, la formula dà 26 mm anche senza libro. Fin lì non vale più: oltre un decimo del vuoto qui conta come sprofondato.",
+        "buckling_intro": "Essere rigido non basta. Le pareti sono sottili, e una parete sottile sotto pressione scappa di lato: si imbozza. Succede a questa tensione sul bordo superiore:",
+        "buckling": "Pareti larghe il doppio si imbozzano a un quarto della tensione. Il numero 23,9 vale per una lunga lastra flessa nel proprio piano i cui bordi possono girare, come a una piega.",
+        "buckling_numbers": "All’inizio una parete è larga 10,5 mm e si imbozza a 8,5 MPa. La carta da imballaggio sopporta circa 20 MPa di compressione; qui si suppone lo stesso per la carta da fotocopie. Quindi la parete si imbozza prima, a 575 g."
+      },
+      "computed": {
+        "intro": "Il foglio tiene finché non succede una di tre cose: si flette di più di un decimo del vuoto, il suo bordo superiore viene schiacciato o le sue pareti si imbozzano. Per le ultime due conta il momento flettente al centro:",
+        "moment": "A sinistra c’è quanto lo flettono libro e foglio, a destra quanto sopportano le pieghe: il minore fra schiacciamento e imbozzamento.",
+        "solved": "Sono tutte formule chiuse, non ci sono passi di tempo. Per il numero migliore la pagina li prova tutti, da 6 a 80.",
+        "paper": "Rigidità e densità sono state misurate su una carta da fotocopie di 65 g/m². La pagina le usa per ogni tipo di carta e mette la direzione più rigida lungo le pieghe. Per lo schiacciamento non si è trovato alcun valore per la carta da fotocopie. Al suo posto c’è la media di cinque carte da imballaggio, 19,7 MPa. Lì si sono misurati da 16,2 a 22,0. Con questi due valori all’inizio il meglio sarebbero 28 o 32 pareti invece di 30.",
+        "left_out": "Si trascura che uno zigzag sotto carico si allarga e si appiattisce. Nel modello le estremità mantengono la forma, per esempio con una striscia adesiva. Mancano anche le fibre rotte nelle pieghe, le pieghe storte e l’aria umida. Tutto questo indebolisce il foglio. D’altra parte una parete può reggere ancora un po’ di più dopo essersi imbozzata.",
+        "real": "Non abbiamo trovato alcuna misura su un foglio piegato che indichi carta, pieghe e vuoto. I grammi sono quindi calcolati, non misurati. Si aspetti differenze."
+      },
+      "sweet": {
+        "answer": "Piegare non rende la carta più forte, la mette in piedi. Disteso, tutto il foglio sta vicino alla linea che non si stira né si comprime. A zigzag gran parte sta molto sopra e molto sotto, e lì si oppone alla flessione. All’inizio il foglio è così circa 7600 volte più rigido che disteso.",
+        "limit": "Se pieghe più alte fossero sempre migliori, ne basterebbero poche e profonde. Ma allora le pareti sono larghe e si imbozzano presto. Tante pieghe fini non si imbozzano, ma sono basse. Il meglio sta in mezzo: nel modello 30 pareti larghe 7 mm reggono 863 g, 173 volte il peso del foglio.",
+        "board": "Il cartone ondulato sfrutta la stessa cosa. La sua onda più comune, detta C, è alta 4,0 mm, con 128 onde al metro. Calcolata come zigzag ha pareti di 5,6 mm, larghe più o meno come le migliori qui. Lì dei fogli piani incollati tengono in forma l’onda.",
+        "links": "Perché l’altezza conta così tanto lo mostra anche l’asse. Come una cosa sottile cede sotto pressione lo mostra il righello:"
+      },
+      "symbols": {
+        "I": "il momento quadratico di tutto il taglio",
+        "n": "il numero di pareti",
+        "s": "la larghezza di una parete",
+        "t": "lo spessore della carta",
+        "h": "l’altezza delle pieghe",
+        "theta": "la pendenza delle pareti",
+        "w": "la flessione al centro",
+        "q": "il peso del foglio per metro di vuoto",
+        "L": "la larghezza del vuoto",
+        "E": "la rigidità della carta lungo le pieghe (modulo di Young)",
+        "Eq": "la rigidità della carta di traverso",
+        "nu": "il prodotto dei due coefficienti di Poisson, 0,049",
+        "F": "il peso del libro come forza",
+        "sigmab": "la tensione a cui una parete si imbozza",
+        "sigmad": "la tensione a cui la carta viene schiacciata",
+        "M": "il momento flettente che le pieghe sopportano",
+        "c": "la distanza dalla linea di mezzo al bordo superiore"
+      }
+    },
+    "checks": {
+      "cases": {
+        "corrugated": {
+          "zigzag": {
+            "title": "Lo zigzag: 151 mm⁴",
+            "setting": "20 pareti di 10,5 mm a 60°, carta da 80 g/m².",
+            "reads": "Il momento quadratico del taglio.",
+            "why": "Verifica la grandezza da cui dipendono tutti gli altri numeri: quanto porta il piegare.",
+            "step": "L’integrale della fonte su una parete inclinata, 10,5 mm × 0,1046 mm, dà 7,566 mm⁴. Venti di esse fanno 151,3 mm⁴."
+          },
+          "own_weight": {
+            "title": "Disteso su 10 cm: 1,62 mm",
+            "setting": "Il foglio disteso su un vuoto di 10 cm, senza libro.",
+            "reads": "Di quanto si flette sotto il proprio peso.",
+            "why": "Verifica la formula del proprio peso dove vale ancora: sotto un decimo del vuoto."
+          },
+          "load": {
+            "title": "500 g sulle pieghe: 0,82 mm",
+            "setting": "20 pareti a 60°, un vuoto di 20 cm, 500 g al centro.",
+            "reads": "Di quanto il libro flette il foglio.",
+            "why": "Verifica la formula per un carico al centro."
+          },
+          "buckling": {
+            "title": "La parete si imbozza a 8,49 MPa",
+            "setting": "Pareti di 10,5 mm di carta spessa 0,1046 mm.",
+            "reads": "La tensione a cui si imbozzano.",
+            "why": "Verifica il limite a cui il foglio cede all’inizio.",
+            "step": "Di 6,6 e 2,6 GPa si prende la radice del prodotto, 4,14 GPa. Con 23,9 per la lastra flessa e (0,1046/10,5)² la formula della lastra dà 8,49 MPa."
+          },
+          "crushing": {
+            "title": "80 pareti fini: 325 g",
+            "setting": "80 pareti a 60°, un vuoto di 20 cm, 500 g al centro.",
+            "reads": "Quanto regge il foglio.",
+            "why": "Verifica l’altro limite: le pareti strette non si imbozzano, ma il bordo superiore viene schiacciato.",
+            "step": "19,7 MPa al bordo superiore, 1,16 mm sopra il centro, sono un momento di 0,160 N·m. Si toglie il proprio peso. Su 20 cm il resto equivale a 325 g al centro."
+          },
+          "best": {
+            "title": "Il numero migliore: 30 pareti, 863 g",
+            "setting": "30 pareti a 60°, un vuoto di 20 cm, 500 g al centro.",
+            "reads": "Quanto regge il foglio con il numero migliore.",
+            "why": "Verifica la ricerca del numero migliore, e quindi il trucco di questa pagina.",
+            "step": "Per ogni numero da 6 a 80 conta il minore dei due carichi. Con 30 pareti sono 863 g fino all’imbozzamento e 882 g fino allo schiacciamento. Con 31 sono 892 e 853. Quindi 30 è il migliore."
+          }
+        }
+      },
+      "symbols": {
+        "corrugated_I": "il momento quadratico di tutto il taglio",
+        "corrugated_n": "il numero di pareti",
+        "corrugated_s": "la larghezza di una parete",
+        "corrugated_t": "lo spessore della carta",
+        "corrugated_h": "l’altezza delle pieghe",
+        "corrugated_theta": "la pendenza delle pareti",
+        "corrugated_w": "la flessione al centro",
+        "corrugated_q": "il peso del foglio per metro di vuoto",
+        "corrugated_L": "la larghezza del vuoto",
+        "corrugated_E": "la rigidità della carta lungo le pieghe (modulo di Young)",
+        "corrugated_Eq": "la rigidità della carta di traverso",
+        "corrugated_nu": "il prodotto dei due coefficienti di Poisson, 0,049",
+        "corrugated_F": "il peso del libro come forza",
+        "corrugated_sigmab": "la tensione a cui una parete si imbozza",
+        "corrugated_sigmad": "la tensione a cui la carta viene schiacciata",
+        "corrugated_M": "il momento flettente che le pieghe sopportano",
+        "corrugated_c": "la distanza dalla linea di mezzo al bordo superiore"
+      }
+    }
+  }
+}

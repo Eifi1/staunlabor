@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "musicbox": {
+      "at": {
+        "drum": "Inside a music box a drum with small pins turns. Each pin lifts the tip of a steel tooth and lets it go: it swings and sounds. After one turn the tune begins again.",
+        "you": "Here you set the pins yourself. The drum has eight tracks, one for each note, and 16 places round it. Switch the sound on, turn faster or slower, and take the comb’s spare teeth away."
+      },
+      "view_drum": "A drum lying across, full of pins, and below it a comb of steel teeth, the long ones for the low notes on the left, the short ones for the high notes on the right; a plucked tooth lights up",
+      "notes": {
+        "n0": "C",
+        "n1": "D",
+        "n2": "E",
+        "n3": "F",
+        "n4": "G",
+        "n5": "A",
+        "n6": "B",
+        "n7": "C′"
+      },
+      "play": {
+        "title": "Pin a tune",
+        "hint": "Let the tune run through once. Then set or pull pins in the grid, or clear the drum and begin afresh.",
+        "caption": "The drum from the front: the pins come down from above, and at the bottom each meets the tip of its tooth. The tooth is lit while it swings; the swinging itself is not drawn. The dashed line is the seam where the tune begins again.",
+        "tune": "Tune",
+        "sound_hint": "Each pin sounds as it lets its tooth go, while the drum turns.",
+        "grid": "The drum unrolled: eight notes side by side, 16 places one below the other",
+        "place": "{{note}}, place {{place}}",
+        "grid_caption": "The drum unrolled, the start of the tune at the top. Dot: a pin. Ring: a pin that meets its tooth while it is still swinging.",
+        "clear": "Clear the drum",
+        "turn": "One turn",
+        "turn_hint": "How long the whole tune lasts. The notes come faster or slower, their pitch stays.",
+        "rest": "A tooth’s resting time",
+        "rest_hint": "If the next pin comes sooner, the tooth is still swinging and the pin chokes the note.",
+        "spare": "Spare teeth",
+        "spare_hint": "If a note comes back too soon, the comb gets more teeth of the same pitch for it.",
+        "pins": "Pins",
+        "pins_note": "in 128 places",
+        "teeth": "Teeth in the comb",
+        "teeth_note": "at least one for each of the eight notes",
+        "step": "From place to place",
+        "step_note": "a sixteenth of the turn",
+        "soonest": "Soonest return",
+        "soonest_note": "between two pins of the same note",
+        "fly": "Air brake",
+        "fly_note": "holds the drum back with air",
+        "tunes": {
+          "twinkle": "Twinkle, Twinkle",
+          "jacques": "Frère Jacques",
+          "scale": "Scale",
+          "roll": "The same note"
+        },
+        "status": {
+          "empty": "There is no pin on the drum: it turns in silence.",
+          "caught": "Pins that meet their tooth while it is still swinging: {{caught}} of {{pins}}. The old note breaks off there.",
+          "spare": "Spare teeth in the comb: {{spare}}. That way no pin meets a tooth that is still swinging.",
+          "clean": "One tooth a note is enough: no pin meets one that is still swinging."
+        }
+      },
+      "model": {
+        "when_intro": "The drum turns steadily. That makes a place on its rim into a time.",
+        "when": "The pin in place m, counted from the start of the tune, has its turn after m sixteenths of a revolution. At 15 s there are 0.94 s between two places.",
+        "which_intro": "The place along the drum decides which tooth the pin meets. A tooth is a strip of steel held at one end, and its length makes the note.",
+        "which": "The frequency of a tooth’s slowest swing. The length stands squared below the line: for an octave up it is enough to make the tooth 29 % shorter.",
+        "which_numbers": "In steel 0.5 mm thick, the tooth for the low C (523.3 Hz) is 27.9 mm long, the one for the high C (1046.5 Hz) 19.7 mm.",
+        "weights": "In real music boxes the low teeth carry a weight underneath that lowers their note. Without these weights the comb of a modern movement with 18 teeth would have to be roughly 40 % longer, says the engineer Bill Hammack, who took one apart.",
+        "brake": "So that the spring does not simply run down, the drum drives a small air brake through gears. In Hammack’s movement it turns 869 times while the drum turns once. The faster it gets, the harder the air holds it back. At 15 s a turn that is 3478 revolutions a minute."
+      },
+      "computed": {
+        "pitch_intro": "The page’s comb plays a major scale from C to C, tuned like a piano.",
+        "pitch": "Twelve equal steps make an octave, that is, double. The low C is three semitones above concert A, the high one fifteen.",
+        "share_intro": "Two pins may pluck the same tooth only if the resting time passes in between. That holds across the seam as well.",
+        "share": "a is the distance between the two pins in places, measured the shorter way round the drum.",
+        "search": "For each note the reckoning tries to share all pins out on one tooth, then on two, and so on until it works. What comes out is the smallest possible number of teeth.",
+        "chosen": "We chose the 16 places, the eight notes and the teeth’s thickness, and that all teeth need the same rest. The resting time of 1 s at the start is a seller’s rule of thumb for movements with 18 teeth.",
+        "left_out": "Left out: the weights under the teeth, the dampers that still a tooth before the next pin, the time a pin takes to lift a tooth, the spring that slowly weakens, and the box that makes the comb loud in the first place. In reality low teeth ring on longer than high ones.",
+        "sound": "What you hear is a pure tone for each tooth with a faint, short overtone; how fast it fades follows the resting time and is our choice. A real pin also scratches on a swinging tooth. The sound stays off until you switch it on; nothing is stored or sent."
+      },
+      "sweet": {
+        "answer": "As places. Across the drum stands which note comes, round the drum when it comes. The drum is a rolled-up sheet of music, and the comb reads it, one line after another.",
+        "places": "Each of the 128 places has a pin or none. That makes 2 to the power of 128 different drums, a number with 39 digits.",
+        "spare": "The tune decides the comb, too. In “Twinkle, Twinkle” six notes come twice in a row. At 15 s a turn only 0.94 s lie between them, and a single tooth would still be swinging. So each of these notes gets a second tooth. If the drum takes 16 s or longer for a turn, eight teeth are enough. The Encyclopædia Britannica of 1911 speaks of three or four teeth for each tone.",
+        "speed": "If the drum turns twice as fast, the tune is over in half the time, but no note gets higher. The pitch is in the comb, not in the drum.",
+        "shift": "Several tunes fit on one drum if it is pushed a tiny bit sideways after each turn: then other pins meet the teeth. The Britannica writes of up to 36 airs.",
+        "vinyl": "A record stores the sound itself instead of the notes. Turn it faster and the notes rise as well:",
+        "ruler": "Why shorter sounds higher, a ruler shows:",
+        "fork": "And two such teeth swinging against each other are a tuning fork:"
+      },
+      "symbols": {
+        "t": "time from the start of the tune to the pin",
+        "m": "the pin’s place, counted from 0",
+        "T": "duration of one turn",
+        "f": "frequency, swings a second",
+        "d": "thickness of the tooth",
+        "L": "length of the tooth",
+        "E": "Young’s modulus, the stiffness of the steel",
+        "rho": "density of the steel",
+        "k": "semitones above concert A",
+        "a": "distance between two pins of the same note, in places",
+        "r": "resting time of a tooth"
+      }
+    },
+    "checks": {
+      "cases": {
+        "musicbox": {
+          "fly": {
+            "title": "The air brake: 3600 times a minute",
+            "setting": "The drum turns once in 14.5 s.",
+            "reads": "Bill Hammack counts the teeth of a movement: the spring’s wheel turns roughly one and a half times a minute, the drum 2.75 times as fast, the brake another 5.75 · 6.3 · 24 times as fast.",
+            "why": "Checks the gearing from the drum to the air brake. Hammack rounds to 3600, so 0.5 % is allowed."
+          },
+          "high_c": {
+            "title": "The high C: 1046.502 Hz",
+            "setting": "The scale; its highest note is measured.",
+            "reads": "Wikipedia lists key 64 of the piano, C6, with this frequency.",
+            "why": "Checks the tuning of the comb."
+          },
+          "octave": {
+            "title": "An octave up: 29 % shorter",
+            "setting": "The scale; the teeth of the two Cs are compared.",
+            "reads": "According to Wikipedia the length of the clamped beam stands squared below the line.",
+            "why": "Checks the lengths of the teeth.",
+            "step": "Double the frequency asks for half the squared length, so the length divided by √2: 0.7071 times."
+          },
+          "slow": {
+            "title": "17 s a turn: one tooth is enough",
+            "setting": "“Twinkle, Twinkle”, the drum turns once in 17 s.",
+            "reads": "A seller advises arranging a tune for 17 s, and asks for a second tooth when a note comes back in less than about one second.",
+            "why": "Checks when a tune manages without spare teeth.",
+            "step": "Six notes come twice in a row, one place apart. A place lasts 17 s / 16 = 1.0625 s, a little more than the resting time of 1 s."
+          },
+          "spare": {
+            "title": "15 s a turn: six spare teeth",
+            "setting": "“Twinkle, Twinkle”, the drum turns once in 15 s.",
+            "reads": "The same seller gives 14 to 18 s for a turn, and 4 to 10 duplicated teeth in most combs.",
+            "why": "Checks how many teeth the tune asks for.",
+            "step": "A place lasts 0.9375 s, two last 1.875 s. Only direct neighbours are too close. C, D, E, F, G and A have one such pair each, and for a pair one second tooth is enough."
+          },
+          "four": {
+            "title": "A note in every place: four teeth",
+            "setting": "The same note throughout, the drum turns once in 8 s, the resting time is 1.5 s.",
+            "reads": "The Encyclopædia Britannica of 1911 gives three or four teeth for each tone.",
+            "why": "Checks the smallest number of teeth in the page’s most crowded case.",
+            "step": "A place lasts 0.5 s, so the same tooth may come round again only after three places. In 16 places it manages five pins at most. Sixteen pins therefore need four teeth."
+          }
+        }
+      },
+      "symbols": {
+        "musicbox_T": "duration of one turn of the drum",
+        "musicbox_r": "resting time of a tooth",
+        "musicbox_s": "time from place to place",
+        "musicbox_n": "revolutions of the air brake a minute",
+        "musicbox_f": "frequency, swings a second",
+        "musicbox_k": "number of the piano key, 64 for the high C",
+        "musicbox_L": "length of the tooth"
+      }
+    }
+  }
+}

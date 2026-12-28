@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "blackout": {
+      "view_grid": "Mapa de una red eléctrica: centrales y los lugares que abastecen, unidos por líneas con su carga",
+      "view_chart": "Parte del consumo que sigue abastecida tras el fallo de una línea, según la reserva instalada",
+      "percent": "{{value}} %",
+      "at": {
+        "grid": "El mapa de un país inventado: en el norte hay tres centrales, seis regiones necesitan la electricidad y 14 líneas las unen. Cada línea tiene un límite. Si se supera, la línea se desconecta.",
+        "try": "Toque una línea: falla. La electricidad toma al instante los caminos que quedan. Observe qué líneas se ponen rojas, porque en la ronda siguiente ya no estarán."
+      },
+      "key": {
+        "station": "central",
+        "town": "abastecida",
+        "dark": "a oscuras",
+        "over": "sobrecargada",
+        "off": "desconectada",
+        "caption_load": "Los números indican qué porcentaje de su límite lleva cada línea. Cuanto más gruesa la línea, más potencia; la flecha muestra hacia dónde fluye.",
+        "caption_power": "Los números son megavatios. Cuanto más gruesa la línea, más potencia; la flecha muestra hacia dónde fluye."
+      },
+      "chart": {
+        "axis": "reserva instalada en toda la red",
+        "even": "la misma reserva en todas",
+        "rule": "reserva según la regla N−1",
+        "caption": "Parte del consumo que sigue abastecida tras el fallo de una línea, en el país inventado a pleno consumo. Media de las 14 líneas, todas igual de probables."
+      },
+      "play": {
+        "title": "Hacer fallar una línea",
+        "hint": "Toque una línea o sortee una. Cambie después el consumo y la reserva: ¿cuándo no tiene consecuencias el fallo?",
+        "cut": "Línea que falla",
+        "cut_none": "ninguna",
+        "cut_line": "Hacer fallar la línea {{line}}",
+        "use": "Consumo",
+        "use_hint": "Parte del consumo pleno para el que está construida la red.",
+        "rule": "Reparto de la reserva",
+        "rules": {
+          "even": "Igual en todas",
+          "rule": "Regla N−1"
+        },
+        "reserve": "Reserva",
+        "reserve_hint": {
+          "even": "Cada línea puede llevar esto de más respecto a su propia carga a pleno consumo.",
+          "rule": "Suplemento sobre lo que cada línea debe asumir cuando falla la peor de las otras."
+        },
+        "acts": "Interviene el centro de control",
+        "acts_hint": "Quita de la red la misma parte del consumo en todas partes, lo justo y antes de que se desconecte otra línea.",
+        "which": "Red",
+        "grids": {
+          "country": "País inventado",
+          "ring": "Anillo con líneas dobles"
+        },
+        "shown": "Números",
+        "shows": {
+          "load": "Carga",
+          "power": "Megavatios"
+        },
+        "draw": "Sortear una línea",
+        "supplied_tile": "Abastecido, del consumo",
+        "shed_tile": "Consumo que habría que quitar enseguida para que no siga nada",
+        "pulling_tile": "Líneas de {{all}} que arrastran a otras",
+        "built_tile": "Reserva en toda la red",
+        "status": {
+          "whole": "Todas las líneas están en servicio. La más cargada lleva el {{full}} % de su límite.",
+          "about": "La línea {{line}} está a punto de fallar.",
+          "round": "Líneas desconectadas: {{off}}. Sobrecargadas: {{over}}. Abastecido: {{share}} % del consumo.",
+          "shed": "Ha fallado la línea {{line}}. El centro de control quita enseguida el {{shed}} % del consumo, y no se desconecta ninguna otra línea.",
+          "held": "Ha fallado la línea {{line}}. Ninguna otra supera su límite y todos siguen abastecidos.",
+          "partly": "Ha fallado la línea {{line}}. Desconectadas después: {{more}}, rondas: {{rounds}}. Sigue abastecido el {{share}} % del consumo.",
+          "dark": "Ha fallado la línea {{line}}. Desconectadas después: {{more}}, rondas: {{rounds}}. Todo el país está a oscuras."
+        }
+      },
+      "model": {
+        "intro": "Sin equipos especiales, la electricidad no se puede enviar por una línea elegida. Se reparte por todos los caminos a la vez, más por los cortos que por los largos. Lo que lleva cada línea se deduce de un número por lugar, el ángulo de fase: dice cuánto va adelantada allí la tensión alterna.",
+        "flow": "Una línea lleva tanto más cuanto más difieren los ángulos de fase en sus extremos y cuanto más corta es. Es el cálculo simplificado habitual para redes grandes; la reactancia de una línea se toma como proporcional a su longitud.",
+        "balance": "En cada lugar cuadra la cuenta: lo que se inyecta allí se va por las líneas. Donde se consume, P es negativa.",
+        "rounds": "Si falla una línea, valen las mismas ecuaciones sin ella y todas las líneas llevan otra carga. Las que superan su límite se desconectan y se vuelve a calcular, ronda tras ronda. Si la red se parte, cada parte recibe solo lo que dan sus centrales; una parte sin central queda a oscuras.",
+        "even": "La misma reserva en todas: cada línea puede llevar, en igual proporción, más que un día normal a pleno consumo.",
+        "rule": "Regla N−1: se quita una tras otra cada una de las otras líneas. Cada línea debe poder llevar lo máximo que le llegue así. Si se quiere, se añade un suplemento.",
+        "shed": "Si el consumo y la generación bajan en todas partes en la misma proporción, también baja así la carga de cada línea. La línea más sobrecargada dice, pues, cuánto hay que quitar. Si ninguna lo está, no es nada.",
+        "left_out": "Fuera del modelo: la tensión y su colapso, la frecuencia de la red, los minutos en que una línea caliente se comba, las protecciones que saltan por error y las centrales que se desconectan solas. En los apagones reales también cuentan. Ningún límite se ha elegido por debajo de 100 MW.",
+        "mains_link": "Qué ocurre cuando no falla una línea, sino una central:"
+      },
+      "symbols": {
+        "f": "potencia en la línea del lugar i al lugar j",
+        "theta": "ángulo de fase en el lugar i, en una medida en que la ecuación no necesita otro factor",
+        "x": "longitud de la línea, en lugar de su reactancia",
+        "P": "potencia inyectada en el lugar i; negativa donde se consume",
+        "u": "límite de la línea",
+        "r": "reserva, como proporción",
+        "f_full": "potencia en la línea a pleno consumo, con todas en servicio",
+        "fk": "potencia en la línea a pleno consumo cuando falta la línea k",
+        "s": "parte del consumo que hay que quitar enseguida",
+        "f_after": "potencia en la línea justo después del fallo"
+      },
+      "computed": {
+        "solve": "Hay una ecuación por lugar, es decir, nueve con nueve ángulos en el país. Se resuelven por eliminación, de nuevo tras cada ronda y para cada parte de la red que sigue unida. Como solo cuentan las diferencias, en cada parte un ángulo se fija en cero.",
+        "grid": "El país es inventado: 5100 MW de tres centrales, otro tanto de consumo en seis regiones, líneas de 98 a 132 km. El anillo procede del estudio: dos centrales, cuatro lugares y doble línea a cada central.",
+        "sources": "Las ecuaciones, las rondas y los dos tipos de reserva están en Bernstein, Bienstock, Hay, Uzunoglu y Zussman (2012). Las aplicaron a una red de 14 968 nodos, compuesta de redes del oeste y el centro de Estados Unidos. Que el centro de control quite la misma parte en todos los lugares es una elección de esta página."
+      },
+      "sweet": {
+        "answer": "La electricidad no busca la línea que aún tiene sitio. Toma todos los caminos a la vez, sin atender a sus límites. Si se pierde uno, los demás reciben su parte, puedan con ella o no. Cada línea que se desconecta por eso pasa su carga del mismo modo: de un fallo sale una cadena.",
+        "neighbour": "Por eso una línea necesita reserva para sus vecinas, no para sí misma. La central C solo tiene dos líneas. B–C lleva normalmente 610 MW. Si falla C–F, B–C debe llevarse los 2200 MW de la central, 3,6 veces más. Un 20 % de más no sirve ahí.",
+        "spread": "La misma cantidad de línea, dos resultados: construida según la regla N−1, esta red tiene de media un 98 % de reserva, y ningún fallo aislado arrastra otra línea. Con el mismo 98 % repartido por igual, cinco de las 14 líneas arrastran a otras y de media sigue abastecido el 83 %. Repartida por igual haría falta un 261 %. La regla protege de un fallo, no de dos a la vez.",
+        "italy": "El 28 de septiembre de 2003, la línea del paso de Lukmanier, en Suiza, iba cargada a cerca del 86 % cuando la corriente saltó a un árbol y la línea se desconectó. La del San Bernardino pasó entonces a alrededor del 110 %, algo admisible durante unos 15 minutos. A los 24 minutos también falló junto a un árbol. Unos 12 segundos después Italia quedó separada de la red europea, y dos minutos y medio más tarde su red se vino abajo.",
+        "late": "Según el informe de la investigación, la red cumplía antes la regla N−1 porque había contramedidas preparadas. Luego se pidieron solo 300 MW menos de importación, y no bastó. En el modelo, el interruptor «Interviene el centro de control» muestra lo que vale actuar a tiempo: con un 20 % de reserva y a pleno consumo, tras el fallo de E–H basta con quitar el 0,1 % del consumo. Sin intervenir sigue abastecido el 7,8 %."
+      }
+    },
+    "checks": {
+      "cases": {
+        "blackout": {
+          "twin": {
+            "title": "La gemela asume casi todo",
+            "setting": "El anillo, 80 % de reserva en todas. Falla una de las dos líneas A–C. Ponga los números en megavatios.",
+            "reads": "Para un anillo de M centrales, el estudio indica lo que lleva la línea gemela tras el fallo. Aquí M = 2 y una unidad son 1000 MW.",
+            "why": "Comprueba cómo se reparte de nuevo la potencia: 889 MW en A–C′ en vez de 500 MW. El resto llega por el anillo."
+          },
+          "tie": {
+            "title": "Lo fuerte que debe ser el enlace",
+            "setting": "El anillo según la regla N−1, sin suplemento. Falla una de las dos líneas A–C.",
+            "reads": "Para que el anillo resista cualquier fallo aislado, la línea de enlace necesita, según el estudio, un noveno de la unidad.",
+            "why": "Comprueba la regla en una línea que normalmente no lleva nada: D–E necesita 111 MW y tras este fallo va cargada al 100 %."
+          },
+          "factor": {
+            "title": "Un día normal con un 20 % de reserva",
+            "setting": "El país a pleno consumo, 20 % de reserva en todas, sin fallo alguno.",
+            "reads": "El límite es la carga por un factor de seguridad, aquí 1,2.",
+            "why": "Comprueba los límites: cada línea lleva el 83 % de lo que puede."
+          },
+          "rule": {
+            "title": "La regla aguanta",
+            "setting": "El país según la regla N−1, sin suplemento, a pleno consumo. El botón hace fallar C–F; se comprueban las 14 líneas, una tras otra.",
+            "reads": "Cada línea está construida para la mayor carga que le trae el fallo de otra. Un incidente aislado no debe poner en peligro el funcionamiento seguro.",
+            "why": "Comprueba a la vez límites y rondas: de media sobre todos los fallos sigue abastecido todo el consumo."
+          },
+          "shed": {
+            "title": "Lo que debe quitar el centro de control",
+            "setting": "El anillo, 20 % de reserva en todas. Falla una de las dos líneas A–C e interviene el centro de control.",
+            "reads": "Tras el fallo la gemela lleva 8/9 de la unidad. Su límite es 1,2 veces su carga normal.",
+            "why": "Comprueba la intervención: un 32,5 % menos de consumo y no se desconecta ninguna otra línea.",
+            "step": "La gemela lleva normalmente 500 MW y puede llevar 600 MW. Tras el fallo serían 888,9 MW. Todo baja en la misma proporción, así que queda 600/888,9 del consumo."
+          },
+          "island": {
+            "title": "Una central queda aislada",
+            "setting": "El país a pleno consumo, 200 % de reserva en todas. Falla C–F.",
+            "reads": "En cada parte de la red, consumo y generación se llevan al menor de los dos, con el mismo factor en todos los lugares.",
+            "why": "Comprueba la red partida: también se desconecta B–C, la central C ya no cuelga de ninguna línea y queda el 56,9 % del consumo.",
+            "step": "B–C podría llevar 3 · 610 = 1830 MW, pero tendría que asumir los 2200 MW de C. Sin C, A y B dan juntas 2900 de los 5100 MW."
+          }
+        }
+      },
+      "symbols": {
+        "blackout_f": "potencia en la línea gemela tras el fallo",
+        "blackout_M": "número de centrales del anillo",
+        "blackout_u": "límite de la línea",
+        "blackout_E": "unidad del estudio, aquí 1000 MW",
+        "blackout_a": "carga, como parte del límite",
+        "blackout_K": "factor de seguridad, 1 más la reserva",
+        "blackout_Y": "parte del consumo que sigue abastecida",
+        "blackout_s": "parte del consumo que hay que quitar enseguida",
+        "blackout_P": "potencia de las centrales A, B y C"
+      }
+    }
+  }
+}

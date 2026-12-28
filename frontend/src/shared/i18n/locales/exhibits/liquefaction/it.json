@@ -1,0 +1,193 @@
+{
+  "experiments": {
+    "liquefaction": {
+      "at": {
+        "niigata": "Il 16 giugno 1964 la terra tremò al largo di Niigata, in Giappone. Nel quartiere di Kawagishi-cho interi condomini si inclinarono fortemente, eppure rimasero sorprendentemente intatti. A cedere non erano state le case, ma la sabbia sotto di esse.",
+        "page": "Ecco una sezione dei primi 12 m di suolo: sopra una casa, nella sabbia un pozzetto vuoto, più sotto l’acqua di falda. Più la sabbia è blu, più carico porta l’acqua. Sotto la linea spessa i granelli non portano più nulla: lì la sabbia è zuppa. Se la zuppa non arriva fino in fondo, una seconda linea ne segna il limite inferiore."
+      },
+      "view_scene": "Sezione del suolo: una casa su sabbia bagnata e un pozzetto vuoto interrato; quando la sabbia diventa zuppa, la casa si inclina e il pozzetto sale",
+      "view_chart": "Grafico: il carico a ogni profondità, diviso tra acqua e granelli; durante il terremoto la parte dell’acqua cresce",
+      "view_grains": "Due scatole di sabbia in acqua: a sinistra i granelli poggiano l’uno sull’altro, a destra galleggiano separati",
+      "scene": {
+        "water": "acqua di falda",
+        "soup": "zuppa",
+        "shaft": "pozzetto vuoto",
+        "cycle": "Ciclo {{n}} di {{whole}}"
+      },
+      "chart": {
+        "grains": "portano i granelli",
+        "water": "porta l’acqua",
+        "before": "acqua prima del sisma",
+        "depth": "Profondità in m",
+        "pressure": "Pressione in kPa"
+      },
+      "grains": {
+        "before": "Prima: grano su grano",
+        "soup": "Zuppa: porta l’acqua",
+        "caption": "Schema. Le linee nere mostrano il carico che scende di granello in granello. Nella zuppa i granelli non premono più l’uno sull’altro."
+      },
+      "play": {
+        "title": "Faccia tremare la terra",
+        "hint": "Avvii il terremoto nel luogo del 1964. Poi confronti con la città vecchia, o abbassi l’acqua di falda.",
+        "places": {
+          "kawagishi": "Kawagishi-cho, 1964",
+          "old_town": "Città vecchia, 1964"
+        },
+        "blows": "Densità della sabbia, in colpi",
+        "blows_hint": "I colpi che servono a una sonda normalizzata per 30 cm: 6,8 a Kawagishi-cho, 22,7 nel punto della città vecchia.",
+        "water_m": "Profondità della falda",
+        "water_m_hint": "Ciò che sta sopra non diventa zuppa.",
+        "magnitude": "Magnitudo",
+        "magnitude_hint": "Qui determina soprattutto quanto dura la scossa.",
+        "accel_g": "Scossa più forte",
+        "accel_g_hint": "Accelerazione in superficie; 1 g è quella di gravità.",
+        "depth_m": "Profondità osservata",
+        "depth_m_hint": "Le cifre valgono per essa; nei disegni è tratteggiata.",
+        "caption": "Pozzetto e profondità sono in scala, la casa è disegnata più piccola. Quanto si inclina non è calcolato: pende tanto più, quanto più dei primi 8 m è zuppa. L’oscillazione è esagerata.",
+        "chart_caption": "In blu il carico portato dall’acqua, color sabbia quello dei granelli. Dove il blu arriva al bordo, a quella profondità la sabbia è zuppa.",
+        "tiles": {
+          "grains": "Portano i granelli",
+          "water": "Porta l’acqua",
+          "cycles_to": "Cicli fino alla zuppa",
+          "cycles": "Cicli del terremoto",
+          "safety": "Sicurezza (sotto 1: zuppa)",
+          "rise": "Il pozzetto sporge",
+          "dry": "sopra la falda"
+        },
+        "status": {
+          "rest": "Prima del terremoto: a {{depth}} m di profondità i granelli portano {{grains}} kPa e l’acqua {{water}} kPa.",
+          "shaking": "Ciclo {{n}} di {{whole}}: a {{depth}} m di profondità l’acqua ha tolto ai granelli il {{share}} % del loro carico.",
+          "soup": "Ciclo {{n}} di {{whole}}: da {{top}} m di profondità in giù la sabbia è zuppa.",
+          "band": "Ciclo {{n}} di {{whole}}: tra {{top}} e {{foot}} m di profondità la sabbia è zuppa.",
+          "shaft": "Il pozzetto vuoto sporge dal suolo di {{rise}} m.",
+          "dry": "Una profondità di {{depth}} m sta sopra la falda. Lì manca l’acqua che potrebbe togliere il carico ai granelli.",
+          "held": "Il terremoto è finito e il suolo ha retto. A {{depth}} m di profondità l’acqua ha tolto ai granelli il {{share}} % del loro carico."
+        }
+      },
+      "model": {
+        "intro": "La sabbia sostiene perché i suoi granelli premono l’uno sull’altro e quindi sfregano. Se tra loro c’è acqua, essa porta una parte del carico. I granelli portano solo il resto, e solo quel resto dà sostegno:",
+        "effective": "Sopra il carico dei granelli, sotto il carico totale dovuto al peso del suolo sovrastante. A Kawagishi-cho sono 71 kPa a 3,8 m di profondità. Prima del terremoto i granelli ne portano 54 e l’acqua 18 kPa; le tre cifre sono arrotondate.",
+        "shaken": "La sabbia sciolta, se scossa, tende a compattarsi. Per farlo l’acqua tra i granelli dovrebbe andarsene, ma non riesce a uscire così in fretta. I granelli premono allora sull’acqua invece che l’uno sull’altro. A ogni ciclo passa più carico all’acqua:",
+        "share": "r è la parte che l’acqua ha tolto ai granelli. La prima metà richiede il 62 % dei cicli, la seconda solo il 38 %. La curva viene da prove di laboratorio sulla sabbia; per altri suoli ha un altro andamento.",
+        "after": "Con r = 1 i granelli non premono più l’uno sull’altro. La sabbia si comporta allora come un liquido denso: così un suolo solido diventa liquido senza che nulla si sciolga. Più tardi la pressione spinge acqua e sabbia verso l’alto e in superficie restano piccoli vulcani di sabbia. Questo il modello non lo calcola.",
+        "floats": "Nella zuppa vale ciò che vale nell’acqua: ciò che è pesante affonda, ciò che è leggero galleggia. Nel terremoto di Chūetsu del 2004, in Giappone, un pozzetto fognario salì attraverso il manto stradale. Il pozzetto qui è profondo 3 m e pesa in media 12 kN al metro cubo. È un valore supposto: più dell’acqua, con 9,8, meno della sabbia bagnata, con 19,6.",
+        "shaft": "Sotto il piede del pozzetto la zuppa preme quanto il carico totale a quella profondità. Il pozzetto sale finché questa pressione regge appena il suo peso. Con la falda a 0,5 m, in questo modello finisce per sporgere di 1,1 m. Il suo piede non sale mai più in alto della zuppa; perciò a Kawagishi-cho sono 0,9 m.",
+        "link_archimedes": "Perché ciò che è leggero galleggia:",
+        "link_quicksand": "Lo stesso stato senza terremoto:"
+      },
+      "computed": {
+        "intro": "Quanti cicli regge la sabbia lo stimano gli specialisti con formule ricavate da osservazioni in 230 luoghi dopo terremoti reali e da prove di laboratorio. Prima la sollecitazione:",
+        "shear": "S confronta lo sforzo di taglio di un ciclo con il carico dei granelli. A Kawagishi-cho S vale 0,136 a 3,8 m di profondità. Se la falda è alta, i granelli portano poco e S è grande. Per r_d c’è una formula a parte: lì vale 0,98 a 3,8 m e 0,88 a 12 m.",
+        "strength": "R è la sollecitazione che la sabbia regge per 15 cicli. Si ricava dai colpi della sonda: 0,097 con 6,8 colpi e due volte e mezzo tanto con 22,7. La curva è tracciata con prudenza tra i luoghi dove il suolo si è liquefatto e quelli dove non è successo.",
+        "length": "Un terremoto più forte dura più a lungo. Convertita in cicli uniformi, la magnitudo 5,5 conta qui come 3, la magnitudo 7,5 come 15 e la magnitudo 9 come 49 cicli. In terremoti reali di magnitudo intorno a 7,5 questo numero varia di un fattore da due a tre.",
+        "cycles": "Con una sollecitazione minore la sabbia resiste molto più a lungo. K corregge per il carico sovrastante e vale al massimo 1,1. Ne risultano 6,4 cicli a 3,8 m di profondità a Kawagishi-cho e 42 a 7 m nel punto della città vecchia.",
+        "safety": "Lo stesso in un solo numero, come lo usano gli specialisti: sotto 1 la sabbia si liquefà prima che il terremoto finisca. Kawagishi-cho dà 0,73, il punto della città vecchia 1,4.",
+        "assumed": "Si suppone che la sabbia sia ugualmente densa a ogni profondità. A Kawagishi-cho era più densa da circa 7 m in giù; lì la zuppa del modello arriva quindi probabilmente troppo in basso. Il suolo è calcolato senza il carico della casa.",
+        "left_out": "Non calcolati: l’acqua che scorre tra gli strati, l’assestamento successivo, l’attrito sul pozzetto e il fatto che un suolo liquido trasmette peggio le scosse. Questa pagina non giudica alcun terreno reale.",
+        "link_quake": "Che cosa fa il terremoto alle case stesse:"
+      },
+      "sweet": {
+        "trick": "Il suolo non diventa più bagnato. Non si aggiunge neppure una goccia. La stessa acqua porta d’un tratto ciò che prima portavano i granelli, e l’acqua si lascia spostare.",
+        "loose": "Per questo conta quanto è compatta la sabbia. Un punto della città vecchia di Niigata è classificato come luogo senza liquefazione nello stesso terremoto: in superficie non se ne conosce traccia. Lì la sabbia era più densa: 22,7 colpi invece di 6,8. Nel modello avrebbe retto 42 cicli a 7 m di profondità, e il terremoto conta solo come 16.",
+        "long": "Conta anche la durata. A Kawagishi-cho imposti la magnitudo a 5,5 e lasci uguale la scossa più forte: dopo 3 cicli è finita. A 3,8 m di profondità l’acqua ha tolto ai granelli solo il 38 % del loro carico, e nel modello il suolo regge."
+      },
+      "symbols": {
+        "grains": "carico portato dai granelli",
+        "grains0": "carico dei granelli prima del terremoto",
+        "load": "carico totale del suolo sovrastante",
+        "u": "pressione dell’acqua tra i granelli",
+        "g1": "peso della sabbia sopra la falda, 18,1",
+        "g2": "peso della sabbia bagnata sottostante, 19,6",
+        "d": "profondità della falda",
+        "z": "profondità osservata",
+        "r": "parte del carico dei granelli passata all’acqua",
+        "q": "grandezza ausiliaria",
+        "N": "cicli finora",
+        "NL": "cicli finché la sabbia è zuppa",
+        "zs": "profondità a cui si ferma il piede del pozzetto",
+        "gs": "peso medio del pozzetto, 12",
+        "h": "altezza del pozzetto, 3",
+        "e": "quanto sporge il pozzetto",
+        "S": "sollecitazione di un ciclo",
+        "a": "scossa più forte, come parte della gravità",
+        "rd": "parte della scossa che arriva a questa profondità",
+        "R": "sollecitazione che la sabbia regge per 15 cicli",
+        "B": "colpi della sonda per 30 cm",
+        "k": "fattore per la durata del terremoto",
+        "M": "magnitudo",
+        "n": "cicli uniformi del terremoto",
+        "K": "fattore per il carico sovrastante, al massimo 1,1",
+        "p0": "pressione dell’aria, 101,3",
+        "F": "sicurezza; sotto 1 la sabbia si liquefà"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "liquefaction_grains0": "carico dei granelli prima del terremoto",
+        "liquefaction_load": "carico totale del suolo sovrastante",
+        "liquefaction_u": "pressione dell’acqua tra i granelli",
+        "liquefaction_g1": "peso della sabbia sopra la falda, 18,1",
+        "liquefaction_g2": "peso della sabbia bagnata sottostante, 19,6",
+        "liquefaction_d": "profondità della falda",
+        "liquefaction_z": "profondità osservata",
+        "liquefaction_r": "parte del carico dei granelli passata all’acqua",
+        "liquefaction_q": "grandezza ausiliaria",
+        "liquefaction_N": "cicli finora",
+        "liquefaction_NL": "cicli finché la sabbia è zuppa",
+        "liquefaction_zs": "profondità a cui si ferma il piede del pozzetto",
+        "liquefaction_gs": "peso medio del pozzetto, 12",
+        "liquefaction_h": "altezza del pozzetto, 3",
+        "liquefaction_e": "quanto sporge il pozzetto",
+        "liquefaction_S": "sollecitazione di un ciclo",
+        "liquefaction_a": "scossa più forte, come parte della gravità",
+        "liquefaction_rd": "parte della scossa che arriva a questa profondità",
+        "liquefaction_R": "sollecitazione che la sabbia regge per 15 cicli",
+        "liquefaction_k": "fattore per la durata del terremoto",
+        "liquefaction_K": "fattore per il carico sovrastante, al massimo 1,1",
+        "liquefaction_F": "sicurezza; sotto 1 la sabbia si liquefà"
+      },
+      "cases": {
+        "liquefaction": {
+          "grains": {
+            "title": "Carico dei granelli: 53 kPa",
+            "setting": "Kawagishi-cho, 3,8 m di profondità, prima del terremoto.",
+            "reads": "Quanto portano i granelli.",
+            "why": "Verifica il peso del suolo e la pressione dell’acqua. La tabella arrotonda al kPa e a 0,1 m; perciò è ammesso uno scarto del 2 %."
+          },
+          "shear": {
+            "title": "Sollecitazione a Kawagishi-cho: 0,136",
+            "setting": "Kawagishi-cho, 3,8 m di profondità, prima del terremoto.",
+            "reads": "Il numero S; nella pagina fa parte della sicurezza.",
+            "why": "Verifica quanto un ciclo sollecita la sabbia. La tabella dà il valore per questo luogo."
+          },
+          "old_town": {
+            "title": "Sollecitazione nella città vecchia: 0,179",
+            "setting": "Città vecchia, 7 m di profondità, prima del terremoto.",
+            "reads": "Il numero S; nella pagina fa parte della sicurezza.",
+            "why": "Verifica la stessa formula più in profondità e con la falda più alta. Il suolo della tabella lì è un po’ più leggero di quello del modello; perciò è ammesso uno scarto del 2 %. Avvii poi il terremoto: la sabbia regge."
+          },
+          "safety": {
+            "title": "Sicurezza a Kawagishi-cho: 0,73",
+            "setting": "Kawagishi-cho, 3,8 m di profondità, prima del terremoto.",
+            "reads": "La sicurezza; sotto 1 la sabbia si liquefà.",
+            "why": "Verifica tutta la catena fino al numero di cicli. I tre fattori della tabella sono arrotondati; perciò è ammesso uno scarto dell’1 %.",
+            "step": "Con 6,8 colpi la curva dà R = 0,097. Per 0,97 per la durata e 1,05 per il carico, entrambi dalla tabella, diviso 0,136: fa 0,73."
+          },
+          "half": {
+            "title": "Metà del carico dopo il 62 % dei cicli",
+            "setting": "Kawagishi-cho, 3,8 m di profondità, dopo 3,9 cicli su 6,4.",
+            "reads": "La parte r: i granelli portano 27 invece di 54 kPa.",
+            "why": "Verifica la curva nel suo punto medio. Lì q è esattamente un mezzo, l’arcoseno è zero e r è esattamente un mezzo."
+          },
+          "shaft": {
+            "title": "Di quanto sale il pozzetto vuoto: 1,125 m",
+            "setting": "Kawagishi-cho, ma con la falda a 0,5 m, alla fine del terremoto.",
+            "reads": "Quanto sporge il pozzetto dal suolo.",
+            "why": "Verifica la spinta nella zuppa. Questo pozzetto non è stato misurato; il suo peso è supposto.",
+            "step": "Il pozzetto preme con 12 · 3 = 36 kPa. Il mezzo metro sopra la falda dà 9,05 kPa, e la sabbia bagnata dà gli altri 26,95 kPa dopo altri 1,375 m. Il piede sta quindi a 1,875 m di profondità, e sporgono 1,125 m."
+          }
+        }
+      }
+    }
+  }
+}

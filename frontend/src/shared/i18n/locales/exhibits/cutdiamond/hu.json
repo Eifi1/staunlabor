@@ -1,0 +1,144 @@
+{
+  "experiments": {
+    "cutdiamond": {
+      "at": {
+        "stone": "Egy briliáns oldalról, középen kettévágva: felül egy lapos tábla, mellette két ferde lap, alul két meredekebb, amelyek csúcsban találkoznak. Felülről egy távoli lámpa világítja meg.",
+        "page": "Változtassa meg az alsó lapok szögét, és nézze meg, merre megy a fény. Lengesse a lámpát. Aztán cserélje a gyémántot üvegre."
+      },
+      "view_stone": "Csiszolt kő metszetben; a fénysugarak felülről lépnek be, a lapok visszaverik őket, és színesen lépnek ki",
+      "view_curve": "Diagram: a fény felül kilépő része az alsó lapok szögének függvényében; a gyémántnál 33 és 43 fok között magas, azután meredeken esik",
+      "curve": {
+        "up": "Felül kilép, a fény %-ában",
+        "axis": "Az alsó lapok szöge fokban",
+        "tolkowsky": "Tolkowsky"
+      },
+      "stones": {
+        "diamond": "Gyémánt",
+        "zirconia": "Cirkónia",
+        "glass": "Koronaüveg"
+      },
+      "play": {
+        "title": "A kő csiszolása",
+        "hint": "Állítsa az alsó lapokat először laposra, aztán meredekre. Keresse meg azt a tartományt, ahol a legkevesebb fény szökik ki alul.",
+        "pavilion": "Az alsó lapok szöge",
+        "pavilion_hint": "A vízszinteshez mérve. Jelölés 40,75°-nál: Marcel Tolkowsky 1919-es választása.",
+        "lamp": "Lámpa a függőlegeshez képest",
+        "lamp_hint": "0°: pontosan felülről. A mínusz azt jelenti, hogy a lámpa balra áll.",
+        "stone": "A kő anyaga",
+        "caption": "Szürke a fehér fény, vastag vonal a megjelölt sugár. A számok azt mutatják, milyen ferdén éri a lapot az első két alkalommal; 0° volna a merőleges. Kint három vonal jelöli a vöröset, a sárgát és az ibolyát: minél halványabb, annál kevesebb a fény. A kiszámított sugarak közül 13 látható.",
+        "curve_caption": "Itt a függőlegestől legfeljebb 20°-ra álló összes lámpa együtt számít, bárhol áll is az Öné. A pont az Ön szöge. A fogak onnan erednek, hogy a metszetnek csak öt lapja van.",
+        "tiles": {
+          "critical": "Teljes visszaverődés ettől",
+          "first": "Első találkozás",
+          "second": "Második találkozás",
+          "out": "A sugár kilépése",
+          "spread": "Vörös és ibolya távolsága",
+          "height": "A kő magassága, a szélességéhez"
+        },
+        "status": {
+          "front": "Felül a fény {{front}}%-a lép ki, alul {{bottom}}% vész el, {{gloss}}%-ot a felület azonnal visszaver. A megjelölt sugár egyszerre a legtöbb fényt felül adja le: {{share}}% ({{hit}}. találkozás).",
+          "bottom": "Felül a fény {{front}}%-a lép ki, alul {{bottom}}% vész el, {{gloss}}%-ot a felület azonnal visszaver. A megjelölt sugár egyszerre a legtöbb fényt alul adja le: {{share}}% ({{hit}}. találkozás)."
+        }
+      },
+      "model": {
+        "limit": "Amikor a fény a kőből a levegőbe lép, eltávolodik a lapra merőleges iránytól. Ha túl ferdén érkezik, nem marad olyan szög, amelyben kijuthatna. Ekkor az egész visszaverődik. Ugyanez tartja bent a fényt a vízsugárban:",
+        "critical": "A lapra merőleges iránytól mérve ettől a szögtől kezdve minden fény bent marad. Minél erősebben töri a fényt egy anyag, annál kisebb: gyémántban 24,4°, cirkóniában 27,7°, koronaüvegben 41,1°.",
+        "twice": "Vegyünk pontosan felülről jövő fényt. Egyenesen átmegy a táblán, és az egyik alsó lapot éri, aztán többnyire a szemköztit:",
+        "angles": "40,75°-nál ez 40,75° és 57,75°, mindkettő jóval 24,4° fölött: a gyémánt semmit sem enged ki. 51,9° fölött a második szög 24,4° alá esik, és a fény ott kiszökik.",
+        "back": "Két találkozás után a fény ismét felfelé tart. Ha a táblán megy át, kilépéskor megtörik:",
+        "leaves": "Ez 38,9° és 45° között érvényes; kissé laposabb alsó lapoknál már a tábla is visszaveri a fényt. 40,75°-nál 17°-ban érkezik, és 45°-ban lép ki. Tolkowsky ezt a kilépést kereste: ezt tartotta a legjobb egyensúlynak a sok fény és a sok szín között.",
+        "fire": "A gyémánt az ibolya fényt erősebben töri, mint a vöröset. Ezért a színek kissé eltérő irányban hagyják el a követ. Ez a „tűz”. Pontosan felülről jövő fénynél és 40,75°-nál a megjelölt sugár vöröse és ibolyája 1,05°-ra van egymástól, cirkóniában 1,30°-ra. Hogyan választja szét az üveg a színeket:"
+      },
+      "computed": {
+        "section": "A számítás azt a metszetet követi, amelyet Tolkowsky 1919-ben rajzolt: a tábla szélessége a kőének 53%-a, a felső ferde lapok 34,5°-ban dőlnek, perem nincs, a csúcs éles.",
+        "follow": "Minden megvilágított felső lapra 40 párhuzamos sugár esik. Mindegyiket lapról lapra követjük, amíg legfeljebb a tízezrede marad, de nem tovább 60 találkozásnál. Hogy egy lap mennyit ver vissza, attól függ, hogyan rezeg a fény:",
+        "fresnel": "Ezek a visszavert részek a rajz síkjára merőlegesen és a rajz síkjában rezgő fényre. A többi kilép. Befelé ugyanez érvényes n helyett 1/n-nel: a táblára merőleges fényből a gyémánt azonnal 17%-ot ver vissza, a koronaüveg 4%-ot.",
+        "colours": "Minden megrajzolt sugarat három színre számítunk ki: vörösre 686,7 nm-nél, sárgára 589,3 nm-nél és ibolyára 430,8 nm-nél.",
+        "cauchy": "B úgy van megválasztva, hogy a vörös és az ibolya az ismert értékkel különbözzön: gyémántban 0,044, cirkóniában 0,060, koronaüvegben 0,019.",
+        "curve": "A görbéhez tizenegy egyforma fényes lámpa áll 20°-tól balra 20°-ig jobbra, 4°-onként egy. Ez a választás feltevés.",
+        "left_out": "Az igazi briliánsnak 57 vagy 58 lapja van, és a fény elhagyja a metszet síkját. Nem számoltunk a kő peremével, az oldalról vagy alulról jövő fénnyel, a kőben elnyelt fénnyel, az alsó lapokon lévő szennyeződéssel és zsírral, sem a néző fejével, amely fényt takar el."
+      },
+      "sweet": {
+        "answer": "Mitől szikrázik a gyémánt? A felül belépő fény alul visszaverődik, és felül ismét kilép, színeire bontva. Ez azért sikerül, mert a gyémánt már 24,4°-tól minden fényt visszaver, és mert az alsó lapok dőlése megfelelő. Ha a kő vagy a lámpa mozog, a fény más utakon jár, és a villanások ugrálnak.",
+        "window": "A függőlegeshez közeli lámpáknál ebben a modellben 40,75°-nál átlagosan 71% lép ki felül. 30°-nál ez 50%, 50°-nál még 43%, 55°-nál csak 22%. Túl lapos, 30°: a 15°-kal ferdén érkező fény 23,9°-ban éri az első lapot, és nagyrészt kilép. Túl meredek, 52°: a felülről jövő fényt az első lap visszaveri, de a másodikat 24,0°-ban éri.",
+        "glass": "Az üveg csak 41,1°-tól tartja bent a fényt. Ugyanezzel a csiszolással átlagosan csak 45% lép ki felül. Pontosan felülről megvilágítva még tartja a lépést: 67% a gyémánt 75%-ával szemben. Ha a lámpa 20°-kal ferdén áll, 25% áll szemben 64%-kal.",
+        "real": "A valóságban a határ kevésbé éles. Ha felülről minden irányból egyforma fény jön, a modell 40,75°-nál 45%-ot, 50°-nál 34%-ot ad. És nincs egyetlen legjobb szög: a kissé túl meredek alsó lapokat néha laposabb felsők ellensúlyozzák.",
+        "link_hard": "Miért kemény és tiszta ugyanaz a szén egyszer, máskor meg puha és szürke:"
+      },
+      "symbols": {
+        "critical": "szög, amelytől minden fény visszaverődik",
+        "n": "a kő törésmutatója",
+        "first": "szög az első találkozásnál, a lapra merőleges iránytól",
+        "second": "szög a második találkozásnál, a lapra merőleges iránytól",
+        "alpha": "az alsó lapok szöge",
+        "out": "szög kint, a lapra merőleges iránytól",
+        "Rs": "visszavert rész, a rajz síkjára merőleges rezgés",
+        "Rp": "visszavert rész, rezgés a rajz síkjában",
+        "theta": "szög a kőben, a lapra merőleges iránytól",
+        "nl": "törésmutató λ hullámhossznál",
+        "nD": "törésmutató sárga fényre",
+        "B": "mennyire függ a törésmutató a színtől",
+        "lambda": "a fény hullámhossza",
+        "lambdaD": "a sárga fény hullámhossza, 589,3"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cutdiamond": {
+          "critical": {
+            "title": "Teljes visszaverődés 24° 26′-től",
+            "setting": "Gyémánt, 40,75°, lámpa pontosan felül.",
+            "reads": "A szög, amelytől minden fény visszaverődik.",
+            "why": "A törésmutatót és a határszöget ellenőrzi. Tolkowsky ívpercre kerekített."
+          },
+          "height": {
+            "title": "A kő magassága: a szélesség 59,3%-a",
+            "setting": "Gyémánt, 40,75°, lámpa pontosan felül.",
+            "reads": "A kő magassága.",
+            "why": "A metszet alakját ellenőrzi. Tolkowsky értéke két kerekített rész összege."
+          },
+          "second": {
+            "title": "A második találkozás: 57,75°",
+            "setting": "Gyémánt, 40,75°, lámpa pontosan felül.",
+            "reads": "A szög a második találkozásnál.",
+            "why": "Az első lapon történő visszaverődést ellenőrzi. Tolkowsky a laphoz mért szöget adja meg, 32,25°-ot, az oldal azt, ami a derékszögig hiányzik."
+          },
+          "leaving": {
+            "title": "Kilépés 45°-ban",
+            "setting": "Gyémánt, 40,75°, lámpa pontosan felül.",
+            "reads": "A szög, amelyben a sugár kilép.",
+            "why": "Az egész utat ellenőrzi a kilépésig. Tolkowsky a kőben mért szöget 17°-ra kerekítette."
+          },
+          "leak": {
+            "title": "Itt kezdődik a szökés: lámpa 42,75°-nál",
+            "setting": "Gyémánt, 40,75°, lámpa 42,75°-kal jobbra.",
+            "reads": "A szög az első találkozásnál; egyenlő azzal, amelytől minden fény visszaverődik.",
+            "why": "A belépéskor történő törést ellenőrzi. Ha a lámpa még ferdébben áll, a fény már az első lapon kiszökik."
+          },
+          "spread": {
+            "title": "Vörös és ibolya: 1,05° távolság",
+            "setting": "Gyémánt, 40,75°, lámpa pontosan felül.",
+            "reads": "Milyen messze van egymástól a vörös és az ibolya.",
+            "why": "A színeket ellenőrzi a törésmutatótól a kilépésig.",
+            "step": "Mindkét szín 17°-ban éri a táblát. Az ibolya 2,451-es törésmutatóval 45,8°-ban lép ki, a vörös 2,407-zal 44,7°-ban. Kerekítés nélkül 1,05° van köztük."
+          }
+        }
+      },
+      "symbols": {
+        "cutdiamond_critical": "szög, amelytől minden fény visszaverődik",
+        "cutdiamond_n": "a kő törésmutatója",
+        "cutdiamond_alpha": "az alsó lapok szöge",
+        "cutdiamond_out": "szög kint, a lapra merőleges iránytól",
+        "cutdiamond_first": "szög az első találkozásnál, a lapra merőleges iránytól",
+        "cutdiamond_second": "szög a második találkozásnál, a lapra merőleges iránytól",
+        "cutdiamond_h": "a kő magassága, a szélesség részeként",
+        "cutdiamond_t": "a tábla szélessége, a kőének részeként, 0,53",
+        "cutdiamond_beta": "a felső ferde lapok szöge, 34,5",
+        "cutdiamond_phi": "a lámpa szöge a függőlegestől",
+        "cutdiamond_delta": "szög a vörös és az ibolya között",
+        "cutdiamond_nv": "törésmutató ibolyára, 2,451",
+        "cutdiamond_nr": "törésmutató vörösre, 2,407"
+      }
+    }
+  }
+}

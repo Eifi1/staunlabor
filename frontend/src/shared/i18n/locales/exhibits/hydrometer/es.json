@@ -1,0 +1,142 @@
+{
+  "experiments": {
+    "hydrometer": {
+      "at": {
+        "float": "En un vaso hay agua, en el otro zumo de uva. En ambos está el mismo flotador: abajo un cuerpo grueso con un peso en el pie, arriba un vástago fino con una escala. En el zumo sobresale más. Donde la superficie corta el vástago se lee cuánto azúcar hay en el zumo.",
+        "set": "Haga el zumo más dulce, enfríe o caliente los dos vasos y elija un vástago más fino o más grueso. La lupa muestra la escala en la superficie."
+      },
+      "view_scene": "El mismo flotador en agua y en zumo de uva, más alto en el zumo; al lado, la escala en la superficie, ampliada",
+      "view_stems": "Las escalas de tres vástagos de 4, 6 y 8 mm de grosor: cuanto más fino el vástago, más separadas las marcas",
+      "scene": {
+        "water": "Agua",
+        "juice": "Zumo de uva",
+        "lens": "Escala ampliada",
+        "off": "Fin de la escala"
+      },
+      "stems": {
+        "name": "Vástago {{mm}} mm",
+        "ten": "10 °Oe: {{mm}} mm",
+        "last": "hasta {{last}} °Oe"
+      },
+      "play": {
+        "title": "El zumo más dulce levanta más",
+        "hint": "Cambie el azúcar y observe cuánto sale el vástago del zumo.",
+        "caption": "La marca de color del vástago es el cero: en agua a 20 °C queda justo en la superficie. En los vasos, las anchuras están dibujadas al doble que las alturas. En la lupa cada marca pequeña es un grado Oechsle, o cinco si el vástago es grueso.",
+        "sugar": "Azúcar en el zumo",
+        "stem": "Grosor del vástago",
+        "celsius": "Temperatura de los dos vasos",
+        "stem_hint": "El flotador pesa siempre 40 g y en el vástago caben 170 mm de escala. Ambas cosas las elegimos nosotros.",
+        "celsius_hint": "La escala vale a 20 °C.",
+        "reads": "Lectura en el zumo",
+        "sugar_read": "Azúcar según la lectura",
+        "water_reads": "Lectura en el agua",
+        "density": "Densidad del zumo a 20 °C",
+        "displaced": "Zumo desalojado",
+        "degree": "Anchura de un grado en la superficie",
+        "alcohol": "Alcohol posible en el vino",
+        "status": {
+          "read": "El cero está {{mm}} mm por encima del zumo. Se leen {{reads}} °Oechsle, es decir, {{sugar}} g de azúcar por litro.",
+          "temperature": "A {{celsius}} °C se leen {{reads}} °Oechsle en lugar de {{right}}. Uno deduciría {{sugar}} g de azúcar por litro. Son {{real}} g.",
+          "off": "El zumo saca toda la escala fuera. Con este vástago termina ya en {{last}} °Oechsle."
+        }
+      },
+      "model": {
+        "intro": "Un flotador se hunde hasta que el líquido que aparta pesa lo mismo que él. Es el principio de Arquímedes. El azúcar hace el zumo más denso: un litro pesa más que un litro de agua. Por eso el flotador tiene que desalojar menos y queda más alto.",
+        "float": "La masa del flotador es la densidad del líquido por el volumen desalojado. Nuestro flotador de 40 g desaloja 40,1 cm³ de agua, pero solo 37,1 cm³ de zumo con 180 g de azúcar por litro.",
+        "rise": "Lo que se deja de desalojar sale por el vástago. Aquí son 2,9 cm³. En un vástago de 6 mm de grosor son 104 mm.",
+        "degrees": "Los grados Oechsle dicen en cuántas milésimas es más denso el zumo que el agua a 20 °C. Con 180 g de azúcar por litro son 79.",
+        "sugar": "El flotador solo conoce la densidad, no el azúcar. Aun así funciona, porque lo que hay disuelto en el zumo de uva es sobre todo azúcar. Los ácidos y los minerales también pesan un poco. Cuánto azúcar corresponde a cada densidad está en una tabla.",
+        "harvest": "Para quien cultiva la vid es una señal importante de cuándo vendimiar, junto con la acidez y la madurez de las bayas. En la Suiza de habla alemana, la ordenanza del vino exige para los vinos con denominación de origen controlada al menos 15,8 °Brix para uva blanca y 17,0 °Brix para uva tinta; según su tabla son 64,5 y 69,7 °Oechsle. Los °Brix indican cuántos gramos de azúcar hay en 100 g de una solución de azúcar puro que desvía la luz con la misma fuerza. Pero al entregar la uva no se mide con el flotador, sino con un refractómetro, que deduce el azúcar de cómo el zumo desvía la luz.",
+        "wine": "En el vino terminado la escala ya no vale. El azúcar se ha convertido en alcohol, que es más ligero que el agua."
+      },
+      "computed": {
+        "table": "La densidad, el azúcar y el alcohol posible proceden de una tabla para mosto de uva de la Organización Internacional de la Viña y el Vino (OIV). La página toma una fila de cada diez y traza rectas entre ellas. Las tablas no coinciden del todo: para el mismo zumo la ordenanza suiza da 79,4 °Oechsle y la página 80,2. Algunos textos cuentan simplemente los gramos por encima de 1000 en un litro. Eso da casi 2 grados menos, porque un litro de agua a 20 °C pesa solo 998 g.",
+        "warm": "El zumo caliente se dilata y pierde densidad, y el flotador se hunde más. Su vidrio también se dilata, pero mucho menos. La OIV indica para el agua y para el mosto cuánto se desvía la lectura. A 30 °C, el flotador en el zumo con 180 g de azúcar marca 75,6 en lugar de 79,0 °Oechsle, y uno deduciría 171 g.",
+        "correction": "Así se obtiene, de la densidad a 20 °C, lo que marca el flotador a otra temperatura. Por debajo de 20 °C la corrección es negativa. Depende un poco de la propia lectura. Por eso la página la calcula ocho veces seguidas; después ya no cambia nada.",
+        "left_out": "Se omite el zumo que trepa un poco por el vástago. Con la tensión superficial del agua, 0,072 N/m, hunde un vástago de 6 mm unos 5 mm más. En qué punto de ese borde hay que leer está escrito en el aparato. También faltan las burbujas de gas del zumo que fermenta. Y la página no calcula cómo se endulzan las uvas en la cepa."
+      },
+      "sweet": {
+        "answer": "El flotador pesa el zumo, y el azúcar pesa con él. El truco es el vástago fino. El zumo con 180 g de azúcar por litro es apenas un 8 % más denso que el agua. Pero el poco volumen que el flotador deja de necesitar tiene que salir todo por el vástago. Cuanto más fino es, más largo es ese trozo. Amplía la diferencia como una lupa.",
+        "caption": "El mismo flotador con tres vástagos, siempre con 170 mm de escala. Las anchuras están dibujadas al doble que las alturas. Hacia abajo las marcas se juntan.",
+        "degree": "Esta es la anchura de un grado Oechsle en el vástago. Un vástago la mitad de grueso tiene un cuarto de la sección, y cada grado se hace cuatro veces más ancho. En zumo más denso se estrecha: con 6 mm mide 1,42 mm en el cero y 1,11 mm a 130 °Oechsle.",
+        "set": "El precio es el alcance. Con 4 mm la escala llega hasta 56 °Oechsle, con 6 mm hasta 136. Para medir con precisión y llegar lejos hacen falta varios flotadores: para vinos dulces y mosto, la OIV exige un juego de cinco, cada uno para su propio tramo de densidades.",
+        "links": "Cómo Arquímedes probó el oro con el empuje, por qué se hunde un ludión y cómo la luz delata el azúcar:"
+      },
+      "symbols": {
+        "m": "la masa del flotador, 40 g",
+        "rho": "la densidad del zumo",
+        "rhoW": "la densidad del agua a 20 °C, 0,998203",
+        "V": "el volumen desalojado",
+        "h": "la altura del cero sobre la superficie",
+        "A": "la sección del vástago",
+        "n": "los grados Oechsle",
+        "rhot": "la densidad que marca el flotador",
+        "rho20": "la densidad del zumo a 20 °C",
+        "c": "la corrección de la tabla",
+        "t": "la temperatura",
+        "b": "la anchura de un grado en el vástago"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hydrometer": {
+          "table": {
+            "title": "Zumo con 175 g de azúcar por litro: densidad 1,0751",
+            "setting": "175 g de azúcar por litro, 20 °C.",
+            "reads": "La densidad del zumo a 20 °C.",
+            "why": "Compara las rectas de la página con una fila de la tabla de la OIV que la página no contiene."
+          },
+          "swiss": {
+            "title": "Según la ordenanza suiza del vino: 79,4 °Oechsle",
+            "setting": "182,9 g de azúcar por litro. En ambas tablas es la fila de 19,2 °Brix.",
+            "reads": "Los grados Oechsle a 20 °C.",
+            "why": "Compara dos tablas oficiales. La página usa la densidad de la OIV y obtiene 80,2, casi un 1 % más."
+          },
+          "alcohol": {
+            "title": "De 80 °Oechsle sale un 10,6 % de alcohol",
+            "setting": "182,5 g de azúcar por litro, es decir, 80,0 °Oechsle.",
+            "reads": "El alcohol posible.",
+            "why": "Compara la tabla de la OIV con el dato de la Wikipedia en alemán. La página obtiene un 10,8 %. Cuánto alcohol saca la levadura del azúcar es una suposición, y en ella difieren las dos fuentes."
+          },
+          "warm": {
+            "title": "Zumo a 27 °C: 2,36 g por litro de menos",
+            "setting": "193,4 g de azúcar por litro a 27 °C. El flotador marca una densidad de 1,080.",
+            "reads": "La diferencia entre la densidad a 20 °C y la que marca.",
+            "why": "Compara con una fila de la tabla de la OIV situada entre las de la página. La recta de la página da 2,40."
+          },
+          "rise": {
+            "title": "Lo que sale el vástago: 109,5 mm",
+            "setting": "191,9 g de azúcar por litro, 20 °C, vástago de 6 mm.",
+            "reads": "La altura del cero sobre el zumo.",
+            "why": "Comprueba el camino del principio de Arquímedes a la marca del vástago.",
+            "step": "40 g desalojan 40 / 0,998203 = 40,072 cm³ de agua y 40 / 1,0818 = 36,975 cm³ de zumo. La diferencia es 3,097 cm³. La sección del vástago es π · 0,6² / 4 = 0,2827 cm²: 3,097 / 0,2827 = 10,95 cm."
+          },
+          "thin": {
+            "title": "En un vástago grueso un grado mide solo 0,68 mm",
+            "setting": "191,9 g de azúcar por litro, 20 °C, vástago de 8 mm.",
+            "reads": "La anchura de un grado en la superficie.",
+            "why": "Comprueba que un vástago el doble de grueso reduce los grados a un cuarto.",
+            "step": "Con un vástago de 4 mm y 0,12566 cm² un grado mide 40 · 0,998203 / (1000 · 0,12566 · 1,0818²) = 0,2715 cm. Con 8 mm la sección es cuatro veces mayor: 2,715 mm / 4 = 0,679 mm."
+          }
+        }
+      },
+      "symbols": {
+        "hydrometer_rho": "la densidad del zumo",
+        "hydrometer_rhoW": "la densidad del agua a 20 °C, 0,998203",
+        "hydrometer_s": "el azúcar del zumo",
+        "hydrometer_m": "la masa del flotador, 40 g",
+        "hydrometer_d": "el grosor del vástago",
+        "hydrometer_rho12": "las densidades de las dos filas vecinas",
+        "hydrometer_s12": "el azúcar de las dos filas vecinas",
+        "hydrometer_n": "los grados Oechsle",
+        "hydrometer_a": "el alcohol posible",
+        "hydrometer_a12": "el alcohol de las dos filas vecinas",
+        "hydrometer_c": "la corrección",
+        "hydrometer_rho20": "la densidad a 20 °C",
+        "hydrometer_rhot": "la densidad marcada",
+        "hydrometer_h": "la altura del cero sobre el zumo",
+        "hydrometer_b": "la anchura de un grado en el vástago"
+      }
+    }
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "perioddoubling": {
+      "at": {
+        "task": "En un prado viven insectos, cada uno un solo verano. Si son pocos, al año siguiente nacen más. Si son demasiados, se comen su propio alimento y al año siguiente hay menos. ¿Adónde lleva esto a la larga?",
+        "page": "Aquí hay un único mando: cuánto se multiplican los insectos. Súbalo despacio. Primero todos los años son iguales, luego se alternan dos números, luego cuatro, luego ocho. Poco después se acaba el orden."
+      },
+      "view_tree": "Gráfico: para cada posición del mando, los números a los que llegan los insectos a la larga; una línea que se bifurca en dos, cuatro y más ramas y luego se vuelve una nube",
+      "view_years": "Gráfico: cuántos insectos hay en cada uno de los primeros sesenta años, un punto por año",
+      "play": {
+        "title": "Girar el mando",
+        "hint": "Arrastre la línea de color de la imagen superior, toque a su lado o use el control deslizante. También puede dejar que el mando gire solo.",
+        "part": "Sección",
+        "parts": {
+          "whole": "Todo",
+          "forks": "Bifurcaciones",
+          "window": "Ventana",
+          "branch": "Una de sus ramas"
+        },
+        "growth": "Factor de crecimiento r",
+        "growth_hint": "Cuántos insectos nacen el año siguiente por cada uno que vive hoy, mientras sobran espacio y alimento. Dentro de una sección el mando se gira con más finura.",
+        "caption_tree": "Sobre cada posición del mando están los números que siguen apareciendo después de mucho tiempo. Puntos en la línea: el compás que da ahora el mando.",
+        "caption_forks": "Aquí las bifurcaciones están separadas; cada una llega antes que la anterior.",
+        "caption_window": "En pleno caos aparece un compás de tres, que a su vez se bifurca.",
+        "caption_branch": "La rama central de las tres, ampliada: se parece a la imagen entera, cabeza abajo. Las otras dos ramas quedan fuera.",
+        "caption_years": "Cada punto es un año, desde el inicio con un 20 %. Sombreado: un compás, si dura como mucho 30 años. Cerca de una bifurcación tarda más de sesenta años en asentarse.",
+        "status": {
+          "one": "A la larga los años son iguales: siempre el {{high}} % del máximo.",
+          "two": "Compás de dos: a un año con el {{high}} % le sigue otro con el {{low}} %, siempre alternando.",
+          "many": "Compás de {{beat}} años: después vuelven los mismos números, entre el {{low}} % y el {{high}} %.",
+          "long": "Ningún compás de {{beat}} años o menos. Pero las diferencias pequeñas se reducen, lo que apunta a uno más largo.",
+          "none": "Ningún compás de {{beat}} años o menos: los números saltan entre el {{low}} % y el {{high}} %, y las diferencias pequeñas crecen."
+        },
+        "tiles": {
+          "beat": "Compás en años",
+          "spread": "Diferencia pequeña, por año se multiplica por",
+          "low": "Número menor a la larga",
+          "high": "Número mayor a la larga"
+        }
+      },
+      "chart": {
+        "settled": "Insectos a la larga, en % del máximo",
+        "growth": "Factor de crecimiento r",
+        "share": "Insectos, en % del máximo",
+        "years": "Años desde el inicio"
+      },
+      "model": {
+        "intro": "Se calcula con una proporción: el 100 % son tantos insectos que lo devoran todo y al año siguiente no nace ninguno. Una sola regla convierte el número de este año en el del siguiente. Se llama aplicación logística.",
+        "map": "El número de hoy se multiplica por el factor de crecimiento y luego por la proporción que aún queda libre. Un ejemplo con r = 2,8: del 20 % se pasa a 2,8 · 0,2 · 0,8 = 44,8 %, al año siguiente al 69,2 %, luego al 59,6 %.",
+        "brake": "En estos tres años el número ya se pasa de la meta y vuelve atrás. La meta es el número que se da a sí mismo.",
+        "rest": "Con esta proporción hay al año siguiente los mismos insectos. Para r = 2,8 es el 64,3 %.",
+        "slope": "¿Y si hay unos pocos más? Entonces la desviación es al año siguiente m veces mayor. El signo menos significa que a demasiados les siguen demasiado pocos. Hasta r = 3 la desviación se va reduciendo. Por encima crece, y el número ya no se queda quieto.",
+        "pair": "Pero tampoco puede escaparse, porque con muchos insectos frena el alimento. Así queda atrapado entre dos valores que se alternan. Para r = 3,2 son el 51,3 % y el 79,9 %.",
+        "on": "En r = 3,4495 les pasa lo mismo a estos dos valores: cada uno se divide en dos. En r = 3,5 el compás es 38,3, 82,7, 50,1 y 87,5 %, y vuelta a empezar. Siguen ocho, dieciséis, treinta y dos, a distancias cada vez más cortas. En r = 3,57 han pasado ya todas las duplicaciones.",
+        "windows": "Más allá casi siempre hay caos, pero no en todas partes. Desde r = 3,8284 hay de pronto un compás de tres, que se duplica a seis y a doce. Hemos probado 431 posiciones del mando entre 3,57 y 4: en 41 la página encontró un compás de 64 años como mucho.",
+        "insects": "¿Ocurre esto en un prado de verdad? El biólogo Robert May dio a conocer la regla en 1976. También habla de una comparación con 24 poblaciones de la naturaleza, hecha con una fórmula emparentada: tendían a estar en la zona tranquila. Las oscilaciones y el caos se vieron más bien en poblaciones de laboratorio. Él mismo pide cautela con este resultado.",
+        "tap": "También un grifo que gotea tiene estos compases. En un experimento, un depósito se vació en unos dos días y medio y se contaron 1,17 millones de gotas. Hubo goteo regular, compases de dos, de cuatro y caos, pero no en orden como aquí: el grifo volvió varias veces a compases más sencillos. Si eso se debe al grifo o a perturbaciones externas, el experimento lo deja abierto.",
+        "link_yeast": "Una cantidad que crece sin pausa, y no año a año, no se pasa de la meta. Lo muestra"
+      },
+      "computed": {
+        "settle": "Para cada posición del mando la página calcula primero 10 000 años, para que se olvide el inicio. Después busca, con el método de Newton, un número que vuelva exactamente al cabo de uno, dos, tres años y así hasta 64.",
+        "cycle": "Un compás solo cuenta si no deja crecer las desviaciones: las pendientes de todos sus años, multiplicadas, deben quedar entre −1 y 1. Contar sin más cuándo se repiten los números fallaría, porque cerca de una bifurcación casi nunca se quedan quietos del todo.",
+        "spread": "Si no hay compás, la página promedia en 1000 años por qué factor se multiplica cada año una diferencia diminuta. Por debajo de 1 desaparece, por encima de 1 crece. En r = 4 se duplica cada año en promedio.",
+        "tree": "La imagen superior consta de 308 columnas. En cada una están los números de 1000 años, más oscuros donde caen más.",
+        "left_out": "No se calcula: el tiempo, los enemigos, los años con más o menos alimento ni varias generaciones en un verano. También aparecen medios insectos, porque la proporción puede ser cualquier número. En el caos crece incluso el error de redondeo del ordenador: tras unos cincuenta años, el curso dibujado es uno de muchos posibles.",
+        "euler": "La misma regla aparece al calcular un crecimiento con límite en pasos de tiempo, con el método de Euler. Un paso de duración h corresponde al mando en r = 1 + h: si los pasos son demasiado grandes, también allí una solución tranquila empieza a oscilar, y la culpa es solo del cálculo."
+      },
+      "sweet": {
+        "trick": "La regla no cambia nunca, y no interviene el azar. El mando solo hace más fuerte el exceso. Primero se apaga, luego se queda como compás de dos. Si se mira solo cada dos años, se ve de nuevo un único número tranquilo, y la historia vuelve a empezar, más pequeña y más rápida.",
+        "stages": "Así sigue una bifurcación a otra. ¿Cuánto más deprisa? La página ha calculado dónde empieza cada compás y cuánto hay que girar hasta que se duplica:",
+        "table": {
+          "caption": "Las etapas del camino al caos",
+          "beat": "Compás",
+          "from": "empieza en r",
+          "length": "Longitud de la etapa",
+          "shorter": "veces más corta"
+        },
+        "delta": "Cada etapa es unas 4,67 veces más corta que la anterior, y esta relación se acerca a un número fijo, la constante de Feigenbaum. Por eso caben infinitas duplicaciones en un tramo corto, y después no queda ningún compás de esta serie. Empieza el caos, con algunas ventanas en las que vuelve a haber compás.",
+        "everywhere": "Lo asombroso: el número no depende de nuestros insectos. Sale con cualquier regla de una gran familia cuya curva tiene una sola joroba, redonda por arriba. Mitchell Feigenbaum, de quien toma el nombre, lo describió en los años setenta.",
+        "again": "Elija la sección «Una de sus ramas»: en pleno caos está otra vez la imagen entera, pequeña y cabeza abajo.",
+        "link_chaos": "En el caos ni siquiera medir con cuidado ayuda mucho: con r = 4, una diferencia de una millonésima pasa en el modelo de una décima al cabo de 17 años. Dos inicios casi iguales pueden verse en"
+      },
+      "symbols": {
+        "xn": "proporción de insectos en el año n, un número entre 0 y 1",
+        "xnext": "proporción en el año siguiente",
+        "r": "factor de crecimiento, el mando",
+        "xstar": "proporción que ya no cambia",
+        "m": "factor por el que se multiplica una desviación pequeña en un año",
+        "xpm": "las dos proporciones que se alternan",
+        "mp": "factor de una desviación pequeña en un compás entero",
+        "xs": "las proporciones del compás, por orden",
+        "p": "duración del compás en años",
+        "q": "factor de una desviación pequeña, en promedio por año",
+        "N": "número de años que se promedian, aquí 1000",
+        "delta": "constante de Feigenbaum",
+        "rk": "factor de crecimiento en la bifurcación número k",
+        "k": "número de la bifurcación"
+      }
+    },
+    "checks": {
+      "cases": {
+        "perioddoubling": {
+          "first": {
+            "title": "Dos años a mano: 69,24 %",
+            "setting": "Factor de crecimiento 2,8, inicio con un 20 %.",
+            "reads": "El tercer punto de la imagen inferior, dos años después del inicio.",
+            "why": "Comprueba la regla misma: 2,8 · 0,2 · 0,8 = 0,448, luego 2,8 · 0,448 · 0,552 = 0,6924."
+          },
+          "pair": {
+            "title": "El compás de dos: 51,30 %",
+            "setting": "Factor de crecimiento 3,2.",
+            "reads": "El número menor a la larga.",
+            "why": "Comprueba adónde llegan los años: para dos valores que se alternan hay una fórmula."
+          },
+          "fork": {
+            "title": "De dos a cuatro: r = 3,4495",
+            "setting": "Factor de crecimiento 3,4495, justo después de la bifurcación.",
+            "reads": "Dónde empieza el compás de cuatro, en la tabla del truco.",
+            "why": "Comprueba la búsqueda de las bifurcaciones: la segunda está exactamente en 1 + √6."
+          },
+          "ratio": {
+            "title": "La constante de Feigenbaum: 4,669",
+            "setting": "Factor de crecimiento 3,5698, cerca del final de las bifurcaciones.",
+            "reads": "El último número de la tabla del truco.",
+            "why": "Comprueba el ritmo de las duplicaciones: la relación de las dos últimas etapas está ya muy cerca del límite conocido."
+          },
+          "window": {
+            "title": "El compás de tres en pleno caos: desde 3,8284",
+            "setting": "Factor de crecimiento 3,8285, la primera posición de la ventana.",
+            "reads": "El compás en años.",
+            "why": "Comprueba la búsqueda del compás donde alrededor hay caos: la ventana empieza exactamente en 1 + √8."
+          },
+          "chaos": {
+            "title": "Una diferencia se duplica: factor 2",
+            "setting": "Factor de crecimiento 4, el mando al tope.",
+            "reads": "Por cuánto se multiplica cada año una diferencia pequeña.",
+            "why": "Comprueba la medida del caos en el único lugar donde se conoce con exactitud. La página promedia 1000 años, por eso queda una desviación diminuta."
+          }
+        }
+      },
+      "symbols": {
+        "perioddoubling_r": "factor de crecimiento",
+        "perioddoubling_xn": "insectos en el año n, proporción del máximo",
+        "perioddoubling_xm": "menor de los dos valores",
+        "perioddoubling_r2": "factor de crecimiento en la segunda bifurcación",
+        "perioddoubling_delta": "constante de Feigenbaum",
+        "perioddoubling_rk": "factor de crecimiento en la bifurcación número k",
+        "perioddoubling_r3": "factor de crecimiento donde empieza la ventana",
+        "perioddoubling_q": "factor de una diferencia pequeña, en promedio por año",
+        "perioddoubling_lambda": "exponente de Liapunov, el logaritmo de este factor"
+      }
+    }
+  }
+}

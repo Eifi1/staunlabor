@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "gunshot": {
+      "at": {
+        "shot": "Ein Gewehrschuss, von oben gesehen. Links steht die Waffe, rechts neben der Schussbahn ein Mikrofon. Ein Gewehrgeschoss fliegt meist schneller als der Schall. Darum entstehen zwei Knalle: der Knall der Waffe an der Mündung und der Knall des Geschosses, ein kleiner Überschallknall, den es die ganze Bahn entlang mitzieht.",
+        "page": "Der Kreis ist der Knall der Waffe, der Keil hinter dem Geschoss sein eigener Knall. Achten Sie darauf, welcher von beiden zuerst beim Mikrofon ist, und danach auf die gestrichelten Linien: Sie zeigen, woher jeder Knall gekommen ist."
+      },
+      "view_scene": "Ein Schuss von oben: Links breitet sich der Knall der Waffe als Kreis aus, das Geschoss zieht einen Keil hinter sich her, rechts steht das Mikrofon",
+      "view_chart": "Diagramm: die Wartezeiten vom Blitz bis zum Knall und vom ersten zum zweiten Knall, über der Entfernung der Waffe",
+      "view_lead": "Drei Balken: So lange brauchen Schall und Geschoss für 100 m, und so gross ist der Vorsprung des Geschosses",
+      "scene": {
+        "mic": "Mikrofon",
+        "gun": "Waffe",
+        "crack": "Knall des Geschosses",
+        "blast": "Knall der Waffe"
+      },
+      "chart": {
+        "flash": "Vom Blitz bis zum Knall der Waffe, in s",
+        "assumed": "Zwischen den Knallen, bei steten {{v}} m/s",
+        "bullet": "Zwischen den Knallen, mit diesem Geschoss",
+        "axis": "Entfernung entlang der Bahn in m"
+      },
+      "lead": {
+        "sound": "Schall: {{ms}} ms für 100 m",
+        "bullet": "Geschoss mit 800 m/s: {{ms}} ms",
+        "lead": "Vorsprung: {{ms}} ms"
+      },
+      "play": {
+        "title": "Zwei Knalle, ein Schuss",
+        "hint": "Starten Sie die Uhr. Rücken Sie danach das Mikrofon weiter weg und vergleichen Sie die Zeit zwischen den beiden Knallen.",
+        "caption": "Von oben gesehen, Wege und Wellen massstäblich. Die gestrichelten Linien führen dorthin zurück, wo jeder Knall ausgesandt wurde.",
+        "chart_caption": "Wer den Blitz sieht, braucht nur das Tempo des Schalls. Wer nur die beiden Knalle hört, braucht auch das Tempo des Geschosses. Die Punkte sind Ihr Mikrofon.",
+        "along_m": "Entfernung entlang der Bahn",
+        "along_m_hint": "Von der Waffe bis zum Mikrofon, in Schussrichtung gemessen.",
+        "beside_m": "Abstand neben der Bahn",
+        "beside_m_hint": "Bei 0 m fliegt das Geschoss dicht am Mikrofon vorbei.",
+        "muzzle_m_s": "Tempo an der Mündung",
+        "muzzle_m_s_hint": "Bei 20 °C ist das Geschoss unter 343 m/s langsamer als der Schall.",
+        "temperature_c": "Temperatur der Luft",
+        "temperature_c_hint": "In warmer Luft ist der Schall schneller.",
+        "air": "Luft",
+        "air_brakes": "bremst das Geschoss",
+        "air_even": "bremst nicht",
+        "status": {
+          "ready": "Der Schuss ist noch nicht gefallen.",
+          "flying": "Nach {{s}} s ist das Geschoss {{m}} m weit. Am Mikrofon ist noch nichts zu hören.",
+          "cracked": "Nach {{s}} s war der Knall des Geschosses da. Der Knall der Waffe ist noch unterwegs.",
+          "done": "Zuerst knallte das Geschoss, {{gap}} ms später die Waffe. Sie steht {{m}} m entfernt.",
+          "done_far": "Zuerst knallte das Geschoss, {{gap}} ms später die Waffe. Sie steht {{m}} m entfernt. Das Geschoss war hier schon langsamer als der Schall, darum wächst der Vorsprung kaum noch.",
+          "done_slow": "Nach {{s}} s knallte die Waffe, sonst nichts. Dieses Geschoss ist langsamer als der Schall und knallt nicht.",
+          "done_aside": "Nach {{s}} s knallte die Waffe, sonst nichts. Das Mikrofon steht zu weit seitlich: Der Knall des Geschosses läuft an ihm vorbei."
+        },
+        "tiles": {
+          "gap": "Zeit zwischen den Knallen",
+          "estimate": "Daraus die Entfernung, wenn man 800 m/s annimmt",
+          "shortcut": "Falsch gerechnet: Zeit mal Schalltempo",
+          "crack": "Knall des Geschosses nach",
+          "sent": "Er entstand so weit vor der Waffe",
+          "apart": "Winkel zwischen den Richtungen der Knalle",
+          "cone": "Halber Winkel des Keils an der Mündung",
+          "passing": "Tempo beim Mikrofon",
+          "reach": "Schneller als der Schall bis",
+          "none": "kein Knall des Geschosses",
+          "slower": "langsamer als der Schall",
+          "all_the_way": "die ganze Bahn"
+        }
+      },
+      "model": {
+        "intro": "Für ein Mikrofon dicht an der Schussbahn ist es ein Wettlauf: Knall der Waffe und Geschoss starten zusammen, das Geschoss ist schneller, und sein eigener Knall kommt mit ihm an. Mit jedem Meter wächst sein Vorsprung um gleich viel, solange es gleich schnell fliegt.",
+        "gap": "Die Zeit zwischen den Knallen ist die Laufzeit des Schalls weniger die Flugzeit des Geschosses. Umgekehrt folgt aus der gemessenen Zeit die Entfernung.",
+        "speed": "Mit 800 m/s im Mittel und 20 °C warmer Luft entspricht jede Sekunde zwischen den Knallen 601 m. Das Tempo muss man aber kennen: Bei einer Aufnahme aus dem Jahr 2024 mass ein Fachmann für Tonspuren 217 ms. Mit angenommenen 800 m/s waren das 135 m, mit 600 m/s wären es 182 m gewesen, mit 900 m/s 124 m.",
+        "cone_intro": "Steht das Mikrofon neben der Bahn, muss der Knall des Geschosses noch zu ihm hinüber. Er geht nicht nach allen Seiten, sondern schräg nach vorn:",
+        "cone": "In diesem Winkel zur Bahn verlässt der Knall das Geschoss; der Keil, den man sieht, steht senkrecht dazu. Bei 840 m/s sind es 66° und ein halber Keilwinkel von 24°.",
+        "aside": "Darum hört man neben und hinter der Waffe nur sie. Bei 840 m/s und 20 °C kommt der Knall des Geschosses nur dorthin, wo man von der Waffe aus weniger als 66° von der Schussrichtung abweicht.",
+        "link_boom": "Derselbe Knall, viel grösser und von oben:"
+      },
+      "computed": {
+        "sound_intro": "Wie schnell der Schall ist, hängt von der Temperatur ab:",
+        "sound": "Bei 20 °C sind es 343 m/s.",
+        "brake_intro": "Die Luft bremst das Geschoss. Solange es deutlich schneller ist als der Schall, wächst ihr Widerstand ungefähr mit der Potenz 3/2 des Tempos. Dann nimmt die Wurzel des Tempos gleichmässig ab:",
+        "brake": "So kommen Tempo und Flugzeit an jeder Stelle heraus. Die eine Zahl κ stammt von einem einzigen Geschoss, das mit 841 m/s startet und nach 135 m noch 749.5 m/s hat. Andere Geschosse werden anders gebremst.",
+        "first_intro": "Von jeder Stelle der Bahn geht ein Stück Knall aus. Zu hören ist zuerst jenes, das am frühesten beim Mikrofon ist:",
+        "first": "Flugzeit bis zur Stelle x und Schall von dort zum Mikrofon, zusammen so kurz wie möglich. Die Stelle findet der Rechner durch fortgesetztes Halbieren; dort gilt cos θ = c/v.",
+        "limit": "Mit 840 m/s an der Mündung ist das Geschoss im Modell nach 870 m so langsam wie der Schall. Dicht an der Bahn wächst die Zeit zwischen den Knallen bis dahin auf 914 ms und bleibt dann gleich. Weiter draussen verrät sie die Entfernung also nicht mehr. Das Bremsgesetz ist nur bis zum 1.2-Fachen des Schalltempos belegt; das letzte Stück davor ist darum unsicher. Danach zeichnet die Seite es mit dem Tempo des Schalls weiter. Auch ein Geschoss, das schon langsamer als der Schall startet, zeichnet sie ungebremst; für das, was man hört, spielt das keine Rolle.",
+        "left_out": "Nicht gerechnet: Echos vom Boden und von Wänden, Wind, wärmere und kältere Luftschichten, dass das Geschoss fällt, und wie laut die Knalle sind. Weit neben der Bahn kann der Knall des Geschosses im Lärm untergehen."
+      },
+      "sweet": {
+        "trick": "Beim Gewitter zählt man vom Blitz bis zum Donner; das Licht ist praktisch sofort da, und der Schall braucht für 1 km rund 3 s. Hier ist der erste Bote kein Licht, sondern das Geschoss, und das braucht selbst Zeit. Wer die Zeit zwischen den Knallen einfach mit dem Tempo des Schalls malnimmt, landet viel zu nah: im Beispiel oben bei 188 m statt 400 m. Man muss fragen, wie viel Vorsprung das Geschoss auf jedem Meter gewinnt.",
+        "caption": "Was 100 m kosten, bei 20 °C: Der Vorsprung ist die Zeit zwischen den Knallen, dicht an der Bahn.",
+        "unknown": "Ganz genau wird es auch dann nicht. Im Beispiel oben führen angenommene 800 m/s auf 330 m statt 400 m: Das Geschoss ist unterwegs langsamer geworden, und das Mikrofon steht 20 m neben der Bahn. Wer das Mündungsfeuer sieht, hat es besser: Vom Blitz bis zum Knall der Waffe zählt nur der Schall.",
+        "direction": "Der erste Knall täuscht auch über die Richtung. Er kommt nicht von der Waffe, sondern von der Stelle der Bahn, an der er entstand. Im Beispiel liegt sie 386 m vor der Waffe, fast neben dem Mikrofon, und die beiden Richtungen liegen 52° auseinander. Erst der zweite Knall weist zur Waffe.",
+        "link_thunder": "Wie der Donner die Entfernung eines Blitzes verrät:"
+      },
+      "symbols": {
+        "dt": "Zeit zwischen den beiden Knallen",
+        "L": "Entfernung der Waffe entlang der Bahn",
+        "c": "Tempo des Schalls",
+        "v": "Tempo des Geschosses, im Mittel über die Bahn",
+        "mu": "halber Winkel des Keils hinter dem Geschoss",
+        "v0": "Tempo an der Mündung",
+        "kappa": "wie stark die Luft bremst, hier 0.0120",
+        "b": "Abstand des Mikrofons neben der Bahn",
+        "theta": "Winkel zwischen Bahn und Weg des Knalls",
+        "temperature": "Temperatur der Luft",
+        "vx": "Tempo des Geschosses nach dem Weg x",
+        "x": "Weg von der Mündung aus",
+        "tx": "Flugzeit bis dorthin",
+        "tK": "Ankunft des Geschossknalls am Mikrofon",
+        "rho": "Weg von der Stelle x zum Mikrofon"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "gunshot_dt": "Zeit zwischen den beiden Knallen",
+        "gunshot_L": "Entfernung der Waffe entlang der Bahn",
+        "gunshot_c": "Tempo des Schalls",
+        "gunshot_v": "Tempo des Geschosses, im Mittel über die Bahn",
+        "gunshot_mu": "halber Winkel des Keils hinter dem Geschoss",
+        "gunshot_v0": "Tempo an der Mündung",
+        "gunshot_kappa": "wie stark die Luft bremst, hier 0.0120",
+        "gunshot_b": "Abstand des Mikrofons neben der Bahn",
+        "gunshot_xK": "Stelle der Bahn, an der der Knall entstand",
+        "gunshot_t": "Flugzeit bis zum Mikrofon",
+        "gunshot_vL": "Tempo beim Mikrofon",
+        "gunshot_s": "Weg, auf dem das Geschoss schneller ist als der Schall"
+      },
+      "cases": {
+        "gunshot": {
+          "cone": {
+            "title": "Halber Winkel des Keils: 23.2°",
+            "setting": "6.3 m voraus, 3.7 m neben der Bahn, 831.5 m/s, −5.4 °C, ohne Bremsen.",
+            "reads": "Der halbe Winkel des Keils an der Mündung.",
+            "why": "Prüft, wie der Keil aus den beiden Tempi folgt. Die Quelle nennt 831.5 und 328 m/s."
+          },
+          "recorded": {
+            "title": "Gemessen: 4.39 ms zwischen den Knallen",
+            "setting": "6.3 m voraus, 3.7 m neben der Bahn, 831.5 m/s, −5.4 °C, ohne Bremsen.",
+            "reads": "Die Zeit zwischen den Knallen.",
+            "why": "Prüft beide Ankünfte an einem aufgenommenen Schuss. Die Abstände sind nur auf 10 cm genau angegeben, darum sind 2 % Abweichung erlaubt."
+          },
+          "sent": {
+            "title": "Hier entstand der Knall: 4.75 m",
+            "setting": "6.3 m voraus, 3.7 m neben der Bahn, 831.5 m/s, −5.4 °C, ohne Bremsen.",
+            "reads": "Wie weit vor der Waffe der Knall entstand.",
+            "why": "Prüft, von welcher Stelle der Bahn der erste Knall kommt. Auch hier zählt, dass die Abstände auf 10 cm gerundet sind; 1 % ist erlaubt."
+          },
+          "estimate": {
+            "title": "Entfernung aus 217 ms: 135 m",
+            "setting": "182 m voraus, dicht an der Bahn, 600 m/s ohne Bremsen, 31.7 °C.",
+            "reads": "Die Entfernung, wenn man 800 m/s annimmt.",
+            "why": "Prüft beide Zahlen der Quelle auf einmal: Wäre das Geschoss nur 600 m/s schnell und die Waffe 182 m entfernt, käme mit 800 m/s dieselbe Schätzung von 135 m heraus."
+          },
+          "brake": {
+            "title": "135 m mit 795 m/s im Mittel: 169.8 ms",
+            "setting": "135 m voraus, dicht an der Bahn, 841 m/s, mit Bremsen.",
+            "reads": "Wann der Knall des Geschosses ankommt.",
+            "why": "Prüft die Flugzeit des gebremsten Geschosses. Wie stark es bremst, ist aus denselben beiden Tempi bestimmt; das Gesetz selbst prüft der Fall also nicht."
+          },
+          "longest": {
+            "title": "Längste Zeit zwischen den Knallen: 914 ms",
+            "setting": "1000 m voraus, dicht an der Bahn, 840 m/s, 20 °C, mit Bremsen.",
+            "reads": "Die Zeit zwischen den Knallen.",
+            "why": "Prüft, dass der Vorsprung aufhört zu wachsen, sobald das Geschoss so langsam ist wie der Schall. Gemessen fanden wir das nicht.",
+            "step": "Die Wurzeln der drei Tempi geben 870 m, bis das Geschoss auf 343 m/s gebremst ist. Der Schall braucht dafür 2534 ms, das Geschoss 1620 ms."
+          }
+        }
+      }
+    }
+  }
+}

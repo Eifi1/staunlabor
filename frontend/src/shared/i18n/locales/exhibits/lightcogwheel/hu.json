@@ -1,0 +1,141 @@
+{
+  "experiments": {
+    "lightcogwheel": {
+      "at": {
+        "light": "Egy lámpa egy fogaskerék résén át egy 8,6 km-re álló tükörre világít. Onnan a fény ugyanazon a keréken át visszajön a szembe. Ha a kerék lassan forog, a fény még ugyanazon a résen jut át; ha elég gyorsan, addigra már fog áll előtte.",
+        "find": "Így mérte meg a fény idejét Hippolyte Fizeau 1849-ben. Ön az ő kerekét forgatja: milyen fordulatnál alszik ki a csillag a távcsőben?"
+      },
+      "view_light": "Fogaskerék, tükör és köztük a fény, erősen lelassítva; alul a csillag, amelyet a szem lát",
+      "view_chart": "A csillag fényessége a másodpercenkénti fordulatok szerint",
+      "scene": {
+        "lamp": "Lámpa",
+        "eye": "Szem",
+        "wheel": "Fogaskerék",
+        "mirror": "Tükör",
+        "out": "oda",
+        "back": "vissza",
+        "star": "Csillag a távcsőben: {{brightness}} %",
+        "turns": "{{turns}} fordulat másodpercenként"
+      },
+      "chart": {
+        "up": "Fényesség, a legerősebb fény %-a",
+        "along": "Fordulat másodpercenként",
+        "fizeau": "Fizeau kereke: {{most}}-ig"
+      },
+      "play": {
+        "title": "Forgassa, amíg sötét nem lesz",
+        "hint": "Változtassa a fordulatot, és figyelje alul a csillagot. A felső mozgás lassított, és megállítható.",
+        "caption": "A fogaskerék pereme kiterítve: a sötét tömbök fogak, lefelé haladnak át a sugáron. Narancssárga az odafelé tartó fény, alatta más színnel a visszafelé tartó. Minden erősen lassított, és az út lerövidített; gyors keréknél a lassítás még nagyobb.",
+        "chart_caption": "A pont az Ön fordulatszáma. Legalul, a szürke sávban a szem kialudtnak véli a csillagot; a sáv magassága, 5 %, feltevés.",
+        "turns": "Fordulat",
+        "turns_hint": "A kerék fordulatai másodpercenként. Fizeau kereke valamivel 41 alatt maradt.",
+        "distance": "Út a tükörig",
+        "distance_hint": "Csak odafelé. Fizeau-nál 8,633 km volt, Suresnes-től a Montmartre-ig.",
+        "teeth": "Fogak",
+        "teeth_hint": "Fogak az egész keréken, a rések ugyanolyan szélesek. Fizeau kerekén 720 volt.",
+        "travel": "Fény oda-vissza",
+        "tooth": "Réstől fogig",
+        "widths": "A kerék elmozdulása fogszélességben",
+        "flashes": "Fényvillanások",
+        "blur": "Tűrés, {{order}}. sötétség, ±",
+        "status": {
+          "exact": "{{order}}. sötétség: ebből a fordulatból a fényre {{speed}} km/s adódik. Ez egytized százaléknál pontosabb.",
+          "over": "{{order}}. sötétség: a csillag kialudtnak látszik. Aki most olvas le, a fényre {{speed}} km/s-ot kap, ez {{error}} %-kal több a kelleténél.",
+          "under": "{{order}}. sötétség: a csillag kialudtnak látszik. Aki most olvas le, a fényre {{speed}} km/s-ot kap, ez {{error}} %-kal kevesebb a kelleténél.",
+          "never": "A fény túl korán ér vissza. Teljesen sötét csak másodpercenként {{first}} fordulatnál lenne, itt pedig {{most}} a határ. Hosszabb út vagy több fog kell hozzá.",
+          "darker": "Mire a fény visszaér, a kerék {{widths}} fogszélességgel halad tovább. A fény egy része fogba ütközik; ha a kerék gyorsabban forog, sötétebb lesz.",
+          "brighter": "Mire a fény visszaér, a kerék {{widths}} fogszélességgel halad tovább. A fény egy része egy későbbi résen jut át; ha a kerék gyorsabban forog, világosabb lesz."
+        }
+      },
+      "model": {
+        "intro": "A fény olyan gyors, hogy 8,6 km-re oda-vissza csak 58 milliomod másodperc kell neki. Az ilyen rövid időt mérő óra a kerék: 720 foga és ugyanannyi rése van, és másodpercenként 12 fordulatnál már 58 milliomod másodperc múlva fog kerül a rés helyére.",
+        "travel": "Az oda-vissza út ideje az út kétszerese, osztva a fény sebességével.",
+        "tooth": "Ennyi idő telik el, amíg fog áll ott, ahol az imént még rés volt. A 2 azért van ott, mert minden foghoz egy rés is tartozik.",
+        "dark": "Ha a két idő egyenlő, minden fény fogba ütközik, és a csillag először alszik ki. Ekkor a fény sebessége három olyan dologból adódik, amelyet meg lehet számolni és mérni.",
+        "history": "Fizeau az első sötétséget másodpercenként körülbelül 12,6 fordulatnál látta; a kétszeresénél a csillag újra világított, a háromszorosánál ismét eltűnt. A képlet 12,6-tal 313 274 km/s-ot ad. Ő maga 28 megfigyelés átlagaként olyan értéket közölt, amely körülbelül 315 300 km/s-nak felel meg. Ma az üres térben 299 792 km/s az érték, levegőben valamivel kevesebb mint 90 km/s-mal kisebb."
+      },
+      "computed": {
+        "intro": "Minden egy számból következik: hány fogszélességgel halad tovább a kerék, mire a fény visszaér.",
+        "widths": "Páratlan számnál fog áll a fény előtt, párosnál rés.",
+        "brightness": "Közben egy része átjut. A „mod 2” jelentése: a 2-vel való osztás maradéka. A fényesség egyenes vonalban csökken és nő, mert a rés és a villanás egyenletesen csúszik egymásra. Az 1 a legerősebb fény forgó keréknél.",
+        "left_out": "Nincs a modellben: a fényfolt a keréknél nem végtelenül kicsi, a fogak fényt szórnak, és a levegő remeg. A valóságban ezért a görbe csúcsai lekerekítettek, és teljesen sötét szinte sosem lesz. A számítás a levegőbeli fénnyel dolgozik, amely 0,03 %-kal lassabb, mint az üres térben."
+      },
+      "sweet": {
+        "answer": "A fény idejét fogaskerékkel mérik. Egyre gyorsabban forgatják, amíg a visszatérő fény fogba nem ütközik és el nem tűnik. Ekkor a fénynek oda-vissza pontosan annyi idő kellett, mint a keréknek egy réstől a következő fogig, és ez az idő a fordulatból ismert.",
+        "fizeau": "A nehéz a sötétség pillanata. A fény mai értékével az első 12,05 fordulatnál lenne, nem 12,6-nál. Ebben a modellben 12,6-nál még megmarad a legerősebb fény 4,5 %-a. Hogy a szem ilyen keveset sötétnek vesz, a mi feltevésünk, és úgy választottuk, hogy Fizeau száma éppen még beleférjen. Ez nem bizonyítja, honnan eredt a hibája: az utat és a fordulatot sem ismerték pontosan.",
+        "later": "A kiút: tovább gyorsítani. A sötét sáv minden alkalommal ugyanolyan széles, a fordulat viszont nagyobb. Az első sötétségnél ebben a modellben legfeljebb 5 % a tévedés, a másodiknál, 36,2 fordulatnál, legfeljebb 1,7 %.",
+        "order": "A k-adik sötétségnél a kerék nem egy, hanem 2k − 1 fogszélességgel halad tovább. A sorszámot úgy kapjuk meg, hogy az álló keréktől kezdve számolunk.",
+        "blur": "Ugyanennyiszer lesz kisebb a szem hibája.",
+        "cornu": "Alfred Cornu 1872 és 1876 között élt ezzel: egészen a 21. sötétségig figyelt, végül csaknem háromszor olyan hosszú úton, és nem a legsötétebb pontot becsülte meg, hanem annak két oldalán olvasott le. Eredménye, 300 400 km/s, még 0,2 %-kal túl nagy volt.",
+        "links": "Hogyan mérték meg korábban az égen, és hogyan mérnek ma fel szobákat a fény futási idejével:"
+      },
+      "symbols": {
+        "c": "A fény sebessége levegőben",
+        "d": "Út a keréktől a tükörig",
+        "N": "A fogak száma",
+        "f": "A kerék fordulatai másodpercenként",
+        "k": "A sötétség sorszáma az álló keréktől számolva",
+        "w": "Ennyi fogszélességgel halad tovább a kerék, mire a fény visszaér",
+        "t": "A fény ideje oda-vissza",
+        "tau": "Idő, amíg fog kerül a rés helyére",
+        "B": "Fényesség a legerősebb fény hányadaként",
+        "dc": "A mért sebesség hibája",
+        "s": "A legerősebb fénynek az a hányada, amelyet a szem sötétnek vesz, itt 0,05 (feltevés)"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lightcogwheel": {
+          "product": {
+            "title": "Fizeau számai összeszorozva",
+            "setting": "Másodpercenként 12,6 fordulat, 8,633 km, 720 fog. Az állapotsor sebességét ellenőrizzük.",
+            "reads": "A Wikipédia a kétszeres fordulattal számol, ahol újra világos van: 2 × 8633 m × 720 × 25,2/s = 313 274 304 m/s.",
+            "why": "Azt a képletet ellenőrzi, amellyel az oldal a fordulatból sebességet számol."
+          },
+          "error": {
+            "title": "Mennyit tévedett",
+            "setting": "Ismét 12,6 fordulat. Az állapotsor eltérését ellenőrizzük.",
+            "reads": "Wikipédia: Fizeau értéke 4,5 %-kal volt túl nagy.",
+            "why": "A mai értékkel való összevetést ellenőrzi. Az oldal a levegőbeli fénnyel vet össze, a forrás az üres térrel; ezért az érték 1 %-a megengedett."
+          },
+          "first": {
+            "title": "Az első sötétség",
+            "setting": "Fizeau kereke és útja. Azt ellenőrizzük, hány fordulatnál van a modellben az első sötétség.",
+            "reads": "Fizeau 1849: az első elsötétülés másodpercenként körülbelül 12,6 fordulatnál következik be.",
+            "why": "A mai fénnyel számoló modellt az ő mérésével veti össze. Valamivel több mint 4 % az eltérés, ennyit tévedett ő; 5 % megengedett."
+          },
+          "marseille": {
+            "title": "Kerék Marseille-nek",
+            "setting": "Fogak helyett 360 lyuk, 2,423 km, 85,9 fordulat. Az első sötétség fordulatát ellenőrizzük.",
+            "reads": "Morizot és mások 2010: a keréknek csak körülbelül 85-ször kell fordulnia másodpercenként.",
+            "why": "Más keréken és úton ellenőrzi a modellt. Végül fogaskerék nélkül mértek, mert az túl sok fényt szórt."
+          },
+          "travel": {
+            "title": "Ennyi ideig van úton a fény",
+            "setting": "8,633 km a tükörig. A „Fény oda-vissza” csempét ellenőrizzük.",
+            "reads": "Morizot és mások a levegőre 1,000296 törésmutatóval számolnak.",
+            "why": "Azt az időt ellenőrzi, amelyen minden alapul.",
+            "step": "Kétszer 8633 m, osztva 299 792 458 m/s-mal és szorozva 1,000296-tal, 57,61 milliomod másodpercet ad."
+          },
+          "counted": {
+            "title": "Megszámolt villanások",
+            "setting": "6 fordulat, 8,633 km, 720 fog. A csillag fényességét ellenőrizzük.",
+            "reads": "Morizot és mások: minél gyorsabb a kerék, a visszatérő fényből annál többet vág le a következő fog.",
+            "why": "Számlálással ellenőrzi a fényesség képletét, amely egyik forrásban sem szerepel.",
+            "step": "20 000 pillanatot egyenletesen elosztunk egy résen. Mindegyiknél megnézzük, hogy 57,61 milliomod másodperc múlva újra rés van-e ott. 50,2 %-nál így van."
+          }
+        }
+      },
+      "symbols": {
+        "lightcogwheel_c": "A fény sebessége levegőben",
+        "lightcogwheel_d": "Út a keréktől a tükörig",
+        "lightcogwheel_N": "A fogak száma",
+        "lightcogwheel_f": "A kerék fordulatai másodpercenként",
+        "lightcogwheel_e": "Eltérés a mai értéktől, hányadként",
+        "lightcogwheel_t": "A fény ideje oda-vissza",
+        "lightcogwheel_B": "Fényesség a legerősebb fény hányadaként",
+        "lightcogwheel_w": "Ennyi fogszélességgel halad tovább a kerék, mire a fény visszaér"
+      }
+    }
+  }
+}

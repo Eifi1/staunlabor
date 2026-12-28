@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "feedbackhowl": {
+      "at": {
+        "howl": "Quelqu’un s’approche du haut-parleur avec le micro. Personne ne parle, et pourtant un son strident enfle en un instant. Un pas en arrière, et il a disparu.",
+        "you": "Vous voyez ici le chemin du son, très ralenti. L’arc est le son qui va du haut-parleur au micro. Par le câble et l’amplificateur, il revient ensuite sans délai. Les barres en dessous sont les sons qui s’accordent à ce chemin. Changez la distance, l’amplification et la direction."
+      },
+      "view_howl": "À gauche le haut-parleur, à droite le micro, entre eux le son et en bas l’amplificateur ; dessous, des barres : la force de chaque son accordé en ce moment",
+      "view_loop": "Ce que chaque son gagne ou perd en un tour, selon sa fréquence ; des points aux sons qui s’accordent au chemin",
+      "scene": {
+        "bars": "Force actuelle des sons accordés",
+        "turn": "après {{turns}} tours, {{time}} ms"
+      },
+      "chart": {
+        "loop": "Gain en un tour",
+        "grows": "devient plus fort",
+        "fades": "s’affaiblit"
+      },
+      "play": {
+        "title": "Faites-le siffler",
+        "hint": "Qu’en pensez-vous : qu’est-ce qui aide le plus, un pas en arrière ou détourner le micro ?",
+        "pictures": {
+          "near": "Trop près",
+          "step_back": "Un pas en arrière",
+          "turned": "Détourner le micro",
+          "edge": "À la limite"
+        },
+        "caption": "Un arc est un tour du son. La distance est dessinée resserrée. En couleur, le son qui gagne le plus ou perd le moins. La ligne tiretée est le maximum du haut-parleur.",
+        "loop_caption": "La courbe est notre hypothèse pour toute l’installation. Un son ne s’aide lui-même qu’aux points. Si l’un d’eux est au-dessus de la ligne zéro, il s’amplifie.",
+        "sliders": {
+          "distance_m": "Distance",
+          "distance_m_hint": "Du haut-parleur au micro. La moitié de la distance apporte 6 dB.",
+          "gain_db": "Amplification",
+          "gain_db_hint": "Ce qu’apporte un tour à 1 m de distance quand le micro pointe vers le haut-parleur.",
+          "angle_deg": "Micro détourné de",
+          "angle_deg_hint": "0° signifie qu’il pointe vers le haut-parleur. Avec le micro omnidirectionnel, le tourner ne change rien ici.",
+          "favourite_hz": "Son préféré de l’installation",
+          "favourite_hz_hint": "Le micro et le haut-parleur ensemble rendent le mieux ce son."
+        },
+        "pattern": "Le micro entend",
+        "patterns": {
+          "cardioid": "surtout vers l’avant (cardioïde)",
+          "omni": "tout autour (omnidirectionnel)"
+        },
+        "status": {
+          "howls": "Ça siffle : le son de {{tone}} Hz gagne {{change}} dB à chaque tour. Tours jusqu’au maximum du haut-parleur : {{turns}}, soit {{time}}.",
+          "howls_slowly": "Ça va siffler, mais lentement : le son de {{tone}} Hz ne gagne que {{change}} dB à chaque tour. Tours jusqu’au maximum du haut-parleur : {{turns}}, soit {{time}}. L’image ne dure pas si longtemps.",
+          "edge": "Juste à la limite : le son de {{tone}} Hz revient pratiquement aussi fort après chaque tour.",
+          "fades": "Pas de sifflement : même le son le plus fort, {{tone}} Hz, perd {{change}} dB à chaque tour. Après {{time}}, il est plus faible de 60 dB."
+        },
+        "tiles": {
+          "tone": "Son le plus fort",
+          "tone_note": "oscillations en un tour : {{swings}}",
+          "loop": "Gain par tour",
+          "loop_note": "du son le plus fort ; avec un moins, une perte",
+          "rate": "Gain par seconde",
+          "rate_note": "jusqu’au maximum",
+          "growing": "Sons qui gagnent",
+          "growing_note": "ceux qui deviennent d’abord plus forts",
+          "turn": "Un tour",
+          "turn_note": "le temps que le son est en chemin",
+          "spacing": "D’un son à l’autre",
+          "spacing_note": "l’écart entre les sons accordés",
+          "pattern": "Direction du micro",
+          "pattern_note": "ce qu’elle retire au son du haut-parleur",
+          "silent": "Silence assuré dès",
+          "silent_note": "cette distance, dans le modèle"
+        },
+        "sound_hint": "Baissez d’abord le volume : le son est strident. Vous entendez les cinq sons les plus forts comme de purs sons sinusoïdaux à leur vraie hauteur ; seule leur montée est ralentie, comme dans l’image. Aucun micro n’est utilisé, rien n’est enregistré ni envoyé."
+      },
+      "sweet": {
+        "answer": "Du bruit qui est toujours là. Un froissement ou un souffle contient un peu de tous les sons. Le micro le capte, le haut-parleur le joue plus fort, et le micro l’entend de nouveau. Si un son revient plus fort après chaque tour, il croît sans frein jusqu’à ce que le haut-parleur n’en puisse plus.",
+        "winner": "Que de nombreux sons il n’en reste qu’un, c’est l’œuvre de la répétition. Le son ne se retrouve lui-même en mesure que si un nombre entier d’oscillations tient dans un tour. Et parmi les sons accordés gagne celui que l’installation rend le mieux. À 50 cm, c’est 5,9 dB par tour dans le modèle : après 11 tours ou 16 ms, il est au maximum.",
+        "moves": "C’est pourquoi le son change quand on déplace le micro. À 50 cm, c’est ici 2746 Hz, à 60 cm 2288 Hz. À 65 cm, un autre son a pris le relais, à 2640 Hz.",
+        "cures": "Contre le sifflement aide tout ce qui ramène le gain sous zéro : plus de distance, moins d’amplification, ou un micro qui entend mal vers l’arrière et ne pointe pas vers le haut-parleur. Reculer de 50 cm à 2 m coûte 12 dB, le détourner de 120° autant ici. Et qui parle plus près du micro a besoin de moins d’amplification."
+      },
+      "model": {
+        "loop": "Le son tourne en rond : du haut-parleur par l’air au micro, et retour par l’amplificateur. Deux questions décident du sort d’un son. S’accorde-t-il au tour ? Et revient-il plus fort qu’il n’est parti ?",
+        "fits": "Un son s’accorde si un nombre entier de ses oscillations tient dans un tour. Alors chaque tour renforce le précédent.",
+        "gain": "Le gain d’un tour est la somme de l’amplification, du chemin, de la direction du micro et de la préférence de l’installation. Au-dessus de zéro le son croît, en dessous il s’éteint.",
+        "numbers": "Au départ, le micro est à 50 cm du haut-parleur. Le son met 1,46 ms, les sons accordés sont donc distants de 686 Hz. Six d’entre eux gagnent, et celui de 2746 Hz le plus.",
+        "rate": "La vitesse à laquelle le son croît dépend aussi de la durée d’un tour. Un demi-décibel de trop fait déjà, à 10 ms, 50 dB par seconde.",
+        "limit": "Rien ne croît sans fin. Quand le haut-parleur est au maximum, le gain du son le plus fort tombe à zéro, et il reste tel quel. Les autres prennent du retard. En réalité, les ondes sont alors coupées en haut, et des harmoniques s’ajoutent.",
+        "real": "Une vraie salle n’a pas un chemin mais des milliers, par les murs, le plafond et le sol. De plus, le micro, le haut-parleur et l’électronique décalent les oscillations. Les sons qui sifflent sont donc ailleurs qu’ici, et souvent ça siffle aussi loin du haut-parleur. La règle demeure : en mesure et au-dessus de zéro.",
+        "names": "Le sifflement s’appelle aussi effet Larsen, d’après le Danois Søren Absalon Larsen. La condition sur la mesure et le gain porte le nom du physicien Heinrich Barkhausen. Des guitaristes provoquent le sifflement exprès : pour « Heroes » de David Bowie, Robert Fripp aurait marqué au sol où vient chaque note.",
+        "to_reverb": "Ce que fait le son dans une salle sans amplificateur est montré par",
+        "to_microphone": "Comment le son devient une tension est montré par",
+        "to_loudspeaker": "Et comment le courant redevient du son est montré par",
+        "to_silence": "Le son peut aussi s’annuler quand il arrive à contretemps :"
+      },
+      "computed": {
+        "source": "L’écart des sons accordés et la croissance par seconde suivent une note technique de la société Rane de 2005, où l’installation ne comprend qu’une amplification et un retard. Le son va à 343,2 m/s, comme à 20 °C.",
+        "pattern": "Un cardioïde entend ce qu’entendent ensemble, à parts égales, un micro omnidirectionnel et un micro en huit. De côté, il reste la moitié de la pression sonore, soit 6 dB de moins. Juste derrière, il ne resterait rien ; nous y comptons −25 dB, car aucun micro n’est tout à fait sourd. Pour l’omnidirectionnel, R est nul.",
+        "fall": "À côté de son son préféré, l’installation rend plus faiblement : 6 dB à une octave, 24 dB à deux. Cette forme est notre hypothèse.",
+        "levels": "Chaque son commence 60 dB sous le maximum et gagne autant à chaque tour. Ce que le plus fort gagnerait au-delà du maximum est retiré à tous.",
+        "chosen": "Nous avons choisi le début faible, la préférence de l’installation et le type de limite : tous les sons sont baissés d’autant. Le câble et l’amplificateur ne prennent ici aucun temps. Nous laissons de côté les sons au-dessus de 8000 Hz.",
+        "left_out": "Ne sont pas dans le modèle : les échos de la salle, le décalage des oscillations dans les appareils, la directivité et la taille du haut-parleur, les harmoniques de la saturation et le retard des appareils numériques."
+      },
+      "symbols": {
+        "fn": "fréquence du son accordé numéro n",
+        "n": "nombre entier : oscillations en un tour",
+        "tau": "durée d’un tour",
+        "d": "distance du haut-parleur au micro",
+        "c": "vitesse du son",
+        "G": "gain en un tour",
+        "V": "amplification : gain à 1 m de distance",
+        "R": "part de la direction du micro, nulle ou négative",
+        "B": "ce que l’installation perd à côté de son son préféré",
+        "lg": "logarithme de base 10",
+        "r": "croissance du niveau dans le temps",
+        "theta": "angle dont le micro est détourné",
+        "f": "fréquence",
+        "F": "son préféré de l’installation",
+        "Ln": "niveau du son numéro n par rapport au maximum",
+        "k": "nombre de tours",
+        "Gn": "gain du son numéro n par tour",
+        "Gmax": "plus grand gain de tous les sons accordés",
+        "D": "ce qui dépasserait le maximum"
+      }
+    },
+    "checks": {
+      "cases": {
+        "feedbackhowl": {
+          "spacing": {
+            "title": "Un tour de 10 ms : un son tous les 100 Hz",
+            "setting": "Distance 3,432 m, amplification 11,2 dB, son préféré 2500 Hz.",
+            "reads": "Un divisé par la durée d’un tour donne l’écart des sons accordés.",
+            "why": "Vérifie quels sons s’accordent. Avec une demi-oscillation comme pas au lieu d’une entière, on obtiendrait la moitié."
+          },
+          "growth": {
+            "title": "Un demi-décibel, 50 dB par seconde",
+            "setting": "Distance 3,432 m, amplification 11,2 dB, son préféré 2500 Hz.",
+            "reads": "Gain par tour divisé par la durée d’un tour.",
+            "why": "Vérifie la croissance. Le son préféré s’accorde ici exactement, l’installation n’enlève donc rien."
+          },
+          "decay": {
+            "title": "3 dB de trop peu : le son s’éteint",
+            "setting": "Distance 5,148 m, amplification 11,2 dB, son préféré 2000 Hz.",
+            "reads": "La perte par tour divisée par 15 ms donne −200 dB par seconde.",
+            "why": "Vérifie le signe : sous zéro, le son doit s’éteindre."
+          },
+          "half_way": {
+            "title": "La moitié de la distance",
+            "setting": "Distance 57,2 cm au lieu de 114,4 cm, son préféré 3000 Hz.",
+            "reads": "La moitié de la distance signifie le double de la pression sonore, soit 6,02 dB de plus par tour.",
+            "why": "Vérifie la loi de la distance. Qui prend l’énergie au lieu de la pression mais garde le facteur 20 obtient 12 dB."
+          },
+          "from_the_side": {
+            "title": "Un cardioïde, de côté",
+            "setting": "Cardioïde, détourné de 90°.",
+            "reads": "De côté, le cardioïde entend la moitié de la pression qu’il entend de face.",
+            "why": "Vérifie la direction du micro. Un tableau donne −6 dB, arrondi.",
+            "step": "La source dit que le cardioïde se compose d’une part omnidirectionnelle et d’une part en huit. À parts égales, cela donne de côté ½ · 1 + ½ · 0 = ½, et 20 lg ½ font −6,02 dB."
+          },
+          "turns": {
+            "title": "120 tours jusqu’au maximum",
+            "setting": "Distance 3,432 m, amplification 11,2 dB, son préféré 2500 Hz.",
+            "reads": "À partir d’un millième de la plus grande pression sonore, le son croît tour après tour.",
+            "why": "Vérifie le nombre de tours en comptant au lieu d’utiliser le logarithme.",
+            "step": "Les sources disent que le son croît jusqu’au maximum et donnent 0,5 dB par tour comme exemple. Le début à −60 dB est notre choix. 60 divisé par 0,5 font 120 tours ; à 10 ms, ils durent 1,2 s."
+          }
+        }
+      },
+      "symbols": {
+        "feedbackhowl_df": "écart des sons accordés",
+        "feedbackhowl_tau": "durée d’un tour",
+        "feedbackhowl_G": "gain en un tour",
+        "feedbackhowl_r": "croissance du niveau dans le temps",
+        "feedbackhowl_dG": "différence de gain",
+        "feedbackhowl_d": "les deux distances, d₁ la plus petite",
+        "feedbackhowl_R": "part de la direction du micro",
+        "feedbackhowl_theta": "angle dont le micro est détourné",
+        "feedbackhowl_k": "nombre de tours",
+        "feedbackhowl_lg": "logarithme de base 10"
+      }
+    }
+  }
+}

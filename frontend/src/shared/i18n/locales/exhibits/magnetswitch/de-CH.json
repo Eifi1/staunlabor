@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "magnetswitch": {
+      "at": {
+        "knob": "Ein kleiner Eisenblock hält eine Stahlplatte mit einem Gewicht. Drehen Sie am Knopf, und die Platte fällt ab. Es gibt kein Kabel und keine Batterie: Im Block stecken zwei Dauermagnete. Solche Schaltmagnete halten in Werkstätten und Labors Geräte an Stahlflächen fest.",
+        "see": "Links ist der Block aufgeschnitten, rechts sehen Sie seine beiden Magnete von oben. Der untere sitzt fest, der obere dreht sich mit dem Knopf. Rot ist der Nordpol."
+      },
+      "view_scene": "Ein Eisenblock mit zwei Magneten übereinander über einer Stahlplatte mit einem Gewicht, daneben die beiden Magnete von oben",
+      "view_pull": "Die Zugkraft über dem Drehwinkel, mit dem Gewicht der Last",
+      "view_moment": "Das Drehmoment am Knopf über dem Drehwinkel, auf der Platte und in der Luft",
+      "scene": {
+        "upper": "Oben: {{angle}}° gedreht",
+        "lower": "Unten: fest"
+      },
+      "chart": {
+        "along": "Drehwinkel des Knopfs",
+        "pull": "Zugkraft, Anteil an «ein»",
+        "load": "Gewicht der Last",
+        "air": "Drehmoment in der Luft, N·m",
+        "plate": "Drehmoment auf der Platte, N·m"
+      },
+      "play": {
+        "title": "Am Knopf drehen",
+        "hint": "Schalten Sie aus und wieder ein, oder drehen Sie langsam und schauen Sie, wann die Platte fällt.",
+        "caption": "Die Linien zeigen den magnetischen Fluss, vier für den ganzen Fluss eines Magneten. Nicht gezeichnet ist, was durch die Schlitze zwischen den Eisenhälften entweicht, und der Fluss durch eine Platte, die abgefallen ist. Der Luftspalt ist breiter gezeichnet, als er ist. Reicht die Kraft wieder, ist die Platte neu angesetzt.",
+        "angle": "Drehwinkel",
+        "angle_hint": "0° ist «ein»: Nord liegt über Nord. 180° ist «aus»: Nord liegt über Süd.",
+        "load": "Last mit Platte",
+        "gap": "Luftspalt",
+        "gap_hint": "Farbe, Rost oder Schmutz zwischen Magnet und Platte, an beiden Polen gleich dick.",
+        "remanence": "Stärke der Magnete",
+        "remanence_hint": "Die Remanenz: das Feld, das im Material zurückbleibt. Neodym-Magnete haben 1 bis 1.3 T, Ferrit rund 0.35 T.",
+        "turn_off": "Ausschalten",
+        "turn_on": "Einschalten",
+        "turn_half": "Halb drehen",
+        "carries": "Trägt so viel",
+        "moment": "Drehmoment, wenn die Platte anliegt",
+        "air_moment": "Dasselbe ohne Platte",
+        "status": {
+          "holds": "Drehwinkel {{angle}}°: Die Platte hält. Der Magnet zieht mit {{pull}} N, die Last wiegt {{weight}} N.",
+          "falls": "Drehwinkel {{angle}}°: Die Platte fällt. Der Magnet zieht nur noch mit {{pull}} N, die Last wiegt {{weight}} N.",
+          "heavy": "Zu schwer: Selbst ganz eingeschaltet zieht der Magnet nur mit {{most}} N, die Last wiegt {{weight}} N.",
+          "off": "Ausgeschaltet: Der Fluss läuft von einem Magneten in den anderen, durch die Platte geht nichts mehr."
+        }
+      },
+      "model": {
+        "intro": "Von jedem Magneten geht magnetischer Fluss aus. Er tritt am Nordpol aus und muss zum Südpol zurück. Eisen leitet ihn viel besser als Luft. Darum sammeln die zwei Eisenhälften den Fluss beider Magnete und führen ihn nach unten zur Platte.",
+        "drop": "Zwischen den Eisenhälften baut sich ein Gefälle auf, ähnlich wie die Spannung einer Batterie. Vom gedrehten Magneten zählt nur der Teil, der noch von Hälfte zu Hälfte zeigt. Bei 180° ist er gerade so gross wie der feste, mit umgekehrtem Vorzeichen: Das Gefälle ist null.",
+        "field": "Auf dem Weg durch die Platte liegen zwei Luftspalte. Das Gefälle teilt sich auf sie auf und gibt das Feld darin.",
+        "pull": "Das Feld zieht an jeder der beiden Polflächen. Doppeltes Feld zieht viermal so stark.",
+        "gap": "Darum ist schon ein dünner Luftspalt teuer. Mit den Magneten vom Anfang der Seite zieht der Block bei 0.05 mm Spalt mit 382 N, bei 1 mm noch mit 186 N und bei 3 mm mit 70 N.",
+        "moment": "Das Drehmoment, mit dem der obere Magnet nach «aus» drängt. In diesem Modell ist es bei 60° am grössten.",
+        "measured": "An der EPFL in Lausanne wurden kleine Schaltmagnete für Kletterroboter gebaut und gemessen. Einer, 17 g schwer, hält mit 146 N. Um ihn zu drehen, braucht es in der Luft 95 mN·m, auf Eisen 30 mN·m, also rund dreimal weniger. In diesem Modell ist der Unterschied grösser, rund zwölfmal am Anfang der Seite. Der Block hier ist kein Nachbau davon."
+      },
+      "computed": {
+        "intro": "Gerechnet wird ein magnetischer Kreis, fast wie ein Stromkreis: Der Fluss ist das Gefälle mal, wie gut ein Weg ihn leitet. Für jeden Winkel braucht es nur eine Rechnung, keine Zeitschritte.",
+        "way": "So gut leitet ein Weg den Fluss: Kurz und breit ist besser als lang und schmal. Zusammengezählt werden drei Wege: durch die Magnete selbst, durch die Schlitze zwischen den Eisenhälften und durch die Platte.",
+        "body": "Die Abmessungen sind angenommen: ein Block von 36 mm im Quadrat, zwei Magnete von 20 mm Durchmesser und 10 mm Höhe, Schlitze von 4 mm.",
+        "left_out": "Weggelassen ist das Eisen selbst. Es leitet hier beliebig gut und wird nie satt; ein dünnes Blech hält in Wirklichkeit schlechter als eine dicke Platte. Auch das Feld, das neben den Spalten ausbeult, und die Reibung am Knopf fehlen. Zwei wirkliche Magnete sind nie ganz gleich stark, darum bleibt bei «aus» ein kleiner Rest."
+      },
+      "sweet": {
+        "answer": "Der Magnet verliert nichts von seiner Kraft. Nur sein Fluss wird umgeleitet. Liegt Nord über Nord, schieben beide Magnete ihren Fluss in dieselbe Eisenhälfte, und er muss durch die Platte zurück. Liegt Nord über Süd, nimmt jeder auf, was der andere abgibt. Der Fluss läuft im Block im Kreis, und die Platte merkt nichts mehr davon.",
+        "quarter": "Halb gedreht heisst nicht halbe Kraft: Bei 90° ist in diesem Modell noch ein Viertel da.",
+        "pull_caption": "Der Punkt ist Ihre Einstellung. Wo die Kurve unter das Gewicht der Last sinkt, fällt die Platte: bei 10 kg und den Werten vom Anfang der Seite kurz nach 85°.",
+        "hand": "Ganz umsonst ist das nicht: Statt Strom braucht es die Hand. Der obere Magnet drängt immer nach «aus», und beim Einschalten arbeitet man dagegen an.",
+        "work": "So viel Arbeit braucht das Einschalten. Leitet die Platte den Fluss gut, ist P gross und das Drehen leicht. Mit den Werten vom Anfang der Seite sind es 73 mJ auf der Platte und 859 mJ in der Luft.",
+        "books": "Der Unterschied, 786 mJ, ist in diesem Modell genau die Arbeit, mit der man die Platte vom eingeschalteten Magneten wegreissen müsste. Wer zuerst ausschaltet, spart sich das.",
+        "moment_caption": "Beide Kurven im selben Massstab: So stark drängt der Knopf nach «aus». Die Punkte sind Ihre Einstellung.",
+        "links": "Warum Eisen dem Magneten so gut folgt, wie Magnete einander abstossen, und noch eine Rechnung mit magnetischer Arbeit:"
+      },
+      "symbols": {
+        "U": "das magnetische Gefälle zwischen den beiden Eisenhälften",
+        "Phi": "der Fluss, den ein Magnet von sich aus antreibt",
+        "theta": "der Drehwinkel des Knopfs, null bei «ein»",
+        "P": "wie gut alle Wege zwischen den Eisenhälften zusammen den Fluss leiten",
+        "B": "das magnetische Feld im Luftspalt",
+        "mu0": "die magnetische Feldkonstante, sie gilt für Luft",
+        "g": "die Dicke eines Luftspalts",
+        "F": "die Kraft, die die Platte hält",
+        "A": "die Fläche eines Pols",
+        "M": "das Drehmoment am Knopf",
+        "F0": "die Kraft bei «ein»",
+        "W": "die Arbeit für das Einschalten",
+        "P1": "wie gut ein Weg den Fluss leitet",
+        "mu": "wie gut das Material den Fluss leitet, für Luft μ₀",
+        "Aw": "der Querschnitt des Wegs",
+        "l": "die Länge des Wegs"
+      }
+    },
+    "checks": {
+      "cases": {
+        "magnetswitch": {
+          "gap": {
+            "title": "Ein Tesla über einen Millimeter: 796 A",
+            "setting": "Zwei Luftspalte von 0.5 mm, zusammen 1 mm, ganz eingeschaltet.",
+            "reads": "Das Gefälle geteilt durch das Feld im Spalt.",
+            "why": "Prüft das Feld im Luftspalt. Die Quelle rundet; die Seite rechnet 795.8."
+          },
+          "pressure": {
+            "title": "Der Zug bei 1.6 Tesla: rund 1000 kPa",
+            "setting": "Die Werte vom Anfang der Seite, auf 1.6 T umgerechnet.",
+            "reads": "Die Zugkraft auf jeden Quadratmeter Polfläche.",
+            "why": "Prüft, wie die Kraft aus dem Feld folgt. Die Quelle sagt «ungefähr»; die Seite rechnet 1019."
+          },
+          "off": {
+            "title": "Ausgeschaltet: keine Kraft",
+            "setting": "Der Knopf auf 180°.",
+            "reads": "Die Zugkraft auf die Platte.",
+            "why": "Prüft, dass sich die beiden Magnete aufheben. Das Patent sagt nur, das Feld aussen sei recht schwach.",
+            "step": "Der Kosinus von 180° ist −1. Der gedrehte Magnet nimmt also gerade so viel Fluss auf, wie der feste abgibt: 1 − 1 = 0. Ohne Gefälle gibt es kein Feld im Spalt und keine Kraft."
+          },
+          "half": {
+            "title": "Halb gedreht: ein Viertel der Kraft",
+            "setting": "Der Knopf auf 90°.",
+            "reads": "Die Zugkraft als Anteil der Kraft bei «ein».",
+            "why": "Prüft die Kurve in «Der Trick».",
+            "step": "Bei 90° trägt der gedrehte Magnet nichts mehr bei. Es bleibt die Hälfte des Flusses und des Felds. Die Kraft wächst mit dem Quadrat: ½ · ½ = ¼, also 25 %."
+          },
+          "hardest": {
+            "title": "Bei 60° drängt der Knopf am stärksten: 47.5 mN·m",
+            "setting": "Der Knopf auf 60°, sonst die Werte vom Anfang der Seite.",
+            "reads": "Das Drehmoment auf der Platte.",
+            "why": "Prüft das Drehmoment. Dass es auf Eisen leichter geht als in der Luft, fanden auch die Forscher in Lausanne.",
+            "step": "sin θ · (1 + cos θ) ist am grössten, wo cos θ + cos 2θ = 0 ist, also bei 60°. Dort ist es 1.299. Φ ist 1.2 T · 20 mm · 10 mm = 0.24 mWb. P folgt aus den Abmessungen der Magnete, der Schlitze und der beiden Luftspalte: 1.576 µWb/A. Φ²/P ist also 36.55 mJ, mal 1.299 gibt das 47.5 mN·m."
+          },
+          "balance": {
+            "title": "Drehen oder reissen, die Arbeit ist gleich: 427 mJ",
+            "setting": "Ganz eingeschaltet. Verglichen werden die Spalte 0.2 mm und 3 mm.",
+            "reads": "Um wie viel mehr Arbeit das Einschalten beim grösseren Spalt braucht.",
+            "why": "Prüft, dass Drehmoment und Zugkraft zusammenpassen. Sonst liesse sich aus dem Magneten endlos Arbeit holen.",
+            "step": "Von Hand ist es die Arbeit, die Platte bei «ein» von 0.2 auf 3 mm wegzuziehen: die Zugkraft, in 2000 kleinen Schritten über den Weg aufsummiert, gibt 427 mJ. Einschalten braucht 500 mJ bei 3 mm und 73 mJ bei 0.2 mm, Unterschied 427 mJ."
+          }
+        }
+      },
+      "symbols": {
+        "magnetswitch_U": "das magnetische Gefälle zwischen den beiden Eisenhälften",
+        "magnetswitch_Phi": "der Fluss, den ein Magnet von sich aus antreibt",
+        "magnetswitch_theta": "der Drehwinkel des Knopfs, null bei «ein»",
+        "magnetswitch_P": "wie gut alle Wege zwischen den Eisenhälften zusammen den Fluss leiten",
+        "magnetswitch_B": "das magnetische Feld im Luftspalt",
+        "magnetswitch_mu0": "die magnetische Feldkonstante, sie gilt für Luft",
+        "magnetswitch_g": "die Dicke eines Luftspalts",
+        "magnetswitch_F": "die Kraft, die die Platte hält",
+        "magnetswitch_A": "die Fläche eines Pols",
+        "magnetswitch_M": "das Drehmoment am Knopf",
+        "magnetswitch_F0": "die Kraft bei «ein»",
+        "magnetswitch_W": "die Arbeit für das Einschalten"
+      }
+    }
+  }
+}

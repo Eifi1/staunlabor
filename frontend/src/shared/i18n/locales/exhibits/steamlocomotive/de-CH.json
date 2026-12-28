@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "steamlocomotive": {
+      "at": {
+        "steam": "Der Zylinder einer Dampflokomotive, aufgeschnitten. Links strömt frischer Dampf ein und schiebt den Kolben nach rechts. Mitten im Hub schliesst das Ventil. Der Kolben läuft trotzdem weiter: Der eingesperrte Dampf dehnt sich aus und schiebt noch immer, nur immer schwächer. Auf dem Rückweg schiebt der Dampf von rechts.",
+        "diagram": "Darunter hält ein Punkt fest, wie stark der Dampf links drückt, über dem Weg des Kolbens. Die umfahrene Fläche ist die Arbeit einer Umdrehung auf dieser Seite. Stellen Sie ein, wann das Ventil schliesst, und vergleichen Sie den Dampf, den eine Kilowattstunde kostet."
+      },
+      "play": {
+        "title": "Sperren Sie den Dampf ab",
+        "hint": "Wählen Sie, nach welchem Teil des Hubs das Einlassventil schliesst.",
+        "cuts_label": "Das Ventil schliesst",
+        "cutoff": "Ventil zu nach",
+        "cutoff_hint": "In Prozent des Kolbenwegs. Fachleute nennen das die Füllung.",
+        "pressure": "Druck des Frischdampfs",
+        "pressure_hint": "Absolut gemessen; die Luft hat etwa 1 bar. Ein Manometer am Kessel zeigt 1 bar weniger.",
+        "clearance": "Schädlicher Raum",
+        "clearance_hint": "Der Platz, der neben dem Kolben und in den Kanälen bleibt, wenn der Kolben ganz am Ende steht, in Prozent des Hubraums. Auch er muss jedes Mal mit Dampf gefüllt werden.",
+        "back": "Gegendruck",
+        "back_hint": "So stark drückt der verbrauchte Dampf auf die andere Seite des Kolbens. Ins Freie sind es wenig über 1 bar, in einen Kondensator viel weniger.",
+        "crank": "Kurbel",
+        "crank_hint": "Drehen Sie von Hand; die Maschine hält dafür an.",
+        "rate": "Dampf je Kilowattstunde",
+        "stroke": "Dampf je Hub",
+        "mean": "Mittlerer Überdruck am Kolben",
+        "force": "Mittlere Kraft am Kolben",
+        "end": "Druck am Ende des Hubs",
+        "share": "Arbeit nach dem Absperren",
+        "caption": "Zylinder und Diagramm haben dieselbe Breite: Der Punkt steht immer unter der linken Seite des Kolbens. Je kräftiger die Farbe, desto höher der Druck. Das Rad ist klein und nur daneben gezeichnet; die Maschine läuft hier stark verlangsamt.",
+        "cuts": {
+          "whole": "Nie",
+          "start": "Nach 85 %",
+          "run": "Nach 30 %",
+          "early": "Nach 10 %"
+        },
+        "status": {
+          "whole": "Das Ventil bleibt den ganzen Hub offen, und der Dampf geht mit {{end}} bar hinaus, so stark, wie er hereinkam. Eine Kilowattstunde kostet {{steam}} kg Dampf.",
+          "early": "Zu nach {{cutoff}} % des Hubs. Danach leistet der eingesperrte Dampf noch {{share}} % der Arbeit. Eine Kilowattstunde kostet {{steam}} kg Dampf statt {{full}} kg bei offenem Ventil.",
+          "over": "Zu nach {{cutoff}} % des Hubs. Der Dampf dehnt sich zu weit: Am Ende drückt er mit {{end}} bar schwächer als die {{back}} bar auf der anderen Seite und bremst. Eine Kilowattstunde kostet {{steam}} kg Dampf statt {{full}} kg bei offenem Ventil."
+        }
+      },
+      "scene": {
+        "in": "Links: Einlass offen",
+        "shut": "Links: abgesperrt, der Dampf dehnt sich",
+        "out": "Links: Auslass offen",
+        "pressure": "Druck links vom Kolben, bar",
+        "way": "Weg des Kolbens, %",
+        "wheel": "Rad"
+      },
+      "legend": {
+        "open": "Arbeit bei offenem Ventil",
+        "after": "Arbeit nach dem Absperren",
+        "loss": "bremst am Ende"
+      },
+      "chart": {
+        "up": "kg Dampf je Kilowattstunde",
+        "along": "Ventil zu nach, % des Hubs",
+        "measured": "gemessen in Illinois",
+        "model": "Modell"
+      },
+      "view_cylinder": "Ein Dampfzylinder mit Kolben, darunter der Druck über dem Weg des Kolbens",
+      "view_chart": "Dampf je Kilowattstunde, je nachdem, wann das Ventil schliesst: das Modell und sieben Messungen",
+      "model": {
+        "intro": "Solange das Ventil offen ist, drückt der Dampf mit vollem Kesseldruck. Danach ist eine feste Menge eingesperrt, und ihr Druck sinkt, je mehr Platz sie bekommt: im doppelten Raum auf etwa die Hälfte. Auf der anderen Seite des Kolbens steht der Auslass offen.",
+        "expands": "Nach dem Absperren sinkt der Druck im selben Mass, wie der Raum wächst. Zum Raum zählt auch der schädliche Raum am Ende des Zylinders.",
+        "mean": "Der mittlere Druck über den ganzen Hub: zuerst voll, dann der Teil mit dem Logarithmus für den Dampf, der sich dehnt, abzüglich des Gegendrucks. Er ist die Höhe eines Rechtecks, das so gross ist wie die Fläche im Diagramm.",
+        "rate": "Der Dampf für eine Kilowattstunde: was ein Hub verbraucht, geteilt durch das, was er leistet. 36 bar mal ein Kubikmeter sind genau eine Kilowattstunde.",
+        "valve": "Gezeichnet sind vier Klappen, zwei an jedem Ende. In vielen Lokomotiven macht das alles ein einziger Schieber, den ein Gestänge vom Rad her hin und her zieht. Dieses Gestänge verstellt der Lokführer: Es bestimmt die Fahrtrichtung und den Moment, in dem der Dampf abgesperrt wird.",
+        "history": "James Watt beschrieb den Gedanken 1769 in einem Brief und erhielt 1782 ein Patent darauf. Das Diagramm geht auf seinen Mitarbeiter John Southern zurück: 1796 liess er einen Stift vom Druck und ein Brett vom Kolben bewegen."
+      },
+      "computed": {
+        "intro": "Alles steht in geschlossenen Formeln, ohne Zeitschritte. Der Zylinder ist so gross wie bei der Lokomotive, die in Illinois gemessen wurde: 55.9 cm weit, 76.2 cm Hub. Ihr schädlicher Raum war rund 11 %, ihr Kesseldruck 14.8 bar.",
+        "steam": "Der frische Dampf je Kubikmeter Hubraum: was beim Absperren im Zylinder ist, ohne den Rest, der noch im schädlichen Raum stand.",
+        "density": "Die Dichte von Dampf, der gerade nicht mehr nass ist. Die Formel haben wir durch eine Dampftafel gelegt; sie weicht im Bereich der Seite höchstens etwa ein Prozent ab.",
+        "left_out": "Weggelassen sind: Dampf, der an den Zylinderwänden zu Wasser wird, Druckverluste in Rohren und Kanälen, Ventile, die langsam öffnen und schliessen, das Zusammendrücken von Restdampf auf dem Rückweg, Lecks und Reibung. Dampf, der Arbeit leistet, kühlt sich auch ab und verliert etwas mehr Druck als hier. Die Kurbelstange ist so lang gedacht, dass der Kolben auf beiden Wegen gleich läuft."
+      },
+      "sweet": {
+        "answer": "Sie sperrt den Dampf früh ab und lässt ihn sich ausdehnen. Bliebe das Ventil den ganzen Hub offen, ginge der Dampf mit vollem Druck zum Kamin hinaus. In diesem Modell kostet eine Kilowattstunde dann 21.8 kg Dampf; nach 30 % des Hubs abgesperrt sind es 11.6 kg, also 47 % weniger. Und für weniger Dampf muss weniger Kohle brennen.",
+        "price": "Der Preis dafür ist Kraft. Im Mittel drückt der Kolben bei offenem Ventil mit 334 kN, nach 30 % abgesperrt mit 228 und nach 10 % nur noch mit 134. Darum fährt eine Lokomotive mit spätem Absperren an, typisch nach 85 % des Hubs, und sperrt früher ab, wenn der Zug rollt.",
+        "real": "Im Modell lohnt sich mit diesem Dampfdruck jedes frühere Absperren bis hinunter zu 10 %. In Wirklichkeit nicht. An der Universität von Illinois lief eine Güterzuglokomotive auf Rollen; der Bericht erschien 1915. Bei 32 km/h brauchte sie am wenigsten, wenn der Dampf nach 24 bis 42 % des Hubs abgesperrt wurde: 16.5 bis 16.6 kg je Kilowattstunde. Nach 17 % waren es wieder 18.6 bis 18.8 kg.",
+        "caption": "Linie und Kreis: das Modell mit Ihrer Einstellung von oben. Vierecke: sieben Versuche mit der Lokomotive aus Illinois; sie bleiben stehen, was Sie auch einstellen.",
+        "walls": "Die Lokomotive brauchte 1.2- bis 1.8-mal so viel Dampf wie das Modell, und am meisten daneben liegt es bei frühem Absperren. Ein Hauptgrund: Der ausströmende Dampf kühlt den Zylinder, und an den kühleren Wänden wird ein Teil des frischen Dampfs gleich zu Wasser. Je weniger Dampf man einlässt, desto stärker fällt das ins Gewicht. Deshalb liess man den Dampf auch in zwei oder drei Zylindern nacheinander arbeiten: So schwankt die Temperatur in jedem weniger.",
+        "coal": "Auch die Kohle wurde gewogen. Bei 32 km/h brauchte die Lokomotive 27 % weniger Kohle für dieselbe Arbeit, wenn nach 24 statt nach 57 % abgesperrt wurde. Das sind zwei einzelne Versuche, und nur ein kleiner Teil kommt vom Zylinder: Der sparte 7 % Dampf. Der Rest kam vom Kessel, der beim ruhigeren Feuer aus jedem Kilogramm Kohle mehr Dampf machte.",
+        "links": "Wie eine Dampfmaschine ihre Drehzahl hält und was andere Motoren aus der Wärme machen:"
+      },
+      "symbols": {
+        "p": "der Druck hinter dem Kolben",
+        "p1": "der Druck des frischen Dampfs",
+        "p0": "der Gegendruck auf der anderen Seite des Kolbens",
+        "c": "der Teil des Hubs, nach dem das Ventil schliesst",
+        "x": "der Teil des Hubs, den der Kolben zurückgelegt hat, von 0 bis 1",
+        "eps": "der schädliche Raum, als Teil des Hubraums",
+        "pm": "der mittlere Überdruck am Kolben",
+        "D": "der Dampf für eine Kilowattstunde",
+        "m": "der frische Dampf für einen Hub, je Kubikmeter Hubraum",
+        "rho": "die Dichte des frischen Dampfs"
+      }
+    },
+    "checks": {
+      "cases": {
+        "steamlocomotive": {
+          "quarter": {
+            "title": "Abgesperrt nach einem Viertel: 2.4-mal so viel Arbeit",
+            "setting": "Absperren nach 25 %, kein schädlicher Raum, kein Gegendruck.",
+            "reads": "Die Arbeit je Kilogramm Dampf, verglichen mit offenem Ventil.",
+            "why": "Vergleicht mit Thurstons Buch über die Dampfmaschine von 1878. Er rundet, die Seite hat 2.39."
+          },
+          "share": {
+            "title": "Nach dem Absperren: 1.4-mal die Arbeit davor",
+            "setting": "Absperren nach 25 %, kein schädlicher Raum, kein Gegendruck.",
+            "reads": "Die Arbeit nach dem Absperren, geteilt durch die Arbeit davor.",
+            "why": "Prüft die Aufteilung der Fläche. Thurston schreibt «ein und zwei Fünftel», die Seite hat 1.39."
+          },
+          "simple": {
+            "title": "Auspuff ins Freie: 3.96 bar im Mittel",
+            "setting": "7.24 bar, Absperren nach einem Drittel, 3 % schädlicher Raum, 1.17 bar Gegendruck.",
+            "reads": "Der mittlere Überdruck am Kolben.",
+            "why": "Vergleicht mit einem gerechneten Beispiel aus einem Lehrheft von 1911. Es nimmt einen gerundeten Faktor aus einer Tabelle, die Seite hat 3.98 bar."
+          },
+          "condensing": {
+            "title": "Mit Kondensator: 5.14 bar im Mittel",
+            "setting": "10.69 bar, Absperren nach einem Sechstel, 5 % schädlicher Raum, 0.21 bar Gegendruck.",
+            "reads": "Der mittlere Überdruck am Kolben.",
+            "why": "Das zweite Beispiel desselben Hefts, mit starker Dehnung. Sein Faktor 0.5 ist gröber gerundet, die Seite hat 5.23 bar."
+          },
+          "density": {
+            "title": "Ein Kubikmeter Dampf bei 15.5 bar: 7.87 kg",
+            "setting": "Ganzer Hub bei 15.54 bar, kein schädlicher Raum, kein Gegendruck.",
+            "reads": "Der Dampf eines Hubs, geteilt durch den Hubraum.",
+            "why": "Prüft die Dichte an einer Dampftafel. Die Seite hat 7.82 kg je Kubikmeter, 0.6 % weniger."
+          },
+          "mean": {
+            "title": "Scheibe um Scheibe: 9.28 bar im Mittel",
+            "setting": "14.8 bar, Absperren nach 30 %, 11 % schädlicher Raum, 1.2 bar Gegendruck.",
+            "reads": "Der mittlere Überdruck am Kolben.",
+            "why": "Prüft den Logarithmus ohne ihn.",
+            "step": "Der Hub wird in 20’000 gleiche Scheiben geteilt. In jeder gilt 14.8 bar oder, nach dem Absperren, 14.8 bar mal 0.41 geteilt durch Weg plus 0.11. Der Mittelwert, weniger 1.2 bar, ist 9.28 bar."
+          }
+        }
+      },
+      "symbols": {
+        "steamlocomotive_c": "der Teil des Hubs, nach dem das Ventil schliesst",
+        "steamlocomotive_p1": "der Druck des frischen Dampfs",
+        "steamlocomotive_p0": "der Gegendruck auf der anderen Seite des Kolbens",
+        "steamlocomotive_eps": "der schädliche Raum, als Teil des Hubraums",
+        "steamlocomotive_pm": "der mittlere Überdruck am Kolben",
+        "steamlocomotive_rho": "die Dichte des frischen Dampfs",
+        "steamlocomotive_p": "der Druck hinter dem Kolben",
+        "steamlocomotive_x": "der Teil des Hubs, den der Kolben zurückgelegt hat, von 0 bis 1",
+        "steamlocomotive_g": "wievielmal so viel Arbeit jedes Kilogramm Dampf leistet",
+        "steamlocomotive_Wa": "die Arbeit nach dem Absperren",
+        "steamlocomotive_Wo": "die Arbeit bei offenem Ventil"
+      }
+    }
+  }
+}

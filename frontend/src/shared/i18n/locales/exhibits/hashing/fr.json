@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "hashing": {
+      "at": {
+        "task": "On vous a envoyé un fichier : un contrat, un programme, une photo. Est-il encore exactement tel qu’il est parti ? Tout comparer caractère par caractère est fastidieux, et souvent l’original manque.",
+        "page": "C’est pourquoi les fichiers ont une empreinte : un procédé fait d’un texte de n’importe quelle longueur un nombre de toujours 256 bits, donc 256 zéros et uns. Changez ci-dessous une seule lettre et regardez ce qui reste de l’empreinte."
+      },
+      "view_prints": "Deux carrés de 256 cases chacun, les empreintes des deux textes, et un troisième qui montre les cases où elles diffèrent",
+      "view_course": "Graphique : en combien de bits les deux empreintes diffèrent après chaque tour, avec une ligne en tirets à la moitié",
+      "view_trail": "Deux panneaux avec une ligne par tour : les bits où diffèrent les nouveaux mots A et E des deux textes",
+      "view_search": "Graphique : combien d’essais il faut en moyenne pour qu’une empreinte courte apparaisse une deuxième fois, selon sa longueur",
+      "play": {
+        "title": "Changer une lettre",
+        "hint": "Écrivez vos propres textes ou choisissez un changement. L’empreinte se forme en 64 tours ; vous pouvez les laisser passer un à un.",
+        "text": "Texte 1",
+        "text_hint": "Au plus {{most}} octets. Une lettre sans accent en prend un, un ü deux, un caractère chinois trois.",
+        "changed": "Texte 2",
+        "change": "Le texte 2 est le texte 1 avec …",
+        "changes": {
+          "letter": "une autre lettre finale",
+          "swap": "deux lettres permutées",
+          "stop": "un point à la fin",
+          "none": "aucun changement"
+        },
+        "rounds": "Tours calculés",
+        "rounds_hint": "Après 64 tours, l’empreinte est terminée. Avant, on voit l’intérieur du calcul en cours.",
+        "caption_prints": "Chaque case est un bit, remplie pour un un. À droite sont remplies les cases où les deux empreintes diffèrent.",
+        "hex_first": "Empreinte du texte 1, telle qu’on l’écrit",
+        "hex_second": "Empreinte du texte 2 ; en gras : autre que dans la première",
+        "caption_course": "Combien de bits diffèrent après chaque tour. En tirets : la moitié, 128 sur 256.",
+        "status": {
+          "same": "Deux fois le même texte, deux fois la même empreinte.",
+          "none": "Après le tour {{round}} sur 64, l’endroit changé n’a pas encore eu son tour : aucune différence.",
+          "some": "Après le tour {{round}} sur 64, bits différents : {{bits}} sur 256.",
+          "full": "Terminé : {{bits}} bits sur 256 sont différents, soit {{share}} %. Les textes ne sont pas les mêmes."
+        },
+        "tiles": {
+          "bits": "Bits différents",
+          "share": "Part",
+          "first_sum": "Somme des lettres du texte 1",
+          "second_sum": "Somme des lettres du texte 2"
+        }
+      },
+      "search": {
+        "title": "Chercher un sosie",
+        "hint": "Raccourcissez l’empreinte à ses premiers bits. Un autre texte avec la même se trouve alors bientôt. La page essaie dans l’ordre les textes « 1 », « 2 », « 3 » et ainsi de suite.",
+        "caption": "Lignes : le nombre d’essais qu’il faut en moyenne. Points : le nombre qu’il a fallu ici. L’échelle de gauche va de dix fois en dix fois.",
+        "short": "Longueur en bits",
+        "short_hint": "Un bit de plus double le nombre d’empreintes possibles. L’empreinte entière a 256 bits.",
+        "own": "Empreinte courte du texte 1 :",
+        "match": "Le nombre {{number}} a la même. C’est aussi le nombre d’essais qu’il a fallu ; en moyenne, ce serait {{mean}}.",
+        "twins": "Une paire quelconque vient bien plus tôt : les nombres {{one}} et {{other}} concordent, après {{other}} essais. En moyenne, ce serait {{mean}}."
+      },
+      "chart": {
+        "first": "Texte 1",
+        "second": "Texte 2",
+        "apart": "Différence",
+        "bits": "Bits différents",
+        "rounds": "Tours calculés",
+        "word_a": "nouveau mot A",
+        "word_e": "nouveau mot E",
+        "tries": "Essais",
+        "match": "comme le texte 1",
+        "twins": "une paire quelconque",
+        "short": "Longueur de l’empreinte en bits"
+      },
+      "model": {
+        "intro": "Le calcul est SHA-256, un procédé publié par le NIST, l’organisme de normalisation américain. Il ne cache aucun secret : chacun peut recalculer l’empreinte d’un texte et trouve la même.",
+        "words": "Le texte est écrit comme une suite de bits et étendu à 64 mots de 32 bits, un par tour. À côté se trouvent huit autres mots, de a à h, qui commencent par des nombres fixes. À chaque tour, chacun avance d’une place, et deux sont calculés à neuf :",
+        "round": "Les sommes débordent : ce qui dépasse 32 bits est perdu. Ainsi, chaque tour ajoute un mot du texte et le mélange à tout ce qui précède.",
+        "turns": "Tourner et combiner répartit un bit changé sur trois places.",
+        "spread": "Un exemple : « Staunlabor » et « Staunlabos » diffèrent d’un seul bit. Il passe au tour 3, après quoi 3 bits sont différents. Après le tour 4, il y en a 21, après le tour 5, 61, après le tour 7, déjà 127. Le nombre ne croît plus, il oscille autour de la moitié.",
+        "half": "Plus de différence que la moitié serait de nouveau un motif : si tous les bits étaient inversés, on saurait tout. Si chaque bit est comme tiré à pile ou face, 128 sont différents en moyenne, et le plus souvent le nombre s’en écarte d’environ 8 au plus.",
+        "exist": "Il doit y avoir des sosies, car il y a plus de textes que d’empreintes. La question est seulement de savoir combien de temps on cherche. Ou bien on cherche un texte pour une empreinte donnée :",
+        "match": "Avec 12 bits, cela fait 4096 essais.",
+        "twins": "Ou bien une paire quelconque suffit. Alors chaque nouveau texte compte contre tous les précédents, et cela va bien plus vite : avec 12 bits, après 81 essais en moyenne.",
+        "whole": "L’empreinte entière a 2²⁵⁶ possibilités, un nombre de 78 chiffres. Supposons que quelqu’un essaie mille milliards de textes par seconde : jusqu’à la première paire, il lui faudrait en moyenne plus de 10¹⁹ ans, un nombre de 20 chiffres.",
+        "older": "Cela vaut tant qu’il n’y a rien de mieux que d’essayer. Pour SHA-1, un procédé plus ancien, un raccourci a été trouvé : en 2017, des chercheurs ont présenté deux fichiers différents avec la même empreinte. Selon Wikipédia, on ne connaît pas de telle attaque contre le SHA-256 complet.",
+        "link_birthday": "Pourquoi une paire quelconque vient tellement plus tôt, on le voit ici :"
+      },
+      "computed": {
+        "block": "Un texte de 55 octets au plus tient dans un bloc de 64 octets, avec une marque de fin et sa longueur. Les fichiers plus longs sont intégrés bloc après bloc ; cette page s’en tient à un seul, pour qu’on voie tout le calcul.",
+        "look": "À la fin, les nombres de départ fixes sont ajoutés aux huit mots. La page le fait aussi après chaque tour antérieur. Ces étapes sont notre façon de regarder dans le calcul ; seule la dernière est une empreinte SHA-256.",
+        "count": "C’est ainsi que la page compte les bits différents après r tours.",
+        "search": "Pour la recherche, la page calcule vraiment une empreinte après l’autre. Les moyennes supposent que chaque empreinte est comme tirée au sort.",
+        "left_out": "Ne sont pas montrés : les fichiers de plusieurs blocs, les signatures numériques et les procédés volontairement lents pour les mots de passe."
+      },
+      "sweet": {
+        "answer": "On le voit à l’empreinte : on la recalcule et on la compare à celle qui a été notée auparavant. Si elle est différente, le fichier a été modifié. Si elle est la même, le fichier l’est aussi, c’est pratiquement sûr, et il n’a pas fallu l’original pour cela.",
+        "trick": "L’astuce, c’est l’avalanche. Au début, un bit changé ne se trouve que dans deux nouveaux mots. Chaque tour en construit les suivants, et après quelques tours la différence est partout. Un petit changement n’a donc pas l’air petit, et personne ne peut s’approcher à tâtons d’une empreinte souhaitée.",
+        "caption": "L’avalanche pour vos deux textes, une ligne par tour, jusqu’au tour choisi : rempli là où les bits des nouveaux mots diffèrent.",
+        "sweep": "N’est-ce qu’un hasard avec ce changement-là ? La page a inversé un à un les {{flips}} bits du texte 1. Chaque fois, entre {{low}} et {{high}} bits de l’empreinte étaient différents, {{mean}} en moyenne.",
+        "trust": "Une condition demeure : l’empreinte notée doit venir d’un endroit auquel vous faites confiance. Qui remplace le fichier et aussi l’empreinte à côté passe inaperçu.",
+        "passwords": "Les mots de passe aussi sont conservés sous forme d’empreintes, pour qu’une liste volée ne les trahisse pas tout de suite. Mais SHA-256 seul est trop rapide pour cela : on pourrait essayer trop de mots de passe. On prend des procédés volontairement lents et on mêle à chaque mot de passe un nombre aléatoire à lui.",
+        "link_barcode": "La somme des lettres est le contrôle le plus simple, mais elle ne remarque pas que deux lettres échangent leur place : « Staunlabor » et « Staunlabro » donnent tous deux 1051. Un chiffre de contrôle qui en remarque une bonne part se trouve ici :",
+        "link_blockchain": "Des empreintes qui se tiennent les unes les autres se trouvent ici :"
+      },
+      "symbols": {
+        "words": "les huit mots avant le tour, de 32 bits chacun",
+        "fresh": "les deux nouveaux mots",
+        "wt": "mot du texte qui passe au tour t",
+        "kt": "nombre fixe du tour t, tiré de la racine cubique d’un nombre premier",
+        "ch": "choix : là où e a un un, c’est le bit de f qui vaut, sinon celui de g",
+        "maj": "majorité : le bit qui figure au moins deux fois dans a, b et c",
+        "sums": "sommes intermédiaires",
+        "turned": "le mot a, tourné de n places vers la droite ; ce qui sort à droite rentre à gauche",
+        "xor": "ou bien l’un, ou bien l’autre : un un là où les bits sont différents",
+        "nbar": "nombre moyen de bits différents",
+        "s": "écart habituel à cette moyenne",
+        "n1": "essais en moyenne jusqu’à ce qu’un texte ait l’empreinte donnée",
+        "n2": "essais en moyenne jusqu’à ce que deux textes concordent",
+        "b": "longueur de l’empreinte en bits",
+        "nr": "nombre de bits différents après r tours",
+        "xy": "mot numéro i du texte 1 et du texte 2 après r tours",
+        "hi": "nombre de départ fixe, tiré de la racine d’un nombre premier",
+        "ones": "compte les uns d’un mot"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hashing": {
+          "abc": {
+            "title": "L’exemple de l’organisme de normalisation : « abc »",
+            "setting": "Le texte 1 est « abc », les 64 tours.",
+            "reads": "Les huit premiers caractères de l’empreinte du texte 1, ba7816bf, lus comme un nombre.",
+            "why": "Vérifie tout le calcul : le NIST a publié l’empreinte de « abc ». Une seule erreur en 64 tours, et plus rien ne concorderait."
+          },
+          "empty": {
+            "title": "Même le vide a une empreinte",
+            "setting": "Le texte 1 est vide, les 64 tours.",
+            "reads": "Les huit premiers caractères de l’empreinte du texte 1, e3b0c442, lus comme un nombre.",
+            "why": "Vérifie la marque de fin et la longueur : pour un texte vide, le bloc ne contient rien d’autre."
+          },
+          "halfway": {
+            "title": "En plein calcul : après le tour 32",
+            "setting": "Le texte 1 est « abc », 32 tours.",
+            "reads": "Les huit premiers caractères de l’empreinte du texte 1 au tour 32, ddbd225c, lus comme un nombre.",
+            "why": "Vérifie le curseur des tours : le NIST a aussi publié chaque étape intermédiaire.",
+            "step": "Le NIST donne le mot A après le tour 32 : 73b33bf5. Comme à la fin, on y ajoute le nombre de départ 6a09e667 ; cela fait ddbd225c."
+          },
+          "half": {
+            "title": "La moitié de tous les bits : 128",
+            "setting": "Le texte 1 est « Staunlabor », chacun de ses 80 bits inversé une fois.",
+            "reads": "La moyenne dans la partie sur l’astuce.",
+            "why": "Vérifie l’avalanche : avec un bon procédé, chaque bit change avec une probabilité d’un demi. La moyenne de 80 comptages peut s’écarter de 1,4 %.",
+            "step": "256 bits, chacun différent avec la probabilité ½ : en moyenne 256 · ½ = 128."
+          },
+          "match": {
+            "title": "Un sosie du texte 1 : 4096 essais",
+            "setting": "L’empreinte raccourcie à 12 bits.",
+            "reads": "La moyenne dans la première phrase sous le curseur de la longueur.",
+            "why": "Vérifie la ligne supérieure du graphique.",
+            "step": "Chaque essai réussit avec la probabilité 2⁻¹². Jusqu’au premier succès, il faut en moyenne l’inverse : 4096."
+          },
+          "twins": {
+            "title": "Une paire quelconque : 81 essais",
+            "setting": "L’empreinte raccourcie à 12 bits.",
+            "reads": "La moyenne dans la deuxième phrase sous le curseur de la longueur.",
+            "why": "Vérifie la ligne inférieure du graphique, le problème des anniversaires avec 4096 jours dans l’année.",
+            "step": "La page additionne la somme terme à terme ; ici figure à sa place la série du mathématicien Ramanujan, avec M = 4096. Elle donne 80,88."
+          }
+        }
+      },
+      "symbols": {
+        "hashing_f0": "les 32 premiers bits de l’empreinte",
+        "hashing_f32": "les mêmes après 32 tours",
+        "hashing_h0": "nombre de départ fixe, 6a09e667",
+        "hashing_a32": "mot A après le tour 32",
+        "hashing_nbar": "nombre moyen de bits différents",
+        "hashing_n1": "essais en moyenne jusqu’à un texte ayant une empreinte donnée",
+        "hashing_n2": "essais en moyenne jusqu’à une paire quelconque",
+        "hashing_b": "longueur de l’empreinte en bits, ici 12",
+        "hashing_m": "nombre d’empreintes possibles"
+      }
+    }
+  }
+}

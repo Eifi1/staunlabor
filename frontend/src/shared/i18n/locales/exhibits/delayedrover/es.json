@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "delayedrover": {
+      "at": {
+        "rover": "Usted está en la Tierra y conduce un róver en Marte. Su pantalla muestra lo que ve la cámara. La imagen llega por radio, tan rápido como la luz, y aun así tarda minutos: casi ocho el 26 de diciembre de 2026. Su orden de parar necesita otro tanto para volver.",
+        "page": "Arriba está su pantalla; abajo, lo que ocurre en Marte en ese mismo momento. Los puntos de la izquierda son las imágenes que viajan hacia usted; el cuadrado de la derecha es su orden de parar. Púlsela en cuanto vea la roca y observe también la imagen de abajo."
+      },
+      "view_scene": "Arriba, la pantalla en la Tierra con la imagen antigua del róver; abajo, el róver tal como avanza ahora hacia la roca; entre ambos, las señales",
+      "view_chart": "Gráfico: cuánto tarda una señal de Marte a la Tierra, de 2026 a 2036",
+      "view_ways": "Gráfico: velocidad media de tres maneras de conducir, según el retraso",
+      "scene": {
+        "screen": "Su pantalla en la Tierra",
+        "there_mars": "En Marte, en el mismo momento",
+        "there_moon": "En la Luna, en el mismo momento",
+        "pictures": "imágenes",
+        "stop": "parar",
+        "way": "un trayecto: {{t}}",
+        "clock": "{{t}} desde la salida"
+      },
+      "chart": {
+        "mars": "{{date}}: {{t}}",
+        "moon": "Luna: {{t}} cualquier día"
+      },
+      "ways": {
+        "creep": "a la vista, bastante despacio",
+        "stopgo": "avanzar, parar, mirar",
+        "auto": "el róver mira por sí mismo",
+        "axis": "Retraso de un trayecto en min"
+      },
+      "play": {
+        "title": "Conducir hasta la roca",
+        "hint": "Ponga en marcha el róver, mire la pantalla de arriba y envíe la orden de parar en cuanto aparezca la roca.",
+        "caption": "El recorrido está a escala; el róver y la roca están dibujados más grandes. La cuña clara es lo que distingue la cámara. El tiempo corre {{pace}} veces más rápido.",
+        "chart_caption": "Lo que tarda una señal de Marte a la Tierra. El punto es su día.",
+        "stop": "Enviar parada",
+        "place": "Lugar",
+        "place_mars": "Marte",
+        "place_moon": "Luna",
+        "day": "Día, contado desde el 1 de enero de 2026",
+        "day_hint": "La fecha está en el gráfico.",
+        "speed_cm_s": "Velocidad del róver",
+        "speed_cm_s_hint": "El róver Perseverance alcanza como mucho 4,2 cm/s.",
+        "sight_m": "La roca se distingue desde",
+        "sight_m_hint": "Supuesto. El equipo de Perseverance planifica a mano hasta 30 m por delante.",
+        "slow": "Bastante despacio para este retraso",
+        "status": {
+          "ready": "El róver está parado. La roca está a {{m}} m.",
+          "blind": "Tras {{t}}: aún no hay ninguna roca en su pantalla.",
+          "seen": "Ahí está la roca, en su pantalla. ¡Envíe la parada!",
+          "sent": "A su orden de parar le quedan {{left}} de viaje.",
+          "waiting": "Allí ya está decidido. La imagen llega en {{left}}.",
+          "stopped": "A tiempo: el róver está a {{m}} m de la roca.",
+          "guess": "El róver está a {{m}} m de la roca. Pero usted pulsó antes de poder verla.",
+          "hit_unseen": "Choque, y además {{early}} antes de que la roca apareciera en su pantalla.",
+          "hit_late": "Choque. Su orden de parar llegó {{late}} tarde.",
+          "hit_none": "Choque. Usted no envió ninguna orden de parar."
+        },
+        "tiles": {
+          "distance": "Distancia",
+          "mkm": "millones de km",
+          "one_way": "Retraso de un trayecto",
+          "behind": "El róver va por delante de su imagen",
+          "blind": "Recorrido desde la imagen hasta la parada",
+          "limit": "Velocidad máxima para parar a tiempo",
+          "creep": "Media a la vista, bastante despacio",
+          "stopgo": "Media parando y mirando",
+          "auto": "Media si el róver mira por sí mismo"
+        }
+      },
+      "model": {
+        "intro": "Las señales de radio son tan rápidas como la luz. La antigüedad de la imagen depende solo de la distancia:",
+        "delay": "El 26 de diciembre de 2026 Marte está a 143 millones de km. Son 7 min 58 s para un trayecto. De 2026 a 2036 el retraso oscila entre 3,2 y 22,2 minutos, porque la Tierra adelanta a Marte una y otra vez. Hasta la Luna es de 1,3 s.",
+        "blind_intro": "El retraso cuenta dos veces. La imagen ya es antigua cuando llega, y la orden de parar tiene que hacer todo el camino de vuelta. Mientras tanto el róver sigue avanzando:",
+        "blind": "A 4,2 cm/s, la velocidad máxima del róver Perseverance, son 40 m. La página supone que la roca se distingue desde 15 m. Entonces el róver choca 2 minutos antes de que la roca aparezca siquiera en la pantalla. Si se distingue desde 30 m, el róver aún avanza en ese momento, pero la orden llega igualmente tarde.",
+        "limit_intro": "Conducir a mano solo funciona, pues, si el róver va muy despacio. Durante los dos trayectos no debe avanzar más de lo que ve su cámara:",
+        "limit": "Con ocho minutos son como mucho 1,6 cm/s, y solo para quien reacciona al instante y nunca aparta la vista. Cuando Marte está más lejos son 0,6 cm/s. En la Luna el mismo róver podría ir a toda velocidad: hasta pararse avanza solo 11 cm.",
+        "link_shower": "El mismo problema con el agua caliente:",
+        "link_mars": "Por qué Marte está unas veces cerca y otras lejos, y cuándo se vuela hasta allí:"
+      },
+      "computed": {
+        "distance_intro": "Dónde están la Tierra y Marte un día dado se deduce de sus órbitas, dos caminos ligeramente ovalados alrededor del Sol:",
+        "distance": "Los datos de las órbitas los publica el Jet Propulsion Laboratory de la NASA. En los mayores acercamientos de 2027 y 2035 la página difiere de las tablas publicadas en un 0,01 % como mucho.",
+        "stopgo_intro": "A mano también se puede de otra manera. En los experimentos de W. R. Ferrell, en 1965, la gente se las arreglaba así con el retraso: mover, parar, esperar la imagen, seguir. Cada vez el róver avanza hasta donde muestra la última imagen:",
+        "stopgo": "Con ocho minutos eso significa 6 minutos de marcha y 16 de espera: 41 m/h de media. Que el tiempo crece de manera uniforme con el número de esperas lo confirmó J. H. Black en 1970 con brazos prensores teledirigidos.",
+        "auto": "Para el róver que mira por sí mismo hay un valor medido: en marzo y abril de 2022 Perseverance recorrió 5063 m en 24 trayectos, casi siempre por su cuenta, a 79,7 m/h de media. Es el 53 % de su velocidad máxima. La página toma esa proporción para cualquier velocidad.",
+        "left_out": "No se calcula: que una persona necesita tiempo para mirar y decidir, que la conexión con Marte no siempre está abierta y que un róver casi siempre tiene que pararse para usar la radio. Todo eso hace aún más lento conducir a mano. También falta el rodeo por los satélites."
+      },
+      "sweet": {
+        "trick": "Un róver más rápido no ayuda. Quien conduce desde la Tierra espera dos veces el trayecto de la luz por cada tramo que muestra la cámara. Con ocho minutos y 15 m de vista, como se supone aquí, salen como mucho 56 m/h de media, incluso con un motor diez veces más rápido. Con 30 m de vista serían 113 m/h. Ambas cosas solo las logra quien reacciona al instante y nunca aparta la mirada. Solo cuando el róver busca las rocas por sí mismo deja de contar el retraso.",
+        "caption": "Velocidad media en m/h, a 4,2 cm/s y con 15 m de vista. Los puntos están en el retraso del 26 de diciembre de 2026.",
+        "near": "Con un retraso corto ocurre lo contrario: por debajo de unos 5,6 minutos, en este modelo gana con 15 m de vista quien avanza despacio a la vista, y con 30 m ya por debajo de unos 11,3 minutos, es decir, también con ocho. Pues también el róver necesita tiempo para mirar.",
+        "real": "En realidad nadie conduce con un joystick, ni siquiera despacio. El equipo de la NASA estudia las imágenes, planifica el recorrido y envía las órdenes; el róver las ejecuta al día siguiente. Recibe metas en lugar de movimientos y esquiva las rocas por sí mismo. Así llegó Perseverance a 211 m por trayecto en marzo y abril de 2022."
+      },
+      "symbols": {
+        "tau": "retraso de un trayecto",
+        "d": "distancia entre la Tierra y el róver",
+        "c": "velocidad de la luz",
+        "s": "recorrido desde la imagen hasta la parada",
+        "v": "velocidad del róver",
+        "vmax": "velocidad máxima con la que la orden llega a tiempo",
+        "R": "hasta dónde distingue la cámara una roca",
+        "vbar": "velocidad media parando y mirando",
+        "rM": "lugar de Marte, visto desde el Sol",
+        "rE": "lugar de la Tierra, visto desde el Sol"
+      }
+    },
+    "checks": {
+      "cases": {
+        "delayedrover": {
+          "near2027": {
+            "title": "Marte en su punto más cercano de 2027: 101,4 millones de km",
+            "setting": "Marte, 20 de febrero de 2027 (día 415), 4,2 cm/s, la roca se distingue desde 15 m.",
+            "reads": "La distancia.",
+            "why": "Comprueba la distancia entre la Tierra y Marte con el dato de una asociación de observadores. La página calcula con órbitas aproximadas y días enteros; por eso se admite un 0,02 %."
+          },
+          "near2035": {
+            "title": "Marte en su punto más cercano de 2035: 0,380 ua",
+            "setting": "Marte, 11 de septiembre de 2035 (día 3540), 4,2 cm/s, la roca se distingue desde 15 m.",
+            "reads": "La distancia, dividida entre 149,6 millones de km.",
+            "why": "Comprueba la menor distancia de los diez años con una tabla publicada. Se admite otra vez un 0,02 %."
+          },
+          "moon": {
+            "title": "Hasta la Luna: 1,28 s",
+            "setting": "Luna, 4,2 cm/s, la roca se distingue desde 15 m.",
+            "reads": "El retraso de un trayecto.",
+            "why": "Comprueba cómo una distancia se convierte en un retraso. La fuente da tres cifras."
+          },
+          "blind": {
+            "title": "28,4 m a ciegas con 5,6 minutos",
+            "setting": "Marte, 20 de febrero de 2027 (día 415), 4,2 cm/s, la roca se distingue desde 15 m.",
+            "reads": "El recorrido desde la imagen hasta la parada.",
+            "why": "Comprueba que el retraso cuenta dos veces. Con un solo trayecto saldría la mitad.",
+            "step": "101 415 244 km entre 299 792 km/s son 338,3 s. El doble de ese tiempo a 0,042 m/s da 28,4 m."
+          },
+          "limit": {
+            "title": "Con el menor retraso: 3,95 cm/s como mucho",
+            "setting": "Marte, 11 de septiembre de 2035 (día 3540), 4,2 cm/s, la roca se distingue desde 15 m.",
+            "reads": "La velocidad máxima con la que la orden llega a tiempo.",
+            "why": "Comprueba el límite el día en que es más alto. Incluso entonces Perseverance, a 4,2 cm/s, va un poco demasiado rápido.",
+            "step": "0,38041 ua son 56,9 millones de km, es decir, 189,8 s por trayecto. 15 m en 379,7 s son 3,95 cm/s."
+          },
+          "stopgo": {
+            "title": "Parar y mirar: 52,2 m/h",
+            "setting": "Marte, 20 de febrero de 2027 (día 415), 4,2 cm/s, la roca se distingue desde 15 m.",
+            "reads": "La velocidad media parando y mirando.",
+            "why": "Comprueba que cada etapa cuesta una marcha y una espera, aquí con cuatro etapas.",
+            "step": "Cada 15 m exigen 357 s de marcha y 677 s de espera. Eso da 52,2 m/h."
+          }
+        }
+      },
+      "symbols": {
+        "delayedrover_tau": "retraso de un trayecto",
+        "delayedrover_d": "distancia entre la Tierra y el róver",
+        "delayedrover_c": "velocidad de la luz",
+        "delayedrover_s": "recorrido desde la imagen hasta la parada",
+        "delayedrover_v": "velocidad del róver",
+        "delayedrover_vmax": "velocidad máxima con la que la orden llega a tiempo",
+        "delayedrover_R": "hasta dónde distingue la cámara una roca",
+        "delayedrover_vbar": "velocidad media parando y mirando",
+        "delayedrover_rM": "lugar de Marte, visto desde el Sol",
+        "delayedrover_rE": "lugar de la Tierra, visto desde el Sol"
+      }
+    }
+  }
+}

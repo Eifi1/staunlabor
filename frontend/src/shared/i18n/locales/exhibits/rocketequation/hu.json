@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "rocketequation": {
+      "at": {
+        "fuel": "A rakéta forró gázt lövell ki hátrafelé, és ettől gyorsul. Az ehhez szükséges üzemanyagot maga viszi. Amíg a fedélzeten van, azt is gyorsítani kell. Üzemanyagnak itt mindazt nevezzük, amit a hajtómű elhasznál, a magával vitt oxigént is.",
+        "candle": "Itt a rakéta gyertyaként látható, amely alulról ég. Minden szelet egy további kilométer per másodperchez kell. Legfelül az van, ami megérkezik: a hasznos teher, a tartályok és a hajtóművek. Válasszon célt, és hagyja égni a gyertyát."
+      },
+      "view_rocket": "Egy 100 t-s rakéta gyertyaként: balra a sebesség egyenlő lépésekben, jobbra az egyes lépésekhez kellő üzemanyag",
+      "view_planet": "Indulási tömeg minden megérkező tonnára, annak az égitestnek a sugara szerint, amelyet a rakéta elhagy",
+      "scene": {
+        "speed": "km/s",
+        "left": "Megérkezik",
+        "fuel": "Üzemanyag"
+      },
+      "chart": {
+        "up": "Indulási tömeg megérkező tonnánként (t)",
+        "along": "Az égitest sugara (Föld = 1)",
+        "limit": "{{left}}% marad",
+        "earth": "Föld"
+      },
+      "play": {
+        "title": "A rakéta mint gyertya",
+        "hint": "Indítsa el, és figyelje, milyen lassan nő a sebesség az elején, és milyen gyorsan a végén. Aztán változtassa meg a célt és a gázt.",
+        "caption": "Balra a sebesség egyenlő lépésekben, jobbra a rakéta; a magassága a tömegét jelenti, a csúcsa nem számít bele. A legfelső üzemanyagszelet 1 km/s-nál kevesebbhez is tartozhat. Halvány az, ami elfogyott. Egy valódi rakétában a tartályok belül ürülnek ki.",
+        "speed": "Kívánt sebesség",
+        "speed_hint": "A pályához tartozó 9,7 km/s magában foglalja, amit a nehézségi erő és a levegő útközben elvesz. A másik három cél szökési sebesség, ilyen veszteségek nélkül.",
+        "exhaust": "A gáz sebessége",
+        "exhaust_hint": "Don Pettit (NASA) adatai: szilárd üzemanyag 3,0 km/s, kerozin oxigénnel 3,1 km/s, hidrogén oxigénnel 4,5 km/s, egy atomreaktoros kísérleti hajtómű 8,3 km/s.",
+        "goal": "Cél",
+        "launch": "Indulási tömeg megérkező tonnánként",
+        "more": "Nehezebb 1 km/s-mal többért",
+        "half": "Az üzemanyag fele után",
+        "jet": "Energia minden kg gázban",
+        "fastest": "Legfeljebb, ha 4% marad",
+        "widest": "A legnagyobb égitest, amelyhez ez elég (földsugár)",
+        "goals": {
+          "moon": "El a Holdról",
+          "mars": "El a Marsról",
+          "orbit": "Pályára",
+          "earth": "El a Földről"
+        },
+        "status": {
+          "ready": "Az induláskori 100 t-ból üzemanyag: {{fuel}} t. A hasznos teherre, a tartályokra és a hajtóművekre marad: {{left}} t.",
+          "ready_light": "Az induláskori 100 t-ból üzemanyag: {{fuel}} t. Csak ennyi marad: {{left}} t. Ha {{least}} t-nál kevesebb marad, a rakétát itt megépíthetetlennek vesszük.",
+          "burning": "Elhasznált üzemanyag: {{burnt}} t. Elért sebesség: {{speed}} / {{goal}} km/s.",
+          "done": "Megvan a {{goal}} km/s. A 100 t-ból ennyi van még meg: {{left}} t, vagyis a hasznos teher, a tartályok és a hajtóművek.",
+          "done_light": "Meglenne a {{goal}} km/s, de csak ennyi marad: {{left}} t. Ha {{least}} t-nál kevesebb marad, a rakétát itt megépíthetetlennek vesszük."
+        }
+      },
+      "model": {
+        "intro": "Az üres térben nincs semmi, amitől el lehetne rugaszkodni. A rakéta a saját gázától löki el magát: az hátrafelé repül, a rakéta előrefelé gyorsul.",
+        "push": "Minden kilökött darabka egy kicsit növeli a rakéta sebességét. Minél könnyebb már a rakéta, annál nagyobb ez a növekedés. A mínuszjel azért áll ott, mert a tömege csökken.",
+        "equation": "Ha az összes darabkát összeadjuk, a rakétaegyenlet jön ki. Csak az égés előtti és utáni tömeg aránya számít, a rakéta mérete és az idő nem.",
+        "power": "Fordítva olvasva a sebesség a kitevőben áll. Minden további km/s ugyanazzal a számmal szorozza az indulási tömeget: 4,5 km/s sebességű gáznál 25%-kal több kell. Ez az üzemanyag az üzemanyaghoz.",
+        "energy": "A gyorsabb gáz sokat segítene. A kémiai hajtóműveknél azonban az égés energiája határt szab. Don Pettit szerint emberes rakétákhoz nincs nagyobb energiájú égés, mint a hidrogéné oxigénnel.",
+        "jet": "Ennyi mozgási energia van minden kilogramm gázban, a rakétáról nézve: 4,5 km/s-nál 10,1 MJ. Kétszer olyan gyors gázhoz négyszer ennyi kell.",
+        "history": "Az egyenlet Konsztantyin Ciolkovszkij nevét viseli, aki 1903-ban tette közzé. William Moore már 1810-ben felvázolta. Robert Goddard 1912-ben, Hermann Oberth 1920-ban jutott ugyanerre az eredményre, egymástól függetlenül."
+      },
+      "computed": {
+        "intro": "A rakéta itt induláskor mindig 100 t, így egy tonna éppen egy százalék. Mindent közvetlenül az egyenletből számolunk, időlépések nélkül.",
+        "share": "Ez az üzemanyag aránya az indulási tömegben.",
+        "burn": "Ilyen gyors a rakéta, amikor az üzemanyagnak még csak egy része fogyott el. Az animációban egyenletesen folyik, és 12 másodperc alatt elfogy; egy valódi rakétánál ez percekig tart.",
+        "left_out": "Kimarad a nehézségi erő és a levegő útközben, kivéve a pályához tartozó 9,7 km/s-ban. A rakéta egy darabból áll, és nem dob le üres tartályt. A gáza mindig egyforma gyors, és nem vizsgáljuk, hogy a hajtómű egyáltalán fel tudja-e emelni a földről."
+      },
+      "sweet": {
+        "answer": "Mert az üzemanyag nagy része arra való, hogy másik üzemanyagot gyorsítson. 4,5 km/s sebességű gáznál a pálya felé az első km/s 19,9 t-ba kerül a 100 t-ból. A kilencedik már csak 3,4 t-ba, mert addigra a rakéta könnyű. Az üzemanyag első fele csak 2,6 km/s-ot ad, a második 7,1 km/s-ot.",
+        "real": "A valódi rakéták hasonlóak. Don Pettit szerint az indítóálláson a Saturn V 85%-a volt üzemanyag, a Szojuznak 91%-a az. Egy üdítős dobozban 94% az üdítő. A Saturn V indulási tömegének körülbelül 4%-a jutott hasznos teherként pályára.",
+        "planet": "Egy nagyobb Földön nehezebb volna. Azonos sűrűségnél a szökési sebesség a sugárral nő, az indulási tömeg pedig vele együtt a kitevőben. Pettit felteszi, hogy legfeljebb 96% üzemanyaggal lehet építeni, mint az űrrepülőgép külső tartályánál. Egy egy darabból álló rakéta 4,5 km/s sebességű gázzal ekkor legfeljebb 14,5 km/s-ot érne el. Ebben a modellben ez egy 1,3 földsugarú égitesthez elég, hasznos teher és veszteségek nélkül.",
+        "caption": "Ennyit kell nyomnia a rakétának induláskor, hogy egy tonna megérkezzen, a fent beállított gázzal. A szaggatott vonal fölött 4%-nál kevesebb maradna. A narancssárga pont a legnagyobb égitest, amelyet még végleg el tud hagyni. Az a pont, amely nem fér a képbe, hiányzik.",
+        "widest": "A legnagyobb sugár, ahonnan egy ilyen rakéta végleg eljut, a Földhöz képest.",
+        "others": "Ez nem minden rakéta határa: az üres tartályokat ledobó fokozatokkal messzebb lehet jutni. Maga Pettit másfélszer akkora Földnél húzza meg a határt, de nem mondja meg, milyen sűrűséggel; ez az oldal nem jut az ő számára. Michael Hippke körülbelül tíz földtömegig tartja elképzelhetőnek a kémiai rakétákat, de azok óriásiak volnának.",
+        "links": "Üres tartályokat ledobni, egy kis égitestről elugrani, és egy rakéta vízből és levegőből:"
+      },
+      "symbols": {
+        "v": "a sebesség, amelyet a rakéta nyer",
+        "u": "a gáz sebessége, a rakétáról nézve",
+        "m": "a rakéta tömege az adott pillanatban",
+        "dv": "a sebesség kis növekedése",
+        "dm": "a tömeg kis változása, égés közben negatív",
+        "m0": "a tömeg induláskor, üzemanyaggal együtt",
+        "m1": "a tömeg a végén: hasznos teher, tartályok és hajtóművek",
+        "q": "a mozgási energia minden kilogramm gázban",
+        "phi": "az üzemanyag aránya az indulási tömegben",
+        "vs": "a sebesség, amikor az üzemanyag s része elfogyott",
+        "s": "az üzemanyag elhasznált része, 0 és 1 között",
+        "R": "a legnagyobb égitest sugara",
+        "RE": "a Föld sugara, 6371 km",
+        "vE": "a Föld szökési sebessége, 11,186 km/s"
+      }
+    },
+    "checks": {
+      "cases": {
+        "rocketequation": {
+          "orbit": {
+            "title": "Pályára: 88,4% üzemanyag",
+            "setting": "9,7 km/s 4,5 km/s sebességű gázzal.",
+            "reads": "A 100 t-ból az üzemanyag.",
+            "why": "A Wikipédia egyik példáján ellenőrzi a rakétaegyenletet; az tizedszázalékra kerekít."
+          },
+          "stage": {
+            "title": "Egy első fokozat: 67,1% üzemanyag",
+            "setting": "5,0 km/s 4,5 km/s sebességű gázzal.",
+            "reads": "A 100 t-ból az üzemanyag.",
+            "why": "Egy második sebességet ellenőriz. A Wikipédia így számolja két fokozat közül az elsőt."
+          },
+          "hydrogen": {
+            "title": "Pettit hidrogénrakétája: 83% üzemanyag",
+            "setting": "8,0 km/s 4,5 km/s sebességű gázzal.",
+            "reads": "A 100 t-ból az üzemanyag.",
+            "why": "A NASA egyik űrhajósának táblázatával vet össze. Ő egész százalékra kerekít, az oldalon 83,1 áll."
+          },
+          "away": {
+            "title": "El a Földről: tonnánként körülbelül 26 t",
+            "setting": "11,2 km/s 3,43 km/s sebességű gázzal.",
+            "reads": "Az indulási tömeg minden megérkező tonnára.",
+            "why": "Michael Hippke cikkével vet össze. Ő kerekít, az oldalon 26,1 áll."
+          },
+          "half": {
+            "title": "Az üzemanyag fele után: 2,63 km/s",
+            "setting": "9,7 km/s 4,5 km/s sebességű gázzal.",
+            "reads": "A sebesség, amikor az üzemanyag fele elfogyott.",
+            "why": "Logaritmus nélkül ellenőrzi a logaritmust: sok kis lökés összeadásával.",
+            "step": "Az üzemanyag felét, 44,2 t-t 20 000 egyforma darabban lökjük ki. Mindegyik 4,5 km/s-szor annyit ad, amekkora része a még meglévő tömegnek. Az összeg 2,63 km/s."
+          },
+          "widest": {
+            "title": "A legnagyobb égitest: 1,29 földsugár",
+            "setting": "4,5 km/s sebességű gáz; az indulási tömeg 4%-a marad.",
+            "reads": "A sugár a Földhöz képest, azonos sűrűségnél.",
+            "why": "A diagram határát ellenőrzi.",
+            "step": "100 t-ból 4 t marad, az arány 25. Ez legfeljebb 4,5 · ln 25 = 14,48 km/s. A szökési sebesség a sugárral nő, tehát 14,48 / 11,186 = 1,29."
+          }
+        }
+      },
+      "symbols": {
+        "rocketequation_v": "a sebesség, amelyet a rakéta nyer",
+        "rocketequation_u": "a gáz sebessége, a rakétáról nézve",
+        "rocketequation_m0": "a tömeg induláskor, üzemanyaggal együtt",
+        "rocketequation_m1": "a tömeg a végén: hasznos teher, tartályok és hajtóművek",
+        "rocketequation_phi": "az üzemanyag aránya az indulási tömegben",
+        "rocketequation_R": "a legnagyobb égitest sugara",
+        "rocketequation_RE": "a Föld sugara, 6371 km",
+        "rocketequation_vE": "a Föld szökési sebessége, 11,186 km/s",
+        "rocketequation_vh": "a sebesség az üzemanyag fele után"
+      }
+    }
+  }
+}

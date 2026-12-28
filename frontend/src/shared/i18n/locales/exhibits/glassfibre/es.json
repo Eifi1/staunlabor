@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "glassfibre": {
+      "at": {
+        "cable": "Entre dos continentes hay un cable en el fondo del mar. Dentro lleva fibras de vidrio. Por una de ellas corre un destello breve, un pulso. Muchos pulsos seguidos forman un mensaje.",
+        "page": "En cada kilómetro el vidrio le quita al pulso algo de luz. Los amplificadores del cable pueden reforzarlo. Envíe un pulso y vea hasta dónde llega. Averigüe después con cuántos amplificadores, como mínimo, cruza el océano."
+      },
+      "view_scene": "El mar entre dos orillas y, en el fondo, un cable con amplificadores; un pulso de luz lo recorre de izquierda a derecha",
+      "view_level": "Gráfico: los fotones del pulso a lo largo del camino, menos en cada tramo y otra vez tantos como al principio en cada amplificador; además, la luz propia de los amplificadores",
+      "view_loss": "Gráfico: la pérdida por kilómetro según la longitud de onda de la luz; baja hasta cerca de 1570 nm y después vuelve a subir",
+      "scene": {
+        "time": "en camino desde hace {{ms}} ms",
+        "photons": "Fotones en el pulso: {{n}}",
+        "noise": "Luz de los amplificadores: {{n}}"
+      },
+      "level": {
+        "pulse": "Fotones en el pulso",
+        "noise": "Luz de los amplificadores, en fotones",
+        "axis": "Camino en km"
+      },
+      "loss": {
+        "up": "Pérdida en dB/km",
+        "least": "a trazos: más claro a {{nm}} nm",
+        "axis": "Longitud de onda en nm"
+      },
+      "play": {
+        "title": "Enviar un pulso por el cable",
+        "hint": "Deje correr primero el pulso sin amplificadores. Después añada algunos hasta que llegue al otro lado.",
+        "amplifiers": "Amplificadores en el cable",
+        "amplifiers_hint": "Están a distancias iguales. En el modelo, cada uno repone exactamente lo que quitó el tramo anterior, con cualquier color. Los reales, de erbio, solo pueden hacerlo cerca de 1550 nm.",
+        "length": "Longitud del cable",
+        "length_hint": "Marca en 6600 km: es más o menos la longitud del cable MAREA entre España y Estados Unidos.",
+        "wave": "Longitud de onda de la luz",
+        "wave_hint": "Marcas en 650 nm (luz roja) y en 1310 y 1550 nm (infrarrojo invisible, habitual en las fibras ópticas).",
+        "caption": "El punto es el pulso: cuanto más grande, más fotones. Los trazos del cable son los amplificadores, en color los ya pasados. El círculo discontinuo muestra dónde se pierde el pulso. La cámara lenta está elegida para que cada recorrido dure seis segundos; el tiempo real figura en la imagen, en ms.",
+        "level_caption": "Cada línea hacia arriba vale cien veces la anterior. En tono pálido, todo el camino del pulso; en tono intenso, lo recorrido. Donde la línea discontinua alcanza la altura de los picos, el pulso se pierde en la luz propia de los amplificadores.",
+        "loss_caption": "El punto es su luz. A la izquierda el vidrio dispersa mucho, a la derecha absorbe la luz. Una línea más arriba significa diez veces más decibelios por kilómetro.",
+        "tiles": {
+          "loss": "Pérdida de la fibra",
+          "kilometre": "Queda tras un kilómetro",
+          "hundredth": "Queda una centésima tras",
+          "photon": "Último fotón sin amplificadores tras",
+          "span": "Un tramo sin amplificador",
+          "delay": "Tiempo hasta la otra orilla"
+        },
+        "status": {
+          "ready": "Hay un pulso de {{photons}} fotones listo. La otra orilla está a {{km}} km.",
+          "way": "Tras {{km}} km, al pulso le quedan {{photons}} fotones. Amplificadores hasta ahora: {{passed}}.",
+          "dark_shore": "Tras {{km}} km queda, de media, un solo fotón. La otra orilla está a {{span}} km.",
+          "dark_amplifier": "Tras {{km}} km queda, de media, un solo fotón. El primer amplificador no llega hasta los {{span}} km.",
+          "drowned": "Tras {{km}} km, en el amplificador número {{passed}}, la luz propia de los amplificadores es tan intensa como el pulso, que se pierde en ella.",
+          "alone": "Ha llegado en {{ms}} ms, sin ningún amplificador: de {{sent}} fotones quedan {{photons}}.",
+          "arrives": "Ha llegado en {{ms}} ms. El pulso es {{times}} veces tan intenso como la luz propia de los amplificadores."
+        }
+      },
+      "model": {
+        "guided": "La fibra tiene un núcleo fino y un revestimiento de un vidrio algo distinto. Si la luz llega rasante al límite entre ambos, se refleja por completo. Así sigue cada curva suave. Lo mismo ocurre en un chorro de agua:",
+        "share": "Cada kilómetro no quita la misma cantidad de luz, sino la misma proporción. A 1550 nm, en el modelo, queda un 95,5 % tras un kilómetro, una centésima tras 100 km y una centésima de esa centésima tras 200 km, es decir, una diezmilésima:",
+        "falls": "Así cae la potencia con el camino. La pérdida α se da en decibelios por kilómetro: 10 dB dejan una décima parte, 20 dB una centésima.",
+        "why": "¿Por qué pierde luz incluso el vidrio puro? No es igual de denso en todas partes. Esas variaciones minúsculas dispersan la luz hacia los lados, las ondas cortas mucho más que las largas. Con ondas muy largas, el propio vidrio absorbe la luz. Entre ambos extremos hay una ventana:",
+        "window": "La primera parte es la dispersión, la segunda viene de defectos de la fibra y la tercera es la absorción. El modelo es más claro a 1573 nm, cerca de los 1550 nm habituales en los cables largos.",
+        "link_sky": "La luz roja de 650 nm se dispersa 32 veces más que la de 1550 nm. En el modelo ya ha bajado a una centésima a los 3,7 km. La misma dispersión da color al cielo:",
+        "history": "El vidrio no siempre fue tan claro. En las primeras fibras quedaba una centésima de la luz a los 20 metros. Charles Kao y George Hockham se propusieron que una centésima llegara a un kilómetro entero. En 1966 Kao mostró que, sobre todo, el vidrio tenía que ser más puro. Por ello recibió un Premio Nobel en 2009."
+      },
+      "computed": {
+        "pulse": "La luz viene en porciones sueltas, los fotones. Se supone un pulso de una milésima de vatio que dura una décima de milmillonésima de segundo. Estos son sus fotones:",
+        "photons": "A 1550 nm son unos 780 000. Sin amplificadores, de media queda uno tras 295 km. Un pulso el doble de brillante llegaría solo 15 km más lejos.",
+        "amplifier": "Dentro del amplificador hay un trozo de fibra con erbio. Un láser excita los átomos de erbio, y cada fotón que pasa puede sacarles otro igual. Pero algunos átomos también brillan por sí solos. Esa luz propia sigue con el pulso y se amplifica con él:",
+        "noise": "G es cuántas veces multiplica la luz un amplificador. R es la luz propia tras el último, en fotones por pulso. Se cuenta con la menor luz propia que puede tener un amplificador; los reales tienen a menudo de dos a tres veces más.",
+        "delay": "En el vidrio, un pulso es 1,468 veces más lento que en el vacío. Para 6600 km necesita 32 ms, y 65 ms para ida y vuelta. En el vacío, la ida tardaría 22 ms.",
+        "assumed": "A y B están elegidos para que, a 1310 y 1550 nm, la curva dé las mayores pérdidas que un fabricante admite en su fibra corriente: 0,35 y 0,20 dB/km. Las fibras submarinas son más claras; la mejor de vidrio macizo medida llegó a 0,14 dB/km.",
+        "left_out": "No se calculan conectores ni empalmes, el agua en el vidrio de las fibras antiguas, que absorbe luz cerca de 1383 nm, ni que los pulsos se ensanchan por el camino. Además, la luz intensa cambia el vidrio por el que pasa, así que los pulsos no pueden ser tan brillantes como se quiera. Y un receptor necesita más que un empate con la luz propia para leer bien un mensaje."
+      },
+      "sweet": {
+        "answer": "¿Hasta dónde llega, pues, la luz en una fibra óptica? En este modelo, unos 300 km sin ayuda; entonces queda, de media, un fotón. En la realidad, en 2014 había cables submarinos de hasta 380 km sin amplificadores alimentados con corriente. Pero también a ellos los ayudaba, cada 100 km, un amplificador que no necesita corriente. Un océano es mucho más ancho.",
+        "trick": "El truco es reforzar la luz pronto. En el modelo, 29 amplificadores llevan el pulso justo al otro lado de 6600 km. Cada uno debe multiplicar la luz unas 25 000 veces, y su luz propia es igual de intensa en proporción. Con 58 bastan 170 veces. Con el doble de amplificadores, el pulso destaca 73 veces más.",
+        "real": "En el cable real MAREA hay un amplificador cada 56 km. En 6600 km serían 117, y en el modelo el pulso sería 552 veces tan intenso como la luz propia. Los amplificadores del fondo marino reciben la corriente por el propio cable, desde las orillas.",
+        "link_decibel": "Lo que es un decibelio también se puede oír:"
+      },
+      "symbols": {
+        "PL": "potencia tras el camino L",
+        "P0": "potencia del pulso al principio, 0,001",
+        "alpha": "pérdida de la fibra",
+        "L": "longitud del camino",
+        "lambda": "longitud de onda de la luz",
+        "A": "intensidad de la dispersión, 0,97",
+        "B": "pérdida por defectos de la fibra, 0,02",
+        "C": "intensidad de la absorción en el vidrio, 6,65 billones",
+        "D": "rapidez con que crece la absorción con la longitud de onda, 52,67",
+        "N0": "fotones en el pulso al principio",
+        "G": "cuántas veces multiplica la luz un amplificador",
+        "ell": "camino de un amplificador al siguiente",
+        "m": "número de amplificadores",
+        "t": "tiempo de recorrido",
+        "n": "cuántas veces más lento es un pulso en el vidrio que en el vacío, 1,4679",
+        "ckm": "velocidad de la luz en el vacío, 299 792",
+        "tau": "duración del pulso, una décima de milmillonésima",
+        "h": "constante de Planck, 6,626·10⁻³⁴",
+        "c": "velocidad de la luz en el vacío, 2,998·10⁸",
+        "R": "luz propia de los amplificadores, en fotones por pulso"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "glassfibre_alpha": "pérdida de la fibra",
+        "glassfibre_L": "longitud del camino",
+        "glassfibre_lambda": "longitud de onda de la luz",
+        "glassfibre_A": "intensidad de la dispersión, 0,97",
+        "glassfibre_B": "pérdida por defectos de la fibra, 0,02",
+        "glassfibre_C": "intensidad de la absorción en el vidrio, 6,65 billones",
+        "glassfibre_D": "rapidez con que crece la absorción con la longitud de onda, 52,67",
+        "glassfibre_N0": "fotones en el pulso al principio",
+        "glassfibre_G": "cuántas veces multiplica la luz un amplificador",
+        "glassfibre_ell": "camino de un amplificador al siguiente",
+        "glassfibre_m": "número de amplificadores",
+        "glassfibre_t": "tiempo de recorrido",
+        "glassfibre_n": "cuántas veces más lento es un pulso en el vidrio que en el vacío, 1,4679",
+        "glassfibre_ckm": "velocidad de la luz en el vacío, 299 792",
+        "glassfibre_q": "proporción de luz que queda",
+        "glassfibre_L1": "camino tras el que queda, de media, un fotón",
+        "glassfibre_S": "cuántas veces es el pulso tan intenso como la luz propia"
+      },
+      "cases": {
+        "glassfibre": {
+          "kilometre": {
+            "title": "Queda tras un kilómetro: 95 %",
+            "setting": "1550 nm, 6600 km, sin amplificadores.",
+            "reads": "La proporción que queda tras un kilómetro.",
+            "why": "Comprueba la pérdida a 1550 nm. La Academia Sueca de Ciencias da un 95 por ciento."
+          },
+          "window": {
+            "title": "Más claro cerca de 1560 nm",
+            "setting": "1560 nm, 6600 km, sin amplificadores.",
+            "reads": "La línea discontinua del gráfico de la pérdida.",
+            "why": "Comprueba dónde la absorción crece tan rápido como baja la dispersión. El valor se midió en otra fibra más clara; por eso se admite una desviación del 1 %."
+          },
+          "infrared": {
+            "title": "Pérdida a 1625 nm: como máximo 0,23 dB/km",
+            "setting": "1625 nm, 6600 km, sin amplificadores.",
+            "reads": "La pérdida de la fibra.",
+            "why": "Comprueba la subida más allá de la ventana, a la que A y B no se ajustaron. La hoja de datos da la mayor pérdida admitida; el modelo puede quedar hasta un 7 % por debajo."
+          },
+          "delay": {
+            "title": "De Sídney a Nueva York: 80 ms",
+            "setting": "1550 nm, 16 000 km, sin amplificadores.",
+            "reads": "El tiempo hasta la otra orilla.",
+            "why": "Comprueba la velocidad del pulso. La regla práctica de 200 000 km por segundo está redondeada; por eso se admite una desviación del 3 %."
+          },
+          "photon": {
+            "title": "El último fotón: a los 295 km",
+            "setting": "1550 nm, 6600 km, sin amplificadores.",
+            "reads": "Hasta dónde llega el pulso.",
+            "why": "Comprueba la cadena que va del número de fotones, por la pérdida, al camino. Depende del pulso supuesto.",
+            "step": "El pulso lleva 10⁻¹³ J y un fotón 1,28·10⁻¹⁹ J: son 780 000 fotones. Hasta quedar uno hay 58,9 dB. Con 0,1997 dB/km resultan 295 km."
+          },
+          "clear": {
+            "title": "65 amplificadores: 122 veces tan intenso como la luz propia",
+            "setting": "1550 nm, 6600 km, 65 amplificadores, hasta la otra orilla.",
+            "reads": "La frase junto al dibujo: cuántas veces es más intenso el pulso.",
+            "why": "Comprueba cómo se suma la luz propia de la cadena. Los amplificadores reales brillan más.",
+            "step": "65 amplificadores dividen 6600 km en 66 tramos de 100 km. Cada uno quita 19,97 dB, así que cada amplificador multiplica la luz 99,25 veces y añade 98,25 fotones. 65 veces eso son 6386. El pulso tiene 780 000 fotones, 122 veces más."
+          }
+        }
+      }
+    }
+  }
+}

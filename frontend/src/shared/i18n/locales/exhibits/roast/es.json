@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "roast": {
+      "at": {
+        "thermometer": "Un trozo de ternera sale del horno con un termómetro clavado en el centro. Ya no hay horno, y aun así la lectura sigue subiendo.",
+        "page": "Aquí el asado es una bola y se ve por dentro: el color muestra lo caliente que está en cada punto. Fíjese en el anillo discontinuo, el lugar más caliente. La página explica el principio; no es una guía para cocinar."
+      },
+      "view_scene": "Un asado en forma de bola, cortado y coloreado según la temperatura; un anillo indica dónde está más caliente",
+      "view_chart": "Gráfico: tras el horno, la temperatura de la superficie baja enseguida; la del centro sigue subiendo y solo baja más tarde",
+      "view_trick": "Gráfico: la temperatura del centro al borde en cuatro momentos; el lugar más caliente se desplaza del borde al centro",
+      "scene": {
+        "oven": "En el horno, {{temp}} °C",
+        "table": "En la mesa, 20 °C",
+        "middle": "Centro",
+        "hottest": "Lugar más caliente",
+        "surface": "Superficie"
+      },
+      "chart": {
+        "middle": "Centro",
+        "surface": "Superficie",
+        "door": "sale del horno",
+        "axis": "Minutos desde que el asado entró en el horno",
+        "caption": "En la línea discontinua, el asado sale. El círculo marca cuándo el centro está más caliente; el punto, el momento de la imagen de arriba."
+      },
+      "trick": {
+        "after": "Tiempo tras el horno",
+        "middle": "Centro",
+        "rim": "Borde",
+        "axis": "Distancia al centro, hasta {{radius}} cm",
+        "caption": "1,5 kg de un horno a 180 °C. El punto de cada curva es el lugar más caliente."
+      },
+      "play": {
+        "title": "Del horno a la mesa",
+        "hint": "Saque el asado y mire hacia dónde va el anillo. Cambie luego el horno y el peso: ¿qué cambia cuánto se calienta el centro y qué solo cuánto tarda?",
+        "mass_kg": "Peso del asado",
+        "mass_kg_hint": "Una bola de ese peso. Una pieza plana o larga se hace antes.",
+        "oven_c": "Temperatura del horno",
+        "oven_c_hint": "Cuanto más caliente el horno, más ventaja llevan las capas exteriores al centro.",
+        "pull_c": "Centro al sacarlo",
+        "pull_c_hint": "Con esta temperatura en el centro, el asado sale del horno.",
+        "take_out": "Sacarlo",
+        "put_in": "Desde el principio",
+        "ovens": {
+          "gentle": "Horno suave, 120 °C",
+          "usual": "Horno, 180 °C",
+          "hot": "Horno fuerte, 240 °C"
+        },
+        "speed": "{{minutes}} min por s",
+        "caption": "El asado cortado, a escala según su peso. El anillo discontinuo es el lugar más caliente. En el horno suele ser la propia superficie, y entonces falta; cuando llega al centro, desaparece.",
+        "tiles": {
+          "rise": "El centro se calienta",
+          "climb": "Sube durante",
+          "peak": "Centro, máximo",
+          "oven": "Tiempo en el horno",
+          "mean": "Media al sacarlo",
+          "diameter": "Diámetro"
+        },
+        "status": {
+          "oven": "{{min}} min en el horno: {{middle}} °C en el centro, {{surface}} °C en la superficie.",
+          "door": "Recién salido del horno: {{middle}} °C en el centro, hasta {{hottest}} °C más afuera.",
+          "climbing": "{{min}} min tras el horno: {{middle}} °C en el centro, {{rise}} °C más que al sacarlo. Sigue subiendo.",
+          "peak": "{{min}} min tras el horno, el centro está en su máximo: {{middle}} °C, {{rise}} °C más que al sacarlo.",
+          "after": "El centro alcanzó su máximo a los {{climb}} min, con {{peak}} °C. Ahora, a los {{min}} min, está a {{middle}} °C."
+        }
+      },
+      "model": {
+        "intro": "Dentro de la carne, el calor fluye siempre de lo más caliente a lo más frío, capa a capa. Con qué rapidez cambia la temperatura en un punto lo dice la ecuación del calor, aquí para una bola:",
+        "heat": "Un punto se calienta mientras le llegue de fuera más calor del que pasa hacia dentro.",
+        "diffusivity": "La carne conduce mal el calor y necesita mucho para calentarse. Por eso todo va despacio: la difusividad térmica es aquí de 1,22·10⁻⁷ m²/s.",
+        "surface": "En la superficie el aire cede calor, y el agua que se evapora se lleva una parte. En la mesa enfrían ambos:",
+        "balance": "El calor que entra por la superficie: lo que da el aire menos lo que se lleva la evaporación. Si es negativo, el calor sale.",
+        "wet": "Un número está elegido, no medido: aquí la superficie evapora como un paño mojado al 14 %. Así el modelo coincide con un asado medido, 260 g de ternera de un horno a 149 °C: su centro subió 4,7 °C; en el modelo, 4,8 °C. Tomado al pie de la letra, el asado de la página, 1,5 kg a 180 °C, perdería ya en el horno el 31 % de su peso por evaporación; en el modelo, en cambio, la masa no cambia. El número es, pues, un valor de ajuste y seguramente representa también otras cosas que aquí faltan.",
+        "measured": "Todo lo demás es ya una predicción. De un horno a 218 °C, un trozo parecido subió 7,3 °C; el modelo dice 10,5 °C. Acierta, pues, en que el horno más caliente da más, y exagera cuánto.",
+        "size": "En este modelo, el peso cambia sobre todo el tiempo. Con 0,75 kg el centro sube durante 32 min, 12,0 °C; con 3 kg, durante 74 min, 11,7 °C. Lo medido es distinto: dos piezas de cerdo del horno a 218 °C, de 150 g y 1329 g, subieron 6,4 °C y 8,6 °C. La pequeña era una chuleta plana, no una bola.",
+        "scaling": "La regla general: el tiempo crece con el cuadrado del radio. Cuatro veces más pesado sería 2,5 veces más largo; el modelo da 2,3 veces, porque fuera también cuenta el aire de la mesa."
+      },
+      "computed": {
+        "shells": "La bola se divide en 30 capas de igual grosor. En cada paso de tiempo, cada capa recibe lo que entra de fuera y cede lo que sigue hacia dentro:",
+        "step": "La nueva temperatura de una capa es la anterior más el excedente dividido por su volumen. En la más externa, el flujo viene de la superficie.",
+        "numbers": "El asado entra en el horno a 5 °C. Allí el aire da 33,4 W por m² y grado, un valor medido en un horno de convección; en la mesa se suponen 10 W. Con el doble de capas, la subida cambia menos de 0,1 °C.",
+        "left_out": "Se omiten la forma (una pieza larga o plana va más rápido), el hueso y la grasa, el encogimiento, el jugo que sale, el calor que las proteínas necesitan para cuajar, una costra que se va secando, y la bandeja y el papel de aluminio."
+      },
+      "sweet": {
+        "answer": "Al sacarlo, solo el centro está a 50 °C. De media, el asado ya está a 70 °C. El calor que aún llegará al centro está, pues, ya dentro de la carne.",
+        "hump": "En la mesa, el borde se enfría. El lugar más caliente queda entonces dentro, y de él sale calor hacia los dos lados: afuera y adentro. Mientras, se desplaza hacia el centro. Mientras está en camino, el centro se calienta. A los 48 min ha llegado, el centro está a 61,9 °C y, desde ahora, todo el asado se enfría.",
+        "oven": "Un horno fuerte separa más el borde del centro. Desde 240 °C, el centro sube 16,3 °C en este modelo; desde 120 °C, solo 5,9 °C. A cambio, el horno suave tarda más: 153 min en vez de 116 a 180 °C.",
+        "juice": "Si el reposo también retiene el jugo en la carne es discutido; esta página solo calcula el calor.",
+        "egg": "El mismo cálculo para una bola más pequeña, dentro del agua:"
+      },
+      "symbols": {
+        "T": "temperatura en un punto",
+        "t": "tiempo",
+        "r": "distancia al centro",
+        "alpha": "difusividad térmica de la carne",
+        "k": "conductividad térmica, 0,47",
+        "rho": "densidad, 1056",
+        "c": "calor específico, 3642",
+        "q": "calor que entra por metro cuadrado y segundo",
+        "h": "coeficiente de transmisión: 33,4 en el horno, 10 en la mesa",
+        "TL": "temperatura del aire",
+        "TO": "temperatura de la superficie",
+        "w": "parte mojada de la superficie, 0,14, elegida",
+        "pO": "presión de vapor del agua a la temperatura de la superficie",
+        "pL": "presión de vapor en el aire de la cocina, 1165",
+        "gamma": "constante psicrométrica, 67,4: cuánta presión de vapor equivale a un grado",
+        "R": "radio del asado",
+        "M": "masa del asado",
+        "Ti": "temperatura de la capa i",
+        "Tnew": "la misma, un paso de tiempo después",
+        "i": "número de la capa, desde el centro, a partir de 0",
+        "Fi": "lo que pasa por el límite interior de la capa i, como número"
+      }
+    },
+    "checks": {
+      "cases": {
+        "roast": {
+          "diffusivity": {
+            "title": "Lo mal que conduce la ternera: 1,33·10⁻⁷ m²/s",
+            "setting": "1,5 kg, horno a 180 °C, fuera a 50 °C.",
+            "reads": "La difusividad térmica del trasfondo matemático.",
+            "why": "Comprueba la carne del modelo, calculada a partir de agua, proteína, grasa e hidratos de carbono. La tabla da 1,33 para un corte de la pierna y 1,23 para uno de la espaldilla; así de distintos son los cortes."
+          },
+          "ball": {
+            "title": "Una bola mantenida a 80 °C por fuera: 27,0 °C en el centro",
+            "setting": "Una bola de 1,5 kg a 5 °C, fija a 80 °C por fuera, tras una décima parte del tiempo τ₀. La página no tiene ese horno; el botón pone el asado de 1,5 kg.",
+            "reads": "La temperatura de la capa más interna.",
+            "why": "Comprueba solo la conducción en las 30 capas, sin aire ni evaporación, con una solución exacta. Está en unas notas sobre cocer huevos y vale para cualquier bola."
+          },
+          "evaporation": {
+            "title": "Lo que vale un grado en presión de vapor: 67 Pa/K",
+            "setting": "1,5 kg, horno a 180 °C, fuera a 50 °C.",
+            "reads": "La constante psicrométrica del trasfondo matemático.",
+            "why": "Comprueba cuánto calor se lleva la evaporación. La tabla de la FAO da 0,067 kPa/°C al nivel del mar, redondeado a dos cifras."
+          },
+          "cool_oven": {
+            "title": "Ternera de un horno a 149 °C: 4,7 °C más",
+            "setting": "0,26 kg, horno a 148,9 °C, fuera a 60 °C.",
+            "reads": "Cuánto se calienta el centro después de sacarlo.",
+            "why": "No es una prueba: la parte mojada de la superficie se eligió según este trozo medido. El caso muestra que la elección encaja con dos cifras."
+          },
+          "hot_oven": {
+            "setting": "0,286 kg, horno a 218,3 °C, fuera a 60 °C.",
+            "reads": "Cuánto se calienta el centro después de sacarlo.",
+            "title": "Ternera de un horno a 218 °C: 7,3 °C más",
+            "why": "La primera predicción de verdad. El modelo dice 10,5 °C, un 44 % de más: la dirección es correcta, la magnitud solo aproximada. Un trozo real no es una bola, y su costra se seca en el horno fuerte."
+          },
+          "loin": {
+            "setting": "1,329 kg, horno a 218,3 °C, fuera a 60 °C.",
+            "reads": "Cuánto se calienta el centro después de sacarlo.",
+            "title": "1,3 kg de lomo de cerdo: 8,6 °C más",
+            "why": "Comprueba una pieza casi cinco veces más pesada. El modelo dice 10,3 °C, un 20 % de más. Calcula con una bola de ternera; se midió una pieza de cerdo que no es una bola."
+          }
+        }
+      },
+      "symbols": {
+        "roast_alpha": "difusividad térmica de la carne",
+        "roast_T": "temperatura en el centro",
+        "roast_T0": "temperatura inicial de la bola",
+        "roast_T1": "temperatura a la que se mantiene la superficie",
+        "roast_S": "suma de la serie",
+        "roast_N": "número del término",
+        "roast_t": "tiempo",
+        "roast_tau0": "radio al cuadrado entre la difusividad térmica",
+        "roast_gamma": "constante psicrométrica",
+        "roast_cp": "calor específico del aire, 1013",
+        "roast_P": "presión del aire al nivel del mar, 101 325",
+        "roast_eps": "masa molar del vapor de agua entre la del aire, 0,622",
+        "roast_lambda": "calor de evaporación del agua, 2,45·10⁶",
+        "roast_z": "altitud sobre el mar",
+        "roast_dT": "subida en el centro después de sacarlo",
+        "roast_Tmax": "máxima temperatura medida en el centro",
+        "roast_Tout": "temperatura del centro al sacarlo, 60 °C"
+      }
+    }
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "experiments": {
+    "cloudform": {
+      "at": {
+        "see": "Szántóföldek és egy tó fölött meleg légbuborékok szállnak fel, és közben lehűlnek. Eleinte láthatatlanok, a rajzon narancssárgák. Ahol fehér jelenik meg, ott a vízgőzükből cseppekből álló felhő lett.",
+        "set": "Állítsa be, milyen meleg a talajközeli levegő és hol van a harmatpontja, majd engedje felszállni a buborékokat. A harmatpont az a hőmérséklet, amelyen a levegő még éppen meg tudja tartani a páráját: minél párásabb a levegő, annál magasabb. Azután tegye párásabbá a tó fölötti levegőt."
+      },
+      "view_sky": "Szántóföldek és egy tó, fölöttük felszálló légbuborékok, amelyek az alapjuk magasságában felhővé válnak",
+      "view_chart": "Diagram: a buborék hőmérséklete és harmatpontja a magasság függvényében; ahol a vonalak találkoznak, ott kezdődik a felhő",
+      "scene": {
+        "fields": "Szántóföldek",
+        "lake": "Tó",
+        "base": "Alap {{height}}"
+      },
+      "chart": {
+        "temp": "Hőmérséklet",
+        "dew": "Harmatpont",
+        "lake": "Tó",
+        "axis": "°C, fölfelé a magasság"
+      },
+      "play": {
+        "title": "Növesszen felhőket",
+        "hint": "Indítsa el a felszállást, és figyelje, hol kezdődnek a felhők. Azután változtassa meg a talajközeli levegőt.",
+        "caption": "A szaggatott vonalak mutatják, hol kezdődnek a felhők. A magasságok méretarányosak, a felhők szélessége és alakja nem. Minden gyorsítva fut.",
+        "chart_caption": "Egy buborék a szántóföldekről: a hőmérséklete gyorsabban csökken, mint a harmatpontja. Ahol a kettő találkozik, ott kezdődik a felhő, és fölötte a buborék lassabban hűl. Ha a tó fölött párásabb a levegő, az ő vonalai is megjelennek.",
+        "humid": "Fülledt levegő",
+        "dry": "Száraz levegő",
+        "temp": "Hőmérséklet a talajnál",
+        "dew": "Harmatpont a talajnál",
+        "dew_hint": "Sosem magasabb a hőmérsékletnél. Ha a kettő egyenlő, a levegő telített.",
+        "lake": "Harmatpont a tó fölött magasabb ennyivel",
+        "lake_hint": "A tó fölött ugyanolyan meleg a levegő, mint a szántóföldek fölött, de párásabb. A telítettségnél több nem lesz.",
+        "height": "A buborékok magassága",
+        "height_hint": "Eddig szálltak fel a buborékok; felhőnél ez a felhő teteje. Hogy az igaziak meddig jutnak, azt a modell nem mondja meg.",
+        "status": {
+          "fog": "A szántóföldek fölött a levegő már a talajnál telített: a felhő a földön fekszik, ködként.",
+          "clear": "A szántóföldekről jövő buborék magassága {{height}} m, hőmérséklete {{temp}} °C, harmatpontja {{dew}} °C. Még láthatatlan.",
+          "cloud": "A szántóföldekről jövő buborék magassága {{height}} m, hőmérséklete {{temp}} °C. A felhője itt kezdődik: {{base}} m."
+        },
+        "tiles": {
+          "base": "Alap a szántóföldek fölött",
+          "rule": "Az ökölszabály szerint",
+          "base_c": "Hőmérséklet az alapnál",
+          "lower": "A tó fölött alacsonyabb ennyivel",
+          "spread": "Hőmérséklet mínusz harmatpont",
+          "humidity": "Páratartalom a talajnál"
+        }
+      },
+      "model": {
+        "intro": "A felszálló levegő kisebb nyomás alá kerül. Kitágul és lehűl, pedig senki sem von el tőle hőt.",
+        "lapse": "Ez kilométerenként 9,8 °C, amíg a levegő tiszta marad. Egy 25 °C-kal induló buborék 1000 m magasan már csak 15,2 °C-os.",
+        "dew": "A buborék magával viszi a vízgőzét. Az is nagyobb térben oszlik el, ezért a harmatpont szintén csökken, de kilométerenként csak mintegy 1,8 °C-kal. A hőmérséklet utoléri.",
+        "meet": "A felhő ott kezdődik, ahol a levegő még éppen meg tudja tartani a magával hozott gőzt. Bal oldalt az áll, legfeljebb mekkora lehet a gőz nyomása az alap hőmérsékletén, jobb oldalt az, mekkora maradt a felszállás után. 25 °C és 15 °C harmatpont mellett ez 1255 m magasan következik be, 12,7 °C-on.",
+        "above": "A felhőben a gőz cseppekké válik, és közben hőt ad le. Ezért ott lassabban hűl a buborék; a diagramon látszik a törés. A számítása itt található:"
+      },
+      "computed": {
+        "intro": "A modell csak a talajközeli levegőt ismeri: a hőmérsékletét és a harmatpontját. Ezekből úgy keresi meg az alapot, hogy a 0 és 5000 m közötti szakaszt újra meg újra megfelezi. A magasság a talajtól számít, bármilyen magasan van is a tenger fölött.",
+        "magnus": "Legfeljebb ekkora lehet a vízgőz nyomása adott hőmérsékleten, a Magnus-képlet szerint: 1702 Pa 15 °C-on, 3162 Pa 25 °C-on. A meleg levegő sokkal több gőzt tart meg, mint a hideg.",
+        "cloud": "Az alap fölött a hőmérséklet legfeljebb 50 m hosszú lépésekben számolódik tovább, a Runge–Kutta-módszerrel és a tengerszinten fekvő talaj fölötti légnyomással.",
+        "top": "Hogy fent hol ér véget egy felhő, azt a modell nem mondja meg. Ehhez tudnia kellene, milyen meleg körülötte a levegő. Ezért ezen az oldalon Ön dönti el, meddig szállnak a buborékok. Az igazi felhők teteje nagyon különböző magasságban van.",
+        "left_out": "Az is kimaradt, hogy a buborékok keverednek a környező levegővel. Az igazi levegő a felhő előtt kissé túltelítetté válik, ez nagyjából 10 m-t jelent. A párás levegőnek pedig valamivel több hő kell, mint a száraznak: ezzel az oldal kezdő felhőalapja mintegy 1 %-kal magasabban volna."
+      },
+      "sweet": {
+        "answer": "Azért lapos a felhő alja, mert a buborékai szinte egyformán indulnak. Az egyformán meleg és egyformán párás levegő mindenütt ugyanabban a magasságban éri el a harmatpontját, alatta pedig láthatatlan marad. A kis eltérések rögtön látszanak: ha a talajnál a harmatpont 15 helyett 16 °C, akkor a modellben 25 °C mellett az alap 124 m-rel alacsonyabban van.",
+        "rule": "Így számolhatja ki fejben a magasságot: hőmérséklet mínusz harmatpont, szorozva 125 m-rel. Kilométerenként ugyanis a hőmérséklet mintegy 8 °C-kal kerül közelebb a harmatponthoz. 10 °C különbség 1250 m-t ad. A csúszkák tartományában a szabály legfeljebb 2,2 %-kal tér el a modelltől.",
+        "measured": "És az igazi felhők? Kutatók mintegy 400, az USA-ban mért felhőmagasságot vetettek össze ilyen számításokkal. A közvetlenül a talajnál lévő levegőből számolva az alap rendre túl alacsonyra adódott, az átlagos hiba mintegy 260 m volt. A legalsó 100 hPa, nagyjából egy kilométer átlagos levegőjével mintegy 45 m. Ez arra utal, hogy a buborékok egy vastag rétegből hoznak levegőt.",
+        "edge": "Az alap nem éles határ: aki repülővel átszáll rajta, közelről látja. A szabály pedig a gomolyfelhőkre érvényes, amelyek ilyen buborékokból lesznek, a rétegfelhőkre nem.",
+        "links": "Mi lesz a levegővel, ha át kell kelnie egy hegyen, és hol van a harmatpont a fürdőszobában:"
+      },
+      "symbols": {
+        "T": "a buborék hőmérséklete z magasságban",
+        "T0": "a talajközeli levegő hőmérséklete",
+        "Gd": "ennyit hűl a tiszta levegő felszállás közben; kilométerenként 9,8",
+        "z": "a talaj fölötti magasság",
+        "g": "a nehézségi gyorsulás, 9,81",
+        "cp": "ennyi hő kell 1 kg száraz levegőnek egy fokhoz állandó nyomáson; 1003,5",
+        "es": "a vízgőz legnagyobb lehetséges nyomása adott hőmérsékleten",
+        "Tb": "a felhőalap hőmérséklete",
+        "Td": "a talajközeli levegő harmatpontja",
+        "R": "a száraz levegő gázállandója, 287",
+        "x": "a kitevő, rövidítés",
+        "theta": "a gőz hőmérséklete",
+        "h": "az alap magassága a talaj fölött",
+        "Gt": "ennyit csökken a felszálló levegő harmatpontja; kilométerenként mintegy 1,8"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "cloudform_W": "a Lambert-féle W-függvény alsó ága: az a −1-nél kisebb w szám, amelyre w szorozva e a w-edikennel a zárójelben álló értéket adja",
+        "cloudform_phi": "a relatív páratartalom a talajnál, arányként",
+        "cloudform_ac": "két szám a levegő, a gőz és a víz hőkapacitásából és a párolgáshőből, Romps szerint",
+        "cloudform_dh": "ennyivel alacsonyabb az alap a tó fölött",
+        "cloudform_TbS": "az alap hőmérséklete a tó fölött",
+        "cloudform_h": "az alap magassága a talaj fölött",
+        "cloudform_T0": "a talajközeli levegő hőmérséklete",
+        "cloudform_Td": "a talajközeli levegő harmatpontja",
+        "cloudform_Tb": "a felhőalap hőmérséklete",
+        "cloudform_es": "a vízgőz legnagyobb lehetséges nyomása adott hőmérsékleten",
+        "cloudform_g": "a nehézségi gyorsulás, 9,81",
+        "cloudform_cp": "ennyi hő kell 1 kg száraz levegőnek egy fokhoz állandó nyomáson; 1003,5",
+        "cloudform_R": "a száraz levegő gázállandója, 287",
+        "cloudform_Gt": "ennyit csökken a felszálló levegő harmatpontja; kilométerenként mintegy 1,8"
+      },
+      "cases": {
+        "cloudform": {
+          "ten": {
+            "title": "Tíz fok különbség: 1250 m",
+            "setting": "Talajközeli levegő: 20 °C, harmatpont 10 °C.",
+            "reads": "Az alap magassága a szántóföldek fölött.",
+            "why": "A magasságot egy meteorológia-tankönyv kidolgozott példáján ellenőrzi. Az a szabállyal számol, amely nagyjából 1 %-ra pontos; az oldal eredménye 1248,7 m."
+          },
+          "six": {
+            "title": "Hat fok különbség: 750 m",
+            "setting": "Talajközeli levegő: 20 °C, harmatpont 14 °C.",
+            "reads": "Az alap magassága a szántóföldek fölött.",
+            "why": "Párásabb levegőt ellenőriz egy repülésmeteorológiai kurzus feladatán. Az is a szabályt használja; az oldal eredménye 753,6 m."
+          },
+          "dewfall": {
+            "title": "A harmatpont is csökken: kilométerenként mintegy 1,8 K",
+            "setting": "Talajközeli levegő: 25 °C, harmatpont 15 °C.",
+            "reads": "Mennyit csökken a harmatpont a talajtól az alapig, osztva a magassággal.",
+            "why": "Azt ellenőrzi, hogy a gőz felszállás közben ritkul. Ha a harmatpont nem változna, minden felhő túl alacsonyan volna. A forrás 1,6 és 1,9 K közötti értéket ad; az oldalé 1,803 K."
+          },
+          "exact": {
+            "title": "Az alap Romps szerint: 1270 m",
+            "setting": "Talajközeli levegő: 25 °C, harmatpont 15 °C.",
+            "reads": "Az alap magassága a szántóföldek fölött.",
+            "why": "A David Romps által 2017-ben talált pontos képlettel vet össze, az ő gőz- és vízadataival. Ő számol azzal, hogy a párás levegőnek kicsit több hő kell; az oldal ezt elhagyja. Ez nagyjából 1 %. Ehhez jönnek az ő kissé eltérő adatai: az oldal összesen 1,2 %-kal jut alacsonyabbra."
+          },
+          "warmth": {
+            "title": "Az alapnál 12,74 °C van",
+            "setting": "Talajközeli levegő: 25 °C, harmatpont 15 °C.",
+            "reads": "Az alap hőmérséklete.",
+            "why": "Az oldal felezéseit más úton ellenőrzi: behelyettesítés, számolás, újra behelyettesítés.",
+            "step": "A talajnál mért harmatpont az első becslés az alapra. Ha jobb oldalra 15 °C kerül, az egyenlet bal oldalt 13,16 °C-ot ad, 13,16 °C-kal 12,82 °C-ot, azután 12,75 °C-ot, végül 12,737 °C-nál marad."
+          },
+          "lake": {
+            "title": "Két fokkal párásabb a tó fölött: 248 m-rel alacsonyabb",
+            "setting": "Talajközeli levegő: 25 °C, harmatpont a szántóföldek fölött 15 °C, a tó fölött 17 °C.",
+            "reads": "Mennyivel alacsonyabb az alap a tó fölött.",
+            "why": "Azt ellenőrzi, hogy a felhők csak ott kezdődnek azonos magasságban, ahol a talajközeli levegő egyforma.",
+            "step": "Az előző esethez hasonlóan behelyettesítve, amíg már semmi sem változik: a tó fölött 15,161 °C, a szántóföldek fölött 12,737 °C. A 2,4235 K különbség szorozva kelvinenként 102,33 m-rel 248,0 m-t ad."
+          }
+        }
+      }
+    }
+  }
+}

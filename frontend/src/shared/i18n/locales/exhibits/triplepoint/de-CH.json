@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "triplepoint": {
+      "view_scene": "Eine Schale Wasser unter einer Glasglocke mit Pumpe, daneben ein Diagramm aus Temperatur und Druck",
+      "view_halt": "Temperatur über der Zeit für drei Läufe, die alle bei 0.01 °C stehen bleiben",
+      "scene": {
+        "pump": "Pumpe",
+        "ice": "Eis",
+        "liquid": "Wasser",
+        "vapour": "Dampf",
+        "share_ice": "Eis",
+        "share_liquid": "Flüssiges Wasser",
+        "share_vapour": "Als Dampf weg"
+      },
+      "at": {
+        "jar": "Unter einer Glasglocke steht eine flache Schale mit Wasser. Eine Pumpe saugt die Luft ab. Nach kurzer Zeit sprudelt das Wasser, obwohl niemand heizt.",
+        "ice": "Das kochende Wasser wird immer kälter. Dann wächst Eis darauf, und darunter kocht es weiter. Schliessen Sie das Ventil, und sehen Sie zu, was die Temperatur macht.",
+        "model": "Alles hier ist gerechnet: die Kurven aus Messungen, der Ablauf aus der Wärme, die der Dampf mitnimmt."
+      },
+      "play": {
+        "title": "Die Glocke leer pumpen",
+        "hint": "Lassen Sie die Pumpe laufen, bis Eis da ist, und schliessen Sie dann das Ventil. Der Punkt im Diagramm zeigt, wo das Wasser steht.",
+        "caption": "Links die Glocke; Punkte stehen für Luft, später für Dampf, von dem viel weniger da ist als gezeichnet. Die Zeit läuft 30-mal schneller. Rechts der Weg des Wassers, der Ring ist der Tripelpunkt. Jeder Strich am Druck ist zehnmal mehr als der darunter.",
+        "close": "Ventil schliessen",
+        "open": "Ventil öffnen",
+        "halfway": "Halb gefroren",
+        "leak": "Wärme aus dem Raum",
+        "leak_hint": "Wie viel Wärme für jedes Grad Unterschied zum Raum mit 20 °C in die Schale kommt. Ein gewählter Wert.",
+        "water": "Wasser",
+        "water_hint": "Neues Wasser, und die Glocke ist wieder voll Luft. 10 g sind rund zwei Teelöffel.",
+        "start": "Temperatur am Anfang",
+        "start_hint": "Warmes Wasser kocht schon bei höherem Druck. Die Glocke ist danach wieder voll Luft.",
+        "pressure_tile": "Druck in der Glocke",
+        "celsius_tile": "Temperatur des Wassers",
+        "boils_tile": "Bei diesem Druck siedet Wasser bei",
+        "pump_tile": "Wärme, die der Dampf mitnimmt",
+        "room_tile": "Wärme aus dem Raum",
+        "gone_tile": "Als Dampf abgepumpt",
+        "status": {
+          "air_open": "Die Pumpe saugt Luft ab. Das Wasser kocht, sobald der Druck auf {{at}} mbar gefallen ist.",
+          "air_closed": "Das Ventil ist zu, und noch ist Luft in der Glocke. Nichts kocht.",
+          "boils": "Das Wasser kocht. Der Dampf nimmt Wärme mit, darum wird es kälter.",
+          "boils_warm": "Das Wasser kocht, gefriert aber nicht: Bei 0.01 °C brächte der Raum mehr Wärme, als die Pumpe wegholt.",
+          "liquid_closed": "Das Ventil ist zu, das Kochen hört auf. Nur noch die Wärme des Raums ändert die Temperatur.",
+          "three_freezes": "Das Wasser kocht und gefriert zugleich. Die Temperatur steht bei 0.01 °C.",
+          "three_melts": "Das Wasser kocht, und das Eis schmilzt: Der Raum bringt mehr Wärme, als die Pumpe wegholt. Die Temperatur steht bei 0.01 °C.",
+          "three_closed": "Das Ventil ist zu. Das Eis schmilzt langsam, und solange welches da ist, bleibt es bei 0.01 °C.",
+          "three_rest": "Das Ventil ist zu, und es kommt keine Wärme herein: Eis, Wasser und Dampf bleiben nebeneinander, wie sie sind.",
+          "ice_open": "Alles Wasser ist gefroren. Das Eis wird jetzt direkt zu Dampf, ohne zu schmelzen.",
+          "ice_closed": "Das Ventil ist zu, und alles ist Eis. Nur noch die Wärme des Raums ändert die Temperatur.",
+          "ice_cold": "Das Eis ist −30 °C kalt. Hier endet der Lauf.",
+          "gone": "Fast alles Wasser ist als Dampf abgepumpt. Hier endet der Lauf."
+        }
+      },
+      "model": {
+        "intro": "Aus Wasser lösen sich ständig Moleküle, und andere kehren zurück. In einem Gefäss ohne Luft halten sich beide bei einem bestimmten Druck die Waage: dem Dampfdruck. Je kälter das Wasser, desto kleiner ist er, 23.4 mbar bei 20 °C, 6.1 mbar bei 0.01 °C. Sinkt der Druck in der Glocke so tief, kocht das Wasser. Von da an saugt die Pumpe nur noch Dampf ab, und das Wasser liefert ihn nach.",
+        "pumped": "Der Dampf, den die Pumpe jede Sekunde wegholt: das immer gleiche Volumen, gefüllt mit Dampf beim Dampfdruck des Wassers.",
+        "balance": "Was dem Wasser an Wärme verloren geht: was der Dampf mitnimmt, weniger was der Raum nachliefert. Ist mehr als null übrig, wird es kälter oder gefriert. Bei 0.01 °C nimmt der Dampf hier 12 W mit. Lässt der Raum mehr als 0.6 W pro Grad herein, gefriert es nie.",
+        "share": "Kommt keine Wärme von aussen, reicht ein Gramm Dampf, um 7.5 Gramm Wasser gefrieren zu lassen. Von 20 °C an gerechnet bleiben so 85 % als Eis.",
+        "freedom_intro": "Warum steht die Temperatur still? Für reines Wasser sagt eine Regel von Gibbs, wie viel man noch frei wählen kann.",
+        "freedom": "Ist nur Wasser da, sind Druck und Temperatur beide frei. Sind Wasser und Dampf da, legt die Temperatur den Druck fest. Mit Eis, Wasser und Dampf ist nichts mehr frei: Es gibt nur einen Punkt, 0.01 °C und 6.1 mbar.",
+        "hundredth": "An der Luft schmilzt Eis bei 0 °C, hier ein Hundertstel Grad höher. Es fehlt die Luft: Ihr Druck senkt den Schmelzpunkt um 0.0075 Grad, den Rest macht Luft aus, die sich im Wasser löst.",
+        "real": "In diesem Modell kommt das erste Eis nach rund einer Minute. In einer Vorführung an der Rowan University dauerte es etwa 6 bis 7 Minuten, nachdem das Vakuum erreicht war. Pumpe, Glocke und Wärme sind hier gewählt; eine echte Pumpe zieht durch einen dünnen Schlauch bei kleinem Druck weniger."
+      },
+      "computed": {
+        "curves": "Die drei Linien im Diagramm sind Formeln der IAPWS, der internationalen Vereinigung für die Eigenschaften von Wasser und Dampf. Sie treffen sich im Tripelpunkt.",
+        "over_liquid": "Der Dampfdruck über flüssigem Wasser. Er gilt vom Tripelpunkt an aufwärts.",
+        "over_ice": "Der Dampfdruck über Eis, unterhalb des Tripelpunkts.",
+        "melting": "Der Druck, bei dem Eis bei einer Temperatur schmilzt. Die Linie steht fast senkrecht: Druck verschiebt den Schmelzpunkt kaum.",
+        "steps": "Das Programm führt Buch über die Masse des Wassers und seine Wärme, in Schritten von einer Viertelsekunde. Aus der Wärme pro Gramm folgt, ob es Wasser, Eis oder beides ist.",
+        "left_out": "Weggelassen: Schon bevor das Wasser kocht, verdunstet etwas. Am Boden einer Schale ist der Druck höher, um 1 mbar pro Zentimeter Tiefe; echtes Wasser kocht darum oben zuerst. Ruhiges Wasser kann unter 0 °C kalt werden, bevor das erste Eis entsteht. Und die ersten Blasen sind oft nur gelöste Luft."
+      },
+      "sweet": {
+        "boil": "Ja. Kochen heisst nicht heiss sein. Wasser kocht, sobald sein eigener Dampfdruck so gross ist wie der Druck von aussen. Nimmt man die Luft weg, genügt dafür kaltes Wasser.",
+        "freeze": "Wer verdampft, braucht Wärme. Heizt niemand, kommt sie aus dem Wasser selbst, und es wird mit jeder Blase kälter. Bei 0.01 °C ist es so weit: Was der Dampf jetzt noch an Wärme mitnimmt, lässt Wasser gefrieren. Es kocht und gefriert gleichzeitig.",
+        "both": "Dieser Punkt heisst Tripelpunkt. Nur bei 0.01 °C und 6.1 mbar, 166-mal weniger als der Luftdruck, bestehen Eis, Wasser und Dampf auf Dauer nebeneinander. Mehr Wärme schmilzt Eis, weniger lässt Wasser gefrieren, doch die Temperatur rührt sich nicht.",
+        "caption": "Drei gerechnete Läufe: pumpen, bis die Hälfte gefroren ist, dann das Ventil schliessen. Kommt mehr Wärme aus dem Raum, ist der Halt kürzer, aber immer bei 0.01 °C.",
+        "kelvin": "Ein Ort, der sich von selbst so genau einstellt, taugt als Eichmarke. Von 1954 bis 2019 war das Kelvin daran festgemacht: Der Tripelpunkt von Wasser lag genau bei 273.16 K. Seither legt eine Naturkonstante das Kelvin fest, und der Tripelpunkt wird gemessen. Beim Wechsel lag er am selben Ort, auf rund ein Zehntausendstel Grad genau.",
+        "to_dryice": "Kohlendioxid hat seinen Tripelpunkt weit über dem Luftdruck:",
+        "to_pressurecooker": "Mehr statt weniger Druck, und das Wasser wird heisser als 100 °C:"
+      },
+      "symbols": {
+        "mdot": "Dampf, der jede Sekunde weggeht",
+        "S": "Saugvermögen der Pumpe, 1 L/s",
+        "pe": "Dampfdruck des Wassers oder Eises",
+        "M": "Masse eines Mols Wasser, 0.018015 kg",
+        "R": "Gaskonstante",
+        "T": "Temperatur über dem absoluten Nullpunkt",
+        "P": "Wärme, die das Wasser jede Sekunde verliert",
+        "Lv": "Wärme, um ein Gramm zu verdampfen, 2500.8 J/g bei 0 °C",
+        "k": "Wärme aus dem Raum, pro Grad",
+        "Tr": "Temperatur im Raum, 293.15 K",
+        "mi": "Wasser, das gefriert",
+        "mv": "Wasser, das verdampft",
+        "Lf": "Wärme, um ein Gramm Eis zu schmelzen, 333.55 J/g",
+        "F": "wie viele Grössen noch frei sind",
+        "N": "wie viele Formen da sind: Eis, Wasser, Dampf",
+        "pc": "Druck am kritischen Punkt, 220.64 bar",
+        "Tc": "Temperatur am kritischen Punkt, 647.096 K",
+        "tau": "Abstand vom kritischen Punkt, als Anteil",
+        "ai": "angepasste Zahlen, sechs Paare",
+        "pt": "Druck am Tripelpunkt, 611.657 Pa",
+        "Tt": "Temperatur am Tripelpunkt, 273.16 K",
+        "theta": "Temperatur, geteilt durch die am Tripelpunkt",
+        "bi": "angepasste Zahlen, drei Paare",
+        "pm": "Druck, bei dem Eis schmilzt",
+        "ci": "angepasste Zahlen, drei Paare"
+      }
+    },
+    "checks": {
+      "cases": {
+        "triplepoint": {
+          "triple": {
+            "title": "Der Druck am Tripelpunkt",
+            "setting": "Der Start der Seite, nach 200 Sekunden: Es kocht und gefriert.",
+            "reads": "Gemessen sind 611.657 Pa, also 6.11657 mbar, auf 0.01 Pa genau.",
+            "why": "Prüft, dass die Kurve über dem Wasser genau dort endet, wo das Eis beginnt. Erlaubt ist die Unsicherheit der Messung."
+          },
+          "boils": {
+            "title": "Kochen bei Zimmertemperatur",
+            "setting": "Wasser von 20 °C, nach 19 Sekunden Pumpen.",
+            "reads": "Eine Dampftafel gibt für 20 °C 2.336 kPa, also 23.36 mbar.",
+            "why": "Prüft, bei welchem Druck das Wasser zu kochen beginnt. Erlaubt sind 0.2 %."
+          },
+          "ice": {
+            "title": "Der Dampfdruck von kaltem Eis",
+            "setting": "Eis von −20 °C, ohne Wärme aus dem Raum.",
+            "reads": "Eine Formel aus einer anderen Quelle gibt für 253.15 K 103.1 Pa, also 1.031 mbar.",
+            "why": "Prüft die Kurve über dem Eis, auf der das gefrorene Wasser weiterläuft. Erlaubt sind 0.2 %."
+          },
+          "vapour": {
+            "title": "Wie viel Dampf die Pumpe holt",
+            "setting": "Der Start der Seite, nach 200 Sekunden.",
+            "reads": "Nach der Dampftafel wiegt ein Kubikmeter Dampf bei 0 °C 4.855 g. Bei einem Liter pro Sekunde sind das 4.855 mg/s.",
+            "why": "Prüft das Rechnen mit einem idealen Gas. Erlaubt ist ein Tausendstel."
+          },
+          "left": {
+            "title": "Was als Eis übrig bleibt",
+            "setting": "Wasser von 20 °C ohne Wärme aus dem Raum, bis alles gefroren ist.",
+            "reads": "Die Quellen geben 2500.8 J/g fürs Verdampfen und 333.55 J/g fürs Gefrieren. Die Bilanz ergibt 85.3 %.",
+            "why": "Prüft den ganzen Ablauf Schritt für Schritt gegen die Bilanz am Stück. Erlaubt sind 0.012 %, weil der Lauf nur jede Viertelsekunde abgelesen wird.",
+            "step": "Beim Abkühlen verliert das Wasser dm und wird um dT kälter: m·c·dT = L·dm, wobei L mit der Temperatur um c − c_v pro Grad abnimmt; aufsummiert ergibt das den ersten Faktor. Beim Gefrieren gilt L_v·m_v = L_f·m_i, das ergibt den zweiten."
+          },
+          "limit": {
+            "title": "Wann es nicht mehr gefriert",
+            "setting": "0.65 W/K aus dem Raum, etwas über der Grenze, nach 20 Minuten: Es kocht, aber kein Eis.",
+            "reads": "Am Tripelpunkt wiegt ein Liter Dampf 4.852 mg und nimmt 2500.8 J/g mit. Bei 1 L/s sind das 12.13 W, geteilt durch 19.99 Grad 0.607 W/K.",
+            "why": "Prüft die Grenze, ab der die Seite sagt, dass es nicht gefriert.",
+            "step": "Es gefriert nur, wenn der Dampf am Tripelpunkt mehr Wärme mitnimmt, als der Raum bringt: S·ρ·L_v > k·(T_r − T_t). An der Grenze ist beides gleich, aufgelöst nach k."
+          }
+        }
+      },
+      "symbols": {
+        "triplepoint_pe": "Dampfdruck",
+        "triplepoint_T": "Temperatur über dem absoluten Nullpunkt",
+        "triplepoint_Lv": "Wärme, um ein Gramm zu verdampfen, 2500.8 J/g",
+        "triplepoint_rho": "Masse eines Liters Dampf",
+        "triplepoint_S": "Saugvermögen der Pumpe",
+        "triplepoint_AE": "angepasste Zahlen",
+        "triplepoint_mdot": "Dampf, der jede Sekunde weggeht",
+        "triplepoint_m": "Eis am Ende, Wasser am Anfang",
+        "triplepoint_Lf": "Wärme, um ein Gramm Eis zu schmelzen, 333.55 J/g",
+        "triplepoint_c": "Wärme pro Gramm und Grad: Wasser 4.19, Dampf 1.87",
+        "triplepoint_dT": "Abkühlung bis zum Tripelpunkt, 19.99 K",
+        "triplepoint_b": "Hilfszahl",
+        "triplepoint_k": "Wärme aus dem Raum, pro Grad",
+        "triplepoint_TrTt": "Temperatur im Raum und am Tripelpunkt"
+      }
+    }
+  }
+}

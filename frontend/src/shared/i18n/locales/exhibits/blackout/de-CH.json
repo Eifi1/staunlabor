@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "blackout": {
+      "view_grid": "Karte eines Stromnetzes: Kraftwerke und die Orte, die sie versorgen, verbunden durch Leitungen mit ihrer Auslastung",
+      "view_chart": "Versorgter Anteil des Verbrauchs nach dem Ausfall einer Leitung, aufgetragen gegen die eingebaute Reserve",
+      "percent": "{{value}} %",
+      "at": {
+        "grid": "Die Karte eines erfundenen Landes: Im Norden stehen drei Kraftwerke, sechs Regionen brauchen den Strom, 14 Leitungen verbinden sie. Jede Leitung hat eine Grenze. Wird sie überschritten, schaltet die Leitung ab.",
+        "try": "Tippen Sie auf eine Leitung: Sie fällt aus. Der Strom nimmt sofort die übrigen Wege. Schauen Sie, welche Leitungen rot werden, denn die sind in der nächsten Runde weg."
+      },
+      "key": {
+        "station": "Kraftwerk",
+        "town": "versorgt",
+        "dark": "dunkel",
+        "over": "überlastet",
+        "off": "abgeschaltet",
+        "caption_load": "Die Zahlen sagen, wie viel Prozent ihrer Grenze eine Leitung trägt. Je dicker die Leitung, desto mehr Leistung; der Pfeil zeigt, wohin sie fliesst.",
+        "caption_power": "Die Zahlen sind Megawatt. Je dicker die Leitung, desto mehr Leistung; der Pfeil zeigt, wohin sie fliesst."
+      },
+      "chart": {
+        "axis": "eingebaute Reserve im ganzen Netz",
+        "even": "Reserve überall gleich",
+        "rule": "Reserve nach der N−1-Regel",
+        "caption": "Versorgter Teil des Verbrauchs nach dem Ausfall einer Leitung, im erfundenen Land bei vollem Verbrauch. Mittel über alle 14 Leitungen, jede gleich wahrscheinlich."
+      },
+      "play": {
+        "title": "Eine Leitung ausfallen lassen",
+        "hint": "Tippen Sie auf eine Leitung oder losen Sie eine aus. Verändern Sie dann den Verbrauch und die Reserve: Wann bleibt der Ausfall ohne Folgen?",
+        "cut": "Leitung, die ausfällt",
+        "cut_none": "keine",
+        "cut_line": "Leitung {{line}} ausfallen lassen",
+        "use": "Verbrauch",
+        "use_hint": "Anteil des vollen Verbrauchs, für den das Netz gebaut ist.",
+        "rule": "So ist die Reserve verteilt",
+        "rules": {
+          "even": "Überall gleich",
+          "rule": "N−1-Regel"
+        },
+        "reserve": "Reserve",
+        "reserve_hint": {
+          "even": "So viel mehr als ihre eigene Last bei vollem Verbrauch darf jede Leitung tragen.",
+          "rule": "Zuschlag auf das, was jede Leitung beim schlimmsten Ausfall einer anderen übernehmen muss."
+        },
+        "acts": "Leitstelle greift ein",
+        "acts_hint": "Sie nimmt überall denselben Anteil des Verbrauchs vom Netz, gerade genug und bevor eine weitere Leitung abschaltet.",
+        "which": "Netz",
+        "grids": {
+          "country": "Erfundenes Land",
+          "ring": "Ring mit Doppelleitungen"
+        },
+        "shown": "Zahlen",
+        "shows": {
+          "load": "Auslastung",
+          "power": "Megawatt"
+        },
+        "draw": "Leitung auslosen",
+        "supplied_tile": "Versorgt, vom Verbrauch",
+        "shed_tile": "So viel Verbrauch müsste sofort weg, damit nichts folgt",
+        "pulling_tile": "Leitungen von {{all}}, die andere mitreissen",
+        "built_tile": "Reserve im ganzen Netz",
+        "status": {
+          "whole": "Alle Leitungen sind in Betrieb. Die vollste trägt {{full}} % ihrer Grenze.",
+          "about": "Gleich fällt die Leitung {{line}} aus.",
+          "round": "Abgeschaltete Leitungen: {{off}}. Überlastet: {{over}}. Versorgt: {{share}} % des Verbrauchs.",
+          "shed": "Die Leitung {{line}} ist ausgefallen. Die Leitstelle nimmt sofort {{shed}} % des Verbrauchs vom Netz, und keine weitere Leitung schaltet ab.",
+          "held": "Die Leitung {{line}} ist ausgefallen. Keine andere kommt über ihre Grenze, alle bleiben versorgt.",
+          "partly": "Die Leitung {{line}} ist ausgefallen. Danach abgeschaltet: {{more}}, Runden: {{rounds}}. Versorgt bleiben {{share}} % des Verbrauchs.",
+          "dark": "Die Leitung {{line}} ist ausgefallen. Danach abgeschaltet: {{more}}, Runden: {{rounds}}. Das ganze Land ist dunkel."
+        }
+      },
+      "model": {
+        "intro": "Ohne besondere Geräte lässt sich Strom nicht auf eine bestimmte Leitung schicken. Er verteilt sich auf alle Wege zugleich, auf kurze mehr als auf lange. Wie viel jede Leitung trägt, folgt aus einer Zahl für jeden Ort, dem Phasenwinkel: Er sagt, wie weit die Wechselspannung dort voraus ist.",
+        "flow": "Eine Leitung trägt umso mehr, je stärker sich die Phasenwinkel an ihren Enden unterscheiden und je kürzer sie ist. Das ist die übliche vereinfachte Rechnung für grosse Netze; der Blindwiderstand einer Leitung gilt dabei als proportional zu ihrer Länge.",
+        "balance": "An jedem Ort geht die Rechnung auf: Was dort eingespeist wird, fliesst über die Leitungen weg. Wo verbraucht wird, ist P negativ.",
+        "rounds": "Fällt eine Leitung aus, gelten dieselben Gleichungen ohne sie, und alle Leitungen tragen etwas anderes. Wer über seiner Grenze liegt, schaltet ab, dann wird neu gerechnet, Runde um Runde. Zerfällt das Netz in Teile, bekommt jeder Teil nur so viel, wie seine Kraftwerke liefern; ein Teil ohne Kraftwerk ist dunkel.",
+        "even": "Reserve überall gleich: Jede Leitung darf um denselben Anteil mehr tragen als im Alltag bei vollem Verbrauch.",
+        "rule": "N−1-Regel: Der Reihe nach fehlt je eine andere Leitung. Jede Leitung muss das Grösste tragen können, was dabei auf sie zukommt. Dazu kommt, wenn man will, ein Zuschlag.",
+        "shed": "Sinken Verbrauch und Erzeugung überall um denselben Anteil, sinkt auch jede Last um diesen Anteil. Die am stärksten überlastete Leitung sagt also, wie viel weg muss. Ist keine überlastet, ist es nichts.",
+        "left_out": "Nicht im Modell: die Spannung und ihr Zusammenbruch, die Netzfrequenz, die Minuten, in denen eine heisse Leitung durchhängt, Schutzgeräte, die falsch auslösen, und Kraftwerke, die sich selbst abschalten. In echten Stromausfällen spielen sie mit. Für keine Leitung ist die Grenze kleiner als 100 MW gewählt.",
+        "mains_link": "Was geschieht, wenn nicht eine Leitung, sondern ein Kraftwerk ausfällt:"
+      },
+      "symbols": {
+        "f": "Leistung auf der Leitung vom Ort i zum Ort j",
+        "theta": "Phasenwinkel am Ort i, in einem Mass, in dem die Gleichung ohne weiteren Faktor gilt",
+        "x": "Länge der Leitung, stellvertretend für ihren Blindwiderstand",
+        "P": "Leistung, die am Ort i eingespeist wird; negativ, wo sie verbraucht wird",
+        "u": "Grenze der Leitung",
+        "r": "Reserve als Anteil",
+        "f_full": "Leistung auf der Leitung bei vollem Verbrauch, alle Leitungen in Betrieb",
+        "fk": "Leistung auf der Leitung bei vollem Verbrauch, wenn die Leitung k fehlt",
+        "s": "Anteil des Verbrauchs, der sofort wegmuss",
+        "f_after": "Leistung auf der Leitung gleich nach dem Ausfall"
+      },
+      "computed": {
+        "solve": "Für jeden Ort steht eine Gleichung da, im Land also neun mit neun Winkeln. Sie werden durch schrittweises Einsetzen gelöst, nach jeder Runde neu und für jeden zusammenhängenden Teil des Netzes. Weil nur Unterschiede zählen, ist in jedem Teil ein Winkel auf null gesetzt.",
+        "grid": "Das Land ist erfunden: 5100 MW aus drei Kraftwerken, ebenso viel Verbrauch in sechs Regionen, Leitungen von 98 bis 132 km. Der Ring stammt aus der Studie: zwei Kraftwerke, vier Orte, jede Leitung zu einem Kraftwerk doppelt.",
+        "sources": "Gleichungen, Runden und beide Arten der Reserve stehen bei Bernstein, Bienstock, Hay, Uzunoglu und Zussman (2012). Sie rechneten damit ein Netz mit 14 968 Knoten, zusammengesetzt aus Netzen im Westen und in der Mitte der USA. Dass die Leitstelle überall denselben Anteil wegnimmt, ist hier gewählt."
+      },
+      "sweet": {
+        "answer": "Der Strom sucht sich nicht die Leitung, die noch Platz hat. Er nimmt alle Wege zugleich, ohne Rücksicht auf ihre Grenzen. Fällt einer weg, bekommen die anderen seinen Teil dazu, ob sie ihn tragen können oder nicht. Jede Leitung, die deshalb abschaltet, gibt ihre Last ebenso weiter: So wird aus einem Ausfall eine Kette.",
+        "neighbour": "Eine Leitung braucht darum Reserve für ihre Nachbarn, nicht für sich selbst. Das Kraftwerk C hat nur zwei Leitungen. Auf B–C sind es sonst 610 MW. Fällt C–F aus, muss B–C alle 2200 MW des Kraftwerks ableiten, 3.6-mal so viel. Da helfen 20 % mehr nicht.",
+        "spread": "Gleich viel Leitung, zwei Ergebnisse: Nach der N−1-Regel gebaut, hat dieses Netz im Mittel 98 % Reserve, und kein einzelner Ausfall reisst eine andere Leitung mit. Sind dieselben 98 % überall gleich verteilt, ziehen fünf der 14 Leitungen weitere mit, und im Mittel bleiben 83 % versorgt. Gleich verteilt bräuchte es 261 %. Die Regel schützt vor einem Ausfall, nicht vor zweien zugleich.",
+        "italy": "Am 28. September 2003 war die Leitung am Lukmanier zu etwa 86 % ausgelastet, als der Strom auf einen Baum übersprang und sie abschaltete. Die Leitung am San Bernardino lief danach mit rund 110 %, was etwa 15 Minuten lang zulässig war. Nach 24 Minuten fiel auch sie an einem Baum aus. Etwa 12 Sekunden später war Italien vom europäischen Netz getrennt, zweieinhalb Minuten danach brach sein Netz zusammen.",
+        "late": "Laut dem Untersuchungsbericht erfüllte das Netz vorher die N−1-Regel, weil Gegenmassnahmen vorbereitet waren. Verlangt wurden dann nur 300 MW weniger Import, und das genügte nicht. Im Modell zeigt der Schalter «Leitstelle greift ein», was ein rechtzeitiger Eingriff ausmacht: Bei 20 % Reserve und vollem Verbrauch genügt es nach dem Ausfall von E–H, 0.1 % des Verbrauchs wegzunehmen. Ohne Eingriff bleiben 7.8 % versorgt."
+      }
+    },
+    "checks": {
+      "cases": {
+        "blackout": {
+          "twin": {
+            "title": "Der Zwilling übernimmt fast alles",
+            "setting": "Der Ring, Reserve überall 80 %. Eine der beiden Leitungen A–C fällt aus. Stellen Sie die Zahlen auf Megawatt.",
+            "reads": "Für einen Ring aus M Kraftwerken gibt die Studie an, was die Zwillingsleitung nach dem Ausfall trägt. Hier ist M = 2, und eine Einheit sind 1000 MW.",
+            "why": "Prüft, wie sich der Strom neu verteilt: 889 MW auf A–C′ statt 500 MW. Der Rest kommt über den Ring."
+          },
+          "tie": {
+            "title": "So stark muss die Querleitung sein",
+            "setting": "Der Ring nach der N−1-Regel, ohne Zuschlag. Eine der beiden Leitungen A–C fällt aus.",
+            "reads": "Damit der Ring jeden einzelnen Ausfall übersteht, braucht die Querleitung laut der Studie ein Neuntel der Einheit.",
+            "why": "Prüft die Regel an einer Leitung, die im Alltag nichts trägt: D–E braucht 111 MW und ist nach diesem Ausfall zu 100 % ausgelastet."
+          },
+          "factor": {
+            "title": "Alltag mit 20 % Reserve",
+            "setting": "Das Land bei vollem Verbrauch, Reserve überall 20 %, keine Leitung fällt aus.",
+            "reads": "Die Grenze ist die Last mal einen Sicherheitsfaktor, hier 1.2.",
+            "why": "Prüft die Grenzen: Jede Leitung trägt 83 % dessen, was sie darf."
+          },
+          "rule": {
+            "title": "Die Regel hält",
+            "setting": "Das Land nach der N−1-Regel, ohne Zuschlag, bei vollem Verbrauch. Der Knopf lässt C–F ausfallen; geprüft werden alle 14 Leitungen, eine nach der anderen.",
+            "reads": "Jede Leitung ist für die grösste Last gebaut, die der Ausfall einer anderen ihr bringt. Ein einzelnes Ereignis soll den sicheren Betrieb nicht gefährden.",
+            "why": "Prüft Grenzen und Runden zusammen: Im Mittel über alle Ausfälle bleibt der ganze Verbrauch versorgt."
+          },
+          "shed": {
+            "title": "Was die Leitstelle wegnehmen muss",
+            "setting": "Der Ring, Reserve überall 20 %. Eine der beiden Leitungen A–C fällt aus, die Leitstelle greift ein.",
+            "reads": "Nach dem Ausfall trägt der Zwilling 8/9 der Einheit. Seine Grenze ist das 1.2-Fache seiner Last im Alltag.",
+            "why": "Prüft den Eingriff: 32.5 % weniger Verbrauch, und keine weitere Leitung schaltet ab.",
+            "step": "Der Zwilling trägt im Alltag 500 MW und darf 600 MW tragen. Nach dem Ausfall wären es 888.9 MW. Alles sinkt im gleichen Verhältnis, es bleiben also 600/888.9 des Verbrauchs."
+          },
+          "island": {
+            "title": "Ein Kraftwerk ist abgeschnitten",
+            "setting": "Das Land bei vollem Verbrauch, Reserve überall 200 %. C–F fällt aus.",
+            "reads": "In jedem Teil des Netzes werden Verbrauch und Erzeugung auf den kleineren der beiden Werte gebracht, an allen Orten um denselben Faktor.",
+            "why": "Prüft das zerfallene Netz: Auch B–C schaltet ab, das Kraftwerk C hängt an keiner Leitung mehr, und 56.9 % des Verbrauchs bleiben.",
+            "step": "B–C dürfte 3 · 610 = 1830 MW tragen, müsste aber alle 2200 MW von C übernehmen. Ohne C liefern A und B zusammen 2900 der 5100 MW."
+          }
+        }
+      },
+      "symbols": {
+        "blackout_f": "Leistung auf der Zwillingsleitung nach dem Ausfall",
+        "blackout_M": "Zahl der Kraftwerke im Ring",
+        "blackout_u": "Grenze der Leitung",
+        "blackout_E": "Einheit der Studie, hier 1000 MW",
+        "blackout_a": "Auslastung",
+        "blackout_K": "Sicherheitsfaktor, 1 plus die Reserve",
+        "blackout_Y": "Versorgter Anteil des Verbrauchs",
+        "blackout_s": "Anteil des Verbrauchs, der sofort wegmuss",
+        "blackout_P": "Leistung der Kraftwerke A, B und C"
+      }
+    }
+  }
+}

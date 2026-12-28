@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "airhockeyspin": {
+      "at": {
+        "table": "Deux disques égaux sont posés sur une table d’où sort de l’air. Ils flottent et glissent presque sans frottement. Chacun pèse 50 g, mesure 90 mm de large et porte une réglette droite qui passe par son milieu. Un marteau frappe cette réglette : sur l’un des disques juste au milieu, sur l’autre à côté.",
+        "guess": "Le second disque file et tourne à la fois. Est-il plus lent pour autant ? Pariez avant de lâcher les marteaux."
+      },
+      "view_scene": "Deux corps égaux vus d’en haut sur deux couloirs ; celui du haut est frappé au milieu, celui du bas à côté",
+      "view_energy": "L’énergie des deux marteaux en barres, partagée entre vol, rotation, reste dans le marteau et chaleur",
+      "view_chart": "Vitesse du vol selon l’endroit du coup, pour la même impulsion et pour le même coup avec trois marteaux",
+      "scene": {
+        "middle": "frappé au milieu",
+        "beside": "à {{offset}} du milieu"
+      },
+      "play": {
+        "title": "Une fois au milieu, une fois à côté",
+        "hint": "Lancez les marteaux. Passez ensuite de « même impulsion » à « même coup » : cette fois, le corps du bas prend du retard.",
+        "caption": "Au ralenti : à l’image, le corps du haut met toujours {{seconds}} secondes ; le temps réel est en bas à gauche. La vitesse des marteaux avant le coup n’est qu’esquissée. Le gros point est l’endroit frappé, le petit le milieu.",
+        "way": "Pareil pour les deux",
+        "ways": {
+          "push": "même impulsion",
+          "swing": "même coup"
+        },
+        "shape": "Corps",
+        "shapes": {
+          "disc": "disque",
+          "bar": "barre"
+        },
+        "offset_mm": "Distance au milieu",
+        "offset_mm_hint": "À quelle distance du milieu le marteau frappe le corps du bas. Tout au bord, c’est 45 mm.",
+        "hammer_g": "Masse du marteau",
+        "hammer_g_hint": "Les corps pèsent 50 g. Un marteau très léger donne presque la même impulsion partout.",
+        "speed_cm_s": "Vitesse du marteau",
+        "speed_cm_s_hint": "La vitesse du marteau du haut. Avec « même impulsion », celui du bas arrive plus vite ; avec « même coup », aussi vite.",
+        "bounce": "Coefficient de restitution",
+        "bounce_hint": "À quel point le marteau rebondit : 1 veut dire sans perte, 0 qu’il ne rebondit pas du tout.",
+        "tiles": {
+          "push_middle": "Impulsion au milieu",
+          "push_beside": "Impulsion à côté",
+          "hammer": "Marteau du bas",
+          "spot": "Endroit frappé, en bas",
+          "turns": "Tours sur 60 cm",
+          "answers": "Le corps du bas pèse comme"
+        },
+        "status": {
+          "ready_push": "Les deux corps reçoivent la même impulsion, celui du bas à {{offset}} du milieu. Lequel aura le premier parcouru {{way}} ?",
+          "ready_swing": "Les deux marteaux vont aussi vite, celui du bas frappe à {{offset}} du milieu. Quel corps aura le premier parcouru {{way}} ?",
+          "centre": "Le corps du bas a lui aussi été frappé au milieu. Tous deux filent à {{speed}}, et aucun ne tourne.",
+          "push": "Tous deux filent aussi vite, à {{speed}}. Celui du bas fait en plus {{turns}} tours sur {{way}}. Pour cela, son marteau a dû arriver à {{faster}} au lieu de {{swing}}.",
+          "push_alike": "Tous deux filent aussi vite, à {{speed}}. Celui du bas fait en plus {{turns}} tours sur {{way}}. Pour cela, son marteau n’a guère dû aller plus vite.",
+          "swing": "Même coup, mais moins d’impulsion : le corps du bas file à {{slower}}, celui du haut à {{speed}}. En échange, celui du bas fait {{turns}} tours sur {{way}}.",
+          "swing_alike": "Le corps du bas file presque exactement aussi vite que celui du haut, à {{slower}}, et fait {{turns}} tours sur {{way}}."
+        }
+      },
+      "energy": {
+        "middle": "Marteau du haut : {{energy}}",
+        "beside": "Marteau du bas : {{energy}}",
+        "flight": "vol du corps",
+        "spin": "rotation du corps",
+        "kept": "reste dans le marteau",
+        "heat": "chaleur et bruit",
+        "caption": "Où va l’énergie de chaque marteau. Une barre plus longue veut dire que le marteau en apportait plus."
+      },
+      "chart": {
+        "push": "même impulsion",
+        "swing": "marteau de {{mass}}",
+        "axis": "distance au milieu, mm",
+        "caption": "Vitesse du vol, comparée à un coup au milieu, pour le disque. À impulsion égale, l’endroit ne compte pas. Les trois autres lignes montrent le même coup. À coup égal, c’est un marteau lourd qui perd le plus au bord."
+      },
+      "sweet": {
+        "answer": "Non, pas à impulsion égale. La vitesse à laquelle part le milieu d’un corps dépend seulement de l’impulsion reçue, pas de l’endroit. Si le choc tombe à côté du milieu, la rotation vient simplement en plus.",
+        "source": "Elle n’est pas gratuite. Au départ, la rotation contient 14,2 mJ d’énergie, en plus des 16 mJ du vol. Elle vient du marteau. À côté du milieu, l’endroit frappé se dérobe plus vite, à 151 au lieu de 80 cm/s. Pour donner malgré tout la même impulsion, le marteau doit arriver plus vite : à 119 au lieu de 75 cm/s.",
+        "swing": "Mais si l’on frappe les deux fois de la même façon, on voit bien le second disque prendre du retard. Comme il se dérobe plus facilement au marteau, il lui prend moins d’impulsion. Avec le marteau de 100 g et à 30 mm du milieu, il atteint encore 63 % de la vitesse ; avec 500 g, 55 %.",
+        "bullet": "De là vient une énigme connue : une balle de fusil se loge dans un bloc de bois qu’elle frappe par en dessous. Dans l’expérience, le bloc monte aussi haut, que la balle le touche au milieu ou à côté, bien qu’il tourne dans le second cas. Dans ce modèle, la balle est un marteau très léger qui ne rebondit pas. Avec 2 g, il donne presque toute son impulsion même à 30 mm du milieu : le disque atteint 97 % de la vitesse, et le centre de masse commun du disque et de la balle file exactement aussi vite. L’énergie de la rotation manque à la chaleur : 93 au lieu de 96 % de l’énergie de la balle.",
+        "to_sweetspot": "Où frapper avec une raquette pour que le manche reste tranquille :",
+        "to_baton": "Un bâton qui tourne pendant que son milieu suit calmement sa trajectoire :",
+        "to_deadball": "Pourquoi une balle qui rebondit pousse plus fort :"
+      },
+      "model": {
+        "push_intro": "Un choc se mesure par son impulsion : force fois durée. Elle fait deux choses qui ne se gênent pas.",
+        "push": "À gauche, le vol du milieu : la distance b n’y figure pas. À droite, la rotation : elle croît avec la distance et vaut zéro pour un coup au milieu.",
+        "energy_intro": "L’impulsion est la même dans les deux cas, l’énergie non. Le marteau pousse l’endroit frappé devant lui, et à côté du milieu cet endroit va plus vite.",
+        "energy": "L’énergie du corps est la moitié de l’impulsion fois la vitesse de l’endroit frappé. Elle se partage entre vol et rotation. Frappé au bord du disque, la rotation en contient 2 fois plus que le vol ; au bout de la barre, 3 fois plus.",
+        "hammer_intro": "Combien d’impulsion donne un marteau ? À l’endroit frappé, il ne sent pas tout le corps, mais une masse plus petite.",
+        "hammer": "En haut, cette masse plus petite : au départ 26,5 au lieu de 50 g. En dessous, l’impulsion. Plus on s’éloigne du milieu, plus elle est petite pour la même vitesse du marteau.",
+        "light": "Si le marteau est bien plus léger que le corps, presque seul 1/M compte, et l’endroit du coup ne joue guère de rôle.",
+        "left_out": "Le modèle laisse de côté le frottement et la résistance de l’air, le coup ne prend pas de temps et rien ne plie. Après le premier coup, on retire le marteau ; sinon, un marteau lourd suivrait le corps. La réglette est comptée sans poids. Elle est nécessaire, car une poussée lisse sur le bord d’un disque rond vise toujours son milieu : sans réglette, seul le frottement pourrait le faire tourner."
+      },
+      "computed": {
+        "closed": "Pas besoin de petits pas de temps ici : après le coup, vitesse et rotation ne changent plus, et tout découle de formules.",
+        "inertia": "La peine qu’on a à faire tourner un corps : (a) le disque, (b) la barre. Dans la barre, la masse est en moyenne plus près du milieu.",
+        "heat": "Ce qui se perd en chaleur et en bruit. Avec un coefficient de restitution de 1, c’est zéro.",
+        "turns": "Le nombre de tours sur 60 cm dépend seulement de la forme du corps et de l’endroit frappé. Un coup plus fort accélère le vol et la rotation dans la même mesure."
+      },
+      "symbols": {
+        "v": "vitesse du milieu après le choc",
+        "J": "impulsion reçue par le corps",
+        "m": "masse du corps",
+        "omega": "vitesse de rotation après le choc",
+        "b": "distance de l’endroit frappé au milieu",
+        "I": "moment d’inertie du corps autour de son milieu",
+        "E": "énergie du corps après le choc",
+        "mb": "masse que sent le marteau à cet endroit",
+        "e": "coefficient de restitution : vitesse de séparation divisée par la vitesse du marteau avant",
+        "u": "vitesse du marteau avant le coup",
+        "M": "masse du marteau",
+        "B": "largeur du disque ou longueur de la barre",
+        "W": "énergie perdue en chaleur et en bruit"
+      }
+    },
+    "checks": {
+      "cases": {
+        "airhockeyspin": {
+          "same": {
+            "title": "Frappée au bout, aussi rapide",
+            "setting": "Barre, même impulsion, à 45 mm du milieu.",
+            "reads": "Le marteau au milieu donne 40 mN·s. Divisé par 50 g, cela fait 80 cm/s, et la distance b n’y figure pas.",
+            "why": "Vérifie le cœur de la page : le milieu file aussi vite, même si le choc tombe tout au bout."
+          },
+          "three": {
+            "title": "Trois fois plus d’énergie dans la rotation",
+            "setting": "Barre, même impulsion, à 45 mm du milieu.",
+            "reads": "L’énergie de la rotation divisée par celle du vol, pour un choc au bout d’une barre.",
+            "why": "Vérifie que l’énergie de la rotation vient en plus et n’est pas prise au vol."
+          },
+          "disc": {
+            "title": "De combien tourne le disque",
+            "setting": "Disque, même impulsion, à 45 mm du milieu ; trajet de 60 cm.",
+            "reads": "L’angle en radians est 2 fois le trajet divisé par le rayon de 45 mm, converti ici en degrés.",
+            "why": "Vérifie la rotation pendant le trajet avec une expérience sur table à air. Là, un fil tire sur le bord au lieu d’un marteau qui frappe ; le rapport est le même."
+          },
+          "lump": {
+            "title": "À son bout, la barre semble quatre fois plus légère",
+            "setting": "Barre, à 45 mm du milieu.",
+            "reads": "Pour la barre, m·b² au bout vaut 3 fois I. De 50 g, il reste 12,5 g.",
+            "why": "Vérifie la masse que sent le marteau avec une page sur les épées."
+          },
+          "still": {
+            "title": "L’autre bout ne bouge pas",
+            "setting": "Barre, même impulsion, à 15 mm du milieu, un sixième de sa longueur.",
+            "reads": "Au bout opposé, vol et rotation s’annulent juste au premier instant.",
+            "why": "Vérifie ensemble le vol et la rotation au centre de percussion de la barre."
+          },
+          "ball": {
+            "title": "Une balle frappe une barre",
+            "setting": "Barre, même coup, à 15 mm du milieu ; marteau de 10 g, 120 cm/s, restitution 0,6.",
+            "reads": "La vitesse de la barre d’après la quantité de mouvement, le moment cinétique et la restitution.",
+            "why": "Vérifie le même coup avec un exercice. Là, la barre et la balle sont cent fois plus lourdes et la balle dix fois plus rapide ; les rapports sont les mêmes.",
+            "step": "Les trois équations de la source sont résolues pour la vitesse de la barre : 3,03 m/s dans l’exercice, un dixième ici. Le corrigé de la source donne 3,09 m/s ; il se trompe trois fois (0,6 au lieu de 6, une erreur de signe, une fraction inversée), c’est donc le résultat des équations qui vaut ici."
+          }
+        }
+      },
+      "symbols": {
+        "airhockeyspin_v": "vitesse du milieu après le choc",
+        "airhockeyspin_m": "masse du corps",
+        "airhockeyspin_B": "longueur de la barre",
+        "airhockeyspin_b": "distance de l’endroit frappé au milieu",
+        "airhockeyspin_M": "masse du marteau",
+        "airhockeyspin_u": "vitesse du marteau avant le coup au milieu",
+        "airhockeyspin_e": "coefficient de restitution",
+        "airhockeyspin_J": "impulsion reçue par le corps",
+        "airhockeyspin_Er": "énergie de la rotation",
+        "airhockeyspin_Ev": "énergie du vol",
+        "airhockeyspin_phi": "angle dont tourne le disque",
+        "airhockeyspin_s": "trajet du milieu",
+        "airhockeyspin_R": "rayon du disque",
+        "airhockeyspin_mb": "masse que sent le marteau à cet endroit",
+        "airhockeyspin_I": "moment d’inertie du corps autour de son milieu",
+        "airhockeyspin_omega": "vitesse de rotation après le choc"
+      }
+    }
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "rocketequation": {
+      "at": {
+        "fuel": "A rocket throws hot gas out backwards, and that makes it faster. It carries the fuel for this itself. As long as the fuel is on board, it has to be sped up too. Fuel here means all that the engine uses up, the oxygen on board included.",
+        "candle": "Here the rocket is drawn as a candle that burns from below. Each slice is the fuel for one more kilometre per second. At the top is what arrives: payload, tanks and engines. Choose a goal and let the candle burn."
+      },
+      "view_rocket": "A rocket of 100 t as a candle: on the left the speed in equal steps, on the right the fuel for each of them",
+      "view_planet": "Launch mass for each tonne that arrives, by the radius of the world the rocket leaves",
+      "scene": {
+        "speed": "km/s",
+        "left": "Arrives",
+        "fuel": "Fuel"
+      },
+      "chart": {
+        "up": "Launch mass per tonne that arrives (t)",
+        "along": "Radius of the world (Earth = 1)",
+        "limit": "{{left}}% left",
+        "earth": "Earth"
+      },
+      "play": {
+        "title": "The rocket as a candle",
+        "hint": "Start it and watch how slowly the speed rises at first and how fast at the end. Then change the goal and the exhaust.",
+        "caption": "On the left the speed in equal steps, on the right the rocket; its height stands for its mass, the tip does not count. The topmost slice of fuel may stand for less than 1 km/s. Pale is what has been used up. In a real rocket the tanks empty on the inside.",
+        "speed": "Speed wanted",
+        "speed_hint": "The 9.7 km/s for the orbit include what gravity and air cost on the way. The three other goals are escape speeds without such losses.",
+        "exhaust": "Speed of the exhaust",
+        "exhaust_hint": "Don Pettit (NASA) gives 3.0 km/s for solid fuels, 3.1 km/s for kerosene with oxygen, 4.5 km/s for hydrogen with oxygen, and 8.3 km/s for an experimental engine with a nuclear reactor.",
+        "goal": "Goal",
+        "launch": "Launch mass per tonne that arrives",
+        "more": "Heavier for 1 km/s more",
+        "half": "After half of the fuel",
+        "jet": "Energy in each kg of exhaust",
+        "fastest": "At most, if 4% are left",
+        "widest": "Largest world this is enough for (Earth radii)",
+        "goals": {
+          "moon": "Off the Moon",
+          "mars": "Off Mars",
+          "orbit": "Into orbit",
+          "earth": "Off the Earth"
+        },
+        "status": {
+          "ready": "Of the 100 t at launch, {{fuel}} t are fuel. That leaves {{left}} t for payload, tanks and engines.",
+          "ready_light": "Of the 100 t at launch, {{fuel}} t are fuel. That leaves only {{left}} t; below {{least}} t the rocket counts here as impossible to build.",
+          "burning": "{{burnt}} t of fuel are used up. The rocket has reached {{speed}} of {{goal}} km/s.",
+          "done": "{{goal}} km/s are reached. Of the 100 t, {{left}} t are still there: payload, tanks and engines.",
+          "done_light": "{{goal}} km/s would be reached, but only {{left}} t are left. Below {{least}} t the rocket counts here as impossible to build."
+        }
+      },
+      "model": {
+        "intro": "In empty space there is nothing to push off from. The rocket pushes off from its own exhaust: the gas flies backwards, and the rocket gets faster forwards.",
+        "push": "Each bit thrown out gives the rocket a small gain in speed. The lighter the rocket already is, the larger the gain. The minus is there because its mass goes down.",
+        "equation": "Add up all the bits, and the rocket equation comes out. Only the ratio of the masses before and after the burn counts, not the size of the rocket and not how long it takes.",
+        "power": "Read the other way round, the speed stands in the exponent. Every further km/s multiplies the launch mass by the same number: with exhaust at 4.5 km/s by 25% more. That is the fuel for the fuel.",
+        "energy": "Faster exhaust would help a great deal. But in chemical engines the energy of the burning sets a limit. According to Don Pettit, no burning gives crewed rockets more energy than hydrogen with oxygen.",
+        "jet": "This much energy of motion is in each kilogram of exhaust, seen from the rocket: 10.1 MJ at 4.5 km/s. Exhaust twice as fast takes four times as much.",
+        "history": "The equation is named after Konstantin Tsiolkovsky, who published it in 1903. William Moore had outlined it as early as 1810. Robert Goddard in 1912 and Hermann Oberth in 1920 came to the same result, each on his own."
+      },
+      "computed": {
+        "intro": "The rocket always weighs 100 t at launch here, so that a tonne is just one per cent. Everything is worked out straight from the equation, without time steps.",
+        "share": "This is the share of the launch mass that is fuel.",
+        "burn": "This is how fast the rocket is once only a part of the fuel is used up. In the animation it flows evenly and is gone in 12 seconds; a real rocket takes minutes.",
+        "left_out": "Left out are gravity and air on the way, except in the 9.7 km/s for the orbit. The rocket is in one piece and drops no empty tanks. Its exhaust is always equally fast, and whether the engine can lift it off the ground at all is not checked."
+      },
+      "sweet": {
+        "answer": "Because most of the fuel is there to speed up other fuel. With exhaust at 4.5 km/s, the first km/s on the way into orbit costs 19.9 t of 100 t. The ninth costs only 3.4 t, because by then the rocket is light. The first half of the fuel brings only 2.6 km/s, the second 7.1 km/s.",
+        "real": "Real rockets are much the same. According to Don Pettit, the Saturn V on the launch pad was 85% fuel and the Soyuz is 91%. A soda can is 94% soda. Of the Saturn V, about 4% of the launch mass got into orbit as payload.",
+        "planet": "On a larger Earth it would be harder. At the same density the escape speed grows with the radius, and the launch mass grows with that speed in the exponent. Pettit assumes that at most 96% fuel can be built, as in the external tank of the Space Shuttle. A rocket in one piece with exhaust at 4.5 km/s would then get to 14.5 km/s at most. In this model that is enough for a world with 1.3 times the Earth’s radius, without any payload and without losses.",
+        "caption": "This is how much the rocket must weigh at launch for one tonne to arrive, with the exhaust set above. Above the dashed line less than 4% would be left. The orange dot is the largest world it can still leave for good. A dot that does not fit into the picture is missing.",
+        "widest": "The largest radius from which such a rocket gets away for good, compared with the Earth.",
+        "others": "This is no limit for every rocket: with stages that drop empty tanks one gets further. Pettit himself puts the limit at an Earth half as large again, but does not say at what density; this page does not arrive at his number. Michael Hippke thinks chemical rockets conceivable up to some ten Earth masses, but they would be gigantic.",
+        "links": "Dropping empty tanks, jumping off a small world, and a rocket made of water and air:"
+      },
+      "symbols": {
+        "v": "the speed the rocket gains",
+        "u": "the speed of the exhaust, seen from the rocket",
+        "m": "the mass of the rocket at this moment",
+        "dv": "the small gain in speed",
+        "dm": "the small change in mass, negative during the burn",
+        "m0": "the mass at launch, with the fuel",
+        "m1": "the mass at the end: payload, tanks and engines",
+        "q": "the energy of motion in each kilogram of exhaust",
+        "phi": "the share of the launch mass that is fuel",
+        "vs": "the speed once the part s of the fuel is used up",
+        "s": "the part of the fuel used up, from 0 to 1",
+        "R": "the radius of the largest world",
+        "RE": "the radius of the Earth, 6371 km",
+        "vE": "the escape speed of the Earth, 11.186 km/s"
+      }
+    },
+    "checks": {
+      "cases": {
+        "rocketequation": {
+          "orbit": {
+            "title": "Into orbit: 88.4% fuel",
+            "setting": "9.7 km/s with exhaust at 4.5 km/s.",
+            "reads": "The fuel out of 100 t.",
+            "why": "Checks the rocket equation on an example from Wikipedia, which rounds to a tenth of a per cent."
+          },
+          "stage": {
+            "title": "A first stage: 67.1% fuel",
+            "setting": "5.0 km/s with exhaust at 4.5 km/s.",
+            "reads": "The fuel out of 100 t.",
+            "why": "Checks a second speed. Wikipedia works out the first of two stages this way."
+          },
+          "hydrogen": {
+            "title": "Pettit’s hydrogen rocket: 83% fuel",
+            "setting": "8.0 km/s with exhaust at 4.5 km/s.",
+            "reads": "The fuel out of 100 t.",
+            "why": "Compares with the table of a NASA astronaut. He rounds to whole per cent, the page has 83.1."
+          },
+          "away": {
+            "title": "Off the Earth: about 26 t per tonne",
+            "setting": "11.2 km/s with exhaust at 3.43 km/s.",
+            "reads": "The launch mass for each tonne that arrives.",
+            "why": "Compares with a paper by Michael Hippke. He rounds, the page has 26.1."
+          },
+          "half": {
+            "title": "After half of the fuel: 2.63 km/s",
+            "setting": "9.7 km/s with exhaust at 4.5 km/s.",
+            "reads": "The speed when half of the fuel is used up.",
+            "why": "Checks the logarithm without using it: by adding up many small pushes.",
+            "step": "Half of the fuel, 44.2 t, is thrown out in 20,000 equal pieces. Each gives 4.5 km/s times its share of the mass that is still there. The sum is 2.63 km/s."
+          },
+          "widest": {
+            "title": "The largest world: 1.29 Earth radii",
+            "setting": "Exhaust at 4.5 km/s; 4% of the launch mass are left.",
+            "reads": "The radius compared with the Earth, at the same density.",
+            "why": "Checks the limit in the chart.",
+            "step": "Of 100 t, 4 t are left, a ratio of 25. That gives at most 4.5 · ln 25 = 14.48 km/s. The escape speed grows with the radius, so 14.48 / 11.186 = 1.29."
+          }
+        }
+      },
+      "symbols": {
+        "rocketequation_v": "the speed the rocket gains",
+        "rocketequation_u": "the speed of the exhaust, seen from the rocket",
+        "rocketequation_m0": "the mass at launch, with the fuel",
+        "rocketequation_m1": "the mass at the end: payload, tanks and engines",
+        "rocketequation_phi": "the share of the launch mass that is fuel",
+        "rocketequation_R": "the radius of the largest world",
+        "rocketequation_RE": "the radius of the Earth, 6371 km",
+        "rocketequation_vE": "the escape speed of the Earth, 11.186 km/s",
+        "rocketequation_vh": "the speed after half of the fuel"
+      }
+    }
+  }
+}

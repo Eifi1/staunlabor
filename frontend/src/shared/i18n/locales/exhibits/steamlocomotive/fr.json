@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "steamlocomotive": {
+      "at": {
+        "steam": "Le cylindre d’une locomotive à vapeur, coupé. À gauche, de la vapeur fraîche entre et pousse le piston vers la droite. En pleine course, la soupape se ferme. Le piston continue pourtant : la vapeur enfermée se détend et pousse encore, mais de moins en moins fort. Au retour, la vapeur pousse depuis la droite.",
+        "diagram": "En dessous, un point note la force avec laquelle la vapeur de gauche presse, le long du trajet du piston. L’aire dont il fait le tour est le travail d’un tour de ce côté. Réglez le moment où la soupape se ferme et comparez la vapeur que coûte un kilowattheure."
+      },
+      "play": {
+        "title": "Coupez la vapeur",
+        "hint": "Choisissez après quelle part de la course la soupape d’admission se ferme.",
+        "cuts_label": "La soupape se ferme",
+        "cutoff": "Soupape fermée après",
+        "cutoff_hint": "En pour cent du trajet du piston. Les spécialistes parlent d’admission.",
+        "pressure": "Pression de la vapeur fraîche",
+        "pressure_hint": "Mesurée depuis zéro ; l’air a environ 1 bar. Un manomètre sur la chaudière indique 1 bar de moins.",
+        "clearance": "Espace mort",
+        "clearance_hint": "La place qui reste près du piston et dans les conduits quand le piston est tout au bout, en pour cent du volume de la course. Elle aussi doit être remplie de vapeur chaque fois.",
+        "back": "Contre-pression",
+        "back_hint": "La force avec laquelle la vapeur usée presse sur l’autre face du piston. À l’air libre, c’est un peu plus de 1 bar, vers un condenseur beaucoup moins.",
+        "crank": "Manivelle",
+        "crank_hint": "Tournez-la à la main ; la machine s’arrête pour cela.",
+        "rate": "Vapeur par kilowattheure",
+        "stroke": "Vapeur par course",
+        "mean": "Pression nette moyenne sur le piston",
+        "force": "Force moyenne sur le piston",
+        "end": "Pression en fin de course",
+        "share": "Travail après la coupure",
+        "caption": "Le cylindre et le diagramme ont la même largeur : le point est toujours sous la face gauche du piston. Plus la couleur est forte, plus la pression est haute. La roue est dessinée en petit et seulement à côté ; la machine tourne ici très au ralenti.",
+        "cuts": {
+          "whole": "Jamais",
+          "start": "Après 85 %",
+          "run": "Après 30 %",
+          "early": "Après 10 %"
+        },
+        "status": {
+          "whole": "La soupape reste ouverte toute la course, et la vapeur sort à {{end}} bar, aussi forte qu’à l’entrée. Un kilowattheure coûte {{steam}} kg de vapeur.",
+          "early": "Fermée après {{cutoff}} % de la course. Ensuite, la vapeur enfermée fournit encore {{share}} % du travail. Un kilowattheure coûte {{steam}} kg de vapeur au lieu de {{full}} kg avec la soupape ouverte.",
+          "over": "Fermée après {{cutoff}} % de la course. La vapeur se détend trop : à la fin, elle presse avec {{end}} bar, moins que les {{back}} bar de l’autre côté, et elle freine. Un kilowattheure coûte {{steam}} kg de vapeur au lieu de {{full}} kg avec la soupape ouverte."
+        }
+      },
+      "scene": {
+        "in": "À gauche : admission ouverte",
+        "shut": "À gauche : fermé, la vapeur se détend",
+        "out": "À gauche : échappement ouvert",
+        "pressure": "Pression à gauche du piston, bar",
+        "way": "Trajet du piston, %",
+        "wheel": "Roue"
+      },
+      "legend": {
+        "open": "travail, soupape ouverte",
+        "after": "travail après la coupure",
+        "loss": "freine à la fin"
+      },
+      "chart": {
+        "up": "kg de vapeur par kilowattheure",
+        "along": "Soupape fermée après, % de la course",
+        "measured": "mesuré en Illinois",
+        "model": "modèle"
+      },
+      "view_cylinder": "Un cylindre à vapeur avec son piston ; en dessous, la pression le long du trajet du piston",
+      "view_chart": "Vapeur par kilowattheure selon le moment où la soupape se ferme : le modèle et sept mesures",
+      "model": {
+        "intro": "Tant que la soupape est ouverte, la vapeur presse avec toute la pression de la chaudière. Ensuite, une quantité fixe est enfermée, et sa pression baisse à mesure qu’elle a plus de place : dans un espace double, à la moitié environ. De l’autre côté du piston, l’échappement est ouvert.",
+        "expands": "Après la coupure, la pression baisse dans la mesure même où l’espace grandit. L’espace mort au bout du cylindre compte aussi.",
+        "mean": "La pression moyenne sur toute la course : pleine d’abord, puis la part avec le logarithme pour la vapeur qui se détend, moins la contre-pression. C’est la hauteur d’un rectangle aussi grand que l’aire du diagramme.",
+        "rate": "La vapeur pour un kilowattheure : ce qu’une course consomme, divisé par ce qu’elle fournit. 36 bar fois un mètre cube font exactement un kilowattheure.",
+        "valve": "Quatre clapets sont dessinés, deux à chaque bout. Dans beaucoup de locomotives, un seul tiroir fait tout cela, tiré dans un sens et dans l’autre par des bielles depuis la roue. Le mécanicien règle cette tringlerie : elle fixe le sens de marche et le moment où la vapeur est coupée.",
+        "history": "James Watt a décrit l’idée dans une lettre de 1769 et obtenu un brevet en 1782. Le diagramme remonte à son employé John Southern : en 1796, il a fait déplacer un crayon par la pression et une planche par le piston."
+      },
+      "computed": {
+        "intro": "Tout tient en formules closes, sans pas de temps. Le cylindre est aussi grand que celui de la locomotive mesurée en Illinois : 55,9 cm de diamètre, 76,2 cm de course. Son espace mort était d’environ 11 %, la pression de sa chaudière de 14,8 bar.",
+        "steam": "La vapeur fraîche par mètre cube de volume de la course : ce qui est dans le cylindre au moment de la coupure, moins le reste qui se trouvait encore dans l’espace mort.",
+        "density": "La masse volumique d’une vapeur qui vient juste de cesser d’être humide. Nous avons ajusté la formule à une table de vapeur ; sur le domaine de cette page, elle s’en écarte d’environ un pour cent au plus.",
+        "left_out": "Sont laissés de côté : la vapeur qui devient eau sur les parois du cylindre, les pertes de pression dans les tuyaux et les conduits, les soupapes qui s’ouvrent et se ferment lentement, la compression du reste de vapeur au retour, les fuites et le frottement. La vapeur qui travaille se refroidit aussi et perd un peu plus de pression qu’ici. La bielle est supposée si longue que le piston se déplace pareillement dans les deux sens."
+      },
+      "sweet": {
+        "answer": "Elle coupe la vapeur tôt et la laisse se détendre. Si la soupape restait ouverte toute la course, la vapeur sortirait par la cheminée à pleine pression. Dans ce modèle, un kilowattheure coûte alors 21,8 kg de vapeur ; coupée après 30 % de la course, c’est 11,6 kg, soit 47 % de moins. Et pour moins de vapeur, il faut brûler moins de charbon.",
+        "price": "Le prix, c’est la force. En moyenne, le piston pousse avec 334 kN quand la soupape reste ouverte, avec 228 si l’on coupe après 30 %, et après 10 % avec 134 seulement. C’est pourquoi une locomotive démarre en coupant tard, typiquement après 85 % de la course, et coupe plus tôt quand le train roule.",
+        "real": "Dans le modèle, à cette pression, il vaut toujours la peine de couper plus tôt, jusqu’à 10 %. En réalité, non. À l’université de l’Illinois, une locomotive de marchandises a roulé sur des galets ; le rapport a paru en 1915. À 32 km/h, elle consommait le moins quand la vapeur était coupée après 24 à 42 % de la course : de 16,5 à 16,6 kg par kilowattheure. Après 17 %, c’était de nouveau de 18,6 à 18,8 kg.",
+        "caption": "Ligne et cercle : le modèle avec votre réglage ci-dessus. Carrés : sept essais avec la locomotive de l’Illinois ; ils ne bougent pas, quoi que vous régliez.",
+        "walls": "La locomotive a demandé de 1,2 à 1,8 fois la vapeur du modèle, et l’écart est le plus grand quand on coupe tôt. Une raison principale : la vapeur qui sort refroidit le cylindre, et sur les parois plus froides une partie de la vapeur fraîche devient aussitôt de l’eau. Moins on laisse entrer de vapeur, plus cela compte. C’est aussi pourquoi on a fait travailler la vapeur dans deux ou trois cylindres à la suite : la température varie alors moins dans chacun.",
+        "coal": "Le charbon aussi a été pesé. À 32 km/h, la locomotive a demandé 27 % de charbon en moins pour le même travail quand la vapeur était coupée après 24 au lieu de 57 % de la course. Ce sont deux essais isolés, et une petite part seulement vient du cylindre : il a économisé 7 % de vapeur. Le reste est venu de la chaudière, qui, avec un feu plus calme, tirait plus de vapeur de chaque kilogramme de charbon.",
+        "links": "Comment une machine à vapeur garde sa vitesse, et ce que d’autres moteurs font de la chaleur :"
+      },
+      "symbols": {
+        "p": "la pression derrière le piston",
+        "p1": "la pression de la vapeur fraîche",
+        "p0": "la contre-pression de l’autre côté du piston",
+        "c": "la part de la course après laquelle la soupape se ferme",
+        "x": "la part de la course parcourue par le piston, de 0 à 1",
+        "eps": "l’espace mort, en part du volume de la course",
+        "pm": "la pression nette moyenne sur le piston",
+        "D": "la vapeur pour un kilowattheure",
+        "m": "la vapeur fraîche d’une course, par mètre cube de son volume",
+        "rho": "la masse volumique de la vapeur fraîche"
+      }
+    },
+    "checks": {
+      "cases": {
+        "steamlocomotive": {
+          "quarter": {
+            "title": "Coupée après un quart : 2,4 fois le travail",
+            "setting": "Coupure après 25 %, sans espace mort ni contre-pression.",
+            "reads": "Le travail par kilogramme de vapeur, comparé à la soupape ouverte.",
+            "why": "Compare avec le livre de Thurston sur la machine à vapeur, de 1878. Il arrondit ; la page donne 2,39."
+          },
+          "share": {
+            "title": "Après la coupure : 1,4 fois le travail d’avant",
+            "setting": "Coupure après 25 %, sans espace mort ni contre-pression.",
+            "reads": "Le travail après la coupure, divisé par le travail d’avant.",
+            "why": "Vérifie le partage de l’aire. Thurston écrit « un et deux cinquièmes » ; la page donne 1,39."
+          },
+          "simple": {
+            "title": "Échappement à l’air libre : 3,96 bar en moyenne",
+            "setting": "7,24 bar, coupure après un tiers, 3 % d’espace mort, 1,17 bar de contre-pression.",
+            "reads": "La pression nette moyenne sur le piston.",
+            "why": "Compare avec un exemple calculé d’un manuel de 1911. Il prend un facteur arrondi dans une table ; la page donne 3,98 bar."
+          },
+          "condensing": {
+            "title": "Avec un condenseur : 5,14 bar en moyenne",
+            "setting": "10,69 bar, coupure après un sixième, 5 % d’espace mort, 0,21 bar de contre-pression.",
+            "reads": "La pression nette moyenne sur le piston.",
+            "why": "Le deuxième exemple du même manuel, avec une forte détente. Son facteur 0,5 est arrondi plus grossièrement ; la page donne 5,23 bar."
+          },
+          "density": {
+            "title": "Un mètre cube de vapeur à 15,5 bar : 7,87 kg",
+            "setting": "Course entière à 15,54 bar, sans espace mort ni contre-pression.",
+            "reads": "La vapeur d’une course, divisée par le volume de la course.",
+            "why": "Vérifie la masse volumique avec une table de vapeur. La page donne 7,82 kg par mètre cube, 0,6 % de moins."
+          },
+          "mean": {
+            "title": "Tranche par tranche : 9,28 bar en moyenne",
+            "setting": "14,8 bar, coupure après 30 %, 11 % d’espace mort, 1,2 bar de contre-pression.",
+            "reads": "La pression nette moyenne sur le piston.",
+            "why": "Vérifie le logarithme sans l’utiliser.",
+            "step": "La course est coupée en 20 000 tranches égales. Dans chacune règnent 14,8 bar ou, après la coupure, 14,8 bar fois 0,41 divisé par le trajet plus 0,11. Leur moyenne, moins 1,2 bar, est 9,28 bar."
+          }
+        }
+      },
+      "symbols": {
+        "steamlocomotive_c": "la part de la course après laquelle la soupape se ferme",
+        "steamlocomotive_p1": "la pression de la vapeur fraîche",
+        "steamlocomotive_p0": "la contre-pression de l’autre côté du piston",
+        "steamlocomotive_eps": "l’espace mort, en part du volume de la course",
+        "steamlocomotive_pm": "la pression nette moyenne sur le piston",
+        "steamlocomotive_rho": "la masse volumique de la vapeur fraîche",
+        "steamlocomotive_p": "la pression derrière le piston",
+        "steamlocomotive_x": "la part de la course parcourue par le piston, de 0 à 1",
+        "steamlocomotive_g": "combien de fois plus de travail fournit chaque kilogramme de vapeur",
+        "steamlocomotive_Wa": "le travail après la coupure",
+        "steamlocomotive_Wo": "le travail avec la soupape ouverte"
+      }
+    }
+  }
+}

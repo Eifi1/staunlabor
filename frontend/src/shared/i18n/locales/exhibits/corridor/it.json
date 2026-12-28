@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "corridor": {
+      "at": {
+        "figure": "In un corridoio disegnato ci sono due figure, una davanti a sinistra, l’altra lontana a destra. Se nell’immagine sono alte uguali, quella in fondo di solito sembra più grande. Immagini così si chiamano illusione di Ponzo, dallo psicologo italiano Mario Ponzo.",
+        "do": "Cambiate la figura in fondo finché le due sembrano uguali, poi chiedete la risposta. Fatelo qualche volta, poi con i soli spigoli e infine senza corridoio.",
+        "private": "Le vostre regolazioni restano su questa pagina: nulla viene salvato, nulla viene inviato. È un gioco a occhio, non un esame della vista."
+      },
+      "view": {
+        "whole": "Due figure in un corridoio disegnato con piastrelle, porte e lampade, una davanti a sinistra, l’altra in fondo a destra",
+        "edges": "Due figure in un corridoio di cui sono disegnati solo gli spigoli",
+        "none": "Due figure su uno sfondo vuoto, negli stessi punti che nel corridoio",
+        "tries": "Tutti i tentativi su un asse da −20 % a +40 %, una riga per ogni sfondo",
+        "model": "Due figure uguali nel corridoio e tra loro, in un altro colore, una terza, disegnata grande come apparirebbe lì quella davanti"
+      },
+      "run": {
+        "title": "Rendetele uguali",
+        "hint": "La figura davanti è fissa, quella in fondo si cambia con il cursore. Conta la grandezza nell’immagine, non quella nel corridoio. La figura davanti cambia grandezza da un tentativo all’altro.",
+        "ground": "Sfondo",
+        "pick_whole": "Corridoio",
+        "pick_edges": "Solo spigoli",
+        "pick_none": "Vuoto",
+        "tell": "Mostra la risposta",
+        "next": "Prossimo tentativo",
+        "clear": "Cancella i tentativi",
+        "tall": "Grandezza della figura in fondo",
+        "tall_hint": "In unità del disegno. All’inizio è a turno troppo grande e troppo piccola.",
+        "caption_set": "La figura davanti resta com’è, quella in fondo si può cambiare.",
+        "caption_told": "Tratteggiato: quanto è alta nell’immagine la figura davanti.",
+        "caption_tries": "Ogni punto è un tentativo: di quanto sembrava più grande una figura in fondo di pari grandezza; meno vuol dire più piccola. La fascia chiara è l’intervallo al 95 % della media. Ciò che esce sta sul bordo.",
+        "status": {
+          "set": "Cambiate la figura in fondo finché le due sembrano uguali nell’immagine.",
+          "small": "Avete fatto la figura in fondo più piccola del {{set}} % rispetto a quella davanti. Disegnata uguale, sembrava quindi più grande del {{larger}} %.",
+          "tall": "Avete fatto la figura in fondo più grande del {{set}} % rispetto a quella davanti. Disegnata uguale, sembrava quindi più piccola del {{larger}} %.",
+          "exact": "Preciso: nell’immagine le due sono uguali.",
+          "again": "Un solo tentativo può essere un caso: fatene un altro.",
+          "directed": "Media di {{n}} tentativi: {{mean}} % ± {{band}} %. Lo zero è fuori: il vostro errore ha una direzione.",
+          "chance": "Media di {{n}} tentativi: {{mean}} % ± {{band}} %. Lo zero non è fuori: può ancora essere un caso.",
+          "full": "Dieci tentativi con questo sfondo bastano. Sceglietene un altro o cancellate i tentativi."
+        }
+      },
+      "play": {
+        "title": "Quanto sarebbe alto il gigante",
+        "hint": "Le due figure dello stesso colore sono sempre uguali nell’immagine. I cursori dicono quanto è lontana la seconda e quanto di ciò l’occhio mette in conto.",
+        "own": "Usa la mia media",
+        "caption": "Davanti a sinistra e in fondo a destra: due immagini uguali. In mezzo: quanto sarebbe grande lì una figura di 0,90 m, come quella davanti. I numeri valgono se il corridoio fosse vero.",
+        "far": "Distanza della figura in fondo",
+        "far_hint": "Quanto è lontana secondo il disegno. Quella davanti è a 3 m.",
+        "index": "Peso della profondità",
+        "index_hint": "Con 0 % conta solo l’immagine, con 100 % l’occhio prende il corridoio per vero. Il 14 % corrisponde a una misura, vedi sotto. Una media propria sotto zero viene presa come 0 %.",
+        "height_tile": "Nel corridoio sarebbe alta",
+        "seen_tile": "Quante volte più alta sembra",
+        "believed_tile": "Corrisponde a una distanza di",
+        "match_tile": "Sembra uguale se disegnata al",
+        "status": {
+          "beside": "Le due sono alla stessa distanza: sono uguali e in questo modello lo sembrano anche.",
+          "flat": "Nel corridoio la figura in fondo sarebbe alta {{height}} m. Se la profondità non conta, le due sembrano comunque uguali.",
+          "real": "Nel corridoio la figura in fondo sarebbe alta {{height}} m. Se la profondità conta del tutto, lo sembra anche: più grande del {{larger}} % di quella davanti.",
+          "between": "Nel corridoio la figura in fondo sarebbe alta {{height}} m. In questo modello sembra più grande di quella davanti solo del {{larger}} %."
+        }
+      },
+      "chart": {
+        "seen": "Quanto sembra",
+        "real": "Quanto sarebbe",
+        "times": "Volte la figura davanti",
+        "far": "Distanza della figura in fondo, m",
+        "caption": "Quante volte la figura davanti: quella in fondo se il corridoio fosse vero, e come appare secondo il modello. Il divario tra le due è la profondità che l’occhio non mette in conto."
+      },
+      "model": {
+        "answer": "Ciò che è più lontano dà un’immagine più piccola. Se due immagini sono uguali e una figura sta più indietro, questa dovrebbe essere in realtà più grande. L’occhio fa questo conto senza chiedere, e di solito ha ragione: per questo nessuno rimpicciolisce allontanandosi da noi. Nel disegno però nessuno sta più indietro. Il conto si fa lo stesso, e una parte ne resta in ciò che vediamo.",
+        "giant": "Ciò che il corridoio sostiene: a parità di immagine, la grandezza vera cresce con la distanza. Tre volte più lontano vuol dire tre volte più alto.",
+        "law": "Ciò che ne fa l’occhio: il rapporto delle distanze, elevato a un peso tra 0 e 1. Con 0 conta solo l’immagine, con 1 tutto il corridoio.",
+        "numbers": "In questo corridoio la figura in fondo sarebbe alta 2,70 m, un gigante accanto a quella davanti di 0,90 m. Così alta non sembra. Nel 2006 Scott Murray, Huseyin Boyaci e Daniel Kersten mostrarono due sfere in un corridoio disegnato: quella in fondo sembrava più grande di almeno il 17 %. Il peso è messo al 14 % perché il nostro corridoio dia lo stesso. È come se la figura non fosse a 9 m, ma solo a 3,50 m.",
+        "cues": "Se si toglie qualcosa al corridoio, l’illusione si indebolisce. Nel 2019 Gizem Yildiz e colleghi fecero confrontare a 16 persone degli anelli in un corridoio. Con spigoli e trame quello in fondo sembrava più grande del 9,2 %, con i soli spigoli del 7,2 %, con le sole trame del 4,9 %. Senza gli uni e le altre restava l’1,3 %, che non si distingue con sicurezza da zero.",
+        "limits": "Che un solo peso valga per ogni distanza è una nostra ipotesi; fu verificata all’aperto, non su immagini. Il 17 % è un limite inferiore ricavato da un’altra immagine, di cui l’articolo non dà la profondità in metri. Che anche la figura davanti possa sembrare un po’ più piccola, il modello non lo sa. E le persone sono diverse: il vostro peso può essere maggiore o minore.",
+        "debate": "Non tutti sono d’accordo. Una rassegna del 2022 parla di due campi. Per l’uno è la profondità nell’immagine a creare tutte le illusioni di questo tipo. Per l’altro la forma più semplice, due barre tra due linee oblique, non ha nulla a che fare con la profondità; lì potrebbe decidere la distanza dalle linee, che in alto sono più vicine alla barra."
+      },
+      "symbols": {
+        "H": "altezza della figura in fondo se il corridoio fosse vero",
+        "h": "altezza della figura davanti, 0,90 m",
+        "a": "distanza della figura davanti, 3 m",
+        "b": "distanza della figura in fondo",
+        "V": "quante volte quella davanti sembra alta quella in fondo",
+        "i": "peso della profondità, tra 0 e 1",
+        "m": "grandezza impostata della figura in fondo, divisa per quella della figura davanti",
+        "D": "metà della larghezza dell’intervallo al 95 % attorno alla media",
+        "t": "valore dalla tabella della distribuzione t",
+        "s": "dispersione dei tentativi",
+        "n": "numero dei tentativi"
+      },
+      "computed": {
+        "reading": "Così la pagina legge la vostra regolazione: chi deve rimpicciolire la figura in fondo finché sembra uguale, prima la vedeva più grande, nel rapporto inverso. Ne segue il peso della profondità.",
+        "band": "Con quanta precisione si conosce la media di più tentativi dipende da quanto sono dispersi e da quanti sono.",
+        "drawing": "Il corridoio è disegnato come lo vedrebbe un solo occhio fermo: due volte più lontano vuol dire grande la metà. Pavimento, porte e lampade seguono la stessa regola; solo le figure no.",
+        "yours": "La pagina calcola con i vostri tentativi. La figura in fondo parte a turno troppo grande e troppo piccola, perché si tende a fermarsi vicino all’inizio."
+      },
+      "sweet": {
+        "turn": "Capovolgete l’immagine, è più facile con un telefono. In un esperimento riportato dall’articolo del 2019 l’illusione era forte quando le linee si incontravano in alto. Capovolta, con il punto di fuga in basso, non ne restava nulla. Un pavimento che si allontana sopra di noi si vede di rado nella vita di tutti i giorni.",
+        "brain": "Il gigante si può seguire fin nel cervello. Murray e colleghi misurarono quanta superficie occupano le due sfere nella prima corteccia visiva. Benché uguali sulla retina, quella in fondo ne occupava di più.",
+        "room": "Qui è il contrario: la stanza nasconde che qualcuno è più lontano, e così una persona diventa un nano:",
+        "moon": "Anche la luna sembra più grande sopra l’orizzonte che alta nel cielo, benché la sua immagine non sia più grande. Una delle spiegazioni è la stessa:",
+        "misjudge": "Due barre tra le rotaie, la forma più semplice di questa illusione, e altre lunghezze stimate male:"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "corridor_V0": "lo stesso senza spigoli né trame",
+        "corridor_V1": "parte dei soli spigoli",
+        "corridor_V2": "parte delle sole trame",
+        "corridor_V": "quante volte quella davanti sembra alta quella in fondo",
+        "corridor_i": "peso della profondità, tra 0 e 1",
+        "corridor_b": "distanza della figura in fondo",
+        "corridor_a": "distanza della figura davanti, 3 m"
+      },
+      "cases": {
+        "corridor": {
+          "word": {
+            "title": "Il corridoio preso per vero: tre volte più alta",
+            "setting": "Distanza 9 m, peso 100 %.",
+            "reads": "A parità di immagine la grandezza vista va con la distanza vista, e questa è tre volte maggiore.",
+            "why": "Verifica un estremo del modello con la regola da manuale che lega grandezza e distanza."
+          },
+          "index": {
+            "title": "Più grande del 17 %: peso 0,143",
+            "setting": "Distanza 9 m; il cursore sta sul 14 % arrotondato.",
+            "reads": "Il peso con cui una figura tre volte più lontana sembra 1,17 volte più alta.",
+            "why": "Verifica come la pagina ricava il peso da una regolazione. Il valore iniziale della pagina è scelto da qui, quindi la misura non conferma il modello.",
+            "step": "Da V = (b/a) elevato a i segue i come quoziente di due logaritmi, in qualsiasi base. Che il corridoio disegnato della misura fosse profondo come il nostro è supposto: la fonte non lo dice."
+          },
+          "half": {
+            "title": "Metà del peso: radice di tre",
+            "setting": "Distanza 9 m, peso 50 %.",
+            "reads": "La figura in fondo sembra 1,73 volte più alta.",
+            "why": "Verifica l’ultimo punto della curva e la forma della legge tra i suoi due estremi.",
+            "step": "La fonte dà la grandezza vera come grandezza vista per (d/t) elevato a (1 − i). Per due immagini uguali le grandezze vere stanno come le distanze, 3; diviso per 3 elevato a (1 − i) resta 3 elevato a i, cioè √3 con i = ½."
+          },
+          "bare": {
+            "title": "Senza corridoio: 101,3 % misurato",
+            "setting": "Peso 0 %.",
+            "reads": "Quanto sembrava grande l’anello su sfondo vuoto, in percentuale dell’altro; il modello dà 100 %.",
+            "why": "Verifica che senza profondità non resti nulla. La media di 16 persone è nota solo a circa l’1,6 %; il 100 % vi rientra."
+          },
+          "cues": {
+            "title": "Spigoli e trame insieme: 109,2 % misurato",
+            "setting": "Distanza 9 m; il cursore sta sul 10 % arrotondato.",
+            "reads": "Ciascuno dei due indizi da solo, rispetto allo sfondo vuoto, poi i due insieme: il modello dà 111,0 %.",
+            "why": "Verifica se i pesi di due indizi si possono sommare. Torna di poco: la misura è nota a circa il 2,4 % e il modello sta 1,8 più in alto."
+          },
+          "earlier": {
+            "title": "Una misura più vecchia: 130 %",
+            "setting": "Distanza 9 m; il cursore sta sul 25 % arrotondato.",
+            "reads": "I soli spigoli davano il 10 %, le sole trame il 20 %, insieme il 30 %; il modello dà 132 %.",
+            "why": "La stessa verifica su cifre del 1969, come le riporta l’articolo del 2019. Lì le trame contavano più degli spigoli; nel 2019 la differenza tra i due era troppo piccola per esserne sicuri."
+          }
+        }
+      }
+    }
+  }
+}

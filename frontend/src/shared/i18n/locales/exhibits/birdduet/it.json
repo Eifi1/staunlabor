@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "birdduet": {
+      "at": {
+        "bird": "Alcuni uccelli canori emettono due note insieme, e le due non devono per forza accordarsi. In una gazza australiana (Gymnorhina tibicen) si sono misurati 1538 Hz a sinistra e 1775 Hz a destra: circa due semitoni e mezzo di distanza, un passo che nessun pianoforte ha.",
+        "organ": "L’organo vocale degli uccelli, la siringe, non sta in alto nella gola ma in basso, dove la trachea si divide in due rami. Negli uccelli canori ogni ramo ha una propria coppia di cuscinetti carnosi, le labbra. Quando l’aria vi passa in mezzo, vibrano.",
+        "page": "La pagina mostra entrambe le cose: a sinistra la biforcazione della trachea con le labbra che vibrano, a destra le altezze nel tempo, come in un sonogramma. Sotto c’è il suono che i due lati formano insieme."
+      },
+      "play": {
+        "title": "Due note, ciascuna per conto suo",
+        "hint": "Fate salire una nota e scendere l’altra. Poi chiudete un lato.",
+        "way": "I due lati cantano",
+        "way_duet": "insieme",
+        "way_relay": "a turno",
+        "open": "Aperto",
+        "open_both": "entrambi",
+        "open_left": "solo sinistro",
+        "open_right": "solo destro",
+        "magpie": "Gazza australiana",
+        "mockingbird": "Mimo poliglotta",
+        "semitones": "st",
+        "left_hz": "Nota sinistra, inizio",
+        "left_hz_hint": "L’altezza a cui canta il lato sinistro all’inizio della sillaba.",
+        "left_glide": "La nota sinistra scivola di",
+        "left_glide_hint": "In semitoni (st) sull’intera sillaba; un meno significa verso il basso. 12 semitoni sono un’ottava, il doppio della frequenza.",
+        "right_hz": "Nota destra, inizio",
+        "right_hz_hint": "L’altezza a cui canta il lato destro all’inizio della sillaba.",
+        "right_glide": "La nota destra scivola di",
+        "right_glide_hint": "In semitoni (st) sull’intera sillaba; un meno significa verso il basso.",
+        "high_hz": "Inizio, lato destro",
+        "high_hz_hint": "Il cardinale rosso inizia queste sillabe tra 6 e 7 kHz, cioè tra 6000 e 7000 Hz.",
+        "switch_hz": "Passaggio a sinistra",
+        "switch_hz_hint": "A questa altezza subentra il lato sinistro. Nel cardinale rosso di solito tra 3500 e 4000 Hz.",
+        "low_hz": "Fine, lato sinistro",
+        "low_hz_hint": "Il cardinale rosso scende fino a circa 2000 Hz.",
+        "time": "Momento nella sillaba",
+        "time_hint": "Qui la sillaba dura mezzo secondo. È una nostra scelta.",
+        "listen": "Ascolta",
+        "sound_hint": "Tenete prima basso il volume. Sentite la sillaba al suo vero ritmo, fatta di due toni sinusoidali puri. Non è la registrazione di un uccello.",
+        "caption": "La siringe vista da dietro, rallentata dieci volte; le labbra sono disegnate altre cento volte più lente e molto ingrandite. Linee spesse: le altezze dei due lati. Tratteggiata: come andrebbe la nota destra se fosse un armonico della sinistra. Sotto, dieci millesimi di secondo del suono, a colori il suo crescere e calare quando suonano entrambi i lati.",
+        "left_tile": "Lato sinistro",
+        "right_tile": "Lato destro",
+        "difference_tile": "Differenza",
+        "swell_tile": "Da un massimo all’altro",
+        "status": {
+          "moves": "La nota destra sta prima {{from}}, alla fine {{to}} semitoni sopra la sinistra (meno: sotto). Gli armonici di una sola voce manterrebbero la loro distanza.",
+          "kept": "La nota destra resta {{from}} semitoni sopra la sinistra (meno: sotto). Dalle sole linee potrebbero essere anche due armonici di una sola voce.",
+          "same": "I due lati cantano la stessa nota: se ne sente una sola.",
+          "only_left": "È aperto solo il lato sinistro, quindi suona una nota sola: {{from}} Hz all’inizio, {{to}} Hz alla fine.",
+          "only_right": "È aperto solo il lato destro, quindi suona una nota sola: {{from}} Hz all’inizio, {{to}} Hz alla fine.",
+          "relay_both": "Il lato destro comincia a {{high}} kHz; a {{change}} kHz subentra il sinistro e scende fino a {{low}} kHz. In questo modello non si vede alcuna giuntura.",
+          "relay_left": "È aperto solo il lato sinistro: manca l’inizio, da {{high}} a {{change}} kHz, e solo dopo si sente il suono, fino a {{low}} kHz.",
+          "relay_right": "È aperto solo il lato destro: la nota scivola da {{high}} a {{change}} kHz e si interrompe. Manca il tratto fino a {{low}} kHz."
+        }
+      },
+      "view": {
+        "label": "La siringe, le altezze dei suoi due lati e il suono",
+        "windpipe": "Trachea",
+        "left": "sinistra",
+        "right": "destra",
+        "sings": "canta",
+        "silent": "tace",
+        "sound": "Suono, 10 ms attorno al momento"
+      },
+      "model": {
+        "intro": "Nel modello ogni lato canta un tono sinusoidale puro, entrambi ugualmente forti, e nessuno influenza l’altro. Lungo la sillaba ogni nota scivola come l’orecchio misura i passi: in tempi uguali, lo stesso numero di semitoni. Nell’immagine, la cui altezza è divisa in ottave, ne risulta una linea retta.",
+        "glide": "L’altezza al tempo t: dopo l’intera sillaba si è spostata di g semitoni, e dodici di essi raddoppiano la frequenza.",
+        "sum": "Il suono è la somma di due onde sinusoidali. Riscritta, è un’oscillazione rapida la cui ampiezza cresce e cala più lentamente.",
+        "swell": "Il suono cresce tante volte al secondo quanta è la differenza tra le due frequenze. Per la gazza australiana sono 1775 − 1538 = 237 volte, una ogni 4,2 ms. Proprio questo andamento i ricercatori hanno trovato nella registrazione mentre cantavano entrambi i lati.",
+        "interval": "La distanza tra le due note in semitoni. Conta il rapporto tra le frequenze, non la loro differenza.",
+        "overtones": "Anche una sola voce contiene più note: i suoi armonici, al doppio, al triplo, al quadruplo della frequenza più bassa. Se la voce scivola, scivolano tutti con lei e ogni rapporto resta. All’inizio la nota destra sta qui un’ottava sopra la sinistra e potrebbe esserne il primo armonico superiore. Alla fine restano tre semitoni: una voce sola non può farlo.",
+        "left_out": "Sono tralasciati gli armonici propri di ogni lato, ciò che trachea e becco fanno al suono, il respiro e ogni effetto di un lato sull’altro. Durata e andamento della sillaba sono una nostra scelta; misurate sono solo le coppie di note dei due uccelli che si possono scegliere. Anche nel mimo la nota più alta veniva dal lato destro."
+      },
+      "computed": {
+        "no_steps": "Nulla è calcolato a passi di tempo: altezza, suono e ampiezza seguono in ogni istante direttamente da formule.",
+        "turns": "Quante volte un lato ha oscillato fino al tempo t: l’altezza sommata nel tempo. Se la nota resta uguale (g = 0), è semplicemente la frequenza per il tempo.",
+        "change": "Se i lati cantano a turno, questa formula dice dopo quale parte della sillaba subentra il sinistro. Da 7 a 2 kHz passando per 3,75 è quasi esattamente la metà.",
+        "sound": "Ciò che sentite è la stessa somma, calcolata valore per valore; solo l’inizio e la fine sono sfumati, per evitare uno schiocco."
+      },
+      "sweet": {
+        "answer": "L’uccello ha due sorgenti sonore. Il suo organo vocale sta alla biforcazione della trachea, e ciascuno dei due rami ha labbra proprie, regolate separatamente. Per questo una nota può salire mentre l’altra scende.",
+        "human": "Anche le persone possono far sentire due note insieme, nel canto armonico. Modellano bocca e faringe in modo che un armonico della propria voce risalti. Ma la seconda nota resta sempre un multiplo della prima.",
+        "relay": "Due sorgenti servono anche a turno. Il cardinale rosso canta sillabe che cominciano a 6 o 7 kHz e scendono d’un fiato fino a 2 kHz. La parte acuta la canta il lato destro, quella grave il sinistro; di solito cambia tra 3,5 e 4 kHz, con tanta precisione che né l’orecchio né il sonogramma tradiscono la giuntura.",
+        "canary": "Anche nel canarino i lati sono accordati in modo diverso: le note sotto circa 2,6 kHz vengono per lo più da sinistra, quelle sopra circa 3,5 kHz da destra.",
+        "caution": "Eppure due linee in un sonogramma non provano due lati. Nei mimi si sono trovati anche suoni in cui un solo lato produceva insieme due note senza rapporto. Se ne fu certi solo misurando separatamente il flusso d’aria di ogni lato. Il modello qui non conosce questo caso.",
+        "links": "Affini:"
+      },
+      "symbols": {
+        "f": "altezza al tempo t",
+        "f0": "altezza all’inizio della sillaba",
+        "g": "scivolamento sull’intera sillaba, in semitoni",
+        "t": "tempo dall’inizio della sillaba",
+        "T": "durata della sillaba",
+        "p": "suono; un lato solo ha ampiezza 1",
+        "n": "oscillazioni fino al tempo t",
+        "nL": "oscillazioni del lato sinistro finora",
+        "nR": "oscillazioni del lato destro finora",
+        "I": "distanza tra le note, in semitoni",
+        "fL": "frequenza della nota sinistra",
+        "fR": "frequenza della nota destra",
+        "tw": "momento del passaggio",
+        "fh": "altezza all’inizio, lato destro",
+        "fw": "altezza al passaggio",
+        "fl": "altezza alla fine, lato sinistro"
+      }
+    },
+    "checks": {
+      "cases": {
+        "birdduet": {
+          "magpie": {
+            "title": "La gazza australiana, misurata",
+            "setting": "Sinistra 1538 Hz, destra 1775 Hz, entrambe costanti.",
+            "reads": "Le due note differiscono di 237 Hz, e altrettante volte al secondo il suono cresceva nella registrazione.",
+            "why": "Verifica che i due lati semplicemente si sommino: così anche i ricercatori hanno letto la loro registrazione."
+          },
+          "period": {
+            "title": "Da un massimo all’altro",
+            "setting": "Le stesse due note della gazza australiana.",
+            "reads": "Tra due massimi passano 4,2 ms.",
+            "why": "Verifica il tempo che si vede in basso nell’immagine. La fonte dà un decimale, perciò è ammesso l’1,2 %."
+          },
+          "mockingbird": {
+            "title": "Il mimo poliglotta, misurato",
+            "setting": "Sinistra 2145 Hz, destra 2695 Hz, entrambe costanti.",
+            "reads": "La differenza è di 550 Hz, quanto l’andamento misurato.",
+            "why": "Verifica lo stesso su un secondo uccello e con altre note."
+          },
+          "interval": {
+            "title": "Tra i tasti",
+            "setting": "Le due note della gazza australiana.",
+            "reads": "La nota destra sta 2,48 semitoni sopra la sinistra, quasi a metà strada tra due e tre tasti.",
+            "why": "Verifica la distanza che la pagina dà in semitoni.",
+            "step": "La fonte dà solo le due frequenze. Si cerca quale parte di un’ottava forma il loro rapporto: l’esponente di 2 si restringe dimezzando più volte l’intervallo e si moltiplica per dodici. La pagina usa il logaritmo."
+          },
+          "relay": {
+            "title": "Il cardinale cambia a metà strada",
+            "setting": "A turno: da 7000 Hz a 2000 Hz passando per 3750 Hz, il centro dell’intervallo indicato.",
+            "reads": "La parte della sillaba che spetta al lato destro: 0,498, quasi esattamente la metà.",
+            "why": "Verifica quando cambia il colore nell’immagine. Che la nota scenda degli stessi semitoni in tempi uguali è una nostra ipotesi.",
+            "step": "La fonte dà solo inizio, passaggio e fine. Qui l’altezza cala a piccoli passi uguali di un decimillesimo, e si conta quanti ne servono fino al passaggio e quanti fino alla fine."
+          }
+        }
+      },
+      "symbols": {
+        "birdduet_Df": "differenza delle due note",
+        "birdduet_fR": "nota destra",
+        "birdduet_fL": "nota sinistra",
+        "birdduet_Ts": "tempo da un massimo all’altro",
+        "birdduet_I": "distanza tra le note, in semitoni",
+        "birdduet_S": "parte del lato destro nella sillaba",
+        "birdduet_N": "passi fino all’altezza f",
+        "birdduet_f": "altezza raggiunta",
+        "birdduet_q": "ciò che un passo lascia dell’altezza"
+      }
+    }
+  }
+}

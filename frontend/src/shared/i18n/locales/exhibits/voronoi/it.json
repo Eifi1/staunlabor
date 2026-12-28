@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "voronoi": {
+      "at": {
+        "task": "Su un terreno ci sono dei pozzi, e ogni casa prende l’acqua dal più vicino. Dove passa il confine tra due pozzi, e quanto terreno serve ciascuno?",
+        "page": "Qui sposta pozzi e una casa e vede i confini muoversi con loro. Poi lasci che ogni pozzo vada al centro del suo campo, ancora e ancora: i campi diventano più uniformi. Disegnati come un manto, ricordano una giraffa reticolata."
+      },
+      "view_land": "Mappa: pozzi numerati, intorno a ciascuno il suo campo con confini diritti, e una casa con la sua strada fino al pozzo più vicino",
+      "view_coat": "Gli stessi campi come manto: macchie marroni con fughe chiare in mezzo",
+      "view_chart": "Diagramma: la strada tipica fino al pozzo più vicino dopo ogni giro e, tratteggiato, il limite posto da esagoni uguali",
+      "play": {
+        "title": "Dividere il terreno",
+        "hint": "Trascini un pozzo o la casa in un altro luogo, oppure tocchi il terreno per mettervi la casa. Poi avvii la centratura.",
+        "start": "All’inizio i pozzi stanno",
+        "starts": {
+          "scattered": "a caso",
+          "grid": "in griglia quadrata",
+          "london": "come a Londra nel 1854"
+        },
+        "look": "Disegnato come",
+        "looks": {
+          "map": "mappa",
+          "coat": "manto di giraffa"
+        },
+        "rounds": "Giri",
+        "rounds_hint": "In un giro ogni pozzo va al centro del suo campo, poi il terreno viene diviso di nuovo. Tra due giri i pozzi scivolano in linea retta.",
+        "count": "Numero di pozzi",
+        "house_x": "Casa, dal bordo sinistro",
+        "house_y": "Casa, dal bordo inferiore",
+        "again": "Distribuire di nuovo",
+        "caption_map": "Cerchi: i pozzi. Croci: i centri dei campi, dove vanno i pozzi. A colori: il campo in cui si trova la casa.",
+        "caption_coat": "Le macchie sono i campi dei pozzi, con una fuga chiara in mezzo. I pozzi stessi non sono disegnati.",
+        "london": "Il numero 7 è la pompa di Broad Street. Prima del primo giro le 13 pompe stanno come sulla mappa di John Snow.",
+        "chart_caption": "Il punto rappresenta il terreno come è disegnato sopra. Con questo numero di pozzi nessuno scende sotto la linea tratteggiata.",
+        "status": {
+          "own": "La casa appartiene al pozzo {{well}}, la strada è lunga {{near}} m. Fino al pozzo {{second}} sarebbero {{far}} m.",
+          "border": "La casa sta su un confine: il pozzo {{well}} e il pozzo {{second}} sono ugualmente lontani, {{near}} m.",
+          "corner": "La casa sta su un angolo: almeno tre pozzi sono ugualmente lontani, {{near}} m, tra cui il pozzo {{well}} e il pozzo {{second}}.",
+          "even": "Tutte le {{patches}} macchie appartengono a campi di grandezza quasi uguale.",
+          "coat": "Il più grande dei {{patches}} campi è {{ratio}} volte il più piccolo. Centrando, le grandezze per lo più si avvicinano."
+        },
+        "tiles": {
+          "typical": "Strada tipica fino al pozzo",
+          "farthest": "Strada più lunga",
+          "largest": "Campo più grande",
+          "smallest": "Campo più piccolo"
+        }
+      },
+      "chart": {
+        "axis_y": "Strada tipica fino al pozzo più vicino, in m",
+        "hexagon": "Limite: soltanto esagoni uguali",
+        "axis_x": "Giri"
+      },
+      "model": {
+        "intro": "Il terreno è un quadrato di 1500 m di lato, cioè 225 ettari. Ogni luogo appartiene al pozzo che gli è più vicino, misurato in linea d’aria. Una divisione così si chiama diagramma di Voronoi, dal matematico Georgij Voronoj.",
+        "nearest": "Il luogo x sta nel campo del pozzo i se nessun altro pozzo j gli è più vicino.",
+        "cut": "Dove passa il confine? Con due soli pozzi, esattamente a metà: li si unisce con una linea e per il suo punto medio se ne traccia un’altra, ad angolo retto.",
+        "border": "Tutti i luoghi su questa retta sono ugualmente lontani dai due pozzi. La formula dice: la strada dal punto medio al luogo è ad angolo retto con la linea che unisce i pozzi.",
+        "corner": "Con più pozzi si taglia il terreno una volta per ciascuno degli altri pozzi, lungo la sua retta. Quello che resta è il campo: un poligono con lati diritti e senza angoli rientranti. In un angolo all’interno del terreno, tre o più pozzi sono ugualmente lontani.",
+        "snow": "Nel 1854 scoppiò il colera a Londra, nel quartiere di Soho. Il medico John Snow indagò su 83 decessi. Solo 10 avvennero in case nettamente più vicine a un’altra pompa, 73 nella zona della pompa di Broad Street. E di quei dieci casi, cinque famiglie prendevano comunque sempre l’acqua lì, e tre bambini andavano a scuola lì vicino.",
+        "line": "Più tardi Snow tracciò sulla sua mappa una linea attorno alla pompa: da lì Broad Street era lontana quanto una delle pompe vicine. Ma lui misurò la via più breve lungo le strade. La nostra pagina usa la linea d’aria, perciò qui il campo ha un’altra forma.",
+        "giraffe": "La giraffa reticolata ha macchie marroni con molti angoli, separate da sottili linee chiare. Assomiglia a un diagramma di Voronoi, ma non vuol dire che le macchie nascano così. Un modello di ricerca fa dividere cellule della pelle che agiscono le une sulle altre; qui non lo calcoliamo.",
+        "link_zebra": "Un altro modello per i manti degli animali, con due sostanze, si trova in"
+      },
+      "computed": {
+        "rule": "La centratura va a giri: ogni pozzo va al centro del suo campo, poi si divide di nuovo. Il metodo fu proposto da Stuart Lloyd nel 1957, per la trasmissione di segnali.",
+        "centre": "Il centro è il baricentro del campo. Lo si divide in triangoli, ciascuno dal pozzo a un lato, e si fa la media dei loro baricentri; i triangoli grandi contano di più.",
+        "typical": "Quanto è buona una divisione? Per ogni luogo la pagina prende il quadrato della strada fino al suo pozzo, fa la media su tutto il terreno ed estrae la radice. Così le strade lunghe contano più che in una media comune.",
+        "better": "Ecco perché centrare aiuta: la prima parte non dipende dal pozzo, la seconda sparisce quando il pozzo sta al centro. Se poi si divide di nuovo, ogni luogo riceve un pozzo che è al massimo lontano come prima. Nessun giro allunga la strada tipica.",
+        "hexagon": "Di meno non si può: così lunga sarebbe la strada tipica se tutti i campi fossero esagoni regolari della stessa grandezza. László Fejes Tóth ha dimostrato che n pozzi in un quadrato non fanno mai meglio. Un quadrato non si può riempire così senza resto, perciò rimane sempre una differenza.",
+        "numbers": "Nell’esempio iniziale, con 20 pozzi, la strada tipica è prima di 247 m, dopo un giro di 170 m e dopo sessanta giri di 138 m. Il limite è a 134 m. Il campo più grande si riduce da 29,2 a 13,0 ettari, il più piccolo cresce da 2,8 a 8,8.",
+        "left_out": "Non calcolato: strade, colline, quanta acqua dà un pozzo e quanta gente abita dove. Al bordo il terreno semplicemente finisce; dei pozzi all’esterno toglierebbero qualcosa ai campi di lì. I pozzi distribuiti a caso stanno qui ad almeno 90 m l’uno dall’altro."
+      },
+      "sweet": {
+        "trick": "Nessuno pianifica l’intero terreno. Ogni pozzo conosce solo il proprio campo e va al suo centro. Eppure l’insieme diventa uniforme, perché ogni spostamento sposta anche i confini con i vicini.",
+        "first": "Il più succede subito. Nell’esempio iniziale la strada tipica si accorcia di 109 m in sessanta giri, e 77 m li fa già il primo.",
+        "grid": "Ma il metodo non trova per forza il meglio. Nella griglia quadrata ogni pozzo sta già al centro, quindi nulla si muove: 153,1 m, mentre il limite è a 150,2 m. Trascini un solo pozzo un po’ di lato e poi avvii. Nelle nostre prove la griglia non è mai tornata; è finita per lo più a 152,9 m, un po’ meglio.",
+        "link_honeycomb": "Perché le api costruiscono esagoni si trova in"
+      },
+      "symbols": {
+        "x": "un luogo sul terreno",
+        "pi": "luogo del pozzo i",
+        "pj": "luogo di un qualsiasi altro pozzo j",
+        "way": "distanza in linea d’aria",
+        "xb": "un luogo sul confine",
+        "m": "punto medio tra i due pozzi",
+        "pij": "luoghi dei due pozzi",
+        "s": "centro del campo, il suo baricentro",
+        "A": "area del campo",
+        "Dk": "area del triangolo tra il pozzo e il lato k",
+        "ck": "baricentro di questo triangolo",
+        "w": "strada tipica fino al pozzo più vicino",
+        "F": "area di tutto il terreno",
+        "Zi": "campo del pozzo i",
+        "w6": "minima strada tipica possibile",
+        "n": "numero di pozzi"
+      }
+    },
+    "checks": {
+      "cases": {
+        "voronoi": {
+          "broad": {
+            "title": "Il campo di Broad Street: 21,7 ha",
+            "setting": "Londra nel 1854, prima del primo giro.",
+            "reads": "L’area del campo della pompa 7; l’immagine lo mostra a colori.",
+            "why": "Verifica tutta la divisione su un campo calcolato da altri: un pacchetto di dati sulla mappa di Snow contiene gli angoli di tutti i 13 campi."
+          },
+          "border": {
+            "title": "Sul confine tra due pompe: 192,3 m",
+            "setting": "Londra nel 1854, la casa esattamente tra la pompa 6 e la pompa 7.",
+            "reads": "La strada dalla casa alla seconda pompa più vicina.",
+            "why": "Verifica che il confine stia a metà tra due pozzi: la strada fino al secondo più vicino è lunga come quella fino al più vicino.",
+            "step": "Le pompe distano 370,7 m in una direzione e 102,6 m nell’altra, in tutto √(370,7² + 102,6²) = 384,6 m. La metà è 192,3 m."
+          },
+          "corner": {
+            "title": "Su un angolo: tre pompe, a 284,1 m ciascuna",
+            "setting": "Londra nel 1854, la casa sull’angolo tra i campi 6, 7 e 8.",
+            "reads": "La strada dalla casa alla pompa più vicina.",
+            "why": "Verifica che in un angolo tre pozzi siano ugualmente lontani: è il centro del cerchio che passa per tutti e tre.",
+            "step": "Le tre pompe formano un triangolo con i lati di 384,6, 470,4 e 562,0 m. Il cerchio per i suoi vertici ha un raggio di 284,1 m."
+          },
+          "square": {
+            "title": "La griglia quadrata: 153,1 m",
+            "setting": "Griglia quadrata con 16 pozzi.",
+            "reads": "La strada tipica fino al pozzo.",
+            "why": "Verifica la strada tipica su un campo per il quale la si può calcolare a mano.",
+            "step": "Ogni campo è un quadrato di lato b = 1500/4 = 375 m con il pozzo al centro. La media del quadrato della strada è b²/12 in ciascuna delle due direzioni, in tutto b²/6, e 375/√6 = 153,1 m."
+          },
+          "hexagon": {
+            "title": "Il limite per 16 pozzi: 150,2 m",
+            "setting": "Griglia quadrata con 16 pozzi.",
+            "reads": "La linea tratteggiata del diagramma.",
+            "why": "Verifica il limite posto da esagoni uguali. Il numero sta in una tabella, la dimostrazione del limite nella seconda fonte."
+          },
+          "halves": {
+            "title": "Due pozzi dividono il terreno a metà: 484,1 m",
+            "setting": "Due pozzi distribuiti a caso, dopo sessanta giri.",
+            "reads": "La strada tipica fino al pozzo.",
+            "why": "Verifica la centratura fino alla quiete: due pozzi che partono da un punto qualsiasi finiscono al centro di due rettangoli uguali.",
+            "step": "Ogni metà misura 750 per 1500 m, con il pozzo al centro: √((750² + 1500²)/12) = 484,1 m."
+          }
+        }
+      },
+      "symbols": {
+        "voronoi_w": "strada tipica fino al pozzo",
+        "voronoi_b": "larghezza del campo",
+        "voronoi_h": "altezza del campo",
+        "voronoi_A": "area del campo",
+        "voronoi_xk": "angolo numero k del campo sulla mappa",
+        "voronoi_d": "strada dalla casa al pozzo",
+        "voronoi_a": "distanza tra le due pompe",
+        "voronoi_abc": "lati del triangolo formato dalle tre pompe",
+        "voronoi_K": "area di questo triangolo",
+        "voronoi_s": "metà del perimetro di questo triangolo",
+        "voronoi_G": "numero caratteristico dell’esagono, 0,080187537",
+        "voronoi_F": "area del terreno",
+        "voronoi_n": "numero di pozzi"
+      }
+    }
+  }
+}

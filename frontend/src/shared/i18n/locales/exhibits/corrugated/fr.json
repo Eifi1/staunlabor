@@ -1,0 +1,169 @@
+{
+  "experiments": {
+    "corrugated": {
+      "at": {
+        "sheet": "Une feuille A4 est posée au-dessus du vide entre deux tables. À plat, elle s’affaisse déjà sous son propre poids.",
+        "fold": "Pliez-la en zigzag, les plis d’un bord à l’autre du vide, et posez un livre dessus. Essayez ensuite quelques plis profonds, puis beaucoup de plis fins."
+      },
+      "view_sheet": "Une feuille de papier au-dessus d’un vide, vue de côté, le livre dessus, et en dessous la coupe des plis",
+      "view_chart": "Ce que porte la feuille selon le nombre de parois",
+      "view_trick": "Trois coupes de la feuille pliée : six, trente et quatre-vingts parois",
+      "cut": "Coupe : {{walls}} parois, {{height}} mm de haut",
+      "cut_flat": "Coupe : à plat",
+      "play": {
+        "title": "Pliez et chargez",
+        "hint": "Mettez d’abord la feuille à plat. Pliez-la de nouveau et cherchez le nombre de parois qui porte le plus.",
+        "fold": "Plier",
+        "flatten": "Mettre à plat",
+        "best": "Meilleur nombre",
+        "caption": "En haut, la feuille de côté : le bord supérieur est comprimé, le bord inférieur étiré, chacun dans sa couleur. En bas, la coupe des plis, 1,4 fois plus grande. Une feuille qui cède est seulement esquissée.",
+        "walls": "Nombre de parois",
+        "walls_hint": "Une paroi est la bande entre deux plis. Plus de parois, ce sont des parois plus étroites et des plis plus bas.",
+        "angle": "Pente des parois",
+        "angle_hint": "0°, c’est à plat. Plus les parois sont raides, plus la feuille pliée est haute et étroite.",
+        "load": "Poids du livre",
+        "load_hint": "Le modèle met tout le poids au milieu. C’est plus sévère qu’un livre posé à plat.",
+        "span": "Largeur du vide",
+        "paper": "Sorte de papier",
+        "paper_hint": "Le papier à copier ordinaire pèse 80 g/m². Un papier plus lourd est ici plus épais dans la même mesure.",
+        "carries": "Porte au plus",
+        "sheet": "La feuille pèse",
+        "stiffer": "Plus raide qu’à plat",
+        "height": "Hauteur des plis",
+        "wall": "Largeur d’une paroi",
+        "wall_note": "au mieux {{best}}",
+        "stress": "Pression au bord supérieur",
+        "stress_none": "affaissée",
+        "less": "moins de {{least}}",
+        "status": {
+          "holds": "Tient : sous {{load}} g, la feuille fléchit de {{sag}}. Dans le modèle, elle porte jusqu’à {{carries}} g, {{times}} fois son propre poids.",
+          "empty": "Tient : sous son propre poids, la feuille fléchit de {{sag}}. Dans le modèle, elle porte jusqu’à {{carries}} g, {{times}} fois son propre poids.",
+          "own": "La feuille cède déjà sous son propre poids. Dans le modèle, elle ne porte rien.",
+          "sag": "Sous {{load}} g, la feuille s’affaisse. Dans le modèle, cela arrive à partir de {{carries}} g.",
+          "crush": "Sous {{load}} g, le bord supérieur est écrasé et la feuille se plie. Dans le modèle, cela arrive à partir de {{carries}} g.",
+          "buckle": "Sous {{load}} g, les parois minces se voilent et la feuille se plie. Dans le modèle, cela arrive à partir de {{carries}} g."
+        }
+      },
+      "chart": {
+        "carries": "Porte (g)",
+        "walls": "Nombre de parois",
+        "buckle": "les parois se voilent",
+        "crush": "le bord supérieur est écrasé",
+        "sag": "la feuille s’affaisse",
+        "caption": "Ce que porte la feuille si l’on ne change que le nombre de parois. La couleur dit ce qui la fait céder. Point : votre feuille. Tirets : le livre."
+      },
+      "trick": {
+        "row": "{{walls}} parois : {{grams}} g",
+        "caption": "La même feuille, pliée avec la même pente, sur 20 cm : trop peu de parois, le meilleur nombre et trop de parois, avec ce qu’elle porte dans le modèle."
+      },
+      "model": {
+        "intro": "Quand la feuille fléchit, elle est comprimée en haut et étirée en bas. Entre les deux, une ligne garde sa longueur. Le papier proche de cette ligne n’aide guère, le papier éloigné aide beaucoup. C’est ce que mesure le moment quadratique :",
+        "area": "Chaque paroi compte par son aire et par le carré de la hauteur des plis. Des plis deux fois plus hauts rendent la feuille quatre fois plus raide. À plat, il ne reste que sa propre épaisseur.",
+        "area_numbers": "La feuille du début a 0,10 mm d’épaisseur et 20 parois, de 9,1 mm de haut. À plat, cela fait 0,020 mm⁴, pliée 151 mm⁴ : environ 7600 fois plus. Pas un gramme de papier n’a été ajouté.",
+        "sag": "La première partie est la flèche sous le propre poids, la seconde la flèche sous le livre au milieu.",
+        "sag_numbers": "Pliée, la feuille ne fléchit que de 0,8 mm sous 500 g, sur 20 cm. À plat, la formule donne 26 mm même sans livre. Elle ne vaut plus aussi loin : au-delà d’un dixième du vide, la feuille compte ici comme affaissée.",
+        "buckling_intro": "Être raide ne suffit pas. Les parois sont minces, et une paroi mince sous pression se dérobe sur le côté : elle se voile. Cela arrive à cette contrainte au bord supérieur :",
+        "buckling": "Des parois deux fois plus larges se voilent au quart de la contrainte. Le nombre 23,9 vaut pour une longue plaque fléchie dans son plan dont les bords peuvent tourner, comme à un pli.",
+        "buckling_numbers": "Au début, une paroi a 10,5 mm de large et se voile à 8,5 MPa. Le papier d’emballage supporte environ 20 MPa de compression ; on admet ici autant pour le papier à copier. La paroi se voile donc d’abord, à 575 g."
+      },
+      "computed": {
+        "intro": "La feuille tient jusqu’à ce qu’une de trois choses arrive : elle fléchit de plus d’un dixième du vide, son bord supérieur est écrasé ou ses parois se voilent. Pour les deux dernières, c’est le moment fléchissant au milieu qui compte :",
+        "moment": "À gauche, ce que le livre et la feuille font fléchir ; à droite, ce que supportent les plis : le plus petit entre l’écrasement et le voilement.",
+        "solved": "Tout est en formules fermées, il n’y a pas de pas de temps. Pour le meilleur nombre, la page les essaie tous, de 6 à 80.",
+        "paper": "La raideur et la densité ont été mesurées sur un papier à copier de 65 g/m². La page les prend pour toute sorte de papier et met la direction la plus raide le long des plis. Pour l’écrasement, aucune valeur de papier à copier n’a été trouvée. La moyenne de cinq papiers d’emballage la remplace, 19,7 MPa. On y a mesuré de 16,2 à 22,0. Avec ces deux valeurs, 28 ou 32 parois seraient les meilleures au début, au lieu de 30.",
+        "left_out": "On néglige qu’un zigzag s’écarte sous la charge et s’aplatit. Dans le modèle, ses bouts gardent leur forme, par exemple avec une bande adhésive. Manquent aussi les fibres cassées aux plis, les plis de travers et l’air humide. Tout cela affaiblit la feuille. En revanche, une paroi peut porter encore un peu plus après s’être voilée.",
+        "real": "Nous n’avons trouvé aucune mesure sur une feuille pliée qui indique le papier, les plis et le vide. Les grammes sont donc calculés, pas mesurés. Attendez-vous à des écarts."
+      },
+      "sweet": {
+        "answer": "Le pliage ne rend pas le papier plus solide, il le met debout. À plat, tout le papier est proche de la ligne qui n’est ni étirée ni comprimée. En zigzag, une bonne part se trouve loin au-dessus et au-dessous, et y résiste à la flexion. Au début, la feuille est ainsi environ 7600 fois plus raide qu’à plat.",
+        "limit": "Si des plis plus hauts étaient toujours meilleurs, quelques plis profonds suffiraient. Mais alors les parois sont larges et se voilent tôt. Beaucoup de plis fins ne se voilent pas, mais ils sont bas. Le mieux est entre les deux : dans le modèle, 30 parois de 7 mm de large portent 863 g, 173 fois le poids de la feuille.",
+        "board": "Le carton ondulé utilise la même chose. Sa cannelure la plus courante, appelée C, a 4,0 mm de haut, avec 128 ondes au mètre. Calculée comme un zigzag, elle a des parois de 5,6 mm, à peu près aussi larges que les meilleures ici. Là, des feuilles planes collées gardent l’onde en forme.",
+        "links": "Pourquoi la hauteur compte autant, la planche le montre aussi. Comment une chose mince se dérobe sous la pression, la règle le montre :"
+      },
+      "symbols": {
+        "I": "le moment quadratique de toute la coupe",
+        "n": "le nombre de parois",
+        "s": "la largeur d’une paroi",
+        "t": "l’épaisseur du papier",
+        "h": "la hauteur des plis",
+        "theta": "la pente des parois",
+        "w": "la flèche au milieu",
+        "q": "le poids de la feuille par mètre de vide",
+        "L": "la largeur du vide",
+        "E": "la raideur du papier le long des plis (module de Young)",
+        "Eq": "la raideur du papier en travers",
+        "nu": "le produit des deux coefficients de Poisson, 0,049",
+        "F": "le poids du livre, en force",
+        "sigmab": "la contrainte à laquelle une paroi se voile",
+        "sigmad": "la contrainte à laquelle le papier est écrasé",
+        "M": "le moment fléchissant que supportent les plis",
+        "c": "la distance de la ligne médiane au bord supérieur"
+      }
+    },
+    "checks": {
+      "cases": {
+        "corrugated": {
+          "zigzag": {
+            "title": "Le zigzag : 151 mm⁴",
+            "setting": "20 parois de 10,5 mm à 60°, papier de 80 g/m².",
+            "reads": "Le moment quadratique de la coupe.",
+            "why": "Vérifie la grandeur dont dépendent tous les autres nombres : ce qu’apporte le pliage.",
+            "step": "L’intégrale de la source sur une paroi inclinée, 10,5 mm × 0,1046 mm, donne 7,566 mm⁴. Vingt parois font 151,3 mm⁴."
+          },
+          "own_weight": {
+            "title": "À plat sur 10 cm : 1,62 mm",
+            "setting": "La feuille à plat sur un vide de 10 cm, sans livre.",
+            "reads": "De combien elle fléchit sous son propre poids.",
+            "why": "Vérifie la formule du propre poids là où elle vaut encore : à moins d’un dixième du vide."
+          },
+          "load": {
+            "title": "500 g sur les plis : 0,82 mm",
+            "setting": "20 parois à 60°, un vide de 20 cm, 500 g au milieu.",
+            "reads": "De combien le livre fait fléchir la feuille.",
+            "why": "Vérifie la formule d’une charge au milieu."
+          },
+          "buckling": {
+            "title": "La paroi se voile à 8,49 MPa",
+            "setting": "Des parois de 10,5 mm en papier de 0,1046 mm d’épaisseur.",
+            "reads": "La contrainte à laquelle elles se voilent.",
+            "why": "Vérifie la limite à laquelle la feuille cède au début.",
+            "step": "De 6,6 et 2,6 GPa, on prend la racine du produit, 4,14 GPa. Avec 23,9 pour la plaque fléchie et (0,1046/10,5)², la formule de la plaque donne 8,49 MPa."
+          },
+          "crushing": {
+            "title": "80 parois fines : 325 g",
+            "setting": "80 parois à 60°, un vide de 20 cm, 500 g au milieu.",
+            "reads": "Ce que porte la feuille.",
+            "why": "Vérifie l’autre limite : les parois étroites ne se voilent pas, mais le bord supérieur est écrasé.",
+            "step": "19,7 MPa au bord supérieur, à 1,16 mm au-dessus du milieu, font un moment de 0,160 N·m. On en retire le propre poids. Sur 20 cm, le reste équivaut à 325 g au milieu."
+          },
+          "best": {
+            "title": "Le meilleur nombre : 30 parois, 863 g",
+            "setting": "30 parois à 60°, un vide de 20 cm, 500 g au milieu.",
+            "reads": "Ce que porte la feuille avec le meilleur nombre.",
+            "why": "Vérifie la recherche du meilleur nombre, et donc l’astuce de cette page.",
+            "step": "Pour chaque nombre de 6 à 80, c’est la plus petite des deux charges qui compte. Avec 30 parois, 863 g jusqu’au voilement et 882 g jusqu’à l’écrasement. Avec 31, 892 et 853. Donc 30 est le mieux."
+          }
+        }
+      },
+      "symbols": {
+        "corrugated_I": "le moment quadratique de toute la coupe",
+        "corrugated_n": "le nombre de parois",
+        "corrugated_s": "la largeur d’une paroi",
+        "corrugated_t": "l’épaisseur du papier",
+        "corrugated_h": "la hauteur des plis",
+        "corrugated_theta": "la pente des parois",
+        "corrugated_w": "la flèche au milieu",
+        "corrugated_q": "le poids de la feuille par mètre de vide",
+        "corrugated_L": "la largeur du vide",
+        "corrugated_E": "la raideur du papier le long des plis (module de Young)",
+        "corrugated_Eq": "la raideur du papier en travers",
+        "corrugated_nu": "le produit des deux coefficients de Poisson, 0,049",
+        "corrugated_F": "le poids du livre, en force",
+        "corrugated_sigmab": "la contrainte à laquelle une paroi se voile",
+        "corrugated_sigmad": "la contrainte à laquelle le papier est écrasé",
+        "corrugated_M": "le moment fléchissant que supportent les plis",
+        "corrugated_c": "la distance de la ligne médiane au bord supérieur"
+      }
+    }
+  }
+}

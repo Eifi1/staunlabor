@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "electromagnet": {
+      "at": {
+        "crane": "Una grúa baja un disco redondo de hierro sobre el techo de un coche. Con corriente, el coche queda colgado. Sin corriente, cae. Dentro del disco hay una bobina: muchas vueltas de hilo de cobre envueltas en hierro. Solo mientras circula corriente es un imán fuerte.",
+        "see": "A la izquierda, la grúa levanta el coche. A la derecha se ve el imán cortado: en el centro el núcleo de hierro, alrededor la bobina, fuera la pared de hierro y debajo un trozo de techo. Los hilos tienen color mientras circula corriente. Las líneas muestran el campo magnético, que da la vuelta por el hierro y el techo."
+      },
+      "view_scene": "Un imán de grúa sobre un coche o con el coche colgado, y al lado el imán cortado con núcleo, bobina y líneas de campo",
+      "view_pull": "La fuerza de atracción en toneladas según la corriente, con el entrehierro elegido y sin entrehierro, con el límite del hierro",
+      "scene": {
+        "cut": "Cortado",
+        "gap": "Entrehierro: {{gap}} mm",
+        "field": "Campo: {{field}} T"
+      },
+      "chart": {
+        "along": "Corriente en amperios",
+        "limit": "Límite del hierro, en toneladas",
+        "flat": "sin entrehierro, en toneladas",
+        "yours": "su entrehierro, en toneladas"
+      },
+      "play": {
+        "title": "Con corriente, sin corriente",
+        "hint": "Levante el coche y déjelo caer. Cambie después el entrehierro mientras cuelga.",
+        "caption": "Cuantas más líneas, más fuerte es el campo; cuatro a cada lado significan que el hierro está casi lleno. El techo de la derecha está dibujado mucho más grueso de lo que es. La grúa levanta 3 m, y la caída libre desde ahí dura 0,78 s.",
+        "current": "Corriente",
+        "turns": "Vueltas",
+        "turns_hint": "El sitio para la bobina no cambia. Por eso, más vueltas significa hilo más fino.",
+        "gap": "Entrehierro",
+        "gap_hint": "La capa de aire entre hierro y hierro: pintura, óxido, suciedad y la curva del techo, calculada igual en los dos polos.",
+        "car": "Coche",
+        "turn_on": "Dar corriente",
+        "turn_off": "Cortar la corriente",
+        "carries": "Puede sostener",
+        "field": "Campo magnético",
+        "heat": "Calor en la bobina",
+        "status": {
+          "off": "Sin corriente: en este modelo el imán no atrae nada.",
+          "holds": "Con corriente: el imán puede sostener {{pull}} kg. Basta para el coche de {{car}} kg.",
+          "weak": "Con corriente, pero demasiado débil: el imán solo puede sostener {{pull}} kg y el coche pesa {{car}} kg. Con {{turns}} vueltas y este entrehierro harían falta {{least}} A."
+        }
+      },
+      "model": {
+        "intro": "Una corriente crea un campo magnético alrededor de su hilo. En una bobina se suman los campos de todas las vueltas. El hierro de dentro refuerza mucho el campo: sus diminutos dominios magnéticos se alinean y ayudan.",
+        "loop": "A la izquierda está lo que impulsa la bobina: vueltas por corriente. A la derecha, lo que el campo gasta en su vuelta, primero en el hierro y luego en los dos entrehierros.",
+        "gap": "El aire sale caro. Con los valores del principio de la página, el 99 % del impulso se va en los dos entrehierros de 20 mm cada uno. Sin entrehierro, el mismo imán sostendría en este modelo 27,6 t en lugar de 2,2 t, y con 40 mm solo 0,56 t.",
+        "steel": "Así responde el acero, aquí acero al carbono del tipo 1010. Al principio el campo crece deprisa. Cuando casi todos los dominios están alineados, apenas se añade nada. Se dice que el hierro está saturado. La curva ajustada termina en 1,69 T; en el acero real el campo sigue subiendo despacio.",
+        "pull": "El campo tira de dos polos, el núcleo y el borde. El doble de campo tira con cuatro veces más fuerza.",
+        "real": "El techo de un coche real es solo una chapa fina. Se satura mucho antes que el imán y por eso se sujeta peor que la placa gruesa con la que se calcula aquí. La carga importa también por otros motivos, como muestra la tabla de un fabricante: un imán de grúa de 1,65 m de diámetro y 12,2 kW levanta una bola de acero de 12,5 t, pero solo 1,3 t de chatarra suelta, con mucho aire entre sus trozos."
+      },
+      "computed": {
+        "intro": "Se calcula un circuito magnético con el mismo campo en todas partes. La vuelta completa y la curva del acero dan juntas una ecuación de segundo grado para el campo. Se resuelve directamente, sin pasos de tiempo.",
+        "body": "Las medidas son supuestas: un núcleo de 40 cm de diámetro, la bobina hasta 80 cm y con 20 cm de altura, un camino de 1,2 m por el hierro. Del sitio de la bobina, el 60 % es cobre. La curva del acero la ajustaron dos investigadores a medidas publicadas.",
+        "left_out": "Faltan la chapa fina, el campo que se abomba junto a los entrehierros o toma un atajo, el calentamiento de la bobina y que en el acero real el campo sigue subiendo despacio más allá de 1,69 T. En la realidad la corriente también tarda en llegar y en irse. Y el hierro sin corriente no deja de ser magnético del todo: queda un pequeño resto."
+      },
+      "sweet": {
+        "answer": "Mientras el hierro no está lleno, la corriente rinde mucho: con los valores del principio de la página, la carga que puede sostener sube de 2,2 t a 8,8 t al doblar la corriente de 30 A a 60 A. En cambio, si el techo está bien pegado, el hierro ya está casi saturado con 30 A. Entonces el doble de corriente solo aporta un 2,8 %.",
+        "pressure": "Con esta fuerza tira cada metro cuadrado de polo. Como el hierro limita el campo, limita también esta fuerza: en este modelo, a 11,6 kg por centímetro cuadrado como mucho. Un buen acero para núcleos llega a entre 1,6 y 2 T; con 2 T serían 16 kg.",
+        "beyond": "Entonces, ¿qué fuerza puede tener un electroimán? Con hierro, tanta como grandes sean sus polos: el doble de superficie sostiene el doble. En este modelo, este imán nunca pasa de 29,1 t. Quien quiera un campo mucho más fuerte tiene que prescindir del hierro y hacer pasar muchísima corriente, por ejemplo por bobinas superconductoras.",
+        "pull_caption": "El punto es su ajuste. La curva discontinua sube muy deprisa y luego se aplana: el hierro está lleno. Con entrehierro, el mismo límite llega solo con mucha más corriente.",
+        "heat": "La corriente sostiene el coche sin hacer trabajo, porque el coche no se mueve. Aun así tiene un precio: todo lo que entra se convierte en calor en el hilo.",
+        "heat_reads": "Con 30 A son 304 W; con 60 A, cuatro veces más, 1216 W. Más vueltas con menos corriente en la misma proporción no ahorran nada cuando el sitio de la bobina está lleno: el hilo es entonces más fino y más largo.",
+        "links": "Por qué ayuda el hierro, cómo se le pone un interruptor a un imán permanente y qué hace una bobina con un imán que cae:"
+      },
+      "symbols": {
+        "N": "el número de vueltas",
+        "I": "la corriente",
+        "H": "con cuánta fuerza impulsa la corriente al hierro en cada metro",
+        "L": "el camino del campo por el hierro",
+        "g": "el grosor de un entrehierro",
+        "B": "el campo magnético",
+        "mu0": "la constante magnética, válida para el aire",
+        "alpha": "cuánto impulso necesita el hierro al principio",
+        "beta": "lo pronto que se llena el hierro: 1/β es el límite del campo",
+        "F": "la fuerza que sostiene el coche",
+        "A": "la superficie de un polo",
+        "P": "el calor que se produce cada segundo",
+        "rho": "la resistividad del cobre",
+        "l": "la longitud media de una vuelta",
+        "ACu": "la sección del cobre de todas las vueltas juntas"
+      }
+    },
+    "checks": {
+      "cases": {
+        "electromagnet": {
+          "gap": {
+            "title": "Un tesla a través de un milímetro: 796 A",
+            "setting": "Dos entrehierros de 0,5 mm, 1 mm en total.",
+            "reads": "El impulso para los entrehierros, dividido por el campo.",
+            "why": "Comprueba lo que cuesta el aire. La fuente redondea; la página calcula 795,8."
+          },
+          "pressure": {
+            "title": "La atracción con un tesla: unas 4 atmósferas",
+            "setting": "Los valores del principio de la página, convertidos a 1 T.",
+            "reads": "La fuerza sobre cada metro cuadrado de polo.",
+            "why": "Comprueba cómo sale la fuerza del campo. 4 atmósferas son 405 kPa y la fuente dice «aproximadamente»; la página calcula 398."
+          },
+          "steel": {
+            "title": "Acero al carbono con 1500 A/m: 1,37 T",
+            "setting": "18 A en 100 vueltas, sin entrehierro, 1,2 m de hierro.",
+            "reads": "El campo en el hierro.",
+            "why": "Comprueba la curva del acero dentro del circuito magnético.",
+            "step": "18 · 100 / 1,2 = 1500 A/m. Puesto en la curva: 1500 / (206,42 + 0,59148 · 1500) = 1,372 T."
+          },
+          "doubled": {
+            "title": "El doble de corriente con el hierro lleno: solo un 2,8 % más",
+            "setting": "Sin entrehierro, 60 A en lugar de 30 A.",
+            "reads": "Cuánto crece la fuerza de atracción.",
+            "why": "Comprueba la respuesta de «El truco». La fuente dice que más corriente solo añade entonces un poco.",
+            "step": "Sin entrehierro, todo el impulso va al hierro: 12500 y 25000 A/m. La curva da 1,645 y 1,667 T. La fuerza va con el cuadrado: (1,6674 / 1,6448)² = 1,028."
+          },
+          "heat": {
+            "title": "La mitad de corriente, el doble de vueltas: el mismo calor",
+            "setting": "15 A en 1000 vueltas en lugar de 30 A en 500.",
+            "reads": "El calor en la bobina.",
+            "why": "Comprueba que la ventaja se anula cuando el sitio está lleno.",
+            "step": "Con 500 vueltas: cada hilo tiene 0,6 · 0,04 m² / 500 = 48 mm² de cobre. Mide 500 · 1,885 m = 942 m y tiene 0,338 Ω. 30² · 0,338 = 304 W."
+          },
+          "least": {
+            "title": "La corriente mínima que sostiene el coche: 22,05 A",
+            "setting": "Los valores del principio de la página. Se ajusta el paso siguiente por encima, 22,5 A.",
+            "reads": "La fuerza de atracción justo con esa corriente.",
+            "why": "Comprueba la corriente que indica la línea de estado cuando falta fuerza.",
+            "step": "El coche pesa 1200 kg · 9,80665 m/s² = 11,77 kN. De esa fuerza sale el campo, 0,343 T, y de la vuelta completa la corriente. Calculando con ella tienen que volver a salir 11,77 kN."
+          }
+        }
+      },
+      "symbols": {
+        "electromagnet_N": "el número de vueltas",
+        "electromagnet_I": "la corriente",
+        "electromagnet_H": "con cuánta fuerza impulsa la corriente al hierro en cada metro",
+        "electromagnet_L": "el camino del campo por el hierro",
+        "electromagnet_g": "el grosor de un entrehierro",
+        "electromagnet_B": "el campo magnético",
+        "electromagnet_mu0": "la constante magnética, válida para el aire",
+        "electromagnet_alpha": "cuánto impulso necesita el hierro al principio",
+        "electromagnet_beta": "lo pronto que se llena el hierro: 1/β es el límite del campo",
+        "electromagnet_F": "la fuerza que sostiene el coche",
+        "electromagnet_A": "la superficie de un polo",
+        "electromagnet_P": "el calor que se produce cada segundo",
+        "electromagnet_rho": "la resistividad del cobre",
+        "electromagnet_l": "la longitud media de una vuelta",
+        "electromagnet_ACu": "la sección del cobre de todas las vueltas juntas",
+        "electromagnet_Theta": "la parte del impulso que necesitan los dos entrehierros"
+      }
+    }
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "magnetswitch": {
+      "at": {
+        "knob": "Un petit bloc de fer retient une plaque d’acier avec un poids. Tournez le bouton, et la plaque tombe. Il n’y a ni câble ni pile : le bloc contient deux aimants permanents. De tels aimants commutables fixent des appareils sur des surfaces d’acier dans les ateliers et les laboratoires.",
+        "see": "À gauche, le bloc est coupé ; à droite, vous voyez ses deux aimants d’en haut. Celui du bas est fixe, celui du haut tourne avec le bouton. Le pôle nord est rouge."
+      },
+      "view_scene": "Un bloc de fer avec deux aimants superposés au-dessus d’une plaque d’acier et d’un poids ; à côté, les deux aimants vus d’en haut",
+      "view_pull": "La traction selon l’angle du bouton, avec le poids de la charge",
+      "view_moment": "Le couple au bouton selon son angle, sur la plaque et dans l’air",
+      "scene": {
+        "upper": "Haut : tourné de {{angle}}°",
+        "lower": "Bas : fixe"
+      },
+      "chart": {
+        "along": "Angle du bouton",
+        "pull": "Traction, en part de « allumé »",
+        "load": "Poids de la charge",
+        "air": "Couple dans l’air, N·m",
+        "plate": "Couple sur la plaque, N·m"
+      },
+      "play": {
+        "title": "Tourner le bouton",
+        "hint": "Éteignez puis rallumez, ou tournez lentement et regardez quand la plaque tombe.",
+        "caption": "Les lignes montrent le flux magnétique, quatre pour tout le flux d’un aimant. Ne sont pas dessinés ce qui s’échappe par les fentes entre les moitiés de fer, ni le flux à travers une plaque tombée. L’entrefer est dessiné plus large qu’il n’est. Quand la force suffit de nouveau, la plaque a été remise en place.",
+        "angle": "Angle de rotation",
+        "angle_hint": "0° est « allumé » : nord sur nord. 180° est « éteint » : nord sur sud.",
+        "load": "Charge avec la plaque",
+        "gap": "Entrefer",
+        "gap_hint": "Peinture, rouille ou saleté entre l’aimant et la plaque, de même épaisseur aux deux pôles.",
+        "remanence": "Force des aimants",
+        "remanence_hint": "La rémanence : le champ qui reste dans le matériau. Les aimants au néodyme ont 1 à 1,3 T, la ferrite environ 0,35 T.",
+        "turn_off": "Éteindre",
+        "turn_on": "Allumer",
+        "turn_half": "Tourner à moitié",
+        "carries": "Porte jusqu’à",
+        "moment": "Couple, plaque en place",
+        "air_moment": "Le même sans plaque",
+        "status": {
+          "holds": "Angle {{angle}}° : la plaque tient. L’aimant tire avec {{pull}} N, la charge pèse {{weight}} N.",
+          "falls": "Angle {{angle}}° : la plaque tombe. L’aimant ne tire plus qu’avec {{pull}} N, la charge pèse {{weight}} N.",
+          "heavy": "Trop lourd : même allumé à fond, l’aimant ne tire qu’avec {{most}} N, la charge pèse {{weight}} N.",
+          "off": "Éteint : le flux passe d’un aimant à l’autre, plus rien ne traverse la plaque."
+        }
+      },
+      "model": {
+        "intro": "Chaque aimant émet un flux magnétique. Il sort par le pôle nord et doit revenir au pôle sud. Le fer le conduit bien mieux que l’air. Les deux moitiés de fer recueillent donc le flux des deux aimants et le mènent en bas, vers la plaque.",
+        "drop": "Entre les moitiés de fer s’établit une différence, un peu comme la tension d’une pile. De l’aimant tourné ne compte que la part qui pointe encore d’une moitié à l’autre. À 180°, elle est aussi grande que l’aimant fixe, de signe opposé : la différence est nulle.",
+        "field": "Sur le chemin à travers la plaque se trouvent deux entrefers. La différence se partage entre eux et donne le champ qui y règne.",
+        "pull": "Le champ tire sur chacune des deux faces polaires. Un champ double tire quatre fois plus fort.",
+        "gap": "Voilà pourquoi même un entrefer mince coûte cher. Avec les aimants du début de la page, le bloc tire avec 382 N pour un entrefer de 0,05 mm, avec 186 N à 1 mm et avec 70 N à 3 mm.",
+        "moment": "Le couple avec lequel l’aimant du haut pousse vers « éteint ». Dans ce modèle, il est maximal à 60°.",
+        "measured": "À l’EPFL, à Lausanne, de petits aimants commutables ont été construits et mesurés pour des robots grimpeurs. L’un d’eux, de 17 g, tient avec 146 N. Pour le tourner, il faut 95 mN·m dans l’air et 30 mN·m sur du fer, soit environ trois fois moins. Dans ce modèle, l’écart est plus grand, environ douze fois au début de la page. Le bloc montré ici n’en est pas une copie."
+      },
+      "computed": {
+        "intro": "On calcule un circuit magnétique, presque comme un circuit électrique : le flux est la différence multipliée par la facilité avec laquelle un chemin le conduit. Chaque angle demande un seul calcul, sans pas de temps.",
+        "way": "Voici à quel point un chemin conduit le flux : court et large vaut mieux que long et étroit. On additionne trois chemins : par les aimants eux-mêmes, par les fentes entre les moitiés de fer et par la plaque.",
+        "body": "Les dimensions sont supposées : un bloc carré de 36 mm, deux aimants de 20 mm de diamètre et 10 mm de haut, des fentes de 4 mm.",
+        "left_out": "Le fer lui-même est laissé de côté. Ici, il conduit n’importe quel flux et ne sature jamais ; en réalité, une tôle mince tient moins bien qu’une plaque épaisse. Manquent aussi le champ qui déborde à côté des entrefers et le frottement du bouton. Deux aimants réels ne sont jamais tout à fait aussi forts l’un que l’autre, il reste donc une petite traction en position « éteint »."
+      },
+      "sweet": {
+        "answer": "L’aimant ne perd rien de sa force. Seule change la route de son flux. Avec nord sur nord, les deux aimants poussent leur flux dans la même moitié de fer, et il doit revenir par la plaque. Avec nord sur sud, chacun reprend ce que l’autre donne. Le flux circule dans le bloc, et la plaque ne le sent plus.",
+        "quarter": "Tourner à moitié ne laisse pas la moitié de la force : à 90°, il en reste un quart dans ce modèle.",
+        "pull_caption": "Le point est votre réglage. Là où la courbe passe sous le poids de la charge, la plaque tombe : avec 10 kg et les valeurs du début de la page, juste après 85°.",
+        "hand": "Ce n’est pas tout à fait gratuit : à la place du courant, il faut la main. L’aimant du haut pousse toujours vers « éteint », et allumer, c’est travailler contre lui.",
+        "work": "Voilà le travail nécessaire pour allumer. Si la plaque conduit bien le flux, P est grand et le bouton tourne facilement. Avec les valeurs du début de la page, ce sont 73 mJ sur la plaque et 859 mJ dans l’air.",
+        "books": "La différence, 786 mJ, est dans ce modèle exactement le travail qu’il faudrait pour arracher la plaque à l’aimant allumé. Qui éteint d’abord se l’épargne.",
+        "moment_caption": "Les deux courbes sont à la même échelle : la force avec laquelle le bouton pousse vers « éteint ». Les points sont votre réglage.",
+        "links": "Pourquoi le fer suit si bien l’aimant, comment les aimants se repoussent, et un autre bilan de travail magnétique :"
+      },
+      "symbols": {
+        "U": "la différence magnétique entre les deux moitiés de fer",
+        "Phi": "le flux qu’un aimant fournit à lui seul",
+        "theta": "l’angle du bouton, nul à « allumé »",
+        "P": "la facilité avec laquelle tous les chemins entre les moitiés de fer conduisent ensemble le flux",
+        "B": "le champ magnétique dans l’entrefer",
+        "mu0": "la constante magnétique, valable pour l’air",
+        "g": "l’épaisseur d’un entrefer",
+        "F": "la force qui tient la plaque",
+        "A": "la surface d’un pôle",
+        "M": "le couple au bouton",
+        "F0": "la force à « allumé »",
+        "W": "le travail pour allumer",
+        "P1": "la facilité avec laquelle un chemin conduit le flux",
+        "mu": "la facilité avec laquelle le matériau conduit le flux, μ₀ pour l’air",
+        "Aw": "la section du chemin",
+        "l": "la longueur du chemin"
+      }
+    },
+    "checks": {
+      "cases": {
+        "magnetswitch": {
+          "gap": {
+            "title": "Un tesla à travers un millimètre : 796 A",
+            "setting": "Deux entrefers de 0,5 mm, 1 mm ensemble, allumé à fond.",
+            "reads": "La différence divisée par le champ dans l’entrefer.",
+            "why": "Vérifie le champ dans l’entrefer. La source arrondit ; la page obtient 795,8."
+          },
+          "pressure": {
+            "title": "La traction à 1,6 tesla : environ 1000 kPa",
+            "setting": "Les valeurs du début de la page, ramenées à 1,6 T.",
+            "reads": "La traction sur chaque mètre carré de pôle.",
+            "why": "Vérifie comment la force découle du champ. La source dit « à peu près » ; la page obtient 1019."
+          },
+          "off": {
+            "title": "Éteint : aucune force",
+            "setting": "Le bouton à 180°.",
+            "reads": "La traction sur la plaque.",
+            "why": "Vérifie que les deux aimants s’annulent. Le brevet dit seulement que le champ extérieur est assez faible.",
+            "step": "Le cosinus de 180° est −1. L’aimant tourné reprend donc autant de flux que l’aimant fixe en donne : 1 − 1 = 0. Sans différence, pas de champ dans l’entrefer et pas de force."
+          },
+          "half": {
+            "title": "Tourné à moitié : un quart de la force",
+            "setting": "Le bouton à 90°.",
+            "reads": "La traction en part de celle à « allumé ».",
+            "why": "Vérifie la courbe de « L’astuce ».",
+            "step": "À 90°, l’aimant tourné n’apporte plus rien. Il reste la moitié du flux et la moitié du champ. La force croît avec le carré : ½ · ½ = ¼, soit 25 %."
+          },
+          "hardest": {
+            "title": "À 60°, le bouton pousse le plus fort : 47,5 mN·m",
+            "setting": "Le bouton à 60°, sinon les valeurs du début de la page.",
+            "reads": "Le couple sur la plaque.",
+            "why": "Vérifie le couple. Que cela tourne plus facilement sur du fer que dans l’air, les chercheurs de Lausanne l’ont aussi constaté.",
+            "step": "sin θ · (1 + cos θ) est maximal là où cos θ + cos 2θ = 0, donc à 60°. Il y vaut 1,299. Φ vaut 1,2 T · 20 mm · 10 mm = 0,24 mWb. P découle des dimensions des aimants, des fentes et des deux entrefers : 1,576 µWb/A. Φ²/P vaut donc 36,55 mJ, et fois 1,299 cela donne 47,5 mN·m."
+          },
+          "balance": {
+            "title": "Tourner ou arracher, le travail est le même : 427 mJ",
+            "setting": "Allumé à fond. On compare les entrefers de 0,2 mm et de 3 mm.",
+            "reads": "Le travail en plus qu’il faut pour allumer avec le grand entrefer.",
+            "why": "Vérifie que couple et traction s’accordent. Sinon, on pourrait tirer sans fin du travail de l’aimant.",
+            "step": "À la main, c’est le travail pour écarter la plaque de 0,2 à 3 mm, aimant allumé : la traction, additionnée le long du chemin en 2000 petits pas, donne 427 mJ. Allumer demande 500 mJ à 3 mm et 73 mJ à 0,2 mm, soit une différence de 427 mJ."
+          }
+        }
+      },
+      "symbols": {
+        "magnetswitch_U": "la différence magnétique entre les deux moitiés de fer",
+        "magnetswitch_Phi": "le flux qu’un aimant fournit à lui seul",
+        "magnetswitch_theta": "l’angle du bouton, nul à « allumé »",
+        "magnetswitch_P": "la facilité avec laquelle tous les chemins entre les moitiés de fer conduisent ensemble le flux",
+        "magnetswitch_B": "le champ magnétique dans l’entrefer",
+        "magnetswitch_mu0": "la constante magnétique, valable pour l’air",
+        "magnetswitch_g": "l’épaisseur d’un entrefer",
+        "magnetswitch_F": "la force qui tient la plaque",
+        "magnetswitch_A": "la surface d’un pôle",
+        "magnetswitch_M": "le couple au bouton",
+        "magnetswitch_F0": "la force à « allumé »",
+        "magnetswitch_W": "le travail pour allumer"
+      }
+    }
+  }
+}

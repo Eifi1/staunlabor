@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "squidjet": {
+      "at": {
+        "squid": "Un calmar plane dans l’eau. Son corps est logé dans un sac musculeux, le manteau, rempli d’eau de mer. En cas de danger, le manteau se contracte : l’eau jaillit par un tube court, l’entonnoir, et le calmar part dans l’autre sens, l’arrière en avant.",
+        "act": "Faites-le presser une fois et voyez jusqu’où il va. Donnez-lui ensuite plus d’eau, un jet plus rapide ou plusieurs poussées à la suite. Entre deux poussées, il doit reprendre de l’eau, et cela le freine."
+      },
+      "view_scene": "Le calmar de profil et, dessous, le chemin en longueurs de corps",
+      "view_speed": "La vitesse du calmar pendant trois secondes",
+      "view_trick": "La vitesse après une poussée de même travail, selon la quantité d’eau",
+      "ruler": "longueurs de corps depuis le départ",
+      "speed": {
+        "axis": "Vitesse (m/s)",
+        "time": "temps (s)",
+        "caption": "Zone colorée : le manteau presse. Ensuite il aspire de l’eau et ralentit. Si aucune poussée ne suit, il ne fait plus que glisser."
+      },
+      "trick": {
+        "axis": "Vitesse après la poussée (m/s)",
+        "water": "eau, en % de la masse du corps",
+        "little": "peu, vite",
+        "much": "beaucoup, lentement",
+        "caption": "Chaque point de la courbe coûte le même travail. Plus le calmar lance d’eau, plus le jet est lent et plus il va vite lui-même. Le point : le calmar du début de la page."
+      },
+      "play": {
+        "title": "Presser et filer",
+        "hint": "Le calmar part du repos, rempli d’eau. Chaque poussée dure 0,2 s, chaque remplissage 0,3 s. On voit trois secondes, au ralenti.",
+        "go": "Presser",
+        "caption": "L’image nage avec lui : le calmar reste en place, l’eau et la règle défilent. En couleur dans le corps : l’eau du manteau. La flèche montre la vitesse, comparée à la plus haute de cette course. Le calmar est un croquis, le jet n’est qu’esquissé.",
+        "water": "Eau dans le manteau",
+        "water_hint": "en pour cent de la masse du corps",
+        "jet_m_s": "Vitesse du jet",
+        "jet_m_s_hint": "vue du calmar",
+        "jets": "Poussées",
+        "jets_hint": "à la suite, avec un remplissage entre elles",
+        "drag": "Coefficient de traînée",
+        "drag_hint": "0 : sans traînée ; 0,05 : forme profilée ; 0,5 : forme trapue",
+        "top": "Vitesse maximale",
+        "lengths": "Vitesse maximale, en longueurs de corps par seconde",
+        "second": "Chemin après 1 s, en longueurs de corps",
+        "end": "Chemin après 3 s, en longueurs de corps",
+        "thrust": "Force de poussée",
+        "weights": "Force de poussée, comparée au poids du corps",
+        "work": "Travail d’une poussée",
+        "kept": "Dont dans le corps après la première poussée",
+        "efficiency": "Rendement de fusée à la vitesse maximale",
+        "status": {
+          "ready": "Le calmar est au repos, avec {{water}} g d’eau dans le manteau pour {{body}} g de corps.",
+          "squeeze": "{{t}} s : {{v}} m/s, à {{way}} longueurs de corps du départ. Le manteau chasse l’eau vers l’arrière.",
+          "refill": "{{t}} s : {{v}} m/s, à {{way}} longueurs de corps du départ. Il aspire de l’eau et ralentit.",
+          "glide": "{{t}} s : {{v}} m/s, à {{way}} longueurs de corps du départ. Rempli d’eau, il continue à glisser.",
+          "done": "Après {{t}} s : à {{way}} longueurs de corps du départ, encore à {{v}} m/s."
+        }
+      },
+      "model": {
+        "intro": "Qui lance quelque chose est poussé dans l’autre sens. Une fusée lance du gaz, le calmar de l’eau. Plus il sort d’eau chaque seconde et plus elle est rapide, plus la poussée est forte.",
+        "push": "La force de poussée est la masse d’eau par seconde multipliée par la vitesse du jet.",
+        "refill": "Le remplissage : l’eau nouvelle était au repos dans la mer et doit désormais nager avec lui. La quantité de mouvement se partage entre plus de masse, donc la vitesse baisse, ici sans compter la traînée de l’eau.",
+        "numbers": "Le calmar de la page pèse 350 g et mesure 25 cm. Il lance vers l’arrière 175 g d’eau en 0,2 s à 7 m/s. Cela donne une force de 6,1 N, 1,8 fois son poids à terre. Dans ce modèle, il atteint ainsi 2,6 m/s, soit 10,1 longueurs de corps par seconde. Pendant le remplissage, il retombe à 1,6 m/s. Après une seconde, il est à 6,4 longueurs de corps, après trois secondes à 16,1.",
+        "again": "À chaque poussée de plus, il va plus vite, mais gagne de moins en moins : 4,0 m/s après deux poussées, 5,2 m/s après six. Plus il est rapide, plus la traînée et le remplissage lui reprennent de ce gain : un bon tiers après la première poussée, presque tout après la sixième. Le modèle ne dit pas si les muscles d’un vrai calmar tiennent six poussées complètes en trois secondes.",
+        "measured": "Chez le calmar Loligo opalescens, on a mesuré environ 10 longueurs de manteau par seconde (Zhu et Xiao, 2022). Ce n’est pas la même unité que la nôtre : là, seul le manteau compte, ici l’animal entier avec ses bras. Mesuré au manteau, le calmar du modèle est donc plus rapide que le vrai. La vitesse du jet, c’est nous qui l’avons choisie. Pour les calmars, on estime des pointes de 6,7 à 11 m/s, et le modèle donne alors 9,7 à 15,7 longueurs de corps par seconde.",
+        "chosen": "Les 350 g, les 0,2 s et les 7 m/s sont notre choix. La quantité d’eau suit une phrase des spécialistes O’Dor et Webber (1991) : un tel animal ne peut pas respirer sans déplacer près de la moitié de la masse de son corps."
+      },
+      "computed": {
+        "motion": "En haut, la poussée : le jet pousse, l’eau retient. En bas, le remplissage : l’eau au repos freine, car il faut l’amener à la vitesse du calmar. Une fois plein, il ne reste que D.",
+        "drag": "La traînée croît avec le carré de la vitesse. Le corps est ici un ellipsoïde, à vide cinq fois plus long qu’épais ; l’eau du manteau l’épaissit, et A augmente avec elle.",
+        "steps": "Le calcul avance en 600 pas de 5 ms. Un peu d’eau de mer autour du corps se déplace aussi avec lui, un dixième de la masse du corps. Cette valeur et le coefficient 0,05 viennent d’un article sur un robot inspiré de la pieuvre (Weymouth et d’autres, 2014).",
+        "left_out": "Laissé de côté : un vrai jet monte puis s’éteint, ici il est régulier. Un corps plein entraîne plus d’eau autour de lui et récupère une partie de ce mouvement en rétrécissant ; chez le robot, la force dépassait ainsi de 30 %, au meilleur moment, la poussée du jet. Il manque aussi les bras, les nageoires, un jet oblique et les pertes dans le muscle."
+      },
+      "sweet": {
+        "answer": "Ici, il lance vers l’arrière en 0,2 s une quantité d’eau égale à la moitié de ce que pèse son corps sans elle, il a une forme élancée et peut recommencer aussitôt. Une fusée doit emporter tout son carburant dès le départ. Le calmar nage dans le sien.",
+        "price": "Mais le jet rapide coûte cher. Ici, une poussée demande 4,3 J, dont seulement 27 % se retrouvent ensuite comme mouvement dans le corps. Le reste s’en va avec l’eau lancée et avec l’eau qui entoure le calmar.",
+        "work": "Pour la même quantité de mouvement p, deux fois plus d’eau ne demande que la moitié du travail : la vitesse compte au carré, la masse une seule fois.",
+        "same": "Avec le même travail, il pourrait lancer autant d’eau que son propre poids, à 4,9 m/s seulement : il atteindrait 3,1 au lieu de 2,6 m/s. Avec 20 % d’eau à 11,1 m/s, ce serait 1,8 m/s. Beaucoup d’eau ne le mène pourtant pas plus loin : après trois secondes, il est à 15,5 longueurs de corps au lieu de 16,1, car l’eau nouvelle l’alourdit.",
+        "fish": "Un poisson repousse beaucoup d’eau lentement avec sa queue. Selon Webber et O’Dor, même le meilleur calmar peut dépenser deux fois plus d’énergie pour atteindre la moitié de la vitesse d’un poisson moyen. Le jet de fuite lui-même vaut mieux que sa réputation : chez des calmars adultes qui nageaient déjà, 88 % du travail du jet servaient en moyenne à avancer (York et d’autres, 2020). Pour les poissons, le même article cite 74 à 97 %. Le remplissage n’y est pas compté.",
+        "rocket": "Une fusée qui lance elle aussi de l’eau :",
+        "rocketequation": "Pourquoi il coûte cher d’emporter le carburant :",
+        "propeller": "Pousser beaucoup et lentement, une économie pour l’hélice aussi :"
+      },
+      "symbols": {
+        "F": "force de poussée",
+        "q": "eau qui quitte ou remplit le manteau par seconde",
+        "u": "vitesse du jet, vue du calmar",
+        "v1": "vitesse avant le remplissage",
+        "v2": "vitesse après",
+        "m": "masse du corps",
+        "w": "masse de l’eau du manteau plein",
+        "a": "eau alentour qui nage avec lui",
+        "M": "tout ce qui se déplace avec lui : corps, eau du manteau et alentour",
+        "v": "vitesse du calmar",
+        "t": "temps",
+        "D": "traînée de l’eau",
+        "rho": "masse volumique de l’eau de mer",
+        "C": "coefficient de traînée",
+        "A": "section du corps",
+        "E": "travail d’une poussée",
+        "p": "quantité de mouvement de l’eau, vue du calmar"
+      }
+    },
+    "checks": {
+      "cases": {
+        "squidjet": {
+          "thrust": {
+            "title": "La force de poussée : 6,1 N",
+            "setting": "Le calmar de la page : 175 g d’eau en 0,2 s, jet à 7 m/s.",
+            "reads": "Wikipedia : la poussée est la masse par seconde multipliée par la vitesse du jet. York et d’autres : pointes de 6,7 à 11 m/s chez les calmars.",
+            "why": "Vérifie la force que montre la page. Admis : 10⁻⁹."
+          },
+          "efficiency": {
+            "title": "Le rendement d’une fusée : 65 %",
+            "setting": "Le même calmar à sa vitesse maximale.",
+            "reads": "Zhu et Xiao : 2·V·Vⱼ/(V² + Vⱼ²), comme pour une fusée.",
+            "why": "Vérifie la formule à la vitesse que la page calcule elle-même. Admis : 10⁻⁹."
+          },
+          "rocket": {
+            "title": "Une poussée sans traînée : 2,62 m/s",
+            "setting": "Le même calmar, coefficient de traînée 0.",
+            "reads": "Wikipedia : l’équation de la fusée. Weymouth et d’autres : un dixième de la masse se déplace alentour avec le corps.",
+            "why": "Vérifie les pas de temps de la poussée. Admis : 10⁻⁶.",
+            "step": "L’eau entraînée compte dans la masse avant et après la poussée : 350 + 175 + 35 = 560 g au début, 385 g à la fin. 7 m/s fois le logarithme naturel de 560/385 donne 2,62 m/s."
+          },
+          "refill": {
+            "title": "Rempli à nouveau : 1,80 m/s",
+            "setting": "Le même calmar sans traînée, après 0,5 s.",
+            "reads": "Wikipedia : l’équation du mouvement d’un corps qui reçoit de la masse.",
+            "why": "Vérifie les pas de temps du remplissage. Admis : 10⁻⁶.",
+            "step": "L’eau nouvelle est au repos et n’apporte aucun mouvement, donc masse fois vitesse ne change pas. 2,62 m/s fois 385/560 donne 1,80 m/s."
+          },
+          "steps": {
+            "title": "Trois secondes en petits pas : 16,1 longueurs de corps",
+            "setting": "Le calmar de la page avec traînée.",
+            "reads": "Wikipedia : l’équation du mouvement à masse variable et la masse volumique de l’eau de mer. Weymouth et d’autres : coefficient 0,05 pour un ellipsoïde élancé.",
+            "why": "Vérifie toute la course par un second calcul, plus simple. Admis : 10⁻⁴.",
+            "step": "300 000 pas d’un cent-millième de seconde : à chacun, la force du jet, de l’eau nouvelle et de la traînée change un peu la vitesse, et la vitesse le chemin."
+          }
+        }
+      },
+      "symbols": {
+        "squidjet_u": "vitesse du jet, vue du calmar",
+        "squidjet_v": "vitesse du calmar",
+        "squidjet_m": "masse du corps",
+        "squidjet_w": "masse de l’eau du manteau plein",
+        "squidjet_a": "eau alentour qui nage avec lui",
+        "squidjet_v1": "vitesse après la poussée",
+        "squidjet_M": "tout ce qui se déplace avec lui",
+        "squidjet_F": "force de poussée",
+        "squidjet_tau": "durée d’une poussée",
+        "squidjet_eta": "rendement du jet",
+        "squidjet_v2": "vitesse après le remplissage",
+        "squidjet_t": "temps",
+        "squidjet_q": "eau par seconde, sortante ou entrante",
+        "squidjet_D": "traînée de l’eau"
+      }
+    }
+  }
+}

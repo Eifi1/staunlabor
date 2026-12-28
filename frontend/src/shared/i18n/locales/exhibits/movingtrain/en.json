@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "movingtrain": {
+      "at": {
+        "car": "In a railway car a gripper under the ceiling holds a ball. The train is running, the gripper opens, the ball falls. Here all of it is computed; in a real train a small soft ball from your own hand will do.",
+        "watch": "While the ball is falling, the train runs on many metres. Does the ball stay behind? The upper picture shows the fall as one sees it in the car, the lower one the same fall from the platform."
+      },
+      "view_car": "The falling ball seen inside the car: gripper, plumb line and floor with marks, trees outside the windows",
+      "view_platform": "The same fall seen from the platform: the car runs to the right, the ball falls along a parabola",
+      "scene": {
+        "inside": "In the train",
+        "outside": "From the platform",
+        "direction": "direction of travel →",
+        "time": "{{time}} s",
+        "foot": "right below",
+        "ahead": "{{way}} cm ahead",
+        "behind": "{{way}} cm behind",
+        "axis": "way since the letting go, m"
+      },
+      "play": {
+        "title": "Let the ball go",
+        "hint": "Let the ball fall at any speed, in a braking train too. Every setting holds for the whole fall.",
+        "caption": "In the car everything stands still; only the ball falls, and the country passes outside. Slowed down {{slower}} times; pale balls every 0.1 s, marks on the floor every 10 cm. The trees are only a picture.",
+        "caption_platform": "From the platform: the moving piece of the car with the gripper. Dashed, the plumb line below the gripper, now and every 0.1 s; on it or beside it the ball. The longer the way, the more the picture is squeezed along the direction of travel.",
+        "ride": "The train, from the letting go on",
+        "rides": {
+          "steady": "runs steadily",
+          "brakes": "brakes",
+          "gains": "speeds up"
+        },
+        "speed_km_h": "Speed of the train",
+        "speed_km_h_hint": "At the moment the ball is let go",
+        "change_m_s2": "How hard it brakes or speeds up",
+        "change_m_s2_hint": "The speed changes by so much every second; without effect in a steady ride",
+        "height_m": "Height above the floor",
+        "height_m_hint": "How far the ball falls",
+        "fall": "Time of the fall",
+        "train": "Train’s way meanwhile",
+        "ball": "Ball’s way forwards",
+        "ahead": "Lands ahead by",
+        "end": "Train’s speed at the landing",
+        "status": {
+          "ready": "The gripper still holds the ball.",
+          "below": "After {{time}} s: the ball is right below the gripper.",
+          "ahead": "After {{time}} s: the ball is {{way}} cm ahead of the gripper.",
+          "behind": "After {{time}} s: the ball is {{way}} cm behind the gripper.",
+          "landed_below": "Landed after {{time}} s, right below the gripper.",
+          "landed_ahead": "Landed after {{time}} s, {{way}} cm ahead of the gripper: the train braked, the ball did not.",
+          "landed_behind": "Landed after {{time}} s, {{way}} cm behind the gripper: the train sped up, the ball did not."
+        }
+      },
+      "model": {
+        "keeps": "As long as the gripper holds the ball, the ball travels with the train. On being let go it does not lose that speed: nothing brakes it, gravity only pulls it down. So it falls and travels on at once.",
+        "fall": "From the platform: steadily forwards, faster and faster downwards. Together that is half a parabola.",
+        "inside": "In the steadily running train: the train covers the same way as the ball. Take it away, and only the falling is left, straight down.",
+        "both": "Straight down or a parabola: both pictures are right, they show the same fall from two standpoints. In this model no experiment with falling balls tells whether a closed car stands or runs steadily.",
+        "brake": "If the train brakes from the letting go on, it drops back from its steady run; the ball does not. By so much the ball is ahead. If the train speeds up, the ball is behind by as much.",
+        "line": "The lead and the depth fallen both grow with the square of the time. So in a braking train one sees no curve but a straight, slanting path, as long as the train does not stand yet."
+      },
+      "computed": {
+        "closed": "Everything here is closed formulas, without time steps: the train’s way, the ball’s way and their difference at every moment.",
+        "time": "For so long the ball falls, whether the train runs or stands. From a height of 1.5 m it is 0.55 s.",
+        "stands": "If a slow train brakes so hard that it stands before the landing, it stays there, and the ball flies on at its old speed. That is reckoned with too.",
+        "figures": "Gravity is standard gravity, 9.80665 m/s². The braking at the start, 1.15 m/s², is according to Wikipedia the normal braking of the London Underground’s S Stock trains; in an emergency it is 1.4 m/s². Speed, height and car are our own choice.",
+        "left_out": "Left out: the air, which slows the ball a little, bends and jolts, the bounce on the floor and the earth’s turning. With the page’s first setting, 100 km/h and 1.5 m, that shifts the ball by less than a millimetre."
+      },
+      "sweet": {
+        "answer": "No, as long as the train runs steadily. At 100 km/h it does travel 15.4 m while the ball falls for 0.55 s. But the ball already had the train’s speed in the hand and keeps it: it too moves 15.4 m forwards and lands right below the hand. At 300 km/h it is no different.",
+        "ship": "Galileo explained it with a sailing ship: a stone let go at the top of the mast lands at the foot of the mast. That answered the objection that on a moving earth falling things would have to stay behind. In a letter of 1624 he wrote that he had made the experiment; in the “Dialogue” of 1632 he describes it without that claim. Later Pierre Gassendi did have weights dropped from the mast of a moving ship.",
+        "brake": "The train gives itself away only when it changes its speed. If it brakes at 1.15 m/s² from the letting go on, the ball lands 17.6 cm further ahead from a height of 1.5 m; at 1.4 m/s² it is 21.4 cm. Here too the speed plays no part, as long as the train does not stand before the landing. Nor does it matter whether it was braking before: at the letting go ball and train still have the same speed.",
+        "landing": "The lead at the landing is to the height as the braking is to gravity. The speed does not appear.",
+        "tilt": "In the braking train “down” is tilted, as it were, at 1.15 m/s² by 6.7° forwards. In that direction the ball falls, and by the same angle a lamp on a cord would hang aslant in the model, once it has stopped swinging.",
+        "air": "In a closed car the air travels along. On an open car it would be different: there the wind of the journey blows the ball back. That is the air’s doing, not that the ball lost its speed on being let go.",
+        "to_fallingapple": "Here too falling and flying do not disturb each other:",
+        "to_spinhabitat": "In a turning ring the ball let go lands beside the spot, though the ring turns steadily:",
+        "to_coriolis": "Two standpoints, two paths, this time on a carousel:"
+      },
+      "symbols": {
+        "v": "speed of the train at the letting go",
+        "g": "acceleration of gravity",
+        "h": "height from which the ball falls",
+        "a": "change of speed per second in braking or speeding up",
+        "d": "distance of the ball from the spot below the gripper",
+        "T": "time of the fall down to the landing",
+        "x": "way of the ball forwards, seen from the platform",
+        "y": "height of the ball above the floor",
+        "t": "time since the letting go",
+        "xin": "place of the ball along the direction of travel, measured in the car from the gripper"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "movingtrain_v": "speed of the train at the letting go",
+        "movingtrain_g": "acceleration of gravity",
+        "movingtrain_h": "height from which the ball falls",
+        "movingtrain_a": "change of speed per second in braking or speeding up",
+        "movingtrain_d": "distance of the ball from the spot below the gripper",
+        "movingtrain_T": "time of the fall down to the landing",
+        "movingtrain_x": "way of the ball forwards, seen from the platform",
+        "movingtrain_y": "height of the ball above the floor"
+      },
+      "cases": {
+        "movingtrain": {
+          "fall": {
+            "title": "Time of the fall from 1.5 m: 0.55 s",
+            "setting": "A height of 1.5 m, 100 km/h, a steady ride.",
+            "reads": "The time follows from the height and gravity alone.",
+            "why": "Checks the clock on which all the ways of this page depend."
+          },
+          "foot": {
+            "title": "Galileo’s mast: right at the foot",
+            "setting": "300 km/h, a height of 2 m, a steady ride.",
+            "reads": "Train and ball cover the same way in the time of the fall; the distance is naught.",
+            "why": "Checks this page’s answer at the highest speed: Galileo predicts the foot of the mast."
+          },
+          "way": {
+            "title": "The way forwards: 15.4 m",
+            "setting": "100 km/h, a height of 1.5 m, a steady ride.",
+            "reads": "Seen from the platform the ball flies forwards at the train’s speed during the fall.",
+            "why": "Checks that falling does not change the way forwards."
+          },
+          "quarter": {
+            "title": "Half the way, a quarter fallen",
+            "setting": "100 km/h, a height of 1.5 m; the height after half the time of the fall is compared.",
+            "reads": "After half the time only a quarter of the height is gone.",
+            "why": "Checks the shape of the parabola between its ends.",
+            "step": "The depth fallen grows with the square of the time: half the time gives a quarter, three quarters of 1.5 m remain."
+          },
+          "brake": {
+            "title": "In the braking train: 17.6 cm ahead",
+            "setting": "100 km/h, a height of 1.5 m; from the letting go on the train brakes at 1.15 m/s².",
+            "reads": "The lead is the height times the ratio of the braking to gravity.",
+            "why": "Checks what gives the train away, with the braking of a real underground train.",
+            "step": "Against the steady run the train loses the way a·T²/2 in the time T; the ball loses nothing. With T² = 2h/g that becomes a·h/g."
+          },
+          "stands": {
+            "title": "The train stands before the landing",
+            "setting": "3.6 km/h, that is 1 m/s, a height of 1.5 m; braking at 2.5 m/s².",
+            "reads": "The ball flies on for the whole time of the fall; the train gets only as far as its stop.",
+            "why": "Checks the case in which the simple formula no longer holds, because a standing train brakes no further.",
+            "step": "The braking distance is v²/(2a) = 0.2 m, the ball gets 0.553 m far. The difference is 0.353 m."
+          }
+        }
+      }
+    }
+  }
+}
