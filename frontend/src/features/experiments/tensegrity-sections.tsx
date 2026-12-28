@@ -90,7 +90,7 @@ function HandEquations() {
     <>
       <p>{m("hand_intro")}</p>
       <Equation
-        tex={String.raw`M = \frac{\partial E}{\partial \theta} = -\frac{3\sqrt{3}\,T\,r^2\cos(\theta - \pi/3)}{t}, \qquad k = \frac{3\sqrt{3}\,r^2\,T}{t}\ \ \text{at}\ \theta = \tfrac{5\pi}{6}`}
+        tex={String.raw`M = \frac{\partial E}{\partial \theta} = -\frac{3\sqrt{3}\,T\,r^2\cos(\theta - \pi/3)}{t}, \qquad k = \left.\frac{\partial M}{\partial \theta}\right|_{\theta = 5\pi/6} = \frac{3\sqrt{3}\,r^2\,T}{t}`}
         reads={m("hand")}
         symbols={[
           { tex: "M", meaning: s("M"), unit: "N·m" },

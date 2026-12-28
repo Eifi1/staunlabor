@@ -119,7 +119,7 @@ export function HotspotComputed() {
     <>
       <p>{c("system")}</p>
       <Equation
-        tex={String.raw`E = R\,L\,\pi\,\frac{\beta^2}{\beta^2 + (1 - \kappa z)^2} \qquad (z < z_1 \text{ or } z > z_2)`}
+        tex={String.raw`E = R\,L\,\pi\,\frac{\beta^2}{\beta^2 + (1 - \kappa z)^2} \qquad (z \notin [z_1, z_2])`}
         reads={c("outside")}
         symbols={[
           { tex: "E", meaning: s("E"), unit: "W/m²" },

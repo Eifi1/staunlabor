@@ -18,7 +18,7 @@ export function XylophoneModel() {
     <>
       <p>{m("intro")}</p>
       <Equation
-        tex={String.raw`\frac{\partial^2}{\partial x^2}\!\left(E\,I(x)\,\frac{\partial^2 w}{\partial x^2}\right) = \omega^2\,\mu(x)\,w, \qquad w'' = w''' = 0 \ \text{at}\ x = 0, L`}
+        tex={String.raw`\frac{\partial^2}{\partial x^2}\!\left(E\,I(x)\,\frac{\partial^2 w}{\partial x^2}\right) = \omega^2\,\mu(x)\,w, \qquad w'' = w''' = 0 \quad (x = 0,\ L)`}
         reads={m("beam")}
         symbols={[
           { tex: "E", meaning: s("E"), unit: "Pa" },

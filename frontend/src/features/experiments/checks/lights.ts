@@ -23,7 +23,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [{ tex: "n", key: "lights_n" }],
   },
   ring_six: {
-    tex: String.raw`v = (1, 1, 0, 1, 1, 0) \text{ turned}: \ 2^{\delta} = 4, \qquad 2^{\,n - \delta} = 2^{6-2} = 16`,
+    tex: String.raw`v = (1, 1, 0, 1, 1, 0): \ 2^{\delta} = 4, \qquad 2^{\,n - \delta} = 2^{6-2} = 16`,
     symbols: [
       { tex: "v", key: "lights_v" },
       { tex: String.raw`\delta`, key: "lights_delta" },

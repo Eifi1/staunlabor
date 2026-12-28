@@ -3,7 +3,7 @@ import cases from "./convection.json";
 
 export const CHECKS = exhibitChecks(cases, {
   onset: {
-    tex: String.raw`\left(D^2 - a^2\right)^3 W = -a^2 R_a W, \quad W = DW = \left(D^2 - a^2\right)^2 W = 0 \ \text{at}\ z = \pm\tfrac12 \;\Rightarrow\; a_c = 3.117,\ R_c = 1707.762`,
+    tex: String.raw`\left(D^2 - a^2\right)^3 W = -a^2 R_a W, \quad W = DW = \left(D^2 - a^2\right)^2 W = 0 \ (z = \pm\tfrac12) \;\Rightarrow\; a_c = 3.117,\ R_c = 1707.762`,
     symbols: [
       { tex: "W", key: "convection_W" },
       { tex: "D = d/dz", key: "convection_D" },

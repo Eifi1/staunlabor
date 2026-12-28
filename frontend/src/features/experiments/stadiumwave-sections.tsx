@@ -45,7 +45,7 @@ export function StadiumwaveModel() {
     <>
       <p>{m("intro")}</p>
       <Equation
-        tex={String.raw`\sum_{j\ \text{up}} w_{ij} > C`}
+        tex={String.raw`\sum_{j\,\uparrow} w_{ij} > C`}
         reads={m("rule")}
         symbols={[weight, threshold, { tex: "i, j", meaning: s("ij") }]}
       />
@@ -99,13 +99,13 @@ export function StadiumwaveComputed() {
     <>
       <p>{c("system")}</p>
       <Equation
-        tex={String.raw`z' = \begin{cases} 1 & z = 0,\ \text{pull} > C \\ 0 & z = 0,\ \text{else} \\ 0 & z = Z \\ z + 1 & \text{else} \end{cases}`}
+        tex={String.raw`z' = \begin{cases} 1 & z = 0,\ G > C \\ 0 & z = 0,\ G \le C \\ 0 & z = Z \\ z + 1 & 0 < z < Z \end{cases}`}
         reads={c("counter")}
         symbols={[
           { tex: "z", meaning: s("z") },
           { tex: "z'", meaning: s("z_next") },
           { tex: "Z", meaning: s("Z") },
-          { tex: String.raw`\text{pull}`, meaning: s("pull") },
+          { tex: "G", meaning: s("pull") },
           { tex: "C", meaning: s("C") },
         ]}
       />

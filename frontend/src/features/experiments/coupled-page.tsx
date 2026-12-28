@@ -479,9 +479,12 @@ function CoupledTrick({ cp }: { cp: CoupledPendulums | null }) {
         </p>
       )}
       <Equation
-        tex={String.raw`\text{share} = \frac{4\,\kappa_1\kappa_2}{(a_1 - a_2)^2 + 4\,\kappa_1\kappa_2}, \quad a_i = \frac{g}{L_i} + \kappa_i`}
+        tex={String.raw`\eta = \frac{4\,\kappa_1\kappa_2}{(a_1 - a_2)^2 + 4\,\kappa_1\kappa_2}, \quad a_i = \frac{g}{L_i} + \kappa_i`}
         reads={t("experiments.coupled.sweet.unequal")}
-        symbols={[{ tex: String.raw`\kappa_1, \kappa_2`, meaning: t("experiments.coupled.symbols.kappa_i") }]}
+        symbols={[
+          { tex: String.raw`\eta`, meaning: t("experiments.coupled.symbols.share") },
+          { tex: String.raw`\kappa_1, \kappa_2`, meaning: t("experiments.coupled.symbols.kappa_i") },
+        ]}
       />
     </>
   );

@@ -264,7 +264,7 @@ export function CannonModel() {
         ]}
       />
       <Equation
-        tex={String.raw`K = \tfrac{4}{3}\,E^*\sqrt{R^*}, \qquad R^* = \frac{R_1 R_2}{R_1 + R_2}, \qquad E^* = \frac{E}{1 - \nu^2}\ \text{(floor)},\ \frac{E}{2\,(1 - \nu^2)}\ \text{(two balls)}`}
+        tex={String.raw`K = \tfrac{4}{3}\,E^*\sqrt{R^*}, \qquad R^* = \frac{R_1 R_2}{R_1 + R_2}, \qquad E^* = \begin{cases} \dfrac{E}{1 - \nu^2} & R_2 = \infty \\[1.2ex] \dfrac{E}{2\,(1 - \nu^2)} & R_2 < \infty \end{cases}`}
         reads={t("experiments.cannon.model.stiffness")}
         symbols={[
           { tex: "K", meaning: s("k"), unit: "N/m^{3/2}" },
@@ -294,7 +294,7 @@ export function CannonComputed() {
   const s = (key: string) => t(`experiments.cannon.symbols.${key}`);
   return (
     <Equation
-      tex={String.raw`\frac{d}{dt}\begin{pmatrix} y_i \\ u_i \end{pmatrix} = \begin{pmatrix} u_i \\ \bigl(F_i - F_{i+1}\bigr)/m_i - g - k_i\,u_i\,|u_i| \end{pmatrix}, \qquad \Delta t = 0.5\ \text{ms} \ \text{or}\ 10\ \mu\text{s}`}
+      tex={String.raw`\frac{d}{dt}\begin{pmatrix} y_i \\ u_i \end{pmatrix} = \begin{pmatrix} u_i \\ \bigl(F_i - F_{i+1}\bigr)/m_i - g - k_i\,u_i\,|u_i| \end{pmatrix}, \qquad \Delta t \in \{0.5\ \text{ms},\ 10\ \mu\text{s}\}`}
       reads={t("experiments.cannon.computed.system")}
       symbols={[
         { tex: "u_i", meaning: s("u"), unit: "m/s" },

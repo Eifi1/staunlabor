@@ -77,7 +77,7 @@ export function LeonardoModel({ build }: { build: Bridge | null }) {
         ]}
       />
       <Equation
-        tex={String.raw`C_n = F\,\frac{n+1}{4}\ \ (n \text{ odd}), \qquad B_n = F\,\frac{n}{4}\ \ (n \text{ even})`}
+        tex={String.raw`C_n = F\,\frac{n+1}{4}\ \ (n = 1, 3, 5, \ldots), \qquad B_n = F\,\frac{n}{4}\ \ (n = 2, 4, 6, \ldots)`}
         reads={t("experiments.leonardo.model.chain")}
         symbols={[
           { tex: "C_n, B_n", meaning: s("C"), unit: "N" },
@@ -205,7 +205,7 @@ export function LeonardoComputed() {
     <>
       <p>{c("system")}</p>
       <Equation
-        tex={String.raw`\min\ \tfrac12\sum_i F_{t,i}^2 \quad\text{with}\quad A\,x = b \quad\Rightarrow\quad \begin{pmatrix} W & A^\top \\ A & 0 \end{pmatrix} \begin{pmatrix} x \\ \lambda \end{pmatrix} = \begin{pmatrix} 0 \\ b \end{pmatrix}`}
+        tex={String.raw`\min_{A\,x\,=\,b}\ \tfrac12\sum_i F_{t,i}^2 \quad\Rightarrow\quad \begin{pmatrix} W & A^\top \\ A & 0 \end{pmatrix} \begin{pmatrix} x \\ \lambda \end{pmatrix} = \begin{pmatrix} 0 \\ b \end{pmatrix}`}
         reads={c("solve")}
         symbols={[
           { tex: "x", meaning: s("x") },

@@ -58,7 +58,7 @@ export function CouetteModel() {
       />
       <p>{m("viscosity")}</p>
       <Equation
-        tex={String.raw`\left(DD^* - k^2\right)^2 u = 2\,\Omega(x)\,k^2\,\hat v, \qquad \left(DD^* - k^2\right) \hat v = 2A\,u, \qquad u = Du = \hat v = 0 \ \text{at}\ x_1, x_2`}
+        tex={String.raw`\left(DD^* - k^2\right)^2 u = 2\,\Omega(x)\,k^2\,\hat v, \qquad \left(DD^* - k^2\right) \hat v = 2A\,u, \qquad u = Du = \hat v = 0 \quad (x = x_1,\ x_2)`}
         reads={m("linear")}
         symbols={[
           { tex: String.raw`u, \hat v`, meaning: s("uv") },

@@ -33,7 +33,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   four_poses: {
-    tex: String.raw`s_2 = s_3 = \ell: \quad s_1^2 - 2\ell\cos\theta\, s_1 - \ell^2\,(1 - 2\cos\theta) = 0 \;\Rightarrow\; s_1 = \ell \ \text{or}\ s_1 = (2\cos\theta - 1)\,\ell`,
+    tex: String.raw`s_2 = s_3 = \ell: \quad s_1^2 - 2\ell\cos\theta\, s_1 - \ell^2\,(1 - 2\cos\theta) = 0 \;\Rightarrow\; s_1 \in \{\ell,\ (2\cos\theta - 1)\,\ell\}`,
     symbols: [
       { tex: "s_1, s_2, s_3", key: "tri_s", unit: "m" },
       { tex: String.raw`\ell`, key: "tri_ell", unit: "m" },

@@ -35,7 +35,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   triangle: {
-    tex: String.raw`A_n \propto \frac{1}{n^2}\ (n \text{ odd}), \qquad \frac{A_3}{A_1} = \frac{1}{9}`,
+    tex: String.raw`A_n \propto \frac{1}{n^2}\ (n = 1, 3, 5, \ldots), \qquad \frac{A_3}{A_1} = \frac{1}{9}`,
     symbols: [
       { tex: "A_n", key: "siren_An" },
       { tex: "n", key: "siren_line" },

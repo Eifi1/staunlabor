@@ -111,7 +111,7 @@ export function ConvectionModel() {
       />
       <p>{t("experiments.convection.model.threshold")}</p>
       <Equation
-        tex={String.raw`\left(D^2 - a^2\right)^3 W = -a^2\,\mathrm{Ra}\,W, \qquad W = DW = \left(D^2 - a^2\right)^2 W = 0 \ \text{at a lid or the bottom}`}
+        tex={String.raw`\left(D^2 - a^2\right)^3 W = -a^2\,\mathrm{Ra}\,W, \qquad W = DW = \left(D^2 - a^2\right)^2 W = 0 \quad (z = 0,\ 1)`}
         reads={t("experiments.convection.model.neutral")}
         symbols={[
           { tex: "W", meaning: s("w") },

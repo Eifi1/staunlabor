@@ -10,7 +10,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   no_colour: {
-    tex: String.raw`\begin{gathered} a^* = b^* = 0 \quad \text{if} \\[0.4em] \tfrac{X}{X_n} = \tfrac{Y}{Y_n} = \tfrac{Z}{Z_n} \end{gathered}`,
+    tex: String.raw`\begin{gathered} \tfrac{X}{X_n} = \tfrac{Y}{Y_n} = \tfrac{Z}{Z_n} \\[0.4em] \Rightarrow\ a^* = b^* = 0 \end{gathered}`,
     symbols: [
       { tex: "a^*", key: "sodium_a" },
       { tex: "b^*", key: "sodium_b" },

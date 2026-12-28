@@ -53,7 +53,7 @@ export function KaleidoscopeModel() {
       />
       <p>{t("experiments.kaleidoscope.model.unfold")}</p>
       <Equation
-        tex={String.raw`-180^\circ < \varphi < 0^\circ \quad\text{or}\quad \alpha < \varphi < \alpha + 180^\circ`}
+        tex={String.raw`\varphi \in (-180^\circ,\ 0^\circ) \,\cup\, (\alpha,\ \alpha + 180^\circ)`}
         reads={t("experiments.kaleidoscope.model.there")}
         symbols={[{ tex: String.raw`\varphi`, meaning: s("phi_unfolded"), unit: "°" }]}
       />

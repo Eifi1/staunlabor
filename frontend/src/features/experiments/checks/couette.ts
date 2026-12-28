@@ -27,7 +27,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   counter: {
-    tex: String.raw`\frac{r_n}{R_2} = \eta_0 = \eta\,\sqrt{\frac{1 + |\mu|}{\eta^2 + |\mu|}} = 0.8\,\sqrt{\frac{2}{1.64}}, \qquad \Phi = 4A\,\Omega(r) < 0 \ \text{for}\ r < r_n`,
+    tex: String.raw`\frac{r_n}{R_2} = \eta_0 = \eta\,\sqrt{\frac{1 + |\mu|}{\eta^2 + |\mu|}} = 0.8\,\sqrt{\frac{2}{1.64}}, \qquad \Phi = 4A\,\Omega(r) < 0 \quad (r < r_n)`,
     symbols: [
       { tex: "r_n", key: "couette_rn", unit: "m" },
       { tex: "R_2", key: "couette_R12", unit: "m" },

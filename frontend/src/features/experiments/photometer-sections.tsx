@@ -84,10 +84,10 @@ function SpotEquations() {
       />
       <p>{m("eye_numbers")}</p>
       <Equation
-        tex={String.raw`\frac{I_R}{I_L} = s\left(\frac{L - x}{x}\right)^{2} \ \text{(read)}, \qquad \frac{\text{read}}{\text{true}} = \rho`}
+        tex={String.raw`q = s\left(\frac{L - x}{x}\right)^{2}, \qquad q = \rho\,\frac{I_R}{I_L}`}
         reads={m("read")}
         symbols={[
-          { tex: "I_R/I_L", meaning: s("ratio") },
+          { tex: "q", meaning: s("ratio") },
           { tex: "x", meaning: s("x"), unit: "m" },
         ]}
       />

@@ -69,7 +69,7 @@ function HeatEquations() {
   return (
     <>
       <Equation
-        tex={String.raw`\frac{\mathrm{d}T}{\mathrm{d}t} = \frac{T_h - T}{\tau_h}\ \text{or}\ \frac{T_a - T}{\tau_a}, \qquad \tau = \frac{\rho\,c\,(V/S)}{h}`}
+        tex={String.raw`\frac{\mathrm{d}T}{\mathrm{d}t} = \frac{T_{h,a} - T}{\tau_{h,a}}, \qquad \tau = \frac{\rho\,c\,(V/S)}{h}`}
         reads={m("heat")}
         symbols={[
           { tex: "T_h, T_a", meaning: s("Tha"), unit: "°C" },

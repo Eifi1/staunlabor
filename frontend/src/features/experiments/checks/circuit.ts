@@ -21,7 +21,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [LC_Q, LC_C, L_COIL, LC_I, LC_R, TIME, LC_U0],
   },
   edge: {
-    tex: String.raw`R = 2\sqrt{\frac{L}{C}}: \qquad i = q_0\,\omega_0^2\,t\,e^{-\omega_0 t}, \qquad i_{\max} = \frac{q_0\,\omega_0}{e}\ \text{at}\ t = \frac{1}{\omega_0}, \qquad q_0 = C\,U_0`,
+    tex: String.raw`R = 2\sqrt{\frac{L}{C}}: \qquad i = q_0\,\omega_0^2\,t\,e^{-\omega_0 t}, \qquad i_{\max} = \frac{q_0\,\omega_0}{e}\ \Bigl(t = \frac{1}{\omega_0}\Bigr), \qquad q_0 = C\,U_0`,
     symbols: [
       LC_R,
       L_COIL,

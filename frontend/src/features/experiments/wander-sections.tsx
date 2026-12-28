@@ -91,12 +91,13 @@ export function WanderComputed() {
     <>
       <p>{c("system")}</p>
       <Equation
-        tex={String.raw`k = \lfloor 2d\,u_i \rfloor, \qquad \text{axis } \lfloor k/2 \rfloor, \qquad \pm 1 \text{ for } k \text{ even, odd}`}
+        tex={String.raw`k = \lfloor 2d\,u_i \rfloor, \qquad \Delta\vec x_i = (-1)^k\,\vec e_{\lfloor k/2 \rfloor}`}
         reads={c("draw_reads")}
         symbols={[
           { tex: "u_i", meaning: c("ui"), unit: "1" },
           { tex: "d", meaning: c("d"), unit: "1" },
           { tex: "k", meaning: c("k"), unit: "1" },
+          { tex: String.raw`\Delta\vec x_i`, meaning: c("step") },
         ]}
       />
       <p>{c("exact")}</p>

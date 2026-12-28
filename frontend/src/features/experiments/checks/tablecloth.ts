@@ -14,7 +14,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   at_edge: {
-    tex: String.raw`d = \frac{v_V^2}{2g}\left(\frac{1}{\mu_D} + \frac{1}{\mu_T}\right) = R \quad \text{at} \quad v = v_{\min}`,
+    tex: String.raw`d = \frac{v_V^2}{2g}\left(\frac{1}{\mu_D} + \frac{1}{\mu_T}\right) = R \qquad (v = v_{\min})`,
     symbols: [
       { tex: "d", key: "tablecloth_d", unit: "m" },
       { tex: "v_V", key: "tablecloth_vV", unit: "m/s" },

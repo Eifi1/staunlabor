@@ -85,7 +85,7 @@ function FlowEquations() {
       <p>{m("speed_numbers")}</p>
       <p>{m("best_intro")}</p>
       <Equation
-        tex={String.raw`\begin{aligned} \dot m = \rho_i\,v\,A &\propto \sqrt{\rho_i\,(\rho_o - \rho_i)} \\ \text{max.:}\quad \rho_i &= \tfrac12\,\rho_o, \quad T_i = 2\,T_o \end{aligned}`}
+        tex={String.raw`\begin{aligned} \dot m = \rho_i\,v\,A &\propto \sqrt{\rho_i\,(\rho_o - \rho_i)} \\ \dot m_{\max}:\quad \rho_i &= \tfrac12\,\rho_o, \quad T_i = 2\,T_o \end{aligned}`}
         reads={m("best")}
         symbols={[
           { tex: String.raw`\dot m`, meaning: s("m"), unit: "kg/s" },

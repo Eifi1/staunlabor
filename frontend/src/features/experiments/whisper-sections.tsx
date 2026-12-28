@@ -159,7 +159,7 @@ export function WhisperModel() {
       />
       <p>{m("level_numbers")}</p>
       <Equation
-        tex={String.raw`\Delta L \le 20\,\log_{10}\frac{e\,4\pi d}{\lambda} \quad \text{for} \quad d < \frac{A}{\lambda} = \frac{\pi D^2}{4\,\lambda}`}
+        tex={String.raw`\Delta L \le 20\,\log_{10}\frac{e\,4\pi d}{\lambda} \qquad \Bigl(d < \frac{A}{\lambda} = \frac{\pi D^2}{4\,\lambda}\Bigr)`}
         reads={m("near")}
         symbols={[
           { tex: "A", meaning: s("a"), unit: "m²" },

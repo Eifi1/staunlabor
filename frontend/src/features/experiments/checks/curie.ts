@@ -54,7 +54,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   cooling: {
-    tex: String.raw`\frac{\mathrm{d}T}{\mathrm{d}t} = \frac{T_h - T}{\tau_h}\ \text{(water)}, \qquad \frac{\mathrm{d}T}{\mathrm{d}t} = \frac{T_a - T}{\tau_a}\ \text{(air)}, \qquad \tau = \frac{\rho\,c\,V}{h\,S}`,
+    tex: String.raw`\frac{\mathrm{d}T}{\mathrm{d}t} = \frac{T_h - T}{\tau_h}, \qquad \frac{\mathrm{d}T}{\mathrm{d}t} = \frac{T_a - T}{\tau_a}, \qquad \tau = \frac{\rho\,c\,V}{h\,S}`,
     symbols: [
       { tex: "T", key: "curie_Trim", unit: "°C" },
       { tex: String.raw`T_a, T_h`, key: "curie_Tah", unit: "°C" },

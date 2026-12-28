@@ -36,7 +36,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   missing: {
-    tex: String.raw`d \sin\theta = 5\lambda \quad\text{and}\quad a \sin\theta = \lambda \qquad (d = 5a)`,
+    tex: String.raw`d \sin\theta = 5\lambda , \qquad a \sin\theta = \lambda \qquad (d = 5a)`,
     symbols: [D_SLITS, A_SLIT, THETA_BEAM, LAMBDA],
   },
 });

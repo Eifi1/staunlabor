@@ -197,7 +197,7 @@ export function SmokeComputed() {
   const s = (key: string) => t(`experiments.smoke.symbols.${key}`);
   return (
     <Equation
-      tex={String.raw`\frac{dz}{dt} = U(t, R_r), \qquad \frac{dR_r}{dt} = \alpha\, U \;\;(\text{turbulent}), \qquad a_c^2 = a_0^2 + 4\,\nu\, t \;\;(\text{laminar})`}
+      tex={String.raw`\frac{dz}{dt} = U(t, R_r), \qquad \frac{dR_r}{dt} = \alpha\, U \;\;(\alpha > 0), \qquad a_c^2 = a_0^2 + 4\,\nu\, t \;\;(\alpha = 0)`}
       reads={t("experiments.smoke.computed.system")}
       symbols={[
         { tex: "z", meaning: s("z"), unit: "m" },

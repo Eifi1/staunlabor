@@ -589,9 +589,12 @@ function SpringTrick({ s }: { s: WilberforceSpring | null }) {
         </p>
       )}
       <Equation
-        tex={String.raw`\text{share} = \frac{4c^2}{(\omega_z^2 - \omega_\theta^2)^2 + 4c^2}, \qquad c = \frac{\varepsilon}{2\sqrt{m I}}`}
+        tex={String.raw`\eta = \frac{4c^2}{(\omega_z^2 - \omega_\theta^2)^2 + 4c^2}, \qquad c = \frac{\varepsilon}{2\sqrt{m I}}`}
         reads={t("experiments.spring.sweet.detuned")}
-        symbols={[{ tex: "c", meaning: t("experiments.spring.symbols.c"), unit: "1/s²" }]}
+        symbols={[
+          { tex: String.raw`\eta`, meaning: t("experiments.spring.symbols.share") },
+          { tex: "c", meaning: t("experiments.spring.symbols.c"), unit: "1/s²" },
+        ]}
       />
       <SeriesChart
         rows={along}

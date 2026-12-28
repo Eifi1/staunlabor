@@ -87,7 +87,7 @@ export function BenfordModel() {
       />
       <p>{m("test_intro")}</p>
       <Equation
-        tex={String.raw`\chi^2 = N \sum_{d} \frac{\left(\hat p_d - P(d)\right)^2}{P(d)}, \qquad p = P\left(\chi^2_f \ge \chi^2\right), \quad f = 8 \text{ or } 9`}
+        tex={String.raw`\chi^2 = N \sum_{d} \frac{\left(\hat p_d - P(d)\right)^2}{P(d)}, \qquad p = P\left(\chi^2_f \ge \chi^2\right), \quad f \in \{8, 9\}`}
         reads={m("test")}
         symbols={[
           { tex: String.raw`\chi^2`, meaning: s("chi2") },

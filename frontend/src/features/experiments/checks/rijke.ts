@@ -34,7 +34,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   quarter: {
-    tex: String.raw`p' \propto \sin\frac{\pi x}{L}, \qquad u' \propto \cos\frac{\pi x}{L}, \qquad I \propto \sin\frac{\pi x}{L}\cos\frac{\pi x}{L} = \frac{1}{2}\sin\frac{2\pi x}{L}, \quad \text{greatest at } x = \frac{L}{4}`,
+    tex: String.raw`p' \propto \sin\frac{\pi x}{L}, \qquad u' \propto \cos\frac{\pi x}{L}, \qquad I \propto \sin\frac{\pi x}{L}\cos\frac{\pi x}{L} = \frac{1}{2}\sin\frac{2\pi x}{L}, \quad x_{\max} = \frac{L}{4}`,
     symbols: [
       { tex: "p'", key: "rijke_p", unit: "Pa" },
       { tex: "u'", key: "rijke_u", unit: "m/s" },

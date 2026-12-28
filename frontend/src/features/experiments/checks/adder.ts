@@ -7,7 +7,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [{ tex: String.raw`\ldots_2`, key: "adder_two" }],
   },
   shannon: {
-    tex: String.raw`s = a \oplus b \oplus c, \qquad c' = \begin{cases} 1 & a + b + c \ge 2 \\ 0 & \text{else} \end{cases}`,
+    tex: String.raw`s = a \oplus b \oplus c, \qquad c' = \begin{cases} 1 & a + b + c \ge 2 \\ 0 & a + b + c \le 1 \end{cases}`,
     symbols: [
       { tex: "a, b, c", key: "adder_abc" },
       { tex: "s", key: "adder_s" },

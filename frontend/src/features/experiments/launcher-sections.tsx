@@ -108,10 +108,10 @@ export function LauncherModel() {
         ]}
       />
       <Equation
-        tex={String.raw`F_M = \tfrac12\,C_L\,\rho\,A\,v^2 \quad \text{along } \hat\omega\times\hat v`}
+        tex={String.raw`\vec F_M = \tfrac12\,C_L\,\rho\,A\,v^2\ (\hat\omega\times\hat v)`}
         reads={m("magnus")}
         symbols={[
-          { tex: "F_M", meaning: s("FM"), unit: "N" },
+          { tex: String.raw`\vec F_M`, meaning: s("FM"), unit: "N" },
           { tex: "C_L", meaning: s("CL") },
           { tex: String.raw`\hat\omega, \hat v`, meaning: s("hats") },
         ]}

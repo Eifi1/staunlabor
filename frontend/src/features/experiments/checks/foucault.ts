@@ -17,7 +17,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [{ tex: String.raw`T_{360}`, key: "full_turn", unit: "h" }, EARTH_RATE, STELLAR_DAY],
   },
   south: {
-    tex: String.raw`\omega_F = \frac{360^\circ\,\sin\varphi}{T_\star} < 0 \quad \text{for} \quad \varphi < 0`,
+    tex: String.raw`\omega_F = \frac{360^\circ\,\sin\varphi}{T_\star} < 0 \qquad (\varphi < 0)`,
     symbols: [PLANE_RATE, LATITUDE, STELLAR_DAY],
   },
   period: {

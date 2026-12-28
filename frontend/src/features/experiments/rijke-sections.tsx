@@ -123,7 +123,7 @@ export function RijkeModel() {
       />
       <p>{t("experiments.rijke.model.losses")}</p>
       <Equation
-        tex={String.raw`g = D - \delta, \qquad g > 0:\ \text{the tube sounds}`}
+        tex={String.raw`g = D - \delta > 0`}
         reads={t("experiments.rijke.model.growth")}
         symbols={[
           { tex: "g", meaning: s("growth"), unit: "1/s" },

@@ -371,7 +371,7 @@ function WaveModel() {
         ]}
       />
       <Equation
-        tex={String.raw`t = \frac{\Gamma}{k}: \quad \frac{N + n}{k}\ \text{swings}`}
+        tex={String.raw`\frac{\Gamma / k}{T_n} = \frac{N + n}{k}`}
         reads={t("experiments.wave.model.groups")}
         symbols={[{ tex: "k", meaning: s("k") }]}
       />

@@ -32,7 +32,7 @@ export function ForestModel() {
     <>
       <p>{t("experiments.forest.model.intro")}</p>
       <Equation
-        tex={String.raw`P(\text{tree}) = p, \qquad \langle N \rangle = p\,L^2`}
+        tex={String.raw`\langle N \rangle = p\,L^2`}
         reads={t("experiments.forest.model.planted")}
         symbols={[p, { tex: String.raw`\langle N \rangle`, meaning: s("N"), unit: "1" }, size]}
       />
@@ -73,7 +73,7 @@ export function ForestComputed() {
     <>
       <p>{c("system")}</p>
       <Equation
-        tex={String.raw`\text{tree}_i \iff u_i < p`}
+        tex={String.raw`u_i < p`}
         reads={c("tree")}
         symbols={[
           { tex: "u_i", meaning: c("ui"), unit: "1" },
