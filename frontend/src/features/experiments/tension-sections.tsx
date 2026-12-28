@@ -128,7 +128,7 @@ export function TensionComputed() {
         symbols={[{ tex: "J", meaning: s("J"), unit: "m³" }]}
       />
       <Equation
-        tex={String.raw`z'' + \frac{z'}{x} - \frac{z}{a^2} = 0 \ \Rightarrow\ z = A\,K_0(x/a) \ \text{(outside)}, \quad z = A\,I_0(x/a) \ \text{(inside)}`}
+        tex={String.raw`z'' + \frac{z'}{x} - \frac{z}{a^2} = 0 \ \Rightarrow\ z = A\,K_0(x/a) \ (x > R), \quad z = A\,I_0(x/a) \ (x < R)`}
         reads={c("far")}
         symbols={[
           { tex: "A", meaning: s("A"), unit: "m" },
