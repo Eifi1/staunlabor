@@ -69,12 +69,14 @@ function Ground({ radius, scale, ground }: { radius: number; scale: number; grou
   const r = Math.max(2, radius * scale);
   const paint = { fill: hue(WORLD_HUE), fillOpacity: 0.35, stroke: hue(WORLD_HUE), strokeWidth: 1.5 };
   if (r <= WIDE_BALL) return <circle data-testid="world" cx={SCENE.x} cy={ground + r} r={r} {...paint} />;
-  const drop = SCENE.x ** 2 / (2 * r);
+  // Beyond the scene on both sides: a wide drawing shows more than its own units.
+  const reach = 2 * SCENE.width;
+  const drop = reach ** 2 / (2 * r);
   // A flat bow is a parabola: its control point lies as far above the middle as the edges lie below it.
   return (
     <path
       data-testid="world"
-      d={`M-4,${ground + drop} Q${SCENE.x},${ground - drop} ${SCENE.width + 4},${ground + drop} V${SCENE.height + 4} H-4 Z`}
+      d={`M${SCENE.x - reach},${ground + drop} Q${SCENE.x},${ground - drop} ${SCENE.x + reach},${ground + drop} V${ground + drop + SCENE.height} H${SCENE.x - reach} Z`}
       {...paint}
     />
   );
@@ -255,7 +257,14 @@ export function EscapeChart({ leap, shown }: { leap: Leap; shown: LeapFigures })
         return (
           <g key={name}>
             <circle cx={x} cy={y} r={3.5} className="fill-current" />
-            <text x={x - 9} y={y - 5} fontSize={12} textAnchor="end" className="fill-current">
+            {/* Left of its dot, or right of it under the line where the axis would run through the word. */}
+            <text
+              x={x < CHART.left + 60 ? x + 7 : x - 9}
+              y={x < CHART.left + 60 ? y + 13 : y - 5}
+              fontSize={12}
+              textAnchor={x < CHART.left + 60 ? "start" : "end"}
+              className="fill-current"
+            >
               {t(`experiments.jumpoff.worlds.${name}`)}
             </text>
           </g>

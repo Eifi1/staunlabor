@@ -103,7 +103,7 @@ export function RaceView({ race, shown }: { race: Race; shown: RaceFigures }) {
       </text>
       <path d={`M${RACE.left},${RACE.top - 6} V${RACE.base} H${RACE.right}`} stroke="currentColor" fill="none" />
       {up.at.map((beats) => (
-        <text key={beats} x={RACE.left - 6} y={y(beats) + 4} fontSize={12} textAnchor="end" className="fill-current">
+        <text key={beats} x={RACE.left - 9} y={y(beats) + 4} fontSize={12} textAnchor="end" className="fill-current">
           {formatNumber(beats, up.step < 1 ? 1 : 0, locale)}
         </text>
       ))}

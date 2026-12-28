@@ -129,6 +129,7 @@ function JumpoffSliders({ leap, onChange }: { leap: Leap; onChange: (next: Leap)
         digits={2}
         log
         hint={p("diameter_hint")}
+        readoutClassName="w-36"
         onChange={(v) => onChange({ ...leap, diameter_m: clamp(1000 * v, DIAMETER_M) })}
       />
       <SliderField
@@ -140,6 +141,7 @@ function JumpoffSliders({ leap, onChange }: { leap: Leap; onChange: (next: Leap)
         step={10}
         digits={0}
         hint={p("density_hint")}
+        readoutClassName="w-36"
         onChange={(v) => onChange({ ...leap, density: clamp(v, DENSITY) })}
       />
     </>

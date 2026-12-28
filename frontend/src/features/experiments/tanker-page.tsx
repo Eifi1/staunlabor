@@ -140,7 +140,7 @@ function Sliders({ setup, onSetup }: { setup: Setup; onSetup: (next: Setup) => v
         value={100 * setup.fill}
         onChange={(v) => onSetup({ ...setup, fill: filled(v) / 100 })}
       />
-      <SliderField {...whole("chambers", CHAMBERS)} step={1} />
+      <SliderField {...whole("chambers", CHAMBERS)} unit="" step={1} />
       <SliderField {...slider("brake_m_s2", BRAKE)} unit="m/s²" step={0.5} digits={1} />
       <SliderField {...whole("speed_km_h", SPEED)} unit="km/h" step={5} />
     </>

@@ -23,7 +23,7 @@ export const AVERAGE_HUE = 2;
 const WIDTH = 340;
 /** A chart's ends across. */
 const LEFT = 38;
-const RIGHT = 328;
+const RIGHT = 324;
 const HALO = { paintOrder: "stroke", stroke: "var(--bg-surface-2)", strokeWidth: 3 } as const;
 
 /** The players' chart: its top and foot; the powers of ten of francs it reaches down to and, the least that holds all, up to; and

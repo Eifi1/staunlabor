@@ -167,7 +167,14 @@ function PropellerControls({
         tiles={[
           { key: "power", label: p("tiles.power"), ...inWatts(shown.power_w) },
           { key: "fourfold", label: p("tiles.fourfold"), ...inWatts(shown.fourfold_w) },
-          { key: "useful", label: p("tiles.useful"), value: shown.useful_pct, digits: 0, unit: "%" },
+          {
+            key: "useful",
+            label: p("tiles.useful"),
+            // Beside "almost all" no plain 100 %: two decimals, rounded down.
+            value: shown.useful_pct >= NEARLY_ALL ? Math.floor(100 * shown.useful_pct) / 100 : shown.useful_pct,
+            digits: shown.useful_pct >= NEARLY_ALL ? 2 : 0,
+            unit: "%",
+          },
           { key: "flow", label: p("tiles.flow"), value: shown.flow_kg_s, digits: 1, unit: "kg/s" },
           { key: "area", label: p("tiles.area"), value: shown.area_m2, digits: 2, unit: "m²" },
           {

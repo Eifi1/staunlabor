@@ -115,6 +115,15 @@ describe("why ice cream is creamy", () => {
     await waitFor(() => expect(screen.queryAllByTestId("measured")).toHaveLength(0));
   });
 
+  it("stands once the reader is in the field its clock moves, or the next frame would type over him", async () => {
+    renderWithProviders(<IcecreamPage />);
+    await tub();
+    act(() => fireEvent.click(screen.getByRole("button", { name: PLAY.start })));
+    expect(screen.getByRole("button", { name: PLAY.pause })).toBeInTheDocument();
+    act(() => screen.getByRole("textbox", { name: new RegExp(X.play.days) }).focus());
+    expect(screen.queryByRole("button", { name: PLAY.pause })).not.toBeInTheDocument();
+  });
+
   it("previews the ice cream, no controls", async () => {
     renderWithProviders(<IcecreamPreview paused />);
     expect(await tub()).toBeInTheDocument();

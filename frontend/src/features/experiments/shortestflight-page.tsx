@@ -164,10 +164,12 @@ function TownChoices({ flight, onFlight }: { flight: Flight; onFlight: (next: Fl
 function FlightControls({
   flight,
   shown,
+  onHold,
   onFinger,
 }: {
   flight: Flight;
   shown: FlightFigures;
+  onHold: () => void;
   onFinger: (latDeg: number) => void;
 }) {
   const { t } = useTranslation();
@@ -178,18 +180,21 @@ function FlightControls({
       <p className="text-sm font-medium text-primary" role="status">
         {status}
       </p>
-      <SliderField
-        label={p("finger")}
-        unit="°"
-        value={flight.finger_deg}
-        min={-FINGER_DEG}
-        max={FINGER_DEG}
-        step={0.1}
-        digits={1}
-        marks={[0]}
-        hint={p("finger_hint")}
-        onChange={onFinger}
-      />
+      {/* The finger slides by itself after a button: it stops once the reader is in the field, or it would type over him. */}
+      <div onFocusCapture={onHold}>
+        <SliderField
+          label={p("finger")}
+          unit="°"
+          value={flight.finger_deg}
+          min={-FINGER_DEG}
+          max={FINGER_DEG}
+          step={0.1}
+          digits={1}
+          marks={[0]}
+          hint={p("finger_hint")}
+          onChange={onFinger}
+        />
+      </div>
       <Figures
         tiles={[
           { key: "string", label: p("string"), value: shown.string_km, digits: 0, unit: "km" },
@@ -274,7 +279,7 @@ function ShortestflightPlay({ start }: { start: Flight }) {
           </figure>
         </div>
         <div className={SIDE.column}>
-          <FlightControls flight={flight} shown={shown} onFinger={lay} />
+          <FlightControls flight={flight} shown={shown} onHold={() => setPull(null)} onFinger={lay} />
         </div>
       </div>
     </WidgetCard>

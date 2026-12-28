@@ -19,7 +19,7 @@ const plain = (text: string) => text.replace(/\u00a0/g, " ");
 const fill = (line: string, values: Record<string, string>) =>
   Object.entries(values).reduce((text, [key, value]) => text.replace(`{{${key}}}`, value), line);
 const scene = () => screen.findByRole("img", { name: X.view_scene });
-const press = (name: string) => act(() => fireEvent.click(screen.getByRole("button", { name: plain(name) })));
+const press = (name: string) => act(() => fireEvent.click(screen.getByRole("button", { name })));
 /** Whether the page's own line says so: the kit's tiles have status regions of their own. */
 const says = (line: string, values: Record<string, string>) =>
   expect(screen.getAllByRole("status").map((region) => plain(region.textContent))).toContain(plain(fill(line, values)));
@@ -84,7 +84,8 @@ describe("the roast that goes on cooking", () => {
     expect(sliderText(P.oven_c)).toMatch(/^218\b/);
     expect(sliderText(P.pull_c)).toMatch(/^60\b/);
     press(P.take_out);
-    says(P.status.peak, { min: "16", middle: "70.5", rise: "10.5" });
+    // Out at the first step past 60 °C, at 60.03 °C: 70.56 °C at the peak, 10.53 °C more.
+    says(P.status.peak, { min: "16", middle: "70.6", rise: "10.5" });
   });
 
   it("previews the rest, no controls", async () => {

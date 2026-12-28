@@ -57,7 +57,7 @@ function frameOf({ tilt, turn }: { tilt: number; turn: number }): { near: Vec; s
 }
 type Frame = ReturnType<typeof frameOf>;
 
-function Line({ from, to, ...rest }: { from: Vec; to: Vec } & SVGProps<SVGLineElement>) {
+function Line({ from, to, ...rest }: { from: Vec; to: Vec } & Omit<SVGProps<SVGLineElement>, "from" | "to">) {
   const [a, b] = [place(from), place(to)];
   return <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="currentColor" strokeLinecap="round" {...rest} />;
 }

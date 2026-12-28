@@ -170,6 +170,8 @@ const points = (row: readonly (readonly [number, number])[]) =>
 const WELL = { from: -9, to: 5, low: -3.2, high: 0.6 };
 /** Beyond this the curve is far outside the window: enough for its line to leave it. */
 const FAR = 12;
+/** So near the core the curves begin, and grow from there by equal shares: a field that outweighs the core crosses the window right beside it. */
+const NEAREST = 0.002;
 
 /**
  * The electron's energy on a line through the core, along the field, in units of its own: distances in orbit radii, energies in binding
@@ -182,10 +184,10 @@ export function WellView({ setup, shown }: { setup: Setup; shown: GiantFigures }
   const w = (key: string) => t(`experiments.giantatom.well.${key}`);
   const x = (radii: number) => ((radii - WELL.from) / (WELL.to - WELL.from)) * WIDE;
   const y = (energy: number) => ((WELL.high - energy) / (WELL.high - WELL.low)) * HIGH;
-  const branch = (from: number, to: number) =>
+  const branch = (to: number) =>
     points(
       Array.from({ length: 161 }, (_, i) => {
-        const radii = from + ((to - from) * i) / 160;
+        const radii = Math.sign(to) * NEAREST * (Math.abs(to) / NEAREST) ** (i / 160);
         return [x(radii), y(Math.max(-FAR, Math.min(FAR, well(setup, radii))))] as const;
       }),
     );
@@ -205,8 +207,8 @@ export function WellView({ setup, shown }: { setup: Setup; shown: GiantFigures }
       {/* An SVG of its own cuts the curves off at the chart's frame. */}
       <svg x={CHART.left} y={CHART.top} width={WIDE} height={HIGH} aria-hidden="true">
         <line x1={0} y1={y(0)} x2={WIDE} y2={y(0)} stroke="currentColor" strokeOpacity={0.35} strokeDasharray="2 4" />
-        <polyline points={branch(WELL.from, -0.15)} fill="none" stroke={hue(ATOM_HUE)} strokeWidth={2} />
-        <polyline points={branch(0.15, WELL.to)} fill="none" stroke={hue(ATOM_HUE)} strokeWidth={2} />
+        <polyline points={branch(WELL.from)} fill="none" stroke={hue(ATOM_HUE)} strokeWidth={2} />
+        <polyline points={branch(WELL.to)} fill="none" stroke={hue(ATOM_HUE)} strokeWidth={2} />
         <line x1={0} y1={y(-1)} x2={WIDE} y2={y(-1)} stroke={hue(ELECTRON_HUE)} strokeDasharray="5 4" />
         <circle cx={x(shown.torn ? -8 : -1)} cy={y(-1)} r={4} fill={hue(ELECTRON_HUE)} />
       </svg>

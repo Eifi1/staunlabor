@@ -249,6 +249,8 @@ export function SearchView({ bits, luck }: { bits: number; luck: Luck }) {
         </g>
       ))}
       <path d={`M${SEARCH.left},${SEARCH.top} V${SEARCH.foot} H${SEARCH.right}`} fill="none" stroke="currentColor" />
+      {/* A ground for the legend, so that no scale line runs through its words. */}
+      <rect x={SEARCH.left + 4} y={SEARCH.top + 2} width={150} height={36} fill="var(--bg-surface-2)" />
       {lines.map((line, i) => (
         <g key={line.key}>
           <polyline

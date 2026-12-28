@@ -80,12 +80,15 @@ function Animal({ middle, y, body }: { middle: number; y: number; body: Body }) 
   const head: [number, number] = [middle + half * 1.35, back - ry * 0.6 - u * body.head];
   const size = u * (0.05 + 0.18 * body.thick);
   const antlers = u * body.antlers;
+  const thick = Math.max(3, u * body.thick * 0.22);
+  // A leg's round end stands on the sole, not through it into the snow.
+  const foot = y - thick / 2;
   return (
     <g stroke="currentColor" fill="currentColor" strokeLinecap="round">
       <path
-        d={`M${middle - half},${y} L${middle - half * 0.85},${back} M${middle + half},${y} L${middle + half * 0.85},${back}`}
+        d={`M${middle - half},${foot} L${middle - half * 0.85},${back} M${middle + half},${foot} L${middle + half * 0.85},${back}`}
         fill="none"
-        strokeWidth={Math.max(3, u * body.thick * 0.22)}
+        strokeWidth={thick}
       />
       <ellipse cx={middle} cy={back} rx={rx} ry={ry} />
       <path d={`M${neck.join(",")} L${head.join(",")}`} fill="none" strokeWidth={size * 1.5} />
@@ -108,9 +111,10 @@ function Animal({ middle, y, body }: { middle: number; y: number; body: Body }) 
 
 function Person({ middle, y }: { middle: number; y: number }) {
   const u = SCENE.per;
+  // The leg's round end, 5.5 high, stands on the sole, not through it into the snow.
   return (
     <g stroke="currentColor" fill="none" strokeLinecap="round" strokeLinejoin="round">
-      <path d={`M${middle},${y} L${middle + 3},${y - 0.42 * u} L${middle},${y - 0.85 * u}`} strokeWidth={11} />
+      <path d={`M${middle},${y - 5.5} L${middle + 3},${y - 0.42 * u} L${middle},${y - 0.85 * u}`} strokeWidth={11} />
       <path d={`M${middle},${y - 0.88 * u} V${y - 1.36 * u}`} strokeWidth={20} />
       <path d={`M${middle},${y - 1.38 * u} l12,${0.3 * u} l12,${0.2 * u}`} strokeWidth={6} />
       <circle cx={middle + 1} cy={y - 1.63 * u} r={0.12 * u} fill="currentColor" stroke="none" />

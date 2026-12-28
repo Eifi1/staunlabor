@@ -31,7 +31,8 @@ const SCENE = { width: 360, height: 250, start: 42, mm: 13.5, ball: 13, ice: 64,
 /** The molecules drawn: columns this far apart, rows under the surface. */
 const COLUMN = 9;
 const ROWS = [5, 14, 23, 32];
-const COLUMNS = Array.from({ length: 39 }, (_, i) => 9 + i * COLUMN);
+/** Twelve columns more on each side than the scene is wide: on a wide screen its frame is wider. */
+const COLUMNS = Array.from({ length: 63 }, (_, i) => 9 + (i - 12) * COLUMN);
 /** How far the loosest molecules stray, and how fast they tremble by the scene's clock, 1/s: about once a second as shown. */
 const STRAY = 3.6;
 const TREMBLE = 70;
@@ -70,7 +71,7 @@ function Lane({
   const x = SCENE.start + way * SCENE.mm;
   return (
     <g>
-      <rect x={0} y={y} width={SCENE.width} height={SCENE.deep} fill="currentColor" fillOpacity={0.08} />
+      <rect x={-SCENE.width} y={y} width={3 * SCENE.width} height={SCENE.deep} fill="currentColor" fillOpacity={0.08} />
       {ROWS.map((row, r) =>
         COLUMNS.map((column, i) => {
           const loose = r === 0 && mobility > 0;
@@ -216,7 +217,7 @@ function ChartFrame({
       {yMarks.map((v) => (
         <g key={v}>
           <line x1={CHART.left - 3} y1={y(v)} x2={CHART.left} y2={y(v)} stroke="currentColor" />
-          <text x={CHART.left - 6} y={y(v) + 3.5} fontSize={10} textAnchor="end" className="fill-current">
+          <text x={CHART.left - 7} y={y(v) + 3.5} fontSize={10} textAnchor="end" className="fill-current">
             {formatNumber(v, digits(v), locale)}
           </text>
         </g>

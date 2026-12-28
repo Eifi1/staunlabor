@@ -5,6 +5,7 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, fireEvent, screen, waitFor } from "@testing-library/react";
+import { DEFAULT_PLAY_CONTROLS_LABELS as PLAY } from "@eifi1/ui-kit";
 import { E, legends, mockExperiments, setSlider, sliderText } from "@/test/experiments";
 import { renderWithProviders } from "@/test/render";
 import { SeashellPage, SeashellPreview } from "./seashell-page";
@@ -68,6 +69,15 @@ describe("the sea in the shell", () => {
     choose(P.vessels.cup);
     expect(sliderText(P.sliders.length_cm)).toMatch(/^45\b/);
     says(fill(S.many, { tones: "7", hz: "161", db: "26.6" }));
+  });
+
+  it("stands once the reader is in the gap's field, or the next frame would type over him", async () => {
+    renderWithProviders(<SeashellPage />);
+    await vessel();
+    press(PLAY.start);
+    expect(screen.getByRole("button", { name: PLAY.pause })).toBeInTheDocument();
+    act(() => screen.getByRole("textbox", { name: new RegExp(P.sliders.opening_cm2) }).focus());
+    expect(screen.queryByRole("button", { name: PLAY.pause })).not.toBeInTheDocument();
   });
 
   it("rocks at the ear until a hand takes the gap", async () => {

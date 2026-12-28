@@ -11,7 +11,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   undertone: {
-    tex: String.raw`\begin{gathered} m = \frac{f_{\text{C4}}}{f} \\ f = 87.3\ \text{Hz}, \quad f_{\text{C4}} = 261.6\ \text{Hz} \end{gathered}`,
+    tex: String.raw`\begin{gathered} m = \frac{f_{\text{C4}}}{f} \\ f = 87.3\ \text{Hz} \\ f_{\text{C4}} = 261.6\ \text{Hz} \end{gathered}`,
     symbols: [
       { tex: "m", key: "pianoanswers_m" },
       { tex: "f", key: "pianoanswers_f", unit: "Hz" },

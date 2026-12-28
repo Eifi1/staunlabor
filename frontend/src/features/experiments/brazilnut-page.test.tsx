@@ -50,9 +50,11 @@ describe("the Brazil nut in the shaken jar", () => {
   it("shows a nut under a hundred grains, the charts, every equation explained", async () => {
     renderWithProviders(<BrazilnutPage />);
     expect((await jar()).querySelectorAll("circle")).toHaveLength(101);
-    for (const name of [X.view_rise, X.view_sizes, X.view_held]) {
+    for (const name of [X.view_rise, X.view_sizes]) {
       expect(screen.getByRole("img", { name })).toBeInTheDocument();
     }
+    // In the background, which is folded: found by its label, not by its role.
+    expect(screen.getByLabelText(X.view_held)).toBeInTheDocument();
     // Four in the model, five check cases.
     expect(legends()).toHaveLength(9);
     expect(lines()).toContain(READY);

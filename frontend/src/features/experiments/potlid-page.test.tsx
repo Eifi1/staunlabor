@@ -70,6 +70,18 @@ describe("the lid on the pot", () => {
     await says(S.both, { ...KEPT, time: "90.0" });
   }, 180_000);
 
+  it("lets a number be typed while it runs: the clock stands once its field is entered", async () => {
+    renderWithProviders(<PotlidPage />);
+    await pots();
+    act(() => fireEvent.click(screen.getByRole("button", { name: PLAY.restart })));
+    passSeconds(1);
+    const field = screen.getByRole("textbox", { name: (name) => name.startsWith(X.play.minutes) });
+    act(() => field.focus());
+    const held = sliderText(X.play.minutes);
+    passSeconds(1);
+    expect(sliderText(X.play.minutes)).toBe(held);
+  });
+
   it("tells when both still warm up, when only the lid's pot is there, and when both are", async () => {
     renderWithProviders(<PotlidPage />);
     await pots();

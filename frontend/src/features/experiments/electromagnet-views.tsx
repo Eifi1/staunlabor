@@ -50,7 +50,7 @@ function Car({ y, label }: { y: number; label: string }) {
       ))}
       <text
         x={cx}
-        y={foot - 13}
+        y={foot - 15}
         fontSize={13}
         fontWeight={600}
         textAnchor="middle"

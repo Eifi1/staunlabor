@@ -34,14 +34,14 @@ function nutAt(setup: Setup, angle: number, free: number) {
 /** How big the mug is drawn: a heavier one is bigger, its volume as its mass. */
 const mugSize = (grams: number) => Math.cbrt(grams / 300);
 
-/** The mug on its string, its foot at `foot`: two short cords to its rim, the cup, the handle. */
-function Mug({ x, foot, size, colour }: { x: number; foot: number; size: number; colour: string }) {
+/** The mug on its string, its foot at `foot`, the string coming down from `from`: two short cords to its rim, the cup, the handle. */
+function Mug({ x, from, foot, size, colour }: { x: number; from: number; foot: number; size: number; colour: string }) {
   const [half, tall] = [20 * size, 44 * size];
   const rim = foot - tall;
   const ear = `M${x + half},${rim + 0.2 * tall} h${0.35 * half} a${0.28 * tall},${0.28 * tall} 0 0 1 0,${0.56 * tall} h${-0.35 * half}`;
   return (
     <g>
-      <line x1={x} y1={SCENE.y} x2={x} y2={rim - 10} stroke="currentColor" strokeWidth={1.5} />
+      <line x1={x} y1={from} x2={x} y2={rim - 10} stroke="currentColor" strokeWidth={1.5} />
       <path d={`M${x - half},${rim} L${x},${rim - 10} L${x + half},${rim}`} fill="none" stroke="currentColor" />
       <path d={ear} fill="none" stroke={colour} strokeWidth={5 * size} />
       <path
@@ -90,6 +90,14 @@ function Gap({ foot, cm }: { foot: number; cm: number }) {
   );
 }
 
+/** The pencil's height in the picture and its scale: smaller where the nut would fly out at the top, so that its whole way is seen. */
+function layoutOf(setup: Setup, shown: Run): { y: number; scale: number } {
+  const full = SCENE.string / setup.string_m;
+  const highest = Math.max(0, ...shown.moments.map((m) => nutAt(setup, m.angle_rad, m.free_m).y));
+  const shrink = Math.min(1, (SCENE.floor - 16) / (SCENE.floor - SCENE.y + full * highest));
+  return { y: SCENE.floor - shrink * (SCENE.floor - SCENE.y), scale: shrink * full };
+}
+
 /** The nut's way up to `now`, as the points of a line. */
 function trailOf(setup: Setup, r: Run, now: Moment, place: (p: { x: number; y: number }) => string): string {
   let last = Number.NEGATIVE_INFINITY;
@@ -112,9 +120,9 @@ export function PencilView({ setup, shown, clock }: { setup: Setup; shown: Run; 
   const locale = useLocale();
   const hue = useChartHue();
   const now = at(shown, clock);
-  const scale = SCENE.string / setup.string_m;
+  const { y, scale } = useMemo(() => layoutOf(setup, shown), [setup, shown]);
   const place = (p: { x: number; y: number }) =>
-    `${(SCENE.x + scale * p.x).toFixed(1)},${(SCENE.y - scale * p.y).toFixed(1)}`;
+    `${(SCENE.x + scale * p.x).toFixed(1)},${(y - scale * p.y).toFixed(1)}`;
   const nut = nutAt(setup, now.angle_rad, now.free_m);
   const leaves = nutAt(setup, now.angle_rad, 0);
   const above = Math.max(0, FLOOR_SHARE * setup.string_m - now.drop_m);
@@ -128,7 +136,13 @@ export function PencilView({ setup, shown, clock }: { setup: Setup; shown: Run; 
     >
       <rect x={0} y={SCENE.floor} width={SCENE.width} height={16} fill="currentColor" fillOpacity={0.25} />
       <line x1={0} y1={SCENE.floor} x2={SCENE.width} y2={SCENE.floor} stroke="currentColor" />
-      <Mug x={SCENE.x + (scale * setup.rod_mm) / 2000} foot={foot} size={mugSize(setup.mug_g)} colour={hue(MUG_HUE)} />
+      <Mug
+        x={SCENE.x + (scale * setup.rod_mm) / 2000}
+        from={y}
+        foot={foot}
+        size={mugSize(setup.mug_g)}
+        colour={hue(MUG_HUE)}
+      />
       <Gap foot={foot} cm={100 * above} />
       <polyline
         points={trailOf(setup, shown, now, place)}
@@ -140,12 +154,12 @@ export function PencilView({ setup, shown, clock }: { setup: Setup; shown: Run; 
       <polyline points={`${place(leaves)} ${place(nut)}`} fill="none" stroke="currentColor" strokeWidth={1.5} />
       <circle
         cx={SCENE.x}
-        cy={SCENE.y}
+        cy={y}
         r={Math.max(7, (scale * setup.rod_mm) / 2000)}
         fill={hue(HOLD_HUE)}
         stroke="currentColor"
       />
-      <Nut x={SCENE.x + scale * nut.x} y={SCENE.y - scale * nut.y} colour={hue(NUT_HUE)} />
+      <Nut x={SCENE.x + scale * nut.x} y={y - scale * nut.y} colour={hue(NUT_HUE)} />
       <text x={SCENE.width - 12} y={26} fontSize={16} textAnchor="end" className="fill-current tabular-nums">
         {t("experiments.loopingpendulum.scene.turns", { n: formatNumber(now.angle_rad / (2 * Math.PI), 1, locale) })}
       </text>

@@ -258,7 +258,7 @@ function BasaltcolumnsPlay({ start, preview = false, paused = false }: { start: 
             variant="secondary"
             onClick={() => change({ striae: 0, seed: Math.floor(Math.random() * (MOST_SEED + 1)) })}
           />
-          <Button variant="secondary" onClick={() => setChosen((chosen + 1) % PIECES)}>
+          <Button size="sm" variant="secondary" onClick={() => setChosen((chosen + 1) % PIECES)}>
             {p("next_column")}
           </Button>
         </>
@@ -281,7 +281,7 @@ function BasaltcolumnsPlay({ start, preview = false, paused = false }: { start: 
             <GroundView pieces={pieces} chosen={chosen} onChoose={setChosen} />
             <figcaption className="text-center text-caption text-muted">{p("caption_ground")}</figcaption>
           </figure>
-          <figure className="space-y-2">
+          <figure className="space-y-2" data-no-dock>
             <ColumnView
               way={way}
               chosen={chosen}
@@ -305,7 +305,10 @@ function BasaltcolumnsPlay({ start, preview = false, paused = false }: { start: 
         </div>
         <div className={SIDE.column}>
           <StatusLine room={ROOM}>{status}</StatusLine>
-          <Controls setup={setup} onChange={change} />
+          {/* The climb moves the first of them: it stands once the reader is in a field, or it would type over him. */}
+          <div className="space-y-4" onFocusCapture={() => setRunning(false)}>
+            <Controls setup={setup} onChange={change} />
+          </div>
           <BasaltcolumnsTiles material={setup.material} now={now} climb={climb} />
         </div>
       </div>

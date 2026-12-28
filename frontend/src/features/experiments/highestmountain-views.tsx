@@ -96,7 +96,8 @@ export function MountainView({ setup, now }: { setup: Setup; now: MountainFigure
       {[0, span / 2, span].map((km) => (
         <g key={km}>
           <line x1={VIEW.axis - 5} y1={y(km)} x2={VIEW.axis} y2={y(km)} stroke="currentColor" />
-          <text x={VIEW.axis - 9} y={y(km) + 4.5} fontSize={13} textAnchor="end" className="fill-current">
+          {/* The 0 stands on the ground, or the ground's line would run through it. */}
+          <text x={VIEW.axis - 9} y={y(km) + (km ? 4.5 : -5)} fontSize={13} textAnchor="end" className="fill-current">
             {n(km, Number.isInteger(km) ? 0 : 1)}
           </text>
         </g>

@@ -178,6 +178,7 @@ const SLIDERS = [
   { key: "water_c", unit: "°C", ends: DEGREES, step: 1, digits: 0, log: false, hint: false },
   { key: "glass_c", unit: "°C", ends: DEGREES, step: 1, digits: 0, log: false, hint: false },
   { key: "strength_mpa", unit: "MPa", ends: STRENGTH, step: 1, digits: 0, log: false, hint: true },
+  // Its unit is long: a wider field, or four digits do not fit beside it.
   { key: "transfer", unit: "W/(m²·K)", ends: TRANSFER, step: 10, digits: 0, log: true, hint: true },
 ] as const;
 
@@ -197,6 +198,7 @@ function Controls({ setup, onChange }: { setup: Setup; onChange: Change }) {
           step={step}
           digits={digits}
           log={log}
+          readoutClassName={key === "transfer" ? "w-44" : undefined}
           hint={hint ? p(`${key}_hint`) : undefined}
           onChange={(v) => onChange({ [key]: clamp(Number(v.toFixed(digits)), ends) })}
         />

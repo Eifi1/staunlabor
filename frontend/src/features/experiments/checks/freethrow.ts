@@ -13,7 +13,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   room: {
-    tex: String.raw`v^-(47^\circ) = v^-(57.5^\circ) = 7.59\ \text{m/s}`,
+    tex: String.raw`\begin{gathered}v^-(47^\circ) = v^-(57.5^\circ) \\ {} = 7.59\ \text{m/s}\end{gathered}`,
     symbols: [{ tex: "v^-", key: "freethrow_v_slow", unit: "m/s" }],
   },
   halfway: {
@@ -27,7 +27,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   slit: {
-    tex: String.raw`\begin{gathered}\tan\alpha = \tan 45^\circ - \frac{2\cdot 1.05}{4.2} = 0.5 \\ s = 2R\sin\alpha = \frac{46\ \text{cm}}{\sqrt{5}}\end{gathered}`,
+    tex: String.raw`\begin{gathered}\tan\alpha = \tan 45^\circ - \frac{2\cdot 1.05}{4.2} \\ {} = 0.5 \\ s = 2R\sin\alpha = \frac{46\ \text{cm}}{\sqrt{5}}\end{gathered}`,
     symbols: [
       { tex: String.raw`\alpha`, key: "freethrow_alpha", unit: "°" },
       { tex: "s", key: "freethrow_s", unit: "cm" },
@@ -35,7 +35,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   share: {
-    tex: String.raw`\begin{gathered}P = \Phi\!\left(\frac{v^+ - v}{\sigma_v}\right) - \Phi\!\left(\frac{v^- - v}{\sigma_v}\right) \\ v = 7.4\ \text{m/s}, \quad \sigma_v = 0.074\ \text{m/s}\end{gathered}`,
+    tex: String.raw`\begin{gathered}P = \Phi\!\left(\frac{v^+ - v}{\sigma_v}\right) \\ {} - \Phi\!\left(\frac{v^- - v}{\sigma_v}\right) \\ v = 7.4\ \text{m/s} \\ \sigma_v = 0.074\ \text{m/s}\end{gathered}`,
     symbols: [
       { tex: "P", key: "freethrow_P", unit: "%" },
       { tex: String.raw`\Phi`, key: "freethrow_Phi" },

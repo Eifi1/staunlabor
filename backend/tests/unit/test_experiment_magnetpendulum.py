@@ -12,7 +12,7 @@ import pytest
 
 from staunlabor.domain.checks import results
 from staunlabor.domain.experiments import magnet_pendulum as engine
-from staunlabor.domain.experiments.magnet_pendulum import Figures, Setup, at, doubtful, figures, path, run, winner
+from staunlabor.domain.experiments.magnet_pendulum import Figures, Setup, at, figures, path, run, winner
 
 LOCALES = Path(__file__).parents[3] / "frontend/src/shared/i18n/locales/exhibits/magnetpendulum"
 CODES = ("de-CH", "en", "es", "fr", "it", "hu", "zh")
@@ -20,10 +20,24 @@ PAGE = Setup()
 A, B, C = 0, 1, 2
 #: Motter and others 2013, Fig. 4(c): the slopes they write beside their four rows of points, from the coarsest to the finest.
 PAPER_THETA = (0.70, 0.85, 0.86, 0.87)
+#: The page's precision: so many starts over a square of twice this half width, cm, moved by each of these, mm.
+STARTS, SQUARE_CM, NUDGES_MM = 400, 20.0, (10.0, 1.0, 0.1, 0.01)
 
 
 def _shown(s: Setup) -> Figures:
     return figures(s, run(s))
+
+
+def _doubtful(damping: float) -> list[int]:
+    """How many of the starts end elsewhere when moved to the left or the right by each of `NUDGES_MM`, 3 cm over the magnets."""
+    counts = [0] * len(NUDGES_MM)
+    for i in range(1, STARTS + 1):
+        x, y = (SQUARE_CM / engine.CM * (2 * (i * step % 1) - 1) for step in engine.SPREAD)
+        ends = winner(x, y, damping, 0.3)
+        for k, nudge in enumerate(NUDGES_MM):
+            e = nudge / 10 / engine.CM
+            counts[k] += any(winner(x + side, y, damping, 0.3) != ends for side in (-e, e))
+    return counts
 
 
 def test_the_page_starts_with_the_papers_numbers() -> None:
@@ -122,20 +136,17 @@ def test_higher_up_the_middle_becomes_a_fourth_place() -> None:
 
 
 def test_the_shares_of_doubtful_starts() -> None:
-    counts = doubtful(0.2, 3.0)
-    assert [100 * n / engine.STARTS for n in counts] == [79, 41.75, 11.5, 2.5]
+    counts = _doubtful(0.2)
+    assert [100 * n / STARTS for n in counts] == [79, 41.75, 11.5, 2.5]
     # Ten times as exact leaves more than a quarter of the doubts, not a tenth: θ under 1, as in the paper.
     theta = math.log10(counts[1] / counts[2])
     assert 0.5 < theta < PAPER_THETA[0] < min(PAPER_THETA[1:])
-    # In pieces the page counts the same.
-    pieces = [doubtful(0.2, 3.0, first, first + 9) for first in range(1, 101, 10)]
-    assert [sum(p) for p in zip(*pieces, strict=True)] == doubtful(0.2, 3.0, 1, 100)
 
 
 def test_friction_makes_the_pendulum_more_predictable() -> None:
-    millimetre = engine.NUDGES_MM.index(1.0)
-    assert 100 * doubtful(0.4, 3.0)[millimetre] / engine.STARTS == 9.5
-    assert 100 * doubtful(0.15, 3.0)[millimetre] / engine.STARTS == 59.25
+    millimetre = NUDGES_MM.index(1.0)
+    assert 100 * _doubtful(0.4)[millimetre] / STARTS == 9.5
+    assert 100 * _doubtful(0.15)[millimetre] / STARTS == 59.25
 
 
 def test_a_moment_lies_between_two_steps() -> None:
@@ -163,12 +174,6 @@ def test_a_moment_lies_between_two_steps() -> None:
 def test_a_setting_out_of_bounds_is_refused(change: dict[str, float], message: str) -> None:
     with pytest.raises(ValueError, match=message):
         replace(PAGE, **change)
-
-
-def test_the_starts_are_counted_from_one_to_four_hundred() -> None:
-    for first, last in ((0, 5), (7, 6), (390, 401)):
-        with pytest.raises(ValueError, match="counted from 1 to 400"):
-            doubtful(0.2, 3.0, first, last)
 
 
 @pytest.mark.parametrize("code", CODES)

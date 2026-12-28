@@ -175,7 +175,7 @@ function BadrandomSliders({ setup, change }: { setup: Setup; change: (next: Part
 function BadrandomPlay({ start }: { start: Setup }) {
   const { t } = useTranslation();
   const { p, n } = useWords();
-  const { running, setRunning } = useRunning();
+  const { running, setRunning } = useRunning({});
   const [setup, setSetup] = useState<Setup>(start);
   // The look changes no figure: a turn does not reckon them anew.
   const { machine, seed, points } = setup;

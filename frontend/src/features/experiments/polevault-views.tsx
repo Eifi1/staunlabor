@@ -156,6 +156,9 @@ function fallenPole(vault: Vault, trace: readonly Moment[], m: Moment): Point[] 
   return [tip, from(tip, angle + 40 * (m.t_s - free.t_s) ** 2, vault.grip_m)];
 }
 
+/** How far the ground, the mat and the heights' lines run on beside the scene, where the drawing's frame is wider than it. */
+const BESIDE = 600;
+
 /** The runway with the box, the mat, the upright with the bar on it, seen from its end, and the heights beside them. */
 function Ground({ vault }: { vault: Vault }) {
   const locale = useLocale();
@@ -165,14 +168,14 @@ function Ground({ vault }: { vault: Vault }) {
   return (
     <g>
       <path
-        d={`M0,${SCENE.ground} H${box.x - 34} L${box.x},${SCENE.ground + deep} V${SCENE.ground} H${SCENE.width} V${SCENE.height} H0 Z`}
+        d={`M${-BESIDE},${SCENE.ground} H${box.x - 34} L${box.x},${SCENE.ground + deep} V${SCENE.ground} H${SCENE.width + BESIDE} V${SCENE.height + BESIDE} H${-BESIDE} Z`}
         fill="currentColor"
         fillOpacity={0.3}
       />
       <rect
         x={mat.x}
         y={mat.y}
-        width={SCENE.width - mat.x}
+        width={SCENE.width + BESIDE - mat.x}
         height={SCENE.ground - mat.y}
         fill="currentColor"
         fillOpacity={0.15}
@@ -181,7 +184,7 @@ function Ground({ vault }: { vault: Vault }) {
         <g key={m}>
           <line
             x1={30}
-            x2={SCENE.width}
+            x2={SCENE.width + BESIDE}
             y1={at({ x: 0, y: m }).y}
             y2={at({ x: 0, y: m }).y}
             stroke="currentColor"

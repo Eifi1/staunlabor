@@ -208,7 +208,8 @@ function EightrulesPlay({ start }: { start: Setup }) {
       actions={
         <>
           <RunPauseButton running={running} started={clock > 1 && !whole} onRunningChange={run} />
-          <RestartButton onClick={() => setClock(1)} onRunningChange={setRunning} />
+          {/* Without motion the first row stands until the reader asks for the whole. */}
+          <RestartButton onClick={() => setClock(1)} onRunningChange={(on) => setRunning(on && startsRunning())} />
           <IconAction
             icon={Shuffle}
             label={p("again")}

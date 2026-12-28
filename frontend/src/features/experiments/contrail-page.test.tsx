@@ -118,6 +118,15 @@ describe("the line in the sky", () => {
     expect(await trails()).toHaveLength(0);
   }, 60_000);
 
+  it("holds still once the reader is in the field of the time, so that nothing writes over what he types", async () => {
+    renderWithProviders(<ContrailPage />);
+    await sky();
+    act(() => fireEvent.click(screen.getByRole("button", { name: PLAY.run })));
+    expect(screen.getByRole("button", { name: PLAY.pause })).toBeInTheDocument();
+    act(() => fireEvent.focus(screen.getByRole("textbox", { name: `${P.seconds} (s)` })));
+    expect(screen.queryByRole("button", { name: PLAY.pause })).not.toBeInTheDocument();
+  });
+
   it("sets up the air saturated over water of the first check case", async () => {
     renderWithProviders(<ContrailPage />);
     await sky();

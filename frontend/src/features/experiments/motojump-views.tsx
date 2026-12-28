@@ -9,7 +9,7 @@ import { useTranslation } from "react-i18next";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
-import { figures, matchS, moment, type Jump, type JumpFigures, type Moment } from "./simulate/motojump";
+import { figures, moment, type Jump, type JumpFigures, type Moment } from "./simulate/motojump";
 import { STAGE, VIEW_FRAME } from "./stage";
 
 const WHEEL_HUE = 1;
@@ -335,7 +335,7 @@ export function TrickView({ jump }: { jump: Jump }) {
   const x = (s: number) => CHART.left + (s / flight) * (CHART.right - CHART.left);
   const y = (deg: number) => CHART.base - ((deg - low) / (high - low)) * (CHART.base - CHART.top);
   const line = (points: typeof gas) => points.map((p) => `${x(p.at_s).toFixed(1)},${y(p.land).toFixed(1)}`).join(" ");
-  const fits = matchS(throttle);
+  const fits = figures(throttle).match_s;
   const level = (deg: number) => ({ x1: CHART.left, x2: CHART.right, y1: y(deg), y2: y(deg) });
   return (
     <svg

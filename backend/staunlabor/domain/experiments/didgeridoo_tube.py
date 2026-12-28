@@ -167,14 +167,14 @@ def _pocket(player: Player, hz: float) -> complex:
     return complex(0.0, -AIR_KG_M3 * SOUND_M_S**2 / (math.tau * hz * player.cheeks_ml * 1e-6))
 
 
-def mouth_pa_s_m3(player: Player, hz: float, sniffing: bool) -> float:
-    """How much the mouth stands in the way of a partial at ``hz``: ``|Z_V|`` just inside the lips."""
-    return abs(_pocket(player, hz) if sniffing else _throat(player, hz))
+def mouth_pa_s_m3(player: Player, hz: float, sniffing: bool) -> complex:
+    """How the mouth stands in the way of a partial at ``hz``: ``Z_V`` just inside the lips."""
+    return _pocket(player, hz) if sniffing else _throat(player, hz)
 
 
 def _flow(player: Player, hz: float, tube: complex, sniffing: bool) -> float:
     """Eq. 23 for an opening of the lips' whole area, m³/s: ``2·p₀·s₀/|√(2·p₀·ρ) + s₀·(Z_V + Z_D)|``."""
-    mouth = _pocket(player, hz) if sniffing else _throat(player, hz)
+    mouth = mouth_pa_s_m3(player, hz, sniffing)
     return 2 * BLOWING_PA * LIPS_M2 / abs(math.sqrt(2 * BLOWING_PA * AIR_KG_M3) + LIPS_M2 * (mouth + tube))
 
 

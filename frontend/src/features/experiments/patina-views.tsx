@@ -10,7 +10,7 @@ import { useTranslation } from "react-i18next";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
-import { COVER_UM, DARK_UM, layers, micrometreYears, YEARS, type Layers, type Setup } from "./simulate/patina";
+import { COVER_UM, DARK_UM, layers, micrometreYears, NTH, YEARS, type Layers, type Setup } from "./simulate/patina";
 import { STAGE, VIEW_FRAME } from "./stage";
 
 const WATER_HUE = 2;
@@ -278,8 +278,6 @@ export function LayerChart({ setup }: { setup: Setup }) {
 }
 
 const SLOWER = { width: 360, height: 226, foot: 176, tall: 118, first: 50, step: 65, wide: 40 } as const;
-/** Which micrometres of copper the trick's bars time. */
-const NTH = [1, 5, 10, 20, 30] as const;
 
 /** How long the town's air needs for the first micrometre of copper, the fifth, the tenth, the twentieth and the thirtieth. */
 export function SlowerView() {

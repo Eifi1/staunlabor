@@ -229,7 +229,10 @@ function TiredbatteryPlay({ setup, onSetup }: { setup: Setup; onSetup: (next: Se
         </div>
         <div className={SIDE.column}>
           <StatusLine>{status}</StatusLine>
-          <TiredbatterySliders setup={setup} onChange={change} />
+          {/* Whoever goes to a slider or its number stops the run, or the next frame would overwrite what is typed. */}
+          <div className="space-y-4" onFocusCapture={() => setRunning(false)}>
+            <TiredbatterySliders setup={setup} onChange={change} />
+          </div>
           <BatteryFigures setup={setup} shown={shown} />
         </div>
       </div>

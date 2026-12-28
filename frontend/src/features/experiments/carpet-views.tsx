@@ -27,8 +27,8 @@ const BAR = { left: 20, width: 520, y: 280, height: 18, words: 320 };
 const WORDS_X = [20, 195, 370];
 /** The carpet's stripes, along its length, by which one sees the roll turn. */
 const STRIPES = 10;
-/** The spiral is drawn in steps of a twelfth of half a turn. */
-const STEP = Math.PI / 12;
+/** The spiral is drawn in steps of a thirtieth of half a turn: with fewer it has corners on a wide screen. */
+const STEP = Math.PI / 30;
 
 /** The two colours' lines: a path for the even stripes, one for the odd. */
 type Lines = [string, string];

@@ -72,9 +72,11 @@ describe("the load hangs still", () => {
   it("draws the crane, the swing, the trick and the wait, every equation explained, and stands still", async () => {
     renderWithProviders(<CraneloadPage />);
     await scene();
-    for (const name of [X.view_swing, X.view_parts, X.view_wait]) {
+    for (const name of [X.view_swing, X.view_parts]) {
       expect(screen.getByRole("img", { name })).toBeInTheDocument();
     }
+    // Folded away with the background, so without a role until it is opened.
+    expect(screen.getByLabelText(X.view_wait)).toBeInTheDocument();
     // Three in the model, two in how it is computed, six check cases.
     expect(legends()).toHaveLength(11);
     says(P.status.ready);

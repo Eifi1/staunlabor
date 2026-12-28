@@ -69,7 +69,9 @@ function statusOf(
   if (clock === null) return say("ready");
   if (clock < 0) return say("popping");
   if (shown.level_s !== null && shown.level_m !== null && shown.legs_m !== null && clock >= shown.level_s) {
-    const values = { t: n(shown.level_s, 2), height: n(100 * shown.level_m, 0), legs: n(100 * shown.legs_m, 0) };
+    // A board as high as the centre of mass leaves no room, not "−0 cm" of it.
+    const legs = n(100 * Math.max(0, shown.legs_m), 0);
+    const values = { t: n(shown.level_s, 2), height: n(100 * shown.level_m, 0), legs };
     return say(levelKey(shown, shown.level_s, shown.legs_m), values);
   }
   const values = { t: n(Math.min(clock, shown.down_s), 2), tilt: n(placed(ollie, clock).tilt_deg, 0) };

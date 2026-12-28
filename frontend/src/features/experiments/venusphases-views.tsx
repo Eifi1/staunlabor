@@ -226,7 +226,7 @@ export function WorldsView({ setup }: { setup: Setup }) {
         );
       })}
       <g fontSize={11} className="fill-current">
-        <text x={8} y={161}>
+        <text x={8} y={156}>
           {t("experiments.venusphases.worlds.axis_lit")}
         </text>
         {[0, 50, 100].map((pct) => (

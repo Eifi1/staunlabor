@@ -21,7 +21,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [{ tex: "t", key: "carpet_t", unit: "s" }, LENGTH, GRAVITY, RADIUS],
   },
   nudge: {
-    tex: String.raw`\begin{aligned} \tfrac{3}{4}\,v_0^2 = {} & C g \left(x - \tfrac{x^2}{2L}\right) \\ & {} - g R\left(1 - \left(1 - \tfrac{x}{L}\right)^{3/2}\right) \end{aligned}`,
+    tex: String.raw`\begin{gathered} \tfrac{3}{4}\,v_0^2 = C g \left(x - \tfrac{x^2}{2L}\right) \\ {} - g R\left(1 - \left(1 - \tfrac{x}{L}\right)^{3/2}\right) \end{gathered}`,
     symbols: [
       { tex: "v_0", key: "carpet_v0", unit: "m/s" },
       { tex: "C", key: "carpet_C" },

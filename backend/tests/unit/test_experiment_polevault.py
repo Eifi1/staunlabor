@@ -18,7 +18,6 @@ from staunlabor.domain.experiments.pole_vault import (
     HEAT,
     MEASURED,
     OVER_M,
-    PARTS,
     RECORD_M,
     RECORD_RUN_M_S,
     RUN_S,
@@ -32,7 +31,6 @@ from staunlabor.domain.experiments.pole_vault import (
     figures,
     matching_pole,
     measured_peak,
-    pole_shape,
     running,
     takeoff_speed,
     trace,
@@ -152,15 +150,9 @@ def test_the_bent_pole_against_its_integrals(chord: float) -> None:
     assert stored == pytest.approx(sum(bent(c)[1] for c in way) * (1 - chord) / 400, rel=1e-5)
 
 
-def test_a_straight_pole_and_the_drawn_one() -> None:
+def test_a_straight_pole_and_one_bent_by_29_per_cent() -> None:
     assert bent(1.0) == (0.0, 1.0, 0.0)
     assert f"{bent(0.71)[1]:.2f}" == "1.17"
-    for chord in (1.0, 0.9, 0.67, 0.4):
-        shape = pole_shape(chord)
-        assert len(shape) == PARTS + 1
-        # It ends where the chord ends.
-        assert shape[-1] == pytest.approx((chord, 0), abs=5e-4)
-        assert all(y >= -5e-4 for _, y in shape)
 
 
 def test_the_runup_leads_to_the_takeoff() -> None:

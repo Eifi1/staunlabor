@@ -1,8 +1,8 @@
 """Did it push, checked: a direct push and a tenth of a second, in two groups, against the study the model is fitted to; the share of all
-films judged "caused" against another study of other people; the limit by halving; the momentum that is lacking when the way bends.
+films judged "caused" against another study of other people; the limit by halving; the momentum that is lacking when the way bends; how far a tossed coin gets, by counting.
 
 Read on 2026-12-28: A. J. Woods, M. Lehet, A. Chatterjee (Frontiers in Psychology 3:371, 2012) and B. Straube, A. Chatterjee (Frontiers in Human
-Neuroscience 4:28, 2010), both whole at Europe PMC; Wikipedia, "Momentum" and "Psychometric function". For the page's text also P. White,
+Neuroscience 4:28, 2010), both whole at Europe PMC; Wikipedia, "Momentum", "Psychometric function" and "Fair coin". For the page's text also P. White,
 "Michotte's research on perceptual impressions of causality: a registered replication study" (Royal Society Open Science 2025) and K. Meding and
 others, "Phenomenal Causality and Sensory Realism" (i-Perception 2020). Scholl and Tremoulet (2000) was not read (only its record is open) and is
 not cited.
@@ -13,6 +13,7 @@ fitted. The expected values are the studies' percentages or worked here by hand,
 
 from __future__ import annotations
 
+import itertools
 import math
 
 from staunlabor.domain.checks import Case, Source
@@ -55,6 +56,12 @@ _MOMENTUM = Source(
     quote="In a closed system (one that does not exchange any matter with its surroundings and is not acted on by external forces) the total "
     "momentum remains constant.",
 )
+_COIN = Source(
+    cite="Wikipedia, “Fair coin”",
+    url="https://en.wikipedia.org/wiki/Fair_coin",
+    quote="In probability theory and statistics, a sequence of independent Bernoulli trials with probability 1/2 of success on each trial is "
+    "metaphorically called a fair coin.",
+)
 
 
 def _of(wait_ms: float, angle_deg: float = 0.0, group: int = 2) -> engine.Figures:
@@ -87,6 +94,17 @@ def _lacking() -> float:
     """After less before, as arrows: the red ball's at 60° to the blue one's, both one long; percent."""
     right, up = math.cos(math.pi / 3) - 1, math.sin(math.pi / 3)
     return 100 * math.hypot(right, up)
+
+
+def _tossed() -> float:
+    """Every way seven tosses can fall, one for each wait: the share without a "pushed" after a "not", percent."""
+    ways = list(itertools.product((True, False), repeat=len(engine.WAITS_MS)))
+    return 100 * sum(list(way) == sorted(way, reverse=True) for way in ways) / len(ways)
+
+
+def _guessed() -> float:
+    """The engine's share for a reader who answers once for each wait and never contradicts himself, percent."""
+    return 100 * engine.own_limit([(wait, wait < 120.0) for wait in engine.WAITS_MS]).guessed
 
 
 CASES: tuple[Case, ...] = (
@@ -148,5 +166,15 @@ CASES: tuple[Case, ...] = (
         sources=(_MOMENTUM,),
         derived=True,
         setting=_setting(0.0, 60.0),
+    ),
+    Case(
+        key="coin",
+        unit="%",
+        expected=_tossed,
+        measured=_guessed,
+        tolerance=1e-12,
+        sources=(_COIN,),
+        derived=True,
+        setting=_setting(0.0),
     ),
 )

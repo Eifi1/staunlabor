@@ -79,6 +79,15 @@ describe("the soap bubble that turns black", () => {
     await waitFor(() => expect(sliderText(P.play.time)).not.toMatch(/^40/), { timeout: 60_000 });
   });
 
+  it("holds still once the reader is in the field of the time, so that nothing writes over what he types", async () => {
+    renderWithProviders(<BubblecoloursPage />);
+    await bubble();
+    press("Run");
+    expect(screen.getByRole("button", { name: "Pause" })).toBeInTheDocument();
+    act(() => fireEvent.focus(screen.getByRole("textbox", { name: `${P.play.time} (s)` })));
+    expect(screen.queryByRole("button", { name: "Pause" })).not.toBeInTheDocument();
+  });
+
   it("previews the draining bubble, no controls", async () => {
     renderWithProviders(<BubblecoloursPreview paused />);
     expect(await bubble()).toBeInTheDocument();

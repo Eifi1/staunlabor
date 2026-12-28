@@ -139,7 +139,7 @@ function EmptyforceControls({
         onChange={(v: Mirror) => onSetup({ ...setup, mirror: v })}
         options={MIRRORS.map((mirror) => ({ value: mirror, label: t(`experiments.emptyforce.mirrors.${mirror}`) }))}
       />
-      <p role="status" className="min-h-[3lh] text-sm font-medium text-primary">
+      <p role="status" className="min-h-[3lh] lg:min-h-[2lh] 2xl:min-h-[3lh] text-sm font-medium text-primary">
         {statusOf(t, setup, shown, locale)}
       </p>
       <Figures

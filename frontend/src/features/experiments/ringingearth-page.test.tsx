@@ -18,7 +18,7 @@ const plain = (text: string) => text.replace(/\u00a0/g, " ");
 const fill = (line: string, values: Record<string, string>) =>
   Object.entries(values).reduce((text, [key, value]) => text.replace(`{{${key}}}`, value), line);
 const globe = () => screen.findByRole("img", { name: X.view_globe });
-const pick = (name: string) => act(() => fireEvent.click(screen.getByRole("radio", { name: plain(name) })));
+const pick = (name: string) => act(() => fireEvent.click(screen.getByRole("radio", { name })));
 const lines = () => screen.getAllByRole("status").map((region) => plain(region.textContent));
 /** Whether the page's own line says so: the kit's tiles have status regions of their own. */
 const says = (line: string, values: Record<string, string>) => expect(lines()).toContain(plain(fill(line, values)));

@@ -6,7 +6,7 @@ const n = { tex: "n", key: "paperclip_n" };
 const d = { tex: "d", key: "paperclip_d", unit: "mm" };
 const L = { tex: "L", key: "paperclip_L", unit: "mm" };
 const life = {
-  tex: String.raw`\varepsilon = 0.00428\,n^{-0.1235} + 0.729\,n^{-0.5814}`,
+  tex: String.raw`\begin{gathered} \varepsilon = 0.00428\,n^{-0.1235} \\ {}+ 0.729\,n^{-0.5814} \end{gathered}`,
   symbols: [eps, n],
 };
 

@@ -35,7 +35,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   bar: {
-    tex: String.raw`q = \sqrt{\frac{A}{A + \tfrac14 d\,R}}, \quad \tfrac14 d\,R = 3\,A`,
+    tex: String.raw`\begin{gathered} q = \sqrt{\frac{A}{A + \tfrac14 d\,R}} \\ \tfrac14 d\,R = 3\,A \end{gathered}`,
     symbols: [{ tex: "q", key: "firewheel_q" }, FACE, { tex: "d", key: "firewheel_d", unit: "m" }, RADIUS],
   },
   coast: {

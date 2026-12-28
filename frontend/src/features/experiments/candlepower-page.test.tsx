@@ -125,6 +125,15 @@ describe("a person on a light bulb's power", () => {
     says("22:00", "still", "97", "1.0");
   });
 
+  it("holds still once the reader is in the field of the time, so that nothing writes over what he types", async () => {
+    renderWithProviders(<CandlepowerPage />);
+    await day();
+    act(() => fireEvent.click(screen.getByRole("button", { name: /^(run|resume|start)$/i })));
+    expect(screen.getByRole("button", { name: "Pause" })).toBeInTheDocument();
+    act(() => fireEvent.focus(screen.getByRole("textbox", { name: `${P.hour} (h)` })));
+    expect(screen.queryByRole("button", { name: "Pause" })).not.toBeInTheDocument();
+  });
+
   it("previews the day, no controls", async () => {
     renderWithProviders(<CandlepowerPreview paused />);
     expect(await day()).toBeInTheDocument();

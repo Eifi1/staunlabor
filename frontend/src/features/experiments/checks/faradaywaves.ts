@@ -20,7 +20,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   reckoned: {
-    tex: String.raw`\begin{gathered} (2\pi f)^2 = \Bigl(g\,k + \frac{T}{\rho}\,k^3\Bigr)\tanh kh \\[4pt] k = \frac{2\pi}{\lambda} \end{gathered}`,
+    tex: String.raw`\begin{gathered} (2\pi f)^2 = \\ \Bigl(g\,k + \frac{T}{\rho}\,k^3\Bigr)\tanh kh \\[4pt] k = \frac{2\pi}{\lambda} \end{gathered}`,
     symbols: [{ tex: "f", key: "faradaywaves_f", unit: "Hz" }, GRAVITY, K, TENSION, DENSITY, DEPTH, WAVE],
   },
   slowest: {

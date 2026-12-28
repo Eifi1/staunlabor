@@ -36,7 +36,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [{ tex: "P", key: "stallcurrent_P", unit: "W" }, U, R],
   },
   time: {
-    tex: String.raw`\begin{aligned} C\,\frac{dT}{dt} &= \frac{U^2}{R(T)} - \frac{T - T_G}{r} \\ C_G\,\frac{dT_G}{dt} &= \frac{T - T_G}{r} - \frac{T_G - T_U}{r_G} \end{aligned}`,
+    tex: String.raw`\begin{aligned} C\,\frac{dT}{dt} &= \frac{U^2}{R(T)} - \frac{T - T_G}{r} \\[4pt] C_G\,\frac{dT_G}{dt} &= \frac{T - T_G}{r} \\[4pt] &\quad - \frac{T_G - T_U}{r_G} \end{aligned}`,
     symbols: [
       T,
       { tex: "T_G", key: "stallcurrent_TG", unit: "°C" },

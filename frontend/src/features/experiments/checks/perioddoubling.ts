@@ -9,7 +9,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [{ tex: "x_n", key: "perioddoubling_xn", unit: "%" }, r],
   },
   pair: {
-    tex: String.raw`x_- = \frac{r + 1 - \sqrt{(r-3)(r+1)}}{2r}`,
+    tex: String.raw`\begin{gathered}x_- = \frac{1}{2r}\,\bigl(r + 1 \\ {} - \sqrt{(r-3)(r+1)}\,\bigr)\end{gathered}`,
     symbols: [{ tex: "x_-", key: "perioddoubling_xm", unit: "%" }, r],
   },
   fork: { tex: String.raw`r_2 = 1 + \sqrt{6}`, symbols: [{ tex: "r_2", key: "perioddoubling_r2" }] },

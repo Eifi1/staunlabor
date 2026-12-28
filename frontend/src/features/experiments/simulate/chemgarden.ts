@@ -96,12 +96,12 @@ export function stiffRadiusM(flow: number, copper: number): number {
 /** The engine's `jet_radius_m`: a free jet that drags the water glass along. */
 export function jetRadiusM(flow: number, copper: number): number {
   const inner = innerPaS(copper);
-  const pipe = (Math.PI * lighterKgM3(copper) * G_M_S2) / (8 * inner);
+  const stiff = stiffRadiusM(flow, copper);
   let [low, high] = LOOKED_M;
   for (let i = 0; i < HALVINGS; i += 1) {
     const mid = (low + high) / 2;
     const drags = 1 + ((4 * inner) / GLASS_PA_S) * (Math.log(CYLINDER_M / mid) - 1);
-    if (pipe * mid ** 4 * drags < flow * M3_S_PER_ML_H) low = mid;
+    if ((mid / stiff) ** 4 * drags < 1) low = mid;
     else high = mid;
   }
   return (low + high) / 2;

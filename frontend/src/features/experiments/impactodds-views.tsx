@@ -26,7 +26,7 @@ import { STAGE, VIEW_FRAME } from "./stage";
 
 const NBSP = "\u00a0";
 /** The frame's own ground around words that a line may cross. */
-const HALO = { paintOrder: "stroke", stroke: "var(--bg-surface-2)", strokeWidth: 4, strokeLinejoin: "round" } as const;
+const HALO = { paintOrder: "stroke", stroke: "var(--bg-surface-2)", strokeWidth: 7, strokeLinejoin: "round" } as const;
 
 /** A body's size to two digits, in metres or kilometres. */
 export function sizeText(metres: number, locale: string): string {

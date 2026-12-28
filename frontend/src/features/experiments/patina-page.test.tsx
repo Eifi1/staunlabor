@@ -112,6 +112,19 @@ describe("the green copper roof", () => {
     expect(sliderText(X.play.ratio)).toMatch(/^10\.6/);
   });
 
+  it("stops for a number typed while it runs, and leaves it as it is typed", async () => {
+    renderWithProviders(<PatinaPage />);
+    await roof();
+    restart();
+    passSeconds(1);
+    const field = screen.getByRole("textbox", { name: new RegExp(`^${X.play.years}`) });
+    act(() => field.focus());
+    act(() => fireEvent.change(field, { target: { value: "9" } }));
+    passSeconds(1);
+    expect(field).toHaveValue("9");
+    expect(screen.queryByRole("button", { name: PLAY.pause })).not.toBeInTheDocument();
+  });
+
   it("previews the roof, no controls", async () => {
     renderWithProviders(<PatinaPreview paused />);
     expect(await roof()).toBeInTheDocument();

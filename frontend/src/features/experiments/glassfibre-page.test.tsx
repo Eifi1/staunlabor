@@ -13,7 +13,7 @@ import { GlassfibrePage, GlassfibrePreview } from "./glassfibre-page";
 
 const X = E.glassfibre;
 const S = X.play.status;
-const n = (value: number, digits = 0) => formatNumber(value, digits, "de-CH");
+const n = (value: number, digits = 0) => formatNumber(value, digits, "en");
 const plain = (text: string | null | undefined) => (text ?? "").replaceAll("\u00a0", " ");
 const fill = (line: string, values: Record<string, string>) =>
   Object.entries(values).reduce((text, [key, value]) => text.replaceAll(`{{${key}}}`, value), line);
@@ -31,13 +31,13 @@ const setUp = async (index: number) => {
   act(() => fireEvent.click(buttons[index]));
 };
 
-/** Frames by hand, each a tenth of a second: the page's clock stands until they come. */
+/** Frames by hand, each a twentieth of a second, the longest step the page's clock takes: the page's clock stands until they come. */
 let frames: FrameRequestCallback[] = [];
 let now = 0;
 const passSeconds = (length: number) => {
-  for (let i = 0; i < length * 10; i += 1) {
+  for (let i = 0; i < length * 20; i += 1) {
     act(() => {
-      now += 100;
+      now += 50;
       const due = frames;
       frames = [];
       due.forEach((frame) => frame(now));

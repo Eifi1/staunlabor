@@ -235,7 +235,10 @@ function NewtonprismPlay({ start, preview = false, paused = false }: { start: Ne
         </div>
         <div className={SIDE.column}>
           <StatusLine widest={widest}>{status}</StatusLine>
-          <Controls setup={setup} onChange={change} />
+          {/* The run moves the slit: it stands once the reader is in a field, or it would type over him. */}
+          <div className="space-y-4" onFocusCapture={() => setRunning(false)}>
+            <Controls setup={setup} onChange={change} />
+          </div>
           <Tiles setup={setup} shown={shown} />
         </div>
       </div>

@@ -134,7 +134,8 @@ def test_the_texts_state_these_figures_in_every_language(code: str):
         page["model"]["way_numbers"]: ("70 N", "0.56 J", "280 N", "28 N", "140 N", "20 mm", "4 mm"),
         page["model"]["joint"]: ("210 N", "42 N"),
         page["model"]["left_out"]: ("274 N",),
-        page["symbols"]["W"]: ("273.96 N",),
+        # The legend sets the unit beside the words, in brackets.
+        page["symbols"]["W"]: ("273.96",),
         cases["nut"]["reads"]: ("7.67",),
         cases["nut"]["why"]: ("613.9 N",),
         cases["joint"]["why"]: ("533.8 N",),

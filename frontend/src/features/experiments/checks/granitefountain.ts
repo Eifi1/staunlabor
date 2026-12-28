@@ -11,7 +11,7 @@ const THETA_M = { tex: String.raw`\theta_m`, key: "granitefountain_theta_m", uni
 const PRESSURE = { tex: String.raw`p(\theta)`, key: "granitefountain_p", unit: "Pa" } as const;
 const WEIGHT = { tex: "W", key: "granitefountain_W", unit: "N" } as const;
 
-const FILM_TEX = String.raw`h = \left(\frac{9\,(1 - \cos\theta_m)}{2\pi}\cdot\frac{\mu\,Q}{R\,g\,\rho}\right)^{1/3}`;
+const FILM_TEX = String.raw`h^3 = \frac{9\,(1 - \cos\theta_m)}{2\pi}\cdot\frac{\mu\,Q}{R\,g\,\rho}`;
 
 export const CHECKS = exhibitChecks(cases, {
   virginia: {
@@ -19,13 +19,13 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [{ tex: "M", key: "granitefountain_M", unit: "kg" }, R, RHO],
   },
   weight: {
-    tex: String.raw`\begin{gathered} W = 2\pi R^2\!\int_0^{\theta_m}\! p(\theta)\,\cos\theta\,\sin\theta\,\mathrm{d}\theta \\ p(\theta) = \frac{6\,\mu\,Q}{\pi\,h^3}\,\ln\frac{(1 - \cos\theta_m)\,\sin\theta}{(1 - \cos\theta)\,\sin\theta_m} \end{gathered}`,
+    tex: String.raw`\begin{gathered} W = 2\pi R^2\!\int_0^{\theta_m}\! p(\theta) \\ {}\cdot\cos\theta\,\sin\theta\,\mathrm{d}\theta \\ p(\theta) = \frac{6\,\mu\,Q}{\pi\,h^3} \\ {}\cdot\ln\frac{(1 - \cos\theta_m)\,\sin\theta}{(1 - \cos\theta)\,\sin\theta_m} \end{gathered}`,
     symbols: [WEIGHT, R, PRESSURE, THETA_M, MU, FLOW, FILM],
   },
   film: { tex: FILM_TEX, symbols: [FILM, THETA_M, MU, FLOW, R, G, RHO] },
   thin: { tex: FILM_TEX, symbols: [FILM, THETA_M, MU, FLOW, R, G, RHO] },
   inertia: {
-    tex: String.raw`\begin{gathered} W = 2\pi R^2\!\int\! \left(p(\theta) - p_i(\theta)\right)\cos\theta\,\sin\theta\,\mathrm{d}\theta \\ p_i(\theta) = \frac{27\,\rho_w Q^2}{140\,\pi^2 h^2 R^2}\left(\frac{1}{\sin^2\theta} - \frac{1}{\sin^2\theta_m}\right) \end{gathered}`,
+    tex: String.raw`\begin{gathered} W = 2\pi R^2\!\int\! \left(p(\theta) - p_i(\theta)\right) \\ {}\cdot\cos\theta\,\sin\theta\,\mathrm{d}\theta \\ p_i(\theta) = \frac{27\,\rho_w Q^2}{140\,\pi^2 h^2 R^2} \\ {}\cdot\left(\frac{1}{\sin^2\theta} - \frac{1}{\sin^2\theta_m}\right) \end{gathered}`,
     symbols: [
       WEIGHT,
       R,
@@ -38,7 +38,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   turning: {
-    tex: String.raw`\begin{gathered} \tfrac{2}{5} M R^2\,\frac{\mathrm{d}\omega}{\mathrm{d}t} = F R - c\,\omega \\ c = \frac{\mu R^4}{h}\int_0^{\theta_m}\!\left(1 - \tfrac{1}{2}\sin^2\theta\right) 2\pi \sin\theta\,\mathrm{d}\theta \end{gathered}`,
+    tex: String.raw`\begin{gathered} \tfrac{2}{5} M R^2\,\frac{\mathrm{d}\omega}{\mathrm{d}t} = F R - c\,\omega \\ c = \frac{\mu R^4}{h}\int_0^{\theta_m}\! 2\pi \sin\theta \\ {}\cdot\left(1 - \tfrac{1}{2}\sin^2\theta\right)\mathrm{d}\theta \end{gathered}`,
     symbols: [
       { tex: "M", key: "granitefountain_M", unit: "kg" },
       R,

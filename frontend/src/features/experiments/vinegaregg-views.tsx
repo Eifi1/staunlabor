@@ -42,7 +42,9 @@ const GLASS_CM2 = Math.PI * 3.3 ** 2;
 const CUT = { left: 186, right: 344, top: 14, skin: 140, white: 146, foot: 182, thickest: 100 } as const;
 const MOST_BUBBLES = 14;
 /** Where the rows that name the parts begin: left of the cut, for the longest of them. */
-const ROWS_X = 166;
+const ROWS_X = 170;
+/** Where the first row lies: clear of the dashed line that leads to the cut. */
+const ROWS_Y = 204;
 
 /** How many bubbles are drawn: more, the more acid the vinegar still has; none before the start and none once the shell is gone. */
 function bubblesOf(setup: Setup, now: Moment): number {
@@ -172,14 +174,14 @@ export function EggView({ setup, now }: { setup: Setup; now: Moment }) {
         <g key={key}>
           <rect
             x={ROWS_X}
-            y={197 + 19 * i}
+            y={ROWS_Y + 19 * i}
             width={18}
             height={12}
             fill={fill}
             fillOpacity={key === "gas" ? 0.35 : key === "vinegar" ? 0.45 : 1}
             stroke="currentColor"
           />
-          <text x={ROWS_X + 25} y={208 + 19 * i} fontSize={13} className="fill-current">
+          <text x={ROWS_X + 25} y={ROWS_Y + 11 + 19 * i} fontSize={13} className="fill-current">
             {text}
           </text>
         </g>

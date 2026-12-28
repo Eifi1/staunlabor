@@ -32,7 +32,7 @@ const TURN_DEG_S = 60;
 const PREVIEW = { turn_s: 5, rest_s: 1.2 } as const;
 
 /** The widest numbers of the sentences that run as the knob turns. */
-const RUNNING = { angle: "000", pull: "000.0" };
+const RUNNING = { pull: "000.0" };
 const ROOM: Room = {
   at: "experiments.magnetswitch.play.status",
   widest: { holds: RUNNING, falls: RUNNING },
@@ -107,7 +107,6 @@ function useStatus(setup: Setup, shown: MagnetswitchFigures): string {
   const { t } = useTranslation();
   const locale = useLocale();
   const values: Record<string, string> = {
-    angle: formatNumber(setup.angle_deg, 0, locale),
     pull: formatNumber(shown.pull_n, 1, locale),
     weight: formatNumber(shown.weight_n, 1, locale),
     most: formatNumber(shown.most_pull_n, 1, locale),

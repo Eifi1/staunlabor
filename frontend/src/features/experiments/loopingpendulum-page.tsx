@@ -22,7 +22,7 @@ import { useExperimentsDefaults } from "./use-experiments";
 
 /** Slow motion only: the mug is caught in a third of a second. */
 type Speed = 0.05 | 0.1 | 0.25;
-const SPEEDS: readonly Speed[] = [0.05, 0.1, 0.25];
+const SPEEDS: readonly Speed[] = [0.1, 0.25];
 const MUG_G = { lowest: 100, highest: 600 } as const;
 const BELOW_DEG = { lowest: 0, highest: 90 } as const;
 const STRING_CM = { lowest: 30, highest: 80 } as const;

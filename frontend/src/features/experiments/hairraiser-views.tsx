@@ -221,7 +221,7 @@ function Limit({
         y={inside ? y - 6 : 32}
         fontSize={11}
         textAnchor={right ? "end" : "start"}
-        fill={hue}
+        className="fill-current"
       >
         {inside ? label : `↑ ${label}`}
       </text>

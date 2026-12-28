@@ -106,24 +106,28 @@ interface ControlsProps {
   moved: number;
   onSetup: (next: Partial<Setup>) => void;
   onMoved: (moved: number) => void;
+  onHold: () => void;
 }
 
 /** How far the pieces are moved, and how wide the figure is on paper. */
-function Controls({ setup, moved, onSetup, onMoved }: ControlsProps) {
+function Controls({ setup, moved, onSetup, onMoved, onHold }: ControlsProps) {
   const { t } = useTranslation();
   const p = (key: string) => t(`experiments.missingsquare.play.${key}`);
   return (
     <>
-      <SliderField
-        label={p("moved")}
-        unit="%"
-        value={100 * moved}
-        min={0}
-        max={100}
-        step={1}
-        digits={0}
-        onChange={(v) => onMoved(clamp(Math.round(v), 0, 100) / 100)}
-      />
+      {/* The clock moves this slider, so a reader who types in its field stops it first. */}
+      <div onFocusCapture={onHold}>
+        <SliderField
+          label={p("moved")}
+          unit="%"
+          value={100 * moved}
+          min={0}
+          max={100}
+          step={1}
+          digits={0}
+          onChange={(v) => onMoved(clamp(Math.round(v), 0, 100) / 100)}
+        />
+      </div>
       <SliderField
         label={p("width")}
         unit="cm"
@@ -177,7 +181,8 @@ function MissingsquarePlay({ start, preview = false, paused = false }: { start: 
     }
     const next = clamp(moved + (towards * dt) / MOVE_S, 0, 1);
     place(next);
-    if (next > 0 && next < 1) return;
+    // Only where they were going: a first frame of no length at all leaves them where they set out, and is no arrival.
+    if (next !== (towards === 1 ? 1 : 0)) return;
     setTowards(next === 1 ? -1 : 1);
     if (preview) setRest(REST_S);
     else setRunning(false);
@@ -251,7 +256,13 @@ function MissingsquarePlay({ start, preview = false, paused = false }: { start: 
         </div>
         <div className={SIDE.column}>
           <StatusLine>{p(`status.${phaseOf(moved)}`, counts)}</StatusLine>
-          <Controls setup={setup} moved={moved} onSetup={(next) => setSetup({ ...setup, ...next })} onMoved={byHand} />
+          <Controls
+            setup={setup}
+            moved={moved}
+            onSetup={(next) => setSetup({ ...setup, ...next })}
+            onMoved={byHand}
+            onHold={() => setRunning(false)}
+          />
           {held.shown && <AreaTiles shown={shown} />}
         </div>
       </div>

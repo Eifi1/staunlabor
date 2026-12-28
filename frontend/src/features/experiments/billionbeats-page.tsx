@@ -235,20 +235,23 @@ function BillionbeatsPlay({ start }: { start: Race }) {
         <div className={SIDE.column}>
           <StatusLine widest={widest}>{status}</StatusLine>
           <Animals race={race} onChange={change} />
-          <SliderField
-            label={p("years")}
-            hint={p("years_hint")}
-            unit={p("tiles.a")}
-            value={race.years}
-            min={0}
-            max={horizon}
-            step={0.1}
-            digits={1}
-            onChange={(v) => {
-              setRunning(false);
-              at(Math.min(horizon, Math.max(0, v)));
-            }}
-          />
+          {/* Held while the hand is in it: the clock would write over a number half typed. */}
+          <div onFocusCapture={() => setRunning(false)}>
+            <SliderField
+              label={p("years")}
+              hint={p("years_hint")}
+              unit={p("tiles.a")}
+              value={race.years}
+              min={0}
+              max={horizon}
+              step={0.1}
+              digits={1}
+              onChange={(v) => {
+                setRunning(false);
+                at(Math.min(horizon, Math.max(0, v)));
+              }}
+            />
+          </div>
           <Tiles race={race} shown={shown} />
         </div>
       </div>

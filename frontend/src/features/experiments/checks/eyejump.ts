@@ -22,7 +22,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [JUMP, ANGLE],
   },
   lengths: {
-    tex: String.raw`\begin{gathered} E = D + L, \\[0.4em] \tfrac{1}{4}(87 + 95 + 126 + 119) = 106.75 \end{gathered}`,
+    tex: String.raw`\begin{gathered} E = D + L, \\[0.4em] \tfrac{1}{4}(87 + 95 + 126 + 119) \\[0.2em] = 106.75 \end{gathered}`,
     symbols: [EXCESS, JUMP, LEAD],
   },
   faster: {

@@ -107,10 +107,12 @@ type Change = (next: Partial<Setup>) => void;
 /** The height piled up, gravity and the rock's strength. */
 function Controls({
   setup,
+  onHold,
   onHeight,
   onChange,
 }: {
   setup: Setup;
+  onHold: () => void;
   onHeight: (height: number) => void;
   onChange: Change;
 }) {
@@ -118,17 +120,20 @@ function Controls({
   const p = (key: string) => t(`experiments.highestmountain.play.${key}`);
   return (
     <>
-      <SliderField
-        label={p("height")}
-        unit="km"
-        value={setup.height}
-        min={HEIGHT[0]}
-        max={HEIGHT[1]}
-        step={0.1}
-        digits={1}
-        hint={p("height_hint")}
-        onChange={(v) => onHeight(clamp(v, HEIGHT))}
-      />
+      {/* The run moves this one: it stands once the reader is in the field, or it would type over him. */}
+      <div onFocusCapture={onHold}>
+        <SliderField
+          label={p("height")}
+          unit="km"
+          value={setup.height}
+          min={HEIGHT[0]}
+          max={HEIGHT[1]}
+          step={0.1}
+          digits={1}
+          hint={p("height_hint")}
+          onChange={(v) => onHeight(clamp(v, HEIGHT))}
+        />
+      </div>
       <SliderField
         label={p("gravity")}
         unit="m/s²"
@@ -264,7 +269,12 @@ function HighestmountainPlay({
         </div>
         <div className={SIDE.column}>
           <StatusLine room={ROOM}>{status}</StatusLine>
-          <Controls setup={setup} onHeight={setHeight} onChange={(next) => setSetup({ ...setup, ...next })} />
+          <Controls
+            setup={setup}
+            onHold={() => setRunning(false)}
+            onHeight={setHeight}
+            onChange={(next) => setSetup({ ...setup, ...next })}
+          />
           <MountainTiles now={now} />
         </div>
       </div>

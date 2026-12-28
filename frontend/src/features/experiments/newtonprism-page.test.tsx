@@ -25,13 +25,13 @@ const says = (line: string, values: Record<string, string> = {}) =>
 const choose = (name: string) => act(() => fireEvent.click(screen.getByRole("radio", { name })));
 const scene = (arrangement: keyof typeof X.view_scene) => screen.findByRole("img", { name: X.view_scene[arrangement] });
 
-/** Frames by hand, each a tenth of a second: the page's clock stands until they come. */
+/** Frames by hand, each a twentieth of a second, the longest step the page's clock takes: the page's clock stands until they come. */
 let frames: FrameRequestCallback[] = [];
 let now = 0;
 const passSeconds = (length: number) => {
-  for (let i = 0; i < length * 10; i += 1) {
+  for (let i = 0; i < length * 20; i += 1) {
     act(() => {
-      now += 100;
+      now += 50;
       const due = frames;
       frames = [];
       due.forEach((frame) => frame(now));

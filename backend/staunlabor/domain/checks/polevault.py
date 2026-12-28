@@ -123,8 +123,9 @@ CASES: tuple[Case, ...] = (
     Case(
         key="peak",
         unit="m",
-        expected=lambda: 0.54 * 8.4 + 0.21,
-        measured=lambda: engine.figures(_PAGE).peak_m,
+        expected=lambda: engine.measured_peak(_PAGE.run_m_s),
+        # On the pole that fits this run, which is the page's.
+        measured=lambda: engine.figures(replace(_PAGE, pole_pct=engine.matching_pole(_PAGE))).peak_m,
         tolerance=0.05,
         sources=(_PEAK,),
         setting=dict(asdict(_PAGE)),

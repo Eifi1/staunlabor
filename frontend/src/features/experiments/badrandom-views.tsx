@@ -8,7 +8,7 @@
 import { useMemo, useRef, type PointerEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { useChartHue } from "@/shared/state/palette-store";
-import { fractions, sliceThrough, TILT_DEG, type MachineName, type Setup } from "./simulate/badrandom";
+import { fractions, TILT_DEG, type MachineName, type Setup } from "./simulate/badrandom";
 import { STAGE, VIEW_FRAME } from "./stage";
 
 /** `edge` is the cube's edge in the drawing's units; at any turn and tilt the cube and its three numbers stay inside. */
@@ -137,7 +137,17 @@ export function CloudView({ setup, onTurn }: { setup: Setup; onTurn?: (next: Loo
 }
 
 const SLICE = { width: 340, height: 186, side: 150, top: 26, lefts: [13, 177], title: 12, dot: 2 } as const;
+/** The slice through the cloud: points whose middle number is so near a half, out of so many. */
+const CUT = { half: 0.01, of: 30_000 } as const;
 const COMPARED: readonly MachineName[] = ["randu", "minstd"];
+
+/** First and third number of every point whose middle number is almost a half. */
+function sliceThrough(machine: MachineName, seed: number): [number, number][] {
+  const u = fractions(machine, seed, CUT.of + 2);
+  const out: [number, number][] = [];
+  for (let i = 0; i < CUT.of; i++) if (Math.abs(u[i + 1] - 0.5) <= CUT.half) out.push([u[i], u[i + 2]]);
+  return out;
+}
 
 /** Of all points only those whose middle number is almost a half: the first number across, the third up, for two machines. */
 export function SliceView({ seed }: { seed: number }) {

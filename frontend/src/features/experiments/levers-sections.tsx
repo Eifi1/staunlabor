@@ -71,7 +71,16 @@ export function LeversComputed() {
       <Equation
         tex={String.raw`\begin{gathered}N = F\,\frac{a}{b} \\ s_b = s_a\,\frac{b}{a} \\ F_W = W\,\frac{b}{a}\end{gathered}`}
         reads={p("computed.solved")}
-        symbols={[symbol("F_W", "FW", "N"), symbol("W", "W", "N")]}
+        symbols={[
+          symbol("N", "N", "N"),
+          symbol("F", "F", "N"),
+          symbol("a", "a", "cm"),
+          symbol("b", "b", "cm"),
+          symbol("s_a", "sa", "mm"),
+          symbol("s_b", "sb", "mm"),
+          symbol("F_W", "FW", "N"),
+          symbol("W", "W", "N"),
+        ]}
       />
       <p>{p("computed.browser")}</p>
     </>

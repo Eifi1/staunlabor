@@ -100,13 +100,19 @@ def test_the_planes_are_seen_from_their_edge_at_56_degrees_and_vanish_5_beside()
             assert all(best <= engine.off_deg(machine, yaw, tilt) + 1e-6 for yaw in range(0, 361, 3)), normal
 
 
+def slice_through(machine: str) -> list[tuple[float, float]]:
+    """The page's slice through the cloud (``SliceView``): first and third number where the middle one is from 0.49 to 0.51."""
+    u = [x / engine.MACHINES[machine].m for x in engine.numbers(machine, 1, 30_002)]
+    return [(first, third) for first, middle, third in zip(u, u[1:], u[2:], strict=False) if abs(middle - 0.5) <= 0.01]
+
+
 def test_the_slice_shows_stripes_for_randu_alone() -> None:
-    randu, minstd = engine.slice_through("randu", 1), engine.slice_through("minstd", 1)
+    randu, minstd = slice_through("randu"), slice_through("minstd")
     assert 500 < len(randu) < 700
     assert 500 < len(minstd) < 700
     # The third is six halves minus nine times the first: 9x + z stays near a whole number.
-    assert all(abs(9 * x + z - round(9 * x + z)) <= 6 * engine.SLICE_HALF + 1e-9 for x, z in randu)
-    assert sum(abs(9 * x + z - round(9 * x + z)) <= 6 * engine.SLICE_HALF for x, z in minstd) < 0.2 * len(minstd)
+    assert all(abs(9 * x + z - round(9 * x + z)) <= 0.06 + 1e-9 for x, z in randu)
+    assert sum(abs(9 * x + z - round(9 * x + z)) <= 0.06 for x, z in minstd) < 0.2 * len(minstd)
 
 
 def test_the_words_state_these_figures() -> None:

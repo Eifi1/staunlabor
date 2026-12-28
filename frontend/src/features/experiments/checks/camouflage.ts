@@ -33,7 +33,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [{ tex: String.raw`\tau`, key: "camouflage_tau", unit: "s" }],
   },
   grey: {
-    tex: String.raw`L^* = 116\,\sqrt[3]{Y} - 16, \qquad Y = 0.184`,
+    tex: String.raw`\begin{gathered} L^* = 116\,\sqrt[3]{Y} - 16 \\ Y = 0.184 \end{gathered}`,
     symbols: [
       { tex: "L^*", key: "camouflage_L" },
       { tex: "Y", key: "camouflage_Y" },

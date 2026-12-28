@@ -13,8 +13,6 @@ import { useChartHue } from "@/shared/state/palette-store";
 import { RULE_UP_TO, figures, lifeAt, lightAt, type Setup } from "./simulate/lightstring";
 import { STAGE, VIEW_FRAME } from "./stage";
 
-const NBSP = "\u00a0";
-
 /** The three strings in their own units: each its name, its lamps' voltage, and its wire from the plug at the left. */
 const VIEW = { width: 360, height: 306, left: 34, right: 344 } as const;
 const ROWS = { plain: 8, bridged: 108, parallel: 208 } as const;

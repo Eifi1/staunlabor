@@ -41,7 +41,7 @@ import { useExperimentsDefaults } from "./use-experiments";
 /** The widest numbers the status line comes to while a wood slides, so that its line breaks stay. */
 const ROOM: Room = {
   at: "experiments.treerings.play.status",
-  widest: { lies: { year: "0000", compared: "000", t: "\u221200.00" } },
+  widest: { lies: { year: "0000", compared: "000", t: "\u22120.00" } },
 };
 /** The run: so many years a second along the calendar, and how long the preview rests at the best place, s. */
 const YEARS_S = 30;

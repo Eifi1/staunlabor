@@ -63,6 +63,7 @@ export interface SeaFigures {
   out_gt: number;
   river_g_l: number;
   clock_years: number | null;
+  water_years: number;
 }
 
 /** The engine's `Setup.__post_init__`: the same bounds, the same refusals. */
@@ -122,5 +123,6 @@ export function figures(s: Setup): SeaFigures {
     out_gt: leaves / 1e15,
     river_g_l: s.rivers * riverGL(),
     clock_years: brings > 0 ? (sodium * SEA_L) / brings : null,
+    water_years: waterYears(),
   };
 }

@@ -50,9 +50,8 @@ const SHAPES: Readonly<Record<Companion, { wide: number; path: string }>> = {
   cat: {
     wide: 2.1,
     path:
-      "M-.7 0L-.74 -.5Q-.8 -.95 -.55 -1L.5 -1Q.6 -1.02 .66 -1.15L.7 -1.42L.8 -1.28L.92 -1.28L1 -1.42L1.04 -1.15Q1.05 -.88 .8 -.86" +
-      "Q.66 -.7 .62 -.5L.62 0L.5 0L.46 -.45L.38 -.45L.36 0L.24 0L.22 -.45L-.4 -.45L-.42 0L-.54 0L-.56 -.4L-.58 0Z" +
-      "M-.7 -.98Q-.98 -1.05 -.95 -1.42L-1.05 -1.42Q-1.08 -.88 -.74 -.82Z",
+      "M-.7 0L-.74 -.5Q-.77 -.72 -.72 -.82Q-1.08 -.88 -1.05 -1.42L-.95 -1.42Q-.98 -1.05 -.66 -.96L-.55 -1L.5 -1Q.6 -1.02 .66 -1.15L.7 -1.42L.8 -1.28L.92 -1.28L1 -1.42L1.04 -1.15Q1.05 -.88 .8 -.86" +
+      "Q.66 -.7 .62 -.5L.62 0L.5 0L.46 -.45L.38 -.45L.36 0L.24 0L.22 -.45L-.4 -.45L-.42 0L-.54 0L-.56 -.4L-.58 0Z",
   },
   person: {
     wide: 0.45,
@@ -280,7 +279,7 @@ export function HeightChart({ setup }: { setup: Setup }) {
         <text x={x(labelled)} y={point(labelled) - 26} textAnchor="middle">
           {w("point")}
         </text>
-        <text x={CHART.right - 2} y={even - 10} textAnchor="end">
+        <text x={CHART.right - 2} y={even - 14} textAnchor="end">
           {w("even")}
         </text>
       </g>

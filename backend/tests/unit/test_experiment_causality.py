@@ -29,7 +29,6 @@ from staunlabor.domain.experiments.causal_launch import (
     OwnLimit,
     Setup,
     figures,
-    film_s,
     own_limit,
     places,
     share,
@@ -133,7 +132,7 @@ def test_the_study_is_shown_only_where_it_showed_a_film():
 
 def test_the_film_has_one_ball_moving_at_a_time_at_the_studys_speed():
     s = Setup(133.0, 30.0, 2)
-    assert film_s(s) == pytest.approx(1.133)
+    assert figures(s).film_s == pytest.approx(1.133)
     assert places(s, -1.0) == places(s, 0.0)
     assert places(s, 0.0).blue_cm == -WAY_CM - BALL_CM
     touch = places(s, WAY_CM / SPEED_CM_S)

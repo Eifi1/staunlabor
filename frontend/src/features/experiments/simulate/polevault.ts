@@ -1,9 +1,9 @@
 /**
  * The pole vault, in the browser: a line-for-line port of `backend/staunlabor/domain/experiments/pole_vault.py` — the run and the take-off, the
- * bent pole's push and shape, the jumper on it step by step, the pole that fits a run and the page's figures — held to it by
+ * bent pole's push, the jumper on it step by step, the pole that fits a run and the page's figures — held to it by
  * `simulate.test.ts`.
  *
- * Why here: the reader moves the sliders and the vault runs at the screen's pace. Not ported: the page's vault, which comes with the defaults.
+ * Why here: the reader moves the sliders and the vault runs at the screen's pace. The bent pole's shape (`poleShape`) is the drawing's alone. Not ported: the page's vault, which comes with the defaults.
  * A change to the model is made in Python first.
  */
 
@@ -24,7 +24,6 @@ const MEASURED: readonly [number, number] = [0.54, 0.21];
 export const RECORD_M = 6.31;
 export const RECORD_RUN_M_S = 10.3;
 const POLES_PCT: readonly [number, number, number] = [80, 180, 4];
-const PARTS = 60;
 
 /** The engine's `Vault`: the run-up, m/s, the grip, m, the pole's force, % of the weight, how far the body swings up, m, within what time, s,
  *  and the bar, m. */
@@ -129,7 +128,11 @@ function bent(chord: number): [number, number, number] {
   return [k, ((2 * bigK) / Math.PI) ** 2, (8 * bigK ** 2 * (k * k - q)) / Math.PI ** 2];
 }
 
-/** The bent pole for the drawing: places along the chord and aside from it, over the pole's length. */
+/** The parts the drawn pole is reckoned in. */
+const PARTS = 60;
+
+/** The bent pole for the drawing: places along the chord and aside from it, over the pole's length; the angle to the chord obeys the
+ *  pendulum's equation, `θ'' = −(2K)²·sin θ`, from `θ = 2·asin k` and no bending at the end. */
 export function poleShape(chord: number): [number, number][] {
   const [k] = bent(chord);
   let angle = 2 * Math.asin(k);

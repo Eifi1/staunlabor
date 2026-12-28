@@ -244,17 +244,20 @@ function SpirographPlay({
       }
     >
       <div className={`${SIDE.grid} ${SIDE.cap.xl}`}>
-        <div className={`${SIDE.top} flex flex-wrap gap-2`}>
-          {PAIRS.map((pair) => (
-            <Button
-              key={`${pair.wheel_teeth}-${pair.ring_teeth}`}
-              size="sm"
-              variant="secondary"
-              onClick={() => change({ ...setup, ...pair })}
-            >
-              {p("pair", { wheel: String(pair.wheel_teeth), ring: String(pair.ring_teeth) })}
-            </Button>
-          ))}
+        <div className={`${SIDE.top} space-y-1`}>
+          <p className="text-sm font-medium">{p("pairs")}</p>
+          <div className="flex flex-wrap gap-2" role="group" aria-label={p("pairs")}>
+            {PAIRS.map((pair) => (
+              <Button
+                key={`${pair.wheel_teeth}-${pair.ring_teeth}`}
+                size="sm"
+                variant="secondary"
+                onClick={() => change({ ...setup, ...pair })}
+              >
+                {p("pair", { wheel: String(pair.wheel_teeth), ring: String(pair.ring_teeth) })}
+              </Button>
+            ))}
+          </div>
         </div>
         <div className={`${SIDE.views} mx-auto w-full max-w-xl`}>
           <figure className="space-y-2">

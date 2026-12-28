@@ -85,7 +85,7 @@ function statusOf(
     if (!flash.dot) return say("faint", { angle });
     const way = distance(setup, flash.dot);
     const key = flash.kind === "pane" ? "wall" : flash.kind;
-    return say(key, { angle, ns: n(flightNs(way), 1), m: n(way, 2) });
+    return say(key, { angle, time: n(flightNs(way), 1), m: n(way, 2) });
   }
   const last = done.at(-1);
   if (!last) return say("ready");
@@ -108,7 +108,7 @@ function roomOf(setup: Setup, locale: string): Room {
   const angle = formatNumber(BEAMS - 0.5, 1, locale);
   const widest = {
     angle,
-    ns: formatNumber(longest, 1, locale),
+    time: formatNumber(longest, 1, locale),
     m: formatNumber(longest / flightNs(1), 2, locale),
   };
   return {
@@ -249,7 +249,9 @@ function LidarPlay({
     setRunning(false);
   };
   useFrameLoop(running, (dt) => {
-    const next = (clock ?? 0) + dt * (preview ? PREVIEW_PER_S : FLASHES_PER_S);
+    // One frame may still come after the turn's last: it must not begin another turn, which would then stand at its first flash.
+    if (clock === null) return;
+    const next = clock + dt * (preview ? PREVIEW_PER_S : FLASHES_PER_S);
     if (next < BEAMS) return setClock(next);
     if (!preview) return finish();
     setDone(done.length < TOUR.length - 1 ? [...done, { setup, turn }] : []);

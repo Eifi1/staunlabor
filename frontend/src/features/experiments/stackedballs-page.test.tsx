@@ -77,6 +77,15 @@ describe("the small ball on the big one", () => {
     await said(S.lower, { drop: "1.50 m", climb: "1.37 m" });
   });
 
+  it("takes a height typed beyond the slider back to its end", async () => {
+    renderWithProviders(<StackedballsPage />);
+    await scene();
+    const field = screen.getByRole("textbox", { name: `${X.play.drop} (m)` });
+    act(() => fireEvent.change(field, { target: { value: "77" } }));
+    act(() => fireEvent.blur(field));
+    await said(S.over, { drop: "2.50 m", climb: "8.32 m", times: "3.3", top: "8.56 m" });
+  });
+
   it("sets up the check case in which the small ball takes everything", async () => {
     renderWithProviders(<StackedballsPage />);
     await scene();

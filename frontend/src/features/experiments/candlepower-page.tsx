@@ -125,7 +125,17 @@ function PersonControls({ setup, onChange }: { setup: Setup; onChange: Change })
 }
 
 /** The day: its hour, what is done in it for how long, and the hall. */
-function DayControls({ setup, onChange, onHour }: { setup: Setup; onChange: Change; onHour: (hour: number) => void }) {
+function DayControls({
+  setup,
+  onChange,
+  onHour,
+  onHold,
+}: {
+  setup: Setup;
+  onChange: Change;
+  onHour: (hour: number) => void;
+  onHold: () => void;
+}) {
   const { t } = useTranslation();
   const p = (key: string) => t(`experiments.candlepower.play.${key}`);
   const hours = (key: "house_h" | "walk_h" | "run_h", ends: readonly [number, number]) => ({
@@ -140,17 +150,20 @@ function DayControls({ setup, onChange, onHour }: { setup: Setup; onChange: Chan
   });
   return (
     <>
-      <SliderField
-        label={p("hour")}
-        unit="h"
-        value={setup.hour}
-        min={HOUR[0]}
-        max={HOUR[1]}
-        step={0.25}
-        digits={2}
-        hint={p("hour_hint")}
-        onChange={(v) => onHour(clamp(v, HOUR))}
-      />
+      {/* Whoever is in this field stops the clock, or the next frame would write over what he types. */}
+      <div onFocusCapture={onHold}>
+        <SliderField
+          label={p("hour")}
+          unit="h"
+          value={setup.hour}
+          min={HOUR[0]}
+          max={HOUR[1]}
+          step={0.25}
+          digits={2}
+          hint={p("hour_hint")}
+          onChange={(v) => onHour(clamp(v, HOUR))}
+        />
+      </div>
       <SliderField {...hours("house_h", HOUSE_H)} />
       <SliderField {...hours("walk_h", WALK_H)} />
       <SliderField {...hours("run_h", RUN_H)} hint={p("run_hint")} />
@@ -283,7 +296,7 @@ function CandlepowerPlay({ start }: { start: Setup }) {
           </figure>
         </div>
         <div className={SIDE.column}>
-          <StatusLine aria-live={running ? "off" : "polite"}>
+          <StatusLine className="min-h-[2lh] text-sm font-medium text-primary" aria-live={running ? "off" : "polite"}>
             {p("status", {
               time: clockText(setup.hour),
               what: t(`experiments.candlepower.activities.${shown.now}`),
@@ -292,7 +305,7 @@ function CandlepowerPlay({ start }: { start: Setup }) {
             })}
           </StatusLine>
           <PersonControls setup={setup} onChange={change} />
-          <DayControls setup={setup} onChange={change} onHour={setHour} />
+          <DayControls setup={setup} onChange={change} onHour={setHour} onHold={() => run(false)} />
           <CandlepowerTiles shown={shown} />
         </div>
       </div>

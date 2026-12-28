@@ -109,22 +109,35 @@ function useStatus(setup: Setup, shown: IceCreamFigures): string {
 type Edit = (next: Partial<Setup>) => void;
 
 /** The days, the warm hours, the crystals at the start, the air and the sugar. */
-function Controls({ setup, onDays, onEdit }: { setup: Setup; onDays: (days: number) => void; onEdit: Edit }) {
+function Controls({
+  setup,
+  onDays,
+  onDaysFocus,
+  onEdit,
+}: {
+  setup: Setup;
+  onDays: (days: number) => void;
+  /** The reader is in the days' field: a running clock would type over him. */
+  onDaysFocus: () => void;
+  onEdit: Edit;
+}) {
   const { t } = useTranslation();
   const p = (key: string) => t(`experiments.icecream.play.${key}`);
   return (
     <>
-      <SliderField
-        label={p("days")}
-        unit="d"
-        value={setup.days}
-        min={DAYS[0]}
-        max={DAYS[1]}
-        step={0.1}
-        digits={1}
-        marks={[7, 14, 21]}
-        onChange={(v) => onDays(clamp(v, DAYS))}
-      />
+      <div onFocusCapture={onDaysFocus}>
+        <SliderField
+          label={p("days")}
+          unit="d"
+          value={setup.days}
+          min={DAYS[0]}
+          max={DAYS[1]}
+          step={0.1}
+          digits={1}
+          marks={[7, 14, 21]}
+          onChange={(v) => onDays(clamp(v, DAYS))}
+        />
+      </div>
       <SliderField
         label={p("warm")}
         unit="°C"
@@ -269,7 +282,12 @@ function IcecreamPlay({ start, preview = false, paused = false }: { start: Icecr
         </div>
         <div className={SIDE.column}>
           <StatusLine room={ROOM}>{status}</StatusLine>
-          <Controls setup={setup} onDays={setDays} onEdit={(next) => setSetup({ ...setup, ...next })} />
+          <Controls
+            setup={setup}
+            onDays={setDays}
+            onDaysFocus={() => setRunning(false)}
+            onEdit={(next) => setSetup({ ...setup, ...next })}
+          />
           <IceCreamTiles shown={shown} />
         </div>
       </div>

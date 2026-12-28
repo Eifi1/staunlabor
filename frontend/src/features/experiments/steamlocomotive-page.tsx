@@ -135,7 +135,7 @@ function SteamlocomotiveControls({ setup, onChange }: { setup: Setup; onChange: 
         />
       ))}
       {/* Four lines kept free: the sentences differ in length, and the figures below would jump. */}
-      <p role="status" className="min-h-[4lh] text-sm font-medium text-primary">
+      <p role="status" className="min-h-[4lh] text-sm font-medium text-primary md:min-h-[2lh] 2xl:min-h-[4lh]">
         {status}
       </p>
       <Figures

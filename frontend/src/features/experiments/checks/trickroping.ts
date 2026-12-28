@@ -39,7 +39,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [{ tex: "q", key: "trickroping_q" }, RADIUS, ROPE],
   },
   slowest: {
-    tex: String.raw`\begin{aligned} n_0 &= \min_\theta \frac{1}{2\pi}\sqrt{\frac{g}{S}\,f(\theta)} \\[4pt] f(\theta) &= \frac{(2\pi + \sin\theta)\,(2\pi + \tfrac{1}{\sin\theta})}{\cos\theta} \end{aligned}`,
+    tex: String.raw`\begin{aligned} n_0 &= \min_\theta \frac{1}{2\pi}\sqrt{\frac{g}{S}\,f(\theta)} \\[4pt] f(\theta) &= \frac{2\pi + \sin\theta}{\cos\theta} \\[4pt] &\quad \cdot \Bigl(2\pi + \frac{1}{\sin\theta}\Bigr) \end{aligned}`,
     symbols: [{ tex: "n_0", key: "trickroping_n0", unit: "1/s" }, TILT, GRAVITY, ROPE],
   },
 });

@@ -109,7 +109,10 @@ describe("the calendar in the wood", () => {
   it("slides the wood along the calendar and rests at the best place", async () => {
     const frames: FrameRequestCallback[] = [];
     vi.stubGlobal("requestAnimationFrame", (frame: FrameRequestCallback) => frames.push(frame));
-    vi.stubGlobal("cancelAnimationFrame", () => {});
+    // A cancelled frame must not come, or the wood slides on after its rest.
+    vi.stubGlobal("cancelAnimationFrame", () => {
+      frames.length = 0;
+    });
     renderWithProviders(<TreeringsPage />);
     await scene();
     press(screen.getByRole("button", { name: /^(start|run)$/i }));

@@ -94,6 +94,16 @@ describe("the leaning coin", () => {
     expect(sliderText(P.slowing_1_s)).toMatch(/^0\.00/);
   });
 
+  it("holds still once the reader is in the field of the time, so that nothing writes over what he types", async () => {
+    renderWithProviders(<LeaningcoinPage />);
+    await scene();
+    setSlider(P.time, 1);
+    press(DEFAULT_PLAY_CONTROLS_LABELS.run);
+    expect(screen.getByRole("button", { name: DEFAULT_PLAY_CONTROLS_LABELS.pause })).toBeInTheDocument();
+    act(() => fireEvent.focus(screen.getByRole("textbox", { name: `${P.time} (s)` })));
+    expect(screen.queryByRole("button", { name: DEFAULT_PLAY_CONTROLS_LABELS.pause })).not.toBeInTheDocument();
+  });
+
   it("previews the run, no controls", async () => {
     renderWithProviders(<LeaningcoinPreview paused />);
     expect(await scene()).toBeInTheDocument();

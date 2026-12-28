@@ -25,9 +25,9 @@ more. That is when the page says "caught", not when the ball stands still.
 nearest magnet. Only sums, products, quotients and square roots are used: these every
 computer rounds alike, so the page's port gives the same bits, chaos or not.
 
-**The precision** (:func:`doubtful`). The uncertainty algorithm of Grebogi, McDonald, Ott and
+**The precision** (:func:`winner`, asked three times). The uncertainty algorithm of Grebogi, McDonald, Ott and
 Yorke (1983), as the paper uses it: of many starts, the share that ends elsewhere when it is
-moved a little to the left or to the right.
+moved a little to the left or to the right. The page counts them with its port; the cases hold it to `winner` here.
 
 **What it leaves out.** The string's arc and the ball's height over the magnets, which grows
 as it swings out; that iron in a field is not a point pole; the iron's own magnetisation and
@@ -70,13 +70,8 @@ MARGIN = 1e-9
 #: Two balls that are this far from each other have parted, cm.
 PARTED_CM = 2.0
 
-#: The precision's starts: so many, spread evenly over a square of twice this half width, cm.
-STARTS = 400
-SQUARE_CM = 20.0
-#: The steps of the evenly spread sequence (R₂): the powers of 1/1.3247…, the root of x³ = x + 1.
+#: Starts spread evenly over a square take these steps (the sequence R₂): the powers of 1/1.3247…, the root of x³ = x + 1.
 SPREAD = (0.7548776662466927, 0.5698402909980532)
-#: The precisions the page compares, mm.
-NUDGES_MM = (10.0, 1.0, 0.1, 0.01)
 
 
 @dataclass(frozen=True)
@@ -355,21 +350,3 @@ def figures(s: Setup, balls: tuple[Path, Path]) -> Figures:
         parted_s=_parted_s(one, other),
         half_s=_half_s(one, s.height_cm),
     )
-
-
-def doubtful(damping: float, height_cm: float, first: int = 1, last: int = STARTS) -> list[int]:
-    """How many of the starts ``first`` to ``last`` end elsewhere when moved to the left or the right by each of `NUDGES_MM`."""
-    if not 1 <= first <= last <= STARTS:
-        raise ValueError(f"starts are counted from 1 to {STARTS}")
-    d = height_cm / CM
-    half = SQUARE_CM / CM
-    counts = [0] * len(NUDGES_MM)
-    for i in range(first, last + 1):
-        x = half * (2 * (i * SPREAD[0] % 1) - 1)
-        y = half * (2 * (i * SPREAD[1] % 1) - 1)
-        ends = winner(x, y, damping, d)
-        for k, nudge in enumerate(NUDGES_MM):
-            e = nudge / 10 / CM
-            if winner(x + e, y, damping, d) != ends or winner(x - e, y, damping, d) != ends:
-                counts[k] += 1
-    return counts

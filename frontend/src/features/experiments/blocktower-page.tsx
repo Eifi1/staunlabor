@@ -124,10 +124,12 @@ const SLIDERS = [
 
 function Controls({
   setup,
+  onHold,
   onHour,
   onChange,
 }: {
   setup: Setup;
+  onHold: () => void;
   onHour: (hour: number) => void;
   onChange: (next: Partial<Setup>) => void;
 }) {
@@ -135,16 +137,19 @@ function Controls({
   const p = (key: string) => t(`experiments.blocktower.play.${key}`);
   return (
     <>
-      <SliderField
-        label={p("hour")}
-        unit="h"
-        value={setup.hour}
-        min={HOUR[0]}
-        max={HOUR[1]}
-        step={0.1}
-        digits={1}
-        onChange={(v) => onHour(clamp(v, HOUR))}
-      />
+      {/* The run moves this one: it stands once the reader is in the field, or it would type over him. */}
+      <div onFocusCapture={onHold}>
+        <SliderField
+          label={p("hour")}
+          unit="h"
+          value={setup.hour}
+          min={HOUR[0]}
+          max={HOUR[1]}
+          step={0.1}
+          digits={1}
+          onChange={(v) => onHour(clamp(v, HOUR))}
+        />
+      </div>
       {SLIDERS.map(({ key, unit, ends, log, hint }) => (
         <SliderField
           key={key}
@@ -250,6 +255,7 @@ function BlocktowerPlay({ setup, onSetup }: { setup: Setup; onSetup: (next: Setu
           <StatusLine room={ROOM}>{status}</StatusLine>
           <Controls
             setup={setup}
+            onHold={() => setRunning(false)}
             onHour={(next) => rest({ hour: next })}
             onChange={(next) => onSetup({ ...setup, ...next })}
           />

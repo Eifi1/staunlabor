@@ -135,6 +135,8 @@ class SeaFigures:
     river_g_l: float
     #: The age by Joly's rule, years; ``None`` where the rivers bring nothing.
     clock_years: float | None
+    #: How long the rivers take to bring the sea's own volume of water, years.
+    water_years: float
 
 
 def figures(s: Setup) -> SeaFigures:
@@ -151,4 +153,5 @@ def figures(s: Setup) -> SeaFigures:
         out_gt=leaves / 1e15,
         river_g_l=s.rivers * river_g_l(),
         clock_years=stocks["sodium"] * SEA_L / brings if brings > 0 else None,
+        water_years=water_years(),
     )

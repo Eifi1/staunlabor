@@ -291,17 +291,20 @@ function NeutronbrakePlay({ start }: { start: Setup }) {
           >
             {says}
           </StatusLine>
-          <SliderField
-            label={p("hits")}
-            unit=""
-            value={shown.hits}
-            min={0}
-            max={total}
-            step={1}
-            digits={0}
-            hint={p("hits_hint")}
-            onChange={(v) => stand(clamp(Math.round(v), [0, total]))}
-          />
+          {/* A number typed while the clock runs would be overwritten by the next frame: the clock stops. */}
+          <div onFocusCapture={() => setRunning(false)}>
+            <SliderField
+              label={p("hits")}
+              unit=""
+              value={shown.hits}
+              min={0}
+              max={total}
+              step={1}
+              digits={0}
+              hint={p("hits_hint")}
+              onChange={(v) => stand(clamp(Math.round(v), [0, total]))}
+            />
+          </div>
           <NeutronbrakeTiles setup={setup} shown={shown} />
         </div>
       </div>

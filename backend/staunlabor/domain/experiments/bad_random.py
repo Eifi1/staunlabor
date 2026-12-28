@@ -49,9 +49,6 @@ YAW_DEG = (0.0, 360.0)
 TILT_DEG = (0.0, 90.0)
 #: The largest start. Only odd ones: RANDU runs its longest round only from an odd number.
 MOST_SEED = 2**31 - 3
-#: The slice through the cloud: points whose middle number is so near a half, out of so many.
-SLICE_HALF = 0.01
-SLICE_OF = 30_000
 
 
 @dataclass(frozen=True)
@@ -152,10 +149,3 @@ def edge_yaw(machine: str, yaw_deg: float, tilt_deg: float) -> float:
     middle, side = math.degrees(math.atan2(q, p)), math.degrees(math.acos(ratio))
     both = [(middle + side) % 360, (middle - side) % 360]
     return min(both, key=lambda at: abs((at - yaw_deg + 180) % 360 - 180))
-
-
-def slice_through(machine: str, seed: int) -> list[tuple[float, float]]:
-    """First and third number of every point whose middle number is almost a half."""
-    x = numbers(machine, seed, SLICE_OF + 2)
-    m = _machine(machine).m
-    return [(x[i] / m, x[i + 2] / m) for i in range(SLICE_OF) if abs(x[i + 1] / m - 0.5) <= SLICE_HALF]

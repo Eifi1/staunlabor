@@ -205,7 +205,7 @@ export function PipeView({ flow, shown, way }: { flow: Flow; shown: Outcome; way
 }
 
 /** The charts' frame, in their own units. */
-const CHART = { width: 320, height: 208, left: 40, right: 308, top: 26, base: 170 };
+const CHART = { width: 320, height: 208, left: 46, right: 308, top: 26, base: 170 };
 /** The loss chart reaches past the calm inflow's border. */
 const CHART_REYNOLDS = 16000;
 /** A speed with two digits that count, m/s. */

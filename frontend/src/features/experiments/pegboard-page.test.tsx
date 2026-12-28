@@ -88,8 +88,9 @@ describe("the area that is counted", () => {
     renderWithProviders(<PegboardPage />);
     const view = await sizedBoard();
     // The second side runs from (2, 2) to (5, 2); on its own line there is nothing to pull.
-    drag(view, "side-2", [4, 2], [3, 1], [4, 0]);
-    await counts([[...FISH.slice(0, 2), [4, 0], ...FISH.slice(2)]]);
+    // At (3, 0) all its neighbours still bend; at (4, 0) corner 2 would lie on a straight line and be dropped.
+    drag(view, "side-2", [4, 2], [3, 1], [3, 0]);
+    await counts([[...FISH.slice(0, 2), [3, 0], ...FISH.slice(2)]]);
     expect(screen.getByTestId("corner-9")).toBeInTheDocument();
     drag(view, "corner-3", [4, 2]);
     await counts(SHAPES.fish);

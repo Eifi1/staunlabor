@@ -30,21 +30,26 @@ const skyY = (metres: number) => SKY.ground - (metres / HEIGHT_M[1]) * (SKY.grou
 const FIELDS = [76, 136, 196] as const;
 const LAKE = [266, 326] as const;
 
-/** A cloud with a flat base at `base` and a heaped top at `top`, in the drawing's units. */
+/** The balls a cloud is heaped from: at most this large, and how far each lies off its regular place. */
+const PUFF = { most: 11, off: 2.5 } as const;
+
+/** A cloud with a flat base at `base` and its top at `top`, in the drawing's units: a slab, and on it balls that heap up ever narrower. */
 function cloudPath(x: number, base: number, top: number): string {
   const high = base - top;
-  const steps = Math.max(1, Math.floor(high / 30));
-  const half = (i: number) => 24 - (9 * i) / steps;
-  const y = (i: number) => base - (0.65 * high * i) / steps;
-  const arc = (dx: number, dy: number) => {
-    const r = Math.max(0.1, 0.56 * Math.hypot(dx, dy));
-    return `a${r.toFixed(2)},${r.toFixed(2)} 0 0 0 ${dx.toFixed(2)},${dy.toFixed(2)}`;
-  };
-  const sides = Array.from({ length: steps }, (_, i) => i);
-  const up = sides.map((i) => arc(half(i + 1) - half(i), y(i + 1) - y(i)));
-  const down = [...sides].reverse().map((i) => arc(half(i + 1) - half(i), y(i) - y(i + 1)));
-  const crown = [arc(-half(steps), top - y(steps)), arc(-half(steps), y(steps) - top)];
-  return `M${x - 24},${base.toFixed(2)} h48 ${[...up, ...crown, ...down].join(" ")} Z`;
+  const r = Math.max(0.1, Math.min(PUFF.most, high / 2));
+  const rows = Math.max(1, Math.round((high - 2 * r) / r) + 1);
+  const n = (value: number) => value.toFixed(2);
+  const ball = (cx: number, cy: number) =>
+    `M${n(cx - r)},${n(cy)} a${n(r)},${n(r)} 0 1 0 ${n(2 * r)},0 a${n(r)},${n(r)} 0 1 0 ${n(-2 * r)},0 Z`;
+  const slab = `M${x - 24},${n(base)} h48 a${n(r)},${n(r)} 0 0 0 ${n(-r)},${n(-r)} h${n(2 * r - 48)} a${n(r)},${n(r)} 0 0 0 ${n(-r)},${n(r)} Z`;
+  const balls = Array.from({ length: rows }, (_, i) => {
+    const share = rows === 1 ? 0 : i / (rows - 1);
+    const y = base - r - share * (high - 2 * r);
+    if (rows > 1 && i === rows - 1) return ball(x, y);
+    const [far, off] = [(24 - r) * (1 - 0.65 * share), PUFF.off * Math.sin(x + 2.4 * i)];
+    return [-far, 0, far].map((dx) => ball(x + dx + off * (1 - share), y)).join(" ");
+  });
+  return [slab, ...balls].join(" ");
 }
 
 /** One ground's bubbles, all at the same height: clear, or a cloud from its base up. */
@@ -84,7 +89,13 @@ export function SkyView({ setup, shown }: { setup: Setup; shown: CloudformFigure
       {KM.map((km) => (
         <g key={km}>
           <path d={`M${SKY.left},${skyY(1000 * km)} H${SKY.width}`} stroke={PAINT.white} strokeOpacity={0.15} />
-          <text x={SKY.left - 6} y={skyY(1000 * km) + 4} fontSize={13} textAnchor="end" fill={PAINT.white}>
+          <text
+            x={SKY.left - 6}
+            y={skyY(1000 * km) + (km === 0 ? -3 : 4)}
+            fontSize={13}
+            textAnchor="end"
+            fill={PAINT.white}
+          >
             {km === 5 ? `5${NBSP}km` : km}
           </text>
         </g>

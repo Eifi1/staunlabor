@@ -1,8 +1,6 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
-import { useLocale } from "@/shared/i18n/index";
-import { formatNumber } from "@/shared/lib/format";
 import type { WholewordsRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";

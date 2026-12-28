@@ -65,6 +65,8 @@ describe("the wire that remembers", () => {
     renderWithProviders(<MemorywirePage />);
     await wire();
     goTo(X.play.step.bent);
+    // The straight wire stands until the first frames have passed.
+    passSeconds(0.2);
     await says(S.moving_bent);
     passSeconds(2);
     await says(S.turned, { angle: "180", turned: "54" });

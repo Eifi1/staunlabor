@@ -72,9 +72,11 @@ describe("the room felt out with light", () => {
   it("draws the room and three charts, every equation explained, and knows nothing yet", async () => {
     renderWithProviders(<LidarPage />);
     await room();
-    for (const name of [X.view_times, X.view_trip, X.view_reach]) {
+    for (const name of [X.view_times, X.view_trip]) {
       expect(screen.getByRole("img", { name })).toBeInTheDocument();
     }
+    // In the background, which is folded: found by its label, not by its role.
+    expect(screen.getByLabelText(X.view_reach)).toBeInTheDocument();
     // Three in the model, two in how it is computed, six check cases.
     expect(legends()).toHaveLength(11);
     says(P.status.ready);
@@ -117,7 +119,7 @@ describe("the room felt out with light", () => {
     renderWithProviders(<LidarPage />);
     await room();
     press(P.scan);
-    const opening = plain(fill(P.status.wall, { angle: "10.5" })).split("{{ns}}")[0];
+    const opening = plain(fill(P.status.wall, { angle: "10.5" })).split("{{time}}")[0];
     for (let k = 0; k < 40 && !lines().some((line) => line.startsWith(opening)); k += 1) pass();
     expect(lines().some((line) => line.startsWith(opening))).toBe(true);
     // Moving the scanner ends the turn.

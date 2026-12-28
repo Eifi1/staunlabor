@@ -36,4 +36,11 @@ export const CHECKS = exhibitChecks(cases, {
       { tex: String.raw`\theta`, key: "causality_theta", unit: "°" },
     ],
   },
+  coin: {
+    tex: String.raw`\begin{gathered} G = \frac{n + 1}{2^n} \\ n = 7 \end{gathered}`,
+    symbols: [
+      { tex: "G", key: "causality_coin" },
+      { tex: "n", key: "causality_tosses" },
+    ],
+  },
 });

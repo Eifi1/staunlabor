@@ -49,7 +49,7 @@ const PREVIEW_HOLD_S = 2;
 /** Rounds a second: one at the start, where nearly everything happens, more and more later on. */
 const pace = (rounds: number) => 1 + rounds / 4;
 /** The widest numbers of the sentences that run with the centring. */
-const WIDE = { well: "00", second: "00", near: "0000", far: "0000" };
+const WIDE = { well: "00", second: "00", near: "000", far: "000" };
 const ROOM: Room = {
   at: "experiments.voronoi.play.status",
   widest: { own: WIDE, border: WIDE, corner: WIDE, coat: { ratio: "000.0" } },
@@ -174,10 +174,12 @@ interface ControlsProps {
   look: Look;
   onChange: (next: Partial<Setup>) => void;
   onPlace: (next: Partial<Setup>) => void;
+  /** Stops the centring: the rounds are in the reader's hand. */
+  onHold: () => void;
 }
 
 /** The rounds, how many wells are scattered, and where the house stands. */
-function Controls({ land, look, onChange, onPlace }: ControlsProps) {
+function Controls({ land, look, onChange, onPlace, onHold }: ControlsProps) {
   const { t } = useTranslation();
   const p = (key: string) => t(`experiments.voronoi.play.${key}`);
   const { setup } = land;
@@ -195,17 +197,20 @@ function Controls({ land, look, onChange, onPlace }: ControlsProps) {
   );
   return (
     <>
-      <SliderField
-        label={p("rounds")}
-        unit=""
-        value={setup.rounds}
-        min={0}
-        max={MOST_ROUNDS}
-        step={1}
-        digits={0}
-        hint={p("rounds_hint")}
-        onChange={(v) => onChange({ rounds: Math.min(MOST_ROUNDS, Math.max(0, Math.round(v))) })}
-      />
+      {/* Held while the hand is in it: the clock would write over a number half typed. */}
+      <div onFocusCapture={onHold}>
+        <SliderField
+          label={p("rounds")}
+          unit=""
+          value={setup.rounds}
+          min={0}
+          max={MOST_ROUNDS}
+          step={1}
+          digits={0}
+          hint={p("rounds_hint")}
+          onChange={(v) => onChange({ rounds: Math.min(MOST_ROUNDS, Math.max(0, Math.round(v))) })}
+        />
+      </div>
       {setup.start === "scattered" && (
         <SliderField
           label={p("count")}
@@ -396,7 +401,7 @@ function VoronoiPlay({ start, preview = false, paused = false }: { start: Vorono
         </div>
         <div className={SIDE.column}>
           <StatusLine room={ROOM}>{status}</StatusLine>
-          <Controls land={land} look={look} onChange={change} onPlace={place} />
+          <Controls land={land} look={look} onChange={change} onPlace={place} onHold={() => setRunning(false)} />
           <VoronoiTiles shown={shown} />
         </div>
       </div>

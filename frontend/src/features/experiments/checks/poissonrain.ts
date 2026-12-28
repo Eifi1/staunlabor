@@ -29,7 +29,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [{ tex: "P", key: "poissonrain_P" }, ...LAW],
   },
   triples: {
-    tex: String.raw`\begin{gathered} W = 52\,\Big(1 - e^{-\lambda}\Big(1 + \lambda + \frac{\lambda^2}{2}\Big)\Big) \\ \lambda = 1 \end{gathered}`,
+    tex: String.raw`\begin{gathered} \begin{aligned} W = 52\,\Big(1 &- e^{-\lambda}\\[-2pt] &\cdot\Big(1 + \lambda + \frac{\lambda^2}{2}\Big)\Big) \end{aligned} \\ \lambda = 1 \end{gathered}`,
     symbols: [
       { tex: "W", key: "poissonrain_W" },
       { tex: String.raw`\lambda`, key: "poissonrain_lambda" },

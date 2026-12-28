@@ -125,7 +125,14 @@ function WoodpeckerControls({ peck, onPeck, shown }: { peck: Peck; onPeck: (next
   return (
     <>
       <SliderField {...slider("speed_ms", "m/s", SPEED_MS)} step={0.1} digits={2} marks={[3.8]} />
-      <SliderField {...slider("give_mm", p("give_unit"), GIVE_MM)} step={0.5} digits={1} marks={[CUSHION]} />
+      {/* Wider than the others: the unit left the number no room for its decimal. */}
+      <SliderField
+        {...slider("give_mm", p("give_unit"), GIVE_MM)}
+        step={0.5}
+        digits={1}
+        marks={[CUSHION]}
+        readoutClassName="w-44"
+      />
       <SliderField {...slider("brain_mm", "mm", BRAIN_MM)} step={1} digits={0} marks={[23, 33, 151]} />
       <SliderField {...slider("wood_kn_m", "kN/m", WOOD_KN_M)} step={1} digits={0} marks={[13]} />
       {/* Five lines kept free: the sentences differ in length, and the figures below would jump. */}

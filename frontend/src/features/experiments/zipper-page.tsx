@@ -226,7 +226,8 @@ function ZipperPlay({ start, preview = false, paused = false }: { start: ZipperR
   const moveTo = (closed: number) => {
     const at = clamp(closed, CLOSED_MM);
     setSetup({ ...setup, closed_mm: at });
-    if (at > least && at < most) return;
+    // Only the end it goes to stops it: a first frame of no length leaves it at the other one.
+    if (way === 1 ? at < most : at > least) return;
     setWay(at === most ? -1 : 1);
     if (!preview) setRunning(false);
   };
@@ -279,7 +280,10 @@ function ZipperPlay({ start, preview = false, paused = false }: { start: ZipperR
         </div>
         <div className={SIDE.column}>
           <StatusLine widest={widest}>{status}</StatusLine>
-          <Controls setup={setup} stuck={stuck} onChange={change} />
+          {/* Whoever goes to a slider or its number stops the zip, or the next frame would overwrite what is typed. */}
+          <div className="space-y-4" onFocusCapture={() => setRunning(false)}>
+            <Controls setup={setup} stuck={stuck} onChange={change} />
+          </div>
           <Tiles shown={shown} />
         </div>
       </div>

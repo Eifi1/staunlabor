@@ -51,7 +51,7 @@ export const RANGES: Record<Exclude<keyof Disc, "mode">, [number, number]> = {
 
 export const INNER_KPC = 2;
 export const OUTER_KPC = 15.5;
-const RAD_PER_MYR = (1e6 * 365.25 * 86400) / 3.0856775814913673e16;
+const RAD_PER_MYR = (1e6 * 365.25 * 86400) / 3.085677581491367e16;
 const ARMS = 2;
 const STARS = 1400;
 const SEED = 1964;

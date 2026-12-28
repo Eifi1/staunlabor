@@ -309,12 +309,18 @@ function wayOf(thrown: Throw): { s: number; x_m: number }[] {
   return leaves < 0 ? points : points.slice(0, leaves);
 }
 
-/** Where a way's spin is written: a way home at its side, low down, where the others are far; one that leaves the chart beside its end,
- *  one that stays under it. */
-function nameOf(points: readonly { s: number; x_m: number }[], x: (s: number) => number, y: (m: number) => number) {
+/** Where a way's spin is written: a way home at its side, low down, where the others are far (the first one home at its left, for at its
+ *  right comes the next); one that leaves the chart beside its end, one that stays under it. */
+function nameOf(
+  points: readonly { s: number; x_m: number }[],
+  x: (s: number) => number,
+  y: (m: number) => number,
+  first: boolean,
+) {
   const last = points[points.length - 1];
   if (last.x_m < WAYS.label) {
     const low = [...points].reverse().find(({ x_m }) => x_m >= WAYS.label) ?? last;
+    if (first) return { at: { x: x(low.s) - 7, y: y(low.x_m) + 3 }, anchor: "end" as const };
     return { at: { x: x(low.s) + 5, y: y(low.x_m) + 3 }, anchor: "start" as const };
   }
   if (last.s < WAYS.seconds) return { at: { x: x(last.s) + 6, y: y(last.x_m) + 10 }, anchor: "start" as const };
@@ -334,8 +340,7 @@ export function WaysChart({ thrown }: { thrown: Throw }) {
   const y = (m: number) => CHART.base - (m / WAYS.metres) * (CHART.base - CHART.top);
   const ways = [...SPINS, needed].map((spin) => {
     const points = wayOf({ ...thrown, spin_per_s: spin });
-    const last = points[points.length - 1];
-    return { spin, points, ...nameOf(points, x, y) };
+    return { spin, points, ...nameOf(points, x, y, spin === Math.max(...SPINS)) };
   });
   return (
     <svg

@@ -74,7 +74,7 @@ def test_everything_staked_is_gone_after_five_tosses_in_92_of_100_cases():
     assert round(after(100, 5).broke_pct) == 92
     assert after(100, 300).middle == 0
     # The hundred of the page's start, whom the check's words put near it.
-    drawn = e.table(e.Setup(share_pct=100, tosses=5), e.tosses_won(PAGE.seed, 60))
+    drawn = e.table(e.Setup(share_pct=100, tosses=5))
     assert abs(drawn.broke - 92) <= 5
 
 
@@ -105,9 +105,9 @@ def test_kellys_bits_are_the_doublings_a_toss_and_a_sure_wire_would_double_every
 def test_the_first_hundred_players_end_as_the_sums_let_one_expect():
     players = e.tosses_won(PAGE.seed, 60)
     assert len(players) == 100 and all(len(won) == 301 for won in players)
-    half = e.table(e.Setup(tosses=300), players)
+    half = e.table(e.Setup(tosses=300))
     assert (half.ahead, half.broke) == (12, 77)
-    assert e.table(PAGE, players) == e.Table(ahead=0, broke=0, middle=100, richest_pct=1)
+    assert e.table(PAGE) == e.Table(ahead=0, broke=0, middle=100, richest_pct=1)
 
 
 def test_the_drawn_tosses_win_as_often_as_the_coin_says():

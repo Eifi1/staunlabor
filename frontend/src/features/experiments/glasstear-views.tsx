@@ -157,7 +157,7 @@ function Legend() {
   const s = (key: string) => t(`experiments.glasstear.scene.${key}`);
   const swatches = [
     { key: "squeezed", shade: SQUEEZED, x: 12 },
-    { key: "pulled", shade: PULLED, x: 126 },
+    { key: "pulled", shade: PULLED, x: 136 },
   ];
   return (
     <g>

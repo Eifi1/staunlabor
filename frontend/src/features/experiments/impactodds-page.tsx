@@ -91,8 +91,9 @@ function Status({ watch, hits, odds }: { watch: Watch; hits: readonly Hit[]; odd
   const seen = largest >= watch.size_m || size === body;
   const say = (key: "seen" | "unseen", years: string, most: string, chance: string) =>
     t(`experiments.impactodds.play.status.${key}`, { years, size: most, chance, body });
-  // The widest a number gets on the way: nine digits of years, a size and a chance of two digits and a decimal.
-  const wide = [yearsText(YEARS[1], locale), sizeText(1.2, locale), chanceText(0.012, locale)] as const;
+  // The widest a number gets on the way: a size and a chance of two digits and a decimal. The years stand last in the sentence
+  // and grow to nine digits: room for them would be a gap in the middle of a line, and nothing behind them can jump.
+  const wide = [yearsText(watch.years, locale), sizeText(1.2, locale), chanceText(0.012, locale)] as const;
   return (
     <StatusLine widest={[say("seen", ...wide), say("unseen", ...wide)]}>
       {say(seen ? "seen" : "unseen", yearsText(watch.years, locale), size, chanceText(odds.chance, locale))}

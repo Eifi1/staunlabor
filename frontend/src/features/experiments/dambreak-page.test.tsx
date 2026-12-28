@@ -25,13 +25,13 @@ const says = (line: string, values: Record<string, string>) =>
 const lake = () => screen.findByRole("img", { name: X.view_scene });
 const press = (name: string) => act(() => fireEvent.click(screen.getByRole("button", { name })));
 
-/** Frames by hand, each a tenth of a second: the page's clock stands until they come. */
+/** Frames by hand, each a twentieth of a second, the longest the kit's loop counts: the page's clock stands until they come. */
 let frames: FrameRequestCallback[] = [];
 let now = 0;
 const passSeconds = (length: number) => {
-  for (let i = 0; i < length * 10; i += 1) {
+  for (let i = 0; i < length * 20; i += 1) {
     act(() => {
-      now += 100;
+      now += 50;
       const due = frames;
       frames = [];
       due.forEach((frame) => frame(now));
@@ -69,7 +69,7 @@ describe("the wall that is suddenly gone", () => {
     await lake();
     // The run is 14.3 s long; restart lets it go from the break.
     press(DEFAULT_PLAY_CONTROLS_LABELS.restart);
-    passSeconds(17);
+    passSeconds(15);
     await says(S.there, { time: "14.3", depth: "4.2", arrival: "8.2", wall: "8.9" });
   }, 180_000);
 

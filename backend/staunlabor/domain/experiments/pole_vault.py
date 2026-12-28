@@ -58,8 +58,6 @@ RECORD_M = 6.31
 RECORD_RUN_M_S = 10.3
 #: The poles tried for a run, % of the jumper's weight: from, to, and the wide step.
 POLES_PCT = (80, 180, 4)
-#: The parts a drawn pole is reckoned in.
-PARTS = 60
 
 
 @dataclass(frozen=True)
@@ -181,23 +179,6 @@ def bent(chord: float) -> tuple[float, float, float]:
         k -= (q - short / 2) / slope
     big_k, q = _elliptic(k)
     return k, (2 * big_k / math.pi) ** 2, 8 * big_k**2 * (k * k - q) / math.pi**2
-
-
-def pole_shape(chord: float) -> list[tuple[float, float]]:
-    """The bent pole for the drawing: places along the chord and aside from it, over the pole's length. Its angle to the chord obeys the
-    pendulum's equation, ``θ'' = −(2K)²·sin θ``, from ``θ = 2·asin k`` and no bending at the end; in short steps."""
-    k = bent(chord)[0]
-    angle, bending, ds = 2 * math.asin(k), 0.0, 1 / PARTS
-    pull = (2 * _elliptic(k)[0]) ** 2
-    points = [(0.0, 0.0)]
-    for _ in range(PARTS):
-        bending -= pull * math.sin(angle) * ds / 2
-        before, angle = angle, angle + bending * ds
-        bending -= pull * math.sin(angle) * ds / 2
-        x, y = points[-1]
-        middle = (before + angle) / 2
-        points.append((x + math.cos(middle) * ds, y + math.sin(middle) * ds))
-    return points
 
 
 def _swing(vault: Vault, t: float) -> tuple[float, float]:

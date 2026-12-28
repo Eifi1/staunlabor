@@ -256,18 +256,20 @@ function SeashellPlay({ start }: { start: Held }) {
             options={VESSELS.map((value) => ({ value, label: p(`vessels.${value}`) }))}
           />
           {SLIDERS.map(({ key, unit, step, digits }) => (
-            <SliderField
-              key={key}
-              label={p(`sliders.${key}`)}
-              hint={p(`sliders.${key}_hint`)}
-              unit={unit}
-              value={held[key]}
-              min={RANGES[key][0]}
-              max={RANGES[key][1]}
-              step={step}
-              digits={digits}
-              onChange={(v) => change({ [key]: clamp(v, RANGES[key]) })}
-            />
+            // The rocking moves the gap: it ends once the reader is in that field, or it would type over him.
+            <div key={key} onFocusCapture={key === "opening_cm2" ? () => setRunning(false) : undefined}>
+              <SliderField
+                label={p(`sliders.${key}`)}
+                hint={p(`sliders.${key}_hint`)}
+                unit={unit}
+                value={held[key]}
+                min={RANGES[key][0]}
+                max={RANGES[key][1]}
+                step={step}
+                digits={digits}
+                onChange={(v) => change({ [key]: clamp(v, RANGES[key]) })}
+              />
+            </div>
           ))}
           <Tiles shown={shown} />
           <Sound held={held} heard={shown.heard > 0} />

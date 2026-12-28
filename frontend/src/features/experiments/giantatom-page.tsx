@@ -111,23 +111,34 @@ function GiantLine({ setup, shown }: { setup: Setup; shown: GiantFigures }) {
 }
 
 /** The level, the field outside and how far the electron falls. */
-function Controls({ setup, onChange }: { setup: Setup; onChange: (next: Partial<Setup>) => void }) {
+function Controls({
+  setup,
+  onHold,
+  onChange,
+}: {
+  setup: Setup;
+  /** A number that runs with the clock is about to be set by hand: the clock stops, or its next picture would overwrite what is typed. */
+  onHold: () => void;
+  onChange: (next: Partial<Setup>) => void;
+}) {
   const { p } = useWords();
   return (
     <>
-      <SliderField
-        label={p("level")}
-        hint={p("level_hint")}
-        unit=""
-        min={1}
-        max={MOST_LEVEL}
-        step={1}
-        digits={0}
-        log
-        marks={[10, 100, 1000]}
-        value={setup.level}
-        onChange={(v) => onChange({ level: wholeLevel(v) })}
-      />
+      <div onFocusCapture={onHold}>
+        <SliderField
+          label={p("level")}
+          hint={p("level_hint")}
+          unit=""
+          min={1}
+          max={MOST_LEVEL}
+          step={1}
+          digits={0}
+          log
+          marks={[10, 100, 1000]}
+          value={setup.level}
+          onChange={(v) => onChange({ level: wholeLevel(v) })}
+        />
+      </div>
       <ToggleGroup
         label={p("field")}
         labelPlacement="above"
@@ -259,7 +270,7 @@ function GiantatomPlay({ start, preview = false, paused = false }: { start: Setu
         </div>
         <div className={SIDE.column}>
           <GiantLine setup={setup} shown={shown} />
-          <Controls setup={setup} onChange={change} />
+          <Controls setup={setup} onHold={() => setRunning(false)} onChange={change} />
           <GiantatomTiles shown={shown} />
         </div>
       </div>

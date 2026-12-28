@@ -20,8 +20,8 @@ import { at, figures, type Setup } from "./simulate/craneload";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
 
-type Speed = 0.5 | 1;
-const SPEEDS: readonly Speed[] = [0.5, 1];
+type Speed = 0.25 | 1;
+const SPEEDS: readonly Speed[] = [0.25, 1];
 const ROPE_M = { lowest: 2, highest: 12 } as const;
 const SPEED_M_S = { lowest: 0.2, highest: 2 } as const;
 const PUSHES = { lowest: 1, highest: 3 } as const;

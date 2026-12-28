@@ -119,7 +119,17 @@ function Lane(props: {
   const { y, name, says, wheels, nose, hue, children } = props;
   return (
     <g>
-      <text x={10} y={y - 46} fontWeight={700} {...TEXT}>
+      {/* On the drawing's ground: the dashed line of the start runs behind the longer names. */}
+      <text
+        x={10}
+        y={y - 46}
+        fontWeight={700}
+        {...TEXT}
+        stroke="var(--bg-surface-2)"
+        strokeWidth={6}
+        strokeLinejoin="round"
+        paintOrder="stroke"
+      >
         {name}
       </text>
       <text x={SCENE.width - 10} y={y - 46} textAnchor="end" {...TEXT}>

@@ -256,7 +256,7 @@ function RandomparkingPlay({ start }: { start: Setup }) {
               {t("experiments.randomparking.street.caption")}
             </figcaption>
           </figure>
-          <figure className="space-y-2">
+          <figure className="space-y-2" data-no-dock>
             <GapsChart gaps={shown.gaps} />
             <figcaption className="text-center text-caption text-muted">
               {t("experiments.randomparking.gaps.caption")}

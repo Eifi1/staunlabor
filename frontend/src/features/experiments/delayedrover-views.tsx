@@ -271,9 +271,10 @@ export function WaysChart({ setup }: { setup: Setup }) {
   const at = (min: number) => waysAt(60 * min, setup.speed_cm_s, setup.sight_m);
   const here = at(one_way_s / 60);
   const rows = [
-    { key: "creep", of: "creep_m_h", colour: hue(PICTURE_HUE), dash: undefined, y: 18 },
-    { key: "stopgo", of: "stopgo_m_h", colour: hue(STOP_HUE), dash: undefined, y: 36 },
-    { key: "auto", of: "auto_m_h", colour: "currentColor", dash: "7 4", y: 54 },
+    { key: "creep", of: "creep_m_h", colour: hue(PICTURE_HUE), dash: undefined, y: 18, below: false },
+    // The lowest curve has its number below, or the one above would run through it.
+    { key: "stopgo", of: "stopgo_m_h", colour: hue(STOP_HUE), dash: undefined, y: 36, below: true },
+    { key: "auto", of: "auto_m_h", colour: "currentColor", dash: "7 4", y: 54, below: false },
   ] as const;
   return (
     <svg
@@ -326,10 +327,16 @@ export function WaysChart({ setup }: { setup: Setup }) {
           />
         </g>
       ))}
-      {rows.map(({ key, of, colour }) => (
+      {rows.map(({ key, of, colour, below }) => (
         <g key={key}>
           <circle cx={delayX(one_way_s / 60)} cy={speedY(here[of])} r={5} fill={colour} stroke="currentColor" />
-          <text x={delayX(one_way_s / 60) + 9} y={speedY(here[of]) - 7} className="fill-current" {...HALO}>
+          <text
+            x={delayX(one_way_s / 60) + (below ? -9 : 9)}
+            y={speedY(here[of]) + (below ? 15 : -7)}
+            textAnchor={below ? "end" : "start"}
+            className="fill-current"
+            {...HALO}
+          >
             {formatNumber(here[of], 0, locale)}
           </text>
         </g>

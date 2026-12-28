@@ -124,6 +124,9 @@ function useClock(part: Part, { preview = false, paused = false }: PreviewMode) 
   };
 }
 
+/** A number typed beyond a slider's end stands at that end: the model holds only between them. */
+const clamp = (v: number, [low, high]: readonly [number, number]) => Math.min(high, Math.max(low, v));
+
 /** The page's way of writing a number, and its words for the play. */
 function useSay() {
   const { t } = useTranslation();
@@ -183,13 +186,14 @@ function SeaPart({ setup, at, onSetup, onShip }: PartProps & { onShip: (km: numb
       <SliderField
         label={p("rate")}
         unit={p("rate_unit")}
+        readoutClassName="w-36"
         value={setup.rate_mm / 10}
         min={RATE_MM[0] / 10}
         max={RATE_MM[1] / 10}
         step={0.1}
         digits={1}
         hint={p("rate_hint")}
-        onChange={(cm) => onSetup({ rate_mm: Math.round(10 * cm) })}
+        onChange={(cm) => onSetup({ rate_mm: clamp(Math.round(10 * cm), RATE_MM) })}
       />
       <SliderField
         label={p("ship")}
@@ -245,7 +249,7 @@ function DiscsPart({ setup, at, onSetup }: PartProps) {
         step={0.25}
         digits={2}
         hint={p("apart_hint")}
-        onChange={(apart) => onSetup({ apart })}
+        onChange={(apart) => onSetup({ apart: clamp(apart, APART) })}
       />
       <Figures tiles={tiles} />
     </PartFrame>
@@ -261,7 +265,7 @@ function PolereversalPlay({ start, preview = false, paused = false }: { start: P
   /** The ship stays on the floor that is drawn when a slower ridge brings a finer scale. */
   const change = (next: Partial<Setup>) => {
     const merged = { ...setup, ...next };
-    setSetup({ ...merged, ship_km: Math.min(merged.ship_km, reachKm(merged.rate_mm)) });
+    setSetup({ ...merged, ship_km: clamp(merged.ship_km, [0, reachKm(merged.rate_mm)]) });
   };
 
   // A check case's "Set it up": its part of the page with its numbers, the whole run at once.

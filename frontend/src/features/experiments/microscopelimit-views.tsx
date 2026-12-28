@@ -147,6 +147,7 @@ export function PictureView({ setup, shown }: { setup: Setup; shown: LimitFigure
       height={VIEW.height * SHARP}
       role="img"
       aria-label={t("experiments.microscopelimit.view_picture")}
+      style={{ background: NIGHT.ground }}
       className={`${VIEW_FRAME} ${STAGE.wide} object-contain`}
     />
   );
@@ -203,6 +204,7 @@ export function EnlargedView({ setup, shown }: { setup: Setup; shown: LimitFigur
       height={PANELS.height * SHARP}
       role="img"
       aria-label={t("experiments.microscopelimit.view_enlarged")}
+      style={{ background: NIGHT.ground }}
       className={`${VIEW_FRAME} ${STAGE.wide} object-contain`}
     />
   );

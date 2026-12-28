@@ -66,7 +66,8 @@ function statusOf(
     return say("running", { laid: n(now.laid_m, 1), r: n(100 * now.radius_m, 1), v: n(now.speed_m_s, 1) });
   }
   const time = n(shown.time_s, 1);
-  if (!shown.through) return say("stopped", { time, laid: n(shown.last.laid_m, 1), least });
+  if (!shown.through)
+    return say("stopped", { time, laid: n(shown.last.laid_m, shown.last.laid_m < 0.1 ? 2 : 1), least });
   return say("done", { time, v: n(shown.last.speed_m_s, 1) });
 }
 

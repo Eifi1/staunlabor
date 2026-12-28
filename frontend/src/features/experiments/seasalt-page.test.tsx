@@ -135,6 +135,19 @@ describe("where the sea's salt comes from", () => {
     expect(sliderText(X.play.age)).toMatch(/^300/);
   });
 
+  it("stops for a number typed while it runs, and leaves it as it is typed", async () => {
+    renderWithProviders(<SeasaltPage />);
+    await sea();
+    restart();
+    passSeconds(1);
+    const field = screen.getByRole("textbox", { name: new RegExp(`^${X.play.age}`) });
+    act(() => field.focus());
+    act(() => fireEvent.change(field, { target: { value: "9" } }));
+    passSeconds(1);
+    expect(field).toHaveValue("9");
+    expect(screen.queryByRole("button", { name: PLAY.pause })).not.toBeInTheDocument();
+  });
+
   it("previews the sea, no controls", async () => {
     renderWithProviders(<SeasaltPreview paused />);
     expect(await sea()).toBeInTheDocument();

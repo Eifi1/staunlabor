@@ -247,7 +247,7 @@ function HowlPlay({ start }: { start: Setup }) {
       }
     >
       <div className={`${SIDE.grid} ${SIDE.cap["2xl"]}`}>
-        <div className={`${SIDE.top} flex flex-wrap gap-2`}>
+        <div className={`${SIDE.top} grid grid-cols-2 gap-2 sm:flex sm:flex-wrap`}>
           {PICTURES.map(({ key, change: to }) => (
             <Button key={key} variant="secondary" size="sm" onClick={() => change({ ...start, ...to })}>
               {p(`pictures.${key}`)}

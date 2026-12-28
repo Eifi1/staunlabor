@@ -67,9 +67,9 @@ export function ProtonmassComputed() {
           symbol("M_t", "Mt", "kg"),
           symbol("N_p", "Np"),
           symbol("N_n", "Nn"),
-          symbol("m_u", "mu", "kg"),
-          symbol("m_d", "md", "kg"),
-          symbol("m_e", "me", "kg"),
+          symbol("m_u", "mu", "MeV/c²"),
+          symbol("m_d", "md", "MeV/c²"),
+          symbol("m_e", "me", "MeV/c²"),
         ]}
       />
       <p>{p("computed.left_out")}</p>

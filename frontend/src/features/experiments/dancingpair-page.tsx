@@ -184,7 +184,7 @@ function DancingpairTiles({ shown }: { shown: DancingpairFigures }) {
           label: p("round"),
           value: years ? shown.round_d / YEAR_D : shown.round_d,
           digits: years ? 1 : 2,
-          unit: p(years ? "years" : "days"),
+          unit: t(`experiments.dancingpair.play.${years ? "years" : "days"}`),
         },
         {
           key: "share",

@@ -202,6 +202,7 @@ export function EnergyView({ shown }: { shown: AntimatterFigures }) {
       viewBox={`0 0 ${ENERGY.width} ${ENERGY.height}`}
       role="img"
       aria-label={t("experiments.antimatter.view_energy")}
+      data-no-dock
       className={`${VIEW_FRAME} ${STAGE.wide}`}
     >
       {parts.map(({ key, joules, colour }, k) => (

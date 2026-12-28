@@ -213,7 +213,7 @@ export function BendChart({ setup, shown, step }: { setup: Setup; shown: WireFig
           x={chartX(angle)}
           y={CHART.foot + 18}
           fontSize={13}
-          textAnchor="middle"
+          textAnchor={angle === 270 ? "end" : "middle"}
           className="fill-current"
         >
           {`${formatNumber(angle, 0, locale)}°`}

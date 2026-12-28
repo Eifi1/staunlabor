@@ -298,7 +298,7 @@ function QuorumPlay({ start }: { start: Setup }) {
             <CubeView state={state} shown={shown} />
             <figcaption className="text-center text-caption text-muted">{p("caption")}</figcaption>
           </figure>
-          <figure className="space-y-1">
+          <figure className="space-y-1" data-no-dock>
             <SwitchChart setup={setup} state={state} shown={shown} />
             <figcaption className="text-center text-caption text-muted">{p("chart_caption")}</figcaption>
           </figure>

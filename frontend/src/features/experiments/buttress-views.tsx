@@ -235,7 +235,8 @@ export function ChurchView({ setup, shown }: { setup: Setup; shown: ButtressFigu
         <circle cx={SCENE.middle} cy={up(1.6)} r={1.7} />
         <rect x={SCENE.middle - 1.6} y={up(1.35)} width={3.2} height={1.35 * perM} rx={1.5} />
       </g>
-      <line x1={0} y1={ground} x2={SCENE.width} y2={ground} stroke="currentColor" strokeWidth={2} />
+      {/* On both sides beyond the scene: its frame can be wider. */}
+      <line x1={-SCENE.width} y1={ground} x2={2 * SCENE.width} y2={ground} stroke="currentColor" strokeWidth={2} />
       <Legend setup={setup} shown={shown} colour={colour} />
     </svg>
   );

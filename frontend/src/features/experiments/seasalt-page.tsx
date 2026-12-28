@@ -169,21 +169,35 @@ function Choices({ setup, onChange }: { setup: Setup; onChange: Change }) {
 }
 
 /** The time that has passed and the salt in the rivers. */
-function Controls({ setup, onAge, onChange }: { setup: Setup; onAge: (ageMyr: number) => void; onChange: Change }) {
+function Controls({
+  setup,
+  onHold,
+  onAge,
+  onChange,
+}: {
+  setup: Setup;
+  onHold: () => void;
+  onAge: (ageMyr: number) => void;
+  onChange: Change;
+}) {
   const { t } = useTranslation();
   const p = (key: string) => t(`experiments.seasalt.play.${key}`);
   return (
     <>
-      <SliderField
-        label={p("age")}
-        unit={p("age_unit")}
-        value={setup.age_myr}
-        min={AGE_MYR[0]}
-        max={AGE_MYR[1]}
-        step={1}
-        digits={0}
-        onChange={(v) => onAge(clamp(v, AGE_MYR))}
-      />
+      {/* The run moves this one: it stands once the reader is in the field, or it would type over him. */}
+      <div onFocusCapture={onHold}>
+        <SliderField
+          label={p("age")}
+          unit={p("age_unit")}
+          value={setup.age_myr}
+          min={AGE_MYR[0]}
+          max={AGE_MYR[1]}
+          step={1}
+          digits={0}
+          readoutClassName="w-52"
+          onChange={(v) => onAge(clamp(v, AGE_MYR))}
+        />
+      </div>
       <SliderField
         label={p("rivers")}
         unit={p("rivers_unit")}
@@ -192,6 +206,7 @@ function Controls({ setup, onAge, onChange }: { setup: Setup; onAge: (ageMyr: nu
         max={RIVERS[1]}
         step={0.1}
         digits={1}
+        readoutClassName="w-44"
         marks={[1]}
         hint={p("rivers_hint")}
         onChange={(v) => onChange({ rivers: clamp(v, RIVERS) })}
@@ -304,7 +319,7 @@ function SeasaltPlay({ start, preview = false, paused = false }: { start: Seasal
         </div>
         <div className={SIDE.column}>
           <StatusLine room={ROOM}>{status}</StatusLine>
-          <Controls setup={setup} onAge={setAge} onChange={change} />
+          <Controls setup={setup} onHold={() => setRunning(false)} onAge={setAge} onChange={change} />
           <SeasaltTiles shown={shown} />
         </div>
       </div>

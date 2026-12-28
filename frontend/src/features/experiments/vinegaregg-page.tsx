@@ -130,21 +130,34 @@ function useStatus(setup: Setup, shown: EggshellFigures): string {
 type Edit = (next: Partial<Setup>) => void;
 
 /** The hours, the vinegar, its strength and the shell. */
-function Controls({ setup, onHours, onEdit }: { setup: Setup; onHours: (hours: number) => void; onEdit: Edit }) {
+function Controls({
+  setup,
+  onHold,
+  onHours,
+  onEdit,
+}: {
+  setup: Setup;
+  /** A number that runs with the clock is about to be set by hand: the clock stops, or its next picture would overwrite what is typed. */
+  onHold: () => void;
+  onHours: (hours: number) => void;
+  onEdit: Edit;
+}) {
   const { t } = useTranslation();
   const p = (key: string) => t(`experiments.vinegaregg.play.${key}`);
   return (
     <>
-      <SliderField
-        label={p("hours")}
-        unit="h"
-        value={setup.hours}
-        min={HOURS[0]}
-        max={HOURS[1]}
-        step={1}
-        digits={0}
-        onChange={(v) => onHours(clamp(v, HOURS))}
-      />
+      <div onFocusCapture={onHold}>
+        <SliderField
+          label={p("hours")}
+          unit="h"
+          value={setup.hours}
+          min={HOURS[0]}
+          max={HOURS[1]}
+          step={1}
+          digits={0}
+          onChange={(v) => onHours(clamp(v, HOURS))}
+        />
+      </div>
       <SliderField
         label={p("vinegar")}
         unit="mL"
@@ -288,7 +301,12 @@ function VinegareggPlay({ start, preview = false, paused = false }: { start: Vin
         </div>
         <div className={SIDE.column}>
           <StatusLine room={ROOM}>{status}</StatusLine>
-          <Controls setup={setup} onHours={setHours} onEdit={(next) => setSetup({ ...setup, ...next })} />
+          <Controls
+            setup={setup}
+            onHold={() => setRunning(false)}
+            onHours={setHours}
+            onEdit={(next) => setSetup({ ...setup, ...next })}
+          />
           <EggTiles shown={shown} />
         </div>
       </div>

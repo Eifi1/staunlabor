@@ -142,21 +142,34 @@ function useStatus(setup: Setup, shown: NitrogenFigures): string {
 type Change = (next: Partial<Setup>) => void;
 
 /** The time, the flower's two thicknesses, the nitrogen and the room. */
-function Controls({ setup, onTime, onChange }: { setup: Setup; onTime: (s: number) => void; onChange: Change }) {
+function Controls({
+  setup,
+  onTime,
+  onHold,
+  onChange,
+}: {
+  setup: Setup;
+  onTime: (s: number) => void;
+  onHold: () => void;
+  onChange: Change;
+}) {
   const { t } = useTranslation();
   const p = (key: string) => t(`experiments.liquidnitrogen.play.${key}`);
   return (
     <>
-      <SliderField
-        label={p("seconds")}
-        unit="s"
-        value={setup.seconds}
-        min={SECONDS[0]}
-        max={SECONDS[1]}
-        step={0.1}
-        digits={1}
-        onChange={(v) => onTime(clamp(v, SECONDS))}
-      />
+      {/* The clock stands as soon as the reader is in its field, or the next frame would overwrite what is typed. */}
+      <div onFocusCapture={onHold}>
+        <SliderField
+          label={p("seconds")}
+          unit="s"
+          value={setup.seconds}
+          min={SECONDS[0]}
+          max={SECONDS[1]}
+          step={0.1}
+          digits={1}
+          onChange={(v) => onTime(clamp(v, SECONDS))}
+        />
+      </div>
       <SliderField
         label={p("petal_mm")}
         unit="mm"
@@ -312,7 +325,12 @@ function NitrogenPlay({ start, preview = false, paused = false }: { start: Liqui
         </div>
         <div className={SIDE.column}>
           <StatusLine room={ROOM}>{status}</StatusLine>
-          <Controls setup={setup} onTime={setTime} onChange={(next) => setSetup({ ...setup, ...next })} />
+          <Controls
+            setup={setup}
+            onTime={setTime}
+            onHold={() => setRunning(false)}
+            onChange={(next) => setSetup({ ...setup, ...next })}
+          />
           <NitrogenTiles shown={shown} />
         </div>
       </div>

@@ -11,7 +11,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [FASTEST, DRIVE, BEND],
   },
   permitted: {
-    tex: String.raw`q = \frac{1}{\cos\beta} - \cos\beta, \quad \beta = 19.64^\circ`,
+    tex: String.raw`\begin{gathered} q = \frac{1}{\cos\beta} - \cos\beta \\ \beta = 19.64^\circ \end{gathered}`,
     symbols: [{ tex: "q", key: "cardanjoint_q" }, BEND],
   },
   flywheel: {

@@ -18,7 +18,7 @@ const lines = () => screen.getAllByRole("status").map((element) => plain(element
 const says = (line: string, values: Record<string, string> = {}) =>
   waitFor(() => expect(lines()).toContain(plain(fill(line, values))));
 const bars = () => screen.findByRole("img", { name: X.view_bars });
-const press = (name: string) => fireEvent.click(screen.getByRole("button", { name: plain(name) }));
+const press = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
 
 beforeEach(() => {
   mockExperiments();

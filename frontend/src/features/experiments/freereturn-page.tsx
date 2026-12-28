@@ -155,6 +155,7 @@ function FreereturnControls({ setup, onChange }: { setup: Setup; onChange: (next
         digits={0}
         marks={[384_400, 404_400]}
         hint={p("distance_hint")}
+        readoutClassName="w-36"
         onChange={(v) => onChange({ distance_km: clamp(v, DISTANCE_KM) })}
       />
       <SliderField

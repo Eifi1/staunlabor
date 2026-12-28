@@ -150,7 +150,14 @@ export function TreeView({
       {section.growthTicks.map((r) => (
         <g key={r}>
           <line x1={x(r)} y1={TREE.foot} x2={x(r)} y2={TREE.foot + 5} stroke="currentColor" />
-          <text x={x(r)} y={TREE.foot + 20} fontSize={13} textAnchor="middle" className="fill-current">
+          {/* A long number at the right end moves in, so that the picture's edge does not cut it. */}
+          <text
+            x={Math.min(x(r), TREE.width - 2 - 4 * (section.growthDigits + 2))}
+            y={TREE.foot + 20}
+            fontSize={13}
+            textAnchor="middle"
+            className="fill-current"
+          >
             {formatNumber(r, section.growthDigits, locale)}
           </text>
         </g>

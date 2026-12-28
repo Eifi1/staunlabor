@@ -132,16 +132,19 @@ function Controls({
   const p = (key: string) => t(`experiments.firewalk.play.${key}`);
   return (
     <>
-      <SliderField
-        label={p("time")}
-        unit="ms"
-        value={1000 * now_s}
-        min={0}
-        max={1000 * setup.step_s}
-        step={1}
-        digits={0}
-        onChange={(v) => onTime(clamp(v / 1000, [0, setup.step_s]))}
-      />
+      {/* A number typed while the clock runs would be overwritten by the next frame: the clock stops. */}
+      <div onFocusCapture={() => onTime(now_s)}>
+        <SliderField
+          label={p("time")}
+          unit="ms"
+          value={1000 * now_s}
+          min={0}
+          max={1000 * setup.step_s}
+          step={1}
+          digits={0}
+          onChange={(v) => onTime(clamp(v / 1000, [0, setup.step_s]))}
+        />
+      </div>
       {SLIDERS.map(({ key, unit, ends, step, digits }) => (
         <SliderField
           key={key}

@@ -22,7 +22,6 @@ from staunlabor.domain.experiments.squid_jet import (
     Swim,
     figures,
     length_m,
-    same_work,
     swim_path,
 )
 
@@ -106,6 +105,11 @@ def test_the_faster_it_is_the_more_of_a_squeezes_gain_the_refill_takes_back() ->
 def test_the_measured_peak_jets_give_a_range_of_speeds() -> None:
     low, high = (figures(replace(PAGE, jet_m_s=u)).top_lengths for u in JET_PEAKS)
     assert f"{low:.1f} {high:.1f}" == "9.7 15.7"
+
+
+def same_work(swim: Swim, water: float) -> Swim:
+    """One squeeze with as much work in the jet, but ``water`` thrown, as the trick's chart draws it: ``½·w·u²`` stays."""
+    return Swim(water, swim.jet_m_s * math.sqrt(swim.water / water), swim.drag, 1)
 
 
 def test_the_same_work_goes_further_into_speed_with_more_water_but_not_into_way() -> None:

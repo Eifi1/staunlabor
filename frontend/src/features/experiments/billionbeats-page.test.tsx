@@ -85,6 +85,18 @@ describe("a billion heartbeats", () => {
     await says(S.one_over, { ...PAIR, years: "50.0", beats_one: "1.41", beats_other: "0.34" });
   });
 
+  it("stops for the hand in the year's field, so that a number half typed stays", async () => {
+    renderWithProviders(<BillionbeatsPage />);
+    await race();
+    restart();
+    passSeconds(1);
+    const field = screen.getByRole("textbox", { name: new RegExp(`^${X.play.years}`) });
+    act(() => fireEvent.focus(field));
+    act(() => fireEvent.change(field, { target: { value: "3" } }));
+    passSeconds(1);
+    expect(field).toHaveValue("3");
+  }, 60_000);
+
   it("puts another animal in, born anew, and names the shorter life first", async () => {
     renderWithProviders(<BillionbeatsPage />);
     await race();

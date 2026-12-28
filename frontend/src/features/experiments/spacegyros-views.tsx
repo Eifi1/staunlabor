@@ -120,7 +120,7 @@ export function StationView({ turn, now, capacity }: { turn: Turn; now: Moment; 
   const s = (key: string, values?: Record<string, string>) => t(`experiments.spacegyros.scene.${key}`, values);
   const n = (v: number, digits: number) => formatNumber(v, digits, locale);
   const { station, gyros, middle, words } = SCENE;
-  const word = { fontSize: 15, textAnchor: "middle", className: "fill-current tabular-nums" } as const;
+  const word = { fontSize: 17, textAnchor: "middle", className: "fill-current tabular-nums" } as const;
   const share = Math.min(100, (100 * Math.abs(now.held_nms)) / capacity);
   return (
     <svg

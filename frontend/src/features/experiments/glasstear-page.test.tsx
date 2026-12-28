@@ -21,6 +21,12 @@ const says = (line: string, values: Record<string, string> = {}) =>
   waitFor(() => expect(lines()).toContain(plain(fill(line, values))));
 const drop = () => screen.findByRole("img", { name: X.view_drop });
 const press = (name: string) => act(() => fireEvent.click(screen.getByRole("button", { name })));
+/** The crack's depth typed in: its slider runs on a logarithmic track. */
+const typeDepth = (value: string) => {
+  const field = screen.getByRole("textbox", { name: `${X.play.depth} (mm)` });
+  act(() => fireEvent.change(field, { target: { value } }));
+  act(() => fireEvent.blur(field));
+};
 const setUp = async (index: number) => {
   const buttons = await screen.findAllByRole("button", { name: E.checks.set_up });
   expect(buttons).toHaveLength(6);
@@ -83,10 +89,10 @@ describe("the drop that defies the hammer", () => {
   it("bursts at the head once the crack is deeper than the skin, and holds at a thick tail", async () => {
     renderWithProviders(<GlasstearPage />);
     await drop();
-    setSlider(X.play.depth, "2");
+    typeDepth("2");
     press(X.play.strike_head);
     await says(S.head_bursts, { depth: "2.00", skin: "1.41", micro: "48" });
-    setSlider(X.play.depth, "0.3");
+    typeDepth("0.3");
     setSlider(X.play.tail, "3");
     // A slider moved lays a whole drop there again.
     await says(S.cold, COLD);

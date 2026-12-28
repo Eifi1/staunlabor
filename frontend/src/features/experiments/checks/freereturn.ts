@@ -7,7 +7,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [{ tex: "T", key: "freereturn_flight", unit: "h" }],
   },
   start_speed: {
-    tex: String.raw`\begin{gathered} v_0 = \sqrt{v^2 + 2\mu_E\left(\tfrac{1}{r_0} - \tfrac{1}{r}\right)} \\ v = 35\,538.4\ \text{ft/s} \\ r = 6378.137\ \text{km} + 182.445\ \text{nmi} \end{gathered}`,
+    tex: String.raw`\begin{gathered} v_0 = \sqrt{v^2 + 2\mu_E\left(\tfrac{1}{r_0} - \tfrac{1}{r}\right)} \\ v = 35\,538.4\ \text{ft/s} \\ \begin{aligned} r &= 6378.137\ \text{km} \\ &\quad + 182.445\ \text{nmi} \end{aligned} \end{gathered}`,
     symbols: [
       { tex: "v_0", key: "freereturn_start_speed", unit: "km/s" },
       { tex: "v", key: "freereturn_burnt_speed", unit: "km/s" },

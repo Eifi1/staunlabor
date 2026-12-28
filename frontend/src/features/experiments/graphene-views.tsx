@@ -109,7 +109,7 @@ export function WindowsView({
           <text x={x + PANES.wide / 2} y={y - 6} fontSize={12} textAnchor="middle" className="fill-current">
             {w("windows.name", { window: String(at + 1) })}
           </text>
-          <rect x={x} y={y} width={PANES.wide} height={PANES.high} fill="#fff" stroke="currentColor" />
+          <rect x={x} y={y} width={PANES.wide} height={PANES.high} fill="#fff" />
           {at === place && (
             <polygon
               points={SHEETS[at]}
@@ -119,6 +119,8 @@ export function WindowsView({
               strokeWidth={2}
             />
           )}
+          {/* Over the sheet: a gap in the frame would give its window away. */}
+          <rect x={x} y={y} width={PANES.wide} height={PANES.high} fill="none" stroke="currentColor" />
         </g>
       ))}
       {CORNERS.map(([x, y], at) => (

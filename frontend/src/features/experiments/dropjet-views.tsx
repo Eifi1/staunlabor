@@ -84,7 +84,8 @@ export function SceneView({
   const { width, height, level, middle, ruler, scale } = SCENE;
   const r = now.crater_mm * scale;
   const hole = r > 0 ? `H${middle - r} A${r},${r} 0 0 0 ${middle + r},${level}` : "";
-  const pool = `M0,${level} ${hole} H${width}`;
+  // Beyond the picture on both sides: on a wide screen the frame is wider than the scene.
+  const pool = `M${-width},${level} ${hole} H${2 * width}`;
   return (
     <svg
       viewBox={`0 0 ${width} ${height}`}
@@ -92,7 +93,7 @@ export function SceneView({
       aria-label={t("experiments.dropjet.view_scene")}
       className={`${VIEW_FRAME} ${STAGE.wide}`}
     >
-      <path d={`${pool} V${height} H0 Z`} fill={hue(POOL_HUE)} fillOpacity={0.45} />
+      <path d={`${pool} V${2 * height} H${-width} Z`} fill={hue(POOL_HUE)} fillOpacity={0.45} />
       <path data-testid="pool" d={pool} fill="none" stroke="currentColor" strokeWidth={1.5} />
       <Jet shown={shown} now={now} ink={hue(POOL_HUE)} />
       {now.falling_mm !== null && (

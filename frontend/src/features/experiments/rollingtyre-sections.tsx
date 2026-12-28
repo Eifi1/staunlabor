@@ -88,7 +88,7 @@ export function RollingtyreComputed() {
         symbols={[w.mass, w.speed, w.symbol("t", "t", "s"), w.symbol("F(v)", "F", "N")]}
       />
       <Equation
-        tex={String.raw`\begin{gathered} T = \frac{2m}{r}\left(\varphi(v_0) - \varphi(0)\right) \\ \varphi(v) = \arctan\frac{2k\,v + b}{r} \\ r = \sqrt{4k\,c\,m\,g - b^2} \end{gathered}`}
+        tex={String.raw`\begin{gathered} T = \frac{2m}{r}\left(\varphi(v_0) - \varphi(0)\right) \\[4pt] \varphi(v) = \arctan\frac{2k\,v + b}{r} \\[4pt] r = \sqrt{4k\,c\,m\,g - b^2} \end{gathered}`}
         reads={p("computed.time")}
         symbols={[
           time,

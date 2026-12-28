@@ -225,6 +225,8 @@ class Figures:
     error_m: float
     #: From how far black is still seen, straight on, m.
     black_m: float
+    #: The share of the walls this one turn knows.
+    known: float
 
 
 def figures(s: Setup) -> Figures:
@@ -239,4 +241,5 @@ def figures(s: Setup) -> Figures:
         longest_ns=max(e.time_ns for e in seen),
         error_m=s.error_ns * C_M_NS / 2,
         black_m=reach_m(s.reach_m, BLACK),
+        known=mapped((s,)),
     )

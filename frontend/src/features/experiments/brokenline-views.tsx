@@ -149,9 +149,19 @@ function TriesRow({ kind, turns, top }: { kind: Kind; turns: readonly number[]; 
           opacity={0.3}
         />
       )}
-      {turns.map((turn, k) => (
-        <circle key={k} data-testid="try" cx={triesX(turn)} cy={y} r={4} fill={color} />
-      ))}
+      {turns.map((turn, k) =>
+        turn < TRIES.low || turn > TRIES.high ? (
+          // Beyond the axis: an arrow at its end, not a dot that would read as the end's own value.
+          <path
+            key={k}
+            data-testid="try"
+            d={`M${triesX(turn)},${y - 6} v12 l${turn < TRIES.low ? -9 : 9},-6 Z`}
+            fill={color}
+          />
+        ) : (
+          <circle key={k} data-testid="try" cx={triesX(turn)} cy={y} r={4} fill={color} />
+        ),
+      )}
     </g>
   );
 }

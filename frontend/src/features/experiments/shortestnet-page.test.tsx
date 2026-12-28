@@ -106,6 +106,19 @@ describe("the shortest network", () => {
     await says(S.close, { length: "273.6", angle: "53.1" });
   });
 
+  it("stops for a number typed while it runs, and leaves it as it is typed", async () => {
+    renderWithProviders(<ShortestnetPage />);
+    await map();
+    restart();
+    passSeconds(1);
+    const field = screen.getByRole("textbox", { name: new RegExp(`^${X.play.gap}`) });
+    act(() => field.focus());
+    act(() => fireEvent.change(field, { target: { value: "9" } }));
+    passSeconds(1);
+    expect(field).toHaveValue("9");
+    expect(screen.queryByRole("button", { name: PLAY.pause })).not.toBeInTheDocument();
+  });
+
   it("previews the map, no controls", async () => {
     renderWithProviders(<ShortestnetPreview paused />);
     expect(await map()).toBeInTheDocument();

@@ -136,21 +136,34 @@ function useStatus(setup: Setup, shown: PatinaFigures): string {
 type Change = (next: Partial<Setup>) => void;
 
 /** The roof's age, what the rain takes, and how the layer is split. */
-function Controls({ setup, onAge, onChange }: { setup: Setup; onAge: (years: number) => void; onChange: Change }) {
+function Controls({
+  setup,
+  onHold,
+  onAge,
+  onChange,
+}: {
+  setup: Setup;
+  onHold: () => void;
+  onAge: (years: number) => void;
+  onChange: Change;
+}) {
   const { t } = useTranslation();
   const p = (key: string) => t(`experiments.patina.play.${key}`);
   return (
     <>
-      <SliderField
-        label={p("years")}
-        unit={p("years_unit")}
-        value={setup.years}
-        min={YEARS[0]}
-        max={YEARS[1]}
-        step={1}
-        digits={0}
-        onChange={(v) => onAge(clamp(v, YEARS))}
-      />
+      {/* The run moves this one: it stands once the reader is in the field, or it would type over him. */}
+      <div onFocusCapture={onHold}>
+        <SliderField
+          label={p("years")}
+          unit={p("years_unit")}
+          value={setup.years}
+          min={YEARS[0]}
+          max={YEARS[1]}
+          step={1}
+          digits={0}
+          onChange={(v) => onAge(clamp(v, YEARS))}
+        />
+      </div>
       <SliderField
         label={p("runoff")}
         unit={p("runoff_unit")}
@@ -159,6 +172,7 @@ function Controls({ setup, onAge, onChange }: { setup: Setup; onAge: (years: num
         max={RUNOFF[1]}
         step={0.1}
         digits={1}
+        readoutClassName="w-48"
         marks={[1, 1.5]}
         hint={p("runoff_hint")}
         onChange={(v) => onChange({ runoff: clamp(v, RUNOFF) })}
@@ -293,7 +307,12 @@ function PatinaPlay({ start, preview = false, paused = false }: { start: PatinaR
         </div>
         <div className={SIDE.column}>
           <StatusLine room={ROOM}>{status}</StatusLine>
-          <Controls setup={setup} onAge={setAge} onChange={(next) => setSetup({ ...setup, ...next })} />
+          <Controls
+            setup={setup}
+            onHold={() => setRunning(false)}
+            onAge={setAge}
+            onChange={(next) => setSetup({ ...setup, ...next })}
+          />
           <PatinaTiles shown={shown} />
         </div>
       </div>

@@ -176,7 +176,8 @@ function WindDial({ windDeg }: { windDeg: number }) {
   return (
     <g>
       <text x={dial} y={sheet - radius - 12} fontSize={13} textAnchor="middle" className="fill-current">
-        {`${formatNumber(windDeg, 1, locale)}°`}
+        {/* `|| 0`: a hair under naught would read −0.0. */}
+        {`${formatNumber(Math.round(10 * windDeg) / 10 || 0, 1, locale)}°`}
       </text>
       <circle cx={dial} cy={sheet} r={radius} fill="none" stroke="currentColor" strokeOpacity={0.4} />
       <line x1={dial - radius} x2={dial + radius} y1={sheet} y2={sheet} stroke="currentColor" strokeDasharray="3 4" />
@@ -229,6 +230,7 @@ export function WingView({ now, shown, clipG }: { now: Moment; shown: PlaneFigur
       {clipG > 0 && (
         <circle cx={front} cy={sheet} r={4 + 6 * Math.sqrt(clipG)} fill={hue(MASS_HUE)} fillOpacity={0.55} />
       )}
+      <line x1={lift} x2={lift} y1={34} y2={sheet - 8} stroke={hue(LIFT_HUE)} strokeDasharray="3 3" />
       {pressed && <Push x={lift} up={now.wind_deg > 0} />}
       <circle cx={lift} cy={sheet} r={6} fill={hue(LIFT_HUE)} />
       <text x={lift} y={28} fontSize={13} textAnchor="middle" className="fill-current">

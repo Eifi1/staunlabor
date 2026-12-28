@@ -9,7 +9,7 @@ import { useTranslation } from "react-i18next";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
-import { covered, type Car, type Setup, type StreetFigures } from "./simulate/randomparking";
+import { covered, type Car, type Setup } from "./simulate/randomparking";
 import { STAGE, VIEW_FRAME } from "./stage";
 
 const HUE = { car: 0, open: 1, newest: 2 } as const;

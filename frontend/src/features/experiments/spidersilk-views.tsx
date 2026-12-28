@@ -165,6 +165,7 @@ export function SceneView({ setup, now }: { setup: Setup; now: Moment }) {
     >
       <FrontView threads={setup.threads} now={now} />
       <SideView now={now} />
+      <EnergyBar now={now} />
       <g fontSize={17} className="fill-current">
         <text x={364} y={26} textAnchor="end">
           {`${formatNumber(Math.round(1000 * now.offset_m) / 10 || 0, 1, locale)}\u00a0cm`}

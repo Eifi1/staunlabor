@@ -19,7 +19,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   emerald_second: {
-    tex: String.raw`\begin{aligned} \lambda_2 &= \frac{h c}{E_2}, \quad \Delta = 2.05\ \text{eV} \\ E_2 &= \tfrac{15}{2}B + \tfrac{3}{2}\Delta \\ &\quad - \tfrac{1}{2}\sqrt{225B^2 + \Delta^2 - 18B\Delta} \end{aligned}`,
+    tex: String.raw`\begin{gathered} \lambda_2 = \frac{h c}{E_2}, \quad \Delta = 2.05\ \text{eV} \\ E_2 = \tfrac{15}{2}B + \tfrac{3}{2}\Delta \\ {} - \tfrac{1}{2}\sqrt{225B^2 + \Delta^2 - 18B\Delta} \end{gathered}`,
     symbols: [
       { tex: String.raw`\lambda_2`, key: "ruby_lambda2", unit: "nm" },
       { tex: "E_2", key: "ruby_E2", unit: "eV" },
@@ -29,7 +29,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   half_way: {
-    tex: String.raw`\begin{aligned} \lambda_2 &= \frac{h c}{E_2}, \quad \Delta = 2.14\ \text{eV} \\ E_2 &= \tfrac{15}{2}B + \tfrac{3}{2}\Delta \\ &\quad - \tfrac{1}{2}\sqrt{225B^2 + \Delta^2 - 18B\Delta} \end{aligned}`,
+    tex: String.raw`\begin{gathered} \lambda_2 = \frac{h c}{E_2}, \quad \Delta = 2.14\ \text{eV} \\ E_2 = \tfrac{15}{2}B + \tfrac{3}{2}\Delta \\ {} - \tfrac{1}{2}\sqrt{225B^2 + \Delta^2 - 18B\Delta} \end{gathered}`,
     symbols: [
       { tex: String.raw`\lambda_2`, key: "ruby_lambda2", unit: "nm" },
       { tex: "E_2", key: "ruby_E2", unit: "eV" },

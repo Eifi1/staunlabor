@@ -37524,9 +37524,6 @@ describe("the port of the squid as a rocket (squidjet)", () => {
   it("swims every swim as the engine does, on the engine's constants", () => {
     // Read only inside the port; every speed and every length hangs on them.
     expectEngineConstants([squidjet], c.constants, ["SEA_KG_M3", "SLENDER", "ALONG", "G0", "STEPS"]);
-    for (const { water, swim } of c.same) {
-      expect(differences(swim, squidjet.sameWork(c.rows[0].swim, water)), `${water}`).toEqual([]);
-    }
     for (const { swim, figures, path } of c.rows) {
       expect(differences(figures, squidjet.figures(swim)), JSON.stringify(swim)).toEqual([]);
       const swum = squidjet.swimPath(swim);
@@ -41923,7 +41920,6 @@ describe("the port of the sea's salt (seasalt)", () => {
       expect(differences(figures, seasalt.figures(setup as seasalt.Setup)), JSON.stringify(setup)).toEqual([]);
     }
     expect(differences(c.stays, seasalt.ION_NAMES.map(seasalt.residenceYears))).toEqual([]);
-    expect(differences(c.water_years, seasalt.waterYears())).toEqual([]);
   });
 
   it("refuses what the engine refuses", () => {
@@ -42121,7 +42117,6 @@ describe("the port of the green copper roof (patina)", () => {
     for (const { setup, figures } of c.rows) {
       expect(differences(figures, patina.figures(setup as patina.Setup)), JSON.stringify(setup)).toEqual([]);
     }
-    for (const { nth, years } of c.micrometres) expect(patina.micrometreYears("town", nth)).toBeCloseTo(years, 9);
   });
 
   it("refuses what the engine refuses", () => {
@@ -42536,17 +42531,16 @@ describe("the port of throttle in the air (motojump)", () => {
   it("turns every bike as the engine does, on the engine's constants", () => {
     // Read only inside the port; every flight and every wheel hangs on them.
     expectEngineConstants([motojump], c.constants, ["G0", "RADIUS_M"]);
-    for (const { jump, figures, match, moments } of c.rows) {
+    for (const { jump, figures, moments } of c.rows) {
       const j = jump as motojump.Jump;
       const says = JSON.stringify(jump);
       const shown = motojump.figures(j);
       // Degrees and seconds to a billionth: some of these are naught up to the rounding, which no share compares.
       for (const [key, value] of Object.entries(figures)) {
-        expect(shown[key as keyof motojump.JumpFigures], `${says} ${key}`).toBeCloseTo(value, 8);
+        const own = shown[key as keyof motojump.JumpFigures];
+        if (value === null) expect(own, `${says} ${key}`).toBeNull();
+        else expect(own, `${says} ${key}`).toBeCloseTo(value, 8);
       }
-      const fits = motojump.matchS(j);
-      if (match === null) expect(fits, says).toBeNull();
-      else expect(fits, says).toBeCloseTo(match, 8);
       for (const { t, moment } of moments) {
         // The last bit of the flight's end may differ between the two sines.
         const now = motojump.moment(j, Math.min(t, shown.flight_s));
@@ -44078,7 +44072,7 @@ describe("the port of the chain that will not pass some tones (silentchain)", ()
 
   it("gives the engine's figures and every ball's swing", () => {
     // Kept to the port itself: they show in every figure and swing compared below.
-    expectEngineConstants([silentchain], c.constants, ["TENSION_N", "SPACING_M", "FRICTION_PER_S", "HAND_M"]);
+    expectEngineConstants([silentchain], c.constants, ["BALLS", "TENSION_N", "SPACING_M", "FRICTION_PER_S", "HAND_M"]);
     for (const row of c.rows) {
       const setup = row.setup as silentchain.Setup;
       const says = JSON.stringify(setup);
@@ -44237,7 +44231,18 @@ describe("the port of the room felt out with light (lidar)", () => {
       const says = JSON.stringify(setup);
       const flashes = lidar.scan(setupOf(setup), turn);
       expect(differences(figures, lidar.figures(setupOf(setup))), says).toEqual([]);
-      for (const { beam, echo } of echoes) expect(differences(echo, flashes[beam]), `${says} ${beam}`).toEqual([]);
+      for (const { beam, echo } of echoes) {
+        const { way, dot, ...rest } = flashes[beam];
+        const { way: engineWay, dot: engineDot, ...engineRest } = echo;
+        expect(differences(engineRest, rest), `${says} ${beam}`).toEqual([]);
+        // Metres in the room: a wall at naught is met there up to rounding only, which no share can hold.
+        expect(way, `${says} ${beam}`).toHaveLength(engineWay.length);
+        expect(dot === null, `${says} ${beam}`).toBe(engineDot === null);
+        const ends = (points: readonly (readonly number[])[], at: readonly number[] | null) =>
+          [...points, at ?? []].flat();
+        const engineEnds = ends(engineWay, engineDot);
+        ends(way, dot).forEach((m, k) => expect(m, `${says} ${beam}`).toBeCloseTo(engineEnds[k], 9));
+      }
       expect(lidar.mapped([setupOf(setup)]), says).toBeCloseTo(mapped, 12);
     }
     for (const { places, share } of c.together) expect(lidar.mapped(places.map(setupOf))).toBeCloseTo(share, 12);
@@ -44416,7 +44421,13 @@ describe("the port of the pole vault (polevault)", () => {
       const trace = polevault.trace(vault);
       expect(trace.length, says).toBe(steps);
       expect(differences(figures, polevault.figures(vault, trace)), says).toEqual([]);
-      for (const { n, moment } of moments) expect(differences(moment, trace[n]), `${says} ${n}`).toEqual([]);
+      for (const { n, moment } of moments) {
+        const { pole_m, ...rest } = trace[n];
+        const { pole_m: held, ...engine } = moment;
+        expect(differences(engine, rest), `${says} ${n}`).toEqual([]);
+        // At the take-off the pole is straight up to the last bit, and what it holds is naught up to the rounding: no share compares that.
+        expect(pole_m, `${says} ${n}`).toBeCloseTo(held, 12);
+      }
     }
   });
 
@@ -44424,13 +44435,15 @@ describe("the port of the pole vault (polevault)", () => {
     for (const { t, moment } of c.running) {
       expect(differences(moment, polevault.running(c.rows[0].vault, t))).toEqual([]);
     }
-    for (const { chord, points } of c.shapes) {
-      const shape = polevault.poleShape(chord).filter((_, i) => i % 12 === 0);
-      // The far end is naught aside from the chord but for the steps' error.
-      points.forEach(([x, y], i) => {
-        expect(shape[i][0], `${chord} ${i}`).toBeCloseTo(x, 10);
-        expect(shape[i][1], `${chord} ${i}`).toBeCloseTo(y, 10);
-      });
+    // The drawing's alone, so held to what a bent pole must be: as long as ever, ending where its chord ends, all on one side.
+    for (const chord of [1, 0.9, 0.665, 0.4]) {
+      const shape = polevault.poleShape(chord);
+      const length = shape.slice(1).reduce((sum, [x, y], i) => sum + Math.hypot(x - shape[i][0], y - shape[i][1]), 0);
+      const [x, y] = shape[shape.length - 1];
+      expect(length, `${chord}`).toBeCloseTo(1, 10);
+      expect(Math.abs(x - chord), `${chord}`).toBeLessThan(5e-4);
+      expect(Math.abs(y), `${chord}`).toBeLessThan(5e-4);
+      for (const [, aside] of shape) expect(aside, `${chord}`).toBeGreaterThan(-5e-4);
     }
     for (const { vault, pole_pct } of c.matching) expect(polevault.matchingPole(vault)).toBe(pole_pct);
     for (const { run, bare, measured } of c.lines) {
@@ -45662,10 +45675,9 @@ describe("the port of the two balls that push or do not (causality)", () => {
   it("judges, runs the film and finds the reader's limit as the engine does", () => {
     // Read only inside the port; the shares, the film and what counts as a limit hang on them.
     expectEngineConstants([causality], c.constants, ["SPEED_CM_S", "FITS", "GUESSED_MOST"]);
-    for (const { setup, figures, film_s, at } of c.rows) {
+    for (const { setup, figures, at } of c.rows) {
       const says = JSON.stringify(setup);
       expect(differences(figures, causality.figures(setup)), says).toEqual([]);
-      expect(differences({ film_s }, { film_s: causality.filmS(setup) }), says).toEqual([]);
       for (const { t, places } of at) {
         expect(differences(places, causality.places(setup, t)), `${says} ${t}`).toEqual([]);
       }
@@ -46099,9 +46111,8 @@ describe("the port of the water in the layer (percolate)", () => {
 describe("the port of chance with stripes (badrandom)", () => {
   const c = cases.badrandom;
 
-  it("gives the engine's figures, looks and slices, on the engine's constants", () => {
-    // Kept to the port itself: the machines and the slice show in every figure compared below.
-    expectEngineConstants([badrandom], c.constants, ["SLICE_HALF", "SLICE_OF"]);
+  it("gives the engine's figures and looks, on the engine's constants", () => {
+    expectEngineConstants([badrandom], c.constants);
     for (const { setup, figures, off, edge, first } of c.rows) {
       const here = setup as badrandom.Setup;
       const says = JSON.stringify(setup);
@@ -46109,11 +46120,6 @@ describe("the port of chance with stripes (badrandom)", () => {
       expect(Math.abs(badrandom.offDeg(here.machine, here.yaw_deg, here.tilt_deg) - off), says).toBeLessThan(1e-9);
       expect(Math.abs(badrandom.edgeYaw(here.machine, here.yaw_deg, here.tilt_deg) - edge), says).toBeLessThan(1e-9);
       expect(badrandom.fractions(here.machine, here.seed, first.length), says).toEqual(first);
-    }
-    for (const { machine, seed, count, last } of c.slices) {
-      const slice = badrandom.sliceThrough(machine as badrandom.MachineName, seed);
-      expect(slice).toHaveLength(count);
-      expect(slice[count - 1]).toEqual(last);
     }
   });
 
@@ -47704,7 +47710,8 @@ describe("the port of the search that steps back (sudoku)", () => {
   it("counts the solutions, the fillings and what a cell may hold as the engine does", () => {
     for (const { clues, solutions, fillings } of c.counts) {
       expect(sudoku.solutions(clues), clues).toEqual(solutions);
-      expect(sudoku.fillings(clues) / fillings, clues).toBeCloseTo(1, 10);
+      // None at all where a cell has no digit left.
+      expect(differences(fillings, sudoku.fillings(clues)), clues).toEqual([]);
     }
     for (const [clues, cell, digits] of c.fits)
       expect(sudoku.fits(sudoku.read(clues as string), cell as number)).toEqual(digits);

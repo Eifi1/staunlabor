@@ -144,11 +144,12 @@ function CardanjointControls({ setup, onSetup }: { setup: Setup; onSetup: (next:
           step={step}
           digits={0}
           marks={[...marks]}
+          readoutClassName={key === "rpm" ? "w-36" : undefined}
           onChange={(v) => onSetup({ ...setup, [key]: clamp(v, lowest, highest) })}
         />
       ))}
-      {/* Not a `StatusLine`: only the reader's hand changes it. Five lines kept free, or the figures below would jump. */}
-      <p className="min-h-[5lh] text-sm font-medium text-primary" role="status">
+      {/* Not a `StatusLine`: only the reader's hand changes it. Its longest text's lines are kept free, or the figures below would jump. */}
+      <p className="min-h-[5lh] lg:min-h-[2lh] 2xl:min-h-[5lh] text-sm font-medium text-primary" role="status">
         {statusOf(t, setup, shown, locale)}
       </p>
       <Tiles

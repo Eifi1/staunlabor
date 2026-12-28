@@ -45,7 +45,7 @@ function Float({ dip, x, y0, testId }: { dip: Dip; x: number; y0: number; testId
         width={2 * body}
         height={body_mm * k}
         rx={9}
-        fill="var(--bg-surface-1)"
+        fill="var(--bg-surface)"
         fillOpacity={0.75}
         stroke="currentColor"
         strokeWidth={1.5}
@@ -63,7 +63,7 @@ function Float({ dip, x, y0, testId }: { dip: Dip; x: number; y0: number; testId
         y={y0 - SPARE_MM * k}
         width={2 * half}
         height={(SPARE_MM + SCALE_MM) * k + 1}
-        fill="var(--bg-surface-1)"
+        fill="var(--bg-surface)"
         stroke="currentColor"
         strokeWidth={1.2}
       />
@@ -131,7 +131,7 @@ function Lens({ dip }: { dip: Dip }) {
         <rect x={x} y={y} width={width} height={height} rx={10} />
       </clipPath>
       <g clipPath="url(#hydrometer-lens)">
-        <rect x={x} y={y} width={width} height={height} fill="var(--bg-surface-1)" />
+        <rect x={x} y={y} width={width} height={height} fill="var(--bg-surface)" />
         <rect x={x} y={surface} width={width} height={height} fill={hue(JUICE_HUE)} fillOpacity={0.35} />
         <rect
           x={middle - (BODY_MM * mm) / 2}
@@ -139,7 +139,7 @@ function Lens({ dip }: { dip: Dip }) {
           width={BODY_MM * mm}
           height={body_mm * mm}
           rx={14}
-          fill="var(--bg-surface-1)"
+          fill="var(--bg-surface)"
           stroke="currentColor"
           strokeWidth={1.5}
         />
@@ -148,7 +148,7 @@ function Lens({ dip }: { dip: Dip }) {
           y={naught - SPARE_MM * mm}
           width={2 * half}
           height={(SPARE_MM + SCALE_MM) * mm + 1}
-          fill="var(--bg-surface-1)"
+          fill="var(--bg-surface)"
           stroke="currentColor"
           strokeWidth={1.5}
         />
@@ -267,7 +267,7 @@ export function StemsView() {
               y={naught - 10}
               width={2 * stem}
               height={SCALE_MM + 10}
-              fill="var(--bg-surface-1)"
+              fill="var(--bg-surface)"
               stroke="currentColor"
               strokeWidth={1.2}
             />

@@ -14,7 +14,7 @@ import { useChartHue } from "@/shared/state/palette-store";
 import { DEEPEST_M, profile, SHAFT_M, type GroundFigures, type Layer, type Setup } from "./simulate/liquefaction";
 import { STAGE, VIEW_FRAME } from "./stage";
 
-const WATER_HUE = 0;
+const WATER_HUE = 2;
 const SOUP_HUE = 1;
 const SAND = "rgb(217,190,140)";
 const GRAIN = "rgb(140,104,60)";
@@ -37,6 +37,8 @@ const VIEW = {
 } as const;
 const HOUSE = { half: 42, high: 70 } as const;
 const SHAFT_HALF = 11;
+/** The ground is drawn this far past the scene on both sides: it sways, and on a wide screen the frame is wider than the scene. */
+const BEYOND = 400;
 /** The house leans the more, the more of the uppermost metres is soup: by this many degrees and units down where all of them are. */
 const LEANS = { metres: 8, degrees: 30, sinks: 10 } as const;
 /** How far the ground is drawn swaying for each g of its strongest jolt, and at most, in units. */
@@ -90,7 +92,13 @@ function Ground({ setup, layers, cycles }: { setup: Setup; layers: readonly Laye
   const shades = layers.filter((layer, i) => layer.z > setup.water_m && (i % 3 === 0 || layer.z === DEEPEST_M));
   return (
     <g>
-      <rect x={-12} y={VIEW.surface} width={VIEW.width + 24} height={VIEW.height - VIEW.surface} fill={SAND} />
+      <rect
+        x={-BEYOND}
+        y={VIEW.surface}
+        width={VIEW.width + 2 * BEYOND}
+        height={VIEW.height - VIEW.surface}
+        fill={SAND}
+      />
       <linearGradient id={wet} gradientUnits="userSpaceOnUse" x1={0} y1={top} x2={0} y2={foot}>
         {shades.map(({ z, share }) => (
           <stop
@@ -101,13 +109,13 @@ function Ground({ setup, layers, cycles }: { setup: Setup; layers: readonly Laye
           />
         ))}
       </linearGradient>
-      <rect x={-12} y={top} width={VIEW.width + 24} height={VIEW.height - top} fill={`url(#${wet})`} />
+      <rect x={-BEYOND} y={top} width={VIEW.width + 2 * BEYOND} height={VIEW.height - top} fill={`url(#${wet})`} />
       {GRAINS.map(({ x, z, size }, i) => {
         const adrift = layers[Math.round((z / DEEPEST_M) * (layers.length - 1))].share >= 1;
         const drift = adrift ? 3 * Math.sin(1.7 * cycles + i) : 0;
         return <circle key={i} cx={(x + drift).toFixed(1)} cy={yOf(z).toFixed(1)} r={size.toFixed(1)} fill={GRAIN} />;
       })}
-      <line x1={-12} y1={top} x2={VIEW.width + 12} y2={top} stroke={hue(WATER_HUE)} strokeWidth={2} />
+      <line x1={-BEYOND} y1={top} x2={VIEW.width + BEYOND} y2={top} stroke={hue(WATER_HUE)} strokeWidth={2} />
     </g>
   );
 }
@@ -154,7 +162,7 @@ function Ruler({ depth }: { depth: number }) {
   return (
     <g>
       <line
-        x1={0}
+        x1={-BEYOND}
         y1={yOf(depth)}
         x2={VIEW.ruler}
         y2={yOf(depth)}
@@ -162,7 +170,7 @@ function Ruler({ depth }: { depth: number }) {
         strokeWidth={1.5}
         strokeDasharray="6 4"
       />
-      <rect x={VIEW.ruler} y={VIEW.surface} width={VIEW.width - VIEW.ruler} height={VIEW.height} fill={PLATE} />
+      <rect x={VIEW.ruler} y={VIEW.surface} width={VIEW.width + BEYOND} height={VIEW.height} fill={PLATE} />
       <line x1={VIEW.ruler} y1={VIEW.surface} x2={VIEW.ruler} y2={VIEW.height} stroke={INK} />
       {[3, 6, 9, 12].map((z) => (
         <g key={z}>
@@ -213,10 +221,24 @@ export function SceneView({
         <House shown={shown} />
         <Ground setup={setup} layers={layers} cycles={cycles} />
         {top !== null && (
-          <line x1={-12} y1={yOf(top)} x2={VIEW.width + 12} y2={yOf(top)} stroke={hue(SOUP_HUE)} strokeWidth={3} />
+          <line
+            x1={-BEYOND}
+            y1={yOf(top)}
+            x2={VIEW.width + BEYOND}
+            y2={yOf(top)}
+            stroke={hue(SOUP_HUE)}
+            strokeWidth={3}
+          />
         )}
         {foot !== null && foot < DEEPEST_M && (
-          <line x1={-12} y1={yOf(foot)} x2={VIEW.width + 12} y2={yOf(foot)} stroke={hue(SOUP_HUE)} strokeWidth={3} />
+          <line
+            x1={-BEYOND}
+            y1={yOf(foot)}
+            x2={VIEW.width + BEYOND}
+            y2={yOf(foot)}
+            stroke={hue(SOUP_HUE)}
+            strokeWidth={3}
+          />
         )}
         <Shaft rise={shown.rise_m} />
       </g>

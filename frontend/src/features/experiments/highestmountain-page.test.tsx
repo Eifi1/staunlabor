@@ -99,6 +99,19 @@ describe("the highest possible mountain", () => {
     expect(sliderText(X.play.gravity)).toMatch(/^3\.73/);
   });
 
+  it("stops for a number typed while it runs, and leaves it as it is typed", async () => {
+    renderWithProviders(<HighestmountainPage />);
+    await mountain();
+    restart();
+    passSeconds(1);
+    const field = screen.getByRole("textbox", { name: new RegExp(`^${X.play.height}`) });
+    act(() => field.focus());
+    act(() => fireEvent.change(field, { target: { value: "9" } }));
+    passSeconds(1);
+    expect(field).toHaveValue("9");
+    expect(screen.queryByRole("button", { name: PLAY.pause })).not.toBeInTheDocument();
+  });
+
   it("previews the mountain, no controls", async () => {
     renderWithProviders(<HighestmountainPreview paused />);
     expect(await mountain()).toBeInTheDocument();

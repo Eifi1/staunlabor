@@ -100,7 +100,10 @@ describe("good odds, too much staked", () => {
       .join(" ");
     const reached = Array.from({ length: 10 }, (_, i) => line({ tosses: 3 * (i + 1) }));
     expect(reached.some((sentence) => shown.includes(sentence))).toBe(true);
+    // Begun again it runs at once; held before the next toss, nobody has tossed yet.
     press(PLAY.restart);
+    await says(P.status.running);
+    press(PLAY.pause);
     await says(fill(P.status.start, { players: "100" }));
   });
 

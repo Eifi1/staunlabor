@@ -327,14 +327,14 @@ export function HaltView() {
           key={celsius}
           x={RECORD.left - 6}
           y={degreeY(celsius) + 4}
-          fontSize={12}
+          fontSize={13}
           textAnchor="end"
           className="fill-current"
         >
           {formatNumber(celsius, 0, locale)}
         </text>
       ))}
-      <text x={RECORD.left - 6} y={RECORD.top - 9} fontSize={12} textAnchor="end" className="fill-current">
+      <text x={RECORD.left - 6} y={RECORD.top - 9} fontSize={13} textAnchor="end" className="fill-current">
         °C
       </text>
       {[0, 5, 10, 15].map((minutes) => (
@@ -342,14 +342,14 @@ export function HaltView() {
           key={minutes}
           x={minuteX(minutes)}
           y={RECORD.foot + 17}
-          fontSize={12}
+          fontSize={13}
           textAnchor="middle"
           className="fill-current"
         >
           {formatNumber(minutes, 0, locale)}
         </text>
       ))}
-      <text x={RECORD.right} y={RECORD.foot + 17} fontSize={12} textAnchor="end" className="fill-current">
+      <text x={RECORD.right} y={RECORD.foot + 17} fontSize={13} textAnchor="end" className="fill-current">
         min
       </text>
       {lines.map(({ leak, hue: which, read }) => {
@@ -366,8 +366,8 @@ export function HaltView() {
             <text
               x={minuteX(seconds / 60)}
               y={degreeY(celsius) - 8}
-              fontSize={12}
-              textAnchor="middle"
+              fontSize={13}
+              textAnchor={leak === 0.1 ? "end" : "middle"}
               className="fill-current"
             >
               {formatNumber(leak, 1, locale)}
@@ -376,7 +376,7 @@ export function HaltView() {
           </g>
         );
       })}
-      <text x={minuteX(3)} y={degreeY(0.01) + 17} fontSize={12} className="fill-current">
+      <text x={minuteX(3)} y={degreeY(0.01) + 17} fontSize={13} className="fill-current">
         {`${formatNumber(0.01, 2, locale)} °C`}
       </text>
     </svg>

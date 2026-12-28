@@ -155,16 +155,19 @@ function Controls({
   const p = (key: string) => t(`experiments.cloudcharge.play.${key}`);
   return (
     <>
-      <SliderField
-        label={p("time")}
-        unit="min"
-        value={seconds / 60}
-        min={0}
-        max={WATCH_S / 60}
-        step={0.1}
-        digits={1}
-        onChange={(minutes) => onTime(clamp(60 * minutes, [0, WATCH_S]))}
-      />
+      {/* A number typed while the clock runs would be overwritten by the next frame: the clock stops. */}
+      <div onFocusCapture={() => onTime(seconds)}>
+        <SliderField
+          label={p("time")}
+          unit="min"
+          value={seconds / 60}
+          min={0}
+          max={WATCH_S / 60}
+          step={0.1}
+          digits={1}
+          onChange={(minutes) => onTime(clamp(60 * minutes, [0, WATCH_S]))}
+        />
+      </div>
       {SLIDERS.map(({ key, unit, range, step, digits, hint }) => (
         <SliderField
           key={key}

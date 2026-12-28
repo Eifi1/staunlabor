@@ -119,7 +119,7 @@ function useStatus(setup: Setup, shown: NetworkFigures): string {
 type Change = (next: Partial<Setup>) => void;
 
 /** How far apart the crossings are, and the towns' rectangle. */
-function Controls({ setup, onChange }: { setup: Setup; onChange: Change }) {
+function Controls({ setup, onHold, onChange }: { setup: Setup; onHold: () => void; onChange: Change }) {
   const { t } = useTranslation();
   const p = (key: string) => t(`experiments.shortestnet.play.${key}`);
   const side = (key: "width" | "height") => (
@@ -136,17 +136,20 @@ function Controls({ setup, onChange }: { setup: Setup; onChange: Change }) {
   );
   return (
     <>
-      <SliderField
-        label={p("gap")}
-        unit="km"
-        value={setup.gap}
-        min={0}
-        max={alongOf(setup)}
-        step={0.1}
-        digits={1}
-        hint={p("gap_hint")}
-        onChange={(v) => onChange({ gap: clamp(v, 0, alongOf(setup)) })}
-      />
+      {/* The film moves this one: it stands once the reader is in the field, or it would type over him. */}
+      <div onFocusCapture={onHold}>
+        <SliderField
+          label={p("gap")}
+          unit="km"
+          value={setup.gap}
+          min={0}
+          max={alongOf(setup)}
+          step={0.1}
+          digits={1}
+          hint={p("gap_hint")}
+          onChange={(v) => onChange({ gap: clamp(v, 0, alongOf(setup)) })}
+        />
+      </div>
       {side("width")}
       {side("height")}
     </>
@@ -258,7 +261,7 @@ function ShortestnetPlay({ start, preview = false, paused = false }: { start: Sh
         </div>
         <div className={SIDE.column}>
           <StatusLine room={ROOM}>{status}</StatusLine>
-          <Controls setup={setup} onChange={change} />
+          <Controls setup={setup} onHold={() => setRunning(false)} onChange={change} />
           <ShortestnetTiles shown={shown} />
         </div>
       </div>

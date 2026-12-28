@@ -77,6 +77,18 @@ describe("Sweden still rising", () => {
     await says(S.today, { rate: "8.0", left: "36.4" });
   }, 180_000);
 
+  it("lets a number be typed while it runs: the clock stands once its field is entered", async () => {
+    renderWithProviders(<RisinglandPage />);
+    await coast();
+    restart();
+    passSeconds(1);
+    const field = screen.getByRole("textbox", { name: (name) => name.startsWith(X.play.years) });
+    act(() => field.focus());
+    const held = sliderText(X.play.years);
+    passSeconds(1);
+    expect(sliderText(X.play.years)).toBe(held);
+  });
+
   it("knows the years set by hand, before today and after", async () => {
     renderWithProviders(<RisinglandPage />);
     await coast();

@@ -102,22 +102,33 @@ function useStatus(): (bubble: Bubble) => string {
   };
 }
 
-function BubblecoloursSliders({ now, onChange }: { now: Bubble; onChange: (next: Bubble) => void }) {
+function BubblecoloursSliders({
+  now,
+  onHold,
+  onChange,
+}: {
+  now: Bubble;
+  onHold: () => void;
+  onChange: (next: Bubble) => void;
+}) {
   const { t } = useTranslation();
   const p = (key: string) => t(`experiments.bubblecolours.play.${key}`);
   return (
     <>
-      <SliderField
-        label={p("time")}
-        unit="s"
-        value={now.time_s}
-        min={TIME_S[0]}
-        max={TIME_S[1]}
-        step={1}
-        digits={0}
-        hint={p("time_hint")}
-        onChange={(v) => onChange({ ...now, time_s: clamp(v, TIME_S) })}
-      />
+      {/* Whoever is in this field stops the clock, or the next frame would write over what he types. */}
+      <div onFocusCapture={onHold}>
+        <SliderField
+          label={p("time")}
+          unit="s"
+          value={now.time_s}
+          min={TIME_S[0]}
+          max={TIME_S[1]}
+          step={1}
+          digits={0}
+          hint={p("time_hint")}
+          onChange={(v) => onChange({ ...now, time_s: clamp(v, TIME_S) })}
+        />
+      </div>
       <SliderField
         label={p("spot")}
         unit="%"
@@ -249,7 +260,7 @@ function BubblecoloursPlay({ start, preview = false, paused = false }: { start: 
           </figure>
         </div>
         <div className={SIDE.column}>
-          <BubblecoloursSliders now={bubble} onChange={set} />
+          <BubblecoloursSliders now={bubble} onHold={() => setRunning(false)} onChange={set} />
           <StatusLine widest={widest}>{statusOf(bubble)}</StatusLine>
           <BubblecoloursTiles shown={shown} />
         </div>

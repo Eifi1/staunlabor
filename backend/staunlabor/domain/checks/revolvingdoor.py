@@ -146,9 +146,7 @@ CASES: tuple[Case, ...] = (
         unit="m³/min",
         # 306 L/s at a difference of 22.2 K, sixty seconds long: 18.4 m³; the model's bays carry 21.2.
         expected=lambda: 0.306 * 60,
-        measured=lambda: (
-            engine.figures(engine.Setup(outside_c=20 - 22.2, people_min=20.0, shaft_m=0.0)).revolving_m3_min
-        ),
+        measured=lambda: 0.06 * engine.measured_model_ls()[7],
         # The model of how a bay fills is our own; it carries 15 % more here than was measured.
         tolerance=0.2,
         sources=(_SCHUTRUM,),

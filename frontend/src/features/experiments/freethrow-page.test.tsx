@@ -58,7 +58,8 @@ describe("the high throw into the basket", () => {
     await said(`${S.short} ${chance("0")}`);
     expect(screen.getByRole("button", { name: X.play.fit })).toBeDisabled();
     expect(screen.getByText(X.look.below)).toBeInTheDocument();
-    setSlider(X.play.speed, 9);
+    // At 30° a throw of 9 m/s still tops out at 3.03 m, two centimetres below the ring.
+    setSlider(X.play.speed, 10);
     await waitFor(() => expect(screen.queryByText(X.look.below)).not.toBeInTheDocument());
   });
 

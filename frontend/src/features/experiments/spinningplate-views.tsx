@@ -118,9 +118,12 @@ export function SceneView({
       <text x={12} y={277} fontSize={12} className="fill-current">
         {`${n(turns, 2)} ${s("turns")}`}
       </text>
-      <text x={SCENE.width - 12} y={277} fontSize={12} textAnchor="end" className="fill-current">
-        {`${s("tilt")} ${n(tiltDeg(motion), 1)}°`}
-      </text>
+      {/* Off the stick the plate levels out in the drawing alone: the tilt it slid off at would contradict it. */}
+      {gone === 0 && (
+        <text x={SCENE.width - 12} y={277} fontSize={12} textAnchor="end" className="fill-current">
+          {`${s("tilt")} ${n(tiltDeg(motion), 1)}°`}
+        </text>
+      )}
     </svg>
   );
 }

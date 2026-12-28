@@ -122,6 +122,7 @@ function TumbledryerControls({
         value={wash.rpm}
         {...RPM}
         digits={0}
+        readoutClassName="w-40"
         hint={p("rpm_hint")}
         marks={[1400]}
         onChange={(v) => onChange({ rpm: clamp(v, RPM) })}

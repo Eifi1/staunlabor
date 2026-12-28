@@ -214,6 +214,7 @@ function Controls({ setup, onChange }: { setup: Setup; onChange: (next: Partial<
       <SliderField
         label={p("beam")}
         unit="· 10¹²/s"
+        readoutClassName="w-36"
         value={setup.beam}
         min={BEAM[0]}
         max={BEAM[1]}

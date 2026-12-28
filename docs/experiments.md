@@ -66544,7 +66544,7 @@ wheel. All three are linked. New here: the wheel's speed is given by the jump, i
 
 **The model** (`domain/experiments/throttle_in_air.py`, the page `motojump`). `J·Ω − I·q` stays, since gravity has no lever about the centre of mass. A torque `M` acts on wheel and bike alike,
 opposed, until the wheel is at the gear's end or stands still past the saddle; by then the bike has gained `Δq = J·Δω/(I + J)`. The wheel leaves the lip rolling, `v/r`. Closed forms, no
-time loop, no route; the port is `simulate/motojump.ts`. `match_s` is the moment at which the action fits the landing's slope.
+time loop, no route; the port is `simulate/motojump.ts`. The figures' `match_s` is the moment at which the action fits the landing's slope.
 
 **The sources** (read on 2026-12-28). "DART: Dual-Axis Airborne Reachability-Gated Torque-Reaction for Off-Road Vehicle Jumps" (arXiv:2607.29011v2): the conservation, the reaction, the budget and
 its figures for a car of 1383 kg with four motors, 12.4° at most in a second. Passigato, Eisele, Wisselmann, Gordner and Diermeyer (*Applied Sciences* 10, 6826, 2020) and the data files of their open
@@ -70310,13 +70310,14 @@ half or more still see it. Michotte found none at 154 ms; the replication's rati
 out, `soundflash` stands for the ear that changes what is seen.
 
 **The page.** One card: the film, a chart of the share over the wait with the study's dots, the limit and the visitor's diamonds, two sliders, the choice of the group, a status line, five figures.
-Nothing moves until it is asked for, a film lasts under two seconds and can be stopped; nothing is held, stored or sent; no sound. Five equations, eleven with the checks'.
+Nothing moves until it is asked for, a film lasts under two seconds and can be stopped; nothing is held, stored or sent; no sound. Five equations, twelve with the checks'.
 
 **Left out, and said:** a gap, other speeds, a sound, how people differ (15 to 86 % in the study of 2010). The curve misses the study by 7 to 10 points in the root mean square, at worst by 22 in the
 first group (47 against 25 % at 267 ms). A screen of 60 pictures a second keeps a wait only to 17 ms.
 
-**Its checks** (six, `domain/checks/causality.py`). Sourced: `direct`, 94 % (92.7); `tenth`, 78 % (71.7); `used`, 52 % (48.3), all three figures the model was fitted to, and the page says so; `others`, 51.03 % of
-all films in another study with other people (51.6), though the films they called pushes had waited 67 ms on average, in the model 79. Derived: `limit`, 163.6 ms; `bend`, 100 % at 60°.
+**Its checks** (seven, `domain/checks/causality.py`). Sourced: `direct`, 94 % (92.7); `tenth`, 78 % (71.7); `used`, 52 % (48.3), all three figures the model was fitted to, and the page says so; `others`, 51.03 % of
+all films in another study with other people (51.6), though the films they called pushes had waited 67 ms on average, in the model 79. Derived: `limit`, 163.6 ms; `bend`, 100 % at 60°; `coin`, the share of coin-toss runs that
+contradict no limit, 8 of 128, counted out and held against the reader's limit (`own_limit`).
 
 **Tests.** `test_experiment_causality.py` (37 with their parameters, passing); the port against the engine's cases with node (695 values, equal). `causality-page.test.tsx` (8) and two tests in
 `simulate.test.ts` are written, not yet run.

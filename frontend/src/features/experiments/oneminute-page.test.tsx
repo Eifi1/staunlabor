@@ -112,10 +112,10 @@ describe("a minute without a clock", () => {
   it("follows the model's settings: a slow clock, a right one, and counting", async () => {
     renderWithProviders(<OneminutePage />);
     await presses();
-    setSlider(C.play.inner_s.replaceAll("\u00a0", " "), "55");
+    setSlider(C.play.inner_s, "55");
     const late = fill(C.play.status.late, { press: "65.5", target: "60", low: "58.9", high: "72.0" });
     await waitFor(() => expect(statuses()[1]).toBe(late));
-    setSlider(C.play.inner_s.replaceAll("\u00a0", " "), "60");
+    setSlider(C.play.inner_s, "60");
     const exact = fill(C.play.status.exact, { press: "60.0", low: "54.0", high: "66.0" });
     await waitFor(() => expect(statuses()[1]).toBe(exact));
     pick(C.play.ways.count);

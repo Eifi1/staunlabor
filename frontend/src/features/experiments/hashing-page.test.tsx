@@ -141,6 +141,18 @@ describe("the fingerprint of a text", () => {
     await finished({});
   }, 180_000);
 
+  it("stops for the hand in the round's field, so that a number half typed stays", async () => {
+    renderWithProviders(<HashingPage />);
+    await prints();
+    change(PLAY.restart);
+    passSeconds(1);
+    const field = screen.getByRole("textbox", { name: new RegExp(`^${X.play.rounds}`) });
+    act(() => fireEvent.focus(field));
+    act(() => fireEvent.change(field, { target: { value: "3" } }));
+    passSeconds(1);
+    expect(field).toHaveValue("3");
+  }, 60_000);
+
   it("searches for a double of a shorter fingerprint", async () => {
     renderWithProviders(<HashingPage />);
     await prints();

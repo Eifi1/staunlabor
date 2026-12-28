@@ -130,14 +130,15 @@ def stiff_radius_m(flow_ml_h: float, copper_mol_l: float) -> float:
 
 
 def jet_radius_m(flow_ml_h: float, copper_mol_l: float) -> float:
-    """The radius of a free jet of this flow, which drags the water glass along: EPL's equation (2), solved by halving."""
+    """The radius of a free jet of this flow, which drags the water glass along: EPL's equation (2), its first factor written as the stiff
+    pipe's radius, solved by halving."""
     inner = _inner_pa_s(copper_mol_l)
-    pipe = math.pi * lighter_kg_m3(copper_mol_l) * G_M_S2 / (8 * inner)
+    stiff = stiff_radius_m(flow_ml_h, copper_mol_l)
     low, high = LOOKED_M
     for _ in range(HALVINGS):
         mid = (low + high) / 2
         drags = 1 + 4 * inner / GLASS_PA_S * (math.log(CYLINDER_M / mid) - 1)
-        if pipe * mid**4 * drags < flow_ml_h * M3_S_PER_ML_H:
+        if (mid / stiff) ** 4 * drags < 1:
             low = mid
         else:
             high = mid

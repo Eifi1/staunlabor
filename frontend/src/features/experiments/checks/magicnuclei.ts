@@ -11,7 +11,7 @@ const LAST = [
 
 export const CHECKS = exhibitChecks(cases, {
   oscillator: {
-    tex: String.raw`n = \frac{(k+1)(k+2)(k+3)}{3}, \quad k = 4`,
+    tex: String.raw`\begin{gathered} n = \frac{(k+1)(k+2)(k+3)}{3} \\ k = 4 \end{gathered}`,
     symbols: [
       { tex: "n", key: "magicnuclei_n" },
       { tex: "k", key: "magicnuclei_k" },

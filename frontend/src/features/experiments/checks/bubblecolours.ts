@@ -37,7 +37,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   halfway: {
-    tex: String.raw`\begin{gathered} t = 10\ \text{s} \cdot \left(\frac{1000\ \text{nm}}{h}\right)^{0.72} \cdot 4^{1/2.5} \\ h = 200\ \text{nm} \end{gathered}`,
+    tex: String.raw`\begin{aligned} t &= 10\ \text{s} \cdot \left(\frac{1000\ \text{nm}}{h}\right)^{0.72} \\ &\quad \cdot 4^{1/2.5} \\ h &= 200\ \text{nm} \end{aligned}`,
     symbols: [
       { tex: "t", key: "bubblecolours_t", unit: "s" },
       { tex: "h", key: "bubblecolours_h", unit: "nm" },

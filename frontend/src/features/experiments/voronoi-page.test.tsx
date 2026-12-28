@@ -117,6 +117,18 @@ describe("the land shared out by nearness", () => {
     expect(sliderText(X.play.rounds)).toMatch(/^60/);
   }, 180_000);
 
+  it("stops for the hand in the round's field, so that a number half typed stays", async () => {
+    renderWithProviders(<VoronoiPage />);
+    await map();
+    act(() => fireEvent.click(screen.getByRole("button", { name: PLAY.restart })));
+    passSeconds(1);
+    const field = screen.getByRole("textbox", { name: new RegExp(`^${X.play.rounds}`) });
+    act(() => fireEvent.focus(field));
+    act(() => fireEvent.change(field, { target: { value: "3" } }));
+    passSeconds(1);
+    expect(field).toHaveValue("3");
+  }, 60_000);
+
   it("draws the same fields as a giraffe's coat and says how even they are", async () => {
     renderWithProviders(<VoronoiPage />);
     await map();

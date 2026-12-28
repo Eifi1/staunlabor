@@ -153,26 +153,31 @@ const SLIDERS = [
 function Controls({
   setup,
   onTime,
+  onHold,
   onChange,
 }: {
   setup: Setup;
   onTime: (minutes: number) => void;
+  onHold: () => void;
   onChange: (next: Partial<Setup>) => void;
 }) {
   const { t } = useTranslation();
   const p = (key: string) => t(`experiments.potlid.play.${key}`);
   return (
     <>
-      <SliderField
-        label={p("minutes")}
-        unit="min"
-        value={setup.minutes}
-        min={MINUTES[0]}
-        max={MINUTES[1]}
-        step={0.5}
-        digits={1}
-        onChange={(v) => onTime(clamp(v, MINUTES))}
-      />
+      {/* The clock stands as soon as the reader is in its field, or the next frame would overwrite what is typed. */}
+      <div onFocusCapture={onHold}>
+        <SliderField
+          label={p("minutes")}
+          unit="min"
+          value={setup.minutes}
+          min={MINUTES[0]}
+          max={MINUTES[1]}
+          step={0.5}
+          digits={1}
+          onChange={(v) => onTime(clamp(v, MINUTES))}
+        />
+      </div>
       {SLIDERS.map(({ key, unit, ends, step, hint }) => (
         <SliderField
           key={key}
@@ -270,7 +275,12 @@ function PotlidPlay({ setup, onSetup }: { setup: Setup; onSetup: (next: Setup) =
         </div>
         <div className={SIDE.column}>
           <StatusLine room={ROOM}>{status}</StatusLine>
-          <Controls setup={setup} onTime={setTime} onChange={(next) => onSetup({ ...setup, ...next })} />
+          <Controls
+            setup={setup}
+            onTime={setTime}
+            onHold={() => setRunning(false)}
+            onChange={(next) => onSetup({ ...setup, ...next })}
+          />
           <PotlidTiles shown={shown} />
         </div>
       </div>

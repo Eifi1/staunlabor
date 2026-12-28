@@ -130,6 +130,10 @@ describe("seventeen numbers are enough", () => {
     act(() => fireEvent.keyDown(cell(1, 2), { key: "8" }));
     says(S.one, { given: "17" });
     act(() => fireEvent.keyDown(cell(1, 2), { key: "a" }));
+    // A digit typed into a cell chooses it: the next Enter lets it go, the one after chooses it again.
+    expect(cell(1, 2)).toHaveAttribute("aria-pressed", "true");
+    act(() => fireEvent.keyDown(cell(1, 2), { key: "Enter" }));
+    expect(cell(1, 2)).toHaveAttribute("aria-pressed", "false");
     act(() => fireEvent.keyDown(cell(1, 2), { key: "Enter" }));
     expect(cell(1, 2)).toHaveAttribute("aria-pressed", "true");
     expect(pad("8")).toBeDisabled();

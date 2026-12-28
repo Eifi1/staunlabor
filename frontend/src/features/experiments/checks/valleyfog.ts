@@ -12,7 +12,7 @@ const CAPACITY = { tex: "c_p", key: "valleyfog_cp", unit: "J/(kg·K)" };
 
 export const CHECKS = exhibitChecks(cases, {
   sunlight: {
-    tex: String.raw`\begin{aligned} R_a = \tfrac{24\cdot 60}{\pi}\,G\,d\,(&\omega \sin\varphi \sin\delta \\ &+ \cos\varphi \cos\delta \sin\omega) \end{aligned}`,
+    tex: String.raw`\begin{aligned} R_a = {}&\tfrac{24\cdot 60}{\pi}\,G\,d \\ &\cdot (\omega \sin\varphi \sin\delta \\ &\quad + \cos\varphi \cos\delta \sin\omega) \end{aligned}`,
     symbols: [
       { tex: "R_a", key: "valleyfog_Ra", unit: "MJ/m²" },
       { tex: "G", key: "valleyfog_G", unit: "MJ/(m²·min)" },

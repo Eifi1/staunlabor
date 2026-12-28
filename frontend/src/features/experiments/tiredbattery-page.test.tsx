@@ -104,6 +104,18 @@ describe("the battery that is empty for the torch and fine for the clock", () =>
     await waitFor(() => expect(sliderText(F.play.charge)).toMatch(/^(100|99)/));
   }, 60_000);
 
+  it("lets a number be typed while it runs: the clock stands once its field is entered", async () => {
+    renderWithProviders(<TiredbatteryPage />);
+    await scene();
+    press(PLAY.restart);
+    passSeconds(1);
+    const field = screen.getByRole("textbox", { name: (name) => name.startsWith(F.play.charge) });
+    act(() => field.focus());
+    const held = sliderText(F.play.charge);
+    passSeconds(1);
+    expect(sliderText(F.play.charge)).toBe(held);
+  });
+
   it("sets up the half-used battery under 330 mW", async () => {
     renderWithProviders(<TiredbatteryPage />);
     await scene();

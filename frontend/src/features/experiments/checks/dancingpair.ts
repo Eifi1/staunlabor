@@ -25,7 +25,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   leaving: {
-    tex: String.raw`\frac{r_1}{R_1} = 1 \iff a = R_1\left(1 + \frac{m_1}{m_2}\right)`,
+    tex: String.raw`\begin{gathered} \frac{r_1}{R_1} = 1 \\ \iff a = R_1\left(1 + \frac{m_1}{m_2}\right) \end{gathered}`,
     symbols: [R1, { tex: "R_1", key: "dancingpair_Rbig", unit: "km" }, A, M1, M2],
   },
 });

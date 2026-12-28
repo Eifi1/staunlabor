@@ -103,7 +103,7 @@ describe("the eight rules", () => {
     renderWithProviders(<EightrulesPage />);
     const ink = (await drawing()).querySelector("path");
     const whole = ink?.getAttribute("d");
-    press(E.actions.restart);
+    press(PLAY.restart);
     await waitFor(() => expect(ink?.getAttribute("d")).toBe("M63 0h1v1H63z"));
     press(PLAY.start);
     await waitFor(() => expect(ink?.getAttribute("d")).toBe(whole));

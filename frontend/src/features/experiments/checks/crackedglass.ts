@@ -19,7 +19,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [s, S0, Bi, E, alpha, nu, dT],
   },
   when: {
-    tex: String.raw`t = \left(0.115 + \frac{0.45}{1 + 2.25\,\mathrm{Bi}}\right) \frac{H^2}{\kappa}`,
+    tex: String.raw`\begin{gathered} t = \frac{H^2}{\kappa} \; \cdot \\ \left(0.115 + \frac{0.45}{1 + 2.25\,\mathrm{Bi}}\right) \end{gathered}`,
     symbols: [
       { tex: "t", key: "crackedglass_t", unit: "s" },
       Bi,

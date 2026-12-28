@@ -118,10 +118,11 @@ def tosses_won(seed: int, chance_pct: int) -> list[list[int]]:
     return players
 
 
-def table(setup: Setup, players: list[list[int]]) -> Table:
+def table(setup: Setup) -> Table:
     """The players of :func:`tosses_won` after ``setup``'s tosses with its share staked."""
     _check(setup)
     n = setup.tosses
+    players = tosses_won(setup.seed, setup.chance_pct)
     purses = sorted(money(setup.share_pct, won[n], n - won[n]) for won in players)
     total = sum(purses)
     half = PLAYERS // 2

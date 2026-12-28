@@ -216,7 +216,7 @@ export function BedsView({ setup, now_s, shown }: { setup: Setup; now_s: number;
   );
 }
 
-const CHART = { width: 360, height: 262, left: 46, right: 344, top: 44, foot: 212 } as const;
+const CHART = { width: 360, height: 262, left: 46, right: 338, top: 44, foot: 212 } as const;
 
 interface Axis {
   ends: readonly [number, number];

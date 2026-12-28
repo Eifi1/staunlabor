@@ -21,7 +21,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [{ tex: "R", key: "morpho_R" }, CHITIN, { tex: "N", key: "morpho_N" }],
   },
   slant: {
-    tex: String.raw`\begin{aligned} \lambda &= \frac{2 n_1 d_1}{\cos\theta_1} - 2 d_1 \tan\theta_1 \sin\theta \\ &\quad + \frac{2 n_2 d_2}{\cos\theta_2} - 2 d_2 \tan\theta_2 \sin\theta \\ \sin\theta &= n_1 \sin\theta_1 = n_2 \sin\theta_2 \\ \theta &= 45° \end{aligned}`,
+    tex: String.raw`\begin{aligned} \lambda &= \frac{2 n_1 d_1}{\cos\theta_1} \\ &\quad - 2 d_1 \tan\theta_1 \sin\theta \\ &\quad + \frac{2 n_2 d_2}{\cos\theta_2} \\ &\quad - 2 d_2 \tan\theta_2 \sin\theta \\ \sin\theta &= n_1 \sin\theta_1 = n_2 \sin\theta_2 \\ \theta &= 45° \end{aligned}`,
     symbols: [
       ...STACK,
       { tex: String.raw`\theta`, key: "morpho_theta", unit: "°" },

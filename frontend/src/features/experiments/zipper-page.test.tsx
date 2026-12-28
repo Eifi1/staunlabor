@@ -22,13 +22,13 @@ const START = { opening: "2.29", needed: "1.70" };
 const scene = () => screen.findByRole("img", { name: X.view_scene });
 const press = (name: string) => act(() => fireEvent.click(screen.getByRole("button", { name })));
 
-/** Frames by hand, each a tenth of a second: the page's clock stands until they come. */
+/** Frames by hand, each a twentieth of a second, the longest step the page's loop takes: its clock stands until they come. */
 let frames: FrameRequestCallback[] = [];
 let now = 0;
 const passSeconds = (length: number) => {
-  for (let i = 0; i < length * 10; i += 1) {
+  for (let i = 0; i < length * 20; i += 1) {
     act(() => {
-      now += 100;
+      now += 50;
       const due = frames;
       frames = [];
       due.forEach((frame) => frame(now));
@@ -71,6 +71,18 @@ describe("the zip", () => {
     passSeconds(5);
     await says(S.closed, { all: "31" });
   }, 180_000);
+
+  it("lets a number be typed while it runs: the slider stands once its field is entered", async () => {
+    renderWithProviders(<ZipperPage />);
+    await scene();
+    press(PLAY.run);
+    passSeconds(0.5);
+    const field = screen.getByRole("textbox", { name: (name) => name.startsWith(X.play.closed) });
+    act(() => field.focus());
+    const held = sliderText(X.play.closed);
+    passSeconds(0.5);
+    expect(sliderText(X.play.closed)).toBe(held);
+  });
 
   it("sticks on a gentle bend and cannot be moved there", async () => {
     renderWithProviders(<ZipperPage />);

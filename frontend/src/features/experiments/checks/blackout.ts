@@ -27,7 +27,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [SUPPLIED],
   },
   shed: {
-    tex: String.raw`\begin{gathered} s = 1 - \frac{u}{f} \\ u = 600\ \text{MW}, \quad f = \tfrac{8}{9} \cdot 1000\ \text{MW} \end{gathered}`,
+    tex: String.raw`\begin{gathered} s = 1 - \frac{u}{f} \\ u = 600\ \text{MW} \\ f = \tfrac{8}{9} \cdot 1000\ \text{MW} \end{gathered}`,
     symbols: [{ tex: "s", key: "blackout_s" }, LIMIT, TWIN],
   },
   island: {

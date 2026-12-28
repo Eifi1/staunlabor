@@ -33,9 +33,8 @@ import {
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
 
-/** The page's clock runs at half the river's pace; a frame that came late moves the water by no more than this, s. */
+/** The page's clock runs at half the river's pace. */
 const PACE = 0.5;
-const LONGEST_FRAME_S = 0.1;
 /** Two speeds nearer than this, m/s, are the same to the eye; and how near its place the wave then stands, m. */
 const SAME_M_S = 0.01;
 const NEAR_M = 0.05;
@@ -200,7 +199,7 @@ function RiverwavePlay({ start, preview = false, paused = false }: { start: Rive
   const { status, widest } = useStatus(setup, state, at, shown);
 
   useFrameLoop(running, (frame) => {
-    const dt = PACE * Math.min(LONGEST_FRAME_S, frame);
+    const dt = PACE * frame;
     setFront(drift(setup, front, dt));
     setFlecks(
       flecks.map((x) => {

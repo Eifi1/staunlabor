@@ -12,7 +12,7 @@ const SPACING_M = 0.1;
 const FRICTION_PER_S = 0.1;
 const HAND_M = 0.01;
 /** The balls drawn after the one in the hand; the last is a light one. */
-export const BALLS = 20;
+const BALLS = 20;
 
 /** The engine's `Setup`: the light and the heavy balls' masses, g, and the hand's beat, Hz. */
 export interface Setup {

@@ -17,7 +17,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [LIMIT, { tex: "D", key: "applause_D" }],
   },
   settled: {
-    tex: String.raw`1 = k \int_{-\pi/2}^{\pi/2} \cos^2\theta\; g(k r \sin\theta)\, d\theta`,
+    tex: String.raw`\begin{gathered}1 = k \int_{-\pi/2}^{\pi/2} \cos^2\theta \\ {} \cdot g(k r \sin\theta)\, d\theta\end{gathered}`,
     symbols: [HEED, ANGLE, BELL, ORDER],
   },
   near: {

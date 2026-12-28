@@ -108,6 +108,7 @@ interface Figures {
   longest_ns: number;
   error_m: number;
   black_m: number;
+  known: number;
 }
 
 function within(name: string, v: number, lowest: number, highest: number): void {
@@ -241,5 +242,6 @@ export function figures(s: Setup): Figures {
     longest_ns: Math.max(...seen.map((e) => e.time_ns)),
     error_m: (s.error_ns * C_M_NS) / 2,
     black_m: reachM(s.reach_m, BLACK),
+    known: mapped([s]),
   };
 }

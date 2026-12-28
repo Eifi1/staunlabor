@@ -21,7 +21,7 @@ const words = (name: string) => plain(screen.getByRole("img", { name }).textCont
 const press = (name: string) => act(() => fireEvent.click(screen.getByRole("button", { name })));
 const choose = (name: string) => act(() => fireEvent.click(screen.getByRole("radio", { name })));
 
-/** Frames by hand, each a tenth of a second. */
+/** Frames by hand; the page counts each as a twentieth of a second at most, so the four seconds take eighty. */
 let frames: FrameRequestCallback[] = [];
 let now = 0;
 const frame = () =>
@@ -86,7 +86,7 @@ describe("one gram of antimatter", () => {
     frame();
     frame();
     expect(rays()).toBe(0);
-    for (let i = 0; i < 60; i += 1) frame();
+    for (let i = 0; i < 90; i += 1) frame();
     expect(rays()).toBe(2);
     expect(screen.getByRole("button", { name: PLAY.start })).toBeInTheDocument();
     press(PLAY.start);

@@ -46,8 +46,9 @@ const SLIDERS = [
 /** The second vault to start from, beside the page's: the run-up given for the record's holder. */
 const FAST: Vault = { run_m_s: 10.3, grip_m: 4.8, pole_pct: 140, swing_m: 1.3, swing_s: 1.2, bar_m: 6.2 };
 
-/** Before the vault he stands so long before the take-off, s: near enough to be in the picture. */
-const READY_S = -0.15;
+/** Before the vault he stands so long before the take-off, s, and nowhere left of this, m: in the picture, clear of the heights at its edge. */
+const READY_S = 0.15;
+const READY_LEFT_M = -5.3;
 
 /** The preview: at this share of real time, and the landing stands for this long, s of the vault's time. */
 const PREVIEW = { speed: 0.5, rest: 0.4 } as const;
@@ -263,7 +264,8 @@ function PolevaultPlay({
     return true;
   });
 
-  const moment = momentAt(course, clock ?? READY_S);
+  const ready = Math.min(READY_S, (course.trace[0].x_m - READY_LEFT_M) / vault.run_m_s);
+  const moment = momentAt(course, clock ?? -ready);
   const scene = <SceneView vault={vault} trace={course.trace} shown={course.shown} moment={moment} />;
   if (preview || !onVault) return scene;
 

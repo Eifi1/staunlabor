@@ -16,7 +16,6 @@ from staunlabor.domain.experiments.throttle_in_air import (
     Jump,
     figures,
     flight_s,
-    match_s,
     moment,
     spin_s,
 )
@@ -78,7 +77,7 @@ def test_the_turnings_are_the_rates_of_the_angles() -> None:
 
 
 def test_the_moment_decides_and_the_force_hardly() -> None:
-    fits = match_s(THROTTLE)
+    fits = figures(THROTTLE).match_s
     assert fits is not None
     assert f"{fits:.2f}" == "0.81"
     assert figures(replace(THROTTLE, at_s=fits)).off_deg == pytest.approx(0, abs=1e-9)
@@ -101,19 +100,19 @@ def test_the_earlier_the_action_the_further_the_landing_is_from_the_untouched_on
 
 def test_the_fitting_moment_in_every_case() -> None:
     # The brake makes a nose that is too low lower still; nothing done never fits.
-    assert match_s(BRAKE) is None
-    assert match_s(PAGE) is None
+    assert figures(BRAKE).match_s is None
+    assert figures(PAGE).match_s is None
     # Too much to make up in this flight.
-    assert match_s(replace(THROTTLE, rate_deg_s=-90.0)) is None
+    assert figures(replace(THROTTLE, rate_deg_s=-90.0)).match_s is None
     # So little that the landing comes while the wheel is still running up.
     short = replace(THROTTLE, torque_nm=50.0, slope_deg=32.0)
-    at = match_s(short)
+    at = figures(short).match_s
     assert at is not None
     assert flight_s(short) - at < spin_s(short)
     assert figures(replace(short, at_s=at)).off_deg == pytest.approx(0, abs=1e-9)
     # A nose that is too high: the brake.
     high = replace(BRAKE, rate_deg_s=-20.0)
-    at = match_s(high)
+    at = figures(high).match_s
     assert at is not None
     assert figures(replace(high, at_s=at)).off_deg == pytest.approx(0, abs=1e-9)
 

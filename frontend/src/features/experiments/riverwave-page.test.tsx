@@ -26,13 +26,13 @@ const river = () => screen.findByRole("img", { name: X.view_scene });
 const again = () =>
   act(() => fireEvent.click(screen.getByRole("button", { name: DEFAULT_PLAY_CONTROLS_LABELS.restart })));
 
-/** Frames by hand, each a tenth of a second: the page's clock stands until they come. */
+/** Frames by hand, each a twentieth of a second, the longest the kit's loop counts: the page's clock stands until they come. */
 let frames: FrameRequestCallback[] = [];
 let now = 0;
 const passSeconds = (length: number) => {
-  for (let i = 0; i < length * 10; i += 1) {
+  for (let i = 0; i < length * 20; i += 1) {
     act(() => {
-      now += 100;
+      now += 50;
       const due = frames;
       frames = [];
       due.forEach((frame) => frame(now));

@@ -163,10 +163,12 @@ const SLIDERS = [
 function Controls({
   setup,
   onTime,
+  onHold,
   onChange,
 }: {
   setup: Setup;
   onTime: (seconds: number) => void;
+  onHold: () => void;
   onChange: (next: Partial<Setup>) => void;
 }) {
   const { t } = useTranslation();
@@ -187,16 +189,19 @@ function Controls({
           onChange={(v) => onChange({ [key]: clamp(v, ends) })}
         />
       ))}
-      <SliderField
-        label={p("seconds")}
-        unit="s"
-        value={setup.seconds}
-        min={SECONDS[0]}
-        max={SECONDS[1]}
-        step={0.5}
-        digits={1}
-        onChange={(v) => onTime(clamp(v, SECONDS))}
-      />
+      {/* Whoever is in this field stops the clock, or the next frame would write over what he types. */}
+      <div onFocusCapture={onHold}>
+        <SliderField
+          label={p("seconds")}
+          unit="s"
+          value={setup.seconds}
+          min={SECONDS[0]}
+          max={SECONDS[1]}
+          step={0.5}
+          digits={1}
+          onChange={(v) => onTime(clamp(v, SECONDS))}
+        />
+      </div>
     </>
   );
 }
@@ -279,10 +284,15 @@ function ContrailPlay({ setup, onSetup }: { setup: Setup; onSetup: (next: Setup)
           </figure>
         </div>
         <div className={SIDE.column}>
-          <p role="status" className="min-h-[4lh] text-sm font-medium text-primary">
+          <p role="status" className="min-h-[5lh] text-sm font-medium text-primary">
             {status}
           </p>
-          <Controls setup={setup} onTime={setTime} onChange={(next) => onSetup({ ...setup, ...next })} />
+          <Controls
+            setup={setup}
+            onTime={setTime}
+            onHold={() => setRunning(false)}
+            onChange={(next) => onSetup({ ...setup, ...next })}
+          />
           <ContrailTiles shown={shown} />
         </div>
       </div>

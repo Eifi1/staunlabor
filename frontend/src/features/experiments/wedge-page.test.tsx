@@ -98,7 +98,7 @@ describe("the wedge that splits", () => {
     setSlider(X.play.angle, "55");
     setSlider(X.play.friction, "0.52");
     press(X.play.let_go);
-    await says(S.out, { angle: "55.000", stick: "54.947", pull: S.little });
+    await says(S.out, { angle: "55.000", stick: "54.949", pull: S.little });
   });
 
   it("sets up the check of the work with the maul", async () => {

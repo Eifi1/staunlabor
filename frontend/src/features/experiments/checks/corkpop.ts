@@ -29,7 +29,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [{ tex: "S", key: "corkpop_S" }, { tex: "p_s", key: "corkpop_ps", unit: "bar" }, Tf],
   },
   jet: {
-    tex: String.raw`t = \frac{1}{\beta}\left[\left(\frac{P}{1.83\,P_0}\right)^{(\gamma - 1)/(2\gamma)} - 1\right]`,
+    tex: String.raw`\beta\,t = \left(\frac{P}{1.83\,P_0}\right)^{(\gamma - 1)/(2\gamma)} - 1`,
     symbols: [
       { tex: "t", key: "corkpop_t", unit: "s" },
       { tex: String.raw`\beta`, key: "corkpop_beta", unit: "1/s" },

@@ -25,8 +25,8 @@ const GOLD_ATOMS = ROWS - 1;
 export const MOST_SEED = 4294967295;
 /** Mulberry32's step. */
 const STEP = 0x6d2b79f5;
-/** Beyond this `erfc` is naught to sixteen digits, and its series would outgrow a number. */
-const FAREST = 6;
+/** From here on `erfc` is reckoned by its continued fraction: one minus the series would lose the digits of a small rest. */
+const TAIL_FROM = 2;
 
 /** What hops in the picture: lead into the empty place, or gold from gap to gap. */
 export type Way = "lead" | "gold";
@@ -77,9 +77,13 @@ function checkSetup(s: Setup): void {
 const rate = ([most, energy]: readonly [number, number], celsius: number) =>
   most * Math.exp(-energy / (R_CAL * (celsius + ZERO_C_K)));
 
-/** The complementary error function, which the browser lacks: Python's `math.erfc` to fifteen digits after the point. */
+/** The complementary error function, which the browser lacks: Python's `math.erfc` to some fifteen digits, a tiny rest's too. */
 function erfc(z: number): number {
-  if (z > FAREST) return 0;
+  if (z > TAIL_FROM) {
+    let below = z;
+    for (let k = 60; k > 0; k -= 1) below = z + k / 2 / below;
+    return Math.exp(-z * z) / Math.sqrt(Math.PI) / below;
+  }
   let term = z;
   let total = z;
   let n = 0;

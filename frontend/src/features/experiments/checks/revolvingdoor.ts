@@ -23,7 +23,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   stairwell: {
-    tex: String.raw`\begin{gathered} C W \int_0^H v(y)\,dy = C A_t \sqrt{2 g' (Z - z)} \\ Z = 20\ \text{m} \end{gathered}`,
+    tex: String.raw`\begin{gathered} C W \int_0^H v(y)\,dy \\ = C A_t \sqrt{2 g' (Z - z)} \\ Z = 20\ \text{m} \end{gathered}`,
     symbols: [
       { tex: "C", key: "revolvingdoor_Cd" },
       { tex: "W", key: "revolvingdoor_W", unit: "m" },

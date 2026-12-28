@@ -195,7 +195,7 @@ export function HoleChart({
             stroke="currentColor"
             strokeOpacity={share === 1 ? 0.8 : 0.2}
           />
-          <text x={CHART.left - 6} y={shareY(share) + 4} fontSize={13} textAnchor="end" className="fill-current">
+          <text x={CHART.left - 11} y={shareY(share) + 4} fontSize={13} textAnchor="end" className="fill-current">
             {pct(share, locale)}
           </text>
         </g>

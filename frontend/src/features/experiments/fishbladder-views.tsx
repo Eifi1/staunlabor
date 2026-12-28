@@ -243,7 +243,7 @@ export function SizeChart({
       {SHARES.map((share) => (
         <text
           key={share}
-          x={CHART.left - 5}
+          x={CHART.left - 9}
           y={y(share / 100) + 3.5}
           fontSize={10}
           textAnchor="end"

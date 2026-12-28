@@ -14,7 +14,7 @@ import { HAND_M, moment, PAST_M, shot, type Shot, type Throw } from "./simulate/
 import { STAGE, VIEW_FRAME } from "./stage";
 
 const BALL_HUE = 1;
-const APPLE_HUE = 2;
+const APPLE_HUE = 4;
 const LATE_HUE = 3;
 
 interface Point {

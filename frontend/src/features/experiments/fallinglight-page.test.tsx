@@ -81,8 +81,8 @@ describe("falling light", () => {
     await tower();
     type(P.play.speed, "µm/s", "2");
     type(P.play.height, "m", "1");
-    // 1 m is undone by 0.033 µm/s, so its track ends at 0.05.
-    await waitFor(() => expect(field(P.play.speed, "µm/s")).toHaveValue("0.0500"));
+    // 1 m is undone by 0.033 µm/s, so its track ends at 0.05; the field leaves out the noughts at the end.
+    await waitFor(() => expect(field(P.play.speed, "µm/s")).toHaveValue("0.05"));
   });
 
   it("sets up the check case of the two clocks a third of a metre apart", async () => {

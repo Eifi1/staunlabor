@@ -24,7 +24,7 @@
       "puzzles": {
         "easy": "Könnyű",
         "medium": "Közepes",
-        "hard": "17 megadott szám",
+        "hard": "17 szám",
         "trap": "A csapda",
         "empty": "Üres"
       },
@@ -87,7 +87,7 @@
         "answer": "Így old meg egy számítógép egy szúdokut: beír egy számjegyet, amely a szabályok szerint odaillik, és folytatja, amíg már semmi sem megy. Ekkor visszaveszi az utolsó számjegyeket egy olyan celláig, ahová más is beillett volna, és azt próbálja ki. Semmit sem hagy ki. Ha van megoldás, előbb-utóbb megtalálja.",
         "where": "A trükk abban rejlik, hová írja a következő számjegyet. A „Sorban haladva” mindig az első üres cellát veszi. A „Legszűkebb cella” azt, ahová a legkevesebb számjegy illik: aki ott találgat, ritkábban téved. A „Gondolkodva” minden találgatás előtt olyan számjegyet is keres, amelynek egy sorban, oszlopban vagy blokkban már csak egy helye maradt.",
         "caption": "Beírt számjegyek a megoldásig. Balról a leghosszabb sáv végéig a szám ötször nő a tízszeresére. Szürke: 100 000 számjegy után leállítva.",
-        "hard": "A „17 megadott szám” rejtvénynél a sorban haladó keresés 100 000 számjegy után sem ér célba. A legszűkebb cellával 481 számjegy kell, gondolkodva 127, és ezek közül csak 25 próbálkozás.",
+        "hard": "A „17 szám” rejtvénynél a sorban haladó keresés 100 000 számjegy után sem ér célba. A legszűkebb cellával 481 számjegy kell, gondolkodva 127, és ezek közül csak 25 próbálkozás.",
         "trap": "„A csapda” a sorban haladó keresés ellen készült. Az első sora teljesen üres, és ott a megoldás 987654321. Aki a kis számjegyekkel kezdi, oda ér el utoljára: 100 000 számjegy után az első cellában még mindig 2-es áll. A legszűkebb cella sem segít sokat, 45 267 számjegy kell hozzá. Aki gondolkodik, annak egyszer sem kell találgatnia.",
         "link_queens": "Ugyanez a keresési mód sakktáblán, faként lerajzolva:"
       },
@@ -95,14 +95,14 @@
         "rule": "Két egyforma számjegy nem állhat ugyanabban a sorban, oszlopban vagy blokkban. Minden cellánál tehát csak azok a cellák számítanak, amelyeket „lát”.",
         "peers": "Minden cella 20 másikat lát: 8-at a sorában, 8-at az oszlopában és további 4-et a blokkjában. Koppintson egy cellára, és ezek szürke hátteret kapnak.",
         "open": "Egy cellába az illik, ami e 20 egyikében sincs benne. Ha egyetlen számjegy marad, az biztos. Ha egy sem marad, a keresés zsákutcában van.",
-        "fillings": "Ennyiféleképpen lehet a „17 megadott szám” rejtvényben minden üres cellának egyet adni az oda még illő számjegyek közül, miután minden be van írva, ami találgatás nélkül következik. Mindet végignézni reménytelen. De minden beírt számjegy 20 szomszédnál kizár valamit, és egy zsákutca egy csapásra elintézi az összes így kezdődő kitöltést.",
+        "fillings": "Ennyiféleképpen lehet a „17 szám” rejtvényben minden üres cellának egyet adni az oda még illő számjegyek közül, miután minden be van írva, ami találgatás nélkül következik. Mindet végignézni reménytelen. De minden beírt számjegy 20 szomszédnál kizár valamit, és egy zsákutca egy csapásra elintézi az összes így kezdődő kitöltést.",
         "proper": "Egy igazi szúdokunak pontosan egy megoldása van. Ezt ugyanazzal a kereséssel lehet ellenőrizni: az első megoldás után tovább futtatjuk, és megnézzük, jön-e második.",
-        "seventeen": "Ehhez elég lehet 17 megadott szám, de nem akármelyik 17. Vegyen el egyet, bármelyiket, a „17 megadott szám” rejtvényből, és azonnal több megoldás lesz.",
+        "seventeen": "Ehhez elég lehet 17 megadott szám, de nem akármelyik 17. Vegyen el egyet, bármelyiket, a „17 szám” rejtvényből, és azonnal több megoldás lesz.",
         "proof": "Hogy 16 sosem elég, azt Gary McGuire, Bastian Tugemann és Gilles Civario jelentette be 2012-ben. Számítógépekkel minden kitöltött szúdokuban 16 megadott számú rejtvényt kerestek, az egyenértékűekben csak egyszer, és egyet sem találtak. Ez az oldal ezt nem számolja újra."
       },
       "computed": {
         "step": "Egy lépés beír egy számjegyet, visszavesz egyet, vagy zsákutcát állapít meg. Minden beírt számjegynél a keresés megjegyzi, mi más lenne még lehetséges a cellában. Visszavonuláskor egyenként veszi vissza a számjegyeket, az utolsót először, amíg egy ilyen nem vár. Az informatikában ezt visszalépéses keresésnek (backtracking) nevezik.",
-        "balance": "A végén mind a 81 cella tele van. A második sor a „17 megadott szám” rejtvényre vonatkozik, gondolkodva.",
+        "balance": "A végén mind a 81 cella tele van. A második sor a „17 szám” rejtvényre vonatkozik, gondolkodva.",
         "count": "A gondolkodás szabályai Peter Norvig programjából valók. Ugyanennél a rejtvénynél ő 25 lehetőséget számol 9 cellában, és itt is ennyi van. Hogy egy saját rejtvénynek pontosan egy megoldása van-e, azt az oldal minden számjegy után újra ellenőrzi; 10 000 beírt számjegy után feladja.",
         "left_out": "Kimaradtak a finomabb gondolatmenetek, például két olyan cellával, ahová csak ugyanaz a két számjegy illik, és a gyorsabb programok. Az emberek többnyire ilyen gondolatmenetekkel oldanak meg szúdokut, és nem szívesen találgatnak."
       },
@@ -123,19 +123,19 @@
         "sudoku": {
           "peers": {
             "title": "Húsz cella látszik",
-            "setting": "„17 megadott szám” rejtvény, a középső cella kiválasztva.",
+            "setting": "„17 szám” rejtvény, a középső cella kiválasztva.",
             "reads": "A szürke hátterű cellákat számoljuk, mind a 81 cella átlagában: 20 (Norvig).",
             "why": "A sorokat, oszlopokat és blokkokat ellenőrzi, amelyeken az egész keresés nyugszik."
           },
           "fillings": {
             "title": "Egy 39 jegyű szám",
-            "setting": "„17 megadott szám” rejtvény, még keresés nélkül.",
+            "setting": "„17 szám” rejtvény, még keresés nélkül.",
             "reads": "Norvig összeszorozza minden cella lehetséges számjegyeinek számát, és 4,628 · 10³⁸-t kap.",
             "why": "Azt ellenőrzi, mely számjegyek illenek az egyes cellákba: egyetlen fölösleges vagy hiányzó más számot adna."
           },
           "guesses": {
             "title": "25 próbálkozás elég",
-            "setting": "„17 megadott szám” rejtvény, gondolkodva, a megoldásig.",
+            "setting": "„17 szám” rejtvény, gondolkodva, a megoldásig.",
             "reads": "Norvig programja ennél a rejtvénynél 25 lehetőséget néz meg.",
             "why": "Az egész keresést ellenőrzi: hol találgat, milyen sorrendben, és mikor fordul vissza."
           },
@@ -153,7 +153,7 @@
           },
           "sixteen": {
             "title": "Tizenhat sosem elég",
-            "setting": "„17 megadott szám” rejtvény, eggyel kevesebb megadott számmal.",
+            "setting": "„17 szám” rejtvény, eggyel kevesebb megadott számmal.",
             "reads": "A 17 megadott szám mindegyikét egyszer elhagyjuk. A 17 darab, 16 megadott számú rejtvény közül egynek sincs pontosan egy megoldása (McGuire, Tugemann és Civario).",
             "why": "A megoldások számlálását ellenőrzi egy bizonyított tételen. Magát a tételt az oldal nem bizonyítja."
           }

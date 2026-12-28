@@ -97,11 +97,11 @@ function Row({ y, name, x, stretches }: { y: number; name: string; x: (ms: numbe
   const fill: Record<string, string> = { jump: "currentColor", filled: hue(FILL_HUE) };
   return (
     <g>
-      <text x={LOOK.left} y={y - 6} className="fill-current" fontSize={11}>
+      <text x={LOOK.left} y={y - 6} className="fill-current" fontSize={12.5}>
         {name}
       </text>
       {stretches.map(({ key, from, to, label }) => (
-        <g key={key} data-testid={`${key}-${label ?? "part"}`}>
+        <g key={`${key}-${label ?? "part"}`} data-testid={`${key}-${label ?? "part"}`}>
           <rect
             x={x(from)}
             y={y}
@@ -173,7 +173,7 @@ export function LookView({ look, t_ms }: { look: Look; t_ms: number | null }) {
       />
       <Row y={ROWS.real} name={l("real")} x={x} stretches={[...gap, ...steps(jump_ms)]} />
       <Row y={ROWS.felt} name={l("felt")} x={x} stretches={[...filled, ...steps(seems)]} />
-      <g className="fill-current" fontSize={10.5}>
+      <g className="fill-current" fontSize={12}>
         <line x1={LOOK.left} y1={ROWS.axis} x2={LOOK.right} y2={ROWS.axis} stroke="currentColor" />
         {marks.map((ms) => (
           <g key={ms}>
@@ -221,8 +221,8 @@ export function RivalChart({ lead_ms }: { lead_ms: number }) {
       className={`${VIEW_FRAME} ${STAGE.wide}`}
       data-no-dock
     >
-      <g className="fill-current" fontSize={10.5}>
-        <text x={8} y={16} fontSize={11}>
+      <g className="fill-current" fontSize={12}>
+        <text x={8} y={16} fontSize={12.5}>
           {r("excess")}
         </text>
         {[0, 50, 100, 150].map((ms) => (
@@ -245,7 +245,7 @@ export function RivalChart({ lead_ms }: { lead_ms: number }) {
             {formatNumber(ms, 0, locale)}
           </text>
         ))}
-        <text x={RIVAL.right} y={RIVAL.foot + 34} textAnchor="end" fontSize={11}>
+        <text x={RIVAL.right} y={RIVAL.foot + 34} textAnchor="end" fontSize={12.5}>
           {r("length")}
         </text>
       </g>
@@ -259,7 +259,7 @@ export function RivalChart({ lead_ms }: { lead_ms: number }) {
         strokeWidth={2.4}
         strokeDasharray="7 5"
       />
-      <g className="fill-current" fontSize={11}>
+      <g className="fill-current" fontSize={12.5}>
         <text x={x(0) + 8} y={y(same) - 8}>
           {r("filled")}
         </text>

@@ -84,7 +84,7 @@ export function LightmillComputed() {
         ]}
       />
       <Equation
-        tex={String.raw`\begin{aligned} n_e &= \frac{30}{\pi\,a}\,\frac{F_G - F_L - F_B}{p\,L^2\,h(\kappa)}\,v \\ F_B &= \frac{M}{4\,a} \end{aligned}`}
+        tex={String.raw`\begin{aligned} n_e &= \frac{30}{\pi\,a}\,\frac{F_G - F_L - F_B}{p\,L^2\,h(\kappa)}\,v \\[4pt] F_B &= \frac{M}{4\,a} \end{aligned}`}
         reads={p("computed.end")}
         symbols={[
           symbol("n_e", "ne", "1/min"),

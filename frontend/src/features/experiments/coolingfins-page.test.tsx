@@ -45,7 +45,7 @@ describe("the fins that cool the processor", () => {
   it("lets a steady wind blow, with less pressure than the fan has and with more", async () => {
     renderWithProviders(<CoolingfinsPage />);
     await comb();
-    fireEvent.click(screen.getByRole("button", { name: plain(X.play.winds.steady) }));
+    fireEvent.click(screen.getByRole("button", { name: X.play.winds.steady }));
     setSlider(X.play.fins, "20");
     await says(S.steady, { fins: "20", plate: "46", drop: "16.7", most: "44.1" });
     setSlider(X.play.fins, "40");

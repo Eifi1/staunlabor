@@ -189,7 +189,7 @@ export function JourneyChart({
       {LEVELS.map(([ev, name]) => (
         <g key={name}>
           <line x1={left} y1={chartY(ev)} x2={right} y2={chartY(ev)} stroke="currentColor" strokeOpacity={0.15} />
-          <text x={left - 5} y={chartY(ev) + 4} fontSize={11} textAnchor="end" className="fill-current">
+          <text x={left - 7} y={chartY(ev) + 4} fontSize={11} textAnchor="end" className="fill-current">
             {name}
           </text>
         </g>
@@ -239,7 +239,7 @@ export function JourneyChart({
 }
 
 /** The trick's frame, in its own units: the nucleus's mass to the right by powers of ten, the share given up upwards. */
-const TRANSFER = { width: 360, height: 252, left: 44, right: 344, top: 26, base: 206, low: 0.02, high: 500 } as const;
+const TRANSFER = { width: 360, height: 252, left: 44, right: 344, top: 38, base: 206, low: 0.02, high: 500 } as const;
 const transferX = (mass: number) =>
   TRANSFER.left +
   (Math.log(mass / TRANSFER.low) / Math.log(TRANSFER.high / TRANSFER.low)) * (TRANSFER.right - TRANSFER.left);

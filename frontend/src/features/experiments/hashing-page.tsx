@@ -32,7 +32,8 @@ const ROOM: Room = {
 
 /** The next letter of the alphabet or the next digit, round from the last to the first; for any other character an x. */
 function nextLetter(character: string): string {
-  const last = "zZ9".indexOf(character);
+  // An array's search: a text's would find the empty character at its start.
+  const last = ["z", "Z", "9"].indexOf(character);
   if (last >= 0) return "aA0"[last];
   return /[a-yA-Y0-8]/.test(character) ? String.fromCharCode(character.charCodeAt(0) + 1) : "x";
 }
@@ -279,20 +280,23 @@ function HashingPlay({
         <div className={SIDE.column}>
           <StatusLine room={ROOM}>{status}</StatusLine>
           <Texts setup={setup} onSetup={onSetup} />
-          <SliderField
-            label={p("rounds")}
-            unit=""
-            value={setup.rounds}
-            min={0}
-            max={ROUNDS}
-            step={1}
-            digits={0}
-            hint={p("rounds_hint")}
-            onChange={(v) => {
-              setRunning(false);
-              place(Math.round(Math.min(ROUNDS, Math.max(0, v))));
-            }}
-          />
+          {/* Held while the hand is in it: the clock would write over a number half typed. */}
+          <div onFocusCapture={() => setRunning(false)}>
+            <SliderField
+              label={p("rounds")}
+              unit=""
+              value={setup.rounds}
+              min={0}
+              max={ROUNDS}
+              step={1}
+              digits={0}
+              hint={p("rounds_hint")}
+              onChange={(v) => {
+                setRunning(false);
+                place(Math.round(Math.min(ROUNDS, Math.max(0, v))));
+              }}
+            />
+          </div>
           <LookTiles seen={seen} bits={bits} />
         </div>
       </div>

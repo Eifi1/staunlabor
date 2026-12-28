@@ -176,6 +176,7 @@ function Sliders({ disc, onChange, onHold }: { disc: Disc; onChange: (next: Disc
           unit={p("myr")}
           step={10}
           digits={0}
+          readoutClassName="w-48"
           onChange={(v) => {
             onHold();
             onChange({ ...disc, myr: within("myr", v) });

@@ -165,7 +165,7 @@ export function SceneView({
   );
 }
 
-const CHART = { width: 340, height: 200, left: 44, right: 328, top: 28, base: 164 } as const;
+const CHART = { width: 340, height: 200, left: 44, right: 322, top: 28, base: 164 } as const;
 /** Distances between two lines of a chart, J: the first that leaves six or fewer. */
 const EVERY_J = [20, 50, 100, 200, 500, 1000];
 
@@ -317,7 +317,7 @@ export function TrickChart({ giant }: { giant: Giant }) {
           />
           <text
             x={x(0)}
-            y={y(points[(points.length - 1) / 2][1]) + 17}
+            y={y(points[(points.length - 1) / 2][1]) + 22}
             fontSize={11}
             textAnchor="middle"
             className="fill-current"

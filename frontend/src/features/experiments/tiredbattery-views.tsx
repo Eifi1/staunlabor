@@ -232,7 +232,9 @@ export function PowerChart({ setup, shown }: { setup: Setup; shown: Tiredbattery
           stroke="var(--text-primary)"
         />
       )}
-      <text x={BOX.right} y={need - 8} fontSize={13} textAnchor="end" fill="var(--text-primary)" {...HALO}>
+      {/* Named above the axes: beside the line, the curve ran through the words. */}
+      <path d="M156,14 h24" {...LINE} stroke={hue(1)} strokeDasharray="6 5" />
+      <text x={BOX.right} y={18} fontSize={13} textAnchor="end" fill="var(--text-primary)">
         {c("need", { power: formatNumber(setup.power_w, 2, locale) })}
       </text>
     </svg>

@@ -16,7 +16,6 @@ import type { PreviewProps } from "./preview-mode";
 import {
   ANGLE_DEG,
   figures,
-  filmS,
   GROUPS,
   ownLimit,
   places,
@@ -44,7 +43,7 @@ const PREVIEW: readonly Setup[] = [
 ];
 
 const clamp = (v: number, [low, high]: readonly [number, number]) => Math.min(high, Math.max(low, v));
-const lasts = (film: Setup) => LEAD_S + filmS(film) + REST_S;
+const lasts = (film: Setup) => LEAD_S + figures(film).film_s + REST_S;
 
 /**
  * Did it push (`experiments.causality`): a blue ball runs up to a red one, which sets off after a wait and at an angle; how many people of a study

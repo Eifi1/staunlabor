@@ -75,6 +75,8 @@ export interface LaunchFigures {
   limit_ms: number | null;
   behind_cm: number;
   lacking: number;
+  /** How long the film runs, s. */
+  film_s: number;
 }
 
 /** The engine's `Places`. */
@@ -135,13 +137,8 @@ export function figures(s: Setup): LaunchFigures {
     limit_ms: limitMs(s),
     behind_cm: (SPEED_CM_S * s.wait_ms) / 1000,
     lacking: 2 * Math.sin(radians(s.angle_deg) / 2),
+    film_s: (2 * WAY_CM) / SPEED_CM_S + s.wait_ms / 1000,
   };
-}
-
-/** How long the film runs, s. */
-export function filmS(s: Setup): number {
-  checkSetup(s);
-  return (2 * WAY_CM) / SPEED_CM_S + s.wait_ms / 1000;
 }
 
 /** The film at `t` seconds; still before its start and after its end. */

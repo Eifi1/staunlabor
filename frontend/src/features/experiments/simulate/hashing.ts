@@ -92,8 +92,11 @@ function schedule(data: Uint8Array): Int32Array {
   return w;
 }
 
+/** Eight words of 32 bits, as `Int32Array.of` makes them. */
+type Words = ReturnType<typeof Int32Array.of>;
+
 /** The eight words after one more round. */
-function round(state: Int32Array, k: number, w: number): Int32Array {
+function round(state: Words, k: number, w: number): Words {
   const [a, b, c, d, e, f, g, h] = state;
   const one = (h + (turn(e, 6) ^ turn(e, 11) ^ turn(e, 25)) + ((e & f) ^ (~e & g)) + k + w) | 0;
   const two = ((turn(a, 2) ^ turn(a, 13) ^ turn(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) | 0;
@@ -101,14 +104,14 @@ function round(state: Int32Array, k: number, w: number): Int32Array {
 }
 
 /** The eight words at the start and after every round. */
-function states(data: Uint8Array): Int32Array[] {
+function states(data: Uint8Array): Words[] {
   const w = schedule(data);
   const out = [START];
   for (let t = 0; t < ROUNDS; t += 1) out.push(round(out[t], ROUND[t], w[t]));
   return out;
 }
 
-const printOf = (state: Int32Array) => Array.from(state, (word, i) => (word + START[i]) >>> 0);
+const printOf = (state: Words) => Array.from(state, (word, i) => (word + START[i]) >>> 0);
 const wholePrint = (data: Uint8Array) => printOf(states(data)[ROUNDS]);
 
 /** How many bits of a word are one. */

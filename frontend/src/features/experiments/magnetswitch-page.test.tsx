@@ -60,7 +60,7 @@ describe("the magnet with a switch", () => {
     expect(screen.getByRole("img", { name: X.view_moment })).toBeInTheDocument();
     // Four in the model, one in how it is computed, two in the trick, six check cases.
     expect(legends()).toHaveLength(13);
-    await says(S.holds, { angle: "0", pull: "334.4", weight: "98.1" });
+    await says(S.holds, { pull: "334.4", weight: "98.1" });
     expect(held()).toBe("true");
     // Eight lines are both magnets' whole flux: seven go through the plate, the rest leaks through the slits.
     expect([count("through"), count("inside")]).toEqual([7, 0]);
@@ -76,7 +76,7 @@ describe("the magnet with a switch", () => {
     expect([count("through"), count("inside")]).toEqual([0, 4]);
     press(P.turn_on);
     passSeconds(4);
-    await says(S.holds, { angle: "0", pull: "334.4", weight: "98.1" });
+    await says(S.holds, { pull: "334.4", weight: "98.1" });
   }, 180_000);
 
   it("keeps a quarter of the pull half way, too little for the load", async () => {
@@ -84,7 +84,7 @@ describe("the magnet with a switch", () => {
     await scene();
     press(P.turn_half);
     passSeconds(3);
-    await says(S.falls, { angle: "90", pull: "83.6", weight: "98.1" });
+    await says(S.falls, { pull: "83.6", weight: "98.1" });
     expect(screen.getByRole("button", { name: P.turn_half })).toBeDisabled();
     // The plate is on the floor: each torque's tile says which case it is for.
     for (const [label, torque] of [
@@ -96,7 +96,7 @@ describe("the magnet with a switch", () => {
       expect(plain(tile?.textContent)).toContain(torque);
     }
     setSlider(P.load, 5);
-    await says(S.holds, { angle: "90", pull: "83.6", weight: "49.0" });
+    await says(S.holds, { pull: "83.6", weight: "49.0" });
     expect([count("through"), count("inside")]).toEqual([4, 0]);
   }, 180_000);
 
@@ -129,7 +129,7 @@ describe("the magnet with a switch", () => {
     act(() => fireEvent.click(buttons[2]));
     await says(S.off);
     act(() => fireEvent.click(buttons[0]));
-    await says(S.holds, { angle: "0", pull: "263.0", weight: "98.1" });
+    await says(S.holds, { pull: "263.0", weight: "98.1" });
   });
 
   it("previews the magnet, no controls", async () => {

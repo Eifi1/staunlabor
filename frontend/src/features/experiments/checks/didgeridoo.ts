@@ -12,7 +12,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [{ tex: "f_1, f_2, f_3", key: "didgeridoo_fn", unit: "Hz" }],
   },
   flared: {
-    tex: String.raw`\begin{gathered} f = 1.03\, f_1, \quad L' = L + 0.3\, d_2 \\ f_1 \approx \frac{c}{8 L'} \left(1 + \sqrt{1 + \frac{16\,(d_2 - d_1)}{\pi^2 d_1}}\right) \end{gathered}`,
+    tex: String.raw`\begin{gathered} f = 1.03\, f_1, \quad L' = L + 0.3\, d_2 \\ f_1 \approx \frac{c}{8 L'} \\ {} \cdot \left(1 + \sqrt{1 + \frac{16\,(d_2 - d_1)}{\pi^2 d_1}}\right) \end{gathered}`,
     symbols: [
       { tex: "f", key: "didgeridoo_f", unit: "Hz" },
       FIRST,

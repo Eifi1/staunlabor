@@ -150,9 +150,12 @@ function MoonfaceTiles({ shown }: { shown: MoonfaceFigures }) {
   const hours = shown.turn_h < 48.05;
   return (
     <>
-      <p className="text-sm text-secondary">
-        {t("experiments.moonface.play.lock", { lock: timeText(shown.lock_a, t, locale) })}
-      </p>
+      {/* The status line's other sentences say it themselves. */}
+      {shown.state === "locked" && (
+        <p className="text-sm text-secondary">
+          {t("experiments.moonface.play.lock", { lock: timeText(shown.lock_a, t, locale) })}
+        </p>
+      )}
       <Figures
         tiles={[
           {
@@ -270,7 +273,10 @@ function MoonfacePlay({ start, preview = false, paused = false }: { start: Moonf
           </figure>
         </div>
         <div className={SIDE.column}>
-          <MoonfaceSliders now={setup} onChange={set} />
+          {/* The clock moves one of them: it stands once the reader is in a field, or it would type over him. */}
+          <div className="space-y-4" onFocusCapture={() => setRunning(false)}>
+            <MoonfaceSliders now={setup} onChange={set} />
+          </div>
           <StatusLine widest={widest}>{statusOf(setup)}</StatusLine>
           <MoonfaceTiles shown={shown} />
         </div>

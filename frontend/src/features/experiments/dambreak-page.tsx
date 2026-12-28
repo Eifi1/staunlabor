@@ -93,12 +93,15 @@ function Controls({
   setup,
   time,
   end,
+  onHold,
   onTime,
   onChange,
 }: {
   setup: Setup;
   time: number;
   end: number;
+  /** The time is about to be set by hand: the clock stops, or its next picture would overwrite the number being typed. */
+  onHold: () => void;
   onTime: (next: number) => void;
   onChange: (next: Partial<Setup>) => void;
 }) {
@@ -106,18 +109,20 @@ function Controls({
   const p = (key: string) => t(`experiments.dambreak.play.${key}`);
   return (
     <>
-      <SliderField
-        label={p("time")}
-        unit="s"
-        value={time}
-        min={0}
-        max={end}
-        step={TICK_S}
-        digits={1}
-        hint={p("time_hint")}
-        // The slider's last step falls short of the run's end by less than a step: it counts as the end.
-        onChange={(v) => onTime(v > end - TICK_S ? end : Math.max(0, v))}
-      />
+      <div onFocusCapture={onHold}>
+        <SliderField
+          label={p("time")}
+          unit="s"
+          value={time}
+          min={0}
+          max={end}
+          step={TICK_S}
+          digits={1}
+          hint={p("time_hint")}
+          // The slider's last step falls short of the run's end by less than a step: it counts as the end.
+          onChange={(v) => onTime(v > end - TICK_S ? end : Math.max(0, v))}
+        />
+      </div>
       <SliderField
         label={p("depth")}
         unit="m"
@@ -263,6 +268,7 @@ function DambreakPlay({ start, preview = false, paused = false }: { start: Dambr
             setup={setup}
             time={time}
             end={shown.end_s}
+            onHold={() => setRunning(false)}
             onTime={(next) => {
               setRunning(false);
               setClock(next);

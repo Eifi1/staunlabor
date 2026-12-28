@@ -32,7 +32,6 @@ const AZIMUTH = (28 * Math.PI) / 180;
 const ELEVATION = (18 * Math.PI) / 180;
 
 type Vec = readonly [number, number, number];
-const UP: Vec = [0, 0, 1];
 const ASIDE: Vec = [0, 1, 0];
 /** `a·p + b·q`. */
 const mix = (a: number, p: Vec, b: number, q: Vec): Vec => [
@@ -212,7 +211,7 @@ export function ShaftsView({ setup, turns }: { setup: Setup; turns: number }) {
 }
 
 /** The charts' frame, in their own units; the lines' names stand above it. */
-const CHART = { width: 340, height: 206, left: 42, right: 324, top: 34, base: 160, font: 12 };
+const CHART = { width: 340, height: 206, left: 42, right: 316, top: 34, base: 160, font: 12 };
 /** A turn of the drive is drawn in this many steps. */
 const STEPS = 144;
 

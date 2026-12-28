@@ -133,22 +133,35 @@ function useStatus(setup: Setup, shown: SaunaFigures): string {
 type Change = (next: Partial<Setup>) => void;
 
 /** The time, the sauna's air and the water in the tub. */
-function Controls({ setup, onTime, onChange }: { setup: Setup; onTime: (s: number) => void; onChange: Change }) {
+function Controls({
+  setup,
+  onHold,
+  onTime,
+  onChange,
+}: {
+  setup: Setup;
+  /** The reader is at the time: the clock stands, or the next frame would type over him. */
+  onHold: () => void;
+  onTime: (s: number) => void;
+  onChange: Change;
+}) {
   const { t } = useTranslation();
   const p = (key: string) => t(`experiments.sauna.play.${key}`);
   return (
     <>
-      <SliderField
-        label={p("seconds")}
-        unit="s"
-        value={setup.seconds}
-        min={SECONDS[0]}
-        max={SECONDS[1]}
-        step={1}
-        digits={0}
-        marks={[60, POUR_S]}
-        onChange={(v) => onTime(clamp(v, SECONDS))}
-      />
+      <div onFocusCapture={onHold}>
+        <SliderField
+          label={p("seconds")}
+          unit="s"
+          value={setup.seconds}
+          min={SECONDS[0]}
+          max={SECONDS[1]}
+          step={1}
+          digits={0}
+          marks={[60, POUR_S]}
+          onChange={(v) => onTime(clamp(v, SECONDS))}
+        />
+      </div>
       <SliderField
         label={p("air_c")}
         unit="°C"
@@ -302,7 +315,12 @@ function SaunaPlay({ start, preview = false, paused = false }: { start: SaunaReq
         </div>
         <div className={SIDE.column}>
           <StatusLine room={ROOM}>{status}</StatusLine>
-          <Controls setup={setup} onTime={setTime} onChange={(next) => setSetup({ ...setup, ...next })} />
+          <Controls
+            setup={setup}
+            onHold={() => setRunning(false)}
+            onTime={setTime}
+            onChange={(next) => setSetup({ ...setup, ...next })}
+          />
           <SaunaTiles shown={shown} />
         </div>
       </div>

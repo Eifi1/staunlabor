@@ -157,6 +157,7 @@ function LeaningcoinControls({
   now,
   over,
   onTime,
+  onHold,
 }: {
   setup: Setup;
   onSetup: (next: Setup) => void;
@@ -164,6 +165,7 @@ function LeaningcoinControls({
   now: Moment | null;
   over: boolean;
   onTime: (t: number) => void;
+  onHold: () => void;
 }) {
   const { t } = useTranslation();
   const locale = useLocale();
@@ -186,17 +188,20 @@ function LeaningcoinControls({
       <SliderField {...slider("lean_deg", "°", LEAN_DEG)} step={0.5} digits={1} marks={[5]} />
       <SliderField {...slider("slowing_1_s", "1/s", SLOWING)} step={0.05} digits={2} marks={[0.3]} />
       <SliderField {...slider("diameter_mm", "mm", DIAMETER_MM)} step={0.05} digits={2} marks={[31.45]} />
-      <SliderField
-        label={p("time")}
-        hint={p("time_hint")}
-        unit="s"
-        min={0}
-        max={RUN_S}
-        step={0.05}
-        digits={2}
-        value={shown.t_s}
-        onChange={(v) => onTime(clamp(v, 0, run[run.length - 1].t_s))}
-      />
+      {/* Whoever is in this field stops the clock, or the next frame would write over what he types. */}
+      <div onFocusCapture={onHold}>
+        <SliderField
+          label={p("time")}
+          hint={p("time_hint")}
+          unit="s"
+          min={0}
+          max={RUN_S}
+          step={0.05}
+          digits={2}
+          value={shown.t_s}
+          onChange={(v) => onTime(clamp(v, 0, run[run.length - 1].t_s))}
+        />
+      </div>
       {/* Four lines kept free: the sentences differ in length, and the figures below would jump. */}
       <StatusLine className="min-h-[4lh] text-sm font-medium text-primary" room={roomOf(run, locale)}>
         {statusOf(t, setup, still, now, over, locale)}
@@ -318,6 +323,7 @@ function LeaningcoinPlay({
               setRunning(false);
               setClock(v);
             }}
+            onHold={() => setRunning(false)}
           />
         </div>
       </div>

@@ -142,6 +142,7 @@ function ColliderControls({ setup, onChange }: { setup: Setup; onChange: (next: 
         max={BEAM_GEV[1]}
         step={1}
         digits={decimals(setup.beam_gev)}
+        readoutClassName="w-36"
         log
         hint={p("beam_hint")}
         onChange={(v) => onChange({ beam_gev: beamOf(v) })}
@@ -214,7 +215,8 @@ function ColliderPlay({ start }: { start: Setup }) {
       actions={
         <>
           <RunPauseButton running={running} started={clock > 0 && clock < 1} onRunningChange={run} />
-          <RestartButton onClick={() => setClock(0)} onRunningChange={setRunning} />
+          {/* For reduced motion the protons wait at their start until Run shows the collision done. */}
+          <RestartButton onClick={() => setClock(0)} onRunningChange={(on) => setRunning(on && startsRunning())} />
         </>
       }
     >

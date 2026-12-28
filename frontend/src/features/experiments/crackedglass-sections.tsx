@@ -71,7 +71,7 @@ export function CrackedglassComputed() {
     <>
       <p>{p("computed.wall")}</p>
       <Equation
-        tex={String.raw`\begin{gathered} \frac{T - T_W}{T_0 - T_W} = \sum_n C_n \cos\!\left(\beta_n \frac{x}{H}\right) e^{-\beta_n^2 \kappa t/H^2} \\ \beta_n \tan \beta_n = \mathrm{Bi} \\ C_n = \frac{2 \sin \beta_n}{\beta_n + \sin \beta_n \cos \beta_n} \end{gathered}`}
+        tex={String.raw`\begin{gathered} \frac{T - T_W}{T_0 - T_W} = \sum_n C_n \cos\!\left(\beta_n \frac{x}{H}\right) \\ {} \cdot e^{-\beta_n^2 \kappa t/H^2} \\ \beta_n \tan \beta_n = \mathrm{Bi} \\ C_n = \frac{2 \sin \beta_n}{\beta_n + \sin \beta_n \cos \beta_n} \end{gathered}`}
         reads={p("computed.series")}
         symbols={[
           symbol("T", "T", "°C"),

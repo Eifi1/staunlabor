@@ -15,7 +15,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [CLIMB, DROP, FLOOR, BALLS],
   },
   elastic: {
-    tex: String.raw`w_2 = \sqrt{2gh}\left(3 - \frac{4}{m_1/m_2 + 1}\right)`,
+    tex: String.raw`\begin{gathered} w_2 = \sqrt{2gh} \\ {} \cdot \left(3 - \frac{4}{m_1/m_2 + 1}\right) \end{gathered}`,
     symbols: [{ tex: "w_2", key: "stackedballs_w2", unit: "m/s" }, G, DROP, LOWER, UPPER],
   },
   losses: {

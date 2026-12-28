@@ -77,7 +77,7 @@ const PERSEUS: readonly (readonly Star[])[] = [
 ];
 /** Where each figure's name stands: clear of its lines and of the radiant. */
 const NAMES: readonly (readonly ["cassiopeia" | "perseus", Star])[] = [
-  ["cassiopeia", [23, 71]],
+  ["cassiopeia", [20, 75]],
   ["perseus", [70, 42]],
 ];
 const WINDS = ["n", "ne", "e", "se", "s", "sw", "w", "nw"] as const;

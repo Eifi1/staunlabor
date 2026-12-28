@@ -3,7 +3,7 @@ import cases from "./greystrip.json";
 
 export const CHECKS = exhibitChecks(cases, {
   grey: {
-    tex: String.raw`\begin{aligned} r &= 255 \left(1.055\,Y^{1/2.4} - 0.055\right) \\ Y &= \left(\tfrac{L + 16}{116}\right)^3 \end{aligned}`,
+    tex: String.raw`\begin{aligned} r &= 255 \bigl(1.055\,Y^{1/2.4} \\ &\qquad - 0.055\bigr) \\ Y &= \left(\tfrac{L + 16}{116}\right)^3 \end{aligned}`,
     symbols: [
       { tex: "r", key: "greystrip_r" },
       { tex: "Y", key: "greystrip_Y" },

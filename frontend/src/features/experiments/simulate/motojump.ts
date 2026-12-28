@@ -50,6 +50,7 @@ export interface JumpFigures {
   land_deg: number;
   untouched_deg: number;
   off_deg: number;
+  match_s: number | null;
   total_nms: number;
 }
 
@@ -130,7 +131,7 @@ export function moment(j: Jump, t: number): Moment {
 }
 
 /** When the action has to begin for the bike to land as steep as the slope; `null` where no moment does. */
-export function matchS(j: Jump): number | null {
+function matchS(j: Jump): number | null {
   const flight = flightS(j);
   const gain = fullGainRadS(j);
   const lasts = spinS(j);
@@ -156,6 +157,7 @@ export function figures(j: Jump): JumpFigures {
     land_deg: end.pitch_deg,
     untouched_deg: j.ramp_deg + j.rate_deg_s * flight,
     off_deg: over - 360 * Math.floor(over / 360) - 180,
+    match_s: matchS(j),
     total_nms: end.wheel_nms + end.body_nms,
   };
 }

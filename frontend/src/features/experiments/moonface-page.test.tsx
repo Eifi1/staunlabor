@@ -6,6 +6,7 @@
  */
 import { beforeEach, describe, expect, it } from "vitest";
 import { act, fireEvent, screen, waitFor } from "@testing-library/react";
+import { DEFAULT_PLAY_CONTROLS_LABELS as PLAY } from "@eifi1/ui-kit";
 import { E, legends, mockExperiments, setSlider } from "@/test/experiments";
 import { renderWithProviders } from "@/test/render";
 import { MoonfacePage, MoonfacePreview } from "./moonface-page";
@@ -111,6 +112,15 @@ describe("the Moon's one face", () => {
     expect(view).toHaveTextContent("54.6");
     press("Run");
     await waitFor(() => expect(view).not.toHaveTextContent("54.6"), { timeout: 60_000 });
+  });
+
+  it("stands once the reader is in the field its clock moves, or the next frame would type over him", async () => {
+    renderWithProviders(<MoonfacePage />);
+    await scene();
+    act(() => fireEvent.click(screen.getByRole("button", { name: PLAY.run })));
+    expect(screen.getByRole("button", { name: PLAY.pause })).toBeInTheDocument();
+    act(() => screen.getByRole("textbox", { name: `${P.play.gone} (%)` }).focus());
+    expect(screen.queryByRole("button", { name: PLAY.pause })).not.toBeInTheDocument();
   });
 
   it("previews the braked Moon, no controls", async () => {

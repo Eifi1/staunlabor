@@ -128,11 +128,11 @@ CASES: tuple[Case, ...] = (
         unit="m",
         expected=_plain_by_hand,
         measured=lambda: engine.figures(engine.Setup(month=12, gap_k=10.0, floor_share=1.0)).dawn.depth_m,
-        # The page counts in tenths of an hour, the first of which with sun already holds the sunrise.
+        # The page counts in tenths of an hour: the last of the night still reads 322 m, the first after it 323.
         tolerance=1e-4,
         sources=(_DEFICIT,),
         derived=True,
-        setting=_setting(month=12, gap_k=10.0, floor_share=1.0, hours=15.7),
+        setting=_setting(month=12, gap_k=10.0, floor_share=1.0, hours=15.6),
     ),
     Case(
         key="pool",

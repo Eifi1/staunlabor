@@ -186,7 +186,7 @@ export function OwnChart({ guests, played }: { guests: number; played: readonly 
       <line x1={left} y1={base} x2={right} y2={base} stroke="currentColor" />
       <line x1={left} y1={top} x2={left} y2={base} stroke="currentColor" />
       {[0, full / 2, full].map((value) => (
-        <text key={value} x={left - 6} y={y(value) + 4} fontSize={11} textAnchor="end" className="fill-current">
+        <text key={value} x={left - 6} y={y(value) + 4} fontSize={11.5} textAnchor="end" className="fill-current">
           {percent(value, 0)}
         </text>
       ))}
@@ -216,7 +216,7 @@ export function OwnChart({ guests, played }: { guests: number; played: readonly 
           strokeWidth={1.2}
         />
       ))}
-      <text x={right} y={height - 8} fontSize={11} textAnchor="end" className="fill-current">
+      <text x={right} y={height - 8} fontSize={11.5} textAnchor="end" className="fill-current">
         {t("experiments.wrongpresent.chart.axis")}
       </text>
     </svg>
@@ -273,7 +273,7 @@ export function GuestsChart() {
       <line x1={left} y1={top} x2={left} y2={base} stroke="currentColor" />
       <line x1={left} y1={y(limit)} x2={right} y2={y(limit)} stroke="currentColor" strokeDasharray="4 4" />
       {[low, limit, 50].map((value) => (
-        <text key={value} x={left - 6} y={y(value) + 4} fontSize={11} textAnchor="end" className="fill-current">
+        <text key={value} x={left - 6} y={y(value) + 4} fontSize={11.5} textAnchor="end" className="fill-current">
           {percent(value, value === limit ? 1 : 0)}
         </text>
       ))}
@@ -289,7 +289,7 @@ export function GuestsChart() {
           <g key={guests} textAnchor="middle" className="fill-current">
             <circle cx={x(guests)} cy={y(value)} r={4} fill={hue(HUE.chance)} />
             {note && (
-              <text x={x(guests) + note[0]} y={y(value) + note[1]} fontSize={11}>
+              <text x={x(guests) + note[0]} y={y(value) + note[1]} fontSize={11.5}>
                 {percent(value, 1)}
               </text>
             )}
@@ -299,7 +299,7 @@ export function GuestsChart() {
           </g>
         );
       })}
-      <text x={right} y={height - 8} fontSize={11} textAnchor="end" className="fill-current">
+      <text x={right} y={height - 8} fontSize={11.5} textAnchor="end" className="fill-current">
         {t("experiments.wrongpresent.guests.axis")}
       </text>
     </svg>

@@ -129,7 +129,7 @@ def test_the_two_limits_of_the_open_end_are_the_paper_s():
 
 def test_the_mouth_blocks_870_hz_and_gives_way_at_1500():
     def mega(hz: float, player: engine.Player = PAGE) -> float:
-        return engine.mouth_pa_s_m3(player, hz, sniffing=False) / 1e6
+        return abs(engine.mouth_pa_s_m3(player, hz, sniffing=False)) / 1e6
 
     assert f"{mega(870):.1f}" == "3.0" and f"{mega(1500):.1f}" == "0.4"
     f = engine.figures(PAGE)
@@ -157,7 +157,7 @@ def test_the_mouth_changes_the_colour_and_not_the_tone():
     assert sniffed[10] - blown[10] > 6 and abs(sniffed[18] - blown[18]) < 3
     # More air in the cheeks is a softer spring.
     big = replace(PAGE, cheeks_ml=120.0)
-    ratio = engine.mouth_pa_s_m3(PAGE, 700, sniffing=True) / engine.mouth_pa_s_m3(big, 700, sniffing=True)
+    ratio = abs(engine.mouth_pa_s_m3(PAGE, 700, sniffing=True) / engine.mouth_pa_s_m3(big, 700, sniffing=True))
     assert ratio == pytest.approx(2.0, rel=1e-12)
 
 

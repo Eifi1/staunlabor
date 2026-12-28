@@ -178,7 +178,11 @@ function FourweightsControls({
         ))}
       </div>
       {/* Room for both sentences, or the figures below would jump; not read out load by load while the animation runs. */}
-      <p role="status" aria-live={running ? "off" : "polite"} className="min-h-[5lh] text-sm font-medium text-primary">
+      <p
+        role="status"
+        aria-live={running ? "off" : "polite"}
+        className="min-h-[5lh] text-sm font-medium text-primary md:min-h-[2lh] 2xl:min-h-[5lh]"
+      >
         {status}
       </p>
       <Figures

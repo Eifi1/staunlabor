@@ -177,7 +177,9 @@ export function AccountView({ setup, shown }: { setup: Setup; shown: PairFigures
     { key: "motion_electron", mev: pair?.electron.kinetic_mev ?? null, colour: hue(HUES.electron), opacity: 0.45 },
     { key: "motion_positron", mev: pair?.positron.kinetic_mev ?? null, colour: hue(HUES.positron), opacity: 0.45 },
   ];
-  const starts = parts.map((_, k) => parts.slice(0, k).reduce((sum, part) => sum + long(part.mev ?? 0), ACCOUNT.left));
+  const starts = parts.map((_, k) =>
+    parts.slice(0, k).reduce<number>((sum, part) => sum + long(part.mev ?? 0), ACCOUNT.left),
+  );
   return (
     <svg
       viewBox={`0 0 ${ACCOUNT.width} ${ACCOUNT.height}`}

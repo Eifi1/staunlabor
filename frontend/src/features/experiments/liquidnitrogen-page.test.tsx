@@ -76,6 +76,18 @@ describe("one litre becomes seven hundred", () => {
     await says(S.done, { time: seconds("70"), cold: `${MINUS}196`, boiled: "43", gas: "30" });
   }, 180_000);
 
+  it("lets a number be typed while it runs: the clock stands once its field is entered", async () => {
+    renderWithProviders(<LiquidnitrogenPage />);
+    await flower();
+    act(() => fireEvent.click(screen.getByRole("button", { name: PLAY.restart })));
+    passSeconds(1);
+    const field = screen.getByRole("textbox", { name: (name) => name.startsWith(X.play.seconds) });
+    act(() => field.focus());
+    const held = sliderText(X.play.seconds);
+    passSeconds(1);
+    expect(sliderText(X.play.seconds)).toBe(held);
+  });
+
   it("freezes the petals first, then the stem", async () => {
     renderWithProviders(<LiquidnitrogenPage />);
     await flower();

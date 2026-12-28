@@ -83,7 +83,7 @@ function AngleChart({ label, children }: { label: string; children: ReactNode })
         stroke="currentColor"
         strokeDasharray="4 4"
       />
-      <g fontSize={11} className="fill-current">
+      <g fontSize={12} className="fill-current">
         <text x={xOf((low + high) / 2)} y={14} textAnchor="middle">
           2000
         </text>

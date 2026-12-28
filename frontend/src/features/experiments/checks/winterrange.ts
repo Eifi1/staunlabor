@@ -44,7 +44,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   tyres: {
-    tex: String.raw`\frac{F_\text{R}(T)}{F_\text{R}(20\ °\text{C})} = \frac{1 - 5\,\text{K}\cdot K}{1 + K\,(T - 25\ °\text{C})}`,
+    tex: String.raw`\begin{gathered} \frac{F_\text{R}(T)}{F_\text{R}(20\ °\text{C})} \\ {} = \frac{1 - 5\,\text{K}\cdot K}{1 + K\,(T - 25\ °\text{C})} \end{gathered}`,
     symbols: [
       { tex: String.raw`F_\text{R}(T)`, key: "winterrange_FR", unit: "N" },
       { tex: "K", key: "winterrange_K", unit: "1/K" },

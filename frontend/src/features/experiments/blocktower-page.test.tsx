@@ -102,10 +102,11 @@ describe("the crane that stores power", () => {
   it("says so when more blocks would be needed than can be stacked", async () => {
     renderWithProviders(<BlocktowerPage />);
     await night();
-    expect(screen.queryByText(B.play.too_many)).not.toBeInTheDocument();
+    expect(screen.queryByText(plain(B.play.too_many))).not.toBeInTheDocument();
     setSlider(B.play.homes, "300");
-    setSlider(B.play.block_t, "1");
-    expect(await screen.findByText(B.play.too_many)).toBeInTheDocument();
+    // This track is logarithmic: its input holds the way along it, and 0 is the lightest block, 1 t.
+    setSlider(B.play.block_t, "0");
+    expect(await screen.findByText(plain(B.play.too_many))).toBeInTheDocument();
     expect(screen.getByRole("button", { name: B.play.enough })).toBeDisabled();
   });
 
@@ -118,6 +119,19 @@ describe("the crane that stores power", () => {
     await says(S.evening, { blocks: "1" });
     act(() => fireEvent.click(buttons[5]));
     await says(S.evening, { blocks: "33" });
+  });
+
+  it("stops for a number typed while it runs, and leaves it as it is typed", async () => {
+    renderWithProviders(<BlocktowerPage />);
+    await night();
+    press(PLAY.restart);
+    passSeconds(1);
+    const field = screen.getByRole("textbox", { name: new RegExp(`^${B.play.hour}`) });
+    act(() => field.focus());
+    act(() => fireEvent.change(field, { target: { value: "9" } }));
+    passSeconds(1);
+    expect(field).toHaveValue("9");
+    expect(screen.queryByRole("button", { name: PLAY.pause })).not.toBeInTheDocument();
   });
 
   it("previews the night, no controls", async () => {

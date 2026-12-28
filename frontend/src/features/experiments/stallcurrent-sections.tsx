@@ -88,7 +88,7 @@ export function StallcurrentComputed() {
         ]}
       />
       <Equation
-        tex={String.raw`\begin{aligned} C\,\frac{dT}{dt} &= I^2 R - \frac{T - T_G}{r} \\ C_G\,\frac{dT_G}{dt} &= \frac{T - T_G}{r} - \frac{T_G - 25}{r_G} \end{aligned}`}
+        tex={String.raw`\begin{aligned} C\,\frac{dT}{dt} &= I^2 R - \frac{T - T_G}{r} \\[4pt] C_G\,\frac{dT_G}{dt} &= \frac{T - T_G}{r} - \frac{T_G - 25}{r_G} \end{aligned}`}
         reads={p("computed.warms")}
         symbols={[
           symbol("T", "T", "°C"),

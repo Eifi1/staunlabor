@@ -34,7 +34,8 @@ describe("why the ruby is red", () => {
     expect(drawn.querySelectorAll("polygon")).toHaveLength(3);
     expect(drawn.querySelectorAll("circle")).toHaveLength(1010);
     expect(plain(screen.getByRole("img", { name: P.view_spectrum }).textContent ?? "")).toContain("556 nm");
-    expect(plain(screen.getByRole("img", { name: P.view_levels }).textContent ?? "")).toContain("2.05 eV");
+    // In the background, folded: it has no role yet, so it is found by its label.
+    expect(plain(screen.getByLabelText(P.view_levels).textContent ?? "")).toContain("2.05 eV");
     expect(screen.getByRole("img", { name: P.view_ribbon })).toHaveTextContent(P.play.lights.bulb);
     // Two in the background, two in how it is computed, six check cases.
     expect(legends()).toHaveLength(10);

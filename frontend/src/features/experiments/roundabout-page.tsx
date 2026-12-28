@@ -168,12 +168,14 @@ function RoundaboutControls({
   onRide,
   moment,
   onPlace,
+  onHold,
   shown,
 }: {
   ride: Ride;
   onRide: (next: Ride) => void;
   moment: Moment;
   onPlace: (place: number) => void;
+  onHold: () => void;
   shown: RideFigures;
 }) {
   const { t } = useTranslation();
@@ -199,18 +201,21 @@ function RoundaboutControls({
       <SliderField {...slider("child_kg", "kg", CHILD_KG)} step={1} digits={0} marks={[22]} />
       <SliderField {...slider("disc_kg", "kg", DISC_KG)} step={5} digits={0} marks={[120]} />
       <SliderField {...slider("radius_m", "m", RADIUS_M)} step={0.05} digits={2} marks={[1.8]} />
-      <SliderField
-        label={p("place")}
-        hint={p("place_hint")}
-        unit="%"
-        min={0}
-        max={100}
-        step={1}
-        digits={0}
-        disabled={!riding}
-        value={100 * moment.place}
-        onChange={(v) => onPlace(clamp(v, 0, 100) / 100)}
-      />
+      {/* Whoever is in this field stops the child's walk, or the next frame would write over what he types. */}
+      <div onFocusCapture={onHold}>
+        <SliderField
+          label={p("place")}
+          hint={p("place_hint")}
+          unit="%"
+          min={0}
+          max={100}
+          step={1}
+          digits={0}
+          disabled={!riding}
+          value={100 * moment.place}
+          onChange={(v) => onPlace(clamp(v, 0, 100) / 100)}
+        />
+      </div>
       {/* Four lines kept free: while the child walks a second sentence joins the first, and the figures below would jump. */}
       <StatusLine className="min-h-[4lh] text-sm font-medium text-primary">
         {statusOf(say, moment, ride, shown, locale)}
@@ -333,6 +338,7 @@ function RoundaboutPlay({
             onRide={change}
             moment={moment}
             onPlace={(place) => setMoment({ ...moment, place, target: place })}
+            onHold={() => setMoment((m) => ({ ...m, target: m.place }))}
             shown={shown}
           />
         </div>

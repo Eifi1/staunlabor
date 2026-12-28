@@ -150,6 +150,10 @@ def micrometre_years(place: str, nth: int) -> float:
     return float((nth / first) ** (1 / n) - ((nth - 1) / first) ** (1 / n))
 
 
+#: Which micrometres of copper the page times.
+NTH = (1, 5, 10, 20, 30)
+
+
 @dataclass(frozen=True)
 class PatinaFigures:
     #: What is on the roof now.
@@ -160,6 +164,8 @@ class PatinaFigures:
     #: The ages at which the green covers the brown and at which the layer stops growing.
     green_years: float | None
     steady_years: float | None
+    #: How long each micrometre of :data:`NTH` lasts in this place's air, years.
+    nth_years: tuple[float, ...]
 
 
 def figures(s: Setup) -> PatinaFigures:
@@ -171,4 +177,5 @@ def figures(s: Setup) -> PatinaFigures:
         washed_year_um=s.runoff / COPPER_G_CM3,
         green_years=green_years(s),
         steady_years=steady_years(s),
+        nth_years=tuple(micrometre_years(s.place, nth) for nth in NTH),
     )

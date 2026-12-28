@@ -61,6 +61,8 @@ const SCALE = VIEW.arm / 0.1785;
 const GRID_M = 0.25;
 /** Turns a second of the flight a propeller is drawn with in hover; in truth it is some 58. */
 const DRAWN_TURNS = 2;
+/** So far from its middle a propeller's blade begins: the number stands there. */
+const NUMBER = 19;
 /** The corners' directions from above, degrees from ahead to the right: front right, back right, back left, front left. */
 const CORNERS = [45, 135, 225, 315] as const;
 
@@ -90,9 +92,8 @@ function Propeller({ index, thrust, out, t }: { index: number; thrust: number; o
         fill={shown === 0 ? "none" : hue(shown > 0 ? MORE_HUE : LESS_HUE)}
         fillOpacity={0.15 + Math.min(0.4, 3 * Math.abs(deviation))}
       />
-      <line
-        x1={-disc + 3}
-        x2={disc - 3}
+      <path
+        d={`M${3 - disc},0 H${-NUMBER} M${NUMBER},0 H${disc - 3}`}
         stroke="currentColor"
         strokeOpacity={0.45}
         strokeWidth={4}
@@ -154,6 +155,8 @@ function Tilted({
   const hue = useChartHue();
   const { half } = SIDE_VIEW;
   const step = SIDE_VIEW.metre / 2;
+  // Tipped over, it stands higher and smaller: the lower propeller would leave the picture, the upper one's arrow cross the title.
+  const steep = Math.min(1, Math.max(0, 2 * (Math.abs(Math.sin((deg * Math.PI) / 180)) - 0.42)));
   const slip = (((height * SIDE_VIEW.metre) % step) + step) % step;
   return (
     <svg x={x} y={VIEW.split} width={SIDE_VIEW.width} height={SIDE_VIEW.height}>
@@ -162,7 +165,9 @@ function Tilted({
           <line key={k} x1={0} x2={SIDE_VIEW.width} y1={(k - 1) * step + slip} y2={(k - 1) * step + slip} />
         ))}
       </g>
-      <g transform={`translate(${SIDE_VIEW.x} ${SIDE_VIEW.y}) rotate(${deg.toFixed(2)})`}>
+      <g
+        transform={`translate(${SIDE_VIEW.x} ${SIDE_VIEW.y - 10 * steep}) rotate(${deg.toFixed(2)}) scale(${1 - steep / 4})`}
+      >
         <line x1={-half} x2={half} stroke="currentColor" strokeWidth={5} strokeLinecap="round" />
         <rect x={-13} y={-6} width={26} height={12} rx={4} className="fill-current" />
         {pulls.map((thrust, k) => {

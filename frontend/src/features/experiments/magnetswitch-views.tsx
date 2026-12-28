@@ -265,7 +265,7 @@ function AngleChart({
         {ticks.map(({ share, text }) => (
           <g key={share}>
             <path d={`M${CHART.left},${up(share)} H${CHART.right}`} stroke="currentColor" strokeOpacity={0.2} />
-            <text x={CHART.left - 6} y={up(share) + 4} fontSize={12} textAnchor="end">
+            <text x={CHART.left - 9} y={up(share) + 4} fontSize={12} textAnchor="end">
               {text}
             </text>
           </g>

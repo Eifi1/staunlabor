@@ -127,6 +127,7 @@ function Controls({ setup, onChange }: { setup: Setup; onChange: (next: Partial<
         max={LIGHT_W_M2[1]}
         step={10}
         digits={0}
+        readoutClassName="w-40"
         hint={p("light_hint")}
         onChange={(v) => onChange({ light_w_m2: clamp(v, LIGHT_W_M2) })}
       />

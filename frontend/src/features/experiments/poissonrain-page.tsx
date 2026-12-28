@@ -181,7 +181,8 @@ function PoissonrainPlay({ start }: { start: Setup }) {
       actions={
         <>
           <RunPauseButton running={running} started={clock > 0 && !done} onRunningChange={run} />
-          <RestartButton onClick={() => setClock(0)} onRunningChange={setRunning} />
+          {/* For reduced motion the year stands at its beginning until Run shows it whole. */}
+          <RestartButton onClick={() => setClock(0)} onRunningChange={(on) => setRunning(on && startsRunning())} />
           <IconAction
             icon={Shuffle}
             label={p("again")}

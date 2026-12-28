@@ -156,7 +156,7 @@ export function WallView({
       <rect x={0} y={CUT.top} width={CUT.x} height={CUT.foot - CUT.top} fill={heatColour(waterC)} fillOpacity={0.3} />
       {setup.spoon && (
         <g data-testid="spoon" stroke="currentColor" fill="var(--bg-surface-2)" strokeWidth={2}>
-          <line x1={92} y1={CUT.top - 8} x2={48} y2={182} strokeWidth={4} strokeLinecap="round" />
+          <line x1={88} y1={CUT.top + 6} x2={48} y2={182} strokeWidth={4} strokeLinecap="round" />
           <ellipse cx={42} cy={197} rx={10} ry={19} transform="rotate(16 42 197)" />
         </g>
       )}

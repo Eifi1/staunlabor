@@ -25,8 +25,6 @@ export const YAW_DEG = [0, 360] as const;
 export const TILT_DEG = [0, 90] as const;
 /** The largest start; only odd ones. */
 export const MOST_SEED = 2147483645;
-const SLICE_HALF = 0.01;
-const SLICE_OF = 30000;
 
 /** The machine, its first number, how many points, and the look, degrees. */
 export interface Setup {
@@ -130,12 +128,4 @@ export function edgeYaw(machine: MachineName, yawDeg: number, tiltDeg: number): 
   const [one, other] = [mod(middle + side, 360), mod(middle - side, 360)];
   const away = (at: number) => Math.abs(mod(at - yawDeg + 180, 360) - 180);
   return away(other) < away(one) ? other : one;
-}
-
-/** First and third number of every point whose middle number is almost a half. */
-export function sliceThrough(machine: MachineName, seed: number): [number, number][] {
-  const u = fractions(machine, seed, SLICE_OF + 2);
-  const out: [number, number][] = [];
-  for (let i = 0; i < SLICE_OF; i++) if (Math.abs(u[i + 1] - 0.5) <= SLICE_HALF) out.push([u[i], u[i + 2]]);
-  return out;
 }

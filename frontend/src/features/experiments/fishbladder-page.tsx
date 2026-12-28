@@ -196,13 +196,16 @@ function FishbladderPlay({ start, preview = false, paused = false }: { start: Fi
         </div>
         <div className={SIDE.column}>
           <SliderField {...slider} label={p("depth")} hint={p("depth_hint")} value={fish.depth_m} onChange={moveTo} />
-          <SliderField
-            {...slider}
-            label={p("balance")}
-            hint={p("balance_hint")}
-            value={fish.balance_m}
-            onChange={(v) => begin({ ...fish, balance_m: metres(v) })}
-          />
+          {/* The hours move this one: they stand once the reader is in the field, or they would type over him. */}
+          <div onFocusCapture={() => setRunning(false)}>
+            <SliderField
+              {...slider}
+              label={p("balance")}
+              hint={p("balance_hint")}
+              value={fish.balance_m}
+              onChange={(v) => begin({ ...fish, balance_m: metres(v) })}
+            />
+          </div>
           <StatusLine className="min-h-[4lh] text-sm font-medium text-primary" room={ROOM}>
             {status}
           </StatusLine>

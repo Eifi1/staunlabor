@@ -2,7 +2,7 @@
 the sun; the days from her brightest to her nearest and how much of her is lit then, against two published figures; and the crescent an epicycle
 below the sun would show at best place, from the triangle earth, sun and Venus with Ptolemy's own radius (derived).
 
-Checked is what the page shows: the engine's :func:`moment` and :func:`brightest_day`.
+Checked is what the page shows: the engine's :func:`moment`, :func:`widest_day` and :func:`brightest_day`.
 """
 
 from __future__ import annotations
@@ -93,9 +93,9 @@ CASES: tuple[Case, ...] = (
         key="half",
         unit="%",
         expected=lambda: 50.0,
-        measured=lambda: engine.moment(engine.Setup(-71.0)).lit_pct,
-        # The whole day nearest to the 70.8 of the greatest distance from the sun.
-        tolerance=0.005,
+        # The slider stands on the whole day next to it.
+        measured=lambda: engine.moment(engine.Setup(-engine.widest_day())).lit_pct,
+        tolerance=1e-9,
         sources=(_HALF,),
         setting=_setting(-71),
     ),

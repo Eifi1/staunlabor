@@ -16,7 +16,6 @@ import {
   SQUEEZE_S,
   WATCH_S,
   figures,
-  sameWork,
   type Moment,
   type Phase,
   type Swim,
@@ -277,6 +276,11 @@ export function SpeedView({ swim, shown, path, now }: { swim: Swim; shown: SwimF
 /** The trick's axes: the water, per cent of the body's mass, and the highest speed drawn, m/s. */
 const WATERS = { from: 20, to: 100, step: 5 };
 const FASTEST = 4;
+
+/** One squeeze with as much work in the jet, but `water` thrown: `½·w·u²` stays. */
+function sameWork(swim: Swim, water: number): Swim {
+  return { water, jet_m_s: swim.jet_m_s * Math.sqrt(swim.water / water), drag: swim.drag, jets: 1 };
+}
 
 /** One squeeze of always the same work, for more and more water thrown ever more slowly: the speed it gives. The dot: the page's squid. */
 export function TrickView({ swim }: { swim: Swim }) {

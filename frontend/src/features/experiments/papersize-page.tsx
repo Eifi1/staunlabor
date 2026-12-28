@@ -117,6 +117,7 @@ function Controls({ setup, shown, onChange }: { setup: Setup; shown: SheetFigure
     <>
       <SliderField
         label={p("cuts")}
+        unit=""
         value={setup.cuts}
         min={0}
         max={MOST_CUTS}
@@ -126,6 +127,7 @@ function Controls({ setup, shown, onChange }: { setup: Setup; shown: SheetFigure
       />
       <SliderField
         label={p("ratio")}
+        unit=""
         value={shown.start_ratio}
         min={RATIO[0]}
         max={RATIO[1]}
@@ -248,7 +250,10 @@ function PapersizePlay({ start, preview = false, paused = false }: { start: Pape
         </div>
         <div className={SIDE.column}>
           <StatusLine room={ROOM}>{status}</StatusLine>
-          <Controls setup={setup} shown={shown} onChange={change} />
+          {/* The scissors stop for a reader at the sliders, or the next cut would type over him. */}
+          <div className="space-y-4" onFocusCapture={() => setRunning(false)}>
+            <Controls setup={setup} shown={shown} onChange={change} />
+          </div>
           <PapersizeTiles shown={shown} />
         </div>
       </div>

@@ -25,6 +25,8 @@ const BROWN_SWELL = BROWN_G_MOL / BROWN_G_CM3 / (COPPER_G_MOL / COPPER_G_CM3);
 const GREEN_SWELL = GREEN_G_MOL / GREEN_G_CM3 / (COPPER_G_MOL / COPPER_G_CM3);
 export const DARK_UM = 0.8;
 export const COVER_UM = 12;
+/** Which micrometres of copper the trick's bars time. */
+export const NTH: readonly number[] = [1, 5, 10, 20, 30];
 
 export const YEARS: readonly [number, number] = [0, 300];
 export const RUNOFF: readonly [number, number] = [0, 3];
@@ -53,6 +55,7 @@ export interface PatinaFigures {
   washed_year_um: number;
   green_years: number | null;
   steady_years: number | null;
+  nth_years: number[];
 }
 
 /** The engine's `Setup.__post_init__`: the same bounds, the same refusals. */
@@ -96,16 +99,16 @@ export function layers(s: Setup, years: number): Layers {
 }
 
 function greenYears(s: Setup): number | null {
-  let high = steadyYears(s);
-  if (high === null) {
-    high = 1;
+  const steady = steadyYears(s);
+  let high: number = steady ?? 1;
+  if (steady === null) {
     while (layers(s, high).green_um < COVER_UM) high *= 2;
   } else if (layers(s, high).green_um < COVER_UM) {
     return null;
   }
   let low = 0;
   for (let i = 0; i < 100; i += 1) {
-    const middle = (low + high) / 2;
+    const middle: number = (low + high) / 2;
     if (layers(s, middle).green_um < COVER_UM) low = middle;
     else high = middle;
   }
@@ -128,5 +131,6 @@ export function figures(s: Setup): PatinaFigures {
     washed_year_um: s.runoff / COPPER_G_CM3,
     green_years: greenYears(s),
     steady_years: steadyYears(s),
+    nth_years: NTH.map((nth) => micrometreYears(s.place, nth)),
   };
 }

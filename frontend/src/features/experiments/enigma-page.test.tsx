@@ -121,7 +121,9 @@ describe("the machine that never writes A for A", () => {
     renderWithProviders(<EnigmaPage />);
     await machine();
     write(X.play.text, "E".repeat(57));
+    // A new sheet, and the machine left to type: Restart alone starts nothing.
     press(PLAY.restart);
+    press(PLAY.start);
     passSeconds(2);
     expect(screen.getByRole<HTMLInputElement>("textbox", { name: X.play.text }).value).toMatch(/^A{3,4}$/);
     write(X.play.text, "E".repeat(58));

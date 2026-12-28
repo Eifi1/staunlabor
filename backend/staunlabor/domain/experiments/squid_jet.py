@@ -143,11 +143,6 @@ def swim_path(swim: Swim) -> list[Moment]:
     return path
 
 
-def same_work(swim: Swim, water: float) -> Swim:
-    """One squeeze with as much work in the jet, but ``water`` thrown: ``½·w·u²`` stays."""
-    return Swim(water, swim.jet_m_s * math.sqrt(swim.water / water), swim.drag, 1)
-
-
 def figures(swim: Swim) -> SwimFigures:
     """The page's numbers for ``swim``."""
     path = swim_path(swim)

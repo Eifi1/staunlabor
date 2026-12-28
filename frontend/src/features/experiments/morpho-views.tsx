@@ -136,7 +136,9 @@ export function StackView({ wing, shown }: { wing: Wing; shown: WingFigures }) {
   const tops = Array.from({ length: drawn }, (_, k) => STACK.top + k * (thick + gap));
   const foot = tops[drawn - 1] + thick;
   const seen = shown.centre_nm >= 390 && shown.centre_nm <= 740;
-  const ink = seen ? css(onScreen(laserColour(shown.centre_nm))) : "currentColor";
+  // Towards the text colour: pure violet and blue would hardly show on the dark ground.
+  const pure = css(onScreen(laserColour(shown.centre_nm)));
+  const ink = seen ? `color-mix(in srgb, ${pure} 60%, currentColor)` : "currentColor";
   const size = (nm: number) => `${formatNumber(nm, 0, locale)}\u00a0nm`;
   return (
     <svg

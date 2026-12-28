@@ -117,23 +117,37 @@ function useStatus(setup: Setup, now: ReboundFigures): string {
 type Change = (next: Partial<Setup>) => void;
 
 /** The year, today's rise and the decay time. */
-function Controls({ setup, onYear, onChange }: { setup: Setup; onYear: (years: number) => void; onChange: Change }) {
+function Controls({
+  setup,
+  onYear,
+  onHold,
+  onChange,
+}: {
+  setup: Setup;
+  onYear: (years: number) => void;
+  onHold: () => void;
+  onChange: Change;
+}) {
   const { t } = useTranslation();
   const p = (key: string) => t(`experiments.risingland.play.${key}`);
   return (
     <>
-      <SliderField
-        label={p("years")}
-        unit={p("years_unit")}
-        value={setup.years}
-        min={YEARS[0]}
-        max={YEARS[1]}
-        step={100}
-        digits={0}
-        marks={[0]}
-        hint={p("years_hint")}
-        onChange={(v) => onYear(clamp(v, YEARS))}
-      />
+      {/* The clock stands as soon as the reader is in its field, or the next frame would overwrite what is typed. */}
+      <div onFocusCapture={onHold}>
+        <SliderField
+          label={p("years")}
+          unit={p("years_unit")}
+          value={setup.years}
+          min={YEARS[0]}
+          max={YEARS[1]}
+          step={100}
+          digits={0}
+          marks={[0]}
+          hint={p("years_hint")}
+          readoutClassName="w-44"
+          onChange={(v) => onYear(clamp(v, YEARS))}
+        />
+      </div>
       <SliderField
         label={p("rate")}
         unit={p("rate_unit")}
@@ -143,6 +157,7 @@ function Controls({ setup, onYear, onChange }: { setup: Setup; onYear: (years: n
         step={0.1}
         digits={1}
         hint={p("rate_hint")}
+        readoutClassName="w-44"
         onChange={(v) => onChange({ rate: clamp(v, RATE) })}
       />
       <SliderField
@@ -155,6 +170,7 @@ function Controls({ setup, onYear, onChange }: { setup: Setup; onYear: (years: n
         digits={0}
         marks={[4200, 4900]}
         hint={p("decay_hint")}
+        readoutClassName="w-44"
         onChange={(v) => onChange({ decay: clamp(v, DECAY) })}
       />
     </>
@@ -267,7 +283,12 @@ function RisinglandPlay({ start, preview = false, paused = false }: { start: Ris
         </div>
         <div className={SIDE.column}>
           <StatusLine room={ROOM}>{status}</StatusLine>
-          <Controls setup={setup} onYear={setYear} onChange={(next) => setSetup({ ...setup, ...next })} />
+          <Controls
+            setup={setup}
+            onYear={setYear}
+            onHold={() => setRunning(false)}
+            onChange={(next) => setSetup({ ...setup, ...next })}
+          />
           <RisinglandTiles now={now} />
         </div>
       </div>

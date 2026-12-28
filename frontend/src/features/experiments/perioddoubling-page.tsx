@@ -266,17 +266,20 @@ function PerioddoublingPlay({
         </div>
         <div className={SIDE.column}>
           <StatusLine room={ROOM}>{status}</StatusLine>
-          <SliderField
-            label={p("growth")}
-            unit=""
-            value={growth}
-            min={section.growth[0]}
-            max={section.growth[1]}
-            step={section.step}
-            digits={4}
-            hint={p("growth_hint")}
-            onChange={place}
-          />
+          {/* The clock moves this slider, so a reader who types in its field stops it first. */}
+          <div onFocusCapture={() => setRunning(false)}>
+            <SliderField
+              label={p("growth")}
+              unit=""
+              value={growth}
+              min={section.growth[0]}
+              max={section.growth[1]}
+              step={section.step}
+              digits={4}
+              hint={p("growth_hint")}
+              onChange={place}
+            />
+          </div>
           <BeatTiles beat={beat} />
         </div>
       </div>

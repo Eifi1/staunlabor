@@ -24,8 +24,7 @@ const press = (name: string) => act(() => fireEvent.click(screen.getByRole("butt
 const move = (kg: number, spot: string) =>
   act(() =>
     fireEvent.click(
-      // Its name may carry a hard space, which a query reads as a plain one.
-      within(screen.getByRole("radiogroup", { name: plain(fill(P.weight, { kg: String(kg) })) })).getByRole("radio", {
+      within(screen.getByRole("radiogroup", { name: fill(P.weight, { kg: String(kg) }) })).getByRole("radio", {
         name: spot,
       }),
     ),
@@ -36,13 +35,15 @@ const says = (line: string, values: Record<string, string>, can: string) =>
     plain(`${fill(line, values)} ${can}`),
   );
 
-/** Frames by hand, each a tenth of a second: the animation stands until they come. */
+/** Frames by hand, each a twentieth of a second, the longest step the kit's loop takes: the animation stands until they come. */
 let frames: FrameRequestCallback[] = [];
 let now = 0;
 const passSeconds = (length: number) => {
-  for (let i = 0; i < length * 10; i += 1) {
+  // The loop counts from the browser's clock when it starts.
+  now = Math.max(now, performance.now());
+  for (let i = 0; i < length * 20; i += 1) {
     act(() => {
-      now += 100;
+      now += 50;
       const due = frames;
       frames = [];
       due.forEach((frame) => frame(now));

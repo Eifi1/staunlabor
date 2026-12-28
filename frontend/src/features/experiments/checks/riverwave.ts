@@ -12,7 +12,7 @@ const Fr = { tex: String.raw`\mathit{Fr}`, key: "riverwave_Fr" };
 
 export const CHECKS = exhibitChecks(cases, {
   eisbach: {
-    tex: String.raw`h_2 - h_1 = \frac{h_1}{2}\left(\sqrt{1 + \frac{8\,u^2}{g\,h_1}} - 3\right)`,
+    tex: String.raw`\begin{aligned} h_2 &- h_1 \\ &= \frac{h_1}{2}\left(\sqrt{1 + \frac{8\,u^2}{g\,h_1}} - 3\right) \end{aligned}`,
     symbols: [h2, h1, u, g],
   },
   ratio: {

@@ -106,11 +106,6 @@ export function swimPath(swim: Swim): Moment[] {
   return path;
 }
 
-/** One squeeze with as much work in the jet, but `water` thrown: `½·w·u²` stays. */
-export function sameWork(swim: Swim, water: number): Swim {
-  return { water, jet_m_s: swim.jet_m_s * Math.sqrt(swim.water / water), drag: swim.drag, jets: 1 };
-}
-
 /** The page's numbers for `swim`. */
 export function figures(swim: Swim): SwimFigures {
   const path = swimPath(swim);

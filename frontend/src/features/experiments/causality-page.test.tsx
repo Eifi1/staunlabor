@@ -68,8 +68,8 @@ describe("did it push", () => {
     for (const name of [C.view_chart, C.view_groups]) {
       expect(screen.getByRole("img", { name })).toBeInTheDocument();
     }
-    // Four in the model, one in how it is computed, six check cases.
-    expect(legends()).toHaveLength(11);
+    // Four in the model, one in how it is computed, seven check cases.
+    expect(legends()).toHaveLength(12);
     expect(line()).toBe(fill(S.limit, { wait: 100, share: 72, limit: 164 }));
     expect(screen.getAllByTestId("study")).toHaveLength(7);
     expect(screen.getByTestId("limit")).toBeInTheDocument();
@@ -144,7 +144,7 @@ describe("did it push", () => {
     renderWithProviders(<CausalityPage />);
     await film();
     const buttons = await screen.findAllByRole("button", { name: E.checks.set_up });
-    expect(buttons).toHaveLength(6);
+    expect(buttons).toHaveLength(7);
     act(() => fireEvent.click(buttons[2]));
     await waitFor(() => expect(line()).toBe(fill(S.limit, { wait: 100, share: 48, limit: 96 })));
     act(() => fireEvent.click(buttons[5]));

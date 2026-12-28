@@ -127,6 +127,8 @@ class Figures:
     behind_cm: float
     #: The change of momentum that nothing in the film accounts for, as a share of the blue ball's; both balls weigh the same.
     lacking: float
+    #: How long the film runs, s: the blue ball's way, the wait, the red ball's way.
+    film_s: float
 
 
 @dataclass(frozen=True)
@@ -177,12 +179,8 @@ def figures(s: Setup) -> Figures:
         limit_ms=_limit_ms(s),
         behind_cm=SPEED_CM_S * s.wait_ms / 1000.0,
         lacking=2.0 * math.sin(math.radians(s.angle_deg) / 2.0),
+        film_s=2.0 * WAY_CM / SPEED_CM_S + s.wait_ms / 1000.0,
     )
-
-
-def film_s(s: Setup) -> float:
-    """How long the film runs, s: the blue ball's way, the wait, the red ball's way."""
-    return 2.0 * WAY_CM / SPEED_CM_S + s.wait_ms / 1000.0
 
 
 def places(s: Setup, t: float) -> Places:

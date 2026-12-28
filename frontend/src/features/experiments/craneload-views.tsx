@@ -18,6 +18,8 @@ const OTHER_HUE = 2;
 
 /** The scene in its own units: the trolley's place, the rail, the rope's length as drawn, the floor, an arrow at the full speed. */
 const SCENE = { width: 560, height: 420, x: 280, rail: 72, rope: 240, floor: 400, arrow: 65 };
+/** A ground of their own behind words that the posts pass. */
+const HALO = { paintOrder: "stroke", stroke: "var(--bg-surface-2)", strokeWidth: 5, strokeLinejoin: "round" } as const;
 /** A post of the hall every so many metres. */
 const POST_M = 5;
 
@@ -100,7 +102,7 @@ export function TrolleyView({ setup, clock }: { setup: Setup; clock: number | nu
       </text>
       <rect x={x - 24} y={y - 18} width={48} height={36} rx={3} fill={hue(LOAD_HUE)} />
       <Arrow x={x} y={y + 30} length={arrow(loadSpeed)} colour={hue(LOAD_HUE)} />
-      <text x={x} y={y + 54} fontSize={16} textAnchor="middle" className="fill-current tabular-nums">
+      <text x={x} y={y + 54} fontSize={16} textAnchor="middle" className="fill-current tabular-nums" {...HALO}>
         {says("load", loadSpeed)}
       </text>
     </svg>

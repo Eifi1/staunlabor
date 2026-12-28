@@ -177,12 +177,15 @@ function RingingearthControls({
   listener,
   onListener,
   days,
+  onHold,
   onDays,
   now,
 }: {
   listener: Listener;
   onListener: (next: Listener) => void;
   days: number;
+  /** The time is about to be set by hand: the clock stops, or its next picture would overwrite the number being typed. */
+  onHold: () => void;
   onDays: (next: number) => void;
   now: Moment;
 }) {
@@ -207,17 +210,19 @@ function RingingearthControls({
       <StatusLine className="min-h-[3lh] text-sm font-medium text-primary" widest={[line(END_DAYS, 1, 1)]}>
         {line(days, now.left, Math.abs(now.here))}
       </StatusLine>
-      <SliderField
-        label={p("days")}
-        hint={p("days_hint")}
-        unit={p("days_unit")}
-        min={0}
-        max={END_DAYS}
-        step={0.05}
-        digits={2}
-        value={days}
-        onChange={(v) => onDays(Math.min(END_DAYS, Math.max(0, v)))}
-      />
+      <div onFocusCapture={onHold}>
+        <SliderField
+          label={p("days")}
+          hint={p("days_hint")}
+          unit={p("days_unit")}
+          min={0}
+          max={END_DAYS}
+          step={0.05}
+          digits={2}
+          value={days}
+          onChange={(v) => onDays(Math.min(END_DAYS, Math.max(0, v)))}
+        />
+      </div>
       {PLACES.map(({ key, most }) => (
         <SliderField
           key={key}
@@ -324,7 +329,14 @@ function RingingearthPlay({
           </figure>
         </div>
         <div className={SIDE.column}>
-          <RingingearthControls listener={listener} onListener={onListener} days={days} onDays={goTo} now={now} />
+          <RingingearthControls
+            listener={listener}
+            onListener={onListener}
+            days={days}
+            onHold={() => setRunning(false)}
+            onDays={goTo}
+            now={now}
+          />
         </div>
       </div>
     </WidgetCard>

@@ -26,6 +26,11 @@ const PREVIEW_REST_S = 1.5;
 /** Climbs below this many drops are told as lower than the fall: 1.0 is what the page would print from here on. */
 const AS_HIGH = 0.95;
 const NBSP = "\u00a0";
+/** The sliders' reach, inside the port's bounds: a number typed beyond it is taken back, or the port would refuse to answer. */
+const DROP_M = [0.3, 2.5] as const;
+const LOWER_G = [200, 700] as const;
+const BOUNCE = [0.5, 1] as const;
+const clamp = (v: number, [lo, hi]: readonly [number, number]) => Math.min(hi, Math.max(lo, v));
 
 type Bounces = "real" | "springy";
 const SPRINGY = { floor_e: 1, ball_e: 1 } as const;
@@ -93,23 +98,23 @@ function StackedballsSliders({ setup, onChange }: { setup: Setup; onChange: (nex
         label={p("drop")}
         unit="m"
         value={setup.drop_m}
-        min={0.3}
-        max={2.5}
+        min={DROP_M[0]}
+        max={DROP_M[1]}
         step={0.05}
         digits={2}
         hint={p("drop_hint")}
-        onChange={(drop_m) => onChange({ ...setup, drop_m })}
+        onChange={(v) => onChange({ ...setup, drop_m: clamp(v, DROP_M) })}
       />
       <SliderField
         label={p("lower")}
         unit="g"
         value={setup.lower_g}
-        min={200}
-        max={700}
+        min={LOWER_G[0]}
+        max={LOWER_G[1]}
         step={10}
         digits={0}
         hint={p("lower_hint")}
-        onChange={(lower_g) => onChange({ ...setup, lower_g })}
+        onChange={(v) => onChange({ ...setup, lower_g: clamp(v, LOWER_G) })}
       />
       <SliderField
         label={p("upper")}
@@ -120,29 +125,29 @@ function StackedballsSliders({ setup, onChange }: { setup: Setup; onChange: (nex
         step={1}
         digits={0}
         hint={p("upper_hint")}
-        onChange={(upper_g) => onChange({ ...setup, upper_g })}
+        onChange={(v) => onChange({ ...setup, upper_g: clamp(v, UPPER_G) })}
       />
       <SliderField
         label={p("floor_e")}
         unit=""
         value={setup.floor_e}
-        min={0.5}
-        max={1}
+        min={BOUNCE[0]}
+        max={BOUNCE[1]}
         step={0.01}
         digits={2}
         hint={p("floor_e_hint")}
-        onChange={(floor_e) => onChange({ ...setup, floor_e })}
+        onChange={(v) => onChange({ ...setup, floor_e: clamp(v, BOUNCE) })}
       />
       <SliderField
         label={p("ball_e")}
         unit=""
         value={setup.ball_e}
-        min={0.5}
-        max={1}
+        min={BOUNCE[0]}
+        max={BOUNCE[1]}
         step={0.01}
         digits={2}
         hint={p("ball_e_hint")}
-        onChange={(ball_e) => onChange({ ...setup, ball_e })}
+        onChange={(v) => onChange({ ...setup, ball_e: clamp(v, BOUNCE) })}
       />
     </>
   );
@@ -231,7 +236,7 @@ function StackedballsPlay({ start, preview = false, paused = false }: { start: S
           <Button
             variant="secondary"
             size="sm"
-            onClick={() => change({ ...setup, upper_g: Math.min(UPPER_G[1], Math.max(UPPER_G[0], shown.stop_g)) })}
+            onClick={() => change({ ...setup, upper_g: clamp(shown.stop_g, UPPER_G) })}
           >
             {p("stop")}
           </Button>

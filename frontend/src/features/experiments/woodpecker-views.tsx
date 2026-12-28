@@ -12,7 +12,8 @@ import { useChartHue } from "@/shared/state/palette-store";
 import { birds, moment, outcome, tolerableG, type Moment, type Outcome, type Peck } from "./simulate/woodpecker";
 import { STAGE, VIEW_FRAME } from "./stage";
 
-const WOOD_HUE = 1;
+/** Wood as the sauna's benches have it. */
+const WOOD = "rgb(186,136,84)";
 const BEFORE_HUE = 3;
 const BEHIND_HUE = 0;
 const BLOW_HUE = 2;
@@ -70,7 +71,6 @@ function Bird({ tip, gap }: { tip: number; gap: number }) {
 export function PeckView({ peck, now, clock }: { peck: Peck; now: Moment; clock: number }) {
   const { t } = useTranslation();
   const locale = useLocale();
-  const hue = useChartHue();
   const { width, height, scale, surface } = HEAD;
   const tip = surface - scale * (clock < 0 ? now.way_mm : now.depth_mm);
   const gap = peck.give_mm > 0 ? scale * (CUSHION_MM - now.squeeze_mm) : 0;
@@ -81,10 +81,10 @@ export function PeckView({ peck, now, clock }: { peck: Peck; now: Moment; clock:
       aria-label={t("experiments.woodpecker.view_peck")}
       className={`${VIEW_FRAME} ${STAGE.wide}`}
     >
-      <rect x={0} y={36} width={surface} height={height - 36} fill={hue(WOOD_HUE)} fillOpacity={0.35} />
-      <rect x={surface - 6} y={36} width={6} height={height - 36} fill={hue(WOOD_HUE)} />
+      <rect x={0} y={36} width={surface} height={height - 36} fill={WOOD} fillOpacity={0.35} />
+      <rect x={surface - 6} y={36} width={6} height={height - 36} fill={WOOD} />
       {[18, 38, 58, 76].map((x) => (
-        <line key={x} x1={x} y1={36} x2={x} y2={height} stroke={hue(WOOD_HUE)} strokeOpacity={0.6} />
+        <line key={x} x1={x} y1={36} x2={x} y2={height} stroke={WOOD} strokeOpacity={0.6} />
       ))}
       <Bird tip={tip} gap={gap} />
       <g fontSize={14} className="fill-current tabular-nums">
@@ -273,7 +273,7 @@ export function LengthChart() {
     .map((mm) => `${x(mm).toFixed(1)},${y(tolerableG(Math.min(mm, LENGTHS.longest))).toFixed(1)}`)
     .join(" ");
   const dots = [
-    ...birds().map((bird, i) => ({ ...bird, colour: hue([BLOW_HUE, BEHIND_HUE, WOOD_HUE][i]) })),
+    ...birds().map((bird, i) => ({ ...bird, colour: hue([BLOW_HUE, BEHIND_HUE, 1][i]) })),
     { key: "human", brain_mm: HUMAN_MM, slowing_g: tolerableG(HUMAN_MM), colour: hue(BEFORE_HUE) },
   ];
   const marks = (values: readonly number[], at: (v: number) => number) =>

@@ -6,7 +6,7 @@ const cables = { tex: "n", key: "enigma_n" };
 export const CHECKS = exhibitChecks(cases, {
   lamp: { tex: String.raw`E(\text{G}) = \text{P} \to 16`, symbols: [{ tex: "E", key: "enigma_e" }] },
   double: {
-    tex: String.raw`\text{ADU} \to \text{ADV} \to \text{AEW} \to \text{BFX}`,
+    tex: String.raw`\begin{gathered} \text{ADU} \to \text{ADV} \\ {} \to \text{AEW} \to \text{BFX} \end{gathered}`,
     symbols: [{ tex: String.raw`\text{ADU}`, key: "enigma_windows" }],
   },
   plugs: {

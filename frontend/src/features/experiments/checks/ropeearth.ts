@@ -7,7 +7,7 @@ const R = { tex: "R", key: "ropeearth_R", unit: "m" };
 const theta = { tex: String.raw`\theta`, key: "ropeearth_theta", unit: "rad" };
 
 /** The rope pulled up at one point: the angle, then the height. */
-const POINT = String.raw`\begin{aligned} 2R\,(\tan\theta - \theta) &= d \\ h &= R\left(\frac{1}{\cos\theta} - 1\right) \end{aligned}`;
+const POINT = String.raw`\begin{gathered} 2R\,(\tan\theta - \theta) = d \\ h = R\left(\frac{1}{\cos\theta} - 1\right) \end{gathered}`;
 
 export const CHECKS = exhibitChecks(cases, {
   cat: {

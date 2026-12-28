@@ -23,7 +23,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   sixty_great: {
-    tex: String.raw`\begin{gathered} \cos c = \sin^2 60^\circ + \cos^2 60^\circ \cos 90^\circ \\ d = R\,c \end{gathered}`,
+    tex: String.raw`\begin{gathered} \cos c = \sin^2 60^\circ \\ {}+ \cos^2 60^\circ \cos 90^\circ \\ d = R\,c \end{gathered}`,
     symbols: [GREAT, ANGLE, RADIUS],
   },
   sixty_line: {

@@ -32,7 +32,7 @@ const LOOKS = [
   { hue: HUE.flow, opacity: 0.78 },
   { hue: HUE.flow, opacity: 1 },
 ] as const;
-/** From these shares of the strongest pore's flow on, a pore is drawn in the middle and in the darkest blue. */
+/** From these shares of the strongest pore's flow on, a pore is drawn in the middle and in the strongest blue. */
 const STRENGTH = [0.1, 0.4] as const;
 
 /** The layer's square with the water above it and, once it leaks, below it. */
@@ -132,7 +132,7 @@ export function LayerKey() {
   );
 }
 
-const CHART = { width: 340, height: 226, left: 40, right: 326, top: 14, base: 182 } as const;
+const CHART = { width: 340, height: 226, left: 40, right: 322, top: 14, base: 182 } as const;
 const CURVES = [
   { key: "through", hue: HUE.through, dash: "2 4" },
   { key: "wet", hue: HUE.wet, dash: "8 4" },

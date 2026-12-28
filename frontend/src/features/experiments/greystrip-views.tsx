@@ -152,7 +152,7 @@ export function TintRamp({ setup, asked, hidden }: { setup: Setup; asked: number
         )}
         <path d={`M${right},${RAMP.bottom} l-5,8 h10 z`} />
         {/* A ground of its own behind the words: the model's dashed line may run there. */}
-        <text x={inside(right)} y={RAMP.right} stroke="var(--bg-surface-2)" strokeWidth={5} paintOrder="stroke">
+        <text x={inside(right)} y={RAMP.right} stroke="var(--bg-surface-2)" strokeWidth={9} paintOrder="stroke">
           {r("right", setup.right)}
         </text>
       </g>

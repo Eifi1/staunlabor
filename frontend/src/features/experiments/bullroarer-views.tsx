@@ -196,7 +196,7 @@ export function ToneChart({ moments, shown, index }: { moments: Moment[]; shown:
         points={drawn.map(place).join(" ")}
         fill="none"
         stroke={hue(TONE_HUE)}
-        strokeOpacity={0.35}
+        strokeOpacity={0.6}
         strokeWidth={1.5}
       />
       <polyline points={past.map(place).join(" ")} fill="none" stroke={hue(TONE_HUE)} strokeWidth={2.5} />

@@ -202,7 +202,7 @@ export function SceneView({
 }
 
 /** The ring as the ball sees it, in its own units: how many of them a metre is, and the ring's middle. */
-const LOOK = { width: 340, height: 156, perM: 400, x: 108, y: 68 } as const;
+const LOOK = { width: 340, height: 156, perM: 320, x: 104, y: 78 } as const;
 
 /** The ring seen along the ball's way down, a slit or nearly a circle, and the ball before it, to one scale. */
 export function RingView({ shown }: { shown: ThrowFigures }) {
@@ -253,7 +253,7 @@ export function RingView({ shown }: { shown: ThrowFigures }) {
 }
 
 /** The charts' frame in their own units; both have the angle along the foot. */
-const CHART = { width: 400, height: 260, left: 44, right: 388, top: 34, base: 218 } as const;
+const CHART = { width: 400, height: 260, left: 44, right: 382, top: 34, base: 218 } as const;
 const [FROM_DEG, TO_DEG] = CURVE_DEG;
 const ANGLE_TICKS = [30, 40, 50, 60, 70, 80] as const;
 const across = (deg: number) => CHART.left + ((deg - FROM_DEG) / (TO_DEG - FROM_DEG)) * (CHART.right - CHART.left);

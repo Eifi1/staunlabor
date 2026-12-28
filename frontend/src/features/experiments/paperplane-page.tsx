@@ -70,7 +70,8 @@ function statusOf(
     return `${went} ${say(where, { time: n(shown.time_s, 1), reach: n(Math.abs(shown.reach_m), 1) })}`;
   }
   const lead = 100 * (now.lift_at - shown.mass_at);
-  const angle = n(now.wind_deg, 1);
+  // `|| 0`: a hair under naught would read −0.0.
+  const angle = n(Math.round(10 * now.wind_deg) / 10 || 0, 1);
   if (Math.abs(lead) < 0.5) return say("level", { angle });
   return say(lead > 0 ? "ahead" : "back", { angle, share: n(Math.abs(lead), 0) });
 }

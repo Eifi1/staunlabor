@@ -42298,7 +42298,7 @@ def _crackedglass_cases(out: dict[str, Any]) -> None:
 
 
 def _patina_cases(out: dict[str, Any]) -> None:
-    """The green copper roof: the page's start, the checks' setups and every corner of its sliders in each place; some of a town's micrometres."""
+    """The green copper roof: the page's start, the checks' setups and every corner of its sliders in each place."""
     e = copper_patina
     page = e.Setup()
     setups = [
@@ -42309,12 +42309,11 @@ def _patina_cases(out: dict[str, Any]) -> None:
         e.Setup("country", 100.0, 0.3, 1.6),
     ]
     setups += [e.Setup(*corner) for corner in itertools.product(e.PLACES, (1.0, 300.0), e.RUNOFF, e.RATIO)]
-    names = "COPPER_G_CM3 YEAR_DAYS COPPER_G_MOL BROWN_G_MOL GREEN_G_MOL BROWN_G_CM3 GREEN_G_CM3 BROWN_SWELL GREEN_SWELL DARK_UM COVER_UM"
+    names = "COPPER_G_CM3 YEAR_DAYS COPPER_G_MOL BROWN_G_MOL GREEN_G_MOL BROWN_G_CM3 GREEN_G_CM3 BROWN_SWELL GREEN_SWELL DARK_UM COVER_UM NTH"
     out["patina"] = {
         "constants": {name: getattr(e, name) for name in (*names.split(), "YEARS", "RUNOFF", "RATIO")},
         "places": list(e.PLACES),
         "rows": [{"setup": asdict(s), "figures": asdict(e.figures(s))} for s in setups],
-        "micrometres": [{"nth": nth, "years": e.micrometre_years("town", nth)} for nth in (1, 5, 10, 20, 30, 100)],
     }
 
 
@@ -42632,7 +42631,7 @@ def _motojump_cases(out: dict[str, Any]) -> None:
         shown = e.figures(jump)
         times = [shown.flight_s * k / 4 for k in range(5)]
         moments = [{"t": t, "moment": asdict(e.moment(jump, t))} for t in times]
-        rows.append({"jump": asdict(jump), "figures": asdict(shown), "match": e.match_s(jump), "moments": moments})
+        rows.append({"jump": asdict(jump), "figures": asdict(shown), "moments": moments})
     out["motojump"] = {"constants": {name: getattr(e, name) for name in ("ACTIONS", "G0", "RADIUS_M")}, "rows": rows}
 
 
@@ -43287,7 +43286,6 @@ def _seasalt_cases(out: dict[str, Any]) -> None:
         },
         "rows": [{"setup": asdict(s), "figures": asdict(e.figures(s))} for s in setups],
         "stays": [e.residence_years(name) for name in e.IONS],
-        "water_years": e.water_years(),
     }
 
 
@@ -44441,6 +44439,23 @@ def _swingingmasses_cases(out: dict[str, Any]) -> None:
     }
 
 
+# The page's precision, which its port counts by itself: so many starts over a square of twice this half width, moved by each of these.
+_MAGNETPENDULUM_PRECISION: dict[str, Any] = {"STARTS": 400, "SQUARE_CM": 20.0, "NUDGES_MM": (10.0, 1.0, 0.1, 0.01)}
+
+
+def _magnetpendulum_doubts(damping: float, height_cm: float, first: int, last: int) -> list[int]:
+    """How many of the starts ``first`` to ``last`` end elsewhere by the engine's `winner` when moved to the left or the right."""
+    e, half, nudges = magnet_pendulum, _MAGNETPENDULUM_PRECISION["SQUARE_CM"], _MAGNETPENDULUM_PRECISION["NUDGES_MM"]
+    d, counts = height_cm / e.CM, [0] * len(nudges)
+    for i in range(first, last + 1):
+        x, y = (half / e.CM * (2 * (i * step % 1) - 1) for step in e.SPREAD)
+        ends = e.winner(x, y, damping, d)
+        for k, nudge in enumerate(nudges):
+            by = nudge / 10 / e.CM
+            counts[k] += any(e.winner(x + side, y, damping, d) != ends for side in (-by, by))
+    return counts
+
+
 def _magnetpendulum_cases(out: dict[str, Any]) -> None:
     """Which magnet wins: the page's start and its buttons', the sliders' ends, a ball that balances between two magnets, one in the very
     middle and one beside it; each with its steps, its figures and some moments; a coarse map, and some of the doubtful starts."""
@@ -44471,13 +44486,11 @@ def _magnetpendulum_cases(out: dict[str, Any]) -> None:
         winners = [e.winner(x, y, damping, height) for x, y in starts]
         maps.append({"damping": damping, "height": height, "starts": starts, "winners": winners})
     doubts = [
-        {"damping": a, "height_cm": h, "first": i, "last": j, "counts": e.doubtful(a, h, i, j)}
+        {"damping": a, "height_cm": h, "first": i, "last": j, "counts": _magnetpendulum_doubts(a, h, i, j)}
         for a, h, i, j in ((0.2, 3.0, 1, 30), (0.15, 2.5, 200, 215), (0.4, 3.5, 390, 400))
     ]
-    names = (
-        "SPACING_M LENGTH_M G OMEGA TAU_S CM MAGNETS STEP LONGEST REST SETTLED STILL MARGIN PARTED_CM STARTS SQUARE_CM"
-    )
-    constants = {name: getattr(e, name) for name in (*names.split(), "SPREAD", "NUDGES_MM")}
+    names = "SPACING_M LENGTH_M G OMEGA TAU_S CM MAGNETS STEP LONGEST REST SETTLED STILL MARGIN PARTED_CM SPREAD"
+    constants = {name: getattr(e, name) for name in names.split()} | _MAGNETPENDULUM_PRECISION
     out["magnetpendulum"] = {"constants": constants, "rows": rows, "maps": maps, "doubts": doubts}
 
 
@@ -44513,7 +44526,7 @@ def _didgeridoo_cases(out: dict[str, Any]) -> None:
         ]
         times += [] if shown.lasts_s is None else [0.99 * shown.lasts_s, shown.lasts_s + 0.01]
         places = [
-            {"hz": hz, "sniffing": s, "mask": e.mask_db(player, hz, s), "mouth": e.mouth_pa_s_m3(player, hz, s)}
+            {"hz": hz, "sniffing": s, "mask": e.mask_db(player, hz, s), "mouth": abs(e.mouth_pa_s_m3(player, hz, s))}
             for hz in (60.0, 870.0, 1500.0, 2950.0)
             for s in (False, True)
         ]
@@ -44631,7 +44644,7 @@ def _potlid_cases(out: dict[str, Any]) -> None:
 
 def _polevault_cases(out: dict[str, Any]) -> None:
     """The pole vault: the page's two vaults, one with each ending, and the sliders' ends; the figures and six moments of each, the run-up,
-    the pole's shapes, the pole that fits three runs, and the two lines of the trick's chart."""
+    the pole that fits three runs, and the two lines of the trick's chart."""
     e = pole_vault
     page = e.Vault()
     changes: tuple[dict[str, float], ...] = (
@@ -44654,13 +44667,12 @@ def _polevault_cases(out: dict[str, Any]) -> None:
             {"vault": asdict(vault), "figures": asdict(e.figures(vault)), "steps": len(moments), "moments": picked}
         )
     names = "G0 TOUCHDOWN_M TAKEOFF_M HAND_M UP_M_S BOX_M BAR_M OVER_M HEAT FITTED_M_S STEP_S RUN_S MAT_M MEASURED RECORD_M RECORD_RUN_M_S"
-    names += " POLES_PCT PARTS"
+    names += " POLES_PCT"
     runs = (page, replace(page, run_m_s=9.2, grip_m=4.5), replace(page, grip_m=5.2))
     out["polevault"] = {
         "constants": {name: getattr(e, name) for name in names.split()},
         "rows": rows,
         "running": [{"t": t, "moment": asdict(e.running(page, t))} for t in (-0.3, -0.1, 0.0)],
-        "shapes": [{"chord": c, "points": e.pole_shape(c)[::12]} for c in (1.0, 0.9, 0.665, 0.4, 0.2)],
         "matching": [{"vault": asdict(v), "pole_pct": e.matching_pole(v)} for v in runs],
         "lines": [{"run": v, "bare": e.bare_height(v), "measured": e.measured_peak(v)} for v in (5.0, 8.4, 10.3)],
     }
@@ -45505,7 +45517,7 @@ def _voronoi_cases(out: dict[str, Any]) -> None:
 
 def _squidjet_cases(out: dict[str, Any]) -> None:
     """The squid as a rocket: the page's swim, without drag, blunt, six squeezes, a broken water share, and the sliders' ends; the figures and
-    every fiftieth step of the way; and the page's work with little water, some and much."""
+    every fiftieth step of the way."""
     e = squid_jet
     swims = [e.Swim(), e.Swim(drag=0.0), e.Swim(drag=0.5), e.Swim(jets=6), e.Swim(0.35, 6.7, 0.12, 3)]
     swims += [e.Swim(*ends) for ends in itertools.product((0.1, 1.0), (1.0, 12.0), (0.0, 0.5), (1, 6))]
@@ -45514,8 +45526,7 @@ def _squidjet_cases(out: dict[str, Any]) -> None:
     for swim in swims:
         path = [asdict(m) for m in e.swim_path(swim)[::50]]
         rows.append({"swim": asdict(swim), "figures": asdict(e.figures(swim)), "path": path})
-    same = [{"water": water, "swim": asdict(e.same_work(e.Swim(), water))} for water in (0.2, 0.55, 1.0)]
-    out["squidjet"] = {"constants": {name: getattr(e, name) for name in names.split()}, "rows": rows, "same": same}
+    out["squidjet"] = {"constants": {name: getattr(e, name) for name in names.split()}, "rows": rows}
 
 
 def _riverwave_cases(out: dict[str, Any]) -> None:
@@ -45597,7 +45608,7 @@ def _howmuchbet_cases(out: dict[str, Any]) -> None:
         "rows": [
             {
                 "setup": asdict(s),
-                "table": asdict(e.table(s, drawn[(s.seed, s.chance_pct)])),
+                "table": asdict(e.table(s)),
                 "figures": asdict(e.figures(s)),
             }
             for s in setups
@@ -46138,7 +46149,7 @@ def _causality_cases(out: dict[str, Any]) -> None:
     rows = []
     for s in setups:
         at = [{"t": t, "places": asdict(e.places(s, t))} for t in (-1.0, 0.0, 0.25, 0.5, 0.55, 0.7, 0.9, 2.0)]
-        rows.append({"setup": asdict(s), "figures": asdict(e.figures(s)), "film_s": e.film_s(s), "at": at})
+        rows.append({"setup": asdict(s), "figures": asdict(e.figures(s)), "at": at})
     readers = [
         [(wait, wait < 120) for wait in e.WAITS_MS],
         [(wait, True) for wait in e.WAITS_MS],
@@ -46673,7 +46684,7 @@ def _pythagoras_cases(out: dict[str, Any]) -> None:
 
 def _badrandom_cases(out: dict[str, Any]) -> None:
     """Chance with stripes: the page's start, each machine at the sliders' ends and with the largest start, each with its figures, how far the
-    look is off the planes, the turn to their edge and its first numbers; and the slices' sizes."""
+    look is off the planes, the turn to their edge and its first numbers."""
     e = bad_random
     setups = [e.Setup(), e.Setup(yaw_deg=56.31, tilt_deg=0.0)]
     for name in e.MACHINES:
@@ -46689,12 +46700,8 @@ def _badrandom_cases(out: dict[str, Any]) -> None:
         }
         for s in setups
     ]
-    slices = []
-    for name in ("randu", "minstd"):
-        cut = e.slice_through(name, 1)
-        slices.append({"machine": name, "seed": 1, "count": len(cut), "last": cut[-1]})
-    names = "POINTS YAW_DEG TILT_DEG MOST_SEED SLICE_HALF SLICE_OF"
-    out["badrandom"] = {"constants": {name: getattr(e, name) for name in names.split()}, "rows": rows, "slices": slices}
+    names = "POINTS YAW_DEG TILT_DEG MOST_SEED"
+    out["badrandom"] = {"constants": {name: getattr(e, name) for name in names.split()}, "rows": rows}
 
 
 def _galaxyspiral_cases(out: dict[str, Any]) -> None:

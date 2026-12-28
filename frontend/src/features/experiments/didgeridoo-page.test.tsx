@@ -51,7 +51,9 @@ describe("one pipe, one tone, a hundred colours", () => {
   it("draws the player, the breath and the mouth, explains every equation, and holds the tone", async () => {
     renderWithProviders(<DidgeridooPage />);
     const drawing = await player();
-    for (const name of [X.view_breath, X.view_mouth]) expect(screen.getByRole("img", { name })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: X.view_breath })).toBeInTheDocument();
+    // In the folded background: no accessible role there.
+    expect(screen.getByLabelText(X.view_mouth)).toBeInTheDocument();
     // Three in the background, three in how it is computed, six check cases.
     expect(legends()).toHaveLength(12);
     says(S.steady, CLEAR);

@@ -77,13 +77,29 @@ export function WheelbarrowComputed() {
       <Equation
         tex={String.raw`Y = m\,g\,\frac{a \mp H\tan\alpha}{L \mp H\tan\alpha}`}
         reads={p("computed.solved")}
-        symbols={[symbol("Y", "Y", "N"), symbol("H", "H", "m")]}
+        symbols={[
+          symbol("Y", "Y", "N"),
+          symbol("m", "m", "kg"),
+          symbol("g", "g", "m/s²"),
+          symbol("a", "a", "m"),
+          symbol("L", "L", "m"),
+          symbol("H", "H", "m"),
+          symbol(String.raw`\alpha`, "alpha", "°"),
+        ]}
       />
       <p>{p("computed.best_intro")}</p>
       <Equation
-        tex={String.raw`\begin{gathered}F_{\min} = m\,g\,\sin\alpha \\ a_{\min} = L\sin^2\alpha \\ {}\pm H\sin\alpha\cos\alpha\end{gathered}`}
+        tex={String.raw`\begin{aligned}F_{\min} &= m\,g\,\sin\alpha \\ a_{\min} &= L\sin^2\alpha \\ &\quad{} \pm H\sin\alpha\cos\alpha\end{aligned}`}
         reads={p("computed.best")}
-        symbols={[symbol(String.raw`F_{\min}`, "Fmin", "N"), symbol(String.raw`a_{\min}`, "amin", "m")]}
+        symbols={[
+          symbol(String.raw`F_{\min}`, "Fmin", "N"),
+          symbol(String.raw`a_{\min}`, "amin", "m"),
+          symbol("m", "m", "kg"),
+          symbol("g", "g", "m/s²"),
+          symbol("L", "L", "m"),
+          symbol("H", "H", "m"),
+          symbol(String.raw`\alpha`, "alpha", "°"),
+        ]}
       />
       <p>{p("computed.browser")}</p>
     </>

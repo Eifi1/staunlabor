@@ -130,12 +130,13 @@ function Sliders({ setup, onChange }: { setup: Setup; onChange: (next: Setup) =>
 function Tiles({ shown }: { shown: LimitFigures }) {
   const { t } = useTranslation();
   const p = (key: string) => t(`experiments.microscopelimit.play.${key}`);
-  const length = (key: string, value: number) => ({ key, label: p(key), value, digits: 0, unit: "nm" });
+  // The three limits with a decimal: the line beside the drawing names the next whole nanometre.
+  const length = (key: string, value: number, digits = 1) => ({ key, label: p(key), value, digits, unit: "nm" });
   return (
     <Figures
       tiles={[
         { key: "aperture", label: p("aperture"), value: shown.aperture, digits: 2 },
-        length("disc", shown.disc_nm),
+        length("disc", shown.disc_nm, 0),
         length("sparrow", shown.sparrow_nm),
         length("abbe", shown.abbe_nm),
         length("rayleigh", shown.rayleigh_nm),

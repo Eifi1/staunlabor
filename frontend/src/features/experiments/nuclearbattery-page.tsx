@@ -102,22 +102,31 @@ function useValues(setup: Setup, shown: NuclearbatteryFigures): Record<string, s
   };
 }
 
-function NuclearbatteryControls({ setup, onChange }: { setup: Setup; onChange: (next: Partial<Setup>) => void }) {
+interface ControlsProps {
+  setup: Setup;
+  onChange: (next: Partial<Setup>) => void;
+  onHold: () => void;
+}
+
+function NuclearbatteryControls({ setup, onChange, onHold }: ControlsProps) {
   const { t } = useTranslation();
   const p = (key: string) => t(`experiments.nuclearbattery.play.${key}`);
   return (
     <>
-      <SliderField
-        label={p("years")}
-        unit=""
-        value={setup.years}
-        min={YEARS[0]}
-        max={YEARS[1]}
-        step={0.1}
-        digits={1}
-        hint={p("years_hint")}
-        onChange={(years) => onChange({ years: clamp(years, YEARS) })}
-      />
+      {/* The clock moves this slider, so a reader who types in its field stops it first. */}
+      <div onFocusCapture={onHold}>
+        <SliderField
+          label={p("years")}
+          unit=""
+          value={setup.years}
+          min={YEARS[0]}
+          max={YEARS[1]}
+          step={0.1}
+          digits={1}
+          hint={p("years_hint")}
+          onChange={(years) => onChange({ years: clamp(years, YEARS) })}
+        />
+      </div>
       <SliderField
         label={p("panel")}
         unit="m²"
@@ -239,7 +248,7 @@ function NuclearbatteryPlay({ start }: { start: Setup }) {
           >
             {t("experiments.nuclearbattery.play.status", values)}
           </StatusLine>
-          <NuclearbatteryControls setup={setup} onChange={change} />
+          <NuclearbatteryControls setup={setup} onChange={change} onHold={() => setRunning(false)} />
           <Figures
             tiles={[
               { key: "share", label: p("share"), value: 100 * shown.efficiency, digits: 1, unit: "%" },

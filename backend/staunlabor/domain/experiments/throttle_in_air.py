@@ -114,6 +114,8 @@ class JumpFigures:
     untouched_deg: float
     #: The nose over the landing slope, degrees, whole turns taken off: −180 to 180.
     off_deg: float
+    #: When the action has to begin for the bike to land as steep as the slope, s; ``None`` where no moment does.
+    match_s: float | None
     #: Wheel and bike together, forwards positive, kg·m²/s.
     total_nms: float
 
@@ -170,7 +172,7 @@ def moment(jump: Jump, t_s: float) -> Moment:
     )
 
 
-def match_s(jump: Jump) -> float | None:
+def _match_s(jump: Jump) -> float | None:
     """When the action has to begin for the bike to land as steep as the slope; ``None`` where no moment does."""
     flight, gain, lasts = flight_s(jump), _full_gain_rad_s(jump), spin_s(jump)
     need = math.radians(-jump.slope_deg - jump.ramp_deg - jump.rate_deg_s * flight)
@@ -196,5 +198,6 @@ def figures(jump: Jump) -> JumpFigures:
         land_deg=end.pitch_deg,
         untouched_deg=jump.ramp_deg + jump.rate_deg_s * flight,
         off_deg=over,
+        match_s=_match_s(jump),
         total_nms=end.wheel_nms + end.body_nms,
     )
