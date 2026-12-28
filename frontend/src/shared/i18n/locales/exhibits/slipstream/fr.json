@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "slipstream": {
+      "at": {
+        "line": "Lors d’un contre-la-montre par équipes, les vélos roulent en file, la roue avant à 15 cm environ seulement de la roue arrière qui précède. Celui de devant doit écarter l’air. Les autres roulent dans un air qui avance déjà un peu avec eux.",
+        "watch": "Au bout d’un moment, le premier s’écarte, se laisse glisser et se replace à la fin. Ainsi chacun passe devant et peut ensuite récupérer."
+      },
+      "view_line": "Des cyclistes en file vus de côté, au-dessus de chaque place une barre pour sa résistance de l’air",
+      "view_gap": "La résistance de l’air à la première, deuxième et dernière place selon l’écart",
+      "view_group": "La vitesse d’un groupe qui se relaie, selon le nombre de cyclistes",
+      "scene": {
+        "drag": "Résistance de l’air ; en tirets : un cycliste seul, 100 %"
+      },
+      "chart": {
+        "place": "Place {{n}}",
+        "gap_axes": "Résistance de l’air selon l’écart entre les roues",
+        "group_axes": "Vitesse (km/h) selon le nombre de cyclistes",
+        "caption": "Un cycliste seul a 100 %. Les points viennent d’un calcul d’écoulement, les lignes entre eux sont de cette page. Le trait vertical est l’écart choisi ; l’axe du bas est resserré, de 5 cm à 5 m."
+      },
+      "play": {
+        "title": "Rouler en file",
+        "hint": "Comparez les barres : qui a la tâche la plus facile ? Agrandissez ensuite l’écart, ou ajoutez des cyclistes.",
+        "caption": "La file roule vers la gauche. Écarts et vélos sont à la même échelle. Les barres appartiennent aux places, pas aux cyclistes : celui de l’autre couleur passe une fois par chaque place. La zone claire ne fait qu’évoquer le sillage. Les relais sont ici bien plus rapides qu’en course, et le sol défile dix fois trop lentement.",
+        "starts": {
+          "pair": "À deux",
+          "four": "À quatre",
+          "nine": "À neuf",
+          "wide": "À 5 m"
+        },
+        "riders": "Cyclistes",
+        "riders_hint": "Ceux qui roulent en une file",
+        "gap_m": "Écart entre les roues",
+        "gap_m_hint": "De la roue arrière à la roue avant suivante. 15 cm se voient en course ; plus près, disent les chercheurs, c’est dangereux",
+        "speed_km_h": "Vitesse",
+        "speed_km_h_hint": "Les parts de la résistance de l’air restent ici les mêmes ; celle des pneus change",
+        "alone_w": "Puissance, seul",
+        "first_w": "Puissance à la place 1",
+        "second_w": "Puissance à la place 2",
+        "last_w": "Puissance à la dernière place",
+        "easiest": "Place à la moindre résistance",
+        "air_pct": "Place 2 : comme si l’air n’arrivait qu’à",
+        "turns": "Si tous se relaient devant",
+        "mean_pct": "Résistance moyenne de l’air",
+        "mean_w": "Puissance moyenne",
+        "group_km_h": "Vitesse avec la puissance de « seul »",
+        "status": {
+          "pair": "La place 2 économise {{second}} % de la puissance qu’il faudrait seul.",
+          "line": "La place 2 économise {{second}} % de la puissance qu’il faudrait seul, la place {{place}} en économise {{last}} %.",
+          "turns": "Si tous passent autant de temps devant, la puissance qui donne {{alone}} km/h seul les mène à {{group}} km/h."
+        }
+      },
+      "sweet": {
+        "answer": "Un bon tiers de la résistance de l’air, et un peu moins de la puissance. À 15 cm d’écart, le deuxième de quatre garde dans le calcul 62 % de la résistance de l’air qu’il aurait seul. À 40 km/h, il lui faut 170 W au lieu de 247 W, soit 31 % de moins. Au quatrième, 139 W suffisent, 44 % de moins. Les pneus ne roulent pas mieux dans le sillage ; c’est pourquoi on économise moins de puissance que de résistance de l’air.",
+        "behind": "Derrière un vélo, l’air avance en partie avec lui. Le deuxième a autant de résistance que si l’air ne lui arrivait qu’à 79 % de la vitesse de course. Cet abri va loin : même à 5 m, il ne reste au deuxième que 71 %. Et même le premier y gagne un peu, 2,4 % : sans personne derrière lui, une dépression le tire en arrière ; le suivant la comble en partie.",
+        "turns": "Devant, c’est donc la place la plus coûteuse, et c’est pourquoi on se relaie. Qui passe autant de temps à chaque place a en moyenne, à quatre, 64 % de la résistance de l’air. Avec les 247 W qui donnent 40 km/h seul, les quatre roulent dans le modèle à 45,9 km/h.",
+        "caption": "La vitesse d’un groupe si chacun fournit en moyenne la puissance d’un cycliste seul à 40 km/h. Écart 15 cm.",
+        "speed": "À neuf, la résistance de l’air est presque divisée par deux, à 51 %. Le groupe n’en va pas deux fois plus vite : il roule à 49,2 km/h, 23 % de plus. Car la puissance contre l’air croît avec le cube de la vitesse."
+      },
+      "model": {
+        "intro": "L’air appuie sur le cycliste par devant et l’aspire par derrière. Dans un sillage, les deux sont plus faibles : l’air arrive moins vite, et il manque moins de pression derrière lui. La part s dit ce qu’il en reste ; seul, elle vaut 1.",
+        "drag": "La résistance de l’air croît avec le carré de la vitesse. Le sillage la réduit d’une part fixe ; que celle-ci soit la même à toute vitesse, la page le suppose.",
+        "front": "Ce n’est pas toujours le dernier qui a le plus petit s. Jusqu’à cinq cyclistes, oui, aux écarts calculés, car l’abri s’élargit et s’élève jusque vers le cinquième. Dans les files plus longues, c’est le plus souvent l’avant-dernier ou celui d’avant qui a la tâche la plus facile : au dernier, il manque quelqu’un derrière pour combler la dépression.",
+        "power": "La puissance est la force fois la vitesse. À la résistance de l’air s’ajoute la résistance au roulement des pneus. Elle dépend du poids et ne change pas dans un sillage.",
+        "power_numbers": "Seul à 40 km/h, dans le modèle, 44 W sur 247 W vont dans les pneus, soit 18 %. À 20 km/h, c’est 46 %. C’est pourquoi le sillage profite surtout quand on va vite : le deuxième de quatre économise 21 % de la puissance à 20 km/h et 35 % à 60 km/h.",
+        "measured": "Est-ce conforme à de vrais cyclistes ? Pour le deuxième à peu près, plus loin moins. Sur route, à 40 km/h derrière un autre, des cyclistes ont eu besoin de 27 % d’oxygène en moins (± 7 %) ; dans le modèle, c’est 29 % de puissance en moins, ce qui n’est pas tout à fait la même chose. Mais derrière deux ou quatre autres, ils n’économisaient pas davantage, alors que dans le modèle, si. À l’arrière d’un groupe de huit, en revanche, c’était 39 % (± 6 %), dans le modèle au bout d’une file de huit 48 %. Sur piste, à 60 km/h, le deuxième fournissait 70,8 % de la puissance du premier, dans le modèle 67 % ; le quatrième 64,0 %, dans le modèle 52 %. La page montre donc plutôt ce qui est possible en roulant calmement en ligne exacte.",
+        "peloton": "Un peloton serré, où beaucoup roulent côte à côte et en quinconce, économise encore plus : pour 121 cyclistes, le même groupe de recherche a calculé en moyenne 21 à 22 % de la résistance de l’air d’un cycliste seul.",
+        "to_vformation": "Les oies ne volent pas l’une derrière l’autre mais en biais, et économisent autrement :",
+        "to_pedal": "Combien de temps les jambes fournissent quelle puissance :"
+      },
+      "computed": {
+        "table": "Cette page ne calcule pas elle-même la résistance de l’air. En 2018, Blocken, Toparlar, van Druenen et Andrianne ont calculé l’écoulement autour de deux à neuf cyclistes, pour cinq écarts de 5 cm à 5 m et à 54 km/h. Entre eux, la page trace des droites sur le logarithme de l’écart. En soufflerie, le modèle d’un cycliste seul, ramené à la taille réelle, avait une résistance de 33,43 N ; le calcul donnait 33,60 N. À quatre, le calcul s’écartait davantage : en soufflerie, le deuxième avait environ 19 N, lus sur le diagramme, au lieu des 21 N calculés.",
+        "group": "Qui passe autant de temps à chaque place a en moyenne la moyenne de toutes les parts. On cherche la vitesse à laquelle cette puissance moyenne égale celle d’un cycliste seul à la vitesse choisie.",
+        "solved": "La page la trouve par dichotomie : elle essaie le milieu entre trop lent et trop rapide, soixante fois de suite.",
+        "left_out": "Laissés de côté : le vent latéral (on roule alors en biais) ; les côtes ; ce que perd la chaîne ; des cyclistes de tailles différentes ; le retour en arrière à côté de la file ; et que personne ne tient l’écart exactement. Dans le calcul des chercheurs non plus, les jambes ne bougeaient pas. Sont supposés 8 kg pour le vélo et la résistance au roulement ; le cycliste pèse 72 kg, comme celui qui a été mesuré pour le modèle."
+      },
+      "symbols": {
+        "v": "vitesse des cyclistes",
+        "n": "nombre de cyclistes",
+        "mean": "part moyenne sur toutes les places",
+        "P0": "puissance en roulant seul",
+        "R": "résistance au roulement des pneus",
+        "F": "résistance de l’air",
+        "s": "part de la résistance de l’air qui reste dans le sillage",
+        "k": "résistance de l’air d’un cycliste seul divisée par le carré de la vitesse",
+        "rho": "masse volumique de l’air, 1,225 à 15 °C",
+        "cwA": "surface de traînée du cycliste et du vélo, 0,2426",
+        "P": "puissance aux roues",
+        "Cr": "coefficient de roulement, 0,005",
+        "m": "masse du cycliste et du vélo, 80",
+        "g": "accélération de la pesanteur",
+        "sn": "part à la dernière place"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "slipstream_v": "vitesse des cyclistes",
+        "slipstream_n": "nombre de cyclistes",
+        "slipstream_mean": "part moyenne sur toutes les places",
+        "slipstream_P0": "puissance en roulant seul",
+        "slipstream_R": "résistance au roulement des pneus",
+        "slipstream_si": "part de la résistance de l’air à la place i",
+        "slipstream_e": "économie de puissance à la deuxième place",
+        "slipstream_q": "puissance du deuxième par rapport au premier",
+        "slipstream_t": "puissance moyenne dans le groupe par rapport à seul",
+        "slipstream_P1": "puissance à la place 1",
+        "slipstream_P2": "puissance à la place 2",
+        "slipstream_Pi": "puissance à la place i",
+        "slipstream_a": "résistance moyenne de l’air divisée par le carré de la vitesse"
+      },
+      "cases": {
+        "slipstream": {
+          "nine": {
+            "title": "Neuf en file : 51 % en moyenne",
+            "setting": "9 cyclistes, 15 cm d’écart.",
+            "reads": "Blocken et d’autres : la résistance moyenne de la file descend à environ 51 % avec neuf cyclistes.",
+            "why": "Vérifie que la page a bien repris et moyenné les valeurs de chaque cycliste."
+          },
+          "wide": {
+            "title": "À 5 m : encore 71 %",
+            "setting": "5 cyclistes, 5 m d’écart.",
+            "reads": "Blocken et d’autres : à 5 m d’écart, la moyenne de cinq cyclistes n’est que de 71 %.",
+            "why": "Vérifie l’autre bout du curseur de l’écart."
+          },
+          "oxygen": {
+            "title": "Mesuré sur route : 27 % d’oxygène en moins",
+            "setting": "2 cyclistes, 15 cm d’écart, 40 km/h.",
+            "reads": "McCole et d’autres : derrière un cycliste à 40 km/h, la consommation d’oxygène baissait de 27 % (± 7 %).",
+            "why": "Vérifie l’économie du deuxième sur des personnes. On compare de la puissance à de l’oxygène, d’où une tolérance égale à la dispersion de la mesure."
+          },
+          "track": {
+            "title": "Mesuré sur piste : 70,8 % pour le deuxième",
+            "setting": "4 cyclistes, 15 cm d’écart, 60 km/h.",
+            "reads": "Broker, Kyle et Burke : 607 W devant, 430 W à la place 2, soit 70,8 %.",
+            "why": "Vérifie la puissance à la place 2 face à une équipe de poursuite. Le résumé ne dit pas à quel écart elle roulait, d’où une tolérance de 8 %."
+          },
+          "team": {
+            "title": "À quatre : environ 75 % de la puissance",
+            "setting": "4 cyclistes, 15 cm d’écart, 60 km/h.",
+            "reads": "Broker, Kyle et Burke : un membre de l’équipe a besoin d’environ 75 % de l’énergie d’un cycliste seul à la même vitesse.",
+            "why": "Vérifie les relais. Le modèle arrive à 67 %, car il accorde au troisième et au quatrième plus que ce qui a été mesuré sur piste ; 12 % sont tolérés."
+          },
+          "speed": {
+            "title": "Quatre avec la puissance de 40 km/h : 45,9 km/h",
+            "setting": "4 cyclistes, 15 cm d’écart, 40 km/h.",
+            "reads": "Blocken et d’autres : seul, c’est 33,43 N en soufflerie ; les parts des quatre sont dans leur figure 10.",
+            "why": "Vérifie que la dichotomie trouve la bonne vitesse.",
+            "step": "La moyenne des quatre parts, 97,6, 61,8, 50,2 et 46,6 %, est 64,05 %. L’équation a·v³ + R·v = P₀ est alors une cubique sans terme carré. La formule de Cardan la résout exactement, sans essais ; fois 3,6 donne des km/h."
+          }
+        }
+      }
+    }
+  }
+}

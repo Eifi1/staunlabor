@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "spacegyros": {
+      "at": {
+        "station": "Die Internationale Raumstation fliegt flach über der Erde. Sie soll sich kopfüber drehen, ohne Triebwerke. An ihrem Gerüst laufen vier schwere Räder, die Kreisel, mit je 6600 Umdrehungen pro Minute. Motoren können ihre Achsen in jede Richtung kippen.",
+        "task": "Kippt ein Motor die Achse eines Kreisels, dreht sich im Gegenzug die Station. Das geht, bis alle Kreisel in dieselbe Richtung zeigen. Probieren Sie aus, wie schnell und wie langsam sich die Station drehen darf."
+      },
+      "view_scene": "Links die Raumstation von der Seite über der Erde, rechts ihre Kreisel rund um die Drehachse",
+      "view_held": "Der Drehimpuls in den Kreiseln im Lauf der Zeit",
+      "view_parts": "Was die Schwerkraft gibt, was das Drehen braucht und was die Kreisel halten",
+      "view_need": "Was die Kreisel höchstens halten müssen, je nach Dauer der Drehung",
+      "scene": {
+        "earth": "Erde",
+        "flight": "Flugrichtung",
+        "pull": "Schwerkraft: {{torque}} N·m",
+        "gyros": "Die Kreisel",
+        "tilt": "gekippt um {{tilt}}°",
+        "full": "zu {{share}} % voll"
+      },
+      "chart": {
+        "held": "Drehimpuls in den Kreiseln (N·m·s)",
+        "full": "voll",
+        "minutes": "Minuten seit dem Start",
+        "caption": "Die Kurve zeigt, was die Kreisel halten; an den gestrichelten Linien sind sie voll. Grau hinterlegt ist die halbe Stunde nach der Drehung. Die feine Fortsetzung ist, was sie noch hätten halten müssen; sie kann über das Bild hinausgehen. Der senkrechte Strich ist der Augenblick im Bild darüber.",
+        "spin": "Drehimpuls (N·m·s)",
+        "given": "von der Schwerkraft",
+        "turning": "für das Drehen",
+        "rest": "in den Kreiseln",
+        "need": "Höchstens in den Kreiseln (N·m·s)",
+        "length": "Dauer der Drehung in Minuten"
+      },
+      "play": {
+        "title": "Drehen Sie die Raumstation",
+        "hint": "Stellen Sie ein, wie weit und wie lange sich die Station drehen soll, und starten Sie. Zehn Minuten vergehen in einer Sekunde. Sind die Kreisel voll, endet der Lauf.",
+        "caption": "Links dreht sich die Station mit der Nase nach unten; der gebogene Pfeil ist das Drehmoment der Schwerkraft. Rechts sitzt auf jedem Pfeil ein Kreisel. Die gestrichelte Linie ist die Drehachse, hier aufrecht gezeichnet: Links zeigt sie auf Sie zu. Die Kreisel klappen zu ihr hin wie ein Schirm.",
+        "minutes": "Dauer der Drehung",
+        "minutes_hint": "so lange braucht die Station vom Stillstand bis wieder zum Stillstand",
+        "angle_deg": "Winkel",
+        "angle_deg_hint": "180° heisst kopfüber",
+        "gyros": "Kreisel in Betrieb",
+        "pull": "Schwerkraft zieht ungleich",
+        "pull_hint": "Unten zieht sie stärker als oben, und das dreht die Station. Ausgeschaltet: als wäre die Erde weit weg.",
+        "most": "Die ganze Drehung verlangt höchstens",
+        "capacity": "Die Kreisel fassen",
+        "fastest": "Schnellste Drehung",
+        "deg_min": "°/min",
+        "hold": "Schwerkraft am Ende (mit Minus: zurück)",
+        "status": {
+          "ready": "Die Station liegt flach und im Gleichgewicht. Ihre Kreisel zeigen rundum nach aussen und heben sich auf.",
+          "turning": "Nach {{min}} min hat sich die Station um {{angle}}° gedreht. Die Kreisel sind um {{tilt}}° gekippt und zu {{share}} % voll.",
+          "full_turning": "Nach {{min}} min, bei {{angle}}°, zeigen alle Kreisel in dieselbe Richtung: voll. Das Drehen braucht mehr Schwung, als sie und die Schwerkraft liefern. Jetzt müssten Triebwerke helfen.",
+          "full_pull": "Nach {{min}} min, bei {{angle}}°, zeigen alle Kreisel in dieselbe Richtung: voll. Die Schwerkraft gibt mehr Schwung, als das Drehen braucht. Jetzt müssten Triebwerke helfen.",
+          "full_back": "Nach {{min}} min, bei {{angle}}°, zeigen alle Kreisel in dieselbe Richtung: voll. Die Schwerkraft zieht die Station zu lange zurück. Jetzt müssten Triebwerke helfen.",
+          "full_holding": "Die Station ist um {{angle}}° gedreht, aber nicht im Gleichgewicht. Sie dort zu halten, hat die Kreisel gefüllt: Nach {{min}} min zeigen alle in dieselbe Richtung.",
+          "holding": "Die Station ist um {{angle}}° gedreht, aber nicht im Gleichgewicht. Die Schwerkraft dreht mit {{torque}} N·m, und die Kreisel halten dagegen, bis sie nach {{min}} min voll sind.",
+          "done": "Nach {{min}} min ist die Station um {{angle}}° gedreht. Die Kreisel sind wieder leer, und nichts dreht an der Station: So kann sie bleiben."
+        }
+      },
+      "model": {
+        "intro": "Das Modell ist die Raumstation vom März 2007, 211 Tonnen schwer, als starrer Körper. Sie dreht sich in der Ebene ihrer Bahn. Jedes laufende Rad hat Drehimpuls, Schwung im Kreis, und der zeigt entlang seiner Achse. Am Anfang zeigen die Achsen der Kreisel rundum nach aussen, und die Drehimpulse heben sich auf.",
+        "held": "So viel Drehimpuls halten die Kreisel zusammen entlang der Drehachse, wenn jeder um δ zu ihr hin gekippt ist.",
+        "limit": "Jeder Kreisel hat 4760 N·m·s. Bei δ = 90° zeigen alle vier in dieselbe Richtung und halten zusammen 19 040 N·m·s. Mehr geht nicht: Man sagt, sie sind gesättigt. Um sie zu leeren, braucht es ein Drehmoment von aussen: von Triebwerken oder, wie bei der echten Drehung vom März 2007, von der Schwerkraft.",
+        "gravity": "Das Drehmoment der Schwerkraft auf die Station. Flach (0°), senkrecht (90°) und kopfüber (180°) ist es null, bei 45° am grössten.",
+        "why": "Die Schwerkraft zieht am unteren Ende etwas stärker als am oberen. Bei 45° macht das 57.4 N·m, so viel, wie wenn man an einem Schraubenschlüssel von einem Meter mit der Gewichtskraft von knapp 6 kg zieht. Aber es hört nicht auf: Schräg bei 45° gehalten, füllt es die leeren Kreisel in 5.5 Minuten. Schon 1° neben dem Gleichgewicht sind sie nach 2.6 Stunden voll.",
+        "balance": "Was die Kreisel halten: alles, was die Schwerkraft bis dahin gegeben hat, weniger das, was die Station zum Drehen braucht.",
+        "empty": "Bei 180° nimmt die Schwerkraft in der zweiten Hälfte zurück, was sie in der ersten gegeben hat. Am Ende sind die Kreisel leer. Bei 90° fehlt die zweite Hälfte: Auf diesem Weg gelingt die Drehung im Modell nie, wie lange sie auch dauert (20 bis 240 Minuten).",
+        "real": "Ganz flach lag die echte Station nicht: Ihre Massen sitzen schief, und nach diesen Zahlen ist sie im Gleichgewicht um 8.2° gekippt. Geflogen ist sie mit 8.5° und 8°. Die Seite zählt den Winkel vom Gleichgewicht aus.",
+        "to_wheel": "Statt die Achse zu kippen, kann man ein Rad auch schneller drehen lassen. So macht es ein Weltraumteleskop:",
+        "to_swivel": "Ein laufendes Rad kippen und sich dabei drehen, das geht auch auf einem Stuhl:"
+      },
+      "computed": {
+        "numbers": "Masse und Trägheitsmomente stehen in einem Bericht zum Flug vom März 2007, der Drehimpuls eines Kreisels in einem NASA-Tagungsband von 2010. Das Trägheitsmoment sagt, wie schwer sich etwas drehen lässt: Um die Drehachse sind es 37.9 Millionen kg·m². Einmal um die Erde braucht die Station 91 Minuten.",
+        "path": "Der Weg ist vorgegeben: Die Drehung beginnt und endet sanft und ist in der Mitte am schnellsten.",
+        "integral": "Das Integral rechnet die Seite mit der Simpsonregel in 120 Stücken, den Augenblick, in dem die Kreisel voll sind, findet sie durch wiederholtes Halbieren. Alles andere ist eine geschlossene Formel.",
+        "without": "Ohne Schwerkraft zählt nur das Drehen, und auf diesem sanften Weg geht es nicht schneller als so. Für 180° mit vier Kreiseln sind es 208.5 Minuten.",
+        "left_out": "Weggelassen ist, dass eine solche Drehung die Station auch etwas aus ihrer Ebene kippt, der Druck der dünnen Luft, Sonnensegel, die sich mitdrehen, wie die echte Steuerung die Arbeit auf die Kreisel verteilt und wie schnell sich die Kreisel kippen lassen. Den Weg der Drehung und die halbe Stunde danach hat die Seite gewählt."
+      },
+      "sweet": {
+        "answer": "Sie kippt die Achsen ihrer Kreisel. Was die Kreisel an Schwung in die eine Richtung bekommen, bekommt die Station in die andere. Das Kippen besorgen Elektromotoren, Treibstoff braucht es keinen. Aber die Station ist schwer: Selbst wenn alle vier in dieselbe Richtung zeigen, reicht ihr Schwung allein nur für 1.7° pro Minute.",
+        "gravity": "Bei einer Drehung um 180° in 80 Minuten dreht sie in der Mitte aber mit 4.5° pro Minute. Das geht, weil die Schwerkraft mithilft: Sie will die Station senkrecht stellen. Bis dahin treibt sie die Drehung an, danach bremst sie. Die Kreisel halten nur den Unterschied.",
+        "parts": "Die Drehung um 180° in 80 Minuten: Die Schwerkraft gibt bis zu 60 400 N·m·s, das Drehen braucht bis zu 49 600, und in den Kreiseln bleiben höchstens 14 800. Gestrichelt: voll.",
+        "window": "Darum geht es weder zu schnell noch zu langsam. In 60 Minuten braucht das Drehen zu viel, und die Kreisel sind schon nach 12 Minuten voll. In 120 Minuten gibt die Schwerkraft zu viel, und sie sind nach 41 Minuten voll. Im Modell gelingt es in 73 bis 86 Minuten, mit drei Kreiseln nur in 82 und mit zweien gar nicht.",
+        "need": "Was vier Kreisel bei 180° höchstens halten müssen, je nach Dauer. Nur wo die Kurve unter der gestrichelten Linie liegt, reichen sie.",
+        "flown": "Die echte Station hat sich am 3. März 2007 um 180° gedreht, ohne Treibstoff und mit nur drei Kreiseln. Sie tat es anders als hier: um ihre aufrechte Achse, so dass sie danach rückwärts flog, auf einem krummen, vorausberechneten Weg, in 10 000 Sekunden, gut 2.7 Stunden. Die Kreisel waren nie mehr als zu 76 % voll. Dieselbe Drehung mit Triebwerken hatte zwei Monate vorher rund 50 kg Treibstoff gekostet."
+      },
+      "symbols": {
+        "H": "Drehimpuls, den die Kreisel zusammen halten",
+        "h": "Drehimpuls eines Kreisels",
+        "N": "Zahl der Kreisel",
+        "delta": "Winkel, um den jeder zur Drehachse hin gekippt ist",
+        "M": "Drehmoment der Schwerkraft",
+        "n": "Winkelgeschwindigkeit der Station auf ihrer Bahn",
+        "dJ": "Unterschied zwischen dem grössten und dem kleinsten Trägheitsmoment in der Ebene der Drehung",
+        "theta": "Winkel, um den die Station schon gedreht ist",
+        "J": "Trägheitsmoment der Station um die Drehachse",
+        "t": "Zeit seit dem Start",
+        "dtheta": "Winkelgeschwindigkeit der Drehung",
+        "Theta": "Winkel der ganzen Drehung",
+        "T": "Dauer der Drehung",
+        "Tmin": "kürzeste Dauer ohne Schwerkraft, auf diesem Weg"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spacegyros": {
+          "capacity": {
+            "title": "Vier Kreisel fassen 18 981 N·m·s",
+            "setting": "Vier Kreisel, alle in dieselbe Richtung gekippt.",
+            "reads": "NASA-Bericht von 2003: Jeder Kreisel hat 4745 N·m·s, vier zusammen halten höchstens 18 981. Ein Tagungsbeitrag von 2010 gibt einem Kreisel 4760; damit rechnet die Seite.",
+            "why": "Prüft, wann die Kreisel voll sind."
+          },
+          "torque": {
+            "title": "Ein Kreisel dreht mit 258 N·m",
+            "setting": "Ein Kreisel, dessen Achse mit 3.1° pro Sekunde gekippt wird.",
+            "reads": "Tagungsbeitrag von 2010: Ein Kreisel kann mit 258 N·m drehen. NASA-Bericht von 2003: Schneller als 3.1° pro Sekunde wird er nicht gekippt.",
+            "why": "Prüft den Drehimpuls eines Kreisels an dem Drehmoment, das er beim Kippen ausübt."
+          },
+          "balance": {
+            "title": "Die Station fliegt um 8.5° gekippt",
+            "setting": "Die Trägheitsmomente vom März 2007.",
+            "reads": "Bericht zum Flug: Vor der Drehung war die Station um 8.5° geneigt, danach um 8°.",
+            "why": "Prüft das Gleichgewicht, von dem aus die Seite zählt. Die echte Station gleicht auch den Druck der dünnen Luft aus; deshalb dürfen es 5 % Unterschied sein."
+          },
+          "hold": {
+            "title": "Schräg bei 45°: 57.4 N·m",
+            "setting": "45° in 30 Minuten; die Schwerkraft am Ende.",
+            "reads": "NASA-Bericht von 2003: Das Drehmoment der Schwerkraft folgt aus 3n² und den Trägheitsmomenten; diese stehen im Bericht zum Flug von 2007, n in einer Arbeit über solche Drehungen.",
+            "why": "Prüft das Drehmoment der Schwerkraft.",
+            "step": "In der Ebene der Drehung wird aus 3n² mal Kreuzprodukt die Formel oben. ΔJ ist der Abstand der beiden Lösungen der quadratischen Gleichung für die Hauptträgheitsmomente, 29.1 Millionen kg·m²; mit sin 90° = 1 bleiben 57.4 N·m."
+          },
+          "still": {
+            "title": "Ohne Schwerkraft: 180° in 209 Minuten",
+            "setting": "180° in 209 Minuten, Schwerkraft ausgeschaltet.",
+            "reads": "Bericht zum Flug: das Trägheitsmoment um die Querachse.",
+            "why": "Prüft, was das Drehen allein verlangt.",
+            "step": "Auf dem Weg dieser Seite ist die Drehung in der Mitte doppelt so schnell wie im Durchschnitt, also 2Θ/T. Mal das Trägheitsmoment sind das 18 999 N·m·s, knapp weniger, als vier Kreisel fassen."
+          },
+          "back": {
+            "title": "Kopfüber sind die Kreisel wieder leer",
+            "setting": "180° in 80 Minuten.",
+            "reads": "NASA-Bericht von 2003: Das Drehmoment der Schwerkraft folgt aus 3n², den Trägheitsmomenten und der Richtung zur Erde. Es hängt also nur davon ab, wie die Station zur Erde steht.",
+            "why": "Prüft das Integral über das Drehmoment.",
+            "step": "Zu jedem Winkel vor 90° gehört einer danach, bei dem die Schwerkraft gleich stark in die andere Richtung dreht und den die Station gleich schnell durchläuft. Über die ganze Drehung hebt sich alles auf: 0 N·m·s."
+          }
+        }
+      },
+      "symbols": {
+        "spacegyros_H": "Drehimpuls, den die Kreisel zusammen halten",
+        "spacegyros_h": "Drehimpuls eines Kreisels",
+        "spacegyros_M": "Drehmoment der Schwerkraft",
+        "spacegyros_n": "Winkelgeschwindigkeit der Station auf ihrer Bahn",
+        "spacegyros_theta": "Winkel, um den die Station schon gedreht ist",
+        "spacegyros_dJ": "Unterschied zwischen dem grössten und dem kleinsten Trägheitsmoment in der Ebene der Drehung",
+        "spacegyros_J": "Trägheitsmoment der Station um die Drehachse",
+        "spacegyros_Theta": "Winkel der ganzen Drehung",
+        "spacegyros_t": "Zeit seit dem Start",
+        "spacegyros_ddelta": "Winkelgeschwindigkeit, mit der die Achse gekippt wird",
+        "spacegyros_T": "Drehmoment eines Kreisels auf die Station",
+        "spacegyros_eps": "Winkel, um den die Station im Gleichgewicht gekippt ist",
+        "spacegyros_Ixz": "Deviationsmoment: wie schief die Massen sitzen",
+        "spacegyros_Iz": "Trägheitsmoment um die aufrechte Achse",
+        "spacegyros_Ix": "Trägheitsmoment um die Längsachse",
+        "spacegyros_time": "Dauer der Drehung"
+      }
+    }
+  }
+}

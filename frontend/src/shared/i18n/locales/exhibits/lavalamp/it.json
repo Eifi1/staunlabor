@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "lavalamp": {
+      "at": {
+        "lamp": "In un vetro pieno d’acqua c’è un pezzo di cera, e sotto è accesa una lampadina. Dopo un po’ una pallina si stacca dal fondo e sale. In alto resta per un po’, poi riaffonda. E così avanti, finché la lampada è accesa.",
+        "page": "Qui le palline di cera sono tre: una piccola, una media e una grande. L’acqua è calda in basso e più fresca in alto. Regolate voi l’una e l’altra cosa, e anche quanto pesa la cera."
+      },
+      "view_lamp": "Lampada lava con tre palline di cera di grandezza diversa nell’acqua; in ognuna una freccia mostra se è più leggera o più pesante dell’acqua accanto",
+      "view_chart": "Grafico: la densità della cera e dell’acqua da 28 a 68 °C; la linea della cera scende più ripida e incrocia quella dell’acqua",
+      "play": {
+        "title": "Regolare la lampada",
+        "hint": "Aspettate che la pallina piccola salga. Poi rendete la lampada troppo fredda o troppo calda.",
+        "caption": "La freccia in una pallina mostra da che parte è spinta. Sul fondo e in cima la pallina resta finché la freccia non si gira. Alla linea tratteggiata l’acqua è calda quanto basta perché cera alla stessa temperatura pesi uguale.",
+        "chart_caption": "Il punto pieno è la pallina media, l’anello l’acqua accanto. Se il punto sta più in basso dell’anello, la pallina sale. La fascia grigia va dalla temperatura in cima alla lampada a quella sul fondo.",
+        "speeds": {
+          "x1": "Tempo reale",
+          "x20": "20 volte più veloce",
+          "x60": "60 volte più veloce"
+        },
+        "lamps": {
+          "right": "Lampada che funziona",
+          "cool": "Troppo fredda",
+          "hot": "Troppo calda"
+        },
+        "foot_c": "Acqua in basso",
+        "drop_k": "Più fresca in alto di",
+        "heavy_pct": "Liquido pesante nella cera",
+        "heavy_hint": "La sua parte del peso. Senza, la cera galleggia sempre.",
+        "tiles": {
+          "even": "Stesso peso a",
+          "at_foot": "Cera meno acqua, in basso",
+          "at_top": "Cera meno acqua, in alto",
+          "small": "Un giro, pallina piccola",
+          "middle": "Un giro, pallina media",
+          "large": "Un giro, pallina grande"
+        },
+        "no_round": {
+          "lies": "resta in basso",
+          "floats": "resta in alto",
+          "goes": "torna indietro a metà strada"
+        },
+        "status": {
+          "warms": "La pallina media è sul fondo e si scalda: {{t}} °C. A {{go}} °C sale.",
+          "rises": "La pallina media sale, a {{t}} °C.",
+          "cools": "La pallina media è in cima e si raffredda: {{t}} °C. A {{go}} °C affonda.",
+          "sinks": "La pallina media affonda, a {{t}} °C.",
+          "turns": "La pallina media è a {{t}} °C. In questa lampada torna indietro prima di arrivare all’altro capo.",
+          "lies": "Nemmeno in basso, dove l’acqua è più calda, questa cera diventa più leggera dell’acqua: affonda e resta sul fondo.",
+          "floats": "Nemmeno in alto, dove l’acqua è più fresca, questa cera diventa più pesante dell’acqua: sale e resta in cima."
+        }
+      },
+      "scene": {
+        "even": "{{t}} °C: stesso peso",
+        "top": "in alto {{t}} °C",
+        "foot": "in basso {{t}} °C",
+        "lighter": "più leggera dell’acqua accanto",
+        "heavier": "più pesante dell’acqua accanto"
+      },
+      "chart": {
+        "wax": "cera con liquido pesante",
+        "water": "acqua",
+        "axis": "Temperatura in °C; a sinistra, g per litro"
+      },
+      "model": {
+        "expands": "Ciò che si scalda si dilata: un litro pesa di meno. Vale per la cera e per l’acqua, ma la cera si dilata circa il doppio. Scaldandosi diventa quindi leggera più in fretta dell’acqua.",
+        "even": "Per questo c’è una temperatura a cui le due pesano uguale: 49,3 °C in questa lampada. Se è più fredda, la cera affonda in acqua calda quanto lei; se è più calda, viene a galla. Non è mai molto: un grado di scarto vale mezzo grammo su un litro che pesa circa un chilogrammo.",
+        "push": "Con questa forza una pallina è spinta verso l’alto. Conta l’acqua che ha proprio accanto. Se la cera è più densa di quell’acqua, F è negativa e la pallina affonda.",
+        "round": "In basso l’acqua è sopra i 49,3 °C, in alto sotto. Una pallina ferma sul fondo si scalda, diventa più leggera dell’acqua e sale. In alto cede il suo calore, diventa più pesante dell’acqua e affonda. In basso tutto ricomincia.",
+        "warms": "La pallina si avvicina alla temperatura dell’acqua, prima in fretta e poi sempre più piano. Nel tempo τ la differenza si riduce a poco più di un terzo.",
+        "waits": "Un giro è quasi tutto attesa. Nel modello la pallina media impiega 6,2 minuti e per il 93 % sta sul fondo o in cima; la salita dura 13 secondi. La pallina grande è larga il doppio della piccola e impiega 3,6 volte tanto, perché il calore ha più strada da fare e più cera da scaldare."
+      },
+      "computed": {
+        "stuff": "La paraffina liquida pura pesa solo 769 g al litro a 40 °C e galleggia sempre. Si calcola con l’ottadecano, una paraffina dalle proprietà ben misurate, e con il tetracloruro di carbonio. È il liquido pesante del brevetto della lampada, del 1968, circa il 60 % più denso dell’acqua. È tossico; le lampade per gli Stati Uniti non lo contengono più dal 1970. Di che cosa è fatta oggi la cera, i produttori lo tengono segreto.",
+        "mix": "La densità della miscela: i due volumi si sommano. La densità dell’acqua segue una formula di Kell del 1975.",
+        "lag": "Tanto impiega una pallina a scaldarsi. Il calore deve attraversare il sottile strato d’acqua intorno alla pallina e la cera stessa. Per l’acqua vale una formula di Ranz e Marshall: se la pallina si muove, si fa più in fretta.",
+        "moves": "Il moto della pallina. Con lei si muove un po’ d’acqua, la metà di quella che sposta. La resistenza viene dalla formula di Schiller e Naumann.",
+        "numbers": "Nel modello la pallina media lascia il fondo a 52,6 °C e la cima a 45,7 °C. Un giro dura 3,2 minuti per la pallina piccola e 11,8 per la grande. Si calcola a passi di un ventesimo di secondo.",
+        "left_out": "In una lampada vera la cera sul fondo è un’unica massa, si allunga in colonne e si strozza; quanto grande diventa una goccia lo decide la tensione superficiale, e una spirale di filo metallico sul fondo aiuta le gocce a riunirsi. Qui sono palline che non si badano. La loro grandezza, i 20 cm di percorso e il raffreddamento uniforme dell’acqua verso l’alto li abbiamo scelti noi, come la parte di liquido pesante, 45,4 %. Non sono calcolate le correnti nell’acqua, quelle dentro le palline e il riscaldamento iniziale della lampada. Intorno a una pallina ferma l’acqua qui è del tutto immobile. In realtà accanto a lei si mette in moto e porta o toglie il calore più in fretta: secondo una formula usuale le attese sarebbero più brevi di poco più del 40 %. L’ottadecano puro fonde già a 28 °C, la miscela di questa pagina ancora prima; la cera di una lampada vera a temperatura ambiente è solida o molto densa."
+      },
+      "sweet": {
+        "difference": "A muovere la lampada non è il calore, ma la differenza. Se l’acqua è troppo calda dappertutto, la cera galleggia in alto e lì resta. Se è troppo fredda dappertutto, resta sul fondo. La lampada funziona solo se la temperatura a cui le due pesano uguale sta tra quella in basso e quella in alto. Il calore deve entrare dal basso e uscire dall’alto.",
+        "recipe": "Perché accada, la cera deve pesare quasi esattamente quanto l’acqua. Un decimo di punto percentuale in più di liquido pesante sposta già la temperatura di 1,3 gradi, un punto intero di 14 gradi: allora la cera resterebbe sul fondo di questa lampada.",
+        "over": "A 49,3 °C una pallina non sale ancora. Anche l’acqua in basso è calda e perciò leggera; la pallina deve arrivare a 52,6 °C per essere ancora più leggera. In alto, al contrario, deve raffreddarsi fino a 45,7 °C. Una volta partita, l’acqua intorno è più fresca e più pesante a ogni centimetro, e questo continua a spingerla in su.",
+        "wait": "Tanto aspetta una pallina a un capo della lampada, finché passa dalla temperatura T₁ a T₂. Più T₂ è vicina alla temperatura dell’acqua, più l’attesa è lunga.",
+        "real": "Nel 2009 Balázs Gyüre e Imre Jánosi, di Budapest, descrissero una lampada di acqua salata e olio di silicone, scaldata in basso e raffreddata in alto. Anche lì bolle calde salivano, restavano un po’ in cima e riaffondavano fredde, secondo un articolo che ne parla per due settimane, come un orologio. In una lampada comprata tutto è meno regolare.",
+        "link_convection": "Anche senza cera un liquido scaldato dal basso si mette in moto:",
+        "link_lake": "Sotto i quattro gradi l’acqua fa il contrario e raffreddandosi diventa più leggera:"
+      },
+      "symbols": {
+        "F": "forza verso l’alto sulla pallina",
+        "rhoW": "densità dell’acqua accanto alla pallina",
+        "rho": "densità della cera",
+        "V": "volume della pallina",
+        "g": "accelerazione di gravità",
+        "T": "temperatura della pallina",
+        "Tw": "temperatura dell’acqua accanto",
+        "t": "tempo",
+        "tau": "tempo in cui la differenza si riduce a poco più di un terzo",
+        "h": "parte del liquido pesante nel peso",
+        "rhoL": "densità della cera pura",
+        "rhoS": "densità del liquido pesante",
+        "c": "calore che scalda un chilogrammo di un grado",
+        "R": "raggio della pallina",
+        "alpha": "passaggio del calore attraverso l’acqua intorno alla pallina",
+        "lambda": "conducibilità termica della cera",
+        "v": "velocità verso l’alto",
+        "W": "resistenza dell’acqua",
+        "tWait": "tempo di attesa",
+        "T1": "temperatura della pallina all’inizio",
+        "T2": "temperatura a cui si stacca"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "lavalamp_T": "temperatura",
+        "lavalamp_T0": "temperatura a cui le due pesano uguale",
+        "lavalamp_rho": "densità della cera",
+        "lavalamp_rhoW": "densità dell’acqua",
+        "lavalamp_rhoL": "densità della cera pura",
+        "lavalamp_rhoS": "densità del liquido pesante",
+        "lavalamp_h": "parte del liquido pesante nel peso",
+        "lavalamp_beta": "dilatazione dell’acqua",
+        "lavalamp_t": "tempo",
+        "lavalamp_Tw": "temperatura dell’acqua",
+        "lavalamp_tau": "tempo che la pallina impiega a scaldarsi",
+        "lavalamp_V": "volume della pallina",
+        "lavalamp_v": "velocità",
+        "lavalamp_F": "forza verso l’alto",
+        "lavalamp_W": "resistenza dell’acqua"
+      },
+      "cases": {
+        "lavalamp": {
+          "works": {
+            "title": "La lampada funziona tra 45 e 50 °C",
+            "setting": "La lampada della pagina.",
+            "reads": "La temperatura a cui cera e acqua pesano uguale.",
+            "why": "Verifica che il modello si capovolga dove, secondo il brevetto, la lampada funziona. Per questo abbiamo scelto la parte di liquido pesante; è ammesso tutto l’intervallo del brevetto, 2,5 gradi in più o in meno."
+          },
+          "water": {
+            "title": "A 50 °C l’acqua si dilata dello 0,45 per mille per grado",
+            "setting": "Acqua a 50 °C dappertutto.",
+            "reads": "Di quanto l’acqua diventa più leggera da 49 a 51 °C, per grado.",
+            "why": "Verifica la formula della densità dell’acqua con una tabella. I suoi valori sono arrotondati; è ammesso il 2 %."
+          },
+          "heavy": {
+            "title": "Il liquido pesante è il 60 % più denso dell’acqua",
+            "setting": "La lampada della pagina.",
+            "reads": "La densità del tetracloruro di carbonio diviso quella dell’acqua, entrambe a 20 °C.",
+            "why": "Verifica il liquido che rende pesante la cera. La fonte dice «circa il 60 %»; è ammesso l’1 %."
+          },
+          "even": {
+            "title": "Stesso peso a 49,3 °C, a mano",
+            "setting": "La lampada della pagina.",
+            "reads": "La temperatura a cui cera e acqua pesano uguale.",
+            "why": "Verifica dove si incrociano le due linee, con le densità dell’acqua del NIST, l’istituto americano delle norme. È ammesso l’uno per mille.",
+            "step": "A 45 °C un litro di cera pesa 2,24 g più dell’acqua, a 50 °C 0,38 g meno. Uniti da una retta: 45 + 5 · 2,24/(2,24 + 0,38) = 49,28 °C."
+          },
+          "lighter": {
+            "title": "In basso la cera è più leggera di 2,8 g",
+            "setting": "Acqua in basso a 55 °C.",
+            "reads": "Di quanto un litro di cera a 55 °C è più leggero di un litro d’acqua.",
+            "why": "Verifica la piccola differenza che muove la lampada. È ammesso il 2 per mille.",
+            "step": "Cera: 1/(0,546/758,7 + 0,454/1524,9) = 982,9 g. Acqua: 985,7 g. Differenza: 2,8 g."
+          },
+          "round": {
+            "title": "Un giro della pallina media: 6,2 minuti",
+            "setting": "La lampada della pagina.",
+            "reads": "Un giro della pallina media, da fondo a fondo.",
+            "why": "Verifica insieme riscaldamento, salita, raffreddamento e discesa, con un secondo metodo di calcolo. È ammesso il 3 per mille.",
+            "step": "Le stesse equazioni per temperatura e moto, passo per passo secondo Heun, 50 passi al secondo, da una partenza alla successiva: 6,21 minuti."
+          }
+        }
+      }
+    }
+  }
+}

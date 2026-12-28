@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "lidar": {
+      "at": {
+        "robot": "Alcuni robot aspirapolvere portano in cima una torretta rotonda. Dentro gira un laser. In ogni direzione manda un breve lampo di luce e aspetta che torni l’eco.",
+        "dots": "Ogni tempo diventa un punto: a questa distanza, in questa direzione, c’è qualcosa. Dopo un giro i punti disegnano le pareti, fin dove la luce le ha raggiunte."
+      },
+      "view_room": "La stanza dall’alto con lo scanner, il lampo in cammino e i punti che ha misurato",
+      "view_times": "Per ogni direzione, il tempo fino al ritorno dell’eco",
+      "view_trip": "Dove si trovano tre lampi col passare del tempo, in cammino verso pareti a tre distanze e ritorno",
+      "view_reach": "Da che distanza si vede ancora una superficie, secondo quanta luce rimanda",
+      "scene": {
+        "scanner": "Lo scanner nella stanza"
+      },
+      "chart": {
+        "time": "Tempo andata e ritorno (ns)",
+        "direction": "Direzione (°)",
+        "caption": "Lo scanner non ha altro: un tempo per ogni direzione. 0° è a destra nell’immagine, 90° in basso. Dove non è tornata alcuna eco c’è un vuoto.",
+        "away": "Distanza del lampo dallo scanner (m)",
+        "since": "Tempo dal lampo (ns)",
+        "reach": "Si vede ancora da (m)",
+        "share": "Luce rimandata (%)"
+      },
+      "play": {
+        "title": "Guardarsi intorno",
+        "hint": "«Scansiona» fa fare un giro al laser. Qui dura 12 s, a uno scanner vero basta un decimo di secondo. Poi metta lo scanner altrove e scansioni di nuovo: i punti delle ultime 6 posizioni restano. Trova posizioni da cui si conosce tutto? Tre possono bastare.",
+        "scan": "Scansiona",
+        "wipe": "Cancella i punti",
+        "caption": "La stanza dall’alto, 8 m per 5 m, con due armadi e un divisorio nel mezzo. Trascini lo scanner o tocchi un punto della stanza. Punti: da qui è venuta un’eco. Croci: punti dove non c’è nulla. Piccoli anelli: posizioni precedenti. Con un grande errore dell’orologio alcuni punti cadono fuori dall’immagine.",
+        "walls": "Mostra le pareti",
+        "walls_hint": "Spento: vede solo ciò che sa lo scanner",
+        "pane": "Il divisorio è",
+        "panes": {
+          "white": "bianco",
+          "black": "nero",
+          "glass": "di vetro",
+          "mirror": "uno specchio"
+        },
+        "x_m": "Distanza dalla parete sinistra",
+        "x_m_hint": "Dove sta lo scanner",
+        "y_m": "Distanza dalla parete in alto",
+        "y_m_hint": "In alto nell’immagine",
+        "error_ns": "Errore dell’orologio",
+        "error_ns_hint": "Di quanto sbaglia di solito una misura (deviazione standard)",
+        "reach_m": "Portata sul bianco",
+        "reach_m_hint": "Da questa distanza lo scanner vede ancora una parete bianca colpita di fronte",
+        "tiles": {
+          "known": "Pareti e mobili conosciuti",
+          "dots": "Punti di un giro qui",
+          "lost": "Lampi senza punto",
+          "ghosts": "Punti dove non c’è nulla",
+          "error": "Errore nella distanza",
+          "black": "Nero ancora visibile da"
+        },
+        "status": {
+          "ready": "Ancora nessun punto. Lo scanner non sa nulla della stanza.",
+          "wall": "Direzione {{angle}}°: l’eco torna dopo {{ns}} ns, cioè {{m}} m.",
+          "behind": "Direzione {{angle}}°, attraverso il vetro: l’eco torna dopo {{ns}} ns, cioè {{m}} m.",
+          "ghost": "Direzione {{angle}}°, passando per lo specchio: l’eco torna dopo {{ns}} ns. Lo scanner crede a {{m}} m dritto davanti.",
+          "faint": "Direzione {{angle}}°: l’eco è troppo debole, non c’è alcun punto.",
+          "known": "Posizioni scansionate: {{places}}. Pareti e mobili conosciuti: {{share}} %.",
+          "all": "L’ultima volta sono tornati tutti i lampi.",
+          "lost": "Rimasti senza punto l’ultima volta: {{lost}} lampi su 360.",
+          "ghosts": "Punti dell’ultima volta dove non c’è nulla: {{ghosts}}.",
+          "own": "Punti dell’ultima volta sul vetro stesso: {{own}}."
+        }
+      },
+      "model": {
+        "time": "Il lampo va e torna, cioè percorre due volte la distanza. Per questo conta solo metà del cammino.",
+        "time_numbers": "In un nanosecondo, un miliardesimo di secondo, la luce avanza di 30 cm. Se l’eco torna dopo 10 ns, la parete è a 1,5 m; dopo 100 ns è a 15 m.",
+        "error": "Se l’orologio sbaglia, sbaglia anche la distanza, di nuovo per metà del cammino.",
+        "error_numbers": "Un errore di 1 ns è un errore di 15 cm. Una scheda tecnica indica ±3 cm. Per questo il tempo deve essere giusto entro 0,2 ns, e da lì parte la pagina.",
+        "reach": "Una superficie opaca diffonde la luce da tutte le parti. Da una distanza doppia ne torna solo un quarto. Ne segue da che distanza lo scanner vede ancora una superficie. Il confronto è con una parete bianca che rimanda il 90 % ed è colpita di fronte.",
+        "caption": "Linea continua: colpita di fronte. Tratteggiata: di sbieco, a 60°. I punti sono il nero (10 %) e il bianco (90 %), con la portata che ha impostato.",
+        "black": "Il nero rimanda qui il 10 %, un nono del bianco. Perciò si vede solo a un terzo della distanza: con 9 m sul bianco, da 3 m. Dalla posizione iniziale, con il divisorio nero, 47 lampi su 360 restano senza punto. La scheda tecnica di uno scanner vero mostra lo stesso rapporto: bianco fino a 30 m, nero fino a 10 m.",
+        "glass": "Il vetro lascia passare quasi tutta la luce. Esso stesso risponde solo se il lampo arriva quasi di fronte: in un esperimento con una parete dietro era visibile su un angolo di 2°. Qui sono 2 lampi su 360. Gli altri misurano ciò che sta dietro il vetro, e un robot può non accorgersi della lastra.",
+        "mirror": "Uno specchio devia il lampo. Lo scanner non ne sa nulla e mette il punto dritto davanti, dietro lo specchio. Se sta a sinistra, la parete sinistra appare una seconda volta, a 10,1 m da quella vera e fuori dalla stanza.",
+        "places": "Dalla posizione iniziale, con il divisorio bianco, il 69 % delle pareti e dei mobili riceve un punto. Il resto è nell’ombra del divisorio e degli armadi. Con una seconda posizione nell’altra metà, a 6,5 m da sinistra, si arriva al 94 %.",
+        "slam": "Questa pagina sa dove sta lo scanner. Un robot non lo sa. Dagli stessi punti deve disegnare la pianta e nello stesso tempo trovarvi il proprio posto. Il compito si chiama SLAM, dalla sigla inglese per localizzazione e mappatura simultanee.",
+        "to_bat": "Lo stesso con il suono al posto della luce:",
+        "to_moon": "Lo stesso sul cammino più lungo:",
+        "to_cable": "E in un cavo:"
+      },
+      "computed": {
+        "rays": "Per ognuno dei 360 lampi la pagina cerca la prima superficie sul suo cammino. Al tempo si aggiunge un errore casuale, da una distribuzione normale larga quanto Lei imposta.",
+        "dot": "Distanza e direzione danno il punto nella pianta. x conta verso destra, y verso il basso nell’immagine.",
+        "strength": "Di tante volte questa eco è più forte della più debole che lo scanner nota. Sotto 1 non c’è alcun punto.",
+        "pane": "Il vetro lascia passare il 92 %, una volta all’andata e una al ritorno. Lo specchio devia il lampo con lo stesso angolo. Che esso stesso risponda solo fino a 1° dalla direzione di fronte, come il vetro, è un’ipotesi della pagina.",
+        "known": "Per la parte conosciuta, pareti, divisorio e armadi sono divisi in pezzi di circa 25 cm. Un pezzo è conosciuto appena un lampo tornato da lì dà un punto. Ciò che si è visto solo nello specchio non conta.",
+        "left_out": "Tralasciati: che il robot deve trovare da sé il proprio posto, la larghezza del fascio, gli spigoli che danno due echi, la luce del giorno, la durata del lampo, che il vetro di sbieco rimanda più luce, e tutto ciò che sta sopra e sotto il piano in cui gira il laser."
+      },
+      "sweet": {
+        "answer": "Misura tempi. Un lampo di luce parte in ogni direzione, e un orologio corre finché l’eco è tornata. Tempo e direzione danno insieme un punto, tutti i punti insieme la pianta. Così non conosce colori né oggetti, solo distanze.",
+        "fast": "La parte difficile è l’orologio. Per 3 m andata e ritorno la luce impiega 20 ns. Se la parete è 1 cm più lontana, il tempo cambia di 0,07 ns.",
+        "caption": "Tre lampi partono insieme. Le barre sono pareti a 1,5 m, 3 m e 4,5 m. Più la parete è lontana, più tardi il lampo è di nuovo a zero.",
+        "still": "E perché intanto il laser può girare? Perché la luce è così veloce. Uno scanner con 32 000 misure al secondo ha 31 microsecondi da un lampo al successivo. Per 10 m andata e ritorno la luce impiega 67 ns, oltre 400 volte meno.",
+        "other": "Non tutti i robot aspirapolvere misurano così. Lo scanner laser che Neato presentò nel 2008 e mise più tardi su un robot aspirapolvere non misura alcun tempo. Guarda il punto del laser di lato e calcola la distanza dall’angolo. Altri robot usano telecamere."
+      },
+      "symbols": {
+        "d": "distanza della superficie",
+        "c": "velocità della luce, 0,2998 m/ns",
+        "t": "tempo dal lampo all’eco",
+        "dd": "errore della distanza",
+        "dt": "errore del tempo",
+        "R": "distanza da cui questa superficie si vede ancora",
+        "Rw": "portata sul bianco",
+        "rho": "parte della luce che la superficie rimanda",
+        "theta": "di quanto il lampo arriva di sbieco, 0° è di fronte",
+        "xy": "posizione del punto",
+        "x0": "posizione dello scanner",
+        "phi": "direzione del lampo",
+        "S": "forza dell’eco, la più debole notata è 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lidar": {
+          "time": {
+            "title": "2,5 m andata e ritorno: 16,66 ns",
+            "setting": "Un oggetto a 2,5 m.",
+            "reads": "Wikipedia: un oggetto a 2,5 m ritarda la luce di 16,66 ns.",
+            "why": "Verifica il tempo da cui nasce ogni punto. La fonte calcola con 300 000 km/s e tronca dopo due decimali, da cui un margine dello 0,15 %."
+          },
+          "black": {
+            "title": "Bianco fino a 30 m, nero fino a 10 m",
+            "setting": "Divisorio nero, portata di 30 m sul bianco.",
+            "reads": "Scheda tecnica del RPLIDAR S2: un oggetto bianco (90 % di riflessione) fino a 30 m, uno nero (10 %) fino a 10 m.",
+            "why": "Verifica come la portata dipende dalla chiarezza. Si inseriscono i 30 m e le due chiarezze; i 10 m ne derivano."
+          },
+          "glass": {
+            "title": "Il vetro si mostra su 2°",
+            "setting": "Divisorio di vetro, lo scanner nella posizione iniziale.",
+            "reads": "Foster e altri: con una parete a distanza simile il vetro dovrebbe essere visibile su 2°, e così è stato nell’esperimento.",
+            "why": "Verifica che, con un lampo per grado, ne tornino esattamente due dal vetro stesso. Il limite di 1° per parte viene dalla stessa fonte."
+          },
+          "clock": {
+            "title": "Per 3 cm l’orologio deve essere giusto entro 0,2 ns",
+            "setting": "L’inizio della pagina.",
+            "reads": "Scheda tecnica del RPLIDAR S2: accuratezza ±30 mm.",
+            "why": "Verifica quanto pesa un errore dell’orologio sulla distanza.",
+            "step": "Il cammino è andata e ritorno. 3 cm di distanza sono 6 cm di cammino, e la luce, a 0,2998 m/ns, li percorre in 0,2001 ns."
+          },
+          "mirror": {
+            "title": "La parete nello specchio: a 10,1 m",
+            "setting": "Il divisorio è uno specchio, l’orologio non ha errore.",
+            "reads": "Zhao e altri: il sensore non sa nulla del riflesso e segnala il punto dietro il vetro.",
+            "why": "Verifica la deviazione per lo specchio. Tutti i punti della parete sinistra devono stare su una linea della pianta.",
+            "step": "Un’immagine sta dietro lo specchio tanto quanto l’oggetto sta davanti. Lo specchio è a 5,05 m dalla parete sinistra, quindi l’immagine della parete è a due volte 5,05 m."
+          },
+          "slant": {
+            "title": "Di sbieco, a 60°: 21,2 m invece di 30 m",
+            "setting": "Portata di 30 m sul bianco.",
+            "reads": "Guo: secondo la legge di Lambert l’eco cala con il coseno dell’angolo, e con il quadrato della distanza.",
+            "why": "Verifica come cala la portata quando la parete è di sbieco.",
+            "step": "Il coseno di 60° è un mezzo. Mezza eco è forte come quella intera se la distanza è minore della radice di 2: 30 m diviso 1,414."
+          }
+        }
+      },
+      "symbols": {
+        "lidar_t": "tempo dal lampo all’eco",
+        "lidar_d": "distanza",
+        "lidar_c": "velocità della luce, 0,2998 m/ns",
+        "lidar_R": "distanza da cui la superficie si vede ancora",
+        "lidar_Rw": "portata sul bianco",
+        "lidar_beta": "angolo su cui il vetro stesso risponde",
+        "lidar_dt": "errore del tempo",
+        "lidar_dd": "errore della distanza",
+        "lidar_x": "posizione della parete riflessa, dalla parete sinistra",
+        "lidar_xm": "posizione dello specchio, dalla parete sinistra"
+      }
+    }
+  }
+}

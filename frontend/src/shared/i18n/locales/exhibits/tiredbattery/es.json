@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "tiredbattery": {
+      "at": {
+        "torch": "Una linterna se apaga. Se saca la pila y se pone en un reloj de pared: el reloj sigue andando como si nada.",
+        "set": "Aquí hay una pila entre los dos aparatos. Gaste su carga y vea cuál se rinde primero. También puede elegir cuánto necesita la linterna y qué frío hace dentro de ella."
+      },
+      "view_scene": "Una pila entre una linterna y un reloj de pared",
+      "view_power": "La potencia de la pila según la corriente, con lo que necesita la linterna",
+      "view_voltage": "La tensión según la carga, en reposo y en la linterna",
+      "scene": {
+        "torch": "Linterna",
+        "clock": "Reloj de pared",
+        "lit": "alumbra",
+        "dark": "apagada",
+        "runs": "anda",
+        "stopped": "parado"
+      },
+      "power": {
+        "up": "Potencia",
+        "along": "Corriente",
+        "need": "La linterna pide {{power}} W",
+        "caption": "La curva muestra lo que da la pila con cada corriente. Pálido: ahí está por debajo de 0,8 V y la linterna se rinde. El punto es la linterna encendida. Si la parte intensa de la curva queda toda bajo la línea discontinua, no hay luz."
+      },
+      "voltage": {
+        "up": "Tensión",
+        "along": "Carga restante",
+        "clock": "en el reloj",
+        "torch": "en la linterna"
+      },
+      "play": {
+        "title": "Una pila, dos aparatos",
+        "hint": "Deje que la carga se agote o mueva el control. Después: ¿hasta dónde llega la misma pila con helada o con una linterna más débil?",
+        "caption": "Los dos aparatos con la misma pila: ¿qué harían ahora? Bajo la pila están su carga y su tensión en reposo, es decir, sin aparato. Las agujas giran solo como señal de que el reloj anda, no a su ritmo real.",
+        "charge": "Carga restante",
+        "power": "Potencia de la linterna",
+        "power_hint": "Lo que la linterna exige a la pila. Su electrónica mantiene la luz constante y necesita al menos 0,8 V. El valor está elegido aquí.",
+        "celsius": "Temperatura en la linterna",
+        "celsius_hint": "El frío aumenta la resistencia dentro de la pila. El reloj está en la habitación: a él no le afecta.",
+        "frost": "Helada",
+        "warm": "Interior",
+        "inner": "Resistencia interna",
+        "most": "Máximo para la linterna",
+        "heat": "Se queda en la pila como calor",
+        "torch_left": "A la linterna le quedan",
+        "clock_left": "Al reloj le quedan",
+        "clock_drop": "El reloj baja la tensión en",
+        "status": {
+          "both": "Carga {{charge}} %: la linterna recibe sus {{need}} W a {{under}} V. La pila no da más de {{most}} W. El reloj también anda.",
+          "dark": "Carga {{charge}} %: demasiado débil para la linterna. Necesita {{need}} W y la pila solo da {{most}} W. El reloj andará aún {{days}} d.",
+          "light": "Carga {{charge}} %: ahora el reloj está parado. Por debajo de 1,2 V no anda, y la pila, incluso en reposo, ya no tiene más de {{rest}} V. A esta linterna débil aún le basta.",
+          "none": "Carga {{charge}} %: los dos se han parado. Incluso en reposo, la pila ya no tiene más de {{rest}} V, demasiado poco para el reloj, y con {{most}} W da poca potencia para la linterna."
+        }
+      },
+      "model": {
+        "intro": "En una pila no hay solo una tensión, sino también una resistencia: la corriente tiene que atravesar la propia pila. Se la imagina como una fuente de tensión perfecta con una resistencia delante.",
+        "drop": "Cuanta más corriente pasa, más tensión se pierde ya dentro de la pila. Sin corriente se mide toda la tensión, incluso en una pila cansada.",
+        "power": "La potencia para el aparato es tensión por corriente. La última parte es el calor que se queda en la pila. Crece con el cuadrado de la corriente y en algún momento se come la ganancia: más corriente da entonces menos potencia, no más.",
+        "most": "Esto es lo máximo que la pila puede dar a la linterna sin bajar de 0,8 V. Al gastarse, baja la tensión en reposo y sube la resistencia: 0,45 Ω llena, 0,61 Ω medio vacía, 0,90 Ω vacía. Ambas cosas rebajan el límite, de 1,40 W a 0,27 W.",
+        "cold": "El frío actúa como la edad. Energizer escribe que frena las reacciones químicas y vuelve más lentos los iones del electrolito; a −20 °C la resistencia de una pila nueva es en su gráfico 2,7 veces la que tiene a 20 °C. En este modelo, hasta una pila llena da entonces solo 0,52 W. Pero no se pierde carga: al calor, la potencia vuelve.",
+        "chemistry": "En una pila alcalina se gastan cinc y dióxido de manganeso. El cinc se convierte en óxido de cinc y el dióxido de manganeso recibe los electrones. Energizer atribuye el aumento de la resistencia a subproductos que se forman en la superficie de los electrodos y a que las sustancias escasean."
+      },
+      "computed": {
+        "intro": "Las curvas de la pila están medidas, no calculadas. En 2004 Texas Instruments vació una pila AA a 330 mW constantes y registró la tensión en reposo y bajo carga. Wikipedia da ambas curvas para cada décimo de la carga; entre ellos esta página traza rectas.",
+        "inner": "La resistencia se obtiene de las dos tensiones: lo que falta bajo carga, dividido por la corriente. Que sea igual para corrientes mayores y menores es una suposición. Los 330 mW se midieron probablemente a la salida del convertidor que eleva la tensión; entonces la pila dio algo más, y su resistencia sería algo menor.",
+        "under": "La tensión en la linterna encendida. Si baja, la electrónica toma más corriente para obtener la misma potencia, y eso hunde más la tensión. Con la pila llena y 1 W son 1,22 V.",
+        "hours": "La duración de la luz es la suma de 200 pequeños pasos de la carga. La carga total se toma como 2 Ah: eso dio, según su hoja de datos, una pila AA de Duracell a 0,25 W hasta llegar a 0,8 V.",
+        "compared": "¿Hasta qué punto acierta? A 0,5 W la linterna dura aquí 3,8 h; la pila de Duracell llegó a 3,7 h. A 1 W son aquí solo 0,5 h y allí unas 0,9 h: en el modelo, linternas tan potentes se apagan demasiado pronto. Y la propia pila de Texas Instruments duró a 330 mW unas 5,2 h en vez de 6,7 h. Las pilas son distintas.",
+        "left_out": "Se omite que una pila se recupera durante una pausa, que con poca corriente da más carga y que con los años también pierde algo por sí sola. Una linterna antigua, con bombilla y sin electrónica, no se apagaría de golpe: alumbraría cada vez menos."
+      },
+      "sweet": {
+        "answer": "Una pila solo está vacía para un aparato concreto: cuando ya no puede darle su potencia con tensión suficiente. Para la linterna de 1 W, en este modelo, eso ocurre ya cuando queda el 77 % de la carga; a una pila de Duracell, según el diagrama del fabricante, le quedaba entonces cerca del 60 %. El reloj sigue andando con ella otros 370 días.",
+        "caption": "La misma pila, llena en el borde izquierdo y vacía en el derecho. En el reloj conserva casi su tensión en reposo; en la linterna de 1 W se hunde. Los puntos muestran dónde se para el aparato; las líneas discontinuas, cuántos voltios necesita.",
+        "torch": "Justo antes de apagarse, la linterna toma 1,25 A, y el 41 % del trabajo se queda en la pila como calor. Un instante después, ninguna corriente puede dar ya ese vatio sin que la tensión baje de 0,8 V. El reloj, en cambio, pide menos de una cuatromilésima parte. No baja la tensión ni una décima de milivoltio.",
+        "clock": "Este es el tiempo que dura la carga. Se calcula con 150 µA y al menos 1,2 V. Son los valores de la hoja de datos de un mecanismo de reloj con dos pilas AA, péndulo y carillón; no incluyen el impulso del péndulo, y aquí una sola pila mueve únicamente las agujas. En reposo tiene 1,2 V hasta que queda un 10 %. Una pila nueva dura así 500 días. Los mecanismos más ahorradores andan más tiempo.",
+        "tester": "Por eso engaña un voltímetro en una pila en reposo: con el 77 % marca en este modelo todavía 1,37 V. Energizer aconseja medir la tensión bajo carga, para una pila de 1,5 V con unos 10 Ω.",
+        "links": "De dónde viene la tensión, qué se mueve en una pila recargable y cuánto suma un consumo pequeño en un año:"
+      },
+      "symbols": {
+        "V": "la tensión que recibe el aparato",
+        "V0": "la tensión de la pila en reposo",
+        "r": "la resistencia dentro de la pila",
+        "I": "la corriente",
+        "P": "la potencia que recibe el aparato",
+        "Vmin": "la tensión mínima que necesita la linterna, 0,8 V",
+        "VT": "la tensión en el ensayo, a 330 mW",
+        "PT": "la potencia en el ensayo, 0,33 W",
+        "t": "el tiempo que funciona el aparato",
+        "Q": "la carga aprovechable; 1 Ah son 3600 culombios",
+        "Pmax": "la mayor potencia que la pila puede dar a la linterna"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "tiredbattery_V": "la tensión que recibe el aparato",
+        "tiredbattery_V0": "la tensión de la pila en reposo",
+        "tiredbattery_r": "la resistencia dentro de la pila",
+        "tiredbattery_I": "la corriente",
+        "tiredbattery_P": "la potencia que recibe el aparato",
+        "tiredbattery_Vmin": "la tensión mínima que necesita la linterna, 0,8 V",
+        "tiredbattery_VT": "la tensión en el ensayo, a 330 mW",
+        "tiredbattery_PT": "la potencia en el ensayo, 0,33 W",
+        "tiredbattery_t": "el tiempo que funciona el aparato",
+        "tiredbattery_Q": "la carga aprovechable; 1 Ah son 3600 culombios",
+        "tiredbattery_f": "cuántas veces mayor es la resistencia con este frío que a 20 °C",
+        "tiredbattery_Vm": "la tensión media en la linterna"
+      },
+      "cases": {
+        "tiredbattery": {
+          "loaded": {
+            "title": "Medio vacía a 330 mW: 1,12 V",
+            "setting": "Carga 50 %, una linterna de 0,33 W, 20 °C.",
+            "reads": "La tensión en la linterna.",
+            "why": "Comprueba que la página reproduce la medición. No es una prueba independiente: la resistencia sale de la misma tabla."
+          },
+          "tester": {
+            "title": "Queda un quinto, comprobada: 1,1 V",
+            "setting": "Carga 20 %. Con 10 Ω, 1,1 V son una potencia de 0,121 W; eso consume aquí la linterna.",
+            "reads": "La tensión en la linterna.",
+            "why": "Compara con la regla práctica de Energizer. La página da 1,17 V: es otra pila, y la fuente dice «aproximadamente»."
+          },
+          "half": {
+            "title": "Una linterna de 0,5 W: 3,7 h",
+            "setting": "Pila llena, una linterna de 0,5 W, 20 °C.",
+            "reads": "Cuánto alumbra la linterna hasta apagarse.",
+            "why": "Compara con una pila de Duracell hasta 0,8 V, leído en el gráfico de su hoja de datos. La página da 3,79 h."
+          },
+          "dark": {
+            "title": "Cuándo se apaga la linterna: al 77 %",
+            "setting": "Una linterna de 1 W, 20 °C.",
+            "reads": "La carga que queda al apagarse.",
+            "why": "Comprueba la respuesta de la página: la carga con la que 1 W se obtiene justo aún a 0,8 V.",
+            "step": "Al 80 % el lado izquierdo es 0,8 · 0,58 = 0,464 y el derecho 0,423: basta. Al 70 % son 0,432 y 0,509: no basta. El excedente baja pues de 0,041 a −0,077 y es cero tras 0,35 del camino, al 76,5 %."
+          },
+          "frost": {
+            "title": "Pila llena con helada: 1,2 Ω",
+            "setting": "Pila llena, −20 °C en la linterna.",
+            "reads": "La resistencia dentro de la pila.",
+            "why": "Comprueba cómo la página incluye el frío en la resistencia.",
+            "step": "Del ensayo: (1,59 − 1,49) · 1,49 / 0,33 = 0,4515 Ω a 20 °C. En el gráfico de Energizer son 0,4 Ω a −20 °C y 0,15 Ω a 20 °C, es decir, 2,67 veces más: 1,204 Ω."
+          },
+          "clock": {
+            "title": "Una pila nueva en el reloj: 500 días",
+            "setting": "Pila llena.",
+            "reads": "Cuántos días anda aún el reloj.",
+            "why": "Comprueba cuánto anda el reloj. La hoja de datos promete «≥ 6 meses», pero para un mecanismo con dos pilas que además da las horas y mueve un péndulo. De él solo se toman los 150 µA sin péndulo y los 1,2 V, aquí para una pila.",
+            "step": "De 2 Ah se aprovecha el 90 % hasta que la tensión en reposo baja a 1,2 V: 1,8 Ah. Dividido por 0,00015 A son 12000 h, o 500 días."
+          }
+        }
+      }
+    }
+  }
+}

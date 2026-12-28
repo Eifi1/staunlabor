@@ -1,0 +1,137 @@
+{
+  "experiments": {
+    "randomparking": {
+      "view_street": "Eine Strasse von oben in bis zu vier Zeilen, am Rand parkierte Autos und die Lücken dazwischen",
+      "view_gaps": "Alle Lücken als Balken, die längste zuerst, daneben die Länge eines Autos",
+      "view_filling": "Wie viel einer langen Strasse belegt ist, je mehr Autos vorbeigekommen sind",
+      "at": {
+        "street": "Am Strassenrand sind keine Felder markiert. Jedes Auto kommt an einer zufälligen Stelle an. Ist dort Platz, bleibt es für immer stehen. Sonst fährt es weiter und kommt nicht zurück.",
+        "compare": "Irgendwann passt kein Auto mehr hin, obwohl noch viel Strasse frei ist. Vergleichen Sie mit Autos, die dicht aufschliessen, und mit markierten Feldern."
+      },
+      "street": {
+        "caption": "Die Strasse geht in der nächsten Zeile weiter, wie ein Text. Farbig hinterlegt: Lücken, in die noch ein Auto passt. Solange die Strasse nicht voll ist, hat das zuletzt gekommene Auto eine eigene Farbe."
+      },
+      "gaps": {
+        "open": "Lücke, in die ein Auto passt",
+        "short": "Lücke, die zu kurz ist",
+        "car": "Länge eines Autos",
+        "axis": "Lücken, die längste zuerst",
+        "caption": "Links in Autolängen. Lücken von mehr als zwei Autolängen sind oben abgeschnitten. Stehen die Autos dicht an dicht, gibt es keine Balken."
+      },
+      "filling": {
+        "axis": "Autos, die ankommen, pro Autolänge Strasse",
+        "percent": "{{value}} %",
+        "caption": "Von Strich zu Strich sind es zehnmal so viele Autos. Gestrichelt: So voll wird eine lange Strasse am Ende im Mittel."
+      },
+      "play": {
+        "title": "Parkieren, bis nichts mehr geht",
+        "hint": "Lassen Sie die Autos kommen, oder losen Sie eine neue Strasse aus. Wird je eine ganz voll?",
+        "again": "Neue Strasse",
+        "way": "So parkieren die Autos",
+        "way_random": "Zufällig",
+        "way_close": "Dicht",
+        "way_bays": "In Feldern",
+        "street": "Strasse, in Autolängen",
+        "street_hint": "Alle Autos sind gleich lang.",
+        "bay": "Parkfeld, in Autolängen",
+        "bay_hint": "Bei 1 ist das Feld genau so lang wie das Auto.",
+        "cars_tile": "Parkierte Autos",
+        "average_tile": "Autos im Mittel, zufällig parkiert",
+        "longest_tile": "Längste Lücke, in Autolängen",
+        "away_tile": "Vergeblich gesucht",
+        "status": {
+          "empty": "Die Strasse ist leer.",
+          "so": "Autos: {{cars}}. Belegt: {{covered}} %.",
+          "looking": "Vergeblich gesucht: {{away}}. Lücken, in die noch ein Auto passt: {{open}}.",
+          "full": "Vergeblich gesucht: {{away}}. Jetzt passt keines mehr hin, denn die längste Lücke misst {{gap}} Autolängen.",
+          "close": "Jedes Auto schliesst dicht zum letzten auf.",
+          "close_full": "Voller geht es nicht. Nur käme aus der Mitte keines mehr heraus.",
+          "bays": "Freie Felder: {{open}}.",
+          "bays_full": "Alle Felder sind besetzt. Zufällig parkiert wären es im Mittel {{average}} Autos."
+        }
+      },
+      "sweet": {
+        "answer": "Rund drei Viertel dessen, was dicht an dicht hinginge. Auf 40 Autolängen sind es in diesem Modell im Mittel 29.7 Autos, in neun von zehn Strassen 28 bis 31. Ein Viertel der Strasse bleibt frei, aber zerstückelt: Jede Lücke ist kürzer als ein Auto. Kein Auto rückt nach, darum lässt sich der Platz nicht zusammenlegen.",
+        "slow": "Zuerst geht es schnell. Ist pro Autolänge ein Auto angekommen, ist eine lange Strasse im Mittel schon zu 47.1 % belegt, nach zehn zu 71.6 %, nach hundert zu 74.4 %. Die letzten Lücken sind kaum länger als ein Auto, und fast niemand trifft sie. Bis 40 Autolängen voll sind, haben in der Hälfte der Fälle etwa 700 Autos oder mehr vergeblich gesucht.",
+        "bays": "Lohnt es sich, Felder zu markieren? In diesem Modell ja, auf einer langen Strasse, solange ein Feld höchstens rund 1.34 Autolängen misst. Längere Felder verschenken mehr Platz als der Zufall. Auf einer kurzen Strasse kommt es darauf an, wie viele ganze Felder hineinpassen: Auf 10 Autolängen sind es 7 Felder von 1.3, zufällig parkiert im Mittel 7.2 Autos.",
+        "london": "Echte Strassen sehen anders aus. In London wurden {{gaps}} Lücken zwischen parkierten Autos gemessen, im Mittel {{width}} cm breit. Das einfache Zufallsmodell passte nicht dazu: In ihm sind die kleinsten Lücken die häufigsten, in London waren sehr kleine selten. Wer parkiert, stellt sich eben nicht blind hin und braucht Platz zum Rangieren.",
+        "molecules": "Besser passt die Idee zu Teilchen, die auf eine Oberfläche treffen und dort haften, etwa Eiweisse. Auch sie rücken im einfachsten Modell nicht zur Seite. Für runde Scheiben auf einer Fläche ist dann schon bei {{discs}} % Schluss."
+      },
+      "model": {
+        "intro": "Das Modell stammt vom ungarischen Mathematiker Alfréd Rényi (1958). Alle Autos sind gleich lang, und jede Stelle am Strassenrand ist gleich wahrscheinlich. Wer ein parkiertes Auto berühren würde, fährt weiter.",
+        "average": "So viele Autos stehen im Mittel am Ende auf einer Strasse von L Autolängen. Der Anteil m einer sehr langen Strasse ist 0.7476. Auf einer kurzen ist es etwas weniger: 74.1 % bei 40 Autolängen.",
+        "late": "So viel fehlt noch, wenn pro Autolänge a Autos angekommen sind. Das gilt für grosse a: Zehnmal so viele Autos lassen noch ein Zehntel des Fehlenden übrig.",
+        "left_out": "Weggelassen ist, dass Autos verschieden lang sind, dass man zum Einparken mehr Platz braucht als die Autolänge, dass Fahrer eine gute Stelle suchen und dass Autos wieder wegfahren.",
+        "packing_link": "Kugeln, die nachrutschen dürfen, packen sich viel dichter:",
+        "parking_link": "Wie viel Platz das Einparken wirklich braucht:",
+        "poissonrain_link": "Auch dort verteilt der Zufall nicht gleichmässig:"
+      },
+      "computed": {
+        "draws": "Die Seite probiert nicht Stelle um Stelle aus, denn gegen Ende gingen oft Hunderte Versuche daneben. Sie lost die Stelle gleich unter den noch möglichen aus. Dazu lost sie, wie viele Autos vorher vergeblich ankamen. Das ergibt Strassen mit denselben Wahrscheinlichkeiten. Die erste Strasse hat die Nummer 1958, nach Rényis Arbeit. Mit 28 Autos liegt sie unter dem Mittel.",
+        "filling": "So voll ist eine lange Strasse im Mittel, wenn pro Autolänge a Autos angekommen sind. Für immer grössere a wird daraus m, Rényis Konstante. Die Seite rechnet das in 200 Schritten aus.",
+        "others": "Dicht heisst: Jedes Auto fährt bis ans letzte heran. In Feldern steht jedes Auto in der Mitte seines Feldes, und die Felder füllen sich in zufälliger Reihenfolge. Beides sind Vergleiche dieser Seite, keine Messungen.",
+        "sources": "Rényis Arbeit selbst wurde nicht gelesen. Seine Formeln stehen bei MathWorld, bei Wikipedia und in einer Übersicht von Julian Talbot und anderen (1999). Die Zahlen zu London stammen von S. Rawal und G. J. Rodgers (2005), hier nach Artikeln von A. Y. Abul-Magd und M. Girardi."
+      },
+      "symbols": {
+        "M": "Autos am Ende, im Mittel",
+        "L": "Länge der Strasse in Autolängen",
+        "m": "Rényis Konstante, 0.7476: belegter Anteil einer sehr langen Strasse am Ende",
+        "theta": "belegter Anteil, nachdem a Autos pro Autolänge angekommen sind",
+        "a": "angekommene Autos pro Autolänge",
+        "f": "inneres Integral: Es zählt, wie schnell die Lücken kürzer werden",
+        "u": "Autos pro Autolänge, die bis dahin angekommen sind",
+        "v": "Platzhalter für die Summe von 0 bis u"
+      }
+    },
+    "checks": {
+      "cases": {
+        "randomparking": {
+          "limit": {
+            "title": "Lange Strasse: 74.76 % belegt",
+            "setting": "Nichts einzustellen: Die Zahl gilt für eine endlos lange Strasse.",
+            "reads": "Das Integral, wie es in der Quelle steht.",
+            "why": "Prüft die Rechnung der Seite an Rényis Konstante. Die Quelle nennt 0.7475979."
+          },
+          "average": {
+            "title": "40 Autolängen: im Mittel 29.65 Autos",
+            "setting": "40 Autolängen, zufällig parkiert.",
+            "reads": "Rényis Konstante mal 41, minus 1.",
+            "why": "Prüft die ausgelosten Strassen am Mittelwert. Gezählt sind 1000 Strassen, darum bleibt eine kleine Abweichung."
+          },
+          "late": {
+            "title": "Nach 100 Autos pro Autolänge fehlen 0.32 %",
+            "setting": "Nichts einzustellen: Die Zahl gehört zur Kurve unter «Der Trick».",
+            "reads": "Die Formel für späte Zeiten, bei a = 100.",
+            "why": "Prüft, wie langsam sich die letzten Lücken füllen."
+          },
+          "three": {
+            "title": "Drei Autolängen: immer zwei Autos",
+            "setting": "3 Autolängen, zufällig parkiert.",
+            "reads": "1 plus 2/2 mal das Integral der Mittelwerte von 0 bis 2.",
+            "why": "Prüft die ausgelosten Strassen an einem Fall ohne Zufall. Ein drittes Auto hätte nur Platz, wenn das erste auf den Punkt genau stünde.",
+            "step": "Unter einer Autolänge passt kein Auto, von 1 bis 2 genau eines. Das Integral der Mittelwerte von 0 bis 2 ist also 1. Die Regel der Quelle macht daraus 1 + 2/2 · 1 = 2."
+          },
+          "four": {
+            "title": "Vier Autolängen: im Mittel 2.74 Autos",
+            "setting": "4 Autolängen, zufällig parkiert.",
+            "reads": "1 plus 2/3 mal das Integral der Mittelwerte von 0 bis 3.",
+            "why": "Prüft die ausgelosten Strassen, wo der Zufall zwischen zwei und drei Autos entscheidet. Gezählt sind 1000 Strassen.",
+            "step": "Zwischen 2 und 3 Autolängen gibt die Regel der Quelle 3 − 2/(x − 1). Das Integral davon ist 3 − 2 ln 2, dazu kommt 1 von 0 bis 2. Zusammen: 1 + 2/3 · (4 − 1.386) = 2.742."
+          }
+        }
+      },
+      "symbols": {
+        "randomparking_m": "belegter Anteil einer endlos langen Strasse am Ende",
+        "randomparking_f": "inneres Integral",
+        "randomparking_x": "angekommene Autos pro Autolänge",
+        "randomparking_y": "Platzhalter für die Summe von 0 bis x",
+        "randomparking_M": "Autos am Ende, im Mittel",
+        "randomparking_L": "Länge der Strasse in Autolängen",
+        "randomparking_theta": "belegter Anteil, nachdem a Autos pro Autolänge angekommen sind",
+        "randomparking_a": "angekommene Autos pro Autolänge",
+        "randomparking_gamma": "Eulersche Konstante, 0.5772",
+        "randomparking_ln": "natürlicher Logarithmus von 2, 0.693"
+      }
+    }
+  }
+}

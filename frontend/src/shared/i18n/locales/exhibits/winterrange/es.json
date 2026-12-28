@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "winterrange": {
+      "view_road": "Dos coches iguales, uno en verano y otro en el frío, y hasta dónde llegan sus baterías",
+      "view_chart": "Gráfico: energía para 100 km según la longitud de un trayecto",
+      "at": {
+        "cars": "Dos coches iguales salen con baterías igual de llenas, de 60 kWh: el de arriba en un día de verano, el de abajo en el frío. Cada uno conduce hasta vaciar su batería. El de abajo se para antes.",
+        "set": "Usted decide el frío que hace, la velocidad y la longitud de un solo trayecto. Entre dos trayectos el coche se enfría del todo. Las barras de abajo muestran adónde va la energía para 100 km."
+      },
+      "play": {
+        "title": "Hasta dónde llega la batería",
+        "hint": "Haga primero trayectos cortos y luego largos. Después baje la velocidad: el coche calienta entonces más tiempo por cada kilómetro.",
+        "caption": "La barra de color en el coche es lo que queda en la batería. Las marcas bajo la carretera son los finales de cada trayecto; cuando están demasiado juntas, faltan.",
+        "outside_c": "Fuera",
+        "outside_c_hint": "Se compara siempre con un día de verano de 20 °C sin calefacción ni refrigeración.",
+        "trip_km": "Longitud de un trayecto",
+        "trip_km_hint": "Tras cada trayecto el coche vuelve a estar tan frío como el aire de fuera.",
+        "speed_km_h": "Velocidad",
+        "speed_km_h_hint": "El coche va a velocidad constante por una carretera llana, igual de rápido en verano y en invierno.",
+        "cabin_c": "Calor en el coche",
+        "cabin_c_hint": "Lo que busca la calefacción. El día de verano queda sin calefacción.",
+        "heating": "Calefacción",
+        "plain": "Resistencia",
+        "pump": "Bomba de calor",
+        "preheated": "Calentado en el enchufe",
+        "preheated_hint": "El coche ya está caliente al salir, con electricidad de la red.",
+        "warming": "Calentar, por trayecto",
+        "holding": "Mantener el calor",
+        "minutes": "Caliente tras",
+        "end": "En el coche al llegar",
+        "status": {
+          "less": "A {{temperature}} °C la batería da para {{range}} km en vez de {{summer}} km, un {{percent}} % menos.",
+          "same": "La batería da para {{range}} km, como en el día de verano.",
+          "heating": "100 km gastan {{more}} kWh más que en verano; la calefacción usa {{heating}} kWh.",
+          "unheated": "No se calienta.",
+          "one_go": "Un trayecto es más largo de lo que da la batería.",
+          "cold": "Al llegar, en el coche solo se han alcanzado {{cabin}} °C."
+        }
+      },
+      "scene": {
+        "outside": "Fuera {{temperature}} °C",
+        "summer": "Verano, {{temperature}} °C",
+        "per_100": "Energía para 100 km",
+        "tyres": "Neumáticos",
+        "air": "Aire",
+        "aux": "Luz, electrónica",
+        "holding": "Mantener calor",
+        "warming": "Calentar"
+      },
+      "chart": {
+        "up": "kWh para 100 km",
+        "along": "Longitud de un trayecto en km",
+        "caption": "Lo que gastan 100 km con su ajuste si cada trayecto es así de largo. Solo el calentar depende de la longitud. A trazos: el día de verano. Vertical: su trayecto. Los kilómetros avanzan en pasos que se multiplican."
+      },
+      "model": {
+        "intro": "En este modelo el frío cuesta de tres maneras: neumáticos y aire frenan más, el habitáculo caliente pierde calor y antes hay que calentarlo.",
+        "tyres": "La goma fría recupera peor su forma y rueda con más esfuerzo. La fórmula es la corrección con la que se refieren las mediciones de neumáticos a 25 °C. Allí solo vale de 20 a 30 °C; que siga valiendo bajo cero se supone aquí. A −10 °C el neumático rueda así con un tercio más de resistencia que a 20 °C.",
+        "air": "El aire frío es más denso: a −10 °C un metro cúbico tiene un 11 % más de masa que a 20 °C, y frena el coche en la misma medida.",
+        "cabin": "Aquí el habitáculo es un único depósito de calor. Lo que da la calefacción lo calienta o se pierde hacia fuera, tanto más cuanto mayor es la diferencia con el aire exterior.",
+        "numbers": "La pérdida procede de mediciones del club automovilístico alemán ADAC: siete coches parados necesitaron a −10 °C de 1,5 a 2 kW para mantener 20 °C; aquí son 1,75 kW. La calefacción da 4,5 kW, el centro de lo que halló una medición canadiense en arranques en frío. El depósito de calor está elegido para que calentar cueste 1,8 kWh, el centro de los cuatro coches del ADAC que se calentaron por completo. Solo lo que excede de mantener el calor, como máximo 1,1 kWh, cuenta en esta página como calentar. El depósito guarda tanto calor como 41 litros de agua.",
+        "pump": "Una bomba de calor toma parte del calor del aire exterior. Comparando dos coches, los canadienses estimaron, según el trayecto, de 1,5 a 3,3 veces la electricidad en forma de calor a 0 °C, y de 0,8 a 1,9 veces a −10 °C. La página toma los valores centrales. El ADAC no vio una ventaja clara a −10 °C.",
+        "measured": "Los coches reales gastan más que este, ya en verano. 15 coches recorrieron 23 km en 30 minutos en el laboratorio, a 23 y a −7 °C, con las pérdidas de la carga: de media 18,3 y 30,9 kWh para 100 km, y la autonomía bajó cerca de un 40 %. La página da 9,3 y 20,0 kWh. La diferencia es parecida; la proporción es aquí mayor, un 54 %, porque este coche gasta muy poco en verano."
+      },
+      "computed": {
+        "intro": "La ecuación del habitáculo es una ecuación diferencial de primer orden. Mientras la calefacción va a plena potencia, su solución se puede escribir; no hace falta calcular nada paso a paso.",
+        "warm": "Este tiempo va la calefacción a plena potencia hasta que el habitáculo está caliente: 24 minutos con −10 °C fuera y 20 °C en el coche. Después solo repone la pérdida.",
+        "trip": "La energía para cada metro de un trayecto tiene tres partes. La primera depende solo del camino, la segunda del tiempo, la tercera aparece una vez por trayecto. Si el trayecto acaba antes de que el habitáculo esté caliente, cuenta el tiempo hasta entonces.",
+        "range": "60 kWh divididos por esa energía dan la autonomía. Si la batería no alcanza ni para un trayecto, cuenta solo el camino que logra el coche.",
+        "left_out": "Quedan fuera acelerar y frenar, calentar la batería, lo que una batería fría no entrega, el calor residual, el sol, la nieve, los neumáticos de invierno y la carga. Una batería fría también recupera menos energía al frenar; en trayectos por Múnich eso costó hasta un 21,7 % de la autonomía. En 100 km, los técnicos del ADAC midieron a 0 °C de 5,5 a 7,6 kWh más que a 20 °C; esta página calcula 4,1."
+      },
+      "sweet": {
+        "answer": "Porque en invierno la batería además tiene que calentar, y el coche avanza con más esfuerzo. A un motor de gasolina le sobra calor para la calefacción; un motor eléctrico es demasiado ahorrador para eso.",
+        "km": "Por kilómetro: el aire más denso y los neumáticos más rígidos frenan igual en cada kilómetro, sea corto o largo el trayecto.",
+        "hour": "Por hora: mantener caliente el habitáculo exige 1,75 kW a −10 °C. A 80 km/h eso se reparte entre muchos kilómetros, a 40 km/h entre la mitad. Ir despacio ahorra resistencia del aire y cuesta calefacción.",
+        "trip": "Por trayecto: calentar el coche al principio cuesta de nuevo cada vez. A −10 °C y 80 km/h la batería de este coche da para 276 km en vez de 450 en trayectos de 30 km, y para 318 en trayectos de 200 km. Por debajo de 32 km el coche no llega a estar del todo caliente y la calefacción va siempre a plena potencia: un trayecto más corto ya no sale más caro por kilómetro.",
+        "levers": "Cada una de las tres partes tiene en este modelo su propia palanca. Calentar en el enchufe elimina la parte por trayecto: 328 km en vez de 276. Una bomba de calor reduce las dos partes de la calefacción: 296 km. Ninguna cambia nada del aire ni de los neumáticos.",
+        "links": "Más sobre esto:"
+      },
+      "symbols": {
+        "FR": "la fuerza con la que frenan los neumáticos",
+        "cR": "la resistencia a la rodadura a 25 °C como parte del peso, aquí 0,010",
+        "m": "la masa del coche, 1800 kg",
+        "g": "la aceleración de la gravedad",
+        "K": "cuánto cambia el neumático con la temperatura, 0,008 por grado",
+        "T": "la temperatura exterior",
+        "T0": "la temperatura para la que se da la resistencia a la rodadura, 25 °C",
+        "FL": "la fuerza con la que frena el aire",
+        "rho": "la densidad del aire",
+        "cwA": "lo grande que es el coche para el aire, 0,65 m²",
+        "v": "la velocidad",
+        "p": "la presión del aire al nivel del mar",
+        "Rs": "la constante de gas del aire seco, 287,05",
+        "C": "el calor que toma el habitáculo por cada grado",
+        "Ti": "la temperatura en el coche",
+        "t": "el tiempo",
+        "P": "el calor que da la calefacción a plena potencia",
+        "k": "lo que pierde el habitáculo por grado de diferencia",
+        "tw": "el tiempo hasta que el habitáculo está caliente",
+        "Ph": "lo que pierde el habitáculo caliente",
+        "Tz": "la temperatura deseada en el coche",
+        "E": "la energía para un trayecto",
+        "L": "la longitud de un trayecto",
+        "eta": "lo que llega a las ruedas de la energía de la batería, 0,825",
+        "Pn": "la potencia para luz y electrónica, 500 W",
+        "eps": "el calor por electricidad: 1 con la resistencia, más con la bomba de calor"
+      }
+    },
+    "checks": {
+      "cases": {
+        "winterrange": {
+          "minutes": {
+            "title": "Caliente en 25 minutos",
+            "setting": "−10 °C fuera, 20 °C deseados, calefacción a plena potencia.",
+            "reads": "El tiempo hasta que el habitáculo está caliente.",
+            "why": "Compara con dos coches en la cámara fría del ADAC que tardaron unos 25 minutos. La página da 23,9. De los demás, uno estuvo caliente a los 12,5 minutos, otro tras algo más de 30 y tres nunca del todo."
+          },
+          "heat": {
+            "title": "El calor para calentar: 1,8 kWh",
+            "setting": "−10 °C fuera, 20 °C deseados, un trayecto de 100 km.",
+            "reads": "Lo que da la calefacción hasta que el habitáculo está caliente.",
+            "why": "Comprueba la solución de la ecuación con un cálculo en pasos pequeños.",
+            "step": "El habitáculo se calcula en pasos de una décima de segundo: entran 4500 W, salen 58,3 W por grado, 170 000 J por cada grado más. A los 23,9 minutos se alcanzan 20 °C; 4,5 kW por ese tiempo son 1,79 kWh."
+          },
+          "night": {
+            "title": "Una noche de helada en el coche parado: 2,5 kW",
+            "setting": "−11,5 °C fuera, 22 °C en el coche.",
+            "reads": "Mantener el calor y la electrónica, juntos.",
+            "why": "Compara con dos coches que el ADAC dejó parados y calientes doce horas a entre −9 y −14 °C. Necesitaron unos 2 y 3 kW; se comprueba con el centro. La página da 2,45."
+          },
+          "short": {
+            "title": "Corto y frío: 12,5 kWh más para 100 km",
+            "setting": "−7 °C fuera, 23 km a 46 km/h, 23 °C en el coche.",
+            "reads": "La energía para 100 km a −7 °C, menos la de 23 °C.",
+            "why": "Compara con la media de 15 coches medidos. La página da 10,8. La medición incluye además las pérdidas de la carga y casi siempre el calentar la batería."
+          },
+          "air": {
+            "title": "El aire más denso frena un 11 % más",
+            "setting": "−10 °C fuera, comparado con 20 °C.",
+            "reads": "La energía para el aire, dividida por la de verano.",
+            "why": "Comprueba la densidad del aire con una tabla."
+          },
+          "tyres": {
+            "title": "Los neumáticos fríos ruedan con un tercio más de resistencia",
+            "setting": "−10 °C fuera, comparado con 20 °C.",
+            "reads": "La energía para los neumáticos, dividida por la de verano.",
+            "why": "Comprueba la corrección de los ensayos de neumáticos, muy por debajo de los 20 °C hasta los que vale allí.",
+            "step": "A 20 °C el denominador es 1 − 0,008 · 5 = 0,96, a −10 °C es 1 − 0,008 · 35 = 0,72. El neumático frena 0,96 / 0,72 = 1,33 veces más fuerte."
+          }
+        }
+      },
+      "symbols": {
+        "winterrange_C": "el calor que toma el habitáculo por cada grado",
+        "winterrange_k": "lo que pierde el habitáculo por grado de diferencia",
+        "winterrange_P": "el calor que da la calefacción a plena potencia",
+        "winterrange_T": "la temperatura exterior",
+        "winterrange_Tz": "la temperatura deseada en el coche",
+        "winterrange_tw": "el tiempo hasta que el habitáculo está caliente",
+        "winterrange_Ph": "lo que pierde el habitáculo caliente",
+        "winterrange_Ti": "la temperatura en el coche",
+        "winterrange_Pn": "la potencia para luz y electrónica, 500 W",
+        "winterrange_K": "cuánto cambia el neumático con la temperatura, 0,008 por grado",
+        "winterrange_dE": "lo que el frío cuesta de más",
+        "winterrange_ET": "la energía para 100 km con esta temperatura exterior",
+        "winterrange_FL": "la fuerza del aire a esta temperatura",
+        "winterrange_rho": "la densidad del aire a esta temperatura",
+        "winterrange_FR": "la fuerza de los neumáticos a esta temperatura"
+      }
+    }
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "spinningplate": {
+      "view_scene": "A tányér a pálca hegyén, oldalról és kissé felülről",
+      "view_axis": "A tányér tengelye felülről, az utolsó másodpercek útjával",
+      "view_chart": "A szükséges forgás a tömegközéppont magassága szerint, korongra és karikára",
+      "at": {
+        "plate": "Egy pálca függőlegesen áll, a hegyén tányér forog. Amíg gyorsan forog, nyugodtan ül ott. Aztán lassul, imbolyogni kezd és lecsúszik.",
+        "row": "A cirkuszi számban sok ilyen tányér áll egy sorban. Ha az egyik imbolyog, az artista odafut, és újra megpörgeti. Itt egyetlen tányér van, és a pálca nem mozdul."
+      },
+      "play": {
+        "title": "Megpörgetni, nézni, újra megpörgetni",
+        "hint": "Pörgesse meg a tányért. Ha lelassul, pörgesse meg újra, mielőtt lecsúszik. Minden csúszka újra felteszi a pálcára.",
+        "caption": "Méretarányos, kissé felülről nézve. A színes pont a tányérra van festve, és a forgást mutatja; másodpercenként 6 fordulat fölött kimarad, mert csak villódzna. A másik pont a tömegközéppont.",
+        "spin": "Megpörgetni",
+        "shape": "A súly helye",
+        "shapes": {
+          "disc": "Egyenletes (korong)",
+          "hoop": "A peremen (karika)"
+        },
+        "height_m": "Tömegközéppont a hegy fölött",
+        "turns_s": "Forgás a pörgetéskor",
+        "radius_m": "A tányér sugara",
+        "point_m": "A pálca hegyének sugara",
+        "lean_deg": "Kezdeti dőlés",
+        "needed": "Szükséges forgás",
+        "now": "Forgás most",
+        "loss": "Veszteség másodpercenként",
+        "left": "A szükséges forgásig még",
+        "round": "Az imbolygás egy köre",
+        "seconds": "A felhelyezés óta eltelt idő",
+        "status": {
+          "enough": "Másodpercenként {{turns}} fordulat; kis dőlésnél {{needed}} kell. A forgás {{left}} s múlva csökken ez alá.",
+          "free": "Másodpercenként {{turns}} fordulat; kis dőlésnél {{needed}} kell. Súrlódás nélkül a tányér nem lassul.",
+          "slow": "Túl lassú: másodpercenként {{needed}} fordulat kell. A tányér dőlése {{tilt}}°.",
+          "hangs": "A tömegközéppont a hegy alatt függ: ez a tányér forgás nélkül is a pálcán marad.",
+          "level": "A tömegközéppont pontosan a hegyen van: a súly nem billenti fel a tányért, és nem is állítja vissza.",
+          "off": "{{t}} s után lecsúszott, másodpercenként {{turns}} fordulatnál. {{needed}} kellett volna.",
+          "tilted": "{{t}} s után lecsúszott, másodpercenként {{turns}} fordulatnál. {{needed}} csak kis dőlésnél elég; ilyen ferdén a tányérnak több kellett volna."
+        },
+        "height_m_hint": "Nulla alatt a tömegközéppont a hegy alatt függ, mint mély bemélyedésnél.",
+        "turns_s_hint": "Fordulat másodpercenként. A pörgetés erre az értékre hozza a tányért.",
+        "radius_m_hint": "A közepétől a pereméig.",
+        "point_m_hint": "Ezen a felületen súrlódik a tányér. A kezdeti 3 mm feltevés. 0-nál semmi sem súrlódik.",
+        "lean_deg_hint": "Senki sem teszi fel a tányért tökéletesen vízszintesen."
+      },
+      "scene": {
+        "turns": "fordulat másodpercenként",
+        "tilt": "dőlés"
+      },
+      "axis": {
+        "upright": "függőleges",
+        "now": "most",
+        "limit": "{{limit}}°-nál lecsúszik",
+        "caption": "Merre mutat a tányér tengelye felülről nézve. Elég forgással a közép közelében köröz, túl kevéssel kifelé tart."
+      },
+      "chart": {
+        "turns": "Szükséges fordulat másodpercenként",
+        "height": "Tömegközéppont a hegy fölött, cm",
+        "hangs": "függ: nem kell",
+        "disc": "korong",
+        "hoop": "karika",
+        "caption": "12 cm sugarú tányérra. A szaggatott vonaltól balra a tömegközéppont a hegy alatt van."
+      },
+      "sweet": {
+        "trick": "A forgás a billenésből kitérést csinál: a súly lefelé húzza a megdőlt tányért, de a tengelye oldalra mozdul, és a függőleges körül köröz. Hogy egy adott tányérnak mennyi forgás kell, az attól függ, milyen magasan van a tömegközéppont a hegy fölött. Egy bemélyedés középen lejjebb viszi. Ha a hegy alatt van, a tányér úgy függ, mint egy kalap, és egyáltalán nem kell forognia.",
+        "numbers": "Az oldal tányérjának sugara 12 cm, a tömegközéppontja 1 cm-rel van a hegy fölött. A modellben másodpercenként 0,84 fordulat kell neki. 2 cm-nél 1,24, 4 cm-nél 2,00. Ha az egész súly a peremen van, 1 cm-nél 0,59 is elég. Egy szélesebb tányérnak kevesebb kell: egy 20 cm sugarú korongnak 1 cm-nél 0,50. Az, hogy milyen nehéz a tányér, nem számít."
+      },
+      "model": {
+        "intro": "A tányér itt merev, kerek test, amely a pálca hegye körül bármerre elfordulhat. A súlya fel akarja billenteni. Forgás közben perdülete van, ez a forgás lendülete, és egy erő ennek az irányát csak lassanként tudja megváltoztatni. Hogy ez elég-e, a forgás sebességén múlik.",
+        "least": "Ha a tányér gyorsabban forog, mint ω_min, a kis dőlés kicsi marad. Alatta növekszik. A már ferdén feltett tányérnak valamivel több kell, 10°-nál körülbelül 6%-kal több. A gyök alatt az áll, ami billent, a törtvonal alatt az, ami tart. Ha h nulla vagy negatív, nem kell forgás.",
+        "inertia_intro": "A és C azt mondja meg, milyen nehéz a tányért forgásba hozni: ezek a tehetetlenségi nyomatékai, itt kilogrammonként. A tömeg kiesik, mert ugyanannyira húz, mint amennyire ellenáll.",
+        "inertia": "A saját tengely körül az számít, milyen messze kint van a súly. Keresztben egy lapos tányérnál ennek a fele; ehhez jön a tömegközéppont távolsága a hegytől.",
+        "numbers": "Az oldal tányérjánál C = 0,0072 m² és A = 0,0037 m². Ebből 5,3 rad/s, vagyis másodpercenként 0,84 fordulat adódik. Ha a tömegközéppont csak 2,5 mm-rel van a hegy fölött, akkor 0,42: negyed magasságnál nagyjából fele annyi.",
+        "rub_intro": "A hegy kis felület, és a tányér ott súrlódik.",
+        "rub": "Ennyi forgási sebességet vesz el a súrlódás minden másodpercben, ha a tányér az egész felületre egyenletesen nehezedik. Nem függ attól, milyen gyorsan forog a tányér.",
+        "rub_numbers": "Fa a fán esetén μ = 0,3; a hegy sugara a feltevésünk szerint 3 mm. Így a tányér minden másodpercben 0,13 fordulat/s-ot veszít. 3-mal megpörgetve 16,6 s után már túl lassú, és 17,8 s után lecsúszik. 6 mm-nél már 8,3 s után kevés a forgás. Itt ezt senki sem mérte meg.",
+        "end": "Itt a tányér 27°-os dőlésnél számít lecsúszottnak: ilyen meredek deszkán kezd fa a fán csúszni. Ez a határ a mi feltevésünk; az igazi tányért egy bemélyedés tovább megtartja. Forgás nélkül 0,64 s alatt jut el idáig.",
+        "to_fingerball": "Egy labda közben gurul is az ujjbegyen:",
+        "to_gyroscope": "Ugyanez a kitérés egy zsinóron függő kerékkel:",
+        "left_out": "Kimaradt: a kéz, amely a pálcát körben vezetve újra megpörgeti a tányért vagy a pálcát alája viszi; a pálca hajlása; a levegő; az, hogy a súrlódás az imbolygást is csillapítja; és egy tányér valódi alakja talppal és bemélyedéssel. Sok számhoz olyan tányér is van, amelyben golyóscsapágy fogja a pálcát. Az nem tud leesni."
+      },
+      "computed": {
+        "system": "Az állapot két nyíl: a tányér tengelye és a perdülete a pálca hegye körül. Mindkettő ezek szerint az egyenletek szerint változik, nagy dőlésnél is.",
+        "steps": "Fent: a perdület viszi magával a tengelyt. Lent: a súly a dőlésre keresztben változtatja a perdületet, a súrlódás pedig a tengely mentén vesz el belőle. A pont az időbeli változást jelenti, a × a vektoriális szorzatot. α a fenti veszteség.",
+        "small_intro": "Kis dőlésnél ez kézzel is megoldható. Felülről nézve a tengely a függőleges mellett, az u helyen áll.",
+        "small": "Az utolsó tag kifelé hajtja u-t, a középső minden mozgást oldalra térít. Ha ω elég nagy, az egyenletnek csak körbejáró megoldásai vannak; ebből következik ω_min.",
+        "solved": "A böngésző egy ezredmásodperces lépésekben számol, Runge és Kutta klasszikus módszerével, ugyanazokkal a lépésekkel, mint a szerver. 0,5 rad/s alatt a modell fokozatosan csökkenti a súrlódást, hogy az álló tányér ne remegjen."
+      },
+      "symbols": {
+        "least": "szükséges forgási sebesség (2π-szer a másodpercenkénti fordulat)",
+        "A": "tehetetlenségi nyomaték a tengelyre keresztben, a hegy körül, kilogrammonként",
+        "C": "tehetetlenségi nyomaték a tányér tengelye körül, kilogrammonként",
+        "g": "a szabadesés gyorsulása, 9,80665 m/s²",
+        "h": "a tömegközéppont magassága a hegy fölött",
+        "c": "a súly elosztásának száma: 1/2 korong, 1 karika",
+        "R": "a tányér sugara",
+        "alpha": "a forgási sebesség, amelyet a súrlódás másodpercenként elvesz",
+        "mu": "súrlódási együttható, itt 0,3",
+        "a": "a pálca hegyének sugara",
+        "e": "a tányér tengelye, 1 hosszú nyíl",
+        "L": "perdület a pálca hegye körül, kilogrammonként",
+        "z": "1 hosszú, függőlegesen felfelé mutató nyíl",
+        "u": "a tengely helye a függőleges mellett, felülről, komplex számként",
+        "i": "képzetes egység: negyed fordulat",
+        "omega": "a tányér forgási sebessége a tengelye körül"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spinningplate": {
+          "needed": {
+            "title": "A szükséges forgás: másodpercenként 0,84",
+            "setting": "Az oldal tányérja: 12 cm sugarú korong, a tömegközéppont 1 cm-rel a hegy fölött.",
+            "reads": "Fowler, Landau nyomán: a függőleges pörgettyű stabil, ha forgási sebességének négyzete nagyobb, mint 4·I₁′·M·g·ℓ osztva I₃²-tel.",
+            "why": "Azt a küszöböt ellenőrzi, amelyről az oldal szól. A megengedett eltérés 10⁻⁹.",
+            "step": "Kilogrammonként egy korongra C = 0,12²/2 = 0,0072 m². Keresztben ennek a fele, 0,01 m-rel eltolva: A = 0,0036 + 0,0001 = 0,0037 m². Behelyettesítve 5,29 rad/s."
+          },
+          "hoop": {
+            "title": "A súly a peremen: másodpercenként 0,59",
+            "setting": "Ugyanaz a tányér karikaként: az egész súly a peremen.",
+            "reads": "Fowler ugyanezen feltétele; Wikipedia: egy vékony gyűrű nyomatéka m·r² a tengelye körül, keresztben ennek a fele.",
+            "why": "Azt ellenőrzi, hogy a peremre tett súly csökkenti a szükséges forgást. A megengedett eltérés 10⁻⁹.",
+            "step": "C = 0,12² = 0,0144 m², A = 0,0072 + 0,0001 = 0,0073 m². Behelyettesítve 3,72 rad/s."
+          },
+          "lasts": {
+            "title": "Meddig elég a forgás: 16,6 s",
+            "setting": "Az oldal tányérja, másodpercenként 3 fordulattal elengedve egy 3 mm sugarú hegyen.",
+            "reads": "Mechanics Map: egyenletes nyomású körfelületen a súrlódás forgatónyomatéka 2/3·μ·F·R. OpenStax: fa a fán 0,3-del csúszik.",
+            "why": "A futást ellenőrzi az időlépéseivel: mikor csökken a forgás a szükséges alá. A megengedett eltérés 10⁻⁶.",
+            "step": "A forgatónyomaték osztva a tehetetlenségi nyomatékkal 0,817 rad/s másodpercenként, ez 0,130 fordulat/s. 3-ról 0,842-re 16,59 s alatt csökken."
+          },
+          "nod": {
+            "title": "Kicsit lassú: 23°-ig bólint",
+            "setting": "A szükséges forgás 98 %-a, súrlódás nélkül, 0,1°-os dőléssel elengedve.",
+            "reads": "Fowler feladata: a túl lassan forgó, függőleges pörgettyű kidől, visszatér, és így tovább. A legnagyobb szögre cos(θ/2) = Ω₃/Ω₃crit.",
+            "why": "A futást nagy dőlésnél ellenőrzi: kevéssel a küszöb alatt a súrlódásmentes tányér nem esik le, csak bólint. A megengedett eltérés 1 ‰, mert itt 0,1°-ról indul."
+          },
+          "round": {
+            "title": "A tengely egy köre: körülbelül 2 s",
+            "setting": "5 cm sugarú pörgettyű, a tömegközéppontja 5 cm-rel a hegy fölött, másodpercenként 20 fordulat, súrlódás nélkül.",
+            "reads": "OpenStax, 11.10. példa: az 5,0 cm sugarú korong másodpercenként 20 fordulatnál 2,0 s alatt tesz meg egy kört.",
+            "why": "Azt ellenőrzi, milyen gyorsan köröz a tengely. A könyv képlete akkor érvényes, ha a körözés sokkal lassabb a forgásnál; majdnem függőleges pörgettyűre az oldal 1,88 s-ot ad. Ezért 7 % megengedett."
+          },
+          "hangs": {
+            "title": "A függő tányér leng: 0,90 s",
+            "setting": "Az oldal tányérja forgás nélkül, a tömegközéppont 2 cm-rel a hegy alatt.",
+            "reads": "OpenStax, 15.4: ha egy test tömegközéppontja l távolságban függ a forgáspont alatt, lengésideje T = 2π√(I/(m·g·l)).",
+            "why": "A küszöb másik oldalát ellenőrzi: ha a tömegközéppont lent függ, a tányér visszalendül, nem billen fel. A megengedett eltérés 10⁻⁹.",
+            "step": "Kilogrammonként a tehetetlenségi nyomaték 0,0036 + 0,02² = 0,0040 m². Ebből T = 0,897 s."
+          }
+        }
+      },
+      "symbols": {
+        "spinningplate_least": "szükséges forgási sebesség",
+        "spinningplate_C": "tehetetlenségi nyomaték a tengely körül, kilogrammonként",
+        "spinningplate_A": "tehetetlenségi nyomaték a tengelyre keresztben, a hegy körül, kilogrammonként",
+        "spinningplate_g": "a szabadesés gyorsulása",
+        "spinningplate_h": "a tömegközéppont magassága a hegy fölött",
+        "spinningplate_omega": "forgási sebesség",
+        "spinningplate_f": "szükséges fordulat másodpercenként",
+        "spinningplate_t": "idő a szükséges forgás eléréséig",
+        "spinningplate_alpha": "a forgási sebesség, amelyet a súrlódás másodpercenként elvesz",
+        "spinningplate_mu": "súrlódási együttható",
+        "spinningplate_a": "a pálca hegyének sugara",
+        "spinningplate_theta": "legnagyobb dőlés",
+        "spinningplate_T": "a tengely egy körének ideje",
+        "spinningplate_swing": "egy lengés ideje",
+        "spinningplate_l": "a tömegközéppont mélysége a hegy alatt"
+      }
+    }
+  }
+}

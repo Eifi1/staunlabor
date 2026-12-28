@@ -1,0 +1,191 @@
+{
+  "experiments": {
+    "sauna": {
+      "at": {
+        "room": "In a Finnish sauna the air is at 80 to 100 °C, and people sit in it for minutes. Water at 60 °C, on the other hand, scalds the skin within seconds.",
+        "page": "Here four patches of the same bare skin lie side by side: in the sauna’s air, in a tub of hot water, under a board and under a steel plate, both as hot as the air. A clock runs for nine minutes, and under each patch stands how warm the skin is there and how much heat it has taken up."
+      },
+      "view_skin": "Four patches of skin in section, covered by air, water, wood and steel; the redder, the warmer, and as deep as the heat has come",
+      "view_chart": "Chart: the skin’s temperature over nine minutes; steel, water and wood heat it at once, the air only slowly",
+      "view_flow": "Bars: the heat the air brings the skin, before and after a ladle of water; before it sweat cools, after it vapour heats",
+      "play": {
+        "title": "Four patches of skin",
+        "hint": "Let the time run and compare air and water. Then pour a ladle on the stove and watch the fourth minute.",
+        "ladles": "Ladles of water on the stove (after 4 minutes)",
+        "seconds": "Time",
+        "air_c": "Temperature in the sauna",
+        "air_hint": "It is the board’s and the steel plate’s as well.",
+        "humidity_pct": "Humidity",
+        "humidity_hint": "At 90 °C, 10 % is a lot of water already: this air is saturated only next to things below 39.5 °C.",
+        "water_c": "Temperature in the tub",
+        "caption": "Bold under each patch: the skin’s temperature at its surface; below it, the heat taken up so far. The red reaches as deep as the heat has come (blue: cooled). Drops on the skin: water settles from the air. Arrows up: sweat evaporates.",
+        "chart_caption": "The skin’s temperature in °C. The dashed red line is at 44 °C: from there on heat harms the skin, there after some six hours, higher up much sooner. The time axis is stretched at the start.",
+        "time_s": "{{n}} s",
+        "time_min": "{{n}} min",
+        "not_reached": "not in nine minutes",
+        "status": {
+          "start": "The skin is at {{skin}} °C everywhere. Which of the four patches gets too hot first, and which last?",
+          "wet": "After {{time}}: in the air the skin is at {{air}} °C, in the tub at {{water}} °C. On the skin in the air, water is settling and adds to the heat.",
+          "sweat": "After {{time}}: in the air the skin is at {{air}} °C, in the tub at {{water}} °C. In the air, sweat evaporates and slows the warming.",
+          "cools": "After {{time}}: in the air the skin is at {{air}} °C, in the tub at {{water}} °C. In the air it is cooling just now: sweat takes away more heat than the air brings.",
+          "hot": "After {{time}}: in the air the skin is at {{air}} °C, in the tub at {{water}} °C. In the air it is now at the mark of {{harm}} °C or above; the blood that cools real skin is missing from the model."
+        },
+        "tiles": {
+          "air": "From the air moving past",
+          "walls": "Radiation from the walls",
+          "water": "From water: dew (+) or sweat (−)",
+          "total": "Air, walls and water together",
+          "dew": "Dew point of the air",
+          "harm": "Skin in the air reaches 44 °C after"
+        }
+      },
+      "scene": {
+        "air": "Air",
+        "water": "Water",
+        "wood": "Wood",
+        "steel": "Steel",
+        "scale": "1 cm in the skin"
+      },
+      "chart": {
+        "air": "in the air",
+        "water": "in the water",
+        "wood": "under wood",
+        "steel": "under steel",
+        "axis_x": "time in minutes, at first in seconds"
+      },
+      "flow": {
+        "before": "before the ladle",
+        "after": "right after it",
+        "air": "air moving past",
+        "walls": "radiation from the hot walls",
+        "water": "water: evaporates (−) or settles (+)",
+        "caption": "Heat per second and square metre of skin, at 90 °C and 10 % humidity, when a ladle goes on the stove after four minutes. The thermometer shows 90 °C both times."
+      },
+      "model": {
+        "intro": "Whether skin gets too hot depends on how much heat flows into it every second and how fast the body carries it on. Hot air brings heat in three ways: it moves past, the walls radiate, and its water vapour can settle on the skin.",
+        "flow": "This is the heat the air brings per square metre: by moving past, by radiation and by water. The third part is negative as long as sweat can evaporate. After ten seconds, at 90 °C and 10 % humidity, they are 236, 320 and 61 W/m².",
+        "sweat": "Sweat can evaporate only if the vapour pressure at the skin is higher than in the air. At the start the skin, at 35 °C, is colder than the air’s dew point, 39.5 °C: water then settles on it as on a cold bottle. After a minute it is warmer in the model and sweat begins to cool, by 200 W/m² at most.",
+        "water": "Water conducts heat much better than air and holds far more of it. In the tub at 60 °C the first touch alone brings the skin to a little over 50 °C, and then hot water keeps streaming in.",
+        "touch": "Wood and steel touch the skin just as directly. At once the two share one temperature, and that depends on the material:",
+        "contact": "The better a material keeps up the supply of heat, the nearer the shared temperature is to its own. At 90 °C it is 51.7 °C under wood and 83.6 °C under steel.",
+        "bench": "So the wood too would be too hot, were it as hot as the air higher up. In a study of 2026 it was only 50.8 °C on average at sitting height, and 69.0 °C at 1.73 m above the floor. And metal can get so hot in a sauna that one burns oneself on it.",
+        "blood": "The model has no blood. In a sauna it carries a lot of heat from the skin into the body. That is why real skin stays at 40 to 41 °C, while the computed one is at 44.7 °C after nine minutes. In return the whole body gets warmer with time; that is why every round in the sauna has an end.",
+        "link_contact": "Why metal and wood feel so different is shown by"
+      },
+      "computed": {
+        "skin": "The skin here is a body so thick that the heat never reaches its far end: after nine minutes it has come 19 mm deep. For such a body the solution of the heat equation is known:",
+        "integral": "All heat that flowed in earlier still counts, but the less, the longer it has had to wander deeper.",
+        "steps": "Since the inflow itself depends on the skin’s temperature, the time is taken in 120 steps, the first 0.04 s long, the last 9 s. In each step the temperature is sought that fits its own inflow.",
+        "still": "This is the heat still air brings a whole body per degree of difference. The formula is fitted to measurements up to 50 °C; here it is carried on to 100 °C. T is the skin’s.",
+        "ladle": "The vapour pressure in the sauna. A ladle of 0.2 kg in 10 m³ of air raises it by 3.4 kPa at 90 °C. Both sizes are assumed, and so is that all the vapour stays and the air keeps its temperature.",
+        "tub": "In the tub the water first gives off its heat as a solid would. After one or two seconds the stream along the skin brings more; for it holds Churchill and Chu’s formula for an upright plate, here 18 cm high like a hand. Moving the hand brings still more heat.",
+        "measured": "According to Leppäluoto (1988) a Finnish sauna brings the skin 300 to 600 W/m², and sweat takes away about 200 W/m². In the model the air brings 503 W/m² on the average of the nine minutes; less what the sweat takes away, 406 W/m² remain.",
+        "blagden": "In 1775 the physician Charles Blagden told the Royal Society of a heated room. Joseph Banks stayed in it for seven minutes; the thermometer stood at about 99 °C at first. The watch-chains were so hot that they could hardly be touched. In an ordinary room the two also tried hot liquids: they could bear water up to 50.6 °C, but quicksilver only up to 47.2 °C. In the model the skin gets almost equally warm in both, 44.6 and 44.8 °C. That fits well, perhaps partly by chance: oil and spirits, which they bore hotter, are not computed.",
+        "left_out": "Not computed: the blood, the skin’s layers, a towel waved in the air, the stove’s glow, that sweat comes only little by little and that vapour leaves again. With so much vapour in the air, the formula for the water is only an approximation. No burn is computed, and how long anyone can stay in a sauna cannot be read off here."
+      },
+      "sweet": {
+        "trick": "A thermometer tells how hot something is, but not how fast it gives its heat away. In the first ten seconds a square metre of skin takes up 6.4 kJ from the air at 90 °C in the model, and 63 kJ from the water at 60 °C. Sweat and blood carry part of the small inflow from the air away from the skin, and the body warms only slowly. For the large one from the water that is not enough.",
+        "ladle": "That is why a ladle of water on the stove feels like a wave of heat. The air gets no hotter in the model, but its dew point rises from 39.5 to 46.8 °C, and the skin with its 42.8 °C is suddenly below it. A moment ago sweat took away 99 W/m²; now water settles and brings 140 W/m². In all, 60 % more heat flows into the skin.",
+        "drops": "So what drips off the skin in a sauna is not only sweat. In two experiments with labelled water, about half and about a third of it came from the air on average.",
+        "link_steam": "How much heat steam holds is shown by",
+        "link_fog": "The same water from the air, on cold glass:"
+      },
+      "symbols": {
+        "q": "Heat flowing into a square metre of skin per second",
+        "h": "Heat by the air moving past, per degree of difference",
+        "TL": "Temperature of the sauna’s air and walls",
+        "T": "Temperature of the skin at its surface",
+        "F": "Share of the skin that faces the walls, 0.71",
+        "eps": "Emissivity of skin, 0.98",
+        "sigma": "Stefan–Boltzmann constant",
+        "lewis": "Conversion from heat to water, 16.5",
+        "p": "Vapour pressure in the sauna’s air",
+        "ps": "Vapour pressure over wet skin of temperature T",
+        "TK": "Shared temperature where the two touch",
+        "T0": "Skin at the start, 35 °C",
+        "TB": "Temperature of the wood or the steel",
+        "eH": "Thermal effusivity of skin, 1000",
+        "eB": "Thermal effusivity of the body touching it: wood 437, steel 7630",
+        "Tt": "Temperature of the skin at time t",
+        "qt": "Heat that flowed in at the earlier time t′, per second",
+        "t": "Time since the start",
+        "tp": "An earlier moment",
+        "phi": "Relative humidity, 10 % = 0.1",
+        "psL": "Highest vapour pressure in air of this temperature",
+        "m": "Water that boils off on the stove",
+        "RW": "Gas constant of water vapour, 461.5",
+        "V": "Air in the sauna"
+      }
+    },
+    "checks": {
+      "cases": {
+        "sauna": {
+          "load": {
+            "title": "A Finnish sauna: 300 to 600 W/m²",
+            "setting": "90 °C, 10 % humidity, no ladle, nine minutes.",
+            "reads": "The heat from air, radiation and settling water, divided by 540 s. What the sweat takes away is not subtracted.",
+            "why": "Tests whether the model’s sauna brings as much heat as Leppäluoto states; the loss by sweat he gives separately. It is compared with the middle of his range, 450 W/m²; the whole range is allowed."
+          },
+          "dew": {
+            "title": "Dew point of the sauna’s air: 39 °C",
+            "setting": "90 °C and 10 % humidity.",
+            "reads": "The air’s dew point.",
+            "why": "Tests below which temperature water settles on the skin. A table for saturated water gives 7.014 kPa and 39.05 °C; 2 % are allowed."
+          },
+          "steel": {
+            "title": "Skin on steel at 90 °C: 83.6 °C",
+            "setting": "Steel at 90 °C on skin at 35 °C.",
+            "reads": "The skin’s temperature under the steel.",
+            "why": "Tests the shared temperature of two bodies that touch, with the figures for skin and steel."
+          },
+          "ladle": {
+            "title": "One ladle of water: 10.4 kPa of vapour pressure",
+            "setting": "90 °C, 10 % humidity, one ladle, nine minutes.",
+            "reads": "The vapour pressure in the sauna; it sets the dew point.",
+            "why": "Tests how much vapour a ladle brings. The sizes of ladle and room are assumed.",
+            "step": "Before it 0.1 · 70.14 = 7.014 kPa. Added 0.2 · 461.5 · 363.15 / 10 = 3352 Pa. Together 10.37 kPa."
+          },
+          "course": {
+            "title": "Nine minutes with one ladle: 47 °C",
+            "setting": "90 °C, 10 % humidity, one ladle after four minutes.",
+            "reads": "The temperature of the skin in the air after nine minutes.",
+            "why": "Tests the reckoning over all its steps by a second method. This value is not measured; real skin stays cooler.",
+            "step": "The skin is cut into slices of 0.25 mm. Every 0.15 s each passes heat on to its neighbours, and the top one takes the inflow from the air."
+          },
+          "bearable": {
+            "title": "Just bearable in 1775: water and quicksilver",
+            "setting": "Water at 50.6 °C, after one second.",
+            "reads": "The temperature of the skin in the water.",
+            "why": "Tests whether the two hottest liquids that Blagden and Banks could still bear make the skin equally warm. 2 % are allowed.",
+            "step": "Quicksilver at 47.2 °C has the effusivity √(8.30 · 13 546 · 139.5) = 3960. (1000 · 35 + 3960 · 47.22) / 4960 = 44.8 °C."
+          }
+        }
+      },
+      "symbols": {
+        "sauna_T0": "Skin at the start, 35 °C",
+        "sauna_TK": "Shared temperature where the two touch",
+        "sauna_eH": "Thermal effusivity of skin, 1000",
+        "sauna_eB": "Thermal effusivity of the body touching it",
+        "sauna_TB": "Temperature of that body",
+        "sauna_t": "Time since the start",
+        "sauna_phi": "Relative humidity, 10 % = 0.1",
+        "sauna_qbar": "Mean inflow of heat",
+        "sauna_Q": "Heat taken up",
+        "sauna_Td": "Dew point",
+        "sauna_TL": "Temperature of the sauna’s air",
+        "sauna_ps": "Highest vapour pressure at this temperature",
+        "sauna_p": "Vapour pressure in the sauna",
+        "sauna_psL": "Highest vapour pressure in the sauna’s air",
+        "sauna_m": "Water from the ladle, 0.2 kg",
+        "sauna_RW": "Gas constant of water vapour, 461.5",
+        "sauna_TLK": "Temperature of the sauna’s air, absolute",
+        "sauna_V": "Air in the sauna, 10 m³",
+        "sauna_T": "Temperature within the skin",
+        "sauna_z": "Depth below the surface",
+        "sauna_k": "Thermal conductivity of skin, 0.40",
+        "sauna_rhoc": "Heat per cubic metre of skin and degree, 2.5 million",
+        "sauna_q": "Inflow of heat from the air"
+      }
+    }
+  }
+}

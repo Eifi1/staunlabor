@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "nylonrope": {
+      "at": {
+        "beaker": "Dans un bécher, deux liquides clairs reposent l’un sur l’autre sans se mélanger. En bas, une diamine est dissoute dans l’eau ; en haut, un chlorure d’acide dans du cyclohexane. Juste entre les deux se forme aussitôt une peau mince : du nylon. Si on la saisit au milieu et qu’on la soulève, on tire du bécher un fil qui ne cesse de se reformer.",
+        "page": "Ici, le fil passe sur une poulie et s’enroule sur une bobine. Vous décidez de ce que contiennent les deux liquides et de la grosseur du fil. Ensuite, vous étirez le fil terminé et vous voyez comment ses chaînes s’alignent et combien il devient solide.",
+        "care": "Cette page n’est pas un mode d’emploi. Les deux substances sont corrosives et le cyclohexane est très inflammable. Selon la Royal Society of Chemistry, le fil frais en est encore mouillé et peut être creux et rempli de solution ; c’est pourquoi personne ne le touche sans gants."
+      },
+      "view_rope": "Bécher avec deux liquides l’un sur l’autre, dont les molécules sont figurées par des points ; entre eux une peau, du milieu de laquelle un fil passe sur une poulie jusqu’à une bobine",
+      "view_chains": "Morceau agrandi du fil avec de courts morceaux de ses chaînes : non étirés, ils pointent dans toutes les directions ; étirés, ils tournent dans le sens du fil",
+      "view_chart": "Graphique : la résistance à la rupture augmente avec l’étirage ; points mesurés, droite par leurs moyennes et votre fil",
+      "play": {
+        "title": "Tirer le fil et l’étirer",
+        "hint": "Tirez d’abord le fil et arrêtez-vous à mi-chemin. Étirez-le ensuite à quatre fois sa longueur.",
+        "kind": "On veut obtenir",
+        "kinds": {
+          "six_ten": "Nylon 6,10",
+          "six_six": "Nylon 6,6"
+        },
+        "taker": "L’acide chlorhydrique est fixé par",
+        "takers": {
+          "amine": "la diamine elle-même",
+          "soda": "des cristaux de soude"
+        },
+        "stretch": "Étiré à",
+        "stretch_hint": "Combien de fois plus long devient le fil terminé. Au-delà de quatre fois, rien n’a été mesuré.",
+        "acid": "Chlorure d’acide, en haut",
+        "amine": "Diamine, en bas",
+        "fineness": "Grosseur du fil",
+        "fineness_hint": "Ce que pèse un mètre du fil sec, non étiré. La valeur de départ est notre hypothèse ; les sources n’en donnent pas pour le bécher.",
+        "speed": "Vitesse de tirage",
+        "caption": "Les carrés sont le chlorure d’acide, les cercles la diamine. Chaque signe représente le même nombre de molécules. L’animation montre le fil entier en 12 secondes, quelle que soit sa longueur ; le temps réel est dans le texte.",
+        "status": {
+          "ready": "Entre les liquides se trouve une peau mince de nylon. Elle les sépare, et tant que personne ne tire, il ne s’en forme presque plus.",
+          "pulling": "{{length}} m de fil en {{time}}. Là où la peau est retirée, les liquides se touchent, et une nouvelle se forme aussitôt.",
+          "paused": "{{length}} m de fil sont tirés, maintenant il est au repos. La peau sépare de nouveau les liquides, et il ne se forme presque plus de nylon.",
+          "acid": "{{length}} m de fil en {{time}}, puis le chlorure d’acide est épuisé. Il reste {{left}} g de diamine.",
+          "amine": "{{length}} m de fil en {{time}}, puis la diamine est épuisée. Il reste {{left}} g de chlorure d’acide.",
+          "both": "{{length}} m de fil en {{time}}, puis les deux substances sont pratiquement épuisées."
+        },
+        "tiles": {
+          "length": "Fil entier",
+          "nylon": "Nylon contenu",
+          "hcl": "Chlorure d’hydrogène",
+          "drawn": "Longueur étirée",
+          "thickness": "Épaisseur étirée",
+          "aligned": "Chaînes en long",
+          "strength": "Résistance à la rupture",
+          "load": "Porte au plus"
+        }
+      },
+      "scene": {
+        "thread": "Fil : {{length}} m",
+        "acid": "Chlorure d’acide",
+        "skin": "Peau de nylon",
+        "amine": "Diamine dans l’eau"
+      },
+      "chains": {
+        "drawn": "1 m de fil devient {{drawn}} m",
+        "aligned": "Alignement des chaînes : {{percent}} %",
+        "caption": "En tirets, le morceau de fil avant l’étirage. Chaque trait est un morceau court et droit d’une chaîne. 0 % veut dire dans toutes les directions, 100 % exactement en long. En réalité, les chaînes sont longues et emmêlées."
+      },
+      "chart": {
+        "axis_y": "Résistance à la rupture en MPa",
+        "axis_x": "Longueur par rapport au départ",
+        "caption": "Cercles : 25 mesures sur du nylon 6,10 filé à partir d’une telle peau. La droite passe par leurs moyennes. Le gros point est votre fil ; pour le nylon 6,6, ces mesures manquent ici."
+      },
+      "model": {
+        "chain": "Le nylon est fait de longues chaînes. Chacune se compose tour à tour de deux petites molécules : une diamine, avec un groupe amine à chaque bout, et un acide, avec un groupe acide à chaque bout. Quand un groupe amine rencontre un groupe acide, ils se lient. Les nombres du nom comptent les atomes de carbone : 6 dans la diamine, 10 ou 6 dans l’acide.",
+        "acid": "Dans le bécher, on remplace l’acide par son chlorure, qui réagit bien plus vite. Chaque maillon de la chaîne libère alors deux molécules de chlorure d’hydrogène, qui devient dans l’eau de l’acide chlorhydrique. Il faut le fixer. Si rien d’autre ne le fait, la diamine s’en charge, et chaque maillon coûte alors deux molécules de diamine au lieu d’une. Les cristaux de soude dans l’eau lui évitent ce travail.",
+        "links": "Voici combien de maillons se forment, comptés en moles. La plus petite des deux valeurs compte : ce qui s’épuise en premier met fin au fil.",
+        "length": "Voici la longueur du fil. Avec 0,15 g de chlorure d’acide et 0,22 g de diamine, les quantités d’une expérience scolaire, on obtient 0,18 g de nylon. Si un mètre pèse 10 mg, cela fait 17,7 m. À un demi-mètre par seconde, il faut 35 s.",
+        "link_polymer": "Comment beaucoup de petites molécules forment de longues chaînes, voyez",
+        "factory": "À l’usine, le nylon se fait autrement. On y réunit dans l’eau la diamine et l’acide lui-même, autant de molécules de l’un que de l’autre. Quand on les chauffe et qu’on retire l’eau, les chaînes grandissent. Le nylon fondu est poussé par des trous fins, refroidi en fils, puis étiré.",
+        "history": "Le premier nylon a été fabriqué en 1935 par le groupe de Wallace Carothers chez DuPont. Qu’un fil devient solide quand on l’étire à froid, Julian Hill l’y avait découvert dès 1930, sur un polyester. Paul Morgan et Stephanie Kwolek ont fait connaître le fil du bécher comme démonstration en 1959. Kwolek a inventé plus tard le Kevlar.",
+        "link_spidersilk": "Pour un fil que file la nature, voyez"
+      },
+      "computed": {
+        "start": "La page compte des molécules et calcule avec des grammes et des mètres. Elle suppose que chaque molécule trouve sa place dans une chaîne. C’est la limite supérieure : un brevet de 1955 décrit un fil de nylon 6,6 qui en a atteint environ les quatre cinquièmes ; les chiffres du brevet sont arrondis.",
+        "measured": "La solidité du fil, elle, est mesurée. En 1969, M. Nagano et M. Uosumi ont filé du nylon 6,10 à partir d’une telle peau, l’ont étiré au four jusqu’à quatre fois sa longueur, l’y ont gardé chaud un moment, puis l’ont rompu. Seul le fil non étiré n’est pas passé au four. Les autres contenaient aussi plus de cristaux, ce qui peut également rendre plus solide. Les mesures ne séparent pas la part due au seul étirage.",
+        "strength": "Voici la droite par leurs moyennes. Certaines mesures s’en écartent jusqu’à 22 MPa.",
+        "weak": "Ces fils contenaient beaucoup de bulles ; leur vraie section n’a donc pas pu être mesurée exactement, et ils paraissent plus faibles que le nylon ne l’est. Pour un nylon filé à partir de la masse fondue et étiré, le brevet de Carothers donne environ 320 MPa.",
+        "aligned": "Voici jusqu’où s’alignent des morceaux droits qui pointent d’abord dans toutes les directions et tournent avec le fil. f vaut 0 sans aucun ordre et 1 quand tous sont en long. Le fil garde son volume : plus il s’allonge, plus il s’amincit.",
+        "left_out": "Non calculé : à quelle vitesse la peau grandit et comment la vitesse de tirage change la grosseur, que la réaction ralentit vers la fin, le chlorure d’acide qui réagit avec l’eau au lieu de la diamine, le liquide et les bulles dans le fil, ses cristaux et la chaleur. Ici, c’est vous qui choisissez la grosseur."
+      },
+      "sweet": {
+        "skin": "Les deux substances réagissent si vite qu’elles ne se rencontrent que là où les liquides se touchent. Ce faisant, elles bâtissent elles-mêmes un mur : presque rien ne traverse plus la peau, et la réaction s’arrête presque. On peut attendre des jours, la peau n’épaissit guère. Il faut la retirer pour que les liquides se rencontrent de nouveau. C’est pourquoi le fil ne finit que lorsqu’une substance est épuisée.",
+        "even": "Autre chose se règle tout seul. Pour que de longues chaînes se forment dans un seul pot, il faut peser presque exactement autant de molécules des deux substances. Pas ici : à la frontière, la chaîne prend tour à tour de chaque côté ce qu’il lui faut. Le reste demeure dans le liquide.",
+        "drawn": "Le fil devient plus solide quand on l’étire. Quand il est frais, ses chaînes sont dans tous les sens, et la charge en tire beaucoup de travers. Étirées, elles tournent dans le sens du fil, et davantage d’entre elles portent.",
+        "load": "Le fil étiré a une section plus petite, mais chaque millimètre carré résiste mieux. La charge est le produit des deux.",
+        "numbers": "Étiré à quatre fois sa longueur, il lui reste un quart de sa section, mais il ne casse qu’à 148 au lieu de 29 MPa. Le fil de 10 mg par mètre porte ainsi 35 au lieu de 27 g : le même nylon a donné quatre fois plus de fil, et chaque mètre porte davantage."
+      },
+      "symbols": {
+        "n": "maillons de chaîne formés",
+        "mS": "masse du chlorure d’acide",
+        "MS": "masse molaire du chlorure d’acide, 239,1 (nylon 6,10) ou 183,0 (nylon 6,6)",
+        "mD": "masse de la diamine",
+        "MD": "masse molaire de la diamine, 116,2",
+        "z": "molécules de diamine par maillon : 2, avec des cristaux de soude 1",
+        "L": "longueur du fil",
+        "M": "masse molaire d’un maillon, 282,4 (nylon 6,10) ou 226,3 (nylon 6,6)",
+        "tau": "masse d’un mètre de fil",
+        "sigma": "résistance à la rupture, force par surface",
+        "lambda": "longueur après l’étirage divisée par celle d’avant",
+        "f": "alignement, de 0 à 1",
+        "theta": "angle entre un morceau de chaîne et le fil ; la barre au-dessus indique la moyenne",
+        "k": "grandeur auxiliaire",
+        "A": "section du fil étiré",
+        "tau_kg": "masse d’un mètre de fil avant l’étirage",
+        "rho": "masse volumique, 1080 pour le nylon 6,10",
+        "F": "force à laquelle il casse",
+        "sigma_pa": "résistance à la rupture"
+      }
+    },
+    "checks": {
+      "cases": {
+        "nylonrope": {
+          "spun": {
+            "title": "Mesuré : dix minutes de fil d’un brevet",
+            "setting": "Nylon 6,6, 0,1 g de chlorure d’acide, diamine en abondance, 0,333 mg par mètre.",
+            "reads": "La longueur du fil entier.",
+            "why": "Vérifie le passage des grammes aux mètres sur un fil vraiment filé. 0,01 g de chlorure d’acide par minute a donné 100 pieds de fil de 3 deniers, soit 3 g pour 9000 m. La page donne plus, car elle ne compte aucune molécule comme perdue ; les données du brevet sont en outre arrondies."
+          },
+          "undrawn": {
+            "title": "Mesuré : le fil frais est faible",
+            "setting": "Nylon 6,10, non étiré.",
+            "reads": "La résistance à la rupture.",
+            "why": "Vérifie le début de la droite avec la mesure elle-même, 2,8 kg par mm². Cette mesure est l’une de celles par lesquelles passe la droite ; on vérifie à quel point elle convient à cet endroit."
+          },
+          "drawn": {
+            "title": "Mesuré : étiré quatre fois, cinq fois plus solide",
+            "setting": "Nylon 6,10, étiré à quatre fois sa longueur.",
+            "reads": "La résistance à la rupture.",
+            "why": "Vérifie l’autre bout de la droite, 14,9 kg par mm². Cette mesure aussi est dans la droite. « 300 % » dans la source veut dire plus long de 300 %, donc quatre fois sa longueur."
+          },
+          "weighed": {
+            "title": "Ce qui entre ressort",
+            "setting": "Les quantités de l’expérience scolaire : 0,15 g de chlorure d’acide, 0,22 g de diamine.",
+            "reads": "La masse du chlorure d’hydrogène.",
+            "why": "Vérifie les masses molaires en pesant au lieu de compter.",
+            "step": "0,15 g de chlorure d’acide font 0,627 mmol. Autant de molécules de diamine entrent dans la chaîne, 0,0729 g. Ensemble, cela fait 0,2229 g, et le fil pèse 0,1772 g. Il manque 45,7 mg : le chlorure d’hydrogène."
+          },
+          "turned": {
+            "title": "Aux trois quarts de l’ordre complet",
+            "setting": "Étiré à quatre fois sa longueur.",
+            "reads": "L’alignement des chaînes.",
+            "why": "Vérifie la formule de l’alignement en étirant 100 000 directions une à une.",
+            "step": "Étiré à quatre fois sa longueur, chaque morceau devient quatre fois plus long dans le sens du fil et deux fois moins large en travers. Chacune des 100 000 directions, réparties également sur la sphère, donne ainsi un nouvel angle. La moyenne de cos² est 0,831, et (3 · 0,831 − 1) / 2 donne 0,746."
+          },
+          "carries": {
+            "title": "Un fil de 0,05 mm porte 35 g",
+            "setting": "Nylon 6,10, 10 mg par mètre, étiré à quatre fois sa longueur.",
+            "reads": "La masse qu’il porte au plus.",
+            "why": "Vérifie la section et la charge par le volume du fil entier.",
+            "step": "0,1772 g de nylon à 1,08 g/cm³ font 0,164 cm³. Répartis sur 70,9 m, ils donnent une section de 0,00231 mm². À 148 MPa, soit 15,1 kg par mm², il porte 35 g."
+          }
+        }
+      },
+      "symbols": {
+        "nylonrope_n": "maillons de chaîne formés",
+        "nylonrope_mS": "masse du chlorure d’acide",
+        "nylonrope_MS": "masse molaire du chlorure d’acide, 239,1 (nylon 6,10) ou 183,0 (nylon 6,6)",
+        "nylonrope_M": "masse molaire d’un maillon, 282,4 (nylon 6,10) ou 226,3 (nylon 6,6)",
+        "nylonrope_tau": "masse d’un mètre de fil",
+        "nylonrope_sigma": "résistance à la rupture, force par surface",
+        "nylonrope_lambda": "longueur après l’étirage divisée par celle d’avant",
+        "nylonrope_f": "alignement, de 0 à 1",
+        "nylonrope_theta": "angle entre un morceau de chaîne et le fil ; la barre au-dessus indique la moyenne",
+        "nylonrope_k": "grandeur auxiliaire",
+        "nylonrope_A": "section du fil étiré",
+        "nylonrope_tau_kg": "masse d’un mètre de fil avant l’étirage",
+        "nylonrope_rho": "masse volumique, 1080 pour le nylon 6,10",
+        "nylonrope_L": "longueur du fil",
+        "nylonrope_sigma_pa": "résistance à la rupture",
+        "nylonrope_mH": "masse du chlorure d’hydrogène",
+        "nylonrope_MH": "masse molaire du chlorure d’hydrogène, 36,46",
+        "nylonrope_m": "masse qu’il porte",
+        "nylonrope_g": "accélération de la pesanteur, 9,80665"
+      }
+    }
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "contrail": {
+      "at": {
+        "sky": "One plane draws a white line across the sky, the next one at the same height draws none. The line is ice. It forms at first from the water of the burnt fuel, which freezes behind the engine.",
+        "page": "Here two jets fly side by side, A and B. B turns more of the heat in its fuel into thrust. You choose the height, the humidity and the warmth of the air, and see who draws a line, where it begins and how long it lasts."
+      },
+      "view_sky": "Two aircraft seen from below against a blue sky, side by side on their way to the right; behind each the line it draws in this air, or none",
+      "view_humidity": "Chart: humidity in the exhaust of both aircraft against the time since the engine; it rises, peaks after a fraction of a second and falls to the humidity of the air",
+      "view_mixing": "Chart: vapour pressure against temperature; the straight mixing lines of both aircraft run down to the cold air, that of B is steeper and reaches the saturation curve sooner than that of A",
+      "play": {
+        "title": "Two jets side by side",
+        "hint": "Change the height in small steps: within a narrow band only one of the two draws a line. Then make the air more humid.",
+        "height_km": "Height",
+        "humidity_pct": "Humidity of the air",
+        "humidity_pct_hint": "Measured against liquid water, as in a weather report. Air this cold rarely gets that humid: ice clouds mostly form by themselves before.",
+        "warmer_k": "Warmer than normal",
+        "warmer_k_hint": "0 is the standard atmosphere: 15 °C at sea level and 6.5 °C colder with every kilometre, up to 11 km.",
+        "a_pct": "Efficiency A",
+        "a_pct_hint": "The share of the heat in the fuel that goes into driving the plane forward. At cruise it was close to 20 % in the 1950s and near 30 % on average in 1992.",
+        "b_pct": "Efficiency B",
+        "seconds": "Time",
+        "caption": "Seen from below; both fly at the same height, at 240 m/s. The length of the lines is to scale, their width and the aircraft are not.",
+        "chart_caption": "Humidity in the exhaust in % of saturation over water. Where it passes 100 %, droplets form and freeze. Where it then falls below the dotted curve, the line vanishes.",
+        "status": {
+          "none": "At {{height}} km neither of the two draws a line. The exhaust of A reaches {{peak_a}} % humidity at most, that of B {{peak_b}} %. It takes more than 100 %.",
+          "only_a_fades": "Only A draws a line. It begins {{gap_a}} m behind the plane and is gone after {{gone_a}}. The exhaust of B reaches {{peak_b}} % humidity at most.",
+          "only_a_stays": "Only A draws a line. It begins {{gap_a}} m behind the plane and stays: the air is saturated over ice. The exhaust of B reaches {{peak_b}} % humidity at most.",
+          "only_b_fades": "Only B draws a line. It begins {{gap_b}} m behind the plane and is gone after {{gone_b}}. The exhaust of A reaches {{peak_a}} % humidity at most.",
+          "only_b_stays": "Only B draws a line. It begins {{gap_b}} m behind the plane and stays: the air is saturated over ice. The exhaust of A reaches {{peak_a}} % humidity at most.",
+          "both_fades": "Both draw a line, {{gap_a}} m behind A and {{gap_b}} m behind B. The air is not saturated over ice: A’s is gone after {{gone_a}}, B’s after {{gone_b}}.",
+          "both_stays": "Both draw a line, {{gap_a}} m behind A and {{gap_b}} m behind B. Both lines stay: the air is saturated over ice."
+        },
+        "tiles": {
+          "air": "Air at this height",
+          "ice": "Its humidity over ice",
+          "limit_a": "A: line if colder than",
+          "limit_b": "B: line if colder than",
+          "from_a": "A: lowest height with a line",
+          "from_b": "B: lowest height with a line"
+        },
+        "status_more": {
+          "beyond": "more than {{time}}",
+          "beyond_note": "The measured thinning of the exhaust reaches no further.",
+          "thin_note": "Where the line is missing, the air is already too thin; lower down there would be one."
+        }
+      },
+      "scene": {
+        "jet": "{{which}}: efficiency {{n}} %"
+      },
+      "chart": {
+        "axis_time": "seconds behind the engine",
+        "axis_air": "temperature of the mixture in °C",
+        "water": "water saturated",
+        "ice": "ice saturated"
+      },
+      "model": {
+        "intro": "Kerosene contains hydrogen. As it burns, this joins with oxygen from the air, and 1 kg of fuel gives 1.22 kg of water, as hot vapour. Behind the engine the exhaust mixes with cold air and loses heat and vapour in the same proportion.",
+        "mixing": "Every degree by which the mixture is still warmer than the air brings the same amount of extra vapour. In the chart that is a straight line.",
+        "slope": "This is how steep the line is: steep with much water, high air pressure and little heat in the exhaust.",
+        "efficiency": "This is where the two aircraft differ. What goes into driving the plane forward is missing as heat in the exhaust; the water stays the same. At the start G is 1.58 Pa/K for A and 1.76 Pa/K for B.",
+        "curve": "Cold air can hold far less vapour than warm air, and that limit is a bent curve. The straight line can pass it on the way, although the hot exhaust and the cold air are both unsaturated. Then droplets form, as from your breath on a winter’s day.",
+        "touch": "In the warmest air in which it is just enough, the line touches the curve at one point. This is the criterion of Schmidt and Appleman.",
+        "limit": "At the start the air is at −49.7 °C. A would need −50.2 °C or less, for B −49.1 °C is enough.",
+        "ice": "The droplets soon freeze. Over ice, air is saturated sooner than over water: here at 61 % humidity. If it is drier, the ice evaporates again. If it is more humid, the line stays, and its ice grows by taking up water vapour from the air around."
+      },
+      "computed": {
+        "intro": "How fast the exhaust thins out was measured in more than 70 encounters with exhaust plumes: after one second the exhaust of 1 kg of fuel has mixed with 7000 kg of air, after ten with 44 000 kg.",
+        "thinning": "So much warmer than the air is the mixture after the time t. After one second it is still 4.7 °C for A.",
+        "crossings": "Where the line crosses the two saturation curves is found by halving an interval again and again. The curves follow formulas by Sonntag. For liquid water this cold they are uncertain: at −60 °C formulas in use lie between 6 % below and 3 % above an older formula taken for comparison, that of Goff and Gratch.",
+        "measured": "Schumann, Busen and Plohr had two four-engine jets fly wing by wing, with efficiencies of 23 and 31 %. Over 80 m of height only the more frugal one drew a line. The air there grew 12 °C colder with every kilometre; for the standard atmosphere they give 200 m. The model gives about 100 m and 212 m.",
+        "left_out": "Left out are the time that droplets and ice need to grow and evaporate, the sinking of the wake, the heat set free by freezing, and that the plume is more humid in its middle than at its edge. So the beginning and end of the line are estimates, the end rather too early: in dry air, seconds to minutes are observed, between one and several tens of kilometres behind the plane."
+      },
+      "sweet": {
+        "answer": "A plane draws a line when the air is cold enough, and the more frugal one draws it first. Of the heat in the fuel 69 % stay in the exhaust of B and 77 % in that of A, with the same amount of water. So the line of B is steeper and passes the limit that A still stays below.",
+        "caption": "Vapour pressure in Pa. The exhaust runs down its straight line from the upper right to the dot, the air at this height. Above the curve droplets form.",
+        "height": "Higher up it is colder, so the line appears only from a certain height: at the start from 9.84 km for B and from 10.05 km for A. Higher still it stops again. From 11 km on the air grows no colder, only thinner, and the mixing line gets flatter: in quite dry standard air the band reaches from 10.2 to 13.8 km for an efficiency of 30 %.",
+        "frugal": "So more frugal engines draw lines more often. If the efficiency rises from 30 to 50 %, they begin 670 m lower in the model.",
+        "weather": "The line also tells something about the air: if it vanishes quickly, the air is dry. If it stays, the air is saturated over ice. Airliners spend about 15 % of their flight time in such air.",
+        "link_mirror": "The same limit, at a cold glass:",
+        "link_engine": "How the heat in an engine becomes thrust:"
+      },
+      "symbols": {
+        "e": "Vapour pressure in the mixture",
+        "eL": "Vapour pressure in the air",
+        "G": "Vapour pressure that comes with every degree",
+        "T": "Temperature of the mixture",
+        "TL": "Temperature of the air",
+        "E": "Water from one kilogram of fuel, 1.223",
+        "p": "Air pressure",
+        "cp": "Heat to warm 1 kg of air by 1 °C, 1004",
+        "eps": "Mass of a water molecule against the mean of air, 0.622",
+        "Q": "Heat from one kilogram of fuel, 43.2 million",
+        "eta": "Efficiency: share of the heat that drives the plane forward",
+        "eW": "Vapour pressure at which air is saturated over water",
+        "TB": "Temperature at which the line touches the curve",
+        "N": "Air mixed with the exhaust of one kilogram of fuel",
+        "t": "Time since the engine"
+      }
+    },
+    "checks": {
+      "cases": {
+        "contrail": {
+          "low_wet": {
+            "title": "Lines in saturated air: from 8.2 km",
+            "setting": "Standard atmosphere, 100 % humidity, A with an efficiency of 30 %.",
+            "reads": "The height from which A draws a line.",
+            "why": "Checks the limit in the most humid air. The source has 8.2 km, the model gives 8.24 km, 1 % is allowed."
+          },
+          "low_dry": {
+            "title": "Lines in quite dry air: from 10.2 km",
+            "setting": "Standard atmosphere, 0 % humidity, A with an efficiency of 30 %.",
+            "reads": "The height from which A draws a line.",
+            "why": "Checks the same limit at the other end. The model gives 10.19 km, 0.5 % is allowed."
+          },
+          "apart": {
+            "title": "Efficiencies of 23 and 31 %: 200 m",
+            "setting": "Standard atmosphere, 40 % humidity.",
+            "reads": "How much lower B begins than A.",
+            "why": "Checks what the efficiency does. The source’s value is rounded and names no humidity. The model gives 212 m, 8 % is allowed."
+          },
+          "future": {
+            "title": "Efficiencies of 30 and 50 %: 700 m",
+            "setting": "Standard atmosphere, 40 % humidity.",
+            "reads": "How much lower B begins than A.",
+            "why": "Checks a large step in efficiency. The source says “about 700 m”, the model gives 670 m, 8 % is allowed."
+          },
+          "slope": {
+            "title": "The mixing line at 11 km: 1.477 Pa/K",
+            "setting": "Height 11 km, A with an efficiency of 30 %.",
+            "reads": "How steep the line of A is. How cold the air must be depends on it.",
+            "why": "Checks the slope by hand, with the air pressure from the table.",
+            "step": "1.223 · 22 632 · 1004 / (0.622 · 43 200 000 · 0.7) = 1.477."
+          },
+          "gone": {
+            "title": "Gone after 4.1 s in dry air",
+            "setting": "Height 11 km, −56.5 °C, 0 % humidity, A with an efficiency of 30 %.",
+            "reads": "When the line of A has vanished.",
+            "why": "Checks the end of the line with another formula for the vapour pressure over ice, that of Murphy and Koop. 1 % is allowed.",
+            "step": "With no vapour in the air the line ends where G · ΔT equals the vapour pressure over ice. That ΔT by trial, the time from the measured thinning: 4.07 s."
+          }
+        }
+      },
+      "symbols": {
+        "contrail_z": "Height",
+        "contrail_TG": "Warmest air in which a line forms",
+        "contrail_U": "Humidity of the air over water",
+        "contrail_dz": "So much lower the more frugal one begins",
+        "contrail_etas": "Efficiencies of the two",
+        "contrail_eE": "Vapour pressure at which air is saturated over ice",
+        "contrail_dT": "How much warmer than the air the mixture still is",
+        "contrail_G": "Vapour pressure that comes with every degree",
+        "contrail_TL": "Temperature of the air",
+        "contrail_Q": "Heat from one kilogram of fuel, 43.2 million",
+        "contrail_cp": "Heat to warm 1 kg of air by 1 °C, 1004",
+        "contrail_eta": "Efficiency: share of the heat that drives the plane forward",
+        "contrail_E": "Water from one kilogram of fuel, 1.223",
+        "contrail_p": "Air pressure",
+        "contrail_eps": "Mass of a water molecule against the mean of air, 0.622",
+        "contrail_t": "Time since the engine"
+      }
+    }
+  }
+}

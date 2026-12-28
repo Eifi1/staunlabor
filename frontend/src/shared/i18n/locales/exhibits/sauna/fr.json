@@ -1,0 +1,191 @@
+{
+  "experiments": {
+    "sauna": {
+      "at": {
+        "room": "Dans un sauna finlandais, l’air est à 80 à 100 °C, et l’on y reste assis plusieurs minutes. L’eau à 60 °C, en revanche, ébouillante la peau en quelques secondes.",
+        "page": "Voici quatre zones de la même peau nue, côte à côte : dans l’air du sauna, dans une cuve d’eau chaude, sous une planche et sous une plaque d’acier, toutes deux aussi chaudes que l’air. Une horloge tourne pendant neuf minutes, et sous chaque zone on lit la température de la peau et la chaleur qu’elle a reçue."
+      },
+      "view_skin": "Quatre zones de peau en coupe, couvertes d’air, d’eau, de bois et d’acier ; plus c’est rouge, plus c’est chaud, et aussi profond que la chaleur est arrivée",
+      "view_chart": "Diagramme : température de la peau pendant neuf minutes ; l’acier, l’eau et le bois la chauffent aussitôt, l’air lentement seulement",
+      "view_flow": "Barres : la chaleur que l’air apporte à la peau, avant et après une louche d’eau ; avant, la sueur refroidit, après, la vapeur chauffe",
+      "play": {
+        "title": "Quatre zones de peau",
+        "hint": "Laissez passer le temps et comparez l’air et l’eau. Versez ensuite une louche sur le poêle et observez la quatrième minute.",
+        "ladles": "Louches d’eau sur le poêle (après 4 minutes)",
+        "seconds": "Temps",
+        "air_c": "Température dans le sauna",
+        "air_hint": "C’est aussi celle de la planche et de la plaque d’acier.",
+        "humidity_pct": "Humidité de l’air",
+        "humidity_hint": "À 90 °C, 10 % représentent déjà beaucoup d’eau : cet air n’est saturé qu’au contact de choses à moins de 39,5 °C.",
+        "water_c": "Température dans la cuve",
+        "caption": "En gras sous chaque zone : la température de la peau en surface ; dessous, la chaleur reçue jusqu’ici. Le rouge descend aussi loin que la chaleur (bleu : refroidie). Gouttes sur la peau : l’eau de l’air se dépose. Flèches vers le haut : la sueur s’évapore.",
+        "chart_caption": "Température de la peau en °C. La ligne rouge en tirets est à 44 °C : à partir de là, la chaleur abîme la peau, à ce niveau après six heures environ, plus haut bien plus vite. L’axe du temps est étiré au début.",
+        "time_s": "{{n}} s",
+        "time_min": "{{n}} min",
+        "not_reached": "pas en neuf minutes",
+        "status": {
+          "start": "La peau est partout à {{skin}} °C. Laquelle des quatre zones sera trop chaude la première, laquelle la dernière ?",
+          "wet": "Après {{time}} : dans l’air, la peau est à {{air}} °C, dans la cuve à {{water}} °C. Sur la peau à l’air, de l’eau se dépose et la chauffe aussi.",
+          "sweat": "Après {{time}} : dans l’air, la peau est à {{air}} °C, dans la cuve à {{water}} °C. À l’air, la sueur s’évapore et freine l’échauffement.",
+          "cools": "Après {{time}} : dans l’air, la peau est à {{air}} °C, dans la cuve à {{water}} °C. À l’air, elle est en train de refroidir : la sueur emporte plus de chaleur que l’air n’en apporte.",
+          "hot": "Après {{time}} : dans l’air, la peau est à {{air}} °C, dans la cuve à {{water}} °C. À l’air, elle est maintenant au repère de {{harm}} °C ou au-dessus ; le sang, qui refroidit la vraie peau, manque dans le modèle."
+        },
+        "tiles": {
+          "air": "De l’air qui passe",
+          "walls": "Rayonnement des parois",
+          "water": "De l’eau : rosée (+) ou sueur (−)",
+          "total": "Air, parois et eau ensemble",
+          "dew": "Point de rosée de l’air",
+          "harm": "La peau à l’air atteint 44 °C après"
+        }
+      },
+      "scene": {
+        "air": "Air",
+        "water": "Eau",
+        "wood": "Bois",
+        "steel": "Acier",
+        "scale": "1 cm dans la peau"
+      },
+      "chart": {
+        "air": "dans l’air",
+        "water": "dans l’eau",
+        "wood": "sous le bois",
+        "steel": "sous l’acier",
+        "axis_x": "temps en minutes, d’abord en secondes"
+      },
+      "flow": {
+        "before": "avant la louche",
+        "after": "juste après",
+        "air": "air qui passe",
+        "walls": "rayonnement des parois chaudes",
+        "water": "eau : s’évapore (−) ou se dépose (+)",
+        "caption": "Chaleur par seconde et par mètre carré de peau, à 90 °C et 10 % d’humidité, quand une louche est versée sur le poêle après quatre minutes. Le thermomètre indique 90 °C les deux fois."
+      },
+      "model": {
+        "intro": "Si la peau devient trop chaude dépend de la chaleur qui y entre chaque seconde et de la vitesse à laquelle le corps l’emporte. L’air chaud apporte de la chaleur de trois façons : il passe le long de la peau, les parois rayonnent, et sa vapeur d’eau peut se déposer.",
+        "flow": "Voilà la chaleur que l’air apporte par mètre carré : en passant, par rayonnement et par l’eau. La troisième part est négative tant que la sueur peut s’évaporer. Après dix secondes, à 90 °C et 10 % d’humidité, elles valent 236, 320 et 61 W/m².",
+        "sweat": "La sueur ne s’évapore que si la pression de vapeur est plus forte sur la peau que dans l’air. Au début, la peau, à 35 °C, est plus froide que le point de rosée de l’air, 39,5 °C : l’eau s’y dépose alors comme sur une bouteille froide. Après une minute, elle est plus chaude dans le modèle et la sueur commence à refroidir, de 200 W/m² au plus.",
+        "water": "L’eau conduit la chaleur bien mieux que l’air et en contient beaucoup plus. Dans la cuve à 60 °C, le premier contact porte déjà la peau à un peu plus de 50 °C, puis de l’eau chaude ne cesse d’arriver.",
+        "touch": "Le bois et l’acier touchent la peau tout aussi directement. Une température commune s’établit aussitôt, et elle dépend du matériau :",
+        "contact": "Plus un matériau renouvelle bien la chaleur, plus la température commune est proche de la sienne. À 90 °C, elle est de 51,7 °C sous le bois et de 83,6 °C sous l’acier.",
+        "bench": "Le bois aussi serait donc trop chaud s’il l’était autant que l’air du haut. Dans une étude de 2026, il ne faisait en moyenne que 50,8 °C à hauteur d’assise, et 69,0 °C à 1,73 m du sol. Et dans un sauna, le métal peut devenir si chaud qu’on s’y brûle.",
+        "blood": "Le sang manque dans le modèle. Dans un sauna, il emporte beaucoup de chaleur de la peau vers l’intérieur. C’est pourquoi la vraie peau reste à 40 à 41 °C, alors que la peau calculée est à 44,7 °C après neuf minutes. En revanche, tout le corps se réchauffe avec le temps ; c’est pourquoi chaque passage au sauna a une fin.",
+        "link_contact": "Pourquoi le métal et le bois donnent des sensations si différentes :"
+      },
+      "computed": {
+        "skin": "La peau est ici un corps si épais que la chaleur n’en atteint pas le fond : après neuf minutes, elle est descendue à 19 mm. Pour un tel corps, on connaît la solution de l’équation de la chaleur :",
+        "integral": "Toute la chaleur entrée plus tôt compte encore, mais d’autant moins qu’elle a eu plus de temps pour s’enfoncer.",
+        "steps": "Comme l’apport dépend lui-même de la température de la peau, on calcule en 120 pas, le premier de 0,04 s, le dernier de 9 s. À chaque pas, on cherche la température qui correspond à son propre apport.",
+        "still": "Voilà la chaleur que l’air calme apporte à un corps entier par degré d’écart. La formule est ajustée à des mesures jusqu’à 50 °C ; elle est prolongée ici jusqu’à 100 °C. T est celle de la peau.",
+        "ladle": "La pression de vapeur dans le sauna. Une louche de 0,2 kg dans 10 m³ d’air l’augmente de 3,4 kPa à 90 °C. Les deux grandeurs sont supposées, tout comme le fait que toute la vapeur reste et que l’air garde sa température.",
+        "tub": "Dans la cuve, l’eau cède d’abord sa chaleur comme un corps solide. Après une à deux secondes, le courant le long de la peau en apporte davantage ; on lui applique la formule de Churchill et Chu pour une plaque verticale, ici haute de 18 cm comme une main. Bouger la main apporte encore plus de chaleur.",
+        "measured": "Selon Leppäluoto (1988), un sauna finlandais apporte à la peau 300 à 600 W/m², et la sueur en emporte environ 200. Dans le modèle, l’air apporte 503 W/m² en moyenne sur les neuf minutes ; une fois déduit ce que la sueur emporte, il reste 406 W/m².",
+        "blagden": "En 1775, le médecin Charles Blagden parla à la Royal Society d’une pièce chauffée. Joseph Banks y resta sept minutes ; le thermomètre indiquait d’abord environ 99 °C. Les chaînes de montre étaient si chaudes qu’on pouvait à peine les toucher. Dans une pièce ordinaire, tous deux essayèrent aussi des liquides chauds : ils supportaient l’eau jusqu’à 50,6 °C, mais le mercure seulement jusqu’à 47,2 °C. Dans le modèle, la peau devient presque aussi chaude dans les deux, 44,6 et 44,8 °C. L’accord est bon, peut-être en partie par hasard : l’huile et l’alcool, qu’ils supportaient plus chauds, ne sont pas calculés.",
+        "left_out": "Non calculés : le sang, les couches de la peau, une serviette qu’on agite, le rougeoiement du poêle, la sueur qui ne vient que peu à peu, la vapeur qui s’en va. Avec autant de vapeur dans l’air, la formule pour l’eau n’est qu’une approximation. Aucune brûlure n’est calculée, et on ne peut pas lire ici combien de temps quelqu’un peut rester au sauna."
+      },
+      "sweet": {
+        "trick": "Un thermomètre dit à quel point une chose est chaude, mais pas à quelle vitesse elle cède sa chaleur. Dans les dix premières secondes, un mètre carré de peau reçoit dans le modèle 6,4 kJ de l’air à 90 °C et 63 kJ de l’eau à 60 °C. La sueur et le sang emportent loin de la peau une partie du petit apport de l’air, et le corps ne se réchauffe que lentement. Pour le grand apport de l’eau, cela ne suffit pas.",
+        "ladle": "C’est pourquoi une louche d’eau sur le poêle fait l’effet d’une vague de chaleur. Dans le modèle, l’air ne devient pas plus chaud, mais son point de rosée passe de 39,5 à 46,8 °C, et la peau, à 42,8 °C, se retrouve soudain en dessous. L’instant d’avant, la sueur emportait 99 W/m² ; maintenant l’eau se dépose et apporte 140 W/m². En tout, 60 % de chaleur en plus entre dans la peau.",
+        "drops": "Ce qui goutte de la peau au sauna n’est donc pas que de la sueur. Dans deux expériences avec de l’eau marquée, environ la moitié et environ un tiers venaient en moyenne de l’air.",
+        "link_steam": "Combien de chaleur la vapeur contient :",
+        "link_fog": "La même eau de l’air, sur du verre froid :"
+      },
+      "symbols": {
+        "q": "Chaleur qui entre chaque seconde dans un mètre carré de peau",
+        "h": "Chaleur de l’air qui passe, par degré d’écart",
+        "TL": "Température de l’air et des parois du sauna",
+        "T": "Température de la peau en surface",
+        "F": "Part de la peau tournée vers les parois, 0,71",
+        "eps": "Émissivité de la peau, 0,98",
+        "sigma": "Constante de Stefan-Boltzmann",
+        "lewis": "Conversion de la chaleur à l’eau, 16,5",
+        "p": "Pression de vapeur dans l’air du sauna",
+        "ps": "Pression de vapeur sur une peau mouillée à la température T",
+        "TK": "Température commune au point de contact",
+        "T0": "Peau au début, 35 °C",
+        "TB": "Température du bois ou de l’acier",
+        "eH": "Effusivité thermique de la peau, 1000",
+        "eB": "Effusivité thermique du corps qui la touche : bois 437, acier 7630",
+        "Tt": "Température de la peau à l’instant t",
+        "qt": "Chaleur entrant par seconde à l’instant antérieur t′",
+        "t": "Temps depuis le début",
+        "tp": "Un instant antérieur",
+        "phi": "Humidité relative, 10 % = 0,1",
+        "psL": "Pression de vapeur maximale dans l’air à cette température",
+        "m": "Eau qui s’évapore sur le poêle",
+        "RW": "Constante de gaz de la vapeur d’eau, 461,5",
+        "V": "Air dans le sauna"
+      }
+    },
+    "checks": {
+      "cases": {
+        "sauna": {
+          "load": {
+            "title": "Un sauna finlandais : 300 à 600 W/m²",
+            "setting": "90 °C, 10 % d’humidité, sans louche, neuf minutes.",
+            "reads": "La chaleur de l’air, du rayonnement et de l’eau qui se dépose, divisée par 540 s. Ce que la sueur emporte n’est pas déduit.",
+            "why": "Vérifie si le sauna du modèle apporte autant de chaleur que l’indique Leppäluoto ; il donne à part la perte due à la sueur. On compare avec le milieu de son intervalle, 450 W/m² ; tout l’intervalle est admis."
+          },
+          "dew": {
+            "title": "Point de rosée de l’air du sauna : 39 °C",
+            "setting": "90 °C et 10 % d’humidité.",
+            "reads": "Le point de rosée de l’air.",
+            "why": "Vérifie au-dessous de quelle température l’eau se dépose sur la peau. Une table de l’eau saturée donne 7,014 kPa et 39,05 °C ; 2 % sont admis."
+          },
+          "steel": {
+            "title": "Peau contre de l’acier à 90 °C : 83,6 °C",
+            "setting": "Acier à 90 °C sur une peau à 35 °C.",
+            "reads": "La température de la peau sous l’acier.",
+            "why": "Vérifie la température commune de deux corps qui se touchent, avec les valeurs de la peau et de l’acier."
+          },
+          "ladle": {
+            "title": "Une louche d’eau : 10,4 kPa de pression de vapeur",
+            "setting": "90 °C, 10 % d’humidité, une louche, neuf minutes.",
+            "reads": "La pression de vapeur dans le sauna ; elle fixe le point de rosée.",
+            "why": "Vérifie combien de vapeur apporte une louche. Les tailles de la louche et de la pièce sont supposées.",
+            "step": "Avant : 0,1 · 70,14 = 7,014 kPa. S’y ajoutent 0,2 · 461,5 · 363,15 / 10 = 3352 Pa. En tout 10,37 kPa."
+          },
+          "course": {
+            "title": "Neuf minutes avec une louche : 47 °C",
+            "setting": "90 °C, 10 % d’humidité, une louche après quatre minutes.",
+            "reads": "La température de la peau à l’air après neuf minutes.",
+            "why": "Vérifie le calcul sur tous les pas par une seconde méthode. Cette valeur n’est pas mesurée ; la vraie peau reste moins chaude.",
+            "step": "La peau est découpée en tranches de 0,25 mm. Toutes les 0,15 s, chacune passe de la chaleur à ses voisines, et celle du haut reçoit l’apport de l’air."
+          },
+          "bearable": {
+            "title": "Tout juste supportables en 1775 : l’eau et le mercure",
+            "setting": "Eau à 50,6 °C, après une seconde.",
+            "reads": "La température de la peau dans l’eau.",
+            "why": "Vérifie si les deux liquides les plus chauds que Blagden et Banks supportaient encore chauffent autant la peau. 2 % sont admis.",
+            "step": "Le mercure à 47,2 °C a l’effusivité √(8,30 · 13 546 · 139,5) = 3960. (1000 · 35 + 3960 · 47,22) / 4960 = 44,8 °C."
+          }
+        }
+      },
+      "symbols": {
+        "sauna_T0": "Peau au début, 35 °C",
+        "sauna_TK": "Température commune au point de contact",
+        "sauna_eH": "Effusivité thermique de la peau, 1000",
+        "sauna_eB": "Effusivité thermique du corps qui la touche",
+        "sauna_TB": "Température de ce corps",
+        "sauna_t": "Temps depuis le début",
+        "sauna_phi": "Humidité relative, 10 % = 0,1",
+        "sauna_qbar": "Apport moyen de chaleur",
+        "sauna_Q": "Chaleur reçue",
+        "sauna_Td": "Point de rosée",
+        "sauna_TL": "Température de l’air du sauna",
+        "sauna_ps": "Pression de vapeur maximale à cette température",
+        "sauna_p": "Pression de vapeur dans le sauna",
+        "sauna_psL": "Pression de vapeur maximale dans l’air du sauna",
+        "sauna_m": "Eau de la louche, 0,2 kg",
+        "sauna_RW": "Constante de gaz de la vapeur d’eau, 461,5",
+        "sauna_TLK": "Température absolue de l’air du sauna",
+        "sauna_V": "Air dans le sauna, 10 m³",
+        "sauna_T": "Température dans la peau",
+        "sauna_z": "Profondeur sous la surface",
+        "sauna_k": "Conductivité thermique de la peau, 0,40",
+        "sauna_rhoc": "Chaleur par mètre cube de peau et par degré, 2,5 millions",
+        "sauna_q": "Chaleur reçue de l’air"
+      }
+    }
+  }
+}

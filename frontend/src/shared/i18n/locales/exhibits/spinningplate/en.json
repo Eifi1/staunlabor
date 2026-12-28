@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "spinningplate": {
+      "view_scene": "The plate on the point of the stick, from the side and a little from above",
+      "view_axis": "The plate’s axis from above, with its way in the last seconds",
+      "view_chart": "The turning needed over the height of the centre of mass, for a disc and for a hoop",
+      "at": {
+        "plate": "A stick stands upright, and a plate turns on its point. As long as it turns fast, it lies there calmly. It slows down, begins to stagger and slides off.",
+        "row": "In the circus act many such plates stand in a row. When one staggers, the performer runs to it and spins it up again. Here there is a single plate, and the stick keeps still."
+      },
+      "play": {
+        "title": "Spin it, watch it, spin it again",
+        "hint": "Spin the plate. When it gets slow, spin it again before it slides off. Every slider sets it on the stick anew.",
+        "caption": "To scale, seen a little from above. The coloured dot is painted on and shows the turning; above 6 turns a second it is left out, as it would only flicker. The other dot is the centre of mass.",
+        "spin": "Spin it",
+        "shape": "The weight lies",
+        "shapes": {
+          "disc": "Evenly (disc)",
+          "hoop": "At the rim (hoop)"
+        },
+        "height_m": "Centre of mass above the point",
+        "turns_s": "Turning when spun",
+        "radius_m": "Radius of the plate",
+        "point_m": "Radius of the stick’s point",
+        "lean_deg": "Tilt at the start",
+        "needed": "Turning needed",
+        "now": "Turning now",
+        "loss": "Lost in each second",
+        "left": "Down to the turning needed in",
+        "round": "One round of the stagger",
+        "seconds": "Time since it was set down",
+        "status": {
+          "enough": "{{turns}} turns a second; at a small lean {{needed}} are needed. The turning drops below that in {{left}} s.",
+          "free": "{{turns}} turns a second; at a small lean {{needed}} are needed. Without friction the plate does not slow down.",
+          "slow": "Too slow: {{needed}} turns a second are needed. The plate is tilted by {{tilt}}°.",
+          "hangs": "The centre of mass hangs below the point: this plate stays on the stick even without turning.",
+          "level": "The centre of mass is exactly on the point: the weight neither tips the plate nor rights it.",
+          "off": "Slid off after {{t}} s, at {{turns}} turns a second. It needed {{needed}}.",
+          "tilted": "Slid off after {{t}} s, at {{turns}} turns a second. {{needed}} are enough only at a small lean; tilted like this, the plate needed more."
+        },
+        "height_m_hint": "Below zero the centre of mass hangs under the point, as with a deep hollow.",
+        "turns_s_hint": "Turns a second. Spinning the plate brings it to this value.",
+        "radius_m_hint": "From the middle to the rim.",
+        "point_m_hint": "The plate rubs on this area. The 3 mm at the start are assumed. At 0 nothing rubs.",
+        "lean_deg_hint": "Nobody sets the plate down perfectly level."
+      },
+      "scene": {
+        "turns": "turns a second",
+        "tilt": "tilted by"
+      },
+      "axis": {
+        "upright": "upright",
+        "now": "now",
+        "limit": "slides off at {{limit}}°",
+        "caption": "Where the plate’s axis points, seen from above. With enough turning it circles near the middle, with too little it runs outwards."
+      },
+      "chart": {
+        "turns": "Turns a second needed",
+        "height": "Centre of mass above the point in cm",
+        "hangs": "hangs: none needed",
+        "disc": "disc",
+        "hoop": "hoop",
+        "caption": "For a plate of 12 cm radius. Left of the dashed line the centre of mass is below the point."
+      },
+      "sweet": {
+        "trick": "Turning makes tipping into sidestepping: the weight pulls the tilted plate down, but its axis moves sideways and circles round the upright. How much turning a given plate needs is decided by how high the centre of mass lies above the point. A hollow in the middle lowers it. If it lies below the point, the plate hangs like a hat and needs no turning at all.",
+        "numbers": "This page’s plate has a radius of 12 cm, and its centre of mass lies 1 cm above the point. In the model it needs 0.84 turns a second. At 2 cm it is 1.24, at 4 cm 2.00. With all the weight at the rim, 0.59 are enough at 1 cm. A wider plate needs less: an even disc of 20 cm radius, 0.50 at 1 cm. How heavy the plate is does not matter."
+      },
+      "model": {
+        "intro": "The plate here is a stiff, round body that can turn about the stick’s point in any direction. Its weight tries to tip it. While it spins it has angular momentum, the momentum of a rotation, and a force can change the direction of that only bit by bit. Whether this is enough depends on how fast it turns.",
+        "least": "If the plate turns faster than ω_min, a small tilt stays small. Below that it grows. A plate set down already tilted needs somewhat more, at 10° about 6% more. Under the root stands what tips it, below the fraction bar what holds it. If h is zero or negative, no turning is needed.",
+        "inertia_intro": "A and C say how hard it is to set the plate turning: its moments of inertia, here per kilogram. The mass cancels, because it pulls in the same measure as it resists.",
+        "inertia": "About its own axis it counts how far out the weight lies. Across the axis a flat plate has half of that; the distance of the centre of mass from the point is added.",
+        "numbers": "For this page’s plate C = 0.0072 m² and A = 0.0037 m². That gives 5.3 rad/s, or 0.84 turns a second. With the centre of mass only 2.5 mm above the point it is 0.42, so about half as many at a quarter of the height.",
+        "rub_intro": "The point is a small area, and the plate rubs on it.",
+        "rub": "This is how much turning speed friction takes away in each second if the plate presses evenly on the whole area. It does not depend on how fast the plate turns.",
+        "rub_numbers": "With μ = 0.3 for wood on wood and an assumed point of 3 mm radius, the plate loses 0.13 turns a second in each second. Spun at 3, it has too little after 16.6 s and slides off after 17.8 s. With 6 mm the turning is too slow after only 8.3 s. Nobody has measured this here.",
+        "end": "Here the plate counts as off once it is tilted by 27°: that is how steep a board must be for wood to begin sliding on wood. This limit is our assumption; a hollow holds a real plate longer. Without turning it takes 0.64 s to get there.",
+        "to_fingerball": "A ball also rolls on the fingertip as it does this:",
+        "to_gyroscope": "The same sidestep with a wheel on a string:",
+        "left_out": "Left out: the hand that leads the stick in a circle to spin the plate up, or moves it under the plate; the bending of the stick; the air; that friction also damps the stagger; and the real shape of a plate with its foot and hollow. For many acts there are also plates with a ball bearing that holds the stick. Those cannot fall off."
+      },
+      "computed": {
+        "system": "The state is two arrows: the plate’s axis and its angular momentum about the stick’s point. Both change by these equations, at large tilts too.",
+        "steps": "Top: the angular momentum carries the axis round. Bottom: the weight changes the angular momentum across the tilt, and friction takes some of it along the axis. The dot means change in time, × the cross product. α is the loss from above.",
+        "small_intro": "For a small tilt this can be solved by hand. Seen from above, the axis stands at the place u beside the upright.",
+        "small": "The last term drives u outwards, the middle one turns every movement aside. If ω is large enough, the equation has only solutions that circle; ω_min follows from that.",
+        "solved": "The browser works out the equations in steps of one millisecond by the classical method of Runge and Kutta, the same steps as the server. Below 0.5 rad/s the model lets the friction fade, so that a still plate does not tremble."
+      },
+      "symbols": {
+        "least": "turning speed needed (2π times the turns a second)",
+        "A": "moment of inertia across the axis about the stick’s point, per kilogram",
+        "C": "moment of inertia about the plate’s axis, per kilogram",
+        "g": "acceleration of free fall, 9.80665 m/s²",
+        "h": "height of the centre of mass above the stick’s point",
+        "c": "number for how the weight lies: 1/2 disc, 1 hoop",
+        "R": "radius of the plate",
+        "alpha": "turning speed that friction takes in each second",
+        "mu": "coefficient of friction, here 0.3",
+        "a": "radius of the stick’s point",
+        "e": "the plate’s axis, an arrow of length 1",
+        "L": "angular momentum about the stick’s point, per kilogram",
+        "z": "arrow of length 1 straight up",
+        "u": "place of the axis beside the upright, from above, as a complex number",
+        "i": "imaginary unit: a quarter turn",
+        "omega": "turning speed of the plate about its axis"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spinningplate": {
+          "needed": {
+            "title": "The turning needed: 0.84 a second",
+            "setting": "This page’s plate: a disc of 12 cm radius, the centre of mass 1 cm above the point.",
+            "reads": "Fowler after Landau: an upright top is stable if the square of its turning speed is greater than 4·I₁′·M·g·ℓ divided by I₃².",
+            "why": "Checks the threshold this page is about. Allowed are 10⁻⁹.",
+            "step": "Per kilogram a disc has C = 0.12²/2 = 0.0072 m². Across the axis it is half of that, moved by 0.01 m: A = 0.0036 + 0.0001 = 0.0037 m². Put in, that gives 5.29 rad/s."
+          },
+          "hoop": {
+            "title": "The weight at the rim: 0.59 a second",
+            "setting": "The same plate as a hoop: all the weight at the rim.",
+            "reads": "The same condition from Fowler; Wikipedia: a thin loop has m·r² about its axis and half as much across it.",
+            "why": "Checks that weight at the rim lowers the turning needed. Allowed are 10⁻⁹.",
+            "step": "C = 0.12² = 0.0144 m², A = 0.0072 + 0.0001 = 0.0073 m². Put in, that gives 3.72 rad/s."
+          },
+          "lasts": {
+            "title": "How long the turning lasts: 16.6 s",
+            "setting": "This page’s plate, let go at 3 turns a second on a point of 3 mm radius.",
+            "reads": "Mechanics Map: on a circular area under even pressure the friction’s torque is 2/3·μ·F·R. OpenStax: wood slides on wood with 0.3.",
+            "why": "Checks the run with its time steps: when the turning falls below what is needed. Allowed are 10⁻⁶.",
+            "step": "The torque divided by the moment of inertia gives 0.817 rad/s in each second, which is 0.130 turns a second. From 3 to 0.842 that takes 16.59 s."
+          },
+          "nod": {
+            "title": "A little too slow: it nods to 23°",
+            "setting": "98 % of the turning needed, no friction, let go 0.1° off upright.",
+            "reads": "Fowler’s exercise: an upright top that turns too slowly falls away, bounces back, and so on. The largest angle is given by cos(θ/2) = Ω₃/Ω₃crit.",
+            "why": "Checks the run at a large tilt: just below the threshold a plate without friction does not fall, it only nods. Allowed is 1 ‰, because it starts 0.1° off here."
+          },
+          "round": {
+            "title": "One round of the axis: about 2 s",
+            "setting": "A gyroscope of 5 cm radius, its centre of mass 5 cm above the point, 20 turns a second, no friction.",
+            "reads": "OpenStax, example 11.10: the disc of 5.0 cm radius at 20 revolutions a second takes 2.0 s for one round.",
+            "why": "Checks how fast the axis circles. The book’s formula holds if the circling is much slower than the spin; for a nearly upright gyroscope the page gives 1.88 s. So 7 % are allowed."
+          },
+          "hangs": {
+            "title": "A hanging plate swings: 0.90 s",
+            "setting": "This page’s plate without turning, the centre of mass 2 cm below the point.",
+            "reads": "OpenStax, 15.4: a body whose centre of mass hangs a distance l below the pivot swings with T = 2π√(I/(m·g·l)).",
+            "why": "Checks the other side of the threshold: if the centre of mass hangs, the plate swings back instead of tipping. Allowed are 10⁻⁹.",
+            "step": "Per kilogram the moment of inertia is 0.0036 + 0.02² = 0.0040 m². That makes T = 0.897 s."
+          }
+        }
+      },
+      "symbols": {
+        "spinningplate_least": "turning speed needed",
+        "spinningplate_C": "moment of inertia about the axis, per kilogram",
+        "spinningplate_A": "moment of inertia across the axis about the stick’s point, per kilogram",
+        "spinningplate_g": "acceleration of free fall",
+        "spinningplate_h": "height of the centre of mass above the stick’s point",
+        "spinningplate_omega": "turning speed",
+        "spinningplate_f": "turns a second needed",
+        "spinningplate_t": "time until the turning is down to the needed one",
+        "spinningplate_alpha": "turning speed that friction takes in each second",
+        "spinningplate_mu": "coefficient of friction",
+        "spinningplate_a": "radius of the stick’s point",
+        "spinningplate_theta": "largest tilt",
+        "spinningplate_T": "time for one round of the axis",
+        "spinningplate_swing": "time for one swing",
+        "spinningplate_l": "depth of the centre of mass below the stick’s point"
+      }
+    }
+  }
+}

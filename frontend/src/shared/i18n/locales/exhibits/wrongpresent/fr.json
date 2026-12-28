@@ -1,0 +1,128 @@
+{
+  "experiments": {
+    "wrongpresent": {
+      "at": {
+        "hat": "Douze invités veulent s’offrir des cadeaux. Chacun écrit son nom sur un billet, tous les billets vont dans un chapeau et chacun en tire un : la personne nommée recevra son cadeau. L’ennui, c’est quand quelqu’un se tire lui-même. Le tirage est alors raté, et tout le monde recommence.",
+        "try": "Invitez davantage de monde et devinez d’abord : le tirage réussira-t-il plus souvent ou moins souvent ? Tirez ensuite cent fois au sort."
+      },
+      "view_draw": "Les invités et les billets tirés ; ceux qui ont tiré leur propre nom sont mis en évidence",
+      "view_chart": "Graphique : probabilité que tant d’invités tirent leur propre nom",
+      "view_guests": "Graphique : probabilité que personne ne tire son propre nom, de deux à douze invités",
+      "chart": {
+        "axis": "Tant d’invités tirent leur propre nom",
+        "chance": "probabilité calculée",
+        "played": "vos tirages",
+        "caption": "Tout à gauche, les tirages réussis : personne ne tire son propre nom. Les losanges apparaissent dès que vous relancez un tirage."
+      },
+      "guests": {
+        "axis": "nombre d’invités",
+        "caption": "La probabilité que personne ne tire son propre nom. Elle oscille et se stabilise presque dès six invités. L’axe commence à 30 %, pas à zéro."
+      },
+      "play": {
+        "title": "Un tirage au sort",
+        "hint": "Laissez les invités tirer l’un après l’autre, refaites un tirage, ou cent d’un coup.",
+        "caption_numbers": "Chaque cercle est un invité avec son numéro ; dessous, le billet qu’il a tiré. Encadrés : l’invité et le billet portent le même numéro.",
+        "caption_dots": "Chaque point est un invité. Gris : n’a pas encore tiré. Grand et cerclé : a tiré son propre nom.",
+        "guests": "Invités",
+        "guests_hint": "De 2 à 10 000, avec autant de billets que d’invités. Un autre nombre efface les tirages comptés.",
+        "again": "Nouveau tirage",
+        "series": "{{rounds}} tirages",
+        "tally": "Tirages réussis : {{worked}} sur {{made}}. Propres noms par tirage, en moyenne : {{average}}.",
+        "nobody_tile": "Probabilité que personne ne se tire soi-même",
+        "each_tile": "Probabilité pour un invité de se tirer lui-même",
+        "average_tile": "Propres noms par tirage, en moyenne",
+        "draws_tile": "Tirages jusqu’à la réussite, en moyenne",
+        "status": {
+          "running": "{{drawn}} invités sur {{guests}} ont tiré. Propres noms jusqu’ici : {{own}}.",
+          "nobody": "Réussi : sur {{guests}} invités, personne n’a tiré son propre nom.",
+          "one": "Raté : sur {{guests}} invités, un seul a tiré son propre nom, le n° {{who}}.",
+          "several": "Raté : sur {{guests}} invités, {{own}} ont tiré leur propre nom."
+        }
+      },
+      "model": {
+        "intro": "Le calcul suppose des billets bien mélangés : toutes les répartitions possibles des noms sont également probables. On tire jusqu’à ce que le chapeau soit vide, et personne ne remet de billet.",
+        "sum": "La probabilité d’un tirage réussi, pas à pas. De 100 %, on retire la probabilité de chaque invité de se tirer lui-même : ensemble, encore 100 %. Les tirages avec deux propres noms sont alors retirés deux fois, et 50 % reviennent. Pour trois propres noms, c’est de nouveau trop : 16,7 % s’en vont, puis 4,2 % s’ajoutent, et ainsi de suite. Chaque invité de plus ajoute un pas, mais les pas deviennent vite minuscules.",
+        "limit": "C’est la valeur dont la probabilité s’approche. Entre dix et dix mille invités, elle change de moins d’un cent-millième de point de pourcentage.",
+        "law": "Voici la probabilité que k invités exactement tirent leur propre nom quand les invités sont nombreux. C’est la loi que suivent les événements rares quand il s’en produit un en moyenne : la loi de Poisson.",
+        "until": "C’est le nombre moyen de tirages qu’il faut pour que personne ne se tire soi-même. Après dix essais, la probabilité qu’au moins un ait réussi est de 99 %.",
+        "circle": "On peut aussi se passer de recommencer : on dispose les billets mélangés en cercle, et chacun offre au suivant. Personne ne tombe jamais sur soi-même. En revanche, toutes les répartitions n’apparaissent plus : jamais, par exemple, deux personnes qui s’offrent l’une à l’autre (sauf s’il n’y a que deux invités).",
+        "history": "La question est ancienne. Pierre Rémond de Montmort la posa en 1708 dans un livre sur les jeux de hasard et la résolut en 1713, à peu près en même temps que Nicolas Bernoulli. On la raconte souvent avec des chapeaux rendus au hasard par un vestiaire.",
+        "more": "Le même nombre 1/e, un autre jeu de hasard à plusieurs, et la même loi dans une année d’accidents :"
+      },
+      "computed": {
+        "draw": "Pour chaque tirage, le navigateur mélange les billets avec un générateur de hasard et compare invité par invité. Les losanges du graphique sont de tels tirages. Les barres et les tuiles viennent en revanche d’un calcul sur toutes les répartitions possibles.",
+        "exact": "La probabilité exacte de k propres noms : k invités tombent sur eux-mêmes, et parmi les n − k autres, personne. Avec beaucoup d’invités, les 26 premiers termes de la somme suffisent ; les suivants ne changent plus le nombre dans l’ordinateur.",
+        "left_out": "On laisse de côté ce qui arrive dans les vraies fêtes : qui se tire soi-même remet aussitôt le billet et tire à nouveau, les couples ne doivent pas s’offrir de cadeaux, des billets collent ensemble. Tout cela change les probabilités."
+      },
+      "sweet": {
+        "balance": "Avec dix mille invités, quelqu’un y passera forcément, croit-on : ils sont si nombreux à pouvoir se tirer eux-mêmes ! Mais avec chaque invité, il y a aussi un billet de plus dans le chapeau. Avec dix invités, chacun a une chance sur 10 de se tirer lui-même ; avec dix mille, plus qu’une sur 10 000.",
+        "average": "Plus d’invités, multipliés par une probabilité plus petite : les deux se compensent exactement. En moyenne sur beaucoup de tirages, c’est toujours un invité qui se tire lui-même, quel que soit leur nombre.",
+        "spread": "Un en moyenne ne veut pas dire un à chaque fois. Avec douze invités, 36,8 % des tirages ne touchent personne, 36,8 % également un seul invité, et les 26,4 % restants plusieurs. Ces parts aussi restent presque les mêmes quand il vient plus d’invités.",
+        "answer": "Alors, quelle est la probabilité que personne ne tire son propre nom ? Cela arrive dans 36,8 % des tirages, un bon tiers, et dès six invités, c’est vrai pour tout nombre. Elle ne varie que dans de très petits groupes : 50 % à deux invités, 33,3 % à trois."
+      },
+      "symbols": {
+        "p0": "probabilité que personne ne tire son propre nom",
+        "n": "nombre d’invités et de billets",
+        "e": "nombre d’Euler, 2,718",
+        "W": "nombre de tirages jusqu’au premier réussi, en moyenne",
+        "A": "nombre d’invités qui se tirent eux-mêmes, en moyenne",
+        "i": "numéro du pas, compté à partir de zéro",
+        "pk": "probabilité que k invités exactement tirent leur propre nom",
+        "k": "nombre d’invités qui tirent leur propre nom"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "wrongpresent_p0": "probabilité que personne ne tire son propre nom",
+        "wrongpresent_n": "nombre d’invités et de billets",
+        "wrongpresent_e": "nombre d’Euler, 2,718",
+        "wrongpresent_W": "nombre de tirages jusqu’au premier réussi, en moyenne",
+        "wrongpresent_A": "nombre d’invités qui se tirent eux-mêmes, en moyenne",
+        "wrongpresent_D": "nombre de répartitions où personne n’a son propre nom",
+        "wrongpresent_p2": "probabilité que deux exactement tirent leur propre nom",
+        "wrongpresent_D2": "nombre de répartitions où deux exactement ont leur propre nom"
+      },
+      "cases": {
+        "wrongpresent": {
+          "four": {
+            "title": "Quatre invités, comptés à la main",
+            "setting": "4 invités.",
+            "reads": "Wikipédia, « Derangement » : sur 24 répartitions, 9 ne laissent personne avec le sien, soit 37,50 %.",
+            "why": "Vérifie la probabilité sur un groupe qu’on peut écrire en entier sur une feuille de papier."
+          },
+          "ten": {
+            "title": "Dix invités",
+            "setting": "10 invités.",
+            "reads": "Wikipédia, « Derangement » : 1 334 961 répartitions réussies, sur 10! = 3 628 800 en tout. Cela fait 36,79 %.",
+            "why": "Vérifie le plus petit des deux nombres du titre avec un tableau publié."
+          },
+          "two": {
+            "title": "Sept cadeaux, deux au bon endroit",
+            "setting": "7 invités.",
+            "reads": "Wikipédia, « Rencontres numbers » : 924 répartitions, sur 7! = 5040. Cela fait 18,33 %, la barre du 2.",
+            "why": "Vérifie une autre barre du graphique que la première."
+          },
+          "crowd": {
+            "title": "Dix mille invités",
+            "setting": "10 000 invités.",
+            "reads": "Wikipédia, « Rencontres numbers » : pour un très grand nombre, la probabilité tend vers 1/e, soit 36,79 %.",
+            "why": "Vérifie que ce n’est pas plus difficile à dix mille invités qu’à dix."
+          },
+          "average": {
+            "title": "Un en moyenne",
+            "setting": "100 invités.",
+            "reads": "Wikipédia, « Rencontres numbers » : en moyenne, exactement 1 reste à sa place, quel que soit leur nombre.",
+            "why": "Vérifie que les barres donnent ensemble cette moyenne. La page la calcule à partir des probabilités, pas du raccourci n · 1/n."
+          },
+          "until": {
+            "title": "Tirages jusqu’à la réussite",
+            "setting": "4 invités.",
+            "reads": "D’après Wikipédia, « Derangement » et « Geometric distribution » : 24/9 tirages en moyenne, soit 2,67.",
+            "why": "Vérifie combien de patience il faut à un petit groupe.",
+            "step": "Un tirage entre quatre invités réussit avec la probabilité 9/24. Les tirages ne savent rien les uns des autres ; il en faut donc en moyenne un divisé par cette probabilité : 24/9."
+          }
+        }
+      }
+    }
+  }
+}

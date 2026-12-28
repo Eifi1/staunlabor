@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "hollowwire": {
+      "at": {
+        "bar": "Por una barra gruesa de cobre circula corriente alterna. Cambia de sentido sin parar; en la red eléctrica va y vuelve cincuenta veces por segundo. Al lado está la misma barra, pero con el centro perforado.",
+        "page": "Usted decide qué ancho tiene el agujero y con qué rapidez cambia la corriente. Debajo lee cuánto metal queda y cuánta resistencia tiene la barra hueca, comparada con la maciza."
+      },
+      "view_bars": "Dos secciones: a la izquierda la barra maciza, a la derecha la hueca, coloreadas según la corriente en cada instante",
+      "view_chart": "Gráfico: resistencia de la barra hueca comparada con la maciza según el ancho del agujero, a su frecuencia y con corriente continua",
+      "scene": {
+        "solid": "Barra maciza",
+        "hollow": "Barra hueca",
+        "resistance": "Resistencia {{value}}",
+        "metal": "Metal {{value}}"
+      },
+      "chart": {
+        "now": "A su frecuencia",
+        "steady": "Con corriente continua",
+        "axis": "Agujero, en % del diámetro"
+      },
+      "play": {
+        "title": "Maciza o hueca",
+        "hint": "Perfore la barra y observe su resistencia. Después cambie la frecuencia.",
+        "presets": {
+          "mains": "Red eléctrica, 50 Hz",
+          "hob": "Placa de inducción, 25 kHz",
+          "radio": "Radio, 1 MHz"
+        },
+        "hole_pct": "Agujero, parte del diámetro",
+        "frequency_hz": "Frecuencia",
+        "frequency_hz_hint": "Cuántas veces por segundo va y vuelve la corriente. A 1 Hz se comporta aquí casi como corriente continua.",
+        "diameter_mm": "Grosor de la barra",
+        "metals": {
+          "copper": "Cobre",
+          "aluminium": "Aluminio"
+        },
+        "caption": "La corriente en la sección, un color de ida, el otro de vuelta; cuanto más intenso, más densa, cada barra medida por su propia corriente máxima en el borde. Aquí un ciclo dura siempre 4 segundos. La línea discontinua está a una profundidad de penetración bajo la superficie. Las dos barras se dibujan siempre del mismo tamaño.",
+        "chart_caption": "La resistencia de la barra hueca; 100 % es la barra maciza a la misma frecuencia. El punto es su barra; un triángulo en el borde superior significa: más alta de lo que abarca el gráfico.",
+        "status": {
+          "solid_even": "Todavía no hay agujero. En el centro la corriente es casi tan densa como en el borde, con el {{middle}} % de la densidad de allí. Aquí hace falta todo el metal.",
+          "solid_less": "Todavía no hay agujero. En el centro la densidad de corriente es solo el {{middle}} % de la del borde. Perfore el centro.",
+          "solid_empty": "Todavía no hay agujero. En el centro la densidad de corriente es menos del 1 % de la del borde. Perfore el centro.",
+          "same": "El agujero quita el {{saved}} % del metal, y la resistencia cambia menos de un medio por ciento.",
+          "falls": "El agujero quita el {{saved}} % del metal, y la resistencia incluso baja, un {{change}} %.",
+          "cheap": "El agujero quita el {{saved}} % del metal, y la resistencia sube un {{change}} %. Con corriente continua sería un {{steady}} %.",
+          "dear": "El agujero quita el {{saved}} % del metal, y la resistencia sube un {{change}} %, con corriente continua un {{steady}} %. La corriente necesitaba ese metal."
+        },
+        "tiles": {
+          "skin": "Profundidad de penetración",
+          "wall": "Pared de la barra hueca",
+          "middle": "Densidad de corriente en el centro de la maciza, respecto al borde",
+          "times": "Barra maciza: resistencia frente a corriente continua"
+        }
+      },
+      "model": {
+        "intro": "Una corriente tiene un campo magnético, alrededor del conductor y dentro de él. Si la corriente cambia, cambia el campo, y eso crea en el metal una tensión que frena la corriente. En el centro es máxima, y por eso la corriente se desplaza hacia fuera. Hasta dónde llega todavía lo dice la profundidad de penetración.",
+        "skin": "La profundidad de penetración: en una barra gruesa, a esa profundidad bajo la superficie la densidad de corriente ha bajado a algo más de un tercio.",
+        "sizes": "En el cobre son 9,2 mm a 50 Hz, 0,41 mm a 25 kHz y 0,065 mm a 1 MHz. Cuatro veces más rápido significa la mitad de profundo.",
+        "layer": "Una barra mucho más gruesa que la profundidad de penetración tiene aproximadamente la resistencia que tendría con corriente continua un tubo con una pared de esa profundidad. Con 5 cm y 25 kHz, en el modelo se cumple con un error menor del 1 %.",
+        "strands": "Un tubo se dobla mal. Por eso en las bobinas se usan muchos hilos finos, cada uno aislado y trenzados de modo que cada uno quede unas veces fuera y otras dentro: hilo de Litz. Un solo hilo de 0,1 mm está lleno de corriente hasta el centro a 25 kHz. En el haz los hilos se estorban entre sí y no conducen tan bien como por separado. El modelo solo calcula la barra."
+      },
+      "computed": {
+        "intro": "Se calcula en profundidades de penetración: x es la distancia al eje dividida por esa profundidad. Así, en las ecuaciones ya no queda ni el metal ni la frecuencia. La densidad de corriente es un número complejo; su segunda parte dice cuánto se retrasa allí la corriente.",
+        "system": "Hacia fuera, la densidad de corriente crece tanto más cuanta más corriente circula por dentro: Q representa esa corriente. En el eje, o en el borde del agujero, Q es cero.",
+        "steps": "Desde allí el cálculo avanza hasta la superficie en pasos de como mucho un cuarentavo de la profundidad de penetración, con el método de Runge y Kutta. A más de 30 profundidades de penetración, el metal se considera vacío.",
+        "ratio": "La resistencia, comparada con la barra maciza en corriente continua. Cuenta la parte de la tensión que va al compás de la corriente total; la otra no produce calor.",
+        "compared": "Los números coinciden con tablas impresas, pero también estas están calculadas. No hemos comparado ninguna medición. Wikipedia cita un manual que da para un conductor de cobre de 10 cm² a 60 Hz una resistencia un 23 % mayor que con corriente continua. El modelo da un 32 % a 20 °C y un 23 % a 75 °C, porque el cobre caliente conduce peor. No sabemos para qué temperatura ni para qué tipo de conductor vale el manual.",
+        "left_out": "Se omite: el conductor por el que vuelve la corriente y cualquier otro cercano, pues empujan la corriente hacia un lado; el calentamiento de la barra; los metales magnéticos como el hierro, en los que la piel es mucho más fina."
+      },
+      "sweet": {
+        "answer": "La corriente alterna se frena a sí misma, sobre todo en el centro. En una barra de cobre de 5 cm, a 50 Hz la densidad de corriente en el centro es todavía el 32 % de la del borde. A 25 kHz el centro queda vacío en el modelo, y la barra maciza tiene 31 veces más resistencia que con corriente continua. Un tubo con una pared de 2,5 mm, el 19 % del metal, conduce entonces igual de bien.",
+        "lag": "Lo que a 50 Hz aún circula por el centro llega tarde: un cuarto de ciclo después de la corriente total. Cuando esta es máxima, por el centro no pasa casi nada. El centro calienta el metal y apenas aporta corriente. En el modelo va incluso mejor sin él: un agujero de 2 cm quita el 16 % del cobre, y la resistencia baja un 4 %. Es mínima con una pared de unos 15 mm, algo más de una vez y media la profundidad de penetración. Con una pared mucho más fina sube bruscamente.",
+        "used": "Por eso, en las subestaciones se usan tubos en lugar de barras macizas para corrientes muy grandes. En el cable de casa no vale la pena: en un hilo de cobre de 1,4 mm, a 50 Hz la corriente es tan densa en el centro como en el borde.",
+        "link_line": "Las líneas aéreas suelen tener un núcleo de acero. Él soporta el cable; casi toda la corriente la lleva el aluminio, que conduce mucho mejor. Cuánto se pierde por el camino:",
+        "link_hob": "En la placa de inducción, la corriente calienta en la fina piel del fondo de la olla:",
+        "link_cellar": "Con la misma ley entran el verano y el invierno en el suelo, más débiles y más tarde cuanto más hondo:"
+      },
+      "symbols": {
+        "delta": "profundidad de penetración",
+        "rho": "resistividad del metal",
+        "f": "frecuencia de la corriente",
+        "mu": "constante magnética",
+        "D": "diámetro de la barra",
+        "R": "resistencia con corriente alterna",
+        "i": "unidad imaginaria, un cuarto de ciclo de adelanto",
+        "l": "longitud de la barra",
+        "J": "densidad de corriente, compleja",
+        "Q": "medida de la corriente que circula más adentro, compleja",
+        "x": "distancia al eje, en profundidades de penetración",
+        "x0": "donde empieza el metal: en el eje o en el borde del agujero",
+        "X": "radio de la barra, en profundidades de penetración",
+        "R0": "resistencia de la barra maciza con corriente continua"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "hollowwire_delta": "profundidad de penetración",
+        "hollowwire_rho": "resistividad del metal",
+        "hollowwire_f": "frecuencia de la corriente",
+        "hollowwire_mu": "constante magnética",
+        "hollowwire_D": "diámetro de la barra",
+        "hollowwire_R": "resistencia con corriente alterna",
+        "hollowwire_i": "unidad imaginaria, un cuarto de ciclo de adelanto",
+        "hollowwire_R0": "resistencia del mismo conductor con corriente continua",
+        "hollowwire_g": "valor de la tabla en x",
+        "hollowwire_x": "argumento de la tabla, aquí 4,2",
+        "hollowwire_z": "radio complejo de la barra, en profundidades de penetración",
+        "hollowwire_J01": "funciones de Bessel de orden cero y uno",
+        "hollowwire_beta": "grosor de la pared, en profundidades de penetración",
+        "hollowwire_tau": "grosor de la pared del tubo",
+        "hollowwire_Rinf": "resistencia con una pared muy gruesa",
+        "hollowwire_RV": "resistencia de la barra maciza",
+        "hollowwire_h": "diámetro del agujero dividido por el de la barra"
+      },
+      "cases": {
+        "hollowwire": {
+          "depth": {
+            "title": "La piel a 1 MHz: 65,2 µm",
+            "setting": "Barra de cobre de 10 mm de grosor, 1 MHz, maciza.",
+            "reads": "La profundidad de penetración en cobre.",
+            "why": "Comprueba la profundidad de penetración con una tabla."
+          },
+          "solid": {
+            "title": "La barra maciza a 60 Hz: 1,752 veces",
+            "setting": "Barra de cobre de 50 mm de grosor, 60 Hz, maciza.",
+            "reads": "Cuánto mayor es la resistencia con corriente alterna que con continua.",
+            "why": "Comprueba la resistencia de la barra maciza con una tabla del Bureau of Standards estadounidense de 1924. El argumento es aquí 4,198, la tabla tiene 4,2."
+          },
+          "bessel": {
+            "title": "La misma barra a 50 Hz: 1,615 veces",
+            "setting": "Barra de cobre de 50 mm de grosor, 50 Hz, maciza.",
+            "reads": "Cuánto mayor es la resistencia con corriente alterna que con continua.",
+            "why": "Comprueba el cálculo paso a paso con la fórmula cerrada de funciones de Bessel, sumada aquí a mano como serie."
+          },
+          "thin_tube": {
+            "title": "Un tubo fino: 1,898 veces",
+            "setting": "Barra de cobre de 60 mm de grosor, 7565 Hz, agujero del 95 % del diámetro.",
+            "reads": "Cuánto mayor es la resistencia con corriente alterna que con continua.",
+            "why": "Comprueba el tubo con la tabla para una pared plana de dos profundidades de penetración. El modelo da 1,875, porque su tubo es redondo; se permite un 2 %."
+          },
+          "best_wall": {
+            "title": "La mejor pared: 0,917 veces la barra maciza",
+            "setting": "Barra de cobre de 60 mm de grosor, 4667 Hz, agujero del 95 % del diámetro.",
+            "reads": "La resistencia del tubo dividida por la de la barra maciza.",
+            "why": "Comprueba que un tubo puede conducir mejor que la barra maciza. El modelo da 0,919, porque su tubo es redondo; se permite un medio por ciento.",
+            "step": "La fórmula de la pared plana dividida por su grosor da la resistencia frente a una pared muy gruesa. Es mínima a π/2 profundidades de penetración: sinh π entre (cosh π + 1) da 0,917. La tabla muestra lo mismo: 1,468 en 1,6, dividido por 1,6."
+          },
+          "slow": {
+            "title": "Una corriente lenta: 1,333 veces",
+            "setting": "Barra de cobre de 10 mm de grosor, 1 Hz, agujero del 50 % del diámetro.",
+            "reads": "La resistencia de la barra hueca dividida por la de la maciza.",
+            "why": "Comprueba que con una corriente lenta solo cuenta el metal que queda.",
+            "step": "A 1 Hz la profundidad de penetración es de 65 mm, mucho más que el grosor de la barra. Un agujero la mitad de ancho quita un cuarto del área, quedan tres cuartos: 1 entre 0,75 da 1,333."
+          }
+        }
+      }
+    }
+  }
+}

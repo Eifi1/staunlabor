@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "glasstear": {
+      "at": {
+        "drop": "Si se deja gotear vidrio fundido en agua fría, se solidifica en forma de gota con una cola larga y fina. Se puede golpear la cabeza con un martillo pequeño y sigue entera. Pero si se corta la cola cerca de la cabeza, todo estalla de golpe en migas y polvo.",
+        "page": "Aquí hay una de esas gotas, con la cabeza abierta. La mitad inferior muestra dónde el vidrio está comprimido (azul) y dónde está estirado (naranja); la superior, lo caliente que está. Golpéela, o deje enfriar una gota nueva."
+      },
+      "view_drop": "Gota de vidrio con cola y la cabeza abierta: arriba la temperatura, abajo la compresión y la tracción en el vidrio",
+      "view_chart": "Gráfico: tensión en la cabeza desde la superficie hasta el centro; en la gota fría, compresión fuera y tracción dentro",
+      "view_skin": "Gráfico: la piel comprimida es alrededor de un séptimo del grosor del vidrio; la misma grieta queda dentro de ella en la cabeza y la supera en la cola",
+      "play": {
+        "title": "Golpear, marcar, enfriar",
+        "hint": "Golpee la cabeza y luego haga una muesca en la cola, ambas con una grieta igual de profunda. Después cambie la profundidad y los grosores.",
+        "strike_head": "Golpear la cabeza",
+        "nick_tail": "Marcar la cola",
+        "depth": "Profundidad de la grieta",
+        "depth_hint": "Hasta aquí llega la grieta que deja el golpe o la cuchilla. La página no calcula cuánto penetra un golpe determinado.",
+        "head": "Grosor de la cabeza",
+        "tail": "Grosor de la cola",
+        "tail_hint": "En el punto donde se hace la muesca. Las gotas reales tienen colas de 0,5 a 3 mm. El extremo fino casi no tiene tensión: en un estudio las gotas solo estallaron cuando la cola se cortó cerca de la cabeza.",
+        "cooling": "Enfriamiento",
+        "cooling_hint": "Es el calor que se lleva el agua por metro cuadrado y grado. Lo típico es de 500 a 10 000 para el agua y de 10 a 100 para el aire. El valor de esta gota es un supuesto.",
+        "caption": "La cabeza, la cola y la grieta están ampliadas por igual, pero la cola está dibujada demasiado corta: las gotas enteras miden unos 10 cm. En la cola solo se calcula el grosor de la piel comprimida, no su tensión. Aquí la rotura va más de 30 000 veces más lenta que en la realidad; el número y el tamaño de los trozos son libres.",
+        "chart_caption": "La tensión en la cabeza: por encima de la línea central tira, por debajo comprime. La barra gruesa es una grieta de la profundidad elegida en la cabeza; el punto muestra lo que hay en su punta.",
+        "status": {
+          "hot": "El vidrio fundido toca el agua a {{hot}} °C. Todavía no hay tensión.",
+          "runny": "A los {{seconds}} s: {{outer}} °C fuera, {{inner}} °C dentro. El vidrio aún fluye en todas partes y no hay tensión.",
+          "shell": "A los {{seconds}} s: la piel es sólida; el centro, a {{inner}} °C, aún fluye. La superficie está comprimida con {{squeeze}} MPa.",
+          "frozen": "A los {{seconds}} s: todo es sólido. El núcleo sigue encogiéndose y aprieta la piel, ahora con {{squeeze}} MPa.",
+          "cold": "La gota está fría. La superficie está comprimida con {{squeeze}} MPa y el centro estirado con {{pull}} MPa. ¡Golpéela!",
+          "head_holds": "La cabeza aguanta. La grieta tiene {{depth}} mm de profundidad y termina en la piel comprimida, de {{skin}} mm de grosor, que la mantiene cerrada.",
+          "head_bursts": "La gota estalla. La grieta de la cabeza tiene {{depth}} mm de profundidad y la piel comprimida solo {{skin}} mm: está en el núcleo estirado y lo recorre todo en unas {{micro}} millonésimas de segundo.",
+          "tail_holds": "La cola aguanta. La grieta tiene {{depth}} mm de profundidad y termina en la piel comprimida, que aquí mide {{skin}} mm de grosor.",
+          "tail_bursts": "La gota estalla. La grieta de la cola tiene {{depth}} mm de profundidad y la piel comprimida solo {{skin}} mm: está en el núcleo estirado y lo recorre todo en unas {{micro}} millonésimas de segundo.",
+          "pulled": "A los {{seconds}} s: la piel es sólida y quiere encogerse, pero el centro caliente ({{inner}} °C) no la deja. Por un momento, la superficie está estirada con {{skin_pull}} MPa."
+        },
+        "tiles": {
+          "squeeze": "Compresión en la superficie",
+          "pull": "Tracción en el centro",
+          "head_skin": "Piel comprimida, cabeza",
+          "tail_skin": "Piel comprimida, cola",
+          "bears": "Tracción que aguanta la piel",
+          "frozen": "Centro sólido a los"
+        }
+      },
+      "scene": {
+        "above": "Arriba: fuera {{outer}} °C, dentro {{inner}} °C",
+        "below": "Abajo: fuera {{outer}} MPa, dentro {{inner}} MPa",
+        "squeezed": "comprimido",
+        "pulled": "estirado"
+      },
+      "chart": {
+        "axis_y": "Tensión en MPa",
+        "pulled": "estirado",
+        "squeezed": "comprimido",
+        "axis_x": "Profundidad bajo la superficie en mm"
+      },
+      "skin": {
+        "axis_y": "Profundidad en mm",
+        "bursts": "estalla",
+        "holds": "aguanta",
+        "tail": "cola",
+        "head": "cabeza",
+        "axis_x": "Grosor del vidrio en mm",
+        "caption": "La misma grieta de 0,3 mm en una cola de 1 mm de grosor y en una cabeza de 10 mm. En azul, la piel comprimida."
+      },
+      "model": {
+        "outside_in": "El vidrio fundido cae al agua y su piel se solidifica primero. Dentro, el vidrio sigue caliente y fluye. En el modelo, la piel es sólida al cabo de algo más de un segundo; el centro, solo a los 8,7 s.",
+        "core": "Al enfriarse, el núcleo quiere seguir encogiéndose, pero está unido a la piel, que ya es sólida. La aprieta y él mismo queda estirado. En la gota fría quedan así 642 MPa de compresión en la superficie y 556 MPa de tracción en el centro.",
+        "flaws": "El vidrio suele romperse a partir de una fina grieta en la superficie que una tracción abre. En la piel comprimida, la grieta se mantiene cerrada: una tracción exterior tiene que anular primero la compresión antes de poder abrir nada.",
+        "bears": "Esta es la tracción exterior que aguanta la piel en el modelo: los 45 MPa que aguanta el vidrio corriente al doblarlo, más la compresión que ya existe. En total son 687 MPa, algo más de quince veces tanto.",
+        "burst": "En el núcleo ocurre lo contrario. Allí el vidrio ya está estirado sin que nadie haga nada. Una grieta que llega hasta ahí se abre, avanza sola, se ramifica y deshace toda la gota.",
+        "time": "En gotas de vidrio corriente se midieron 2084 m/s, con un margen de 107 m/s. Para 10 cm, la longitud de la gota entera, la rotura necesita entonces unas 48 millonésimas de segundo.",
+        "panes": "Los vidrios templados, como las ventanillas laterales de muchos coches, funcionan igual. Se enfrían con aire y su tensión es mucho menor. Una placa de 5 mm con una tracción interior de 50 MPa se deshace en migas de más o menos su propio grosor.",
+        "link_glassbreak": "Cómo un tono puede romper una copa lo muestra"
+      },
+      "computed": {
+        "ball": "En el modelo, la cabeza es una bola de 60 capas. Entra a 1000 °C en agua a 20 °C, y en 600 pasos de tiempo se calcula cómo sale el calor.",
+        "heat": "Una capa se enfría cuando sale más calor del que entra. En la superficie, cuanto más caliente está todavía, más se lleva el agua.",
+        "freeze": "A 564 °C, el vidrio del modelo se solidifica de golpe. Por encima fluye; por debajo es elástico. Fundido, se encoge por cada grado tres veces más que sólido. En cada paso, la capa sólida y el núcleo que fluye deben seguir encajando, y lo que eso exige se suma a la tensión. Si el vidrio fundido se encogiera solo tanto como el sólido, en la superficie quedaría un tercio de la compresión, 214 MPa.",
+        "slow": "Con un enfriamiento lento, la compresión en la superficie se puede calcular a mano. El 3 viene del vidrio fundido; los 2/5, de la forma de bola. Con un enfriamiento rápido, la fórmula da demasiado: 900 en vez de 642 MPa para la gota de la página.",
+        "numbers": "En una cabeza de 10 mm, un enfriamiento de 100 W/(m²·K), el extremo superior para el aire, deja 135 MPa. Con 1000 son 734 y con 3000 son 904 MPa.",
+        "measured": "En cabezas reales se midieron de 400 a 700 MPa. Que los 642 MPa queden en medio depende del enfriamiento supuesto de 700 W/(m²·K). La piel comprimida de las cabezas reales es más fina que en el modelo: alrededor del 10 % del grosor medido, 14 % calculado.",
+        "left_out": "No se calcula: que el vidrio cerca de 564 °C todavía cede despacio; los huecos que se forman en las gotas reales; el vapor alrededor del vidrio caliente; la forma verdadera de la gota; cuánto penetra un golpe y en cuántos trozos se deshace la gota."
+      },
+      "sweet": {
+        "trick": "La cabeza y la cola son del mismo vidrio. La diferencia está en el grosor: la piel comprimida ocupa en todas partes más o menos la misma parte, alrededor de un séptimo. En una cabeza de 10 mm son 1,4 mm; en una cola de 1 mm, solo 0,15 mm. Una grieta de 0,3 mm se queda en la piel de la cabeza. En la cola ya está en el núcleo.",
+        "share": "Este es el grosor de la piel comprimida cuando, al solidificarse el vidrio, la temperatura cae del centro hacia fuera como una parábola. Para la bola vale con enfriamiento lento; con los controles de la página es del 14,0 al 14,4 % del grosor de la cabeza. Para la cola es una aproximación.",
+        "hammer": "A la cabeza la ayuda además algo que aquí no se calcula: las grietas de un golpe tienden allí a correr a lo largo de la superficie y no hacia dentro. Entre dos placas de metal duro, las cabezas medidas aguantaron unos 15 000 N."
+      },
+      "symbols": {
+        "max": "tracción exterior que aguanta la piel",
+        "zero": "tracción que aguanta el vidrio corriente al doblarlo, 45",
+        "s": "compresión en la superficie",
+        "tb": "duración de la rotura",
+        "L": "camino del extremo de la cola a la cabeza, 0,1",
+        "v": "velocidad de la rotura, 2084",
+        "T": "temperatura",
+        "t": "tiempo desde que entró en el agua",
+        "r": "distancia al centro",
+        "kappa": "difusividad térmica del vidrio, 5,6 · 10⁻⁷",
+        "k": "conductividad térmica del vidrio, 1",
+        "h": "enfriamiento por el agua",
+        "Tw": "temperatura del agua, 20",
+        "R": "radio de la cabeza",
+        "alpha": "dilatación del vidrio sólido, 9 · 10⁻⁶",
+        "E": "módulo de Young, 70 000",
+        "nu": "coeficiente de Poisson, 0,2",
+        "dT": "diferencia de temperatura del centro a la superficie cuando esta se solidifica",
+        "Tg": "temperatura a la que el vidrio se solidifica, 564",
+        "d": "grosor de la piel comprimida",
+        "D": "grosor del vidrio"
+      }
+    },
+    "checks": {
+      "cases": {
+        "glasstear": {
+          "squeeze": {
+            "title": "Medido: compresión de 400 a 700 MPa en la superficie",
+            "setting": "Cabeza de 10 mm, enfriamiento de 700 W/(m²·K).",
+            "reads": "La compresión en la superficie de la cabeza.",
+            "why": "Comprueba la compresión de la cabeza fría con la medición con luz polarizada. Se compara con la mitad del intervalo, 550 MPa; se admite todo el intervalo. El enfriamiento es un supuesto."
+          },
+          "skin": {
+            "title": "Medido: piel comprimida de un 10 % del grosor",
+            "setting": "Cabeza de 10 mm, enfriamiento de 700 W/(m²·K).",
+            "reads": "El grosor de la piel comprimida en la cabeza.",
+            "why": "Comprueba hasta dónde llega la compresión. El modelo da 1,41 en vez de alrededor de 1,0 mm, dos quintos de más; se admite un 45 %. El resultado de la página no cambia: una grieta de 0,3 mm también se queda en 1,0 mm."
+          },
+          "slow": {
+            "title": "Enfriada despacio: 64,3 MPa",
+            "setting": "Cabeza de 5 mm, enfriamiento de 100 W/(m²·K).",
+            "reads": "La compresión en la superficie de la cabeza.",
+            "why": "Comprueba todo el cálculo de la tensión en un caso que se puede hacer a mano. La fórmula vale para un enfriamiento cada vez más lento; se admite un 1 %.",
+            "step": "Al solidificarse, la temperatura cae hacia la superficie como una parábola, en ΔT = 100 · 0,0025 / 2 · 544 = 68 K. En la fórmula de la bola eso da 2/5 · 0,7875 · 68 = 21,4 MPa. El vidrio fundido se encoge tres veces más: 64,3 MPa."
+          },
+          "freezes": {
+            "title": "El centro se solidifica a los 8,7 s",
+            "setting": "Cabeza de 10 mm, enfriamiento de 700 W/(m²·K).",
+            "reads": "El tiempo hasta que el centro está a 564 °C.",
+            "why": "Comprueba cómo sale el calor de la bola con la serie exacta. Las capas y los pasos de tiempo de la página suponen algo más de un 0,1 %; se admite un 0,5 %.",
+            "step": "hR/k = 3,5 da las ζ de la segunda línea. La suma debe bajar a (564 − 20)/(1000 − 20) = 0,555. Lo hace en κt/R² = 0,193, es decir, a los 8,68 s."
+          },
+          "tail": {
+            "title": "Una cola de 3 mm: 0,44 mm de piel comprimida",
+            "setting": "Cola de 3 mm.",
+            "reads": "El grosor de la piel comprimida en la cola.",
+            "why": "Comprueba la parte de la piel en el grosor de una varilla, en la que se basa la respuesta de la página.",
+            "step": "La tensión a lo largo de la varilla es cero donde la temperatura, al solidificarse, tiene justo su valor medio. Una parábola 1 − x² tiene en la sección redonda la media 1/2, es decir, en x = 0,7071. De 1,5 mm de radio quedan 0,2929 · 1,5 = 0,44 mm."
+          },
+          "burst": {
+            "title": "10 cm en 48 millonésimas de segundo",
+            "setting": "Una gota de 10 cm de largo.",
+            "reads": "La duración de la rotura.",
+            "why": "Comprueba solo la división, no que las gotas reales estallen tan deprisa. La velocidad se conoce con un 5 % de margen; la longitud es más o menos la de una gota entera.",
+            "step": "La gota entera mide unos 0,1 m y la rotura corre a 2084 m/s: 0,1 / 2084 = 0,000048 s."
+          }
+        }
+      },
+      "symbols": {
+        "glasstear_s": "compresión en la superficie",
+        "glasstear_d": "grosor de la piel comprimida",
+        "glasstear_D": "grosor del vidrio",
+        "glasstear_h": "enfriamiento por el agua",
+        "glasstear_R": "radio de la cabeza",
+        "glasstear_k": "conductividad térmica del vidrio, 1",
+        "glasstear_Tg": "temperatura a la que el vidrio se solidifica, 564",
+        "glasstear_Tw": "temperatura del agua, 20",
+        "glasstear_alpha": "dilatación del vidrio sólido, 9 · 10⁻⁶",
+        "glasstear_E": "módulo de Young, 70 000",
+        "glasstear_nu": "coeficiente de Poisson, 0,2",
+        "glasstear_dT": "diferencia de temperatura del centro a la superficie cuando esta se solidifica",
+        "glasstear_kappa": "difusividad térmica del vidrio, 5,6 · 10⁻⁷",
+        "glasstear_tb": "duración de la rotura",
+        "glasstear_L": "camino del extremo de la cola a la cabeza, 0,1",
+        "glasstear_v": "velocidad de la rotura, 2084",
+        "glasstear_tg": "tiempo hasta que el centro es sólido",
+        "glasstear_zeta": "soluciones de la segunda línea, una por cada término de la suma",
+        "glasstear_Cn": "peso de cada término",
+        "glasstear_T0": "temperatura del vidrio fundido, 1000"
+      }
+    }
+  }
+}

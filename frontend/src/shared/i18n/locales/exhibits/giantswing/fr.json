@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "giantswing": {
+      "at": {
+        "bar": "Un gymnaste tourne autour de la barre fixe, les bras tendus. Le frottement aux mains et l’air le freinent à chaque tour. S’il restait raide, il n’atteindrait bientôt plus l’appui renversé.",
+        "you": "Laissez-le tomber depuis l’appui renversé. En bas il se plie un peu, en haut il se tend de nouveau. Changez l’ampleur et le moment de ces gestes. Ou pliez-le et tendez-le à la main.",
+        "real": "Le corps est simplifié : un pendule qui raccourcit et s’allonge. Sa masse et son inertie ont été mesurées sur un gymnaste de haut niveau. L’énergie qu’il perd est supposée."
+      },
+      "view_scene": "La barre fixe vue de côté, avec le gymnaste et son centre de masse. Des arcs à l’extérieur montrent où il se plie et où il se tend",
+      "view_energy": "L’énergie du gymnaste selon l’angle pendant ce tour : elle baisse par le frottement et monte quand il se plie",
+      "view_trick": "Le gain par tour selon le moment où il se plie, pour 5 et pour 3 cm : les deux courbes sont les plus hautes près du point le plus bas",
+      "scene": {
+        "turn": "Tour {{n}}",
+        "bend": "se plier",
+        "stretch": "se tendre"
+      },
+      "chart": {
+        "axis_energy": "Énergie depuis l’appui renversé, J",
+        "axis_angle": "Angle depuis l’appui renversé",
+        "caption": "L’énergie pendant ce tour, comparée à son début. Le frottement la fait baisser, le pli la fait monter."
+      },
+      "trick": {
+        "axis_gain": "Gain par tour, J",
+        "axis_moment": "Milieu du pli, 0° est tout en bas",
+        "caption": "Deux courbes, pour 5 cm et pour 3 cm. Il se tend exactement en haut, et la perte est de 120 J par tour. Au-dessous de zéro, le gymnaste perd de l’énergie à chaque tour."
+      },
+      "play": {
+        "title": "Faire le tour complet",
+        "hint": "Lancez l’élan. De lui-même, le gymnaste se plie et se tend aux angles réglés. À la main, c’est vous qui choisissez le moment.",
+        "caption": "Le point dans le corps est le centre de masse, la ligne sa trace. Il suivrait le cercle en tirets si le corps restait tendu. Seule la hanche est dessinée pliée.",
+        "hand": "Se plier et se tendre",
+        "hand_auto": "de lui-même",
+        "hand_own": "à la main",
+        "bend": "Plier",
+        "stretch": "Tendre",
+        "shorten": "Le centre de masse se rapproche de",
+        "shorten_hint": "En se pliant, le gymnaste rapproche son centre de masse de la barre de cette distance.",
+        "bend_at": "Milieu du pli",
+        "bend_at_hint": "0° est exactement tout en bas, les angles positifs viennent après. Dans le modèle, le pli dure 60°.",
+        "stretch_at": "Milieu de l’extension",
+        "stretch_at_hint": "0° est exactement à l’appui renversé, les angles positifs viennent après.",
+        "loss": "Perte par tour",
+        "loss_hint": "L’énergie que prennent le frottement et l’air en un tour complet. 120 J est une valeur supposée.",
+        "push": "Vitesse au premier appui renversé",
+        "push_hint": "La vitesse du centre de masse au début de l’élan.",
+        "status": {
+          "start": "Le gymnaste est à l’appui renversé et bascule à {{push}} m/s.",
+          "turning": "Tour {{n}} : il va à {{speed}} m/s, et {{weights}} fois son poids agit sur ses mains.",
+          "short": "Il s’arrête {{deg}}° avant l’appui renversé. L’énergie n’a pas suffi pour le tour {{n}}.",
+          "done": "Les {{turns}} tours sont faits. À la fin il va à {{speed}} m/s, au début c’était {{push}} m/s."
+        },
+        "arm_tile": "De la barre au centre de masse",
+        "force_tile": "Force sur les mains",
+        "force_note": "en multiples de son poids",
+        "planned": "Si le pli et l’extension sont à leurs angles (à la main : exactement en bas et en haut)",
+        "gain_tile": "Gain par tour",
+        "gain_note": "{{joules}} J s’il se plie et se tend d’un coup, exactement en bas et en haut",
+        "needed_tile": "Ce qui compense la perte",
+        "needed_note": "plus près de la barre",
+        "needed_none": "À ces angles, même 12 cm ne suffisent pas.",
+        "peak_tile": "Plus grande force au premier tour",
+        "peak_note": "{{deg}}° après l’appui renversé",
+        "low_tile": "Vitesse tout en bas",
+        "time_tile": "Durée du premier tour",
+        "time_none": "Il ne fait pas le tour complet.",
+        "straight_tile": "Sans se plier, il lui manque",
+        "straight_note": "jusqu’au premier appui renversé",
+        "straight_round": "Une fois, il fait le tour même raide."
+      },
+      "sweet": {
+        "trick": "Tout en bas, il se plie. Là, la pesanteur n’a pas de bras de levier pour le faire tourner. Son moment cinétique reste donc le même pendant que le centre de masse se rapproche de la barre. Il tourne alors plus vite, comme une patineuse qui ramène les bras. L’énergie vient de ses muscles.",
+        "top": "En haut, il se tend de nouveau. Il y est lent : se tendre coûte donc peu et élève le centre de masse. Dans ce modèle, 3,5 cm compensent la perte supposée de 120 J. La vitesse à laquelle il tourne n’y change rien.",
+        "real": "Cinq gymnastes filmés n’ont plié les hanches qu’après le point le plus bas, dans la première moitié de la remontée. Dans le modèle, cela coûte peu : si le milieu du pli vient 30° plus tard, 5 cm lui rapportent encore 37 au lieu de 48 J. Pourquoi les gymnastes font ainsi, le modèle ne l’explique pas."
+      },
+      "model": {
+        "intro": "Dans le modèle, le gymnaste est un pendule dont la longueur change. Ce qui compte, c’est la distance de son centre de masse à la barre et la résistance de son corps à la rotation.",
+        "inertia": "Cette résistance s’appelle le moment d’inertie. Plus le centre de masse est près de la barre, plus il est petit.",
+        "body": "Sur un gymnaste de haut niveau de 65,4 kg, on a mesuré 98,5 kg·m² autour de la barre et 13,8 kg·m² autour de son centre de masse. Il en résulte 1,14 m de la barre au centre de masse.",
+        "momentum": "Le moment cinétique est le moment d’inertie multiplié par la vitesse de rotation. Seuls la pesanteur et le frottement le changent. Tout en bas et tout en haut, la pesanteur n’a pas de bras de levier.",
+        "skater": "S’il se plie d’un coup tout en bas, le moment cinétique reste le même. Comme le moment d’inertie diminue, il doit tourner plus vite.",
+        "skater_numbers": "Avec 5 cm, il tourne 8 % plus vite. Son énergie cinétique augmente aussi de 8 %.",
+        "force": "Pour cela, les mains ont beaucoup à retenir. Avec les valeurs du début, au plus 5,1 fois son poids agit sur elles au premier tour, 5,7 fois au cinquième, sans pli 4,4 fois. Des jauges de contrainte sur la barre ont donné en moyenne 3,5 et 3,7 fois pour les grands tours en avant et en arrière. Calculée d’après des films de trois gymnastes, pour une sorte de grand tour plus difficile, la force était de 4,0 à 4,6 fois le poids. Avec le pli, le modèle est donc au-dessus de toutes ces valeurs : sa barre n’est pas élastique, et la rapidité du pli est supposée.",
+        "measured": "Chez les cinq gymnastes filmés, il manquait 24,3 % de l’énergie de l’appui renversé juste après la moitié du temps. Une partie était dans la barre fléchie. Dans la première moitié de la remontée, l’énergie est revenue presque entièrement. C’est là que hanches et épaules ont travaillé.",
+        "pumping": "Un pendule au bout d’une corde prend aussi son élan ainsi :"
+      },
+      "computed": {
+        "system": "On ne calcule pas d’instant en instant, mais d’angle en angle. Le pli est fixé par des angles, et l’effet de la pesanteur ne dépend que de l’angle et de la distance.",
+        "angle": "Voici comment le carré du moment cinétique change avec l’angle. On l’additionne par pas d’un quart de degré. Là où il tombe à zéro, le gymnaste s’arrête.",
+        "gain": "Ce que rapporte un tour s’il se plie d’un coup exactement en bas et se tend d’un coup exactement en haut. La vitesse n’y figure pas.",
+        "gain_numbers": "Avec 5 cm et une perte de 120 J, ce sont 51,7 J. Si le pli et l’extension durent chacun 60°, comme sur cette page, il reste 48,5 J.",
+        "assumed": "La vitesse au début, les 60° et la perte sont supposés. 120 J représentent environ 8 % de l’énergie que donne la chute de l’appui renversé jusque tout en bas. Dans le modèle, la perte est la même à toute vitesse. En réalité, l’air freine d’autant plus qu’il tourne vite.",
+        "left_out": "On a laissé de côté l’élasticité de la barre, qui stocke de l’énergie et la rend. Il manque aussi la rotation des jambes par rapport au tronc et les limites des muscles. Après cinq tours, le calcul s’arrête."
+      },
+      "symbols": {
+        "I": "moment d’inertie autour de la barre",
+        "m": "masse du gymnaste",
+        "r": "distance du centre de masse à la barre",
+        "Ic": "moment d’inertie autour du centre de masse",
+        "L": "moment cinétique autour de la barre",
+        "omega": "vitesse de rotation",
+        "g": "accélération de la pesanteur, 9,80665 m/s²",
+        "theta": "angle depuis l’appui renversé",
+        "tau": "couple du frottement et de l’air",
+        "omega0": "vitesse de rotation avant le pli",
+        "omega1": "vitesse de rotation après le pli",
+        "I0": "moment d’inertie, corps tendu",
+        "I1": "moment d’inertie, corps plié",
+        "dE": "énergie gagnée par tour",
+        "r0": "distance du centre de masse, corps tendu",
+        "r1": "distance du centre de masse, corps plié",
+        "W": "perte par tour",
+        "q": "rapport des moments d’inertie, plié sur tendu"
+      }
+    },
+    "checks": {
+      "cases": {
+        "giantswing": {
+          "speed": {
+            "title": "6,2 m/s tout en bas",
+            "setting": "Corps raide, 1,92 m/s à l’appui renversé, perte de 120 J.",
+            "reads": "Trois gymnastes filmés allaient en moyenne à 1,92 m/s à l’appui renversé, et à 6,40, 6,16 et 6,07 m/s tout en bas.",
+            "why": "Vérifie la vitesse sur de vrais élans. 5 % sont admis, car les gymnastes avaient un autre corps et une autre prise, et la perte est supposée."
+          },
+          "force": {
+            "title": "4,3 fois le poids",
+            "setting": "Corps raide, 1,92 m/s à l’appui renversé, perte de 120 J.",
+            "reads": "Pour ces trois gymnastes, dans une sorte de grand tour plus difficile (inverted giant swing), la force sur la barre a été calculée d’après le film, non mesurée : au plus 4,39, 4,02 et 4,63 fois leur poids.",
+            "why": "Vérifie la force sur les mains. 10 % sont admis : les trois gymnastes diffèrent déjà davantage entre eux, et le modèle laisse de côté l’élasticité de la barre."
+          },
+          "fall": {
+            "title": "La chute sans frottement",
+            "setting": "Corps raide, aucune perte, 0,3 m/s à l’appui renversé.",
+            "reads": "La masse et le moment d’inertie du gymnaste sont mesurés.",
+            "why": "Vérifie la force tout en bas, sans pli et sans frottement.",
+            "step": "Toute la hauteur, deux fois la distance du centre de masse, devient énergie de rotation. En bas, les mains portent le poids et retiennent le centre de masse sur son cercle."
+          },
+          "stops": {
+            "title": "Raide, il ne fait pas le tour",
+            "setting": "Corps raide, 1 m/s à l’appui renversé, perte de 120 J.",
+            "reads": "Pour faire le tour complet, le gymnaste doit compenser la perte par un travail musculaire.",
+            "why": "Vérifie où l’élan se termine sans pli.",
+            "step": "Il s’arrête là où le frottement a consommé toute l’énergie du début et de la hauteur. On trouve cet angle en coupant en deux encore et encore."
+          },
+          "instant": {
+            "title": "Gagné d’un coup",
+            "setting": "Les valeurs du début.",
+            "reads": "Quand le centre de masse se rapproche de l’axe, le moment d’inertie diminue et l’énergie cinétique augmente.",
+            "why": "Vérifie la formule du gain, calculée pas à pas.",
+            "step": "On suit l’énergie cinétique : descente, pli en bas, remontée, extension en haut. À moment cinétique égal, le pli la divise par q et l’extension la multiplie par q."
+          }
+        }
+      },
+      "symbols": {
+        "giantswing_m": "masse du gymnaste, 65,4 kg",
+        "giantswing_g": "accélération de la pesanteur, 9,80665 m/s²",
+        "giantswing_r0": "distance du centre de masse à la barre, corps tendu, 1,138 m",
+        "giantswing_r1": "distance du centre de masse, corps plié",
+        "giantswing_I0": "moment d’inertie autour de la barre, corps tendu, 98,5 kg·m²",
+        "giantswing_v0": "vitesse du centre de masse à l’appui renversé",
+        "giantswing_v": "vitesse du centre de masse tout en bas",
+        "giantswing_W": "perte par tour, 120 J",
+        "giantswing_F": "plus grande force sur les mains",
+        "giantswing_omega": "vitesse de rotation tout en bas",
+        "giantswing_theta": "angle depuis l’appui renversé",
+        "giantswing_dE": "énergie gagnée par tour",
+        "giantswing_E0": "énergie cinétique à l’appui renversé, 1 m/s",
+        "giantswing_E1": "énergie cinétique en bas, avant le pli",
+        "giantswing_E2": "énergie cinétique en haut, avant l’extension",
+        "giantswing_q": "moment d’inertie plié sur tendu"
+      }
+    }
+  }
+}

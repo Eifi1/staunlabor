@@ -1,0 +1,138 @@
+{
+  "experiments": {
+    "papersize": {
+      "at": {
+        "task": "Prenda un foglio A4 e lo tagli a metà di traverso. Ha due fogli più piccoli, e ognuno ha la stessa forma di quello intero.",
+        "page": "Qui si comincia con un foglio di un metro quadrato che viene dimezzato più e più volte. Provi lo stesso con un foglio americano o con una forma scelta da Lei."
+      },
+      "view_sheet": "Un foglio dimezzato più e più volte: le metà messe da parte con i loro nomi, a colori il foglio che resta",
+      "view_shape": "A sinistra il foglio colorato ingrandito fino alla superficie di quello intero, tratteggiata la forma dell’intero; a destra due pagine ridotte su un foglio e ciò che resta vuoto",
+      "play": {
+        "title": "Dimezzare il foglio",
+        "hint": "Dimezzi il foglio e osservi la sua forma. Poi lo confronti con il foglio americano.",
+        "sheet": "Il foglio",
+        "sheets": {
+          "a": "Serie A",
+          "letter": "USA",
+          "own": "il Suo"
+        },
+        "cuts": "Quante volte dimezzato",
+        "ratio": "Lato lungo diviso lato corto, all’inizio",
+        "ratio_hint": "Spostando questo cursore si sceglie un foglio proprio di un metro quadrato. 1 è un quadrato; con 2 il foglio è lungo il doppio della larghezza.",
+        "caption": "Si taglia sempre di traverso al lato lungo e una metà viene messa da parte. Il numero dice quante volte il foglio è stato dimezzato. Tutti i fogli iniziali sono disegnati qui con la stessa altezza.",
+        "shape_caption": "A sinistra: il foglio colorato, ingrandito fino ad avere la stessa superficie di quello intero. Tratteggiata: la forma dell’intero. A destra: due pagine ridotte su un foglio della stessa grandezza; ciò che resta vuoto tra loro e il bordo ha un altro colore.",
+        "status": {
+          "metre": "L’A0 misura {{short}} per {{long}} mm, cioè un metro quadrato. Che cosa succede alla sua forma se lo dimezza?",
+          "same": "L’A{{n}} misura {{short}} per {{long}} mm. La forma è la stessa di prima di ogni taglio: il lato lungo è {{ratio}} volte quello corto.",
+          "four": "Questo è l’A4: {{short}} per {{long}} mm. Dopo quattro tagli il foglio colorato è un sedicesimo del metro quadrato, e la sua forma è ancora quella dell’A0.",
+          "start": "Il foglio intero misura {{short}} per {{long}} mm, il lato lungo è {{ratio}} volte quello corto. Che cosa ne risulta se lo dimezza?",
+          "other": "Un’altra forma: il lato lungo ora è {{ratio}} volte quello corto, prima del taglio era {{before}} volte.",
+          "back": "Il foglio misura {{short}} per {{long}} mm, ed è tornata la forma dell’inizio: {{ratio}}. Con questo foglio succede solo ogni due tagli."
+        },
+        "tiles": {
+          "short": "Lato corto",
+          "long": "Lato lungo",
+          "ratio": "Lato lungo diviso corto",
+          "blank": "Vuoto con due pagine su un foglio"
+        }
+      },
+      "scene": {
+        "size": "{{short}} × {{long}} mm",
+        "enlarged": "ingrandito",
+        "shape": "lungo : corto = {{ratio}}",
+        "two": "due su un foglio",
+        "blank": "vuoto: {{share}} %"
+      },
+      "model": {
+        "intro": "Se si dimezza un foglio di traverso al lato lungo, il vecchio lato corto diventa il nuovo lato lungo. Il nuovo corto è la metà del vecchio lungo.",
+        "half": "Il rapporto della metà è quindi 2 diviso il rapporto del foglio intero. Da 1,5 si ottiene 1,333, da un quadrato un foglio lungo il doppio della larghezza.",
+        "twice": "Se un foglio è lungo al massimo il doppio della sua larghezza, al dimezzamento successivo torna sempre il vecchio rapporto. Perciò un foglio così va solo avanti e indietro tra due forme. La domanda è quando le due sono uguali.",
+        "root": "Sono uguali solo se il rapporto moltiplicato per sé stesso dà 2. È la radice quadrata di 2, circa 1,414: la diagonale di un quadrato divisa per il suo lato.",
+        "size": "Così la forma è decisa, ma non ancora la grandezza. Per quella si è preso il metro quadrato: l’A0 ha questa superficie, l’A1 la metà, e così via.",
+        "answer": "Ecco perché l’A4 ha misure così strane. È un sedicesimo di metro quadrato nell’unica forma che resta quando si dimezza: 210 per 297 mm. Le due condizioni sono semplici, solo le lunghezze che ne derivano non lo sono."
+      },
+      "computed": {
+        "sides": "Così lunghi sono, in metri, i lati del foglio A con il numero n. Per l’A4 risultano 210,2 per 297,3 mm.",
+        "rounding": "La norma conta in millimetri interi: arrotonda l’A0 e poi arrotonda per difetto a ogni dimezzamento. Così due metà non sono mai più grandi del foglio da cui sono tagliate. Perciò l’A5 è largo 148 mm e non 149. La forma allora non è più del tutto esatta: per l’A10, 26 per 37 mm, il rapporto è 1,423. Questa pagina dà i lati come la norma e calcola la forma e la superficie vuota senza arrotondare.",
+        "factor": "Di tanto bisogna ridurre due pagine perché stiano una accanto all’altra su un foglio della stessa grandezza. Il limite è la larghezza oppure l’altezza; vale il minore.",
+        "blank": "Questa parte del foglio resta allora vuota. È zero quando i due limiti coincidono, e anche questo succede solo con la radice di 2. Con un quadrato è la metà.",
+        "left_out": "Non sono calcolati: il margine di cui ha bisogno una stampante, lo spessore della carta e il fatto che la carta vera non è mai tagliata con esattezza. Per i lati dell’A4 la norma ammette 2 mm in più o in meno."
+      },
+      "sweet": {
+        "trick": "Due pagine A4 una accanto all’altra sono un A3. Ridotte al 71 %, riempiono di nuovo esattamente un A4, senza strisce vuote. Con il 141 % si torna indietro. Perciò questi due numeri si trovano su molte fotocopiatrici.",
+        "simple": "20 per 30 cm sarebbe più facile da ricordare. Ma la metà sarebbe 15 per 20 cm e avrebbe un’altra forma, e due pagine su un foglio ne lascerebbero vuoto l’11,1 %.",
+        "weight": "Anche il metro quadrato è pratico. Il peso della carta si indica per metro quadrato. Se è di 80 g, un foglio A4 ne pesa un sedicesimo, cioè 5 g.",
+        "letter": "Negli USA si scrive su «Letter», 216 per 279 mm. Due formano un «Tabloid», che con 1,545 è nettamente più slanciato del Letter con 1,294. Due pagine Letter su un foglio lasciano vuoto il 16,3 %.",
+        "history": "L’idea della radice di 2 è antica: il fisico Georg Christoph Lichtenberg la descrisse in una lettera del 1786. L’aveva data come esercizio a un allievo e poi si accorse che la sua normale carta da lettere aveva già quella forma.",
+        "link_golden": "Un altro rettangolo mantiene la sua forma quando se ne taglia via un quadrato:"
+      },
+      "symbols": {
+        "vnew": "rapporto della metà, lato lungo diviso corto",
+        "a": "lato corto del foglio intero",
+        "b": "lato lungo del foglio intero",
+        "v": "rapporto del foglio intero, lato lungo diviso corto",
+        "an": "lato corto del foglio A con il numero n",
+        "bn": "lato lungo del foglio A con il numero n",
+        "n": "numero di tagli a partire dall’A0",
+        "f": "riduzione di una pagina, 1 è la grandezza intera",
+        "blank": "parte vuota del foglio, 1 è tutto il foglio"
+      }
+    },
+    "checks": {
+      "cases": {
+        "papersize": {
+          "a4": {
+            "title": "L’A4 è lungo 297 mm",
+            "setting": "Serie A, dimezzata 4 volte.",
+            "reads": "Il lato lungo.",
+            "why": "Verifica la risposta alla domanda della pagina: un metro quadrato, la radice di 2 e quattro tagli danno la misura della norma."
+          },
+          "a5": {
+            "title": "L’A5 è largo 148 mm, non 149",
+            "setting": "Serie A, dimezzata 5 volte.",
+            "reads": "Il lato corto.",
+            "why": "Verifica la regola della norma di arrotondare per difetto a ogni dimezzamento. Senza di essa sarebbero 148,65 mm, arrotondati 149."
+          },
+          "area": {
+            "title": "L’A4 ha 625 cm²",
+            "setting": "Serie A, dimezzata 4 volte.",
+            "reads": "La superficie del foglio, calcolata senza arrotondare.",
+            "why": "Verifica che quattro tagli lasciano un sedicesimo di metro quadrato, come dice la fonte."
+          },
+          "tabloid": {
+            "title": "Il Tabloid ha un’altra forma rispetto al Letter: 1,545",
+            "setting": "USA, dimezzato 3 volte.",
+            "reads": "Lato lungo diviso corto.",
+            "why": "Verifica il foglio che non mantiene la sua forma. Per i fogli americani la fonte dà alternativamente 17/11 e 22/17."
+          },
+          "copier": {
+            "title": "Due A4 su uno: 70,7 %",
+            "setting": "Serie A, dimezzata 4 volte; il disegno a destra.",
+            "reads": "Di quanto sono ridotte le due pagine.",
+            "why": "Verifica il numero della fotocopiatrice. La fonte dà il 71 % e, come valore esatto, la radice di 0,5."
+          },
+          "blank": {
+            "title": "Due Letter su uno: 16,3 % vuoto",
+            "setting": "USA, dimezzato 4 volte.",
+            "reads": "La parte vuota del foglio.",
+            "why": "Verifica quanto costa la forma sbagliata. La fonte dice solo che resta un margine vuoto, non quanto è grande.",
+            "step": "Due Letter uno accanto all’altro sono larghi 17 pollici, il foglio messo di traverso 11 pollici: riduzione 11/17 = 0,647. Le due pagine coprono 2 · 0,647² = 0,837 del foglio, il 16,3 % resta vuoto."
+          }
+        }
+      },
+      "symbols": {
+        "papersize_n": "numero di tagli",
+        "papersize_v": "lato lungo diviso corto",
+        "papersize_vnew": "lato lungo diviso corto dopo un taglio",
+        "papersize_f": "riduzione di una pagina",
+        "papersize_b": "lato lungo, prima di arrotondare",
+        "papersize_a5": "lato corto dell’A5",
+        "papersize_b4": "lato lungo dell’A4",
+        "papersize_floor": "arrotondato per difetto al millimetro intero",
+        "papersize_F": "superficie del foglio",
+        "papersize_F0": "superficie dell’A0, 1",
+        "papersize_blank": "parte vuota del foglio"
+      }
+    }
+  }
+}

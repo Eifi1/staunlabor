@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "potlid": {
+      "at": {
+        "kitchen": "Due pentole uguali con la stessa quantità d’acqua stanno su due piastre uguali. Una ha il coperchio. Le due piastre scaldano l’acqua e poi la tengono calda, come nella cottura a fuoco lento appena sotto l’ebollizione.",
+        "page": "Sotto ogni pentola si legge quanto calore dà la piastra in questo momento, quanto ne ha dato finora e quanta acqua è evaporata. Un orologio corre per novanta minuti."
+      },
+      "view_pots": "Due pentole uguali in sezione su piastre accese, la sinistra aperta con vapore che sale, la destra con il coperchio",
+      "view_hob": "Grafico: calore di ogni piastra in novanta minuti; entrambe scaldano allo stesso modo, poi la pentola aperta ne richiede molto più di quella coperta",
+      "view_keep": "Grafico: calore necessario da 40 a 98 °C; senza coperchio sale sempre più ripido, quasi solo per il vapore, con il coperchio resta piccolo",
+      "play": {
+        "title": "Due pentole, un coperchio",
+        "hint": "Lasci scorrere il tempo e osservi che cosa danno ancora le piastre quando l’acqua è abbastanza calda. Poi scelga una temperatura più bassa.",
+        "minutes": "Tempo",
+        "hold_c": "Tenere l’acqua a",
+        "hold_c_hint": "Fino a 98 °C: quando l’acqua bolle forte, questo calcolo non vale più.",
+        "heat_w": "Potenza massima della piastra",
+        "heat_w_hint": "È ciò che arriva nella pentola. Il fornello consuma più elettricità.",
+        "diameter_cm": "Diametro delle pentole",
+        "height_cm": "Altezza delle pentole",
+        "fill_pct": "Riempimento",
+        "caption": "In alto la temperatura dell’acqua, in basso in grassetto il calore che la piastra dà adesso. Pentole e livello dell’acqua sono in scala. Vapore e bagliore mostrano solo se è molto o poco.",
+        "chart_caption": "Calore della piastra in W. L’area sotto ogni linea è tutto il calore che la pentola ha ricevuto. La linea verticale è l’orologio.",
+        "status": {
+          "start": "Nelle due pentole c’è la stessa quantità d’acqua a 20 °C. Quanto calore in meno serve alla pentola con il coperchio per restare a {{hold}} °C?",
+          "heating": "Dopo {{time}} min: senza coperchio {{open}} °C, con il coperchio {{covered}} °C. Entrambe le piastre danno ancora tutto.",
+          "lid": "Dopo {{time}} min: senza coperchio {{open}} °C, con il coperchio {{covered}} °C. Alla pentola coperta bastano ora {{keeps}} W, l’altra piastra dà ancora tutto.",
+          "both": "Dopo {{time}} min: entrambe le pentole restano a {{hold}} °C. Con il coperchio servono {{keeps}} W, senza {{needs}} W, cioè {{times}} volte tanto.",
+          "weak": "Dopo {{time}} min: senza coperchio {{open}} °C, con il coperchio {{covered}} °C. La pentola aperta non arriva mai a {{hold}} °C: lì perderebbe {{needs}} W, più di quanto dà la piastra."
+        },
+        "tiles": {
+          "vapour": "Aperta: con il vapore",
+          "surface": "Aperta: dalla superficie dell’acqua",
+          "lid": "Coperta: dal coperchio",
+          "wall": "Entrambe: dalla parete",
+          "litres": "Acqua per pentola",
+          "saved": "Risparmiato finora"
+        }
+      },
+      "scene": {
+        "open": "senza coperchio",
+        "covered": "con il coperchio",
+        "used": "{{n}} Wh finora",
+        "lost": "{{n}} g evaporati"
+      },
+      "chart": {
+        "axis_time": "tempo in minuti",
+        "axis_water": "temperatura dell’acqua in °C",
+        "vapour": "di cui con il vapore"
+      },
+      "model": {
+        "intro": "Una pentola che mantiene la sua temperatura perde ogni secondo tanto calore quanto gliene dà la piastra. Il calore per tenerla calda è quindi semplicemente la somma delle perdite.",
+        "balance": "Il calore lascia la pentola per tre vie: con il vapore, dall’alto verso l’aria e come radiazione, e attraverso la parete.",
+        "shares": "Nella pentola di partenza, a 90 °C e senza coperchio, sono 308 W con il vapore, 39 W dalla superficie dell’acqua e 38 W dalla parete. Ogni chilogrammo d’acqua che evapora porta via 2,28 MJ, e in un’ora la pentola aperta ne perde quasi mezzo.",
+        "vapour": "L’acqua evapora tanto più in fretta quanto più vapore contiene l’aria subito sopra la superficie rispetto all’aria della stanza.",
+        "steep": "Questa quantità cresce ripida con la temperatura: la pressione di vapore è 7,4 kPa a 40 °C e 70 kPa a 90 °C. L’aria umida e calda è inoltre più leggera e sale più in fretta. Perciò a 90 °C il vapore porta via 16 volte il calore che porta via a 40 °C.",
+        "lid": "Il coperchio trattiene il vapore. Questo vi si condensa, gli cede il suo calore e ricade in gocce. Si perde quasi solo ciò che il coperchio caldo e la parete cedono alla stanza. Con il poco vapore che comunque sfugge sono 59 W.",
+        "heating": "Durante il riscaldamento il coperchio aiuta poco. L’acqua è a lungo troppo fredda per evaporare molto, e la piastra dà molto più di quanto si perde: 11,3 invece di 12,3 minuti."
+      },
+      "computed": {
+        "intro": "Le perdite dipendono solo dalla temperatura dell’acqua e dalla forma della pentola. Per l’evaporazione c’è una formula che Bower e Saylor hanno misurato su vasche d’acqua tiepida in aria ferma:",
+        "sherwood": "Così in fretta l’aria che sale porta via il vapore. Le misure riguardavano acqua di circa 43 °C al massimo; qui la formula è prolungata fino a 98 °C.",
+        "rayleigh": "Il numero di Rayleigh dice quanto vale la spinta dell’aria umida e calda rispetto alla sua viscosità.",
+        "others": "La stessa aria porta via anche calore; per questo serve la stessa formula, anche sopra il coperchio, lì senza vapore. Alla parete vale la formula di Churchill e Chu per una lastra verticale. L’acqua irradia con un’emissività di 0,95, l’acciaio lucidato con 0,075.",
+        "warming": "Ciò che la piastra dà oltre le perdite scalda l’acqua. Il calcolo procede a passi di 30 s. Quando l’acqua è abbastanza calda, la piastra dà solo le perdite.",
+        "measured": "Olamide Opadokun lo ha misurato nel 2019 alla Iowa State University. Per una pentola di 28 cm a 90 °C il suo fornello richiedeva 865 W senza coperchio e 217 W con il coperchio, il suo livello più basso: quattro volte tanto. Con il rendimento dell’83 % che lei assume, nella pentola arrivavano 718 e 180 W. Il modello dà 773 e 141 W, cioè 5,5 volte tanto. Misure più vecchie che lei cita vanno da 2 a 6,75 volte.",
+        "assumed": "Si assumono una stanza a 20 °C con il 50 % di umidità, acqua a 20 °C, un coperchio caldo come l’acqua e che lasci sfuggire un centesimo del vapore. Negli esperimenti di Opadokun era in media circa un centesimo o meno.",
+        "left_out": "Non calcolati: l’ebollizione, un coperchio socchiuso, correnti d’aria e cappa, cibo e sale nell’acqua, il calore che assorbe la pentola stessa e ciò che il fornello perde altrove. Nemmeno questo: che vicino all’ebollizione il vapore trascina se stesso, il che aumenterebbe nettamente la perdita; che la superficie è un po’ più fredda dell’acqua e il bordo della pentola la ripara, il che la riduce. I valori a 98 °C sono quindi i più incerti."
+      },
+      "sweet": {
+        "answer": "Nel modello, a 90 °C il coperchio fa risparmiare l’85 % del calore che tiene calda la pentola di partenza: 59 invece di 386 W. Olamide Opadokun ha misurato il 75 % su una pentola più grande; misure più vecchie che lei cita davano l’85 % a 90 °C. Poiché anche scaldarla richiede calore, dopo un’ora è la metà in tutto: 283 invece di 563 Wh. Più calda è l’acqua, più rende nel modello: a 40 °C la pentola aperta richiede 3 volte tanto, a 98 °C 7,7 volte.",
+        "caption": "Calore in W che serve alla Sua pentola per restare a ogni temperatura. L’area è la parte del vapore per la pentola aperta, la linea verticale la Sua temperatura.",
+        "boil": "Il coperchio però fa risparmiare solo se si abbassa la piastra. Quando l’acqua bolle forte, tutto ciò che la piastra dà di troppo se ne va come vapore, con o senza coperchio. In una serie di misure del 1979, a 100 °C non faceva quasi più differenza.",
+        "quick": "Nemmeno il riscaldamento diventa molto più rapido: negli esperimenti di Opadokun si accorciava dal 3,6 all’11,7 %, nel modello dell’8 %.",
+        "link_pressure": "Che cosa succede quando il coperchio rinchiude del tutto il vapore lo mostra",
+        "link_tower": "Dove l’evaporazione è voluta, perché raffredda:"
+      },
+      "symbols": {
+        "P": "Calore che la piastra dà alla pentola ogni secondo",
+        "PhiV": "Perdita con il vapore",
+        "PhiO": "Perdita dall’alto: superficie dell’acqua o coperchio",
+        "PhiW": "Perdita dalla parete",
+        "L": "Calore che porta via un chilogrammo d’acqua che evapora",
+        "A": "Superficie dell’acqua",
+        "beta": "Velocità con cui il vapore viene portato via",
+        "rhoS": "Vapore nell’aria subito sopra l’acqua",
+        "rhoR": "Vapore nell’aria della stanza",
+        "D": "Coefficiente di diffusione del vapore nell’aria",
+        "d": "Diametro della pentola",
+        "Sc": "Numero di Schmidt, 0,60",
+        "Ra": "Numero di Rayleigh",
+        "g": "Accelerazione di gravità",
+        "dRho": "Differenza di densità tra l’aria della stanza e l’aria umida presso l’acqua",
+        "rho": "Densità media delle due",
+        "nu": "Viscosità cinematica dell’aria",
+        "a": "Diffusività termica dell’aria",
+        "m": "Massa dell’acqua",
+        "c": "Calore per chilogrammo d’acqua e grado, 4184",
+        "T": "Temperatura dell’acqua",
+        "t": "Tempo",
+        "Phi": "Tutte le perdite a questa temperatura"
+      }
+    },
+    "checks": {
+      "cases": {
+        "potlid": {
+          "heat_open": {
+            "title": "2,8 litri senza coperchio: 1189 s fino a 90 °C",
+            "setting": "Pentola di 20 cm, 2,79 litri, 800 W nella pentola.",
+            "reads": "Il tempo finché la pentola aperta arriva a 90 °C.",
+            "why": "Verifica il riscaldamento con una misura. Il fornello assorbiva 966 W; l’83 % sono 802 W. Il modello impiega 1228 s, è ammesso il 4 %."
+          },
+          "heat_lid": {
+            "title": "2,8 litri con il coperchio: 1050 s fino a 90 °C",
+            "setting": "La stessa pentola con il coperchio, 800 W nella pentola.",
+            "reads": "Il tempo finché la pentola coperta arriva a 90 °C.",
+            "why": "Verifica se il coperchio fa risparmiare tanto tempo quanto misurato. Il modello impiega 1056 s, è ammesso il 3 %."
+          },
+          "keep_open": {
+            "title": "Restare a 90 °C senza coperchio: 718 W",
+            "setting": "Pentola di 28 cm, mezza piena, 90 °C, dopo 83 minuti.",
+            "reads": "Il calore che serve adesso alla pentola aperta.",
+            "why": "Verifica la somma delle perdite. Il fornello ha pochi livelli e il suo rendimento è assunto, perciò è ammesso il 10 %.",
+            "step": "Il fornello assorbiva 865 W. 0,83 · 865 W = 718 W."
+          },
+          "keep_lid": {
+            "title": "Restare a 90 °C con il coperchio: 180 W",
+            "setting": "La stessa pentola con il coperchio.",
+            "reads": "Il calore che serve adesso alla pentola coperta.",
+            "why": "Verifica le perdite senza vapore. Il fornello era al livello più basso e l’acqua si scaldava ancora fino a 1 °C, quindi serviva piuttosto meno. È ammesso il 25 %.",
+            "step": "Il fornello assorbiva 217 W. 0,83 · 217 W = 180 W."
+          },
+          "lost": {
+            "title": "Acqua evaporata: 897 g",
+            "setting": "Pentola di 28 cm, mezza piena, riscaldamento e 45 minuti a 90 °C.",
+            "reads": "L’acqua che la pentola aperta ha perso.",
+            "why": "Verifica l’evaporazione. La tesi non dice se conta la perdita durante il riscaldamento; qui conta. Senza, il modello sarebbe troppo basso del 21 %. È ammesso il 5 %."
+          },
+          "vapour": {
+            "title": "Il vapore a 90 °C: 311 W",
+            "setting": "Pentola di 20 cm, acqua a 90 °C.",
+            "reads": "La perdita con il vapore.",
+            "why": "Verifica la formula dell’evaporazione con valori di tabelle invece che di equazioni. È ammesso il 2 %.",
+            "step": "Tabella: 0,4235 kg/m³ di vapore a 90 °C, 0,0087 nella stanza. Ra = 7,8 · 10⁷, β = 0,0105 m/s, superficie 0,0314 m², 2,283 MJ/kg."
+          }
+        }
+      },
+      "symbols": {
+        "potlid_P": "Calore che la piastra dà alla pentola ogni secondo",
+        "potlid_PhiV": "Perdita con il vapore",
+        "potlid_L": "Calore che porta via un chilogrammo d’acqua che evapora",
+        "potlid_m": "Massa dell’acqua",
+        "potlid_c": "Calore per chilogrammo d’acqua e grado, 4184",
+        "potlid_T": "Temperatura dell’acqua",
+        "potlid_t": "Tempo",
+        "potlid_Phi": "Tutte le perdite a questa temperatura",
+        "potlid_PhiO": "Perdita dall’alto: superficie dell’acqua o coperchio",
+        "potlid_PhiW": "Perdita dalla parete",
+        "potlid_mV": "Acqua evaporata",
+        "potlid_A": "Superficie dell’acqua",
+        "potlid_beta": "Velocità con cui il vapore viene portato via",
+        "potlid_rhoS": "Vapore nell’aria subito sopra l’acqua",
+        "potlid_rhoR": "Vapore nell’aria della stanza"
+      }
+    }
+  }
+}

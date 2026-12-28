@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "tanker": {
+      "at": {
+        "lorry": "Un’autocisterna raccoglie il latte nelle fattorie. L’autista frena, il camion rallenta. Ma il latte nella cisterna all’inizio prosegue, si accumula contro la parete anteriore, torna indietro e ritorna.",
+        "fill": "Lei decide quanto è piena la cisterna e quanto forte si frena. Quasi vuota, sciaborda poco latte. Piena fino all’orlo, non sciaborda nulla. In mezzo sta il riempimento che sposta di più."
+      },
+      "view_lorry": "Un’autocisterna di lato, con la cisterna aperta: il latte, il suo baricentro e una freccia per la sua spinta sul camion",
+      "view_push": "Quanto forte il latte spinge il camion in avanti, nel corso del tempo",
+      "view_moved": "Quanto sposta la frenata, secondo il riempimento della cisterna",
+      "view_three": "Tre cisterne nella stessa frenata, piene al 10, 50 e 90 %, con massa per tragitto",
+      "scene": {
+        "lorry": "Camion: {{speed}} km/h",
+        "front": "Il latte spinge in avanti: {{push}} kN",
+        "back": "Il latte spinge indietro: {{push}} kN",
+        "sum": "{{fill}} %: {{mass}} t per {{way}} m = {{moved}} t·m"
+      },
+      "chart": {
+        "milk": "il latte",
+        "solid": "un carico altrettanto pesante, ma fisso",
+        "time": "tempo dall’inizio della frenata (s)",
+        "push": "spinta in avanti (+) o indietro (−), in kN",
+        "own": "la Sua cisterna",
+        "open": "la stessa cisterna senza pareti interne",
+        "fill": "riempimento (%)",
+        "moved": "massa per tragitto del baricentro, in t·m",
+        "moved_caption": "Tanto sposta una frenata regolare, quando il latte si è fermato. Il punto è il Suo riempimento.",
+        "push_caption": "Nel modello il latte all’inizio spinge appena, poi più forte di un carico fisso. La linea verticale è il momento nell’immagine."
+      },
+      "play": {
+        "title": "Frenare",
+        "hint": "«Frena» ferma il camion in modo regolare; poi l’immagine continua per 10 s. Ogni modifica lo riporta all’inizio.",
+        "brake": "Frena",
+        "ways": {
+          "low": "Quasi vuota",
+          "half": "Mezza piena",
+          "high": "Quasi piena",
+          "full": "Fino all’orlo"
+        },
+        "caption": "L’immagine viaggia con il camion; i tratti sulla strada distano 2 m. Il punto è il baricentro del latte, la linea tratteggiata nel mezzo il suo posto prima della frenata. Punteggiata: la superficie con cui il latte sarebbe in quiete durante la frenata. Cisterna e latte sono in scala.",
+        "fill": "Riempimento della cisterna",
+        "fill_hint": "Quota del volume; al 100 % non si può muovere nulla",
+        "chambers": "Numero di scomparti",
+        "chambers_hint": "Pareti stagne dividono la cisterna in parti di uguale lunghezza",
+        "brake_m_s2": "Frenata",
+        "brake_m_s2_hint": "Di quanti metri al secondo il camion rallenta in ogni secondo",
+        "speed_km_h": "Velocità",
+        "speed_km_h_hint": "Quanto va veloce il camion prima di frenare",
+        "mass": "Latte nella cisterna",
+        "shift": "La frenata ne avanza il baricentro di",
+        "moved": "Questo sposta",
+        "solid": "Un carico fisso spingerebbe con",
+        "peak": "Spinta massima del latte",
+        "period": "Una volta avanti e indietro",
+        "status": {
+          "ready": "Il camion viaggia regolare, il latte è in piano nella cisterna.",
+          "brake_front": "Il camion frena. Il latte lo spinge in avanti con {{push}} kN; un carico fisso lo farebbe con {{solid}} kN.",
+          "stand_full": "Il camion è fermo, e il latte pure: nella cisterna piena non ha posto.",
+          "stand_front": "Il camion è fermo. Il latte sciaborda ancora e lo spinge in avanti con {{push}} kN.",
+          "stand_back": "Il camion è fermo. Il latte sciaborda ancora e lo spinge indietro con {{push}} kN."
+        }
+      },
+      "symbols": {
+        "alpha": "inclinazione della superficie rispetto all’orizzontale",
+        "a": "frenata",
+        "g": "accelerazione di gravità, 9,81",
+        "B": "ciò che la frenata sposta",
+        "m": "massa del latte",
+        "x": "tragitto in avanti del suo baricentro",
+        "T": "tempo per una volta avanti e indietro",
+        "l": "lunghezza dello scomparto",
+        "h": "profondità media: sezione riempita divisa per la larghezza della superficie",
+        "A": "sezione riempita in un punto",
+        "Q": "latte che lì scorre in avanti ogni secondo",
+        "t": "tempo",
+        "s": "posizione lungo la cisterna",
+        "I": "misura della pressione: sezione riempita per la profondità del suo centro"
+      },
+      "model": {
+        "intro": "I freni trattengono il camion, non il latte. Solo una parete può rallentare il latte, e per questo esso deve salire più in alto davanti che dietro. Se il camion continua a frenare in modo regolare, il latte si mette in quiete con la superficie inclinata.",
+        "tilt": "Più forte è la frenata, più ripida è la superficie. Con 3 m/s² sono 17°: su 7,55 m di cisterna sarebbero 2,3 m di differenza, più dell’altezza della cisterna. Il latte arriva allora davanti fino al soffitto, e all’estremità posteriore il fondo è scoperto.",
+        "moved": "Ciò che la frenata sposta è la massa del latte per il tragitto del suo baricentro. Dice quanto carico in più il latte porta così dalle ruote posteriori a quelle anteriori. 18,6 t·m agiscono come se si portassero 18,6 t in avanti di 1 m. A questo si aggiunge ciò che ogni frenata sposta in avanti, anche con un carico fisso; questa pagina non lo calcola.",
+        "swap": "Perché mezza piena sposta di più? Il latte può andare avanti solo se dell’aria va indietro. Senza latte non c’è nulla da spostare; senza aria non c’è posto. La cisterna rotonda ha la stessa forma sopra e sotto, perciò il 10 % di latte sposta esattamente quanto il 90 %, e il massimo sta nel mezzo.",
+        "push": "La spinta sul camion è un’altra cosa. In questo modello all’inizio è quasi nulla, perché il latte semplicemente prosegue. Poi arriva l’onda: dopo 1,3 s la cisterna mezza piena spinge con 67 kN, un carico fisso con 37 kN. Questa spinta cresce con la massa. Al 90 % è di 138 kN, quindi non è massima a metà.",
+        "beat": "Tanto impiega un’onda bassa per andare e tornare. Nella cisterna mezza piena sono 5,4 s, più dei 4,6 s che servono al camion per fermarsi da 50 km/h.",
+        "after": "Perciò il latte sciaborda ancora quando il camion è già fermo. In questo modello lo spinge poco dopo l’arresto con 27 kN in avanti, poi fino a 20 kN indietro. Il manuale di guida dello Stato americano dell’Oregon avverte che sul ghiaccio l’onda può spingere un camion fermo dentro un incrocio.",
+        "chambers": "Le pareti aiutano perché accorciano il tragitto. Con quattro scomparti stagni la stessa frenata sposta 1,4 invece di 18,6 t·m. Molte cisterne hanno invece paratie forate, che rallentano soltanto il flusso; questa pagina non le calcola.",
+        "real": "Proprio le cisterne per il latte sono spesso lisce all’interno: negli USA, dice lo stesso manuale, norme igieniche vietano le paratie perché sono difficili da pulire. Un rapporto del 1985 per il ministero dei trasporti americano cita la raccolta del latte nelle fattorie come primo esempio del pericolo, perché si viaggia spesso con la cisterna piena solo in parte.",
+        "to_coffee": "La stessa cosa in piccolo, al ritmo dei passi:",
+        "to_seiche": "E in grande, con la stessa formula per il ritmo:",
+        "to_craneload": "Un altro carico che resta indietro alla partenza:"
+      },
+      "computed": {
+        "pieces": "La cisterna è lunga 7,55 m e alta 2,03 m, come in uno studio sulle autocisterne. È divisa in 96 pezzi. Per ognuno il computer calcola quanto latte contiene e quanto veloce scorre.",
+        "volume": "Il latte non si perde: dove ne entra più di quanto ne esca, sale.",
+        "momentum": "Il latte accelera dove la pressione cala in avanti, e dappertutto per la frenata: visto dal camion, è tirato in avanti.",
+        "roof": "Quando il latte arriva al soffitto non può più salire, sale solo la pressione. Si calcola come se sopra la cisterna ci fosse una fessura molto stretta in cui continua a salire. La spinta è la pressione sulle pareti anteriori meno quella sulle posteriori, in media su 0,1 s.",
+        "tested": "Con la cisterna riempita al 40, 60 e 80 % dell’altezza, un’onda bassa va avanti e indietro 0,16, 0,21 e 0,27 volte al secondo; lo studio dà 0,16, 0,21 e 0,26. Con il doppio dei pezzi, o con una pressione veloce il doppio dove la sezione è piena, la spinta massima all’inizio della pagina cambia di meno del 10 %, il tragitto più lungo del baricentro di meno dell’1 %.",
+        "left_out": "Non sono nel modello: gli spruzzi e il colpo duro dell’onda contro la parete, l’attrito, i fondi bombati, le paratie forate, lo sciabordio di lato in curva e l’effetto della spinta sullo spazio di frenata. In realtà, inoltre, le pareti trattengono subito il latte che hanno accanto, quindi la spinta non parte così vicino a zero. Il latte conta come pesante quanto l’acqua; in realtà pesa un po’ di più."
+      },
+      "sweet": {
+        "answer": "Quando sciaborda, latte e aria si scambiano di posto. Lo scambio è massimo quando c’è tanto dell’uno quanto dell’altra.",
+        "caption": "La stessa frenata con 3 m/s², il latte in quiete. Il punto è il suo baricentro, tratteggiato il mezzo della cisterna.",
+        "mirror": "Nella cisterna quasi vuota poco latte avanza molto, in quella quasi piena molto latte avanza appena. Entrambe spostano lo stesso, 6,8 t·m. Mezza piena sono 18,6 t·m.",
+        "price": "Fino all’orlo non si sposta nulla, ma il camion non è per questo facile da fermare: tutto il carico spinge in frenata con 73 kN, il doppio di quanto farebbe la metà se fosse fissa."
+      }
+    },
+    "checks": {
+      "cases": {
+        "tanker": {
+          "low": {
+            "title": "Piena al 40 % dell’altezza: 0,16 volte al secondo",
+            "setting": "Altezza del latte 40 % del diametro, un solo scomparto.",
+            "reads": "Kandasamy e altri: Abramson dà 0,16 Hz per una cisterna rotonda con fondi piatti.",
+            "why": "Verifica il ritmo con poco latte. La fonte dà due decimali, perciò un margine del 3 %."
+          },
+          "middle": {
+            "title": "Piena al 60 % dell’altezza: 0,21 volte al secondo",
+            "setting": "Altezza del latte 60 % del diametro, un solo scomparto.",
+            "reads": "Kandasamy e altri: Abramson dà 0,21 Hz per una cisterna rotonda con fondi piatti.",
+            "why": "Verifica il ritmo sopra la metà, dove la superficie torna a stringersi. Margine del 3 %."
+          },
+          "high": {
+            "title": "Piena all’80 % dell’altezza: 0,26 volte al secondo",
+            "setting": "Altezza del latte 80 % del diametro, un solo scomparto.",
+            "reads": "Kandasamy e altri: Abramson dà 0,26 Hz per una cisterna rotonda con fondi piatti.",
+            "why": "Verifica il ritmo con latte profondo. La formula per le onde lunghe dà un po’ troppo, 0,27, perciò un margine del 5 %."
+          },
+          "full": {
+            "title": "Una cisterna piena non sposta nulla",
+            "setting": "Cisterna fino all’orlo, frenata con 3 m/s².",
+            "reads": "Wikipedia, sulle navi: se una cisterna è vuota o piena, il baricentro non cambia.",
+            "why": "Verifica la fine della curva. Non deve restare nulla."
+          },
+          "balance": {
+            "title": "Il latte inclinato spinge con m·a",
+            "setting": "Cisterna mezza piena, frenata con 3 m/s², il latte in quiete.",
+            "reads": "Bar-Meir: in una cisterna accelerata la superficie si mette di traverso alla direzione comune di gravità e accelerazione.",
+            "why": "Verifica che inclinazione e riempimento vadano d’accordo, con un numero che non viene dall’inclinazione.",
+            "step": "Il latte rallenta con il camion, perciò le pareti devono trattenerlo con massa per frenata: 12,2 t per 3 m/s². La verifica somma la pressione sulla parete anteriore e su quella posteriore in 20 000 strisce e fa la differenza. La superficie è calcolata in 200 pezzi, perciò un margine di un decimillesimo."
+          },
+          "swap": {
+            "title": "Il 30 % di latte sposta quanto il 70 %",
+            "setting": "Cisterna piena al 30 %, frenata con 3 m/s², il latte in quiete.",
+            "reads": "Bar-Meir: in una cisterna accelerata la superficie è un piano inclinato.",
+            "why": "Verifica il trucco della pagina: latte e aria si scambiano di posto.",
+            "step": "Capovolga la cisterna con il 30 % di latte e scambi latte e aria: ha la cisterna con il 70 %. Ciò che il latte sposta in avanti, l’aria lo sposta indietro, perciò massa per tragitto deve essere uguale."
+          }
+        }
+      },
+      "symbols": {
+        "tanker_f": "sciabordii al secondo, una volta avanti e indietro",
+        "tanker_g": "accelerazione di gravità",
+        "tanker_h": "profondità media: sezione riempita divisa per la larghezza della superficie",
+        "tanker_l": "lunghezza dello scomparto",
+        "tanker_B": "massa per tragitto del baricentro",
+        "tanker_F": "spinta del latte sul camion",
+        "tanker_m": "massa del latte",
+        "tanker_a": "frenata",
+        "tanker_B30": "massa per tragitto al 30 % di riempimento",
+        "tanker_B70": "massa per tragitto al 70 % di riempimento"
+      }
+    }
+  }
+}

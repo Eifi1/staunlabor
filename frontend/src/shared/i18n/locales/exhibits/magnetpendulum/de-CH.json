@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "magnetpendulum": {
+      "at": {
+        "setup": "Eine Eisenkugel hängt an einer langen Schnur über drei gleich starken Magneten. Man zieht sie zur Seite und lässt sie los. Sie schwingt, biegt bald zum einen, bald zum anderen Magneten ab, wird langsamer und bleibt über einem der drei stehen.",
+        "again": "Lässt man sie noch einmal los, so gut man kann an derselben Stelle, endet sie oft über einem anderen. Hier werden deshalb gleich zwei Kugeln losgelassen, fast an derselben Stelle. Sie stören einander nicht."
+      },
+      "view_table": "Drei Magnete A, B und C von oben und zwei Kugeln mit ihren Wegen",
+      "view_map": "Karte der Starts, jede Stelle in der Farbe des Magneten, über dem die Kugel endet",
+      "view_share": "Vier Balken: wie viele Starts bei 10 mm, 1 mm, 0.1 mm und 0.01 mm Verschiebung woanders enden",
+      "play": {
+        "title": "Zwei Kugeln loslassen",
+        "hint": "«Loslassen» gibt beide Kugeln frei. Die Stelle wählen Sie mit den Reglern oder mit einem Tipp auf die Karte.",
+        "release": "Loslassen",
+        "starts": {
+          "wild": "Wilder Start",
+          "beside": "Neben einem Magneten",
+          "balance": "Auf der Kippe",
+          "far": "Von weit aussen"
+        },
+        "nudge": "Zweite Kugel so weit rechts der ersten",
+        "x_cm": "Start nach rechts",
+        "x_cm_hint": "Von der Mitte aus; Magnet A liegt rechts",
+        "y_cm": "Start nach oben",
+        "y_cm_hint": "Von der Mitte aus, im Bild; Magnet C liegt oben, B unten",
+        "damping": "Reibung α",
+        "damping_hint": "Ohne Einheit; 0.2 ist der Wert der Arbeit, der diese Seite folgt",
+        "height_cm": "Höhe über den Magneten",
+        "height_cm_hint": "Tiefer heisst: Die Magnete packen stärker zu",
+        "width": "Breite der Karte",
+        "caption_table": "Blick von oben, die Schnur kommt auf Sie zu. Gefüllt ist die erste Kugel, ihr Weg ist durchgezogen; hohl ist die zweite, ihr Weg ist gestrichelt. Das Kreuz ist der Start der ersten. Die Wege sind gezeichnet, bis die Kugeln gefangen sind.",
+        "caption_map": "Jede Stelle trägt die Farbe des Magneten, über dem eine dort losgelassene Kugel stehen bleibt. Der Ring ist Ihr Start. Eine schmalere Karte zeigt seine Umgebung vergrössert.",
+        "caption_share": "Von 400 Starts, verteilt auf ein Quadrat von 40 cm: Bei so vielen ändert sich der Magnet, wenn man sie um die angeschriebene Länge nach links oder nach rechts verschiebt. Gerechnet für Ihre Reibung und Höhe; umrahmt ist Ihr Abstand.",
+        "caught": "Erste Kugel gefangen nach",
+        "twin_caught": "Zweite Kugel gefangen nach",
+        "parted": "Erstmals mehr als 2 cm auseinander nach",
+        "changes": "So oft wechselt bis dahin der nächste Magnet",
+        "rest": "Erste Kugel auf 1 mm ruhig nach",
+        "settled": "Auf 1/100 mm ruhig nach",
+        "rest_place": "Ihr Platz am Ende, von der Mitte",
+        "half": "Am Schluss halbiert sich die Energie über dem Ruhewert in",
+        "status": {
+          "ready": "Zwei Kugeln warten, die zweite {{nudge}} rechts von der ersten. Über welchem Magneten bleiben sie stehen?",
+          "open": "Nach {{time}} s ist nichts entschieden: Keine der beiden Kugeln ist gefangen.",
+          "one": "Die erste Kugel ist gefangen: Von Magnet {{magnet}} kommt sie nicht mehr los. Die zweite ist noch frei.",
+          "two": "Die zweite Kugel ist gefangen: Von Magnet {{twin}} kommt sie nicht mehr los. Die erste ist noch frei.",
+          "same": "Beide Kugeln sind über Magnet {{magnet}} gefangen. {{nudge}} Abstand beim Start machten hier nichts aus.",
+          "other": "Die erste Kugel ist über Magnet {{magnet}} gefangen, die zweite über Magnet {{twin}}. Beim Start trennten sie {{nudge}}.",
+          "edge_both": "Beide Kugeln bleiben zwischen den Magneten auf der Kippe stehen. In Wirklichkeit genügte ein Hauch, und ein Magnet holte sie.",
+          "edge_first": "Die erste Kugel bleibt zwischen den Magneten auf der Kippe stehen; in Wirklichkeit genügte ein Hauch, und ein Magnet holte sie. Die zweite ist über Magnet {{twin}} gefangen.",
+          "edge_second": "Die zweite Kugel bleibt zwischen den Magneten auf der Kippe stehen; in Wirklichkeit genügte ein Hauch, und ein Magnet holte sie. Die erste ist über Magnet {{magnet}} gefangen."
+        }
+      },
+      "model": {
+        "intro": "Drei Dinge wirken auf die Kugel: Das Gewicht zieht sie zur Mitte zurück, jeder Magnet zieht sie zu sich, und die Reibung bremst sie. Weil die Schnur lang ist, bewegt sie sich fast in einer Ebene. Zufall kommt in der Rechnung nicht vor: Derselbe Start gibt immer denselben Weg.",
+        "motion": "Die Beschleunigung der Kugel hat drei Teile: zurück zur Mitte, umso stärker, je weiter draussen sie ist; gegen die Bewegung, umso stärker, je schneller sie ist; und zu jedem der drei Magnete hin. Ein Punkt über einem Buchstaben heisst Änderung in der Zeit, zwei Punkte die Änderung davon.",
+        "pulls": "Nahe bei einem Magneten ist alles klar: Dort gewinnt er. Weiter draussen kommt die Kugel an Stellen vorbei, an denen zwei Magnete fast gleich stark ziehen. Dort entscheidet ein winziger Unterschied, zu welchem sie abbiegt, und so wächst er. Beim wilden Start liegen die beiden Kugeln 1 mm auseinander. Nach 2.0 s sind es mehr als 2 cm, und sie enden über A und B. Mit 0.1 mm Abstand enden beide über A.",
+        "energy": "Die Energie der Kugel: ihre Bewegung, ihre Höhe an der Schnur und die Anziehung der drei Magnete. Die Reibung lässt sie nur abnehmen.",
+        "caught": "Zwischen zwei Magneten liegt ein Pass, wie zwischen zwei Tälern. Reicht die Energie nicht mehr für den Pass, ist die Kugel gefangen. Beim wilden Start ist das nach 2.3 s so; auf 1 mm ruhig ist sie erst nach 10.0 s. Sie steht am Ende nicht genau über dem Magneten, sondern 5 mm näher bei der Mitte, denn ihr Gewicht und die anderen zwei ziehen sie dorthin.",
+        "uncertain": "Kennt man den Start nur auf ε genau, bleibt bei einem Anteil f der Starts offen, welcher Magnet gewinnt. Wären die Grenzen zwischen den Farben glatte Linien, wäre θ gleich 1: Zehnmal genauer hiesse zehnmal weniger Zweifel.",
+        "smooth": "Hier hilft Genauigkeit weniger: Von 1 mm auf 0.1 mm sinkt der Anteil nur von 41.8 % auf 11.5 %. Motter, Gruiz, Károlyi und Tél (2013), deren Modell diese Seite folgt, fanden auf einer Linie von Starts θ = 0.70, bei viel feineren Unterschieden 0.85 bis 0.87. Die Karte sieht aus wie ein Fraktal, das in jeder Vergrösserung neue Falten zeigt. Nach ihrer Arbeit ist sie im Kleinsten keines: Die Reibung nimmt der Kugel die Energie, sie kann nicht beliebig oft abbiegen, und die Grenzen werden mit der Vergrösserung immer spärlicher.",
+        "to_chaos": "Auch bei einem Pendel am Pendel wachsen kleine Unterschiede, dort aber geht es nicht um den Platz am Ende:",
+        "to_mandelbrot": "Ein Rand, der in jeder Vergrösserung Neues zeigt:"
+      },
+      "symbols": {
+        "r": "Ort der Kugel, von der Mitte aus (in Magnetabständen)",
+        "ri": "Ort des Magneten i (in Magnetabständen)",
+        "D": "Abstand der Kugel vom Magneten i (in Magnetabständen)",
+        "omega": "Kreisfrequenz des Schwingens ohne Magnete (je Zeiteinheit)",
+        "alpha": "Reibung (je Zeiteinheit)",
+        "d": "Höhe der Kugel über den Magneten (in Magnetabständen)",
+        "E": "Energie der Kugel (in Einheiten der Rechnung)",
+        "v": "Tempo der Kugel (Magnetabstände je Zeiteinheit)",
+        "r_len": "Abstand der Kugel von der Mitte (in Magnetabständen)",
+        "f": "Anteil der Starts mit offenem Ausgang",
+        "eps": "so ungenau ist der Start",
+        "theta": "wie gut sich Genauigkeit auszahlt",
+        "tau": "Zeiteinheit der Rechnung",
+        "L": "Länge des Pendels",
+        "g": "Fallbeschleunigung",
+        "h": "Dauer eines Schritts (in Zeiteinheiten)"
+      },
+      "computed": {
+        "units": "Die Seite löst die Gleichungen von Motter, Gruiz, Károlyi und Tél mit ihren Werten ω₀ = 0.5, α = 0.2 und d = 0.3. Zentimeter gibt es dort nicht. Wir nehmen an, dass die Magnete 10 cm auseinander liegen und das Pendel 2 m lang ist. Dann hängt die Kugel 3 cm über den Magneten, und ein Magnet zieht sie höchstens mit dem 0.86-Fachen ihres Gewichts zur Seite.",
+        "time": "Eine Zeiteinheit der Rechnung dauert damit 0.226 s. Ohne Magnete brauchte das Pendel für einmal hin und zurück 2.84 s.",
+        "step": "Gerechnet wird in kleinen Schritten, nach Runge und Kutta. Je näher der nächste Magnet, desto kürzer der Schritt; beide Zahlen gelten in den Einheiten der Rechnung.",
+        "rounding": "Auch der Rechner rundet, und kein Schritt ist ganz genau. Das wirkt wie ein winziger Stoss: Mit anderen Schritten endet manche Kugel, die dicht an einer Grenze startet, über einem anderen Magneten. Die Farbe eines einzelnen Punkts in den wilden Gebieten ist deshalb kein Beweis.",
+        "left_out": "Weggelassen sind der Bogen, auf dem die Kugel beim Ausschwingen steigt, die Form der Magnete (hier sind es Punkte), was sie mit dem Eisen selbst machen, Wirbelströme, Luftzug und ein Ruck der Hand. An einem echten Pendel kommt das alles dazu."
+      },
+      "sweet": {
+        "answer": "Manchmal. Nahe bei einem Magneten ist der Ausgang sicher. An vielen anderen Stellen müsste man den Start viel genauer kennen, als eine Hand ihn trifft. Im Modell liegt der Ausgang mit dem Start trotzdem fest: Unsicher ist nicht das Pendel, sondern unser Wissen vom Start.",
+        "price": "Genauer zu zielen hilft weniger, als man denkt. Verschiebt man 400 Starts um 1 cm nach links oder nach rechts, ändert sich bei 79 % der Magnet. Bei 1 mm sind es 41.8 %, bei 0.1 mm 11.5 % und bei 0.01 mm immer noch 2.5 %.",
+        "friction": "Mit mehr Reibung wird das Pendel berechenbarer: Bei α = 0.4 und 1 mm Verschiebung sind es 9.5 %, bei α = 0.15 dagegen 59.3 %. Eine stark gebremste Kugel ist gefangen, bevor sie oft abbiegen konnte."
+      }
+    },
+    "checks": {
+      "cases": {
+        "magnetpendulum": {
+          "settle": {
+            "title": "Ruhig nach 21.2 s",
+            "setting": "Start 10 cm links und 40 cm unter der Mitte, Reibung 0.2, Höhe 3 cm.",
+            "reads": "Motter und andere, Bild 4(a): Von diesem Start aus braucht die Kugel 94 Zeiteinheiten, bis Ort und Tempo auf ein Zehntausendstel stimmen.",
+            "why": "Prüft den ganzen Lauf gegen eine fremde Rechnung. Der Wert ist aus dem Bild abgelesen, darum ist 1 % erlaubt."
+          },
+          "band": {
+            "title": "Derselbe Start endet über Magnet A",
+            "setting": "Start 10 cm links und 40 cm unter der Mitte.",
+            "reads": "Motter und andere, Bild 4(a): Der Farbstreifen über der Kurve zeigt dort die Farbe des ersten Magneten.",
+            "why": "Prüft, dass die Kugel über demselben Magneten endet, obwohl sie weit weg und auf der anderen Seite startet."
+          },
+          "three": {
+            "title": "Drei Plätze, kein vierter",
+            "setting": "60 Starts, verteilt auf das Quadrat von 40 cm.",
+            "reads": "Motter und andere: Das Pendel hat drei stabile Ruhelagen.",
+            "why": "Prüft, dass keine Kugel in der Mitte hängen bleibt. Bei grösserer Höhe gäbe es dort einen vierten Platz."
+          },
+          "half": {
+            "title": "Die Energie über dem Ruhewert halbiert sich in 0.782 s",
+            "setting": "Der wilde Start, von da an, wo die Kugel auf 1 mm ruhig ist.",
+            "reads": "Motter und andere: Nach langer Zeit nimmt die Energie mit der Rate α ab. Gemeint ist hier, was über der Energie der ruhenden Kugel noch übrig ist.",
+            "why": "Prüft die Reibung und die Zeiteinheit."
+          },
+          "rest": {
+            "title": "Ruheplatz 5.28 cm von der Mitte",
+            "setting": "Der wilde Start, Höhe 3 cm.",
+            "reads": "Motter und andere: die Kräfte auf die Kugel.",
+            "why": "Prüft die Kräfte ohne die Zeit: Der Lauf muss dort enden, wo sie sich aufheben.",
+            "step": "Am Ruheplatz ist die Kraft null. Auf der Geraden durch die Mitte und einen Magneten ziehen die beiden anderen gleich stark, und es bleibt eine Gleichung mit einer Unbekannten. Ihre Lösung ist 0.528 Magnetabstände; der Magnet selbst liegt bei 0.577."
+          },
+          "balance": {
+            "title": "Auf der Kippe 0.77 cm neben der Mitte",
+            "setting": "Start 10 cm links der Mitte, gleich weit von den Magneten B und C.",
+            "reads": "Motter und andere: Auf den Symmetrieachsen gibt es Ruhelagen, die nicht stabil sind.",
+            "why": "Prüft den Pass, an dem die Seite misst, ob eine Kugel gefangen ist.",
+            "step": "Dieselbe Gleichung hat auf der anderen Seite der Mitte eine zweite Lösung, x = −0.0770 Magnetabstände. Dort ziehen B und C gleich stark, A und das Gewicht halten dagegen. Nur eine Kugel, die genau auf der Geraden startet, bleibt dort stehen."
+          }
+        }
+      },
+      "symbols": {
+        "magnetpendulum_tau": "Zeiteinheit der Rechnung",
+        "magnetpendulum_omega": "Kreisfrequenz ohne Magnete (je Zeiteinheit)",
+        "magnetpendulum_x": "Ort auf der Geraden durch Magnet A (in Magnetabständen)",
+        "magnetpendulum_a": "Abstand eines Magneten von der Mitte, 0.577 Magnetabstände",
+        "magnetpendulum_d": "Höhe über den Magneten (in Magnetabständen)",
+        "magnetpendulum_t": "Zeit, bis die Kugel ruht",
+        "magnetpendulum_n": "Nummer des Magneten, 1 für A",
+        "magnetpendulum_N": "Zahl der Plätze, an denen Kugeln enden",
+        "magnetpendulum_half": "Zeit, in der sich die Energie über dem Ruhewert halbiert",
+        "magnetpendulum_alpha": "Reibung (je Zeiteinheit)"
+      }
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "experiments": {
+    "eightrules": {
+      "view_pattern": "Rows of black and white cells, one below the other, with the middle column marked",
+      "view_surplus": "Black minus white cells in the middle column, beside the range of a tossed coin",
+      "at": {
+        "row": "Here cells stand in a row, black or white. Below it the next row appears: each new cell goes by the three cells above it, left, middle and right. Three cells can make eight cases, so there are eight small rules.",
+        "number": "For each case you decide whether the cell below turns black. That makes 256 sets of eight rules, numbered from 0 to 255. It all starts from a single black cell."
+      },
+      "pattern": {
+        "caption": "The top row is the start, and every other row follows from the one above it. The two arrows point to the tinted middle column. If the first row is drawn by lot, the picture shows only the middle of the rows, except at 128 rows."
+      },
+      "surplus": {
+        "column": "middle column: black minus white cells",
+        "coin": "range a coin mostly keeps to",
+        "axis": "cells of the middle column, from the top",
+        "caption": "The middle column carries on below the picture, here as far as cell 1000. For the coin, heads count as black and tails as white. At any one point it lies in the coloured range in about 95 of 100 tries. Whatever goes above 100 or below −100 is cut off."
+      },
+      "rules": {
+        "title": "The eight rules",
+        "case": "Above: {{left}}, {{here}}, {{right}}. Below: {{below}}.",
+        "black": "black",
+        "white": "white"
+      },
+      "play": {
+        "title": "Set the eight rules",
+        "hint": "Press a rule and its answer turns over. Which numbers look like chance?",
+        "again": "Draw a new first row",
+        "known": "Well-known numbers",
+        "start": "First row",
+        "start_one": "One black cell",
+        "start_lot": "By lot",
+        "rule": "Number",
+        "rule_hint": "The figures under the black answers add up to the number.",
+        "rows": "Rows in the picture",
+        "rows_hint": "Changes only how much of the pattern you see.",
+        "last_tile": "Black cells in the picture’s last row",
+        "all_tile": "Black cells in the whole picture",
+        "middle_tile": "Black ones among the middle column’s first {{cells}} cells",
+        "status": {
+          "so": "Number {{rule}}: in the middle column {{black}} of {{cells}} cells are black.",
+          "still": "In its lower half it no longer changes colour.",
+          "repeats": "In its lower half it repeats every {{steps}} rows.",
+          "never": "No repetition shows up in it, although nothing was drawn by lot.",
+          "never_lot": "No repetition shows up in it. But here the first row was already drawn by lot."
+        }
+      },
+      "sweet": {
+        "answer": "They make no real chance: the same eight rules and the same first row always give the same picture. But the middle column of number 30 can hardly be told from chance. From a single black cell, 481 of its first 1000 cells turn black, and this page finds no repetition there. At its left edge, however, the pattern stays regularly striped.",
+        "tests": "Stephen Wolfram, who came up with the numbers, counted further. Among the first thousand million cells of the middle column {{black}} are black, and it does not repeat there. His program Mathematica used to draw random numbers from number 30. Moshe Sipper and Marco Tomassini took all the columns at once. Number 30 then did badly in one of their tests.",
+        "open": "Little is proven. Nobody knows whether the middle column repeats after all at some point, or whether both colours come equally often in the long run. In 2019 Wolfram offered {{prize}} dollars in total for three such questions. He also tells what Erica Jen showed in 1986: no two columns can both end up repeating.",
+        "few": "Most numbers are tame. Starting from one black cell, this page finds no repetition in the middle column for only 13 of the 256 numbers. In five of those the column is almost all one colour. Eight remain: number 30 and number 45, and both of them mirrored, with the colours swapped, and with both done. Being half black is not enough. With number 50 the middle column changes colour in every row.",
+        "shell": "The shell of the cone snail Conus textile has a pattern that looks similar to number 30. That does not show that the snail colours it by such rules."
+      },
+      "model": {
+        "intro": "All cells of a row change at once, and each sees only itself and its two neighbours. Stephen Wolfram described and numbered such sets of rules in 1983. They are called elementary cellular automata.",
+        "number": "Each of the eight cases has an index from 0 to 7. If its answer is black, it counts 2 to the power of that index. The total is the number. For number 30 it is 16 + 8 + 4 + 2.",
+        "thirty": "Number 30 in one sentence: the new cell is black if either the left one is black or at least one of the other two, but not both at once.",
+        "ninety": "Number 90 leaves out the middle: the cell turns black if exactly one of its two neighbours is black. That gives the lace. How many cells are black in row n can be read from n in binary: 2 to the power of its number of ones. The starting row is row 0.",
+        "others": "From one black cell, number 110 grows only to the left. In 2004 Matthew Cook published the proof that it can compute anything a computer can, if the first row is set up for it. Number 184 is simple traffic. Draw the first row by lot for it: the black cells are cars, and each moves right if there is room.",
+        "left_out": "The model has only two colours, two neighbours and one row. With more of these there are many more sets of rules.",
+        "conway_link": "Rules for a whole plane, with eight neighbours instead of two:",
+        "jam_link": "The traffic of number 184, with more speed and with drivers who dawdle:",
+        "runs_link": "How to recognise real coin tosses:"
+      },
+      "computed": {
+        "starts": "With one black cell at the start, the row is endless. It is computed as wide as the pattern can have grown, and everything outside has a single colour. A row drawn by lot has 255 cells, each black or white with equal chance. It is a ring: after the last cell comes the first again. Nothing is rounded anywhere.",
+        "coin": "This is the coloured range in the second picture. After n tosses the surplus of heads over tails stays below twice the square root of n in about 95 of 100 tries. For 1000 tosses that is 63. Staying inside does not prove chance. Only what runs far outside gives itself away.",
+        "repeats": "The page looks for a repetition in cells 501 to 1000 of the middle column, and finds any that comes back within 300 rows. It would not notice a longer or a later one.",
+        "sources": "Sources: Wikipedia, “Elementary cellular automaton”, “Rule 30”, “Rule 90”, “Rule 110” and “Rule 184”; Stephen Wolfram, “Announcing the Rule 30 Prizes” (2019). The coin’s range is the usual approximation."
+      },
+      "symbols": {
+        "N": "number of the set of rules, 0 to 255",
+        "k": "index of the case, 0 to 7",
+        "s": "answer in case k: 1 for black, 0 for white",
+        "lmr": "left, middle and right cell above: 1 for black, 0 for white",
+        "below": "new cell below",
+        "xor": "either one or the other, not both",
+        "or": "one or the other or both",
+        "B": "black cells in row n for number 90",
+        "n": "row, the start is 0",
+        "e": "ones in n written in binary",
+        "U": "heads minus tails after n tosses",
+        "tosses": "number of tosses"
+      }
+    },
+    "checks": {
+      "cases": {
+        "eightrules": {
+          "thousand": {
+            "title": "481 of 1000",
+            "setting": "Number 30, one black cell at the start.",
+            "reads": "Among the first 1000 cells of the middle column 481 are black.",
+            "why": "Checks the middle column against Wolfram’s count. A single mistake in 1000 rows would spread."
+          },
+          "ten_thousand": {
+            "title": "5032 of 10 000",
+            "setting": "Number 30, ten times as far as on the page.",
+            "reads": "Among the first 10 000 cells of the middle column 5032 are black.",
+            "why": "Checks the same over a much longer stretch, where a rare mistake would show."
+          },
+          "grown": {
+            "title": "19 black cells in row 17",
+            "setting": "Number 30, 18 rows in the picture.",
+            "reads": "In row 17 there are 19 black cells.",
+            "why": "Checks a whole row, not just the middle. The starting row counts as row 0."
+          },
+          "powers": {
+            "title": "Lace: 64 in row 63",
+            "setting": "Number 90, 64 rows in the picture.",
+            "reads": "63 has six ones in binary. 2 to the power of 6 is 64.",
+            "why": "Checks the rule with the ones where every second cell is black."
+          },
+          "universal": {
+            "title": "Number 110 read as a number",
+            "setting": "Number 110, 10 rows in the picture.",
+            "reads": "Row 9, with black as 1 and white as 0, is 396 800 in binary.",
+            "why": "Checks every cell of a row in its place, not only how many there are."
+          },
+          "lace": {
+            "title": "Lace: 729 in the whole picture",
+            "setting": "Number 90, 64 rows in the picture.",
+            "reads": "The sum of all rows from 0 to 63 is 3 to the power of 6, which is 729.",
+            "why": "Checks all 64 rows at once.",
+            "step": "Rows 0 to 63 are all the binary numbers with six digits. A digit 0 leaves the count as it is, a digit 1 doubles it. So every digit contributes 1 + 2 = 3, and six digits make 3 to the power of 6 = 729."
+          }
+        }
+      },
+      "symbols": {
+        "eightrules_B": "black cells in row n",
+        "eightrules_n": "row, the start is 0",
+        "eightrules_M": "black ones among the middle column’s first c cells",
+        "eightrules_c": "number of cells, from the top",
+        "eightrules_Z": "row n read as a binary number"
+      }
+    }
+  }
+}

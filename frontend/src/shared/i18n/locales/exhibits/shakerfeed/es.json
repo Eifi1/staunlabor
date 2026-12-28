@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "shakerfeed": {
+      "at": {
+        "bowl": "Un cuenco lleno de tornillos tiembla cincuenta veces por segundo, menos de un quinto de milímetro hacia cada lado. Por su pared sube una pista en espiral, y por ella los tornillos ascienden y salen del cuenco. Ninguna cinta los lleva y nada los empuja por detrás.",
+        "act": "Estos cuencos abastecen de piezas pequeñas a las máquinas de montaje. Aquí usted elige en qué dirección, cuánto y con qué rapidez tiembla el cuenco, y qué pendiente tiene la pista. La lupa muestra lo mismo cien veces más lento y cien veces más grande."
+      },
+      "view_bowl": "Un cuenco sin pared: los tornillos avanzan por una pista en espiral",
+      "view_lens": "Un trozo de la pista visto con lupa: piezas sobre la pista inclinada que oscila",
+      "view_shake": "Velocidad de la pista y de la pieza durante una oscilación",
+      "view_direction": "Velocidad de la pieza según la dirección de la sacudida",
+      "scene": {
+        "slope": "Pendiente",
+        "press": "Presión"
+      },
+      "kinds": {
+        "back": "arrastrada",
+        "forward": "frenada",
+        "flight": "en el aire",
+        "rest": "adherida"
+      },
+      "chart": {
+        "speed": "Velocidad a lo largo de la pista (mm/s)",
+        "time": "una oscilación",
+        "part": "Pieza",
+        "track": "Pista (a trazos)",
+        "climb": "Velocidad de la pieza (mm/s)",
+        "up": "cuesta arriba",
+        "down": "cuesta abajo",
+        "direction": "Dirección de la sacudida respecto a la pista",
+        "caption": "Una oscilación, tal como se repite sin cesar. Mientras la pieza va más lenta que la pista, el rozamiento la arrastra; mientras va más rápida, la frena. La línea vertical es el instante de la lupa."
+      },
+      "play": {
+        "title": "El cuenco y la lupa",
+        "hint": "Los botones eligen una sacudida, los reguladores la cambian. Arriba los tornillos van a su velocidad real; la lupa va cien veces más lenta.",
+        "caption": "El cuenco está dibujado sin pared y a velocidad real. El temblor mismo es demasiado pequeño para verse aquí.",
+        "lens_caption": "Cien veces más grande y cien veces más lento; solo las piezas no están a la misma escala. La pista oscila a lo largo de la línea de trazos. Cuanto más larga es la flecha, más aprieta la pieza sobre la pista; arriba figura por cuántas veces su peso.",
+        "shakes": {
+          "slide": "Deslizar",
+          "hop": "Saltar",
+          "along": "Solo a lo largo"
+        },
+        "shake_deg": "Dirección de la sacudida",
+        "shake_deg_hint": "medida respecto a la pista: 0° es exactamente a lo largo de ella",
+        "swing_mm": "Amplitud",
+        "swing_mm_hint": "hacia cada lado. El regulador termina donde un salto duraría más que una oscilación",
+        "rate_hz": "Oscilaciones por segundo",
+        "rate_hz_hint": "muchos aparatos en Europa funcionan a 50 Hz, los pequeños también a 100 Hz",
+        "slope_deg": "Pendiente de la pista",
+        "slope_deg_hint": "sin sacudidas, cualquier pieza se queda quieta en todas estas pistas",
+        "friction": "Coeficiente de rozamiento",
+        "friction_hint": "entre la pieza y la pista; 0,4 es un valor supuesto",
+        "speed": "Velocidad cuesta arriba",
+        "way": "Avance por oscilación",
+        "throw": "Número de lanzamiento (por encima de 1 la pieza despega)",
+        "push": "Mayor aceleración de la pista",
+        "flight": "Parte del tiempo en el aire",
+        "hop": "Salto más alto",
+        "least": "Amplitud desde la que desliza hacia delante",
+        "status": {
+          "still": "La pieza queda adherida: la sacudida es demasiado débil para moverla.",
+          "nowhere": "La pieza desliza de un lado a otro y no avanza.",
+          "down": "La pieza desliza cuesta abajo, {{speed}} mm por segundo.",
+          "slide": "La pieza desliza cuesta arriba, {{speed}} mm por segundo, sin despegar nunca.",
+          "slide_level": "La pieza desliza hacia delante en la pista horizontal, {{speed}} mm por segundo, sin despegar nunca.",
+          "hop": "La pieza sube a saltos, {{speed}} mm por segundo.",
+          "hop_level": "La pieza avanza a saltos en la pista horizontal, {{speed}} mm por segundo."
+        },
+        "climb": {
+          "none": "Sacudida así, no subiría por ninguna pista.",
+          "to": "Sacudida así, sube pendientes de hasta {{deg}}°.",
+          "all": "Sacudida así, sube incluso la pista más empinada de aquí, de 8°."
+        }
+      },
+      "model": {
+        "intro": "El modelo sigue a Sloot y Kruyt (1996): una sola pieza, imaginada como un punto, sobre una pista inclinada. La pista oscila r hacia cada lado a lo largo de una línea que es más empinada que ella misma en el ángulo β. El rozamiento sujeta o arrastra la pieza como mucho con μ veces la fuerza con que esta aprieta sobre la pista.",
+        "press": "Abajo, la pista se acelera hacia arriba y la pieza aprieta más sobre ella. Arriba, la pista se retira por debajo y la pieza aprieta menos.",
+        "throw": "El número de lanzamiento compara la mayor aceleración perpendicular a la pista con la gravedad. Si supera 1, la pieza despega una vez en cada oscilación.",
+        "numbers": "Al principio Γ = 0,91. La pieza no deja la pista, pero unas veces aprieta con 1,9 veces su peso y otras con menos de una décima parte. Con una amplitud de 0,5 mm, Γ = 2,5 y la pieza pasa el 86 % del tiempo en el aire.",
+        "starts": "Desde la amplitud r₊ la pieza desliza hacia delante respecto a la pista, y desde r₋ hacia atrás. La segunda fórmula vale mientras μ tan β sea menor que 1; si no, nunca desliza hacia atrás mientras esté apoyada.",
+        "gentle": "Si r₊ llega antes que r₋, hasta la sacudida más débil que consigue mover algo lleva la pieza cuesta arriba. Hacen falta las dos cosas, rozamiento y una dirección oblicua: con β = 0 no funciona nunca.",
+        "limit": "Para el rozamiento y la dirección del principio, esto vale hasta una pendiente de 5,3°. Sacudida con más fuerza, como al principio, la pieza sube en el modelo hasta 7,3°.",
+        "rate": "Con igual aceleración, una sacudida lenta y amplia es más rápida: 0,1 mm a 50 Hz dan 5,7 mm/s, y 0,4 mm a 25 Hz, el doble.",
+        "trials": "Sloot y Kruyt también midieron. Un único taco de madera que no despegaba iba tan rápido como dice la teoría, con un margen del 20 %. Con granos encajaba bastante bien mientras no despegaban, y de nuevo en torno a Γ = 2,5, pero ahí solo cuesta abajo; cuesta arriba se desviaba más. Entre 1,5 y 2 erraba mucho. En torno a 2 ya ayudaba incluir en el cálculo un pequeño rebote, que esta página omite.",
+        "to_washboard": "También aquí el sube y baja se convierte en algo que se desplaza:",
+        "to_spindryer": "Una sacudida que nadie ha pedido:"
+      },
+      "computed": {
+        "system": "Así cambia la velocidad de la pieza respecto a la pista: por la oscilación de la pista, la gravedad y el rozamiento R, que siempre actúa contra el deslizamiento. Mientras la pieza reposa sobre la pista, R vale justo lo necesario para mantenerla adherida.",
+        "phases": "Mientras la pieza está adherida, desliza o vuela, su movimiento es una fórmula cerrada. Solo hay que buscar cuándo acaba cada tramo, dividiendo por la mitad una y otra vez. Al caer, la pieza no rebota, y el golpe la frena con el mismo coeficiente de rozamiento.",
+        "steady": "De una oscilación a la siguiente solo queda un número: la velocidad respecto a la pista. Se encadenan oscilaciones hasta que ese número se repite. Ese estado estable es el que muestra la página.",
+        "left_out": "Se omite que un tornillo se vuelca, rueda, gira y rebota, que la adherencia sujeta algo más que el deslizamiento, el aire, los vecinos en la pista, la curvatura de la pista y los muelles que dejan oscilar el cuenco."
+      },
+      "sweet": {
+        "answer": "Porque el mismo rozamiento tira hacia delante con más fuerza de la que frena. Mientras la pista va más rápida que la pieza, la arrastra; en ese tiempo, al principio, la pieza aprieta de media con 1,26 veces su peso. Cuando la pieza se adelanta a la pista, esta la frena, pero entonces aprieta de media solo con 0,79 veces su peso. La diferencia está en lo oblicuo: cuando la pista se acelera hacia delante, se acelera también hacia arriba y aprieta contra la pieza. Cuando se acelera hacia atrás, se acelera también hacia abajo, y la presión cede.",
+        "along": "Si se sacude exactamente a lo largo de la pista, la pieza aprieta siempre igual, y arrastre y freno se compensan. Entonces decide la gravedad: la pieza desliza cuesta abajo a 10,8 mm/s, en una pista donde sin sacudidas se quedaría quieta.",
+        "caption": "La sacudida del principio en una pista con una pendiente de 3°, en distintas direcciones; el punto es el principio. Por debajo de unos 13° va cuesta abajo; a 49° es cuando más rápido sube en este modelo, a 24 mm/s.",
+        "hops": "Para eso la pieza no necesita saltar. Pero si despega, va más rápida: con una amplitud de 0,5 mm son 127 mm/s en el modelo, porque la pieza sigue volando mientras la pista retrocede por debajo."
+      },
+      "symbols": {
+        "N": "fuerza con que la pieza aprieta sobre la pista",
+        "m": "masa de la pieza",
+        "g": "aceleración de la gravedad",
+        "alpha": "pendiente de la pista",
+        "beta": "dirección de la sacudida respecto a la pista",
+        "r": "amplitud hacia cada lado",
+        "omega": "frecuencia angular, 2π por las oscilaciones por segundo",
+        "t": "tiempo",
+        "mu": "coeficiente de rozamiento",
+        "Gamma": "número de lanzamiento",
+        "rplus": "amplitud desde la que la pieza desliza hacia delante",
+        "rminus": "amplitud desde la que desliza hacia atrás",
+        "x": "recorrido de la pieza respecto a la pista",
+        "R": "fuerza de rozamiento"
+      }
+    },
+    "checks": {
+      "cases": {
+        "shakerfeed": {
+          "climbs": {
+            "title": "A saltos cuesta arriba: 0,498",
+            "setting": "Pendiente de 1 entre 20, dirección con tan β = 0,25, coeficiente de rozamiento 0,23, número de lanzamiento 2; aquí a 100 Hz.",
+            "reads": "Sloot y Kruyt, tabla 1: de media la pieza va a 0,498 veces la velocidad de la pista en su instante más rápido.",
+            "why": "Comprueba el vuelo, la caída y el deslizamiento juntos con el cálculo de la fuente. Es su teoría, no una medición."
+          },
+          "slips": {
+            "title": "Cuesta abajo pese a la sacudida: −0,065",
+            "setting": "La misma pista, número de lanzamiento 1,5.",
+            "reads": "Sloot y Kruyt, tabla 1: el valor es negativo, −0,065; la pieza desliza hacia atrás.",
+            "why": "Comprueba que la página acierta también el sentido: con una sacudida algo más débil, en la misma pista se va hacia abajo."
+          },
+          "level": {
+            "title": "En pista horizontal: 0,210",
+            "setting": "Sin pendiente, lo demás como antes, número de lanzamiento 1,5.",
+            "reads": "Sloot y Kruyt, tabla 1: 0,210. Con un taco de madera que no despegaba, su teoría acertó con un margen del 20 %.",
+            "why": "Comprueba la velocidad sin pendiente. La página obtiene 0,209."
+          },
+          "half": {
+            "title": "Media oscilación en el aire",
+            "setting": "Pista horizontal, 30°, 50 Hz, amplitud de 0,272 mm; eso da un número de lanzamiento de 1,37.",
+            "reads": "Sloot y Kruyt, ecuación 15: qué número de lanzamiento corresponde a un vuelo que dura n oscilaciones. Para n = ½ es 1,3685.",
+            "why": "Comprueba cuándo despega la pieza y cuándo cae."
+          },
+          "sideways": {
+            "title": "Solo a lo largo: cuesta abajo",
+            "setting": "Pendiente de 3°, dirección 0°, 100 Hz, amplitud de 0,5 mm, coeficiente de rozamiento 0,3.",
+            "reads": "Sloot y Kruyt, ecuación 21: con una sacudida muy fuerte exactamente a lo largo de la pista, la velocidad solo depende de la pendiente y del rozamiento.",
+            "why": "Comprueba el deslizamiento en ambos sentidos. La fórmula vale para una sacudida infinitamente fuerte y aquí son 20 g; por eso se admite una desviación de una milésima."
+          },
+          "least": {
+            "title": "Desde aquí desliza hacia delante: 0,042 mm",
+            "setting": "El principio de la página: pendiente de 3°, dirección 30°, 50 Hz, coeficiente de rozamiento 0,4.",
+            "reads": "Sloot y Kruyt, ecuaciones 7 y 8: el deslizamiento puede empezar cuando la pista y la pieza tienen la misma aceleración.",
+            "why": "Comprueba desde qué amplitud la pieza llega a moverse hacia delante.",
+            "step": "Lo más fácil es que deslice cuando la pista se acelera al máximo, es decir, con sin ωt = 1. Puesto en la ecuación 8 y despejando r, sale la fórmula; con los valores del principio son 0,0421 mm."
+          }
+        }
+      },
+      "symbols": {
+        "shakerfeed_eta": "velocidad de la pieza como parte de la máxima de la pista",
+        "shakerfeed_v": "velocidad media de la pieza",
+        "shakerfeed_omega": "frecuencia angular",
+        "shakerfeed_r": "amplitud hacia cada lado",
+        "shakerfeed_beta": "dirección de la sacudida respecto a la pista",
+        "shakerfeed_alpha": "pendiente de la pista",
+        "shakerfeed_mu": "coeficiente de rozamiento",
+        "shakerfeed_g": "aceleración de la gravedad",
+        "shakerfeed_Gamma": "número de lanzamiento",
+        "shakerfeed_n": "duración del vuelo en oscilaciones",
+        "shakerfeed_q": "cantidad auxiliar",
+        "shakerfeed_rplus": "amplitud desde la que la pieza desliza hacia delante"
+      }
+    }
+  }
+}

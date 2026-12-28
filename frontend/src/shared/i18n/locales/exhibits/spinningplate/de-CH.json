@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "spinningplate": {
+      "view_scene": "Der Teller auf der Spitze des Stabs, von der Seite und etwas von oben",
+      "view_axis": "Die Achse des Tellers von oben mit ihrem Weg der letzten Sekunden",
+      "view_chart": "Die nötige Drehung über der Höhe des Schwerpunkts, für eine Scheibe und einen Reif",
+      "at": {
+        "plate": "Ein Stab steht aufrecht, und auf seiner Spitze dreht sich ein Teller. Solange er schnell dreht, liegt er ruhig da. Er wird langsamer, beginnt zu taumeln und rutscht herunter.",
+        "row": "In der Zirkusnummer stehen viele solche Teller in einer Reihe. Taumelt einer, rennt die Artistin hin und dreht ihn nach. Hier steht ein einzelner Teller, und der Stab hält still."
+      },
+      "play": {
+        "title": "Andrehen, zusehen, nachdrehen",
+        "hint": "Drehen Sie den Teller an. Wird er langsam, drehen Sie ihn nach, bevor er abrutscht. Jeder Regler setzt ihn neu auf den Stab.",
+        "caption": "Massstäblich, etwas von oben gesehen. Der farbige Punkt ist aufgemalt und zeigt die Drehung; über 6 Drehungen in der Sekunde fehlt er, weil er nur flimmern würde. Der andere Punkt ist der Schwerpunkt.",
+        "spin": "Andrehen",
+        "shape": "Das Gewicht liegt",
+        "shapes": {
+          "disc": "Gleichmässig (Scheibe)",
+          "hoop": "Am Rand (Reif)"
+        },
+        "height_m": "Schwerpunkt über der Spitze",
+        "turns_s": "Drehung beim Andrehen",
+        "radius_m": "Radius des Tellers",
+        "point_m": "Radius der Stabspitze",
+        "lean_deg": "Neigung am Anfang",
+        "needed": "Nötige Drehung",
+        "now": "Drehung jetzt",
+        "loss": "Verlust in jeder Sekunde",
+        "left": "Bis zur nötigen Drehung noch",
+        "round": "Eine Runde des Taumelns",
+        "seconds": "Zeit seit dem Aufsetzen",
+        "status": {
+          "enough": "{{turns}} Drehungen in der Sekunde, bei kleiner Neigung sind {{needed}} nötig. Darunter fällt die Drehung in {{left}} s.",
+          "free": "{{turns}} Drehungen in der Sekunde, bei kleiner Neigung sind {{needed}} nötig. Ohne Reibung wird der Teller nicht langsamer.",
+          "slow": "Zu langsam: Nötig sind {{needed}} Drehungen in der Sekunde. Der Teller ist {{tilt}}° geneigt.",
+          "hangs": "Der Schwerpunkt hängt unter der Spitze: Dieser Teller bleibt auch ohne Drehung auf dem Stab.",
+          "level": "Der Schwerpunkt liegt genau auf der Spitze: Das Gewicht kippt den Teller nicht und richtet ihn nicht auf.",
+          "off": "Nach {{t}} s abgerutscht, bei {{turns}} Drehungen in der Sekunde. Nötig waren {{needed}}.",
+          "tilted": "Nach {{t}} s abgerutscht, bei {{turns}} Drehungen in der Sekunde. {{needed}} genügen nur bei kleiner Neigung; so schief brauchte der Teller mehr."
+        },
+        "height_m_hint": "Unter null hängt der Schwerpunkt unter der Spitze, wie bei einer tiefen Mulde.",
+        "turns_s_hint": "Drehungen in der Sekunde. Andrehen bringt den Teller auf diesen Wert.",
+        "radius_m_hint": "Von der Mitte bis zum Rand.",
+        "point_m_hint": "Auf dieser Fläche reibt der Teller. Die 3 mm am Anfang sind angenommen. Bei 0 reibt nichts.",
+        "lean_deg_hint": "Niemand setzt den Teller genau waagrecht auf."
+      },
+      "scene": {
+        "turns": "Drehungen je Sekunde",
+        "tilt": "geneigt"
+      },
+      "axis": {
+        "upright": "aufrecht",
+        "now": "jetzt",
+        "limit": "rutscht ab bei {{limit}}°",
+        "caption": "Wohin die Achse des Tellers zeigt, von oben gesehen. Bei genug Drehung kreist sie nahe der Mitte, bei zu wenig läuft sie nach aussen."
+      },
+      "chart": {
+        "turns": "Nötige Drehungen je Sekunde",
+        "height": "Schwerpunkt über der Spitze in cm",
+        "hangs": "hängt: keine nötig",
+        "disc": "Scheibe",
+        "hoop": "Reif",
+        "caption": "Für einen Teller von 12 cm Radius. Links der gestrichelten Linie liegt der Schwerpunkt unter der Spitze."
+      },
+      "sweet": {
+        "trick": "Die Drehung macht aus dem Kippen ein Ausweichen: Das Gewicht zieht den geneigten Teller nach unten, seine Achse geht aber zur Seite und kreist um die Senkrechte. Wie viel Drehung ein gegebener Teller braucht, entscheidet sich daran, wie hoch der Schwerpunkt über der Spitze liegt. Eine Mulde in der Mitte senkt ihn. Liegt er unter der Spitze, hängt der Teller wie ein Hut und braucht gar keine Drehung.",
+        "numbers": "Der Teller der Seite hat 12 cm Radius, sein Schwerpunkt liegt 1 cm über der Spitze. Im Modell braucht er 0.84 Drehungen in der Sekunde. Bei 2 cm sind es 1.24, bei 4 cm 2.00. Liegt das ganze Gewicht am Rand, genügen bei 1 cm 0.59. Ein breiterer Teller braucht weniger: eine Scheibe von 20 cm Radius bei 1 cm 0.50. Wie schwer der Teller ist, spielt keine Rolle."
+      },
+      "model": {
+        "intro": "Der Teller ist hier ein starrer, runder Körper, der sich um die Spitze des Stabs in jede Richtung drehen kann. Das Gewicht will ihn kippen. Dreht er sich, hat er Drehimpuls, den Schwung einer Drehung, und eine Kraft kann dessen Richtung nur nach und nach ändern. Ob das reicht, entscheidet die Drehgeschwindigkeit.",
+        "least": "Dreht der Teller schneller als ω_min, bleibt eine kleine Neigung klein. Darunter wächst sie. Setzt man den Teller schon schief auf, braucht er etwas mehr, bei 10° rund 6 % mehr. Unter der Wurzel steht, was kippt; unter dem Bruchstrich, was hält. Ist h null oder negativ, braucht es keine Drehung.",
+        "inertia_intro": "A und C sagen, wie schwer der Teller in Drehung zu bringen ist: seine Trägheitsmomente, hier je Kilogramm. Die Masse fällt heraus, denn sie zieht im gleichen Mass, wie sie träge ist.",
+        "inertia": "Um die eigene Achse zählt, wie weit aussen das Gewicht liegt. Quer dazu ist es bei einem flachen Teller die Hälfte; dazu kommt der Abstand des Schwerpunkts von der Spitze.",
+        "numbers": "Für den Teller der Seite ist C = 0.0072 m² und A = 0.0037 m². Das gibt 5.3 rad/s oder 0.84 Drehungen in der Sekunde. Liegt der Schwerpunkt nur 2.5 mm über der Spitze, sind es 0.42, also etwa halb so viele bei einem Viertel der Höhe.",
+        "rub_intro": "Die Spitze ist eine kleine Fläche, und dort reibt der Teller.",
+        "rub": "So viel Drehgeschwindigkeit nimmt die Reibung in jeder Sekunde weg, wenn der Teller auf der ganzen Fläche gleich stark aufliegt. Der Wert hängt nicht davon ab, wie schnell der Teller dreht.",
+        "rub_numbers": "Mit μ = 0.3 für Holz auf Holz und einer angenommenen Spitze von 3 mm Radius verliert der Teller jede Sekunde 0.13 Drehungen in der Sekunde. Mit 3 angedreht, hat er nach 16.6 s zu wenig und rutscht nach 17.8 s ab. Mit 6 mm ist die Drehung schon nach 8.3 s zu klein. Gemessen hat das hier niemand.",
+        "end": "Als abgerutscht gilt der Teller hier bei 27° Neigung: So steil muss ein Brett sein, damit Holz auf Holz zu gleiten beginnt. Diese Grenze ist unsere Annahme; eine Mulde hält einen wirklichen Teller länger. Ohne Drehung ist es nach 0.64 s so weit.",
+        "to_fingerball": "Ein Ball rollt dabei auf der Fingerspitze ab:",
+        "to_gyroscope": "Dasselbe Ausweichen mit einem Rad am Faden:",
+        "left_out": "Weggelassen: die Hand, die den Stab im Kreis führt und so nachdreht oder ihn unter den Teller schiebt; das Biegen des Stabs; die Luft; dass die Reibung auch das Taumeln dämpft; und die wirkliche Form eines Tellers mit Fuss und Mulde. Für viele Nummern gibt es zudem Teller mit einem Kugellager, in dem der Stab steckt. Die können nicht herunterfallen."
+      },
+      "computed": {
+        "system": "Der Zustand sind zwei Pfeile: die Achse des Tellers und sein Drehimpuls um die Stabspitze. Beide ändern sich nach diesen Gleichungen, auch bei grosser Neigung.",
+        "steps": "Oben: Der Drehimpuls dreht die Achse mit. Unten: Das Gewicht ändert den Drehimpuls quer zur Neigung, und die Reibung nimmt ihm etwas entlang der Achse. Der Punkt heisst Änderung in der Zeit, × das Kreuzprodukt. α ist der Verlust von oben.",
+        "small_intro": "Bei kleiner Neigung lässt sich das von Hand lösen. Von oben gesehen steht die Achse am Ort u neben der Senkrechten.",
+        "small": "Das letzte Glied treibt u nach aussen, das mittlere lenkt jede Bewegung quer ab. Ist ω gross genug, hat die Gleichung nur Lösungen, die kreisen; daraus folgt ω_min.",
+        "solved": "Der Browser rechnet die Gleichungen in Schritten von einer Millisekunde nach dem klassischen Verfahren von Runge und Kutta, dieselben Schritte wie der Server. Unter 0.5 rad/s lässt das Modell die Reibung allmählich nach, damit ein stehender Teller nicht zittert."
+      },
+      "symbols": {
+        "least": "nötige Drehgeschwindigkeit (2π mal die Drehungen in der Sekunde)",
+        "A": "Trägheitsmoment quer zur Achse um die Stabspitze, je Kilogramm",
+        "C": "Trägheitsmoment um die Achse des Tellers, je Kilogramm",
+        "g": "Fallbeschleunigung, 9.80665 m/s²",
+        "h": "Höhe des Schwerpunkts über der Stabspitze",
+        "c": "Zahl für die Verteilung des Gewichts: 1/2 Scheibe, 1 Reif",
+        "R": "Radius des Tellers",
+        "alpha": "Drehgeschwindigkeit, die die Reibung je Sekunde nimmt",
+        "mu": "Reibungszahl, hier 0.3",
+        "a": "Radius der Stabspitze",
+        "e": "Achse des Tellers, ein Pfeil der Länge 1",
+        "L": "Drehimpuls um die Stabspitze, je Kilogramm",
+        "z": "Pfeil der Länge 1 senkrecht nach oben",
+        "u": "Lage der Achse neben der Senkrechten, von oben, als komplexe Zahl",
+        "i": "imaginäre Einheit: eine Vierteldrehung",
+        "omega": "Drehgeschwindigkeit des Tellers um seine Achse"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spinningplate": {
+          "needed": {
+            "title": "Die nötige Drehung: 0.84 in der Sekunde",
+            "setting": "Der Teller der Seite: eine Scheibe von 12 cm Radius, der Schwerpunkt 1 cm über der Spitze.",
+            "reads": "Fowler nach Landau: Ein aufrechter Kreisel ist stabil, wenn das Quadrat seiner Drehgeschwindigkeit grösser ist als 4·I₁′·M·g·ℓ geteilt durch I₃².",
+            "why": "Prüft die Schwelle, um die es auf der Seite geht. Erlaubt sind 10⁻⁹.",
+            "step": "Je Kilogramm hat eine Scheibe C = 0.12²/2 = 0.0072 m². Quer dazu ist es die Hälfte, um den Abstand 0.01 m verschoben: A = 0.0036 + 0.0001 = 0.0037 m². Eingesetzt gibt das 5.29 rad/s."
+          },
+          "hoop": {
+            "title": "Das Gewicht am Rand: 0.59 in der Sekunde",
+            "setting": "Derselbe Teller als Reif: das ganze Gewicht am Rand.",
+            "reads": "Dieselbe Bedingung nach Fowler; Wikipedia: Ein dünner Ring hat m·r² um seine Achse und halb so viel quer dazu.",
+            "why": "Prüft, dass Gewicht am Rand die nötige Drehung senkt. Erlaubt sind 10⁻⁹.",
+            "step": "C = 0.12² = 0.0144 m², A = 0.0072 + 0.0001 = 0.0073 m². Eingesetzt gibt das 3.72 rad/s."
+          },
+          "lasts": {
+            "title": "So lange reicht die Drehung: 16.6 s",
+            "setting": "Der Teller der Seite, mit 3 Drehungen in der Sekunde losgelassen, auf einer Spitze von 3 mm Radius.",
+            "reads": "Mechanics Map: Auf einer Kreisfläche mit gleichmässigem Druck ist das Drehmoment der Reibung 2/3·μ·F·R. OpenStax: Holz gleitet auf Holz mit 0.3.",
+            "why": "Prüft den Zeitlauf mit seinen Schritten: wann die Drehung unter die nötige fällt. Erlaubt sind 10⁻⁶.",
+            "step": "Das Drehmoment geteilt durch das Trägheitsmoment gibt 0.817 rad/s in jeder Sekunde, das sind 0.130 Drehungen in der Sekunde. Von 3 bis 0.842 dauert es 16.59 s."
+          },
+          "nod": {
+            "title": "Etwas zu langsam: Er nickt bis 23°",
+            "setting": "98 % der nötigen Drehung, keine Reibung, 0.1° schief losgelassen.",
+            "reads": "Fowlers Übung: Ein aufrechter Kreisel, der zu langsam dreht, kippt weg, kommt zurück und so fort. Für den grössten Winkel gilt cos(θ/2) = Ω₃/Ω₃crit.",
+            "why": "Prüft den Zeitlauf bei grosser Neigung: Knapp unter der Schwelle fällt ein Teller ohne Reibung nicht, er nickt nur. Erlaubt ist 1 ‰, weil er hier 0.1° schief beginnt."
+          },
+          "round": {
+            "title": "Eine Runde der Achse: etwa 2 s",
+            "setting": "Ein Kreisel von 5 cm Radius, sein Schwerpunkt 5 cm über der Spitze, 20 Drehungen in der Sekunde, keine Reibung.",
+            "reads": "OpenStax, Beispiel 11.10: Die Scheibe von 5.0 cm Radius mit 20 Umdrehungen in der Sekunde braucht 2.0 s für eine Runde.",
+            "why": "Prüft, wie schnell die Achse kreist. Die Formel des Buchs gilt, wenn das Kreisen viel langsamer ist als die Drehung; für einen fast aufrechten Kreisel gibt die Seite 1.88 s. Erlaubt sind darum 7 %."
+          },
+          "hangs": {
+            "title": "Ein hängender Teller schwingt: 0.90 s",
+            "setting": "Der Teller der Seite ohne Drehung, der Schwerpunkt 2 cm unter der Spitze.",
+            "reads": "OpenStax, 15.4: Ein Körper, dessen Schwerpunkt im Abstand l unter dem Drehpunkt hängt, schwingt mit T = 2π√(I/(m·g·l)).",
+            "why": "Prüft die andere Seite der Schwelle: Hängt der Schwerpunkt, schwingt der Teller zurück, statt zu kippen. Erlaubt sind 10⁻⁹.",
+            "step": "Je Kilogramm ist das Trägheitsmoment 0.0036 + 0.02² = 0.0040 m². Damit wird T = 0.897 s."
+          }
+        }
+      },
+      "symbols": {
+        "spinningplate_least": "nötige Drehgeschwindigkeit",
+        "spinningplate_C": "Trägheitsmoment um die Achse, je Kilogramm",
+        "spinningplate_A": "Trägheitsmoment quer zur Achse um die Stabspitze, je Kilogramm",
+        "spinningplate_g": "Fallbeschleunigung",
+        "spinningplate_h": "Höhe des Schwerpunkts über der Stabspitze",
+        "spinningplate_omega": "Drehgeschwindigkeit",
+        "spinningplate_f": "nötige Drehungen in der Sekunde",
+        "spinningplate_t": "Zeit bis zur nötigen Drehung",
+        "spinningplate_alpha": "Drehgeschwindigkeit, die die Reibung je Sekunde nimmt",
+        "spinningplate_mu": "Reibungszahl",
+        "spinningplate_a": "Radius der Stabspitze",
+        "spinningplate_theta": "grösste Neigung",
+        "spinningplate_T": "Dauer einer Runde der Achse",
+        "spinningplate_swing": "Dauer einer Schwingung",
+        "spinningplate_l": "Tiefe des Schwerpunkts unter der Stabspitze"
+      }
+    }
+  }
+}

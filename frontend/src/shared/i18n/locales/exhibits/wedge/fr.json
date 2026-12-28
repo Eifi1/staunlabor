@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "wedge": {
+      "at": {
+        "wood": "Le bois tient bien dans sa longueur et beaucoup moins bien en travers des fibres. Pour le fendre, on frappe d’en haut, et pourtant les moitiés partent à gauche et à droite. C’est le coin qui opère ce changement.",
+        "page": "Voici un coin dans le bout d’une bûche, vue de côté. Une flèche est la poussée d’en haut, les deux autres sont ce qui en agit de côté sur chaque moitié. Réglez l’angle et le frottement, frappez, puis lâchez le coin."
+      },
+      "view_log": "Un coin dans le bout d’une bûche, avec des flèches pour la poussée vers le bas et les deux poussées de côté",
+      "view_chart": "Diagramme : la poussée de côté selon l’angle du coin, avec et sans frottement ; en ombré, là où un coin reste coincé tout seul",
+      "view_work": "Deux barres : quelle part du travail ouvre la fente avec le coin fin et avec le merlin, et quelle part va au frottement",
+      "play": {
+        "title": "Frapper et lâcher",
+        "hint": "Comparez le coin fin et le merlin, et lâchez les deux. Recommencez avec un coefficient de frottement de 0,3. Après chaque changement, le coin est de nouveau sous sa poussée.",
+        "strike": "Frapper",
+        "let_go": "Lâcher",
+        "thin": "Coin fin, 15°",
+        "maul": "Merlin, 35°",
+        "angle": "Angle du coin",
+        "angle_hint": "L’angle entier entre les deux faces. Les merlins ont de 30 à 35°. Les 15° du coin fin sont notre choix.",
+        "friction": "Coefficient de frottement",
+        "friction_hint": "Le frottement entre le coin et le bois, divisé par la force qui les presse l’un contre l’autre. Le bois lisse et sec sur des surfaces dures et lisses a de 0,3 à 0,5, le bois très humide de 0,7 à 0,9.",
+        "push": "Poussée vers le bas",
+        "push_hint": "La force avec laquelle le coin pousse vers le bas à l’instant que montre l’image. 1 kN est à peu près le poids de 100 kg.",
+        "depth": "Profondeur dans le bois",
+        "caption": "L’angle, la profondeur et la fente sont à l’échelle, les flèches entre elles aussi, celles de côté au plus un peu plus de deux fois aussi longues que celle d’en haut. La page ne calcule pas de combien la fente devance le coin. L’entrée et la sortie vont ici à une vitesse facile à regarder.",
+        "chart_caption": "La part de la poussée qui agit de côté sur chaque moitié, selon l’angle. Le point est le coin réglé ; au-dessus de 4, il reste au bord supérieur. En ombré : dans le modèle, ces coins restent coincés tout seuls.",
+        "status": {
+          "pushed": "{{push}} kN vers le bas donnent {{side}} kN de côté sur chaque moitié. Sans frottement, ce serait {{smooth}} kN.",
+          "pushed_smooth": "{{push}} kN vers le bas donnent {{side}} kN de côté sur chaque moitié. Ici, le frottement n’en prend presque rien, ou rien.",
+          "holds": "Lâché, il est coincé : avec {{angle}}°, le coin est plus fin que {{stick}}°, et jusque-là le frottement le tient. Le retirer demande {{pull}} N.",
+          "out": "Lâché, le bois chasse le coin avec {{pull}} N : le frottement ne tient que les coins jusqu’à {{stick}}°, et celui-ci a {{angle}}°.",
+          "little": "moins de 1"
+        },
+        "tiles": {
+          "side": "De côté, chaque moitié",
+          "smooth": "la même sans frottement",
+          "face": "Force sur chaque face",
+          "gap": "Fente en haut",
+          "opens": "Travail qui ouvre la fente",
+          "stick": "reste coincé jusqu’à",
+          "pull": "Force pour le retirer",
+          "pull_none": "sort tout seul"
+        }
+      },
+      "scene": {
+        "down": "Vers le bas",
+        "sideways": "De côté, par moitié",
+        "let_go": "Lâché",
+        "pull": "Pour le retirer",
+        "gap": "Fente en haut : {{gap}} mm"
+      },
+      "chart": {
+        "axis_y": "Poussée de côté, divisée par celle d’en haut",
+        "smooth": "sans frottement",
+        "rough": "avec frottement",
+        "axis_x": "Angle du coin en degrés"
+      },
+      "work": {
+        "thin": "Coin fin, {{deg}}°",
+        "maul": "Merlin, {{deg}}°",
+        "shares": "{{opens}} % ouvrent la fente, {{rubs}} % vont au frottement",
+        "caption": "Ce que devient le travail de la poussée, avec un coefficient de frottement de 0,4. En couleur, la part qui écarte les moitiés."
+      },
+      "model": {
+        "answer": "Une hache fend le bois parce que sa tête est un coin. Elle tourne de côté la poussée d’en haut, là même où le bois tient le moins bien : les fibres ne sont pas coupées, elles sont écartées.",
+        "faces": "Le bois presse sur les deux faces du coin, à angle droit. Les faces d’un coin fin sont presque verticales, cette force est donc presque tout entière de côté et à peine vers le haut. Une petite poussée d’en haut l’équilibre.",
+        "sideways": "Voilà ce qui agit sur chaque moitié. Sans frottement, le coin fin de 15° change 4 kN vers le bas en 15,2 kN de côté, soit 3,8 fois plus. Avec un coefficient de frottement de 0,4, il n’en reste que 3,6 kN : moins que ce qui vient d’en haut.",
+        "cap": "Le frottement fixe aussi une limite. Avec un coefficient de 0,4, chaque moitié reçoit dans le modèle au plus 1,25 fois la poussée, si fin que soit le coin. À 5°, c’est 1,11 fois ; sans frottement, ce serait 11,5 fois.",
+        "sticks": "Le coup passé, le frottement tient le coin tant qu’il est plus fin que le double de l’angle de frottement. Avec un coefficient de 0,4, cela fait 43,6°, et les deux outils de la page restent coincés. Mais retirer le coin fin demande 1817 N, le merlin seulement 368 N, un cinquième.",
+        "dry": "Le bois sec, avec des coefficients de 0,3 à 0,5, tient dans le modèle des coins jusqu’à 33 ou jusqu’à 53°. Un merlin de 35° est entre les deux : à 0,3, le bois le chasse avec 82 N ; à 0,5, il reste coincé.",
+        "link_hammernail": "D’où vient une si grande force quand on frappe, c’est ce que montre",
+        "link_screwthread": "Que le frottement retienne un plan incliné sert aussi à"
+      },
+      "computed": {
+        "closed": "La page calcule avec des formules toutes faites, sans pas de temps. Elle regarde un seul instant, où toutes les forces sur le coin s’équilibrent.",
+        "balance": "Sur chaque face agissent la force pressante du bois et le frottement, qui s’oppose au mouvement. Vers le haut, les deux ensemble doivent porter la poussée. De côté, le frottement ôte quelque chose à la force pressante. Réuni, cela donne la formule avec l’angle de frottement.",
+        "assumed": "Deux hypothèses sont les nôtres : l’adhérence et le glissement ont le même coefficient, et le coin une fois lâché, le bois presse aussi fort qu’il a été écarté. Si la fente court loin devant le coin, il presse beaucoup moins, et le coin tient moins fort.",
+        "left_out": "Ne sont pas calculés : si le bois se fend et quand, jusqu’où va la fente, les nœuds, un tranchant émoussé, des faces bombées et le poids du coin. La page ne dit donc pas quelle force il faut pour fendre un bois donné."
+      },
+      "sweet": {
+        "trick": "Le coin fin pousse plus fort de côté. Pourquoi un merlin est-il alors large ? À la même profondeur, il ouvre la fente 2,4 fois plus : 25,2 au lieu de 10,5 mm à 40 mm de profondeur. De côté, il pousse avec 2,4 au lieu de 3,6 kN, un peu moins d’un tiers de moins. Et le frottement prend une moindre part du travail.",
+        "share": "En haut, de combien le coin ouvre le bois ; en bas, quelle part du travail le fait. Avec un coefficient de frottement de 0,4, c’est 23 % pour le coin fin et 39 % pour le merlin. Sans aucun frottement, ce serait 100 % à tout angle.",
+        "measured": "Dans des essais avec de fines baguettes de noisetier et des coins en acier de 7 à 40°, ce fut semblable : les coins les plus fins ont demandé le plus de travail pour la même surface fendue, les larges, eux, une force plus grande pendant un court moment. Les chercheurs désignent le frottement comme ce qui domine quand on fend avec des coins."
+      },
+      "symbols": {
+        "Q": "poussée de côté sur chaque moitié",
+        "P": "poussée vers le bas",
+        "alpha": "angle du coin, d’une face à l’autre",
+        "phi": "angle de frottement",
+        "mu": "coefficient de frottement",
+        "Z": "force pour retirer le coin",
+        "N": "force pressante sur chaque face",
+        "w": "largeur de la fente en haut",
+        "z": "profondeur du coin dans le bois",
+        "eta": "part du travail qui ouvre la fente"
+      }
+    },
+    "checks": {
+      "cases": {
+        "wedge": {
+          "length": {
+            "title": "Sans frottement : 11 518 N sur chaque face",
+            "setting": "Angle 20°, coefficient de frottement 0, poussée 4 kN.",
+            "reads": "La force pressante sur chaque face.",
+            "why": "Vérifie la règle de base du coin : cette force divisée par la poussée est la longueur de la face divisée par la largeur du dos."
+          },
+          "sticks": {
+            "title": "Jusqu’à 61,9°, un coin reste coincé",
+            "setting": "Coefficient de frottement 0,6.",
+            "reads": "Le plus grand angle où le coin tient tout seul.",
+            "why": "Vérifie la limite : le frottement tient un coin plus fin que le double de l’angle de frottement. arctan 0,6 vaut 30,96°. La phrase suivante de la leçon et Wikipédia n’en donnent que la moitié ; mais avec du frottement sur les deux faces du coin, c’est bien le double, comme le dit l’inégalité de la leçon elle-même."
+          },
+          "balance": {
+            "title": "Avec frottement : 3225 N de côté",
+            "setting": "Angle 20°, coefficient de frottement 0,4, poussée 4 kN.",
+            "reads": "La poussée de côté sur chaque moitié.",
+            "why": "Vérifie la formule avec l’angle de frottement contre les deux forces de chaque face, additionnées une à une.",
+            "step": "Vers le haut, les deux faces portent la poussée : N = 4000/(2 · (0,1736 + 0,4 · 0,9848)) = 3524 N. De côté, il en reste 3524 · (0,9848 − 0,4 · 0,1736) = 3225 N."
+          },
+          "pull": {
+            "title": "1817 N pour libérer le coin",
+            "setting": "Angle 15°, coefficient de frottement 0,4, poussée 4 kN.",
+            "reads": "La force pour le retirer.",
+            "why": "Vérifie à quel point le coin est coincé si le bois presse aussi fort qu’il a été écarté.",
+            "step": "La source calcule un coin à une seule face inclinée. Le nôtre, ce sont deux moitiés semblables, dos à dos. Sur chaque face, R = 3564/cos 14,3° = 3678 N, et les deux ensemble retiennent avec 2 · 3678 · sin 14,3° = 1817 N."
+          },
+          "gap": {
+            "title": "La fente a 25,2 mm de large",
+            "setting": "Angle 35°, profondeur 40 mm.",
+            "reads": "La largeur de la fente en haut.",
+            "why": "Vérifie de combien le coin ouvre le bois.",
+            "step": "Dans la source, une face inclinée déplace sa voisine de tan α quand le coin avance de 1. Ici, les deux faces ont la moitié de l’angle : 2 · 40 · tan 17,5° = 25,2 mm."
+          },
+          "work": {
+            "title": "Le merlin utilise 0,385 du travail",
+            "setting": "Angle 35°, coefficient de frottement 0,4, poussée 4 kN.",
+            "reads": "La part du travail qui ouvre la fente.",
+            "why": "Vérifie cette part par l’autre côté : tout ce que le frottement ne prend pas.",
+            "step": "Quand le coin avance de 1, le bois glisse le long de chaque face de 1/cos 17,5° = 1,049. Le frottement y vaut 0,4 · 2932 = 1173 N. Les deux faces prennent 2 · 1173 · 1,049 / 4000 = 0,615, il reste 0,385."
+          }
+        }
+      },
+      "symbols": {
+        "wedge_Q": "poussée de côté sur chaque moitié",
+        "wedge_P": "poussée vers le bas",
+        "wedge_alpha": "angle du coin, d’une face à l’autre",
+        "wedge_phi": "angle de frottement",
+        "wedge_mu": "coefficient de frottement",
+        "wedge_Z": "force pour retirer le coin",
+        "wedge_N": "force pressante sur chaque face",
+        "wedge_w": "largeur de la fente en haut",
+        "wedge_z": "profondeur du coin dans le bois",
+        "wedge_eta": "part du travail qui ouvre la fente",
+        "wedge_R": "force du bois sur chaque face, frottement compris"
+      }
+    }
+  }
+}

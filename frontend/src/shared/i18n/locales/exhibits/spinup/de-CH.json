@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "spinup": {
+      "at": {
+        "discs": "Zwei gleiche Stahlscheiben stecken auf derselben Achse, jede 30 cm gross und 2 kg schwer. Scheibe 1 dreht mit 600 Umdrehungen in der Minute, Scheibe 2 steht still.",
+        "press": "Sie pressen die beiden zusammen. Die Scheiben rutschen aneinander, Scheibe 1 wird langsamer, Scheibe 2 kommt in Schwung, bis beide gleich schnell drehen. So greift auch eine Reibkupplung."
+      },
+      "view_scene": "Die zwei Scheiben von vorn, dazwischen beide von der Seite auf ihrer Achse, darunter ein Balken: wo die Bewegungsenergie steckt",
+      "view_speed": "Die Drehzahlen der zwei Scheiben über der Zeit",
+      "view_power": "Die Reibleistung über der Zeit, dreimal verschieden fest gepresst",
+      "scene": {
+        "first": "Scheibe 1",
+        "second": "Scheibe 2",
+        "heat": "Wärme"
+      },
+      "chart": {
+        "speed": "Drehzahl (U/min)",
+        "time": "so lange reiben sie",
+        "power": "Wärme pro Sekunde (W)",
+        "caption": "Die zwei Drehzahlen laufen gerade aufeinander zu, bis sie eins sind. Der farbige Keil dazwischen ist der Schlupf: um so viel dreht die eine Scheibe weiter als die andere. Der senkrechte Strich ist der Augenblick im Bild."
+      },
+      "play": {
+        "title": "Zusammenpressen",
+        "hint": "«Pressen» bringt die zwei Scheiben zusammen, in Zeitlupe. Stellen Sie ein, wie fest gepresst wird, wie schwer die zweite Scheibe ist und wie schnell beide vorher drehen; danach sind die Scheiben wieder getrennt.",
+        "press": "Pressen",
+        "caption": "Links und rechts die Scheiben, beide von derselben Seite gesehen; am farbigen Viertel sieht man sie drehen. In der Mitte beide von der Seite: Sie rücken zusammen, die Pfeile pressen, und wo sie reiben, ist die Fuge farbig. Der Balken zeigt, wo die Energie vom Anfang jetzt steckt. Die schwerere Scheibe ist dicker gezeichnet, nicht massstäblich.",
+        "rpm": "U/min",
+        "starts": {
+          "still": "Scheibe 2 steht",
+          "along": "Dreht halb so schnell mit",
+          "against": "Dreht dagegen"
+        },
+        "press_n": "Presskraft",
+        "press_n_hint": "Reibungszahl 0.25: 20 N geben ein Drehmoment von 0.5 N·m",
+        "second_kg": "Masse von Scheibe 2",
+        "second_kg_hint": "Scheibe 1 hat 2 kg; beide sind gleich gross",
+        "first_rpm": "Drehzahl von Scheibe 1",
+        "first_rpm_hint": "vor dem Pressen",
+        "second_rpm": "Drehzahl von Scheibe 2",
+        "second_rpm_hint": "vor dem Pressen; mit Minus dreht sie andersherum",
+        "common": "Am Ende drehen beide mit",
+        "time": "Reibdauer",
+        "slipped": "Schlupf in Umdrehungen",
+        "heat": "Wärme",
+        "first_change": "Energie von Scheibe 1 ändert sich um",
+        "second_change": "Energie von Scheibe 2 ändert sich um",
+        "warming": "Der Stahl wird wärmer um",
+        "status": {
+          "ready_still": "Scheibe 1 dreht mit {{n1}} U/min, Scheibe 2 steht. Noch berühren sie sich nicht.",
+          "ready": "Scheibe 1 dreht mit {{n1}} U/min, Scheibe 2 mit {{n2}} U/min. Noch berühren sie sich nicht.",
+          "same": "Beide drehen schon gleich schnell, mit {{n}} U/min. Pressen ändert nichts: Nichts rutscht, nichts wird warm.",
+          "apart": "Noch berühren sie sich nicht: Jede dreht, wie sie drehte.",
+          "rubbing": "Sie reiben: Scheibe 1 dreht mit {{n1}} U/min, Scheibe 2 mit {{n2}} U/min, {{heat}} J sind schon Wärme.",
+          "stopped": "Nach {{time}} s stehen beide still. Die ganze Bewegungsenergie, {{heat}} J, ist Wärme.",
+          "done": "Nach {{time}} s drehen beide mit {{n}} U/min. {{share}} % der Bewegungsenergie sind Wärme: {{heat}} J."
+        }
+      },
+      "model": {
+        "intro": "Im Modell sind beide Scheiben volle Stahlscheiben von 15 cm Radius. Sie berühren sich mit der ganzen Fläche, und nichts bremst sie sonst: keine Lager, keine Luft, kein Motor.",
+        "inertia": "Das Trägheitsmoment sagt, wie schwer sich eine Scheibe in Drehung bringen lässt: für eine volle Scheibe die halbe Masse mal Radius im Quadrat.",
+        "common": "Die Reibung bremst die eine Scheibe genauso stark, wie sie die andere antreibt. Der Drehimpuls von beiden zusammen, Trägheitsmoment mal Winkelgeschwindigkeit, bleibt darum gleich. Daraus folgt, wie schnell beide am Ende drehen.",
+        "lost": "Der Drehimpuls bleibt, die Bewegungsenergie nicht. Sie wächst mit dem Quadrat der Drehzahl, und zwei Scheiben mit halber Drehzahl haben zusammen nur halb so viel davon wie eine mit ganzer.",
+        "heat": "Die Wärme: Es zählen nur die zwei Trägheitsmomente und das Quadrat des Unterschieds der Winkelgeschwindigkeiten. Die Presskraft kommt nicht vor.",
+        "share": "Stand Scheibe 2 still, ist der Anteil der Wärme so gross wie der Anteil von Scheibe 2 am ganzen Trägheitsmoment.",
+        "numbers": "Gleiche Scheiben: 50 %. Eine zweite Scheibe von 6 kg: 75 %, eine von 0.2 kg: 9.1 %. Auch dann wird mehr zu Wärme, als die stehende Scheibe an Bewegungsenergie bekommt: 4.0 J gegen 3.7 J.",
+        "torque": "Das Drehmoment der Reibung zwischen zwei vollen Scheiben, die überall gleich fest aufeinanderliegen.",
+        "time": "So lange reiben sie: je grösser das Drehmoment, desto kürzer.",
+        "grip": "Doppelt so fest gepresst, sind sie nach 0.71 s statt 1.41 s gleich schnell und rutschen 3.5 statt 7.1 Umdrehungen. Das doppelte Drehmoment auf dem halben Weg gibt dieselbe Wärme, 22.2 J.",
+        "engine": "Ein Motor, der seine Drehzahl hält, wirkt wie eine sehr schwere Scheibe 1. Dann wird im Modell gerade so viel zu Wärme, wie die stehende Scheibe an Bewegungsenergie bekommt: wieder die Hälfte von dem, was der Motor dafür abgibt.",
+        "warm": "22.2 J sind wenig: Gleichmässig auf beide Scheiben verteilt, machen sie den Stahl nur 0.012 °C wärmer. Von Hand spürt man das nicht. Zuerst steckt die Wärme aber in der Reibfläche, und die wird für kurze Zeit wärmer; wie viel, rechnet die Seite nicht."
+      },
+      "computed": {
+        "closed": "Das Drehmoment bleibt, solange die Scheiben rutschen, im Modell immer gleich. Darum ändern sich beide Drehzahlen gleichmässig, und alles steht in geschlossener Form da, ohne Zeitschritte.",
+        "system": "Dasselbe Drehmoment bremst die eine Scheibe und treibt die andere an, bis beide Winkelgeschwindigkeiten gleich sind. Dreht Scheibe 2 schneller, kehren sich die Vorzeichen um.",
+        "speeds": "Winkelgeschwindigkeiten der zwei Scheiben",
+        "slip": "Die Wärme ist das Drehmoment mal der Winkel, um den die Scheiben aneinander vorbeirutschen.",
+        "left_out": "Weggelassen: die Reibung in den Lagern und an der Luft; dass die Reibungszahl sich mit Tempo und Wärme ändert (gerechnet ist mit 0.25) und die Presskraft erst aufgebaut werden muss; Abrieb und Geräusch; wo in den Scheiben die Wärme sitzt. Eine wechselnde Reibungszahl würde die Reibdauer ändern, nicht aber die Energie, die der Bewegung verloren geht."
+      },
+      "sweet": {
+        "answer": "Sie geht in die Reibfläche und wird dort Wärme. Das Drehmoment ist auf beide Scheiben gleich gross, aber Scheibe 1 dreht sich dabei weiter als Scheibe 2: 10.6 Umdrehungen gegen 3.5. Scheibe 1 gibt darum dreimal so viel Energie ab, wie Scheibe 2 bekommt, 33.3 J gegen 11.1 J. Der Rest, 22.2 J, bleibt in der Reibung.",
+        "grip": "Fester pressen hilft nicht. Es wird in jeder Sekunde mehr Wärme, dafür ist es schneller vorbei:",
+        "caption": "Die Wärme, die in jeder Sekunde entsteht, wenn man die zwei gleichen Scheiben mit 10, 20 oder 40 N presst. Hoch und kurz oder flach und lang: Jedes Dreieck hat dieselbe Fläche, 22.2 J.",
+        "less": "Mit denselben zwei Scheiben verliert nur weniger, wer den Unterschied der Drehzahlen klein hält. Dreht Scheibe 2 schon halb so schnell mit, entsteht ein Viertel der Wärme, 5.6 J. Drehen die gleichen Scheiben gleich schnell gegeneinander, wird alles zu Wärme, und beide bleiben stehen.",
+        "ballistic": "Dasselbe geradeaus: Ein Ball bleibt in einem Kasten voll Sand stecken, der Impuls bleibt, die Bewegungsenergie nicht."
+      },
+      "symbols": {
+        "I": "Trägheitsmoment",
+        "m": "Masse der Scheibe",
+        "R": "Radius der Scheiben",
+        "I1": "Trägheitsmoment von Scheibe 1",
+        "I2": "Trägheitsmoment von Scheibe 2",
+        "w1": "Winkelgeschwindigkeit von Scheibe 1 vor dem Pressen",
+        "w2": "Winkelgeschwindigkeit von Scheibe 2 vor dem Pressen",
+        "w": "gemeinsame Winkelgeschwindigkeit am Ende",
+        "Q": "Wärme",
+        "E": "Bewegungsenergie vor dem Pressen",
+        "T": "Drehmoment der Reibung",
+        "mu": "Reibungszahl",
+        "F": "Presskraft",
+        "t": "Reibdauer",
+        "phi": "Winkel, um den die Scheiben aneinander vorbeirutschen"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spinup": {
+          "common": {
+            "title": "Zwei Schwungräder: 150 U/min",
+            "setting": "Scheibe 1 mit 600 U/min, Scheibe 2 steht und hat 6 kg, also das dreifache Trägheitsmoment.",
+            "reads": "OpenStax: Ein Schwungrad dreht reibungsfrei mit 600 U/min; ein zweites, stehendes mit dreimal so grossem Trägheitsmoment fällt darauf. Nach dem Drehimpulssatz drehen beide mit 150 U/min.",
+            "why": "Prüft die gemeinsame Drehzahl gegen das Beispiel eines Lehrbuchs."
+          },
+          "lost": {
+            "title": "Dieselben Räder: ¾ verloren",
+            "setting": "Scheibe 1 mit 600 U/min, Scheibe 2 steht und hat 6 kg.",
+            "reads": "OpenStax: Drei Viertel der anfänglichen Bewegungsenergie gehen beim Kuppeln der zwei Schwungräder verloren.",
+            "why": "Prüft den Anteil der Wärme gegen dasselbe Beispiel."
+          },
+          "time": {
+            "title": "Bis beide gleich drehen: 0.707 s",
+            "setting": "Zwei gleiche Scheiben von 2 kg, 600 U/min gegen Stillstand, mit 40 N gepresst: 1 N·m.",
+            "reads": "Gopinath und Mayuram: Das Kuppeln ist fertig, wenn beide Winkelgeschwindigkeiten gleich sind; die Zeit dafür steht in der Formel. Wikipedia: Trägheitsmoment einer vollen Scheibe ½·m·r².",
+            "why": "Prüft die Reibdauer gegen die Formel einer Vorlesung über Maschinenelemente."
+          },
+          "heat": {
+            "title": "Halb so schnell mitgedreht: 5.55 J",
+            "setting": "Zwei gleiche Scheiben von 2 kg, 600 und 300 U/min.",
+            "reads": "Gopinath und Mayuram: Die Energie, die eine Kupplung beim Rutschen aufnimmt, hängt nur von den Trägheitsmomenten und den Winkelgeschwindigkeiten ab.",
+            "why": "Prüft die Wärme, wenn beide Scheiben schon drehen."
+          },
+          "torque": {
+            "title": "Reibmoment bei 20 N: 0.5 N·m",
+            "setting": "Scheiben von 15 cm Radius, mit 20 N gepresst.",
+            "reads": "Mechanics Map: Das Reibmoment einer vollen Kreisfläche ist zwei Drittel mal Reibungszahl mal Kraft mal Radius. Gopinath und Mayuram rechnen eine Kupplung mit der Reibungszahl 0.25.",
+            "why": "Prüft das Drehmoment der Reibung."
+          },
+          "against": {
+            "title": "Gegeneinander: alles wird Wärme, 88.8 J",
+            "setting": "Zwei gleiche Scheiben von 2 kg, beide mit 600 U/min, aber gegeneinander.",
+            "reads": "Wikipedia: Bleiben zwei Körper beim Stoss aneinander haften, verlieren sie ½·mₐ·m_b/(mₐ + m_b)·|uₐ − u_b|² an Bewegungsenergie.",
+            "why": "Prüft die Wärme gegen die Formel des Stosses, bei dem zwei Körper haften bleiben.",
+            "step": "Beim Drehen treten Trägheitsmomente an die Stelle der Massen und Winkelgeschwindigkeiten an die Stelle der Geschwindigkeiten. Zwischen +600 und −600 U/min liegen 1200 U/min, das sind 125.7 rad/s; mit 0.0225 kg·m² für jede Scheibe gibt das 88.8 J, so viel, wie beide vorher hatten."
+          }
+        }
+      },
+      "symbols": {
+        "spinup_I1": "Trägheitsmoment von Scheibe 1",
+        "spinup_I2": "Trägheitsmoment von Scheibe 2",
+        "spinup_w1": "Winkelgeschwindigkeit von Scheibe 1",
+        "spinup_w2": "Winkelgeschwindigkeit von Scheibe 2",
+        "spinup_T": "Drehmoment der Reibung",
+        "spinup_Q": "Wärme",
+        "spinup_n": "gemeinsame Drehzahl",
+        "spinup_n1": "Drehzahl von Scheibe 1",
+        "spinup_E": "Bewegungsenergie vor dem Pressen",
+        "spinup_t": "Reibdauer",
+        "spinup_mu": "Reibungszahl",
+        "spinup_F": "Presskraft",
+        "spinup_R": "Radius der Scheiben"
+      }
+    }
+  }
+}

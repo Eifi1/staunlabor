@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "lavalamp": {
+      "at": {
+        "lamp": "Un morceau de cire repose dans un verre plein d’eau, au-dessus d’une ampoule allumée. Au bout d’un moment, une boule se détache du fond et monte. Elle reste un temps en haut, puis redescend. Et ainsi de suite, tant que la lampe est allumée.",
+        "page": "Ici, ce sont trois boules de cire : une petite, une moyenne et une grande. L’eau est chaude en bas, plus fraîche en haut. Vous réglez les deux, ainsi que le poids de la cire."
+      },
+      "view_lamp": "Lampe à lave avec trois boules de cire de tailles différentes dans l’eau ; dans chaque boule, une flèche montre si elle est plus légère ou plus lourde que l’eau à côté",
+      "view_chart": "Graphique : la densité de la cire et de l’eau de 28 à 68 °C ; la ligne de la cire descend plus vite et croise celle de l’eau",
+      "play": {
+        "title": "Régler la lampe",
+        "hint": "Attendez que la petite boule monte. Rendez ensuite la lampe trop froide ou trop chaude.",
+        "caption": "La flèche dans une boule montre de quel côté elle est poussée. Au fond et tout en haut, la boule reste jusqu’à ce que la flèche se retourne. Sur la ligne en tirets, l’eau est juste assez chaude pour qu’une cire de même température pèse autant qu’elle.",
+        "chart_caption": "Le point plein est la boule moyenne, l’anneau l’eau à côté d’elle. Quand le point est plus bas que l’anneau, la boule monte. La bande grise va de la température en haut de la lampe à celle du bas.",
+        "speeds": {
+          "x1": "Temps réel",
+          "x20": "20 fois plus vite",
+          "x60": "60 fois plus vite"
+        },
+        "lamps": {
+          "right": "Lampe qui marche",
+          "cool": "Trop froide",
+          "hot": "Trop chaude"
+        },
+        "foot_c": "Eau en bas",
+        "drop_k": "Plus fraîche en haut de",
+        "heavy_pct": "Liquide lourd dans la cire",
+        "heavy_hint": "Sa part du poids. Sans lui, la cire flotte toujours.",
+        "tiles": {
+          "even": "Même poids à",
+          "at_foot": "Cire moins eau, en bas",
+          "at_top": "Cire moins eau, en haut",
+          "small": "Un tour, petite boule",
+          "middle": "Un tour, boule moyenne",
+          "large": "Un tour, grande boule"
+        },
+        "no_round": {
+          "lies": "reste en bas",
+          "floats": "reste en haut",
+          "goes": "fait demi-tour en route"
+        },
+        "status": {
+          "warms": "La boule moyenne est au fond et se réchauffe : {{t}} °C. À {{go}} °C, elle monte.",
+          "rises": "La boule moyenne monte, à {{t}} °C.",
+          "cools": "La boule moyenne est en haut et refroidit : {{t}} °C. À {{go}} °C, elle descend.",
+          "sinks": "La boule moyenne descend, à {{t}} °C.",
+          "turns": "La boule moyenne est à {{t}} °C. Dans cette lampe, elle fait demi-tour avant l’autre bout.",
+          "lies": "Même en bas, où l’eau est la plus chaude, cette cire ne devient pas plus légère que l’eau : elle descend et reste au fond.",
+          "floats": "Même en haut, où l’eau est la plus fraîche, cette cire ne devient pas plus lourde que l’eau : elle monte et reste en haut."
+        }
+      },
+      "scene": {
+        "even": "{{t}} °C : même poids",
+        "top": "en haut {{t}} °C",
+        "foot": "en bas {{t}} °C",
+        "lighter": "plus légère que l’eau à côté",
+        "heavier": "plus lourde que l’eau à côté"
+      },
+      "chart": {
+        "wax": "cire avec liquide lourd",
+        "water": "eau",
+        "axis": "Température en °C ; à gauche, g par litre"
+      },
+      "model": {
+        "expands": "Ce qui chauffe se dilate : un litre pèse moins. C’est vrai de la cire comme de l’eau, mais la cire se dilate environ deux fois plus. En chauffant, elle s’allège donc plus vite que l’eau.",
+        "even": "Il existe donc une température où les deux pèsent autant : 49,3 °C dans cette lampe. Plus froide, la cire coule dans une eau aussi chaude qu’elle ; plus chaude, elle flotte. L’écart n’est jamais grand : un degré à côté fait un demi-gramme sur un litre qui pèse environ un kilogramme.",
+        "push": "Voilà la force qui pousse une boule vers le haut. Ce qui compte, c’est l’eau juste à côté d’elle. Si la cire est plus dense que cette eau, F est négative et la boule descend.",
+        "round": "En bas, l’eau est à plus de 49,3 °C, en haut à moins. Une boule posée au fond se réchauffe, devient plus légère que l’eau et monte. En haut, elle cède sa chaleur, devient plus lourde que l’eau et descend. En bas, tout recommence.",
+        "warms": "La boule s’approche de la température de l’eau, vite d’abord, puis de plus en plus lentement. En un temps τ, l’écart se réduit à un peu plus d’un tiers.",
+        "waits": "Un tour n’est presque que de l’attente. Dans le modèle, la boule moyenne met 6,2 minutes, dont 93 % passées au fond ou en haut ; la montée dure 13 secondes. La grande boule est deux fois plus large que la petite et met 3,6 fois plus de temps, car la chaleur a plus de chemin à faire et plus de cire à réchauffer."
+      },
+      "computed": {
+        "stuff": "La paraffine liquide pure ne pèse que 769 g par litre à 40 °C et flotte toujours. On calcule avec l’octadécane, une paraffine aux propriétés bien mesurées, et avec le tétrachlorométhane. C’est le liquide lourd du brevet de la lampe, de 1968, environ 60 % plus dense que l’eau. Il est toxique ; les lampes destinées aux États-Unis n’en contiennent plus depuis 1970. De quoi la cire est faite aujourd’hui, les fabricants le gardent secret.",
+        "mix": "La densité du mélange : les deux volumes s’ajoutent. La densité de l’eau suit une formule de Kell, de 1975.",
+        "lag": "Voilà le temps qu’il faut à une boule pour se réchauffer. La chaleur doit traverser la mince couche d’eau autour de la boule, puis la cire elle-même. Pour l’eau vaut une formule de Ranz et Marshall : quand la boule bouge, cela va plus vite.",
+        "moves": "Le mouvement de la boule. Un peu d’eau bouge avec elle, la moitié de ce qu’elle déplace. La résistance vient de la formule de Schiller et Naumann.",
+        "numbers": "Dans le modèle, la boule moyenne quitte le fond à 52,6 °C et le haut à 45,7 °C. Un tour dure 3,2 minutes pour la petite boule et 11,8 pour la grande. On calcule par pas d’un vingtième de seconde.",
+        "left_out": "Dans une vraie lampe, la cire du fond forme une seule masse, s’étire en colonnes et se pince ; la tension superficielle décide de la taille des gouttes, et une spirale de fil métallique au fond les aide à se réunir. Ici, ce sont des boules qui s’ignorent. Leurs tailles, les 20 cm de trajet et le refroidissement régulier de l’eau vers le haut sont notre choix, comme la part du liquide lourd, 45,4 %. Ne sont pas calculés les courants dans l’eau, ceux à l’intérieur des boules et la mise en chauffe de la lampe. Autour d’une boule au repos, l’eau est ici tout à fait immobile. En réalité, elle se met en mouvement à côté d’elle et apporte ou emporte la chaleur plus vite : d’après une formule usuelle, les attentes seraient plus courtes d’un peu plus de 40 %. L’octadécane pur fond dès 28 °C, le mélange de cette page encore plus tôt ; la cire d’une vraie lampe est solide ou très épaisse à température ambiante."
+      },
+      "sweet": {
+        "difference": "Ce n’est pas la chaleur qui fait marcher la lampe, c’est la différence. Si l’eau est trop chaude partout, la cire flotte en haut et y reste. Si elle est trop froide partout, la cire reste au fond. La lampe ne marche que si la température où les deux pèsent autant se trouve entre celle du bas et celle du haut. La chaleur doit entrer par le bas et ressortir par le haut.",
+        "recipe": "Il faut pour cela que la cire pèse presque exactement autant que l’eau. Un dixième de pour cent de liquide lourd en plus déplace déjà la température de 1,3 degré, un pour cent entier de 14 degrés : la cire resterait alors au fond de cette lampe.",
+        "over": "À 49,3 °C, une boule ne monte pas encore. L’eau du bas est chaude elle aussi, donc légère ; la boule doit atteindre 52,6 °C pour être plus légère encore. En haut, à l’inverse, elle doit refroidir jusqu’à 45,7 °C. Une fois partie, l’eau autour d’elle est plus fraîche et plus lourde à chaque centimètre, et cela la pousse toujours vers le haut.",
+        "wait": "Voilà combien de temps une boule attend à un bout de la lampe, jusqu’à passer de la température T₁ à T₂. Plus T₂ est proche de la température de l’eau, plus l’attente est longue.",
+        "real": "En 2009, Balázs Gyüre et Imre Jánosi, de Budapest, ont décrit une lampe d’eau salée et d’huile de silicone, chauffée en bas et refroidie en haut. Là aussi, des bulles chaudes montaient, restaient un moment en haut et redescendaient froides, d’après un article à son sujet pendant deux semaines, comme une horloge. Dans une lampe du commerce, tout est moins régulier.",
+        "link_convection": "Même sans cire, un liquide chauffé par le bas se met en mouvement :",
+        "link_lake": "Sous quatre degrés, l’eau fait le contraire et s’allège en refroidissant :"
+      },
+      "symbols": {
+        "F": "force vers le haut sur la boule",
+        "rhoW": "densité de l’eau à côté de la boule",
+        "rho": "densité de la cire",
+        "V": "volume de la boule",
+        "g": "accélération de la pesanteur",
+        "T": "température de la boule",
+        "Tw": "température de l’eau à côté d’elle",
+        "t": "temps",
+        "tau": "temps où l’écart se réduit à un peu plus d’un tiers",
+        "h": "part du liquide lourd dans le poids",
+        "rhoL": "densité de la cire pure",
+        "rhoS": "densité du liquide lourd",
+        "c": "chaleur qui réchauffe un kilogramme d’un degré",
+        "R": "rayon de la boule",
+        "alpha": "transfert de chaleur par l’eau au contact de la boule",
+        "lambda": "conductivité thermique de la cire",
+        "v": "vitesse vers le haut",
+        "W": "résistance de l’eau",
+        "tWait": "temps d’attente",
+        "T1": "température de la boule au début",
+        "T2": "température où elle se détache"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "lavalamp_T": "température",
+        "lavalamp_T0": "température où les deux pèsent autant",
+        "lavalamp_rho": "densité de la cire",
+        "lavalamp_rhoW": "densité de l’eau",
+        "lavalamp_rhoL": "densité de la cire pure",
+        "lavalamp_rhoS": "densité du liquide lourd",
+        "lavalamp_h": "part du liquide lourd dans le poids",
+        "lavalamp_beta": "dilatation de l’eau",
+        "lavalamp_t": "temps",
+        "lavalamp_Tw": "température de l’eau",
+        "lavalamp_tau": "temps que met la boule à se réchauffer",
+        "lavalamp_V": "volume de la boule",
+        "lavalamp_v": "vitesse",
+        "lavalamp_F": "force vers le haut",
+        "lavalamp_W": "résistance de l’eau"
+      },
+      "cases": {
+        "lavalamp": {
+          "works": {
+            "title": "La lampe marche de 45 à 50 °C",
+            "setting": "La lampe de la page.",
+            "reads": "La température où la cire et l’eau pèsent autant.",
+            "why": "Vérifie que le modèle bascule là où, selon le brevet, la lampe marche. Nous avons choisi la part du liquide lourd pour cela ; toute la plage du brevet est admise, 2,5 degrés en plus ou en moins."
+          },
+          "water": {
+            "title": "À 50 °C, l’eau se dilate de 0,45 pour mille par degré",
+            "setting": "Eau à 50 °C partout.",
+            "reads": "De combien l’eau s’allège de 49 à 51 °C, par degré.",
+            "why": "Vérifie la formule de la densité de l’eau sur une table. Ses valeurs sont arrondies ; 2 % sont admis."
+          },
+          "heavy": {
+            "title": "Le liquide lourd est 60 % plus dense que l’eau",
+            "setting": "La lampe de la page.",
+            "reads": "La densité du tétrachlorométhane sur celle de l’eau, à 20 °C toutes deux.",
+            "why": "Vérifie le liquide qui alourdit la cire. La source dit « environ 60 % » ; 1 % est admis."
+          },
+          "even": {
+            "title": "Même poids à 49,3 °C, à la main",
+            "setting": "La lampe de la page.",
+            "reads": "La température où la cire et l’eau pèsent autant.",
+            "why": "Vérifie où les deux lignes se croisent, avec les densités de l’eau du NIST, l’institut américain des normes. Un pour mille est admis.",
+            "step": "À 45 °C, un litre de cire pèse 2,24 g de plus que l’eau, à 50 °C 0,38 g de moins. Reliés par une droite : 45 + 5 · 2,24/(2,24 + 0,38) = 49,28 °C."
+          },
+          "lighter": {
+            "title": "En bas, la cire est plus légère de 2,8 g",
+            "setting": "Eau en bas à 55 °C.",
+            "reads": "De combien un litre de cire à 55 °C est plus léger qu’un litre d’eau.",
+            "why": "Vérifie la petite différence qui fait marcher la lampe. 2 pour mille sont admis.",
+            "step": "Cire : 1/(0,546/758,7 + 0,454/1524,9) = 982,9 g. Eau : 985,7 g. Différence : 2,8 g."
+          },
+          "round": {
+            "title": "Un tour de la boule moyenne : 6,2 minutes",
+            "setting": "La lampe de la page.",
+            "reads": "Un tour de la boule moyenne, de fond à fond.",
+            "why": "Vérifie ensemble le réchauffement, la montée, le refroidissement et la descente, par une seconde méthode de calcul. 3 pour mille sont admis.",
+            "step": "Les mêmes équations de température et de mouvement, pas à pas selon Heun, 50 pas par seconde, d’un départ au suivant : 6,21 minutes."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "experiments": {
+    "randomparking": {
+      "view_street": "Une rue vue d’en haut, sur quatre lignes au plus, avec des voitures garées le long du trottoir et les trous entre elles",
+      "view_gaps": "Tous les trous en barres, le plus long d’abord, à côté de la longueur d’une voiture",
+      "view_filling": "La part occupée d’une longue rue à mesure que passent les voitures",
+      "at": {
+        "street": "Aucune place n’est peinte le long de ce trottoir. Chaque voiture arrive à un endroit tiré au sort. S’il y a de la place, elle y reste pour toujours. Sinon, elle repart et ne revient pas.",
+        "compare": "À un moment, plus aucune voiture ne tient, alors qu’une bonne partie de la rue est libre. Comparez avec des voitures qui se collent les unes aux autres, et avec des places peintes."
+      },
+      "street": {
+        "caption": "La rue continue à la ligne suivante, comme un texte. En couleur de fond : les trous où une voiture tient encore. Tant que la rue n’est pas pleine, la dernière voiture arrivée a sa propre couleur."
+      },
+      "gaps": {
+        "open": "trou où une voiture tient",
+        "short": "trou trop court",
+        "car": "longueur d’une voiture",
+        "axis": "trous, le plus long d’abord",
+        "caption": "À gauche, en longueurs de voiture. Les trous de plus de deux longueurs sont coupés en haut. Quand les voitures se touchent, il n’y a pas de barres."
+      },
+      "filling": {
+        "axis": "voitures arrivées par longueur de voiture",
+        "percent": "{{value}} %",
+        "caption": "D’un trait à l’autre, il y a dix fois plus de voitures. En pointillé : le remplissage final d’une longue rue, en moyenne."
+      },
+      "play": {
+        "title": "Se garer jusqu’à ce que rien n’aille plus",
+        "hint": "Laissez venir les voitures, ou tirez une nouvelle rue au sort. Y en a-t-il une qui se remplit entièrement ?",
+        "again": "Nouvelle rue",
+        "way": "Comment les voitures se garent",
+        "way_random": "Au hasard",
+        "way_close": "Collées",
+        "way_bays": "En places",
+        "street": "Rue, en longueurs de voiture",
+        "street_hint": "Toutes les voitures ont la même longueur.",
+        "bay": "Place, en longueurs de voiture",
+        "bay_hint": "À 1, la place est exactement aussi longue que la voiture.",
+        "cars_tile": "Voitures garées",
+        "average_tile": "Voitures en moyenne, garées au hasard",
+        "longest_tile": "Trou le plus long, en longueurs de voiture",
+        "away_tile": "Ont cherché en vain",
+        "status": {
+          "empty": "La rue est vide.",
+          "so": "Voitures : {{cars}}. Occupé : {{covered}} %.",
+          "looking": "Ont cherché en vain : {{away}}. Trous où une voiture tient encore : {{open}}.",
+          "full": "Ont cherché en vain : {{away}}. Plus aucune ne tient, car le trou le plus long mesure {{gap}} longueur de voiture.",
+          "close": "Chaque voiture se colle à la précédente.",
+          "close_full": "On ne peut pas faire plus plein. Mais aucune voiture du milieu ne pourrait ressortir.",
+          "bays": "Places libres : {{open}}.",
+          "bays_full": "Toutes les places sont prises. Au hasard, il y aurait en moyenne {{average}} voitures."
+        }
+      },
+      "sweet": {
+        "answer": "Environ les trois quarts de ce qui tiendrait pare-chocs contre pare-chocs. Sur 40 longueurs de voiture, ce sont dans ce modèle 29,7 voitures en moyenne, et de 28 à 31 dans neuf rues sur dix. Un quart de la rue reste libre, mais en morceaux : chaque trou est plus court qu’une voiture. Aucune voiture ne se décale, on ne peut donc pas réunir cette place.",
+        "slow": "Au début, tout va vite. Quand une voiture par longueur de voiture est arrivée, une longue rue est déjà occupée en moyenne à 47,1 %, après dix à 71,6 %, après cent à 74,4 %. Les derniers trous sont à peine plus longs qu’une voiture, et presque personne ne tombe dessus. Le temps de remplir 40 longueurs, environ 700 voitures ou plus ont cherché en vain dans la moitié des cas.",
+        "bays": "Vaut-il la peine de peindre des places ? Dans ce modèle oui, sur une longue rue, tant qu’une place mesure au plus environ 1,34 longueur de voiture. Des places plus longues gaspillent plus que le hasard. Sur une rue courte, tout dépend du nombre de places entières qui tiennent : sur 10 longueurs de voiture, 7 places de 1,3, contre 7,2 voitures en moyenne garées au hasard.",
+        "london": "Les vraies rues sont différentes. À Londres, on a mesuré {{gaps}} trous entre des voitures garées, larges de {{width}} cm en moyenne. Le modèle simple du hasard ne leur correspondait pas : il donne surtout de très petits trous, alors qu’à Londres ceux-ci étaient rares. C’est que personne ne se gare à l’aveugle, et qu’il faut de la place pour manœuvrer.",
+        "molecules": "L’idée convient mieux à des particules qui heurtent une surface et y restent collées, des protéines par exemple. Dans le modèle le plus simple, elles ne s’écartent pas non plus. Pour des disques ronds sur une surface, tout s’arrête alors dès {{discs}} %."
+      },
+      "model": {
+        "intro": "Le modèle est celui du mathématicien hongrois Alfréd Rényi (1958). Toutes les voitures ont la même longueur, et chaque endroit du trottoir est aussi probable qu’un autre. Celle qui toucherait une voiture garée repart.",
+        "average": "Voilà combien de voitures sont là à la fin, en moyenne, dans une rue de L longueurs de voiture. La part m d’une très longue rue vaut 0,7476. Dans une rue courte, c’est un peu moins : 74,1 % pour 40 longueurs.",
+        "late": "Voilà ce qui manque encore quand a voitures par longueur de voiture sont arrivées. Cela vaut pour a grand : dix fois plus de voitures laissent un dixième de ce qui manquait.",
+        "left_out": "On laisse de côté que les voitures n’ont pas toutes la même longueur, qu’il faut pour se garer plus que la longueur de la voiture, que les conducteurs cherchent un bon endroit et que les voitures repartent.",
+        "packing_link": "Des billes qui peuvent glisser se tassent bien mieux :",
+        "parking_link": "La place qu’il faut vraiment pour se garer :",
+        "poissonrain_link": "Là non plus, le hasard ne répartit pas également :"
+      },
+      "computed": {
+        "draws": "La page n’essaie pas un endroit après l’autre, car vers la fin souvent des centaines d’essais échoueraient. Elle tire l’endroit directement parmi ceux qui restent possibles. Elle tire aussi le nombre de voitures arrivées en vain auparavant. Cela donne des rues avec les mêmes probabilités. La première rue porte le numéro 1958, d’après l’article de Rényi. Avec 28 voitures, elle est au-dessous de la moyenne.",
+        "filling": "Voilà comment une longue rue est remplie en moyenne quand a voitures par longueur de voiture sont arrivées. Pour a de plus en plus grand, on obtient m, la constante de Rényi. La page le calcule en 200 pas.",
+        "others": "Collées : chaque voiture avance jusqu’à toucher la précédente. En places, chaque voiture est au milieu de la sienne, et les places se remplissent dans un ordre tiré au sort. Ce sont deux comparaisons de cette page, pas des mesures.",
+        "sources": "L’article de Rényi lui-même n’a pas été lu. Ses formules se trouvent dans MathWorld, dans Wikipédia et dans une synthèse de Julian Talbot et d’autres (1999). Les chiffres de Londres sont de S. Rawal et G. J. Rodgers (2005), repris ici d’articles de A. Y. Abul-Magd et de M. Girardi."
+      },
+      "symbols": {
+        "M": "voitures à la fin, en moyenne",
+        "L": "longueur de la rue en longueurs de voiture",
+        "m": "constante de Rényi, 0,7476 : part occupée à la fin dans une très longue rue",
+        "theta": "part occupée quand a voitures par longueur de voiture sont arrivées",
+        "a": "voitures arrivées par longueur de voiture",
+        "f": "intégrale intérieure : elle compte à quelle vitesse les trous raccourcissent",
+        "u": "voitures par longueur de voiture arrivées jusque-là",
+        "v": "variable de la somme de 0 à u"
+      }
+    },
+    "checks": {
+      "cases": {
+        "randomparking": {
+          "limit": {
+            "title": "Longue rue : occupée à 74,76 %",
+            "setting": "Rien à régler : le nombre vaut pour une rue sans fin.",
+            "reads": "L’intégrale telle que la donne la source.",
+            "why": "Vérifie le calcul de la page avec la constante de Rényi. La source donne 0,7475979."
+          },
+          "average": {
+            "title": "40 longueurs de voiture : 29,65 voitures en moyenne",
+            "setting": "40 longueurs de voiture, garées au hasard.",
+            "reads": "La constante de Rényi fois 41, moins 1.",
+            "why": "Vérifie les rues tirées au sort avec la moyenne. On compte 1000 rues, il reste donc un petit écart."
+          },
+          "late": {
+            "title": "Après 100 voitures par longueur, il manque 0,32 %",
+            "setting": "Rien à régler : le nombre appartient à la courbe sous « Le tour ».",
+            "reads": "La formule pour les temps tardifs, avec a = 100.",
+            "why": "Vérifie avec quelle lenteur se remplissent les derniers trous."
+          },
+          "three": {
+            "title": "Trois longueurs de voiture : toujours deux voitures",
+            "setting": "3 longueurs de voiture, garées au hasard.",
+            "reads": "1 plus 2/2 fois l’intégrale des moyennes de 0 à 2.",
+            "why": "Vérifie les rues tirées au sort dans un cas sans hasard. Une troisième voiture ne tiendrait que si la première était exactement au bon point.",
+            "step": "Au-dessous d’une longueur, aucune voiture ne tient ; de 1 à 2, exactement une. L’intégrale des moyennes de 0 à 2 vaut donc 1. La règle de la source donne 1 + 2/2 · 1 = 2."
+          },
+          "four": {
+            "title": "Quatre longueurs de voiture : 2,74 voitures en moyenne",
+            "setting": "4 longueurs de voiture, garées au hasard.",
+            "reads": "1 plus 2/3 fois l’intégrale des moyennes de 0 à 3.",
+            "why": "Vérifie les rues tirées au sort là où le hasard décide entre deux et trois voitures. On compte 1000 rues.",
+            "step": "Entre 2 et 3 longueurs, la règle de la source donne 3 − 2/(x − 1). Son intégrale est 3 − 2 ln 2, et il s’ajoute 1 de 0 à 2. En tout : 1 + 2/3 · (4 − 1,386) = 2,742."
+          }
+        }
+      },
+      "symbols": {
+        "randomparking_m": "part occupée à la fin dans une rue sans fin",
+        "randomparking_f": "intégrale intérieure",
+        "randomparking_x": "voitures arrivées par longueur de voiture",
+        "randomparking_y": "variable de la somme de 0 à x",
+        "randomparking_M": "voitures à la fin, en moyenne",
+        "randomparking_L": "longueur de la rue en longueurs de voiture",
+        "randomparking_theta": "part occupée quand a voitures par longueur de voiture sont arrivées",
+        "randomparking_a": "voitures arrivées par longueur de voiture",
+        "randomparking_gamma": "constante d’Euler, 0,5772",
+        "randomparking_ln": "logarithme naturel de 2, 0,693"
+      }
+    }
+  }
+}

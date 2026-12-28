@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "ollie": {
+      "at": {
+        "jump": "Egy gördeszka a gördeszkással együtt a levegőbe ugrik, pedig ő sehol sem fogja. Mintha a lábához tapadna. Pedig először lefelé tapossa: a hátsó vége a talajhoz csapódik.",
+        "act": "Ugrassa meg, lassítva. Állítsa be, milyen gyorsan csapódik le a hátsó vég, és mekkora erővel nyom utána az elülső láb. Vízszintes lesz a deszka, amíg a gördeszkás még a levegőben van?",
+        "history": "Az ugrás neve ollie, Alan Gelfand beceneve után, aki 1978-ban lekerekített medencékben mutatta be. Rodney Mullen 1982-ben sík talajon adta elő. Ez az oldal kiszámolja, miért sikerül; nem útmutató."
+      },
+      "view_scene": "Gördeszka és gördeszkás ugrás közben, oldalról",
+      "view_heights": "Milyen magasra emelkedik a deszka és a gördeszkás az idő során",
+      "view_trick": "A vízszintes deszka magassága az elülső láb nyomása szerint",
+      "heights": {
+        "axis": "A tömegközéppont emelkedése, cm",
+        "time": "másodperc a csapás óta",
+        "board": "deszka",
+        "rider": "gördeszkás",
+        "caption": "Az oldal kezdő ugrásában a deszka többet emelkedik, mint a gördeszkás tömegközéppontja: közben a lábak behajlanak. A deszka magassága a gurulástól számít, a gördeszkásé az elugrástól. A pontozott vonalnál a deszka vízszintes."
+      },
+      "trick": {
+        "axis": "Kerekek a talaj felett, vízszintesen, cm",
+        "force": "az elülső láb nyomása, N",
+        "taped": "csiszolóvászonnal",
+        "bare": "súrlódás nélkül",
+        "caption": "Az oldal kezdő csapására. Az egyes görbéktől balra a láb túl gyengén nyom: a deszka leér, mielőtt vízszintes lenne. A pont az oldal ugrása."
+      },
+      "play": {
+        "title": "Lecsapni és kiegyenesíteni",
+        "hint": "Minden csúszka a következő ugrásra érvényes. Ha az eszköze kevesebb mozgást kér, rögtön azt a pillanatot látja, amikor a deszka vízszintes.",
+        "jump": "Ugrás",
+        "caption": "Méretarányosan, ahogy az látja, aki mellette halad. A pont a gördeszkásban a tömegközéppontja. Nyilak: hátul a talaj csapása, aztán az elülső láb nyomása és a súrlódás, amely a deszkát az orra felé húzza. A test és a csapásig tartó mozdulat vázlat.",
+        "tail_m_s": "A hátsó vég csapása",
+        "tail_m_s_hint": "ilyen gyorsan éri a talajt",
+        "foot_n": "Az elülső láb nyomása",
+        "foot_n_hint": "merőlegesen a deszkára, amíg vízszintes nem lesz; 10 N nagyjából 1 kg súlya",
+        "foot_m": "Elülső láb a közép előtt",
+        "foot_m_hint": "előrébb ugyanaz a nyomás jobban forgat",
+        "grip": "Súrlódási együttható",
+        "grip_hint": "cipő a csiszolóvásznon; 0: teljesen sima",
+        "jump_m": "A gördeszkás ugrása",
+        "jump_m_hint": "ennyit emelkedik a tömegközéppontja",
+        "blow": "A talaj csapása",
+        "rise": "Utána a deszka emelkedik",
+        "turn": "Forgás utána",
+        "level": "Vízszintes ennyi idő után",
+        "height": "A kerekek magassága ekkor",
+        "bare": "Magasság súrlódás nélkül",
+        "status": {
+          "ready": "A deszka gurul, mindkét láb rajta áll.",
+          "popping": "A hátsó láb lenyomja a végét: a deszka a hátsó kerekek körül billen.",
+          "pressed": "{{t}} s a csapás után, az orr {{tilt}}°-on. Az elülső láb lenyomja, a hátsó a levegőben van.",
+          "free": "{{t}} s a csapás után, az orr {{tilt}}°-on. Egyik láb sem nyom, a deszka tovább forog.",
+          "fits": "Vízszintes {{t}} s után, a kerekek {{height}} cm-re a talajtól. A gördeszkás tömegközéppontjától a deszkáig {{legs}} cm: ebben a pillanatban a láb elér odáig.",
+          "tight": "Vízszintes {{t}} s után, a kerekek {{height}} cm-re a talajtól. A gördeszkásnak {{legs}} cm marad a tömegközéppontjáig: ennyire nem hajlik be a láb. Magasabbra kellene ugrania.",
+          "far": "Vízszintes {{t}} s után, a kerekek {{height}} cm-re a talajtól. A gördeszkás tömegközéppontjáig {{legs}} cm: ilyen hosszú láb nincs, a talpak elveszítik a deszkát.",
+          "late": "Vízszintes {{t}} s után, a kerekek {{height}} cm-re a talajtól. Túl késő: a gördeszkás már újra lent van.",
+          "fell": "{{t}} s után újra a talajon, az orr {{tilt}}°-on: az elülső láb nem fordította időben vízszintesbe a deszkát.",
+          "untouched": "{{t}} s után újra a talajon, az orr {{tilt}}°-on: elülső láb nélkül a deszka nem lesz vízszintes."
+        }
+      },
+      "model": {
+        "intro": "A hátsó láb a hátsó kerekek körül billenti a deszkát. Amikor a vége a talajhoz ér, a talaj visszalök. Ez a csapás a tömegközéppont mögött hat, ezért kétfélét tesz: feldobja az egész deszkát, és fékezi a forgását.",
+        "shares": "A P csapás felfelé irányuló sebességet ad a tömegközéppontnak, egy könnyű deszkának többet, mint egy nehéznek. Mivel L távolságra a tömegközéppont mögött hat, egyúttal forgást is elvesz.",
+        "blow": "Ekkora a csapás, ha a vég sebességének e részével pattan vissza. Az e értéke az oldalon 0,8, mint a tanulmányban, amelyre támaszkodik.",
+        "numbers": "Az oldal ugrásában a vég 2,3 m/s-mal csapódik le. A deszka ekkor 34°-on áll, és a tömegközéppontja már 1,8 m/s-mal emelkedik, mert a deszka forog. A 2,7 N·s-os csapás ebből 2,9 m/s-ot csinál. A másodpercenkénti 634° forgásból 167 marad.",
+        "foot": "A deszka most repül, de tovább forog. Ha egyik láb sem nyomja, ebben a modellben 121°-on álló orral ér le, a függőlegesen túl. Az elülső láb visszafordítja, mert a közép előtt áll és nyom. Közben előrecsúszik, és az érdes csiszolóvászon magával húzza a deszkát.",
+        "force": "Ennyi erő jön felfelé az elülső lábtól. A nyomása részben lefelé mutat, a súrlódás részben felfelé. Ha F negatív, a kiegyenesítés magasságba kerül.",
+        "grip": "0,8-es súrlódási együtthatónál a láb csak akkor emeli a deszkát, ha az 51°-nál meredekebb. Az oldal ugrásában legfeljebb 40°-ig jut. A súrlódás tehát nem emeli, hanem olcsóbbá teszi a nyomást: 100 N nyomásból ott 76 mutat lefelé, és a súrlódás 52-t visszaad.",
+        "rider": "A gördeszkás a maga erejéből ugrik. Itt a tömegközéppontja 20 cm-t emelkedik, a deszka pedig 45 cm-rel a talaj felett vízszintes. Ez azért megy, mert felhúzza a lábát: a tömegközépponttól a deszkáig ekkor még 82 cm van. A lábak a deszkával együtt emelkednek, nem ők viszik.",
+        "chosen": "A deszka tömege (2,377 kg), tehetetlenségi nyomatéka (0,122 kg·m²) és alakja, a súrlódási együttható és a lábak határai (46,6 cm és 1,13 m) a Delfti Műszaki Egyetem 2023-as tanulmányából és annak programjából származnak. A csapás sebességét, az elülső láb nyomását és helyét, valamint a gördeszkás ugrását mi választottuk."
+      },
+      "computed": {
+        "tilt": "Az elülső láb egyenletesen fékezi a forgást, majd megfordítja. A deszka akkor vízszintes, amikor θ nulla, az oldal ugrásában 0,26 s után.",
+        "height": "A tömegközéppont magassága: egy dobás, és hozzá az, amit a láb ad vagy elvesz. Az integrál minden erőt azzal az idővel számol, amely utána még hátravan; 40 sávban számítjuk ki.",
+        "catch": "Amikor a deszka vízszintes, a hátsó láb ráér és megállítja a forgást. Ez is lefelé nyomja egy kicsit; utána ebben a modellben szabadon repül. A gördeszkás akkor ért földet, amikor a tömegközéppontja újra olyan alacsonyan van, mint elugráskor.",
+        "left_out": "Kimarad: minden, ami előre-hátra történik, a deszka itt mindig a gördeszkás alatt marad; a fa hajlása; hogy egy valódi láb hol erősebben, hol gyengébben nyom, és közben vándorol; hogy a súrlódás a deszka tetején hat, 1,5 cm-rel a tömegközéppont felett.",
+        "study": "A tanulmány egy sokkal teljesebb számítással a legmagasabb ollie-t keresi: a deszka 88 cm, a gördeszkás tömegközéppontja 27 cm. Az ottani csapás, másodpercenként 1082°, az oldal deszkáját 116 cm-re vinné, többre, mint amennyit a lábak megengednek. Mindkettő számított, nem mért."
+      },
+      "sweet": {
+        "answer": "A taposás és a talaj dobja fel. A hátsó láb a hátsó kerekek körül billenti a deszkát, és a közepe közben már emelkedik. Amikor a vége a talajhoz csapódik, a visszalökés tovább gyorsítja felfelé, és fékezi a forgását. Az elülső láb vízszintesbe fordítja, a felhúzott lábak pedig vele emelkednek. Semminek sem kell ragadnia.",
+        "force": "Az elülső lábon múlik. Ha az oldal ugrásában 6,2 N-nál gyengébben nyom, a deszka leér, mielőtt vízszintes lenne. A legmagasabbra körülbelül 16 N-nal jut, 46 cm-re. 50 N-nal hamarabb vízszintes, de csak 35 cm magasan: a láb lenyomja.",
+        "glue": "Minden súrlódás nélkül az oldal deszkája 45 helyett 32 cm-re jutna. A csiszolóvászon tehát nem a lábhoz rögzíti, hanem magasságot takarít meg.",
+        "sweetspot": "Mit tesz egy ütés egy rúddal, attól függően, hol éri:",
+        "wheelie": "Egy motorkerékpár is felágaskodik a hátsó kereke körül:"
+      },
+      "symbols": {
+        "P": "a talaj csapása, erőlökés: erő szorozva az időtartammal",
+        "m": "a deszka tömege",
+        "L": "a hátsó vég és a tömegközéppont távolsága a talaj mentén",
+        "I": "a deszka tehetetlenségi nyomatéka a kereszttengelye körül",
+        "u": "a tömegközéppont sebessége felfelé, a csapás előtt és után",
+        "omega": "a deszka forgása, orral felfelé, a csapás előtt és után",
+        "e": "sebességének az a része, amellyel a vég visszapattan",
+        "v": "a hátsó vég sebessége a csapáskor",
+        "F": "az elülső láb ereje felfelé",
+        "N": "az elülső láb nyomása, merőlegesen a deszkára",
+        "mu": "súrlódási együttható cipő és deszka között",
+        "theta": "a deszka dőlése, orral felfelé",
+        "theta1": "dőlés a csapáskor",
+        "omega1": "forgás a csapás után",
+        "s": "az elülső láb távolsága a középtől",
+        "t": "a csapás óta eltelt idő",
+        "y": "a tömegközéppont magassága",
+        "y1": "a tömegközéppont magassága a csapáskor",
+        "u1": "sebesség felfelé a csapás után",
+        "g": "nehézségi gyorsulás, 9,81 m/s²",
+        "tau": "az időpont, amikor az erő hat"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ollie": {
+          "turning": {
+            "title": "Amit a csapás a forgásból meghagy: 286° másodpercenként",
+            "setting": "A tanulmány csapása: a deszka másodpercenként 1082°-kal forog.",
+            "reads": "Tanulmány: az ütközéskor a forgás 1082-ről 286°-ra csökken másodpercenként, Newton ütközési törvényével és e = 0,8-del számolva.",
+            "why": "A csapást mások számításával veti össze ugyanarra a deszkára. Megengedett: 0,5 %."
+          },
+          "rise": {
+            "title": "A felfelé irányuló sebesség: 5 m/s",
+            "setting": "Ugyanaz a csapás.",
+            "reads": "Tanulmány: a felfelé irányuló sebesség 3-ról 5 m/s-ra nő.",
+            "why": "A dobást ellenőrzi. A tanulmány csak egész méter per másodpercet ad meg. Megengedett: 1 %."
+          },
+          "loss": {
+            "title": "Amit a csapás elnyel: 1,8 J",
+            "setting": "Ugyanaz a csapás.",
+            "reads": "Tanulmány, 1. táblázat: 2,377 kg, 0,122 kg·m², veszteség az ütközéskor 1,778 J.",
+            "why": "Azt az energiát ellenőrzi, amely a talajban és a fában marad. A tanulmány tömege, tehetetlenségi nyomatéka és forgása kerekített; az oldalé 1,4 %-kal nagyobb. Megengedett: 2 %."
+          },
+          "rider": {
+            "title": "A gördeszkás elugráskor: 2,26 m/s",
+            "setting": "A tanulmány gördeszkása: a tömegközéppontja 26,6 cm-t emelkedik.",
+            "reads": "Tanulmány, 1. táblázat: az ugrás magassága 0,266 m, a legnagyobb sebesség 2,261 m/s.",
+            "why": "Azt ellenőrzi, milyen gyorsan indul a gördeszkás, hogy ilyen magasra jusson. Megengedett: 1,5 %."
+          },
+          "kept": {
+            "title": "Amin a csapás nem változtathat: 2,92 kg·m²/s",
+            "setting": "Az oldal ugrása.",
+            "reads": "Wikipédia: a perdület megmarad, ha nem hat külső forgatónyomaték.",
+            "why": "A hátsó vég körüli perdületet ellenőrzi a csapás előtt és után. Megengedett: 10⁻⁹.",
+            "step": "A csapás pontosan a hátsó véget éri, e pont körül tehát nincs erőkarja. A körülötte vett perdület a forgás szorozva a tehetetlenségi nyomatékkal, plusz tömeg szorozva távolsággal és felfelé irányuló sebességgel; a csapás előtt kézzel számolva, utána a modellben."
+          },
+          "level": {
+            "title": "A magasság kis lépésekben: 45 cm",
+            "setting": "Az oldal ugrása.",
+            "reads": "Tanulmány: a súrlódás miatt a láb ereje meredekebben mutat felfelé, mint a puszta nyomás; így a deszka kevésbé süllyed, miközben vízszintes lesz.",
+            "why": "A képletet és az integrált a másodperc százezredrészének lépéseivel számolt eredményhez méri. Megengedett: 0,1 %.",
+            "step": "Minden lépésben a láb 20 · 0,25/0,122 rad/s²-et vesz el a forgásból. A felfelé irányuló sebesség 20 · (0,8 · sin θ − cos θ)/2,377 − 9,81 m/s²-tel változik. Mindkettőt összeadjuk, amíg a deszka vízszintes nem lesz; levonjuk a tömegközéppont gurulás közbeni magasságát."
+          }
+        }
+      },
+      "symbols": {
+        "ollie_L": "a hátsó vég és a tömegközéppont távolsága",
+        "ollie_m": "a deszka tömege",
+        "ollie_I": "a deszka tehetetlenségi nyomatéka",
+        "ollie_P": "a talaj csapása",
+        "ollie_v": "a hátsó vég sebessége a csapáskor",
+        "ollie_g": "nehézségi gyorsulás",
+        "ollie_omega1": "forgás a csapás után",
+        "ollie_omega0": "forgás a csapás előtt",
+        "ollie_u0": "sebesség felfelé a csapás előtt",
+        "ollie_u1": "sebesség felfelé a csapás után",
+        "ollie_W": "elveszett energia",
+        "ollie_e": "sebességének az a része, amellyel a vég visszapattan",
+        "ollie_uR": "a gördeszkás sebessége elugráskor",
+        "ollie_h": "ennyit emelkedik a tömegközéppontja",
+        "ollie_y": "a tömegközéppont magassága",
+        "ollie_N": "az elülső láb nyomása",
+        "ollie_mu": "súrlódási együttható",
+        "ollie_theta": "a deszka dőlése"
+      }
+    }
+  }
+}

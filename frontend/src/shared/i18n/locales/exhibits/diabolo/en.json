@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "diabolo": {
+      "at": {
+        "spool": "A diabolo is a spool of two cups that sit point to point on an axle. It rests on a string by this axle alone, and the string hangs between two sticks, one in each hand. If it stands still, it tips at once.",
+        "sticks": "Pull the right stick up again and again, and the string drives the axle: the diabolo begins to spin. Now it stays up. If the axle leans all the same, you do not move the stick up or down, but towards you or away from you."
+      },
+      "view_scene": "The diabolo on the string, seen from behind, over the player's shoulder",
+      "view_top": "The same from above: the diabolo, the string across it and the person with the sticks",
+      "view_rate": "How fast the diabolo swings round, against its spin, for three sizes",
+      "scene": {
+        "near": "the cup on your side"
+      },
+      "top": {
+        "you": "You",
+        "caption": "From above. Dashed: where the axle pointed at the start. The string is drawn five times as far off the middle as it lies; its slant is true. The model assumes that you walk round the diabolo and always stand straight behind it."
+      },
+      "play": {
+        "title": "Keep it balanced",
+        "hint": "Choose an example or set it yourself. Stick, string and spin can be changed while the diabolo runs: try to keep the axle level.",
+        "caption": "The thick line is the axle, made longer; the dashed one is level. Between the two you see the tilt. String and sticks are drawn shortened, and the pale stripes go round 30 times slower than the diabolo.",
+        "rpm": "rpm",
+        "examples": {
+          "still": "Not spinning",
+          "beside": "String off the middle",
+          "stick": "Stick drawn back",
+          "level": "Tilted: set it straight"
+        },
+        "back_cm": "Right stick towards you",
+        "back_cm_hint": "this much nearer to you than the left one; with a minus, farther away",
+        "off_mm": "String off the middle",
+        "off_mm_hint": "this much nearer to you than the middle of the axle; with a minus, farther away",
+        "spin_rpm": "Spin",
+        "spin_rpm_hint": "anticlockwise as you see it, as when the right stick drives; with a minus, clockwise",
+        "tilt_deg": "Tilt at the start",
+        "tilt_deg_hint": "your end stands this much higher; with a minus, lower",
+        "size": "Diameter",
+        "sizes": {
+          "big": "12.7 cm",
+          "middle": "9.7 cm",
+          "small": "8.2 cm"
+        },
+        "turn": "The string swings it to the left at",
+        "lift": "The stick lifts your end at",
+        "least": "The least spin that holds it",
+        "touch": "The string touches a cup from",
+        "status": {
+          "ready_still": "The diabolo lies still on the string. You are still holding it.",
+          "ready_right": "The diabolo spins at {{rpm}} rpm, anticlockwise as you see it. Nothing has disturbed it yet.",
+          "ready_left": "The diabolo spins at {{rpm}} rpm, clockwise as you see it. Nothing has disturbed it yet.",
+          "level": "The axle is level, to within 1°.",
+          "up": "Your end stands {{tilt}}° above level.",
+          "down": "Your end stands {{tilt}}° below level.",
+          "straight": "It has not swung round.",
+          "left": "Your end has swung {{turn}}° to the left.",
+          "right": "Your end has swung {{turn}}° to the right.",
+          "touches": "After {{s}} s the axle leans so far that a cup touches the string. The model ends here.",
+          "fell": "After {{s}} s the diabolo has tipped until a cup touches the string: it spins too slowly to hold itself up.",
+          "lost": "After {{s}} s the diabolo swings round faster than you can follow: more than half a turn a second. The model ends here."
+        }
+      },
+      "model": {
+        "intro": "The model takes a diabolo of two thin cones whose mass sits evenly in the wall. How hard it is to turn is told by the moment of inertia. There are two of them: about the axle and across it.",
+        "inertia": "The moments of inertia of two thin cones, point to point. About the axle it is here a little more than half of what it is across it.",
+        "quarter": "If the string is not exactly under the middle, the weight pulls the longer side down. A diabolo at rest tips. A spinning one already has its swing in one direction, that of the axle, and the tipping only adds a little piece across it. So the axle turns sideways instead of down: it gives way a quarter of a turn aside. This is called precession.",
+        "turn": "This is how fast the axle swings round when the string lies off the middle. The faster the diabolo spins, the slower.",
+        "slant": "Draw the right stick towards you, and the string crosses the axle at a slant: on the right it pulls the axle towards you, on the left away from you. That would swing a diabolo at rest round. The spinning one again gives way a quarter of a turn aside, and your end goes down. This is how to straighten a diabolo whose near end stands too high.",
+        "stick": "This is how fast your end goes down when the stick is drawn back and the diabolo spins anticlockwise.",
+        "weight": "The mass cancels. In the model a heavier diabolo of the same shape does not tip more slowly. What counts is the diameter and the spin.",
+        "least": "This is the least spin it needs to stay level. The middle of the diabolo lies above the string by half the axle's thickness, so it wants to tip even when the string is exactly in the middle.",
+        "nod": "For the largest diabolo this is only 61 rpm in the model. But just above that the axle nods strongly up and down as soon as something disturbs it. From a few hundred turns a minute there is hardly any of it to be seen."
+      },
+      "computed": {
+        "motion": "The page reckons not only the steady swings but the whole motion of an axle that can lean and swing round.",
+        "height": "The tilt: the weight tips the axle, and the angular momentum about it holds against that as soon as it swings round. Dots over a letter mean: how fast it changes.",
+        "swing": "The angular momentum about the upright is changed only by the slanting string.",
+        "steps": "It is reckoned in steps of at most 1 ms. Hand and string are not in their new place at once but take about 0.3 s; this is assumed, and so are the 50 cm of string to each stick. The dimensions of the three diabolos come from measurements made with robots, the axle 9.5 mm thick from a drawing of another model.",
+        "left_out": "Left out: the diabolo loses no spin and is not driven; with a strong pull the string is tighter, and the stick works faster than here. Also missing are the friction that soon ends the nodding, the string's creeping along the axle, ball bearings and thick rims. If you do not walk along and stand at an angle behind the diabolo, you slant the string without meaning to."
+      },
+      "sweet": {
+        "answer": "Because it spins. What tips a diabolo at rest only swings a spinning one slowly round. At 400 rpm and with the string 2 mm off the middle that is 13° a second, and the axle stays level. Without spin it lies against the string after 0.7 s in the model. But it does need help: a slanting string tips a spinning diabolo too, so it has to be set straight again and again.",
+        "advice": "Instructions seem to contradict each other. If the end on your side goes down, one says to push the right stick forward, another to draw the left one back. Both lay the string across the axle at the same slant and lift your end. If the diabolo spins the other way, everything is reversed: that is why left-handers have the mirrored rule.",
+        "faster": "More spin makes the diabolo steadier, but also slower to answer: it tips more slowly and is set straight more slowly. With the stick drawn back 20 cm your end goes down by 6.3° a second at 400 rpm, and by only 1.3° at 2000 rpm. In a student measurement at MIT, simple tapping took a diabolo from 300 to about 380 rpm in half a second; the fastest technique reached 5700 rpm.",
+        "gyroscope": "The same giving way with a wheel that hangs on a string and wanders slowly round in a circle:",
+        "frisbee": "A disc that its spin keeps straight in the air:"
+      },
+      "chart": {
+        "rate": "swings round (°/s)",
+        "spin": "spin (rpm)",
+        "caption": "How fast the diabolo swings round when the string lies 2 mm off the middle, for three diameters. Small diabolos need more spin to lie as steadily."
+      },
+      "symbols": {
+        "C": "moment of inertia about the axle",
+        "A": "moment of inertia across the axle",
+        "m": "mass of the diabolo",
+        "r": "radius at the rim",
+        "h": "half the diabolo's length",
+        "g": "acceleration of free fall",
+        "e": "distance of the string from the middle, towards you",
+        "a": "half the axle's thickness",
+        "b": "how far the right stick is drawn back",
+        "l": "length of the string from the diabolo to each stick",
+        "omega": "angular velocity of the spin",
+        "omega0": "least angular velocity that holds the diabolo",
+        "Omega": "angular velocity at which the axle swings round",
+        "Lambda": "angular velocity at which your end goes down",
+        "theta": "tilt of the axle, positive when your end stands higher",
+        "phi": "angle by which the axle has swung round"
+      }
+    },
+    "checks": {
+      "cases": {
+        "diabolo": {
+          "turn": {
+            "title": "String 2 mm off: 2.66° a second",
+            "setting": "Diabolo of 12.7 cm, 2000 rpm, the string 2 mm nearer to you than the middle.",
+            "reads": "Wikipedia: the angular velocity of precession is the torque of the weight divided by moment of inertia times angular velocity of the spin. The diabolo's size: von Drigalski and others, table I.",
+            "why": "Tests the motion reckoned in small steps, averaged over ten seconds, against the well-known formula. The formula holds for slow swinging; hence the small difference."
+          },
+          "pull": {
+            "title": "Right stick back: your end goes down",
+            "setting": "400 rpm anticlockwise, your end stands 12° too high, the right stick is drawn back 20 cm. −1 means: it goes down.",
+            "reads": "Crabtree, 1909: when the near end of a diabolo driven right-handed begins to rise, the right hand must be pulled back to get it level again.",
+            "why": "Tests that the stick works in the right direction in the model."
+          },
+          "push": {
+            "title": "Right stick forward: your end goes up",
+            "setting": "400 rpm anticlockwise, your end stands 12° too low, the right stick is pushed 20 cm forward. +1 means: it goes up.",
+            "reads": "University of Oregon: if the near cup is tilted down toward you, put your right stick forward.",
+            "why": "Tests the opposite direction against a lesson for school sport."
+          },
+          "nearer": {
+            "title": "String nearer to you: swing to the left",
+            "setting": "400 rpm anticlockwise, the string 2 mm nearer to you than the middle. +1 means: your end swings to the left, clockwise seen from above.",
+            "reads": "Crabtree, 1909: to make the diabolo turn round to the right, one moves the point of support slightly nearer to oneself.",
+            "why": "Tests the direction of the swing. When the diabolo as a whole turns round to the right, the end on your side goes to the left."
+          },
+          "sphere": {
+            "title": "A shape with no axis of its own: C = A",
+            "setting": "Two thin cones with a half-angle of 54.7°, wider than the diabolos here.",
+            "reads": "Crabtree, 1909: two equal conical sheets whose half-angle has the tangent √2 behave in turning like a sphere. Such a diabolo is almost impossible to spin.",
+            "why": "Tests the two moments of inertia on the one shape for which they must be equal."
+          },
+          "least": {
+            "title": "Just enough spin: 61.0 rpm",
+            "setting": "Diabolo of 12.7 cm, the string exactly in the middle. It is set to 70 rpm for you to try.",
+            "reads": "Wikipedia: torque equals moment of inertia times angular velocity times precession. The dimensions: von Drigalski and others, and Jia for the axle's thickness.",
+            "why": "Tests the limit below which the diabolo tips even if nobody disturbs it.",
+            "step": "If the axle leans by the small angle θ, it swings round at C·ω·θ/A. That gives a torque (C·ω)²·θ/A that brings it back. The weight tips it with m·g·a·θ. The two are equal at ω = √(A·m·g·a)/C; with A/m = 0.003564 m², C/m = 0.002016 m² and a = 4.75 mm this is 6.39 rad/s or 61.0 rpm."
+          }
+        }
+      },
+      "symbols": {
+        "diabolo_Omega": "angular velocity at which the axle swings to the left",
+        "diabolo_K": "torque of the weight",
+        "diabolo_C": "moment of inertia about the axle",
+        "diabolo_A": "moment of inertia across the axle",
+        "diabolo_omega": "angular velocity of the spin, positive anticlockwise",
+        "diabolo_theta": "how fast your end rises",
+        "diabolo_b": "how far the right stick is drawn back",
+        "diabolo_m": "mass of the diabolo",
+        "diabolo_g": "acceleration of free fall",
+        "diabolo_e": "distance of the string from the middle, towards you",
+        "diabolo_alpha": "half-angle of the cones",
+        "diabolo_omega0": "least angular velocity that holds the diabolo",
+        "diabolo_a": "half the axle's thickness"
+      }
+    }
+  }
+}

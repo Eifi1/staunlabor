@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "loopingpendulum": {
+      "at": {
+        "string": "Une tasse de 300 g et un écrou de 10 g pendent aux deux bouts d’un fil, et le fil passe sur un crayon. D’un côté pend la tasse. L’écrou, à l’autre bout, est tenu de côté, de sorte que le fil jusqu’à lui est horizontal.",
+        "release": "Puis on lâche l’écrou. La tasse tombe. L’écrou, trente fois plus léger, passe sous le crayon et tourbillonne autour, le fil s’enroule, et la tasse reste suspendue au-dessus du sol."
+      },
+      "view_scene": "Un crayon vu par son bout, un fil dessus : à droite la tasse pend au-dessus du sol, à l’autre bout se trouve l’écrou avec sa trajectoire",
+      "view_height": "La hauteur de la tasse au-dessus du sol au cours du temps",
+      "view_pull": "La traction de l’écrou, ce que le fil retient avec elle et le poids de la tasse au cours du temps",
+      "scene": {
+        "turns": "{{n}} tours de crayon"
+      },
+      "chart": {
+        "mug": "la tasse",
+        "plain": "si l’écrou pendait tout droit",
+        "height": "Hauteur au-dessus du sol (cm)",
+        "time": "Temps (s)",
+        "caption": "La hauteur de la tasse au-dessus du sol. En tirets, la même tasse si l’écrou pendait tout droit sans tourbillonner, calculée sans air. Le trait vertical est l’instant de l’image.",
+        "holds": "ce que le fil retient",
+        "weight": "poids de la tasse",
+        "nut": "traction de l’écrou",
+        "axes": "Force (N) selon le temps (s)"
+      },
+      "play": {
+        "title": "Lâcher",
+        "hint": "« Lâcher » libère l’écrou, au ralenti. Réglez la tasse, le fil, le crayon et le frottement, et la place de l’écrou au départ ; ensuite il est de nouveau tenu.",
+        "release": "Lâcher",
+        "caption": "On regarde le bout du crayon. La ligne de couleur est le chemin de l’écrou. Le fil et les hauteurs sont à l’échelle ; le crayon, l’écrou et la tasse sont dessinés plus grands. L’écrou passe devant le fil de la tasse. Au départ, il y a sous la tasse autant d’air que neuf dixièmes du fil jusqu’à l’écrou.",
+        "starts": {
+          "side": "Écrou de côté",
+          "straight": "Écrou tout droit",
+          "slippery": "Sans frottement"
+        },
+        "mug_g": "Masse de la tasse",
+        "mug_g_hint": "L’écrou fait 10 g",
+        "below_deg": "Fil de l’écrou, sous l’horizontale",
+        "below_deg_hint": "0° est horizontal ; à 90° l’écrou pend tout droit",
+        "mu": "Coefficient de frottement",
+        "mu_hint": "0,34 a été mesuré pour un fil de cerf-volant sur de l’aluminium ; à 0 le fil glisse sans frotter",
+        "string_m": "Fil du crayon à l’écrou",
+        "string_m_hint": "Le sol suit : neuf dixièmes de cette longueur sous la tasse",
+        "rod_mm": "Épaisseur du crayon",
+        "rod_mm_hint": "Plus épais : moins de tours avec le même fil",
+        "deepest": "La tasse descend de",
+        "stop": "Premier arrêt après",
+        "alone": "Au repos, l’écrou la retiendrait à partir de tant de tours",
+        "at_stop": "Au premier arrêt de la tasse",
+        "at_end": "À la fin (la tasse ne s’est jamais arrêtée)",
+        "stop_turns": "Tours autour du crayon",
+        "pull": "Traction de l’écrou : son poids fois",
+        "grip": "Le frottement la multiplie par",
+        "nut_speed": "Vitesse de l’écrou",
+        "given": "Énergie cédée par la tasse",
+        "heat": "Dont chaleur au crayon",
+        "nut_energy": "Dont dans l’écrou",
+        "mug_energy": "Dont encore dans la tasse",
+        "air": "Dont à l’air",
+        "status": {
+          "ready": "L’écrou est tenu. Sous la tasse, il y a {{above}} cm d’air.",
+          "sinks": "La tasse descend à {{speed}} m/s. Le fil fait {{turns}} tours de crayon.",
+          "rises": "L’écrou remonte la tasse, à {{speed}} m/s. Le fil fait {{turns}} tours de crayon.",
+          "rests": "La tasse est immobile, à {{above}} cm du sol. Le fil fait {{turns}} tours de crayon.",
+          "held": "La tasse pend, immobile, à {{above}} cm du sol. Le fil est enroulé, {{turns}} tours de crayon.",
+          "floor": "Après {{time}} s, la tasse est par terre.",
+          "pencil": "Après {{time}} s, l’écrou est au crayon et le fil glisse encore. Le modèle s’arrête ici.",
+          "loose": "Après {{time}} s, le fil est lâche ou quitte le crayon. Le modèle s’arrête ici.",
+          "time": "Après {{time}} s, l’écrou est encore en route. La page ne calcule pas plus loin."
+        }
+      },
+      "model": {
+        "intro": "La tasse qui tombe tire du fil par-dessus le crayon, et le bout libre jusqu’à l’écrou raccourcit. La traction du fil est dirigée presque exactement vers le crayon et ne freine pas la rotation. L’écrou tourne donc plus vite, comme quelqu’un qui ramène les bras dans une pirouette.",
+        "pirouette": "Le moment cinétique de l’écrou par rapport au crayon reste à peu près le même tant que la pesanteur et l’air comptent peu : avec un fil moitié moins long, quatre fois plus de tours par seconde.",
+        "pirouette_numbers": "Pendant que la tasse freine, le fil libre raccourcit de 23,5 à 11,5 cm, et l’écrou fait 11,6 tours par seconde au lieu de 3,3.",
+        "to_platform": "La pirouette à essayer soi-même :",
+        "pull": "Le fil doit retenir l’écrou sur son chemin, et l’écrou tire tout aussi fort sur le fil. Fil plus court et rotation plus rapide : cette traction croît très vite. Le poids de l’écrou et le mouvement de la tasse s’y ajoutent dans le calcul.",
+        "capstan": "Là où le fil touche le crayon, il frotte. Quand il glisse vers la tasse, il la tire plus fort que l’écrou ne tire de son côté, et ce facteur croît avec chaque bout de fil enroulé en plus.",
+        "capstan_numbers": "Avec un coefficient de frottement de 0,34, un tour entier rend la traction 8,5 fois plus grande. Par son seul poids, l’écrou retiendrait la tasse à partir de 1,6 tour.",
+        "to_capstan": "Le même frottement retient un bateau à sa bitte :",
+        "holds": "La tasse est freinée et retenue dès que la traction de l’écrou multipliée par ce facteur atteint au moins le poids de la tasse.",
+        "energy": "L’énergie que la tasse cède en descendant se trouve, à l’arrêt, dans l’écrou, en chaleur au crayon et dans l’air.",
+        "energy_numbers": "La tasse cède 1,38 J. De cette énergie, 0,99 J devient chaleur au crayon, soit 71 %. L’écrou a 0,36 J et vole à 8,4 m/s. L’air prend le petit reste.",
+        "measured": "Collin Dannheim et quatre autres l’ont mesuré, avec 100 g et 10 g sur une tige d’aluminium : la masse lourde est descendue de 0,37 m et s’est arrêtée après 0,40 s. Cette page arrive à 0,38 m et 0,39 s ; la longueur du fil et l’angle ont été lus pour cela sur leur figure. Le coefficient 0,34 vient aussi d’eux. Pour un crayon, aucun n’a été trouvé qui soit mesuré."
+      },
+      "computed": {
+        "intro": "Trois grandeurs suffisent : la longueur du fil libre, l’angle sur lequel le fil touche le crayon et la vitesse de la tasse. Le fil ne s’allonge pas : ce dont la tasse descend et ce qui s’enroule manque au bout libre.",
+        "system": "En haut, l’écrou le long du fil ; au milieu, l’écrou en travers ; en bas, la tasse. Un point sur un symbole veut dire : son changement par seconde. Entre les deux tractions se trouve le frottement d’en haut, et la résistance de l’air s’ajoute partout.",
+        "solved": "Il n’y a pas de formule toute faite. La page calcule par pas d’un millième de seconde au plus et vérifie à chaque arrêt si le fil tient ou glisse de nouveau. Elle s’arrête quand l’écrou est à 1 cm du crayon, quand la tasse est en bas, quand le fil devient lâche, et au plus tard après 4 s.",
+        "left_out": "Laissés de côté : le poids et l’allongement du fil (dans l’expérience mesurée, la masse lourde a un peu rebondi) ; le fil qui se pose sur lui-même ; l’écrou qui doit voler un peu de biais pour passer à côté du fil de la tasse ; un fil au repos qui peut mieux adhérer qu’un fil qui glisse. La résistance de l’air est une estimation."
+      },
+      "sweet": {
+        "answer": "Parce que deux choses croissent en même temps. L’écrou tourbillonne de plus en plus vite sur un fil de plus en plus court et tire de plus en plus fort. Et le fil entoure de plus en plus le crayon, de sorte que le frottement multiplie cette traction.",
+        "both": "Juste avant 0,3 s, l’écrou tire avec 11,3 fois son poids, et le frottement multiplie cela par 2,73, soit 31 fois en tout. La tasse ne pèse que 30 fois plus que l’écrou : elle ralentit. Après 0,35 s et 47 cm, elle est immobile, à 7 cm du sol, avant même que le fil ait fait un tour entier. L’écrou tire alors avec 61 fois son poids, et le frottement en fait 7,2 fois plus.",
+        "caption": "Chaque repère à gauche vaut dix fois celui d’en dessous. Là où le fil retient plus que le poids de la tasse, elle commence à ralentir (première ligne pointillée). À la seconde, elle est immobile.",
+        "slippery": "Faut-il les deux ? Sans frottement, la tasse s’arrête aussi dans le modèle, à 1 cm du sol, car l’écrou tire alors avec 716 fois son poids. Mais rien ne retient le fil, et l’écrou remonte la tasse d’un coup, jusqu’à 7 cm sous son point de départ. Si l’écrou pend tout droit, rien ne tourbillonne, et la tasse est en bas après 0,37 s. Le tourbillon freine, le frottement retient.",
+        "heavier": "Une tasse plus lourde descend plus bas, mais pas de beaucoup : une de 100 g de 38 cm, une de 600 g de 50 cm."
+      },
+      "symbols": {
+        "T1": "traction du fil du côté de l’écrou",
+        "T2": "traction du fil du côté de la tasse",
+        "mu": "coefficient de frottement",
+        "theta": "angle sur lequel le fil touche le crayon",
+        "M": "masse de la tasse",
+        "m": "masse de l’écrou",
+        "g": "accélération de la chute libre",
+        "l": "fil libre du crayon à l’écrou",
+        "spin": "vitesse angulaire de l’écrou",
+        "s": "descente de la tasse",
+        "Em": "énergie de l’écrou, mouvement et hauteur",
+        "Q": "chaleur au crayon",
+        "W": "énergie cédée à l’air",
+        "u": "vitesse de la tasse vers le haut",
+        "R": "rayon du crayon"
+      }
+    },
+    "checks": {
+      "cases": {
+        "loopingpendulum": {
+          "drop": {
+            "title": "Mesuré : 0,37 m de descente",
+            "setting": "100 g contre 10 g, une tige de 12,5 mm, coefficient de frottement 0,34 ; 58,5 cm de fil, 22,6° sous l’horizontale.",
+            "reads": "Dannheim et d’autres : dans leur modèle, la masse lourde descend de 0,37 m, et ils ont mesuré 0,37 m aussi.",
+            "why": "Vérifie tout le déroulement avec une expérience. La longueur du fil et l’angle sont lus sur la figure de l’article et la résistance de l’air est estimée, d’où les 5 % admis."
+          },
+          "stop": {
+            "title": "Calculé : arrêt après 0,38 s",
+            "setting": "La même expérience : 100 g contre 10 g.",
+            "reads": "Dannheim et d’autres : dans leur calcul, la masse lourde s’arrête après 0,38 s ; ils ont mesuré 0,40 s.",
+            "why": "Vérifie le temps jusqu’au premier arrêt, avec les mêmes valeurs lues."
+          },
+          "wound": {
+            "title": "Enroulé : 5,5 tours",
+            "setting": "La même expérience : 100 g contre 10 g.",
+            "reads": "Dannheim et d’autres : à l’arrêt, 0,196 m de fil est encore libre, et il touche la tige sur 4,738 rad ; chaque bout de plus s’enroule sur elle.",
+            "why": "Vérifie combien de tours fait le fil jusqu’à 1 cm de la tige. 8 % sont admis, car la longueur du fil et l’angle sont lus."
+          },
+          "straight": {
+            "title": "Écrou tout droit : 0,448 s jusqu’au sol",
+            "setting": "Tasse de 100 g, l’écrou pend tout droit, 54 cm jusqu’au sol.",
+            "reads": "Dannheim et d’autres : si les deux masses pendent à la verticale, la lourde descend avec une accélération constante qui dépend de g, du coefficient de frottement et du rapport des masses.",
+            "why": "Vérifie le frottement et la chute sans le tourbillon. La formule laisse l’air de côté, d’où 1 % admis."
+          },
+          "alone": {
+            "title": "Au repos, l’écrou retient dès 1,59 tour",
+            "setting": "Tasse 300 g, écrou 10 g, coefficient de frottement 0,34.",
+            "reads": "Wikipédia : ce qu’un fil enroulé retient croît de façon exponentielle avec le coefficient de frottement et le nombre de tours.",
+            "why": "Vérifie à part le frottement au crayon."
+          },
+          "energy": {
+            "title": "Le compte d’énergie est bon : 1,38 J",
+            "setting": "Le départ de la page : tasse 300 g, écrou de côté.",
+            "reads": "Dannheim et d’autres : les tractions des deux côtés diffèrent parce que le fil frotte sur la tige.",
+            "why": "Vérifie les pas du calcul : s’il manquait une force, la somme ne tomberait pas juste.",
+            "step": "À l’arrêt, la tasse a cédé son poids fois son chemin, 2,943 N fois 0,470 m. L’énergie de l’écrou, la chaleur au crayon (la différence des deux tractions fois le chemin glissé) et le travail contre l’air doivent donner cette somme. La page compte les trois séparément."
+          }
+        }
+      },
+      "symbols": {
+        "loopingpendulum_m": "masse légère (ici l’écrou)",
+        "loopingpendulum_M": "masse lourde (ici la tasse)",
+        "loopingpendulum_mu": "coefficient de frottement",
+        "loopingpendulum_g": "accélération de la chute libre",
+        "loopingpendulum_s": "descente de la masse lourde",
+        "loopingpendulum_l": "fil libre à l’arrêt",
+        "loopingpendulum_theta": "angle du fil sur la tige à l’arrêt",
+        "loopingpendulum_R": "rayon de la tige",
+        "loopingpendulum_t": "temps jusqu’à l’arrêt",
+        "loopingpendulum_n": "tours",
+        "loopingpendulum_a": "accélération de la tasse",
+        "loopingpendulum_tf": "temps jusqu’au sol",
+        "loopingpendulum_h": "hauteur au-dessus du sol",
+        "loopingpendulum_Em": "énergie de l’écrou",
+        "loopingpendulum_Q": "chaleur au crayon",
+        "loopingpendulum_W": "énergie cédée à l’air"
+      }
+    }
+  }
+}

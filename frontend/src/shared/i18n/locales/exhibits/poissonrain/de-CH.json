@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "poissonrain": {
+      "view_year": "Ein Jahr als 52 Kästchen, eines für jede Woche, jeder Unfall ein Punkt",
+      "view_tally": "Wie viele Wochen keinen, einen, zwei oder mehr Unfälle hatten, daneben der Durchschnitt des Zufalls",
+      "view_fields": "Zwei Felder mit gleich vielen Punkten: links zufällig verstreut, rechts einer in jedem Kästchen",
+      "view_london": "Wie viele Quadrate Londons 1944 keinen, einen, zwei oder mehr Einschläge hatten, daneben der Durchschnitt des Zufalls",
+      "at": {
+        "year": "Jedes Kästchen ist eine Woche, jeder Punkt ein Unfall. In diesem Jahr sind es 52, im Mittel also einer pro Woche. Keiner hat mit einem anderen zu tun: Für jeden wird die Woche einzeln ausgelost.",
+        "compare": "Trotzdem drängen sich in manchen Wochen drei oder vier, und andere bleiben leer. Steckt etwas dahinter? Vergleichen Sie mit einem Jahr, in dem die Unfälle gleichmässig verteilt sind, und ziehen Sie neue Jahre."
+      },
+      "year": {
+        "caption": "Zeilenweise zu lesen, links stehen die Nummern der Wochen. Wochen mit drei und mehr Unfällen sind farbig hervorgehoben."
+      },
+      "tally": {
+        "axis": "Unfälle in einer Woche",
+        "seen": "Wochen in diesem Jahr",
+        "expected": "Durchschnitt des Zufalls",
+        "caption": "Die Zahl über jedem Balken ist gezählt. Läuft das Jahr noch, zählen Balken und Durchschnitt nur die vergangenen Wochen."
+      },
+      "fields": {
+        "chance": "Zufall",
+        "spread": "gleichmässig verteilt",
+        "caption": "Beide Felder haben 225 Punkte und 225 Kästchen. Links liegt jeder Punkt irgendwo, 87 Kästchen bleiben leer. Rechts hat jedes Kästchen genau einen."
+      },
+      "london": {
+        "axis": "Einschläge in einem Quadrat",
+        "seen": "gezählte Quadrate",
+        "caption": "576 Quadrate im Süden Londons mit 537 Einschlägen, gezählt von R. D. Clarke."
+      },
+      "play": {
+        "title": "Ein Jahr voller Zufälle",
+        "hint": "Lassen Sie das Jahr Woche für Woche vorbeiziehen, oder losen Sie ein neues aus. Kommt je eines ohne volle Wochen?",
+        "again": "Neues Jahr",
+        "way": "Wie die Unfälle fallen",
+        "way_chance": "Zufällig",
+        "way_spread": "Gleichmässig",
+        "accidents": "Unfälle im Jahr",
+        "accidents_hint": "Bei 52 ist es im Mittel einer pro Woche.",
+        "empty_tile": "Wochen ohne Unfall",
+        "busiest_tile": "Unfälle in der vollsten Woche",
+        "triples_tile": "Wochen mit drei und mehr",
+        "expected_tile": "Wochen mit drei und mehr, Durchschnitt des Zufalls",
+        "status": {
+          "year": "Vergangene Wochen: {{week}}. Unfälle: {{accidents}}, Wochen ohne: {{empty}}, in der vollsten: {{busiest}}.",
+          "spread": "Hier hat jeder Unfall ein eigenes Stück des Jahres, darum unterscheiden sich die Wochen wenig. So ordentlich ist der Zufall nicht.",
+          "always": "Bei so vielen Unfällen muss irgendeine Woche mindestens so voll sein.",
+          "nearly": "Eine mindestens so volle Woche bringt der Zufall in über 99.9 % solcher Jahre.",
+          "hardly": "Eine mindestens so volle Woche bringt der Zufall in weniger als 0.1 % solcher Jahre.",
+          "share": "Eine mindestens so volle Woche bringt der Zufall in {{share}} % solcher Jahre."
+        }
+      },
+      "sweet": {
+        "answer": "Weil der Zufall nicht gleichmässig verteilt. Wird für jeden Unfall einzeln gelost, trifft es manche Woche mehrmals und manche nie. Bei 52 Unfällen im Jahr bleiben im Mittel rund 19 Wochen leer, und rund 4 haben drei oder mehr. Dafür braucht es keine Ursache.",
+        "threes": "Die Drei ist dabei nichts Besonderes. Im Mittel haben knapp 10 Wochen zwei Unfälle, gut 3 haben drei, und eine hat vier oder mehr. Aber irgendeine Woche mit mindestens drei gibt es in diesem Modell in 99.7 % solcher Jahre. Wer nur diese Woche sieht, sucht leicht nach einem Grund. Man unterschätzt gern, wie ungleich der Zufall ausfällt; das heisst Clustering-Illusion.",
+        "even": "Merkwürdig wäre das Gegenteil. Dass der Zufall 52 Unfälle genau so verteilt, dass jede Woche einen bekommt, kommt in diesem Modell einmal in rund 2 · 10²¹ Jahren vor.",
+        "london": "Die Frage war einmal bitterer Ernst. 1944 schlugen in London fliegende Bomben ein, und oft hiess es, sie fielen in Gruppen. Der Versicherungsmathematiker R. D. Clarke teilte 144 km² im Süden der Stadt in 576 gleiche Quadrate und zählte die Einschläge. Das Ergebnis passt sehr gut zum Zufall: Er allein weicht in 88 % der Fälle mindestens so weit vom Durchschnitt ab.",
+        "limits": "Das gilt aber nur für dieses Gebiet, in dem die Bomben etwa gleich dicht fielen. Über ganz London war es anders, der Süden wurde öfter getroffen. Eine Häufung allein beweist also noch keine Ursache, und sie schliesst auch keine aus. Verdächtig wird sie, wenn sie stärker ist, als der Zufall sie macht, oder immer wieder am selben Ort auftritt."
+      },
+      "model": {
+        "intro": "In diesem Modell ist jede Woche für jeden Unfall gleich wahrscheinlich, und keiner beeinflusst einen anderen. Wie viele Unfälle eine Woche dann bekommt, beschreibt ein Gesetz, das nach Siméon Denis Poisson heisst.",
+        "law": "So wahrscheinlich ist es, dass eine Woche genau k Unfälle hat. Es kommt nur auf den Mittelwert an. Weil hier die Summe des Jahres feststeht, gilt das Gesetz nicht ganz genau: Bei 52 Unfällen bleiben im Mittel 18.9 Wochen leer statt 19.1.",
+        "one_a_week": "Bei einem Unfall pro Woche im Mittel sind keiner und genau einer gleich wahrscheinlich, je 36.8 %. Zwei sind es mit 18.4 %, drei oder mehr mit 8.0 %. Das ist für eine bestimmte Woche wenig. Ein Jahr hat aber 52 Wochen, und in irgendeiner davon passiert es fast immer.",
+        "causes": "Wirkliche Unfälle haben Ursachen: Glatteis, Ferienverkehr, dunkle Abende, und manchmal löst einer den nächsten aus. Dann unterscheiden sich die Wochen stärker als hier. Die Seite zeigt nur, wie viel Häufung schon ganz ohne solche Gründe entsteht.",
+        "geiger_link": "Dasselbe Gesetz zum Hören, mit Klicks statt Unfällen:",
+        "runs_link": "Auch beim Münzwurf wirken lange Serien verdächtig:",
+        "birthday_link": "Zwei am selben Tag, schon in einer kleinen Runde:"
+      },
+      "computed": {
+        "intro": "Für jeden Unfall zieht die Seite eine Zufallszahl und daraus seine Woche. Bei «Gleichmässig» wird das Jahr in so viele gleich lange Stücke geteilt, wie es Unfälle gibt. Jeder bekommt eines und darin einen zufälligen Zeitpunkt. Wie oft irgendeine Woche mindestens so voll wird, ist nicht ausprobiert, sondern abgezählt:",
+        "year": "So wahrscheinlich ist ein Jahr, in dem keine Woche mehr als m Unfälle hat. Gezählt werden alle Arten, n Unfälle auf 52 Wochen zu verteilen, und davon jene ohne vollere Woche. Der Rest bis 1 ist die Chance, die in der Zeile neben dem Bild steht.",
+        "misfit": "So weit liegen Clarkes Zählungen vom Durchschnitt des Zufalls weg, über alle sechs Klassen summiert: 1.17. Nach dem Chi-Quadrat-Test ergibt der Zufall allein in 88 % der Fälle mindestens so viel.",
+        "draws": "Die erste Ziehung hat die Nummer 1946, nach dem Jahr von Clarkes Arbeit. Ausgesucht ist sie nicht. Ihre 4 Wochen mit drei und mehr Unfällen entsprechen etwa dem Durchschnitt.",
+        "left_out": "Weggelassen ist alles, was manche Wochen gefährlicher macht als andere, und dass ein Unfall weitere auslösen kann. Clarkes Zahlen stammen aus einem Artikel von Liam und Luke Shaw, die seine Zählung 2019 an den alten Schadenkarten wiederholt haben."
+      },
+      "symbols": {
+        "P": "Chance, dass eine Woche genau k Unfälle hat",
+        "k": "Unfälle in einer Woche",
+        "factorial": "k Fakultät: 1 · 2 · … · k",
+        "lambda": "Unfälle pro Woche im Mittel",
+        "n": "Unfälle im Jahr",
+        "e": "Eulersche Zahl, 2.718",
+        "Q": "Chance, dass keine Woche mehr als m Unfälle hat",
+        "m": "höchste erlaubte Zahl in einer Woche",
+        "coefficient": "die Zahl, die im Produkt vor xⁿ steht",
+        "T": "Summe für eine einzelne Woche",
+        "x": "Platzhalter, dessen Hochzahl die Unfälle mitzählt",
+        "j": "Unfälle in dieser einen Woche",
+        "X": "Abstand zwischen Zählung und Durchschnitt",
+        "O": "gezählte Quadrate mit k Einschlägen",
+        "E": "nach dem Gesetz erwartete Quadrate",
+        "hits": "Einschläge in einem Quadrat"
+      }
+    },
+    "checks": {
+      "cases": {
+        "poissonrain": {
+          "squares": {
+            "title": "London: 226.74 Quadrate ohne Einschlag erwartet",
+            "setting": "Nichts einzustellen: Die Zahlen gehören zum Diagramm mit den Quadraten im Abschnitt «Der Trick».",
+            "reads": "Das Gesetz für k = 0, mal 576 Quadrate.",
+            "why": "Prüft das Gesetz an der gedruckten Tabelle. Gezählt wurden 229."
+          },
+          "fit": {
+            "title": "London: In 88 % der Fälle weicht der Zufall mindestens so weit ab",
+            "setting": "Nichts einzustellen: Die Zahlen gehören zum Diagramm mit den Quadraten im Abschnitt «Der Trick».",
+            "reads": "Der Chi-Quadrat-Test mit sechs Klassen.",
+            "why": "Prüft, wie gut Clarkes Zählung zum Zufall passt. Die Quelle nennt 0.88."
+          },
+          "calls": {
+            "title": "Drei im Mittel: 1 bis 4 sind es zu 77 %",
+            "setting": "156 Unfälle im Jahr, im Mittel drei pro Woche.",
+            "reads": "Die Chancen für 1, 2, 3 und 4 zusammengezählt.",
+            "why": "Prüft das Gesetz bei einem anderen Mittelwert. Die Quelle rechnet mit drei Anrufen pro Minute."
+          },
+          "triples": {
+            "title": "Rund 4 volle Wochen im Jahr",
+            "setting": "52 Unfälle im Jahr, zufällig.",
+            "reads": "52-mal die Chance für drei oder mehr.",
+            "why": "Prüft, wie viele Wochen mit mindestens drei Unfällen zu erwarten sind.",
+            "step": "Die Quelle gibt die Chance für genau k. Man zieht die Chancen für 0, 1 und 2 von 1 ab und nimmt den Rest mal 52 Wochen. Von Hand: 52 · (1 − 2.5/2.718) = 4.18."
+          },
+          "even": {
+            "title": "In jeder Woche genau einer: so gut wie nie",
+            "setting": "52 Unfälle, gleichmässig verteilt.",
+            "reads": "Alle Reihenfolgen von 52 Unfällen, geteilt durch alle Verteilungen auf 52 Wochen.",
+            "why": "Prüft, wie selten der Zufall so ordentlich ist wie das gleichmässige Jahr.",
+            "step": "Die Quelle fragt nach lauter verschiedenen Geburtstagen. Mit 52 Wochen statt 365 Tagen und 52 Unfällen statt 23 Personen wird daraus 52/52 · 51/52 · … · 1/52."
+          },
+          "pair": {
+            "title": "Bei 12 Unfällen teilen sich meist zwei eine Woche",
+            "setting": "12 Unfälle im Jahr, zufällig.",
+            "reads": "1 minus die Chance, dass alle in verschiedene Wochen fallen.",
+            "why": "Prüft die Abzählung hinter der Zeile neben dem Bild. In rund 75 % solcher Jahre teilen sich zwei eine Woche.",
+            "step": "Der zweite Unfall hat noch 51 freie Wochen, der dritte 50, der zwölfte 41. Die Quelle rechnet so mit Geburtstagen."
+          }
+        }
+      },
+      "symbols": {
+        "poissonrain_E0": "erwartete Quadrate ohne Einschlag",
+        "poissonrain_lambda": "Mittelwert pro Kästchen",
+        "poissonrain_p": "Chance, dass der Zufall mindestens so weit abweicht",
+        "poissonrain_X": "Abstand zwischen Zählung und Erwartung",
+        "poissonrain_O": "gezählte Quadrate",
+        "poissonrain_E": "erwartete Quadrate",
+        "poissonrain_k": "Ereignisse in einem Kästchen",
+        "poissonrain_P": "Chance für 1 bis 4 Ereignisse",
+        "poissonrain_W": "erwartete Wochen mit drei und mehr Unfällen",
+        "poissonrain_Q": "Chance für genau einen Unfall in jeder Woche",
+        "poissonrain_factorial": "1 · 2 · … · 52",
+        "poissonrain_pair": "Chance, dass sich zwei Unfälle eine Woche teilen"
+      }
+    }
+  }
+}

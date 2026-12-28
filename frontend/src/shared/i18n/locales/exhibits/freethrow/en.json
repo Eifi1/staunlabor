@@ -1,0 +1,189 @@
+{
+  "experiments": {
+    "freethrow": {
+      "at": {
+        "ring": "A ball has to go through a ring not even twice as wide as itself: 46 cm against 24 cm. How large the opening is for the ball depends on how steeply it comes down.",
+        "page": "Here you throw: the angle and the speed are yours to choose. “Throw” shows the throw exactly as you mean it. “100 throws” shows what a hand makes of it that is never quite exact. This model knows no errors to the left or right."
+      },
+      "play": {
+        "title": "Throw at the basket",
+        "hint": "Every angle, every height and every distance needs a speed of its own. “Fitting speed” sets it for your angle, “Best throw” looks for the angle, too.",
+        "caption": "Dashed: the way of the ball’s middle, as you mean the throw. Thin lines: a hundred throws of your hand, the hits stronger. Where the ball knocks against something from outside, the drawing stops. The thrower, the board and the net are only drawn.",
+        "throw": "Throw",
+        "hundred": "100 throws",
+        "best": "Best throw",
+        "fit": "Fitting speed",
+        "free_throw": "From the free-throw line",
+        "three": "From the three-point line",
+        "angle": "Release angle",
+        "angle_hint": "Above the horizontal.",
+        "speed": "Speed",
+        "speed_hint": "How fast the ball leaves the hand.",
+        "height": "Release height",
+        "height_hint": "How high the ball’s middle is as it leaves the hand. The ring hangs at 3.05 m.",
+        "distance": "Distance",
+        "distance_hint": "From the release to under the ring’s middle.",
+        "angle_error": "Error in the angle",
+        "angle_error_hint": "About two throws in three miss the angle meant by less than this.",
+        "speed_error": "Error in the speed",
+        "speed_error_hint": "The same for the speed, in per cent of it.",
+        "status": {
+          "clean": "Thrown like this, the ball drops into the net without touching the ring.",
+          "back": "Thrown like this, the ball brushes the back of the ring and drops in.",
+          "short": "Thrown like this, the ball hits the front of the ring or stays short of it.",
+          "long": "Thrown like this, the ball hits the back of the ring or flies beyond it.",
+          "chance": "With your hand, {{mean}} in 100 go in on average.",
+          "series": "Hits in these 100 throws: {{hits}}. On average it would be {{mean}}."
+        },
+        "chance_tile": "Hits on average",
+        "best_tile": "Best angle",
+        "best_chance_tile": "Hits with it",
+        "slow_tile": "Slowest hit",
+        "fast_tile": "Fastest hit",
+        "flattest_tile": "Flattest hit",
+        "slowest_tile": "Angle of the least speed",
+        "no_speed": "too flat: no speed hits"
+      },
+      "view_scene": "Somebody throws a ball in an arc at a basketball hoop",
+      "view_ring": "The ring as the ball coming down sees it, and the ball before it",
+      "view_window": "Chart: which angles and speeds lead into the basket",
+      "view_chance": "Chart: how often one hits at each angle",
+      "scene": {
+        "top": "Highest point {{top}}",
+        "slow": "half speed"
+      },
+      "look": {
+        "descent": "Ball comes at",
+        "ring": "Ring opening",
+        "ball": "Ball",
+        "below": "This throw does not get up to the ring.",
+        "caption": "The ring as the ball sees it on the way down: from a flat path a slit, from a steep one nearly a circle. Where the slit is narrower than the ball, it cannot pass without touching."
+      },
+      "chart": {
+        "angle": "Release angle",
+        "speed": "Speed, m/s",
+        "chance": "Hits in 100",
+        "slowest": "least speed: {{deg}}°",
+        "window_caption": "Whatever lies in the area goes in. The cross is your throw as you mean it; filled dots are hits, empty ones miss. What lies beyond the edge is not drawn.",
+        "chance_caption": "A free throw released at 2 m, each angle with its best speed; assumed is a hand with an error of 1° in the angle and 1 % in the speed."
+      },
+      "sweet": {
+        "basket": "For the steep throw speaks the opening. At 45° a free throw comes down at 27°, and to the ball the ring is 21 cm high, less than the ball itself. At 58° it comes at 48°, and it is 34 cm. So the room for error in the speed grows, too: from 3 to 13 cm/s.",
+        "pace": "Against it speaks the speed. The least speed is enough at 52°, and there a small error in the angle hardly changes how fast the ball has to be. Steeper takes more, at 70° already 8.4 instead of 7.3 m/s, and every error in the angle counts for more.",
+        "answer": "So it is easiest to hit a little steeper than with the least speed: for a free throw released at 2 m, at about 58°, if the hand mostly keeps the angle to within 1° and the speed to within 1 %, each in about two throws out of three. Then in this model 56 throws in 100 go in on average, at 45° only 15. A few degrees do not matter: from 54° to 63° it is at most a tenth less.",
+        "others": "For another hand it is another angle. If the speed scatters more, by 2 %, more height pays: 64°. If the angle scatters more, by 2°, it is 55°. And whoever lets go of the ball higher up may throw flatter: from 2.4 m at 55°, from 1.6 m at 61°."
+      },
+      "model": {
+        "flight_intro": "Without air and without spin, the ball’s middle flies on a parabola.",
+        "flight": "The height of the ball’s middle, x metres from the release.",
+        "slit_intro": "If the ball comes down at the angle α, the ring is still 2R wide to it, but only 2R·sin α high. If the throw goes through the ring’s middle, α follows from the release angle.",
+        "slit": "How high the opening is for the ball, and how steeply it comes through the ring’s middle.",
+        "slit_numbers": "On a straight path the ball would pass without touching only from α = 31° on. It goes in from 21° on already, but then it brushes the back of the ring.",
+        "counts_intro": "What counts as a hit is laid down as in Irina Barzykina’s paper (2017): the ball does not touch the ring in front, and when its middle is level with the ring, it does not reach beyond the back. If it then still brushes the ring from inside, that counts as a hit.",
+        "counts": "Above: the ball’s middle stays further than its radius from the front edge all the way. Below: level with the ring, it is not too far back.",
+        "window_numbers": "So a window of speeds is left at every angle. For a free throw released at 2 m it opens at 42.3°, and without any touch it only works from 48.1° on.",
+        "slowest_intro": "The least speed that reaches the ring’s middle goes with a throw halfway between the direction to the ring and the vertical.",
+        "slowest": "The angle of the slowest throw: for a free throw released at 2 m 52.0°, at 7.26 m/s.",
+        "sizes": "The sizes are the paper’s: ball 24 cm, ring 46 cm, 3.05 m above the floor. By FIBA’s rules the free-throw line lies 4.225 m before the ring’s middle; the page reckons with 4.2 m.",
+        "left_out": "Not in the model are the air’s drag, spin, throws off the board, balls that bounce on the ring and still drop in, and every error to the left or right. So the numbers of hits hold in the model only; comparing the angles is what it is for.",
+        "players": "Real throwers are close by, but not in the same place. By the NBA data that Barzykina quotes, players 190 cm tall throw at 54.6° on average, Stephen Curry at 58.1° and James Harden at 49.6°. In her own recording of 25 throws by a single school student the angle was 56° on average, and 13 went in.",
+        "to_fallingapple": "Another throw, but at a target that itself is falling:",
+        "to_outfielder": "Catching a high ball instead of throwing it:",
+        "to_galton": "Where the bell curve comes from by which the hand scatters here:"
+      },
+      "computed": {
+        "bounds": "For every angle the two bounds of the speed are looked for directly. The lower belongs to the parabola that just keeps one ball’s radius from the front edge; it is found by halving again and again. The upper follows from the formula for the flight.",
+        "chance_intro": "Angle and speed scatter independently about what the hand meant, both by the bell curve, as Barzykina assumes, too. Then the share of hits can be worked out without throwing dice.",
+        "chance": "Summed over 300 narrow strips of the angle: how often the angle falls into the strip, times how often the speed lies in the window there.",
+        "best": "The best speed at each angle and then the best angle are looked for by narrowing the range again and again in the ratio of the golden section.",
+        "series": "“100 throws”, in contrast, draws a hundred single throws from the same bell curves. So the number of hits changes from time to time, with the best throw typically by 5 about the mean."
+      },
+      "symbols": {
+        "theta": "release angle above the horizontal",
+        "v": "speed at release",
+        "h": "release height",
+        "H": "height of the ring",
+        "d": "distance from the release to the ring’s middle",
+        "R": "radius of the ring",
+        "r": "radius of the ball",
+        "alpha": "angle at which the ball comes down",
+        "s": "height of the opening as the ball sees it",
+        "theta_star": "angle of the least speed",
+        "P": "share of hits",
+        "Phi": "share of the bell curve up to a value",
+        "sigma_v": "error in the speed (standard deviation)",
+        "x": "way from the release, horizontal",
+        "y": "height of the ball’s middle above the floor",
+        "g": "acceleration of free fall, 9.81",
+        "wi": "how often the angle falls into strip i",
+        "ab": "bounds of the window, in standard deviations from the speed meant",
+        "vi": "least and greatest speed that hits in strip i"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "freethrow_v": "speed at release",
+        "freethrow_h": "release height",
+        "freethrow_H": "height of the ring",
+        "freethrow_d": "distance from the release to the ring’s middle",
+        "freethrow_R": "radius of the ring",
+        "freethrow_r": "radius of the ball",
+        "freethrow_alpha": "angle at which the ball comes down",
+        "freethrow_s": "height of the opening as the ball sees it",
+        "freethrow_theta_star": "angle of the least speed",
+        "freethrow_P": "share of hits",
+        "freethrow_Phi": "share of the bell curve up to a value",
+        "freethrow_sigma_v": "error in the speed (standard deviation)",
+        "freethrow_theta_min": "least angle that hits",
+        "freethrow_v_slow": "least speed that hits",
+        "freethrow_v_fast": "greatest speed that hits",
+        "freethrow_elevation": "angle of the ring as seen from the release",
+        "freethrow_theta_0": "best release angle",
+        "freethrow_sigma_theta": "error in the angle (standard deviation)",
+        "freethrow_sigma_v_pct": "error in the speed, in per cent of it"
+      },
+      "cases": {
+        "freethrow": {
+          "flattest": {
+            "title": "Below 40.9° nothing goes in",
+            "setting": "Released at 2 m, 4.6 m from the ring’s middle, as in the paper.",
+            "reads": "The flattest throw at which some speed still brings the ball in.",
+            "why": "Checks where the window of speeds opens. The paper steps through speed and angle; the page looks for the bound directly and finds 40.82°."
+          },
+          "room": {
+            "title": "7.59 m/s, from 47° to 57.5°",
+            "setting": "As in the paper, from 2 m up and 4.6 m away, release angle 57.5°.",
+            "reads": "The least speed that hits is the same at both ends of the range.",
+            "why": "Checks the window’s lower bound. Between 47° and 57.5° one and the same speed hits: that much room the slow throw leaves in the angle."
+          },
+          "halfway": {
+            "title": "The slowest throw: 52.02°",
+            "setting": "A free throw released at 2 m, 4.2 m from the ring’s middle.",
+            "reads": "Halfway between the direction to the ring, 14.04° above the horizontal, and the vertical.",
+            "why": "Checks the angle at which the least speed reaches the ring’s middle."
+          },
+          "slit": {
+            "title": "At 45° the ring is 20.57 cm high",
+            "setting": "A free throw released at 2 m, at 45° and 7.41 m/s, right through the ring’s middle.",
+            "reads": "The ball comes down at 26.57°, whose tangent is just one half.",
+            "why": "Checks how high the opening is drawn: less than the ball’s 24 cm.",
+            "step": "The source gives the angle at which the ball arrives. A circle looked at under the angle α is squeezed by the factor sin α."
+          },
+          "share": {
+            "title": "About 60 throws in 100 hit",
+            "setting": "A free throw released at 2 m, at 58° and 7.4 m/s; the hand scatters by only 0.1° in the angle and by 1 % in the speed.",
+            "reads": "The part of the bell curve that lies between the least and the greatest speed that hits.",
+            "why": "Checks the share of hits on which the page’s answer rests. By hand the small error in the angle is left out; 1 % of deviation is allowed.",
+            "step": "The sources give the condition at the ring and the bell curve. The least speed is looked for in steps of 0.001 m/s, the greatest worked out from the flight; both are counted in standard deviations from the speed meant."
+          },
+          "steady": {
+            "title": "If only the angle is unsure: towards the least speed",
+            "setting": "A free throw released at 2 m; the hand scatters by 5° in the angle and by only 0.1 % in the speed.",
+            "reads": "The best angle moves towards that of the slowest throw, 52.02°.",
+            "why": "Checks the search for the best angle in a limiting case the paper describes. The page finds 52.94°; 2 % are allowed, since 5° are not yet the limit itself."
+          }
+        }
+      }
+    }
+  }
+}

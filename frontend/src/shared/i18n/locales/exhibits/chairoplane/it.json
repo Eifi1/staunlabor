@@ -1,0 +1,144 @@
+{
+  "experiments": {
+    "chairoplane": {
+      "view_scene": "La giostra a catene vista un po’ dall’alto: un bambino e una persona adulta ai lati opposti, con le catene ugualmente inclinate",
+      "view_forces": "Peso e tiro verso l’interno di entrambe le persone: due punti sulla stessa semiretta",
+      "view_chart": "L’inclinazione delle catene in funzione dei giri al minuto",
+      "at": {
+        "ride": "Al luna park dei sedili pendono da una corona con lunghe catene. Appena gira, si aprono verso l’esterno, e più gira in fretta, più vanno lontano.",
+        "riders": "Su un sedile c’è un bambino, su quello opposto una persona adulta. Prima provi a indovinare: chi vola più in fuori?"
+      },
+      "play": {
+        "title": "Girare, spostare l’aggancio, cambiare il peso",
+        "hint": "Faccia girare la giostra e renda più pesante una delle due persone. Poi cambi ciò che conta davvero: il ritmo e l’aggancio.",
+        "caption": "In scala, vista un po’ dall’alto, con otto sedili. A colori il bambino e la persona adulta, in grigio i sedili vuoti. A tratti: le catene prolungate verso l’alto finché si incontrano sull’asse o escono dal disegno.",
+        "turns_min": "Giri al minuto",
+        "turns_min_hint": "Quanti giri fa la corona in un minuto. Si vede sempre lo stato già assestato.",
+        "arm_m": "Aggancio dall’asse",
+        "arm_m_hint": "A che distanza dall’asse sono agganciate le catene. Con 0 pendono tutte dallo stesso punto.",
+        "chain_m": "Lunghezza delle catene",
+        "chain_m_hint": "Dal gancio al sedile.",
+        "child_kg": "Bambino con sedile",
+        "child_kg_hint": "La massa appesa alla catena da questo lato.",
+        "adult_kg": "Persona adulta con sedile",
+        "adult_kg_hint": "La massa appesa alla catena dall’altro lato.",
+        "angle": "Inclinazione delle catene",
+        "turn": "Tempo di un giro",
+        "speed": "Velocità dei sedili",
+        "felt": "Peso percepito",
+        "child_pull": "Tiro della catena, bambino",
+        "adult_pull": "Tiro della catena, persona adulta",
+        "status": {
+          "still": "La giostra è ferma: entrambi pendono in verticale.",
+          "straight": "A questo ritmo entrambi pendono praticamente in verticale.",
+          "lean": "Entrambe le catene sono inclinate di {{angle}}°: quella del bambino con {{child}} kg come quella della persona adulta con {{adult}} kg."
+        }
+      },
+      "scene": {
+        "child": "Bambino",
+        "adult": "Persona adulta"
+      },
+      "forces": {
+        "weight": "Peso in N",
+        "inward": "Tiro della catena verso l’interno in N",
+        "caption": "Il punto più grande è della persona più pesante. I due punti stanno sulla stessa semiretta, e la catena è inclinata come questa. Più peso sposta il punto in fuori lungo la semiretta, ma non la ruota."
+      },
+      "chart": {
+        "lean": "Inclinazione delle catene",
+        "turns": "Giri al minuto",
+        "caption": "La giostra con cui comincia la pagina. C’è una sola curva, perché la massa non compare nel calcolo."
+      },
+      "sweet": {
+        "trick": "No. Una persona più pesante tira di più verso il basso, e questo renderebbe la catena più ripida. Ma nella stessa misura le serve anche più tiro verso l’interno per restare sul cerchio, e questo la renderebbe più piatta. Le due cose crescono con la massa esattamente allo stesso modo e si compensano.",
+        "numbers": "A 11 giri al minuto, nel modello entrambe le catene sono inclinate di 51,5°. Il bambino di 30 kg pesa 294 N e ha bisogno di 370 N verso l’interno, la persona adulta di 90 kg pesa 883 N e ha bisogno di 1111 N. Il rapporto è 1,26 in entrambi i casi. L’aggancio invece conta: 1 m più vicino all’asse sono solo 47,5°.",
+        "seen": "Due ricercatrici di Göteborg hanno fatto indovinare dei gruppi in un parco divertimenti prima della partenza. La maggior parte ha scelto i sedili più carichi e poi ha visto che tutti quelli alla stessa distanza dall’asse pendono con lo stesso angolo."
+      },
+      "model": {
+        "intro": "Qui ogni persona con il suo sedile è un punto appeso a una catena senza peso. Su di esso agiscono solo due forze: il peso e il tiro della catena. Il punto percorre un cerchio orizzontale, e perché ciò accada qualcosa deve tirarlo di continuo verso l’interno.",
+        "forces": "Il tiro della catena ha due parti. Quella verticale regge il peso, quella orizzontale tiene la persona sul cerchio. La massa compare in entrambi i membri di destra.",
+        "angle": "La seconda equazione divisa per la prima: la massa si semplifica. Restano la velocità, il cerchio e la gravità.",
+        "to_bankedcurve": "La stessa inclinazione serve a una strada perché un’auto faccia la curva senza attrito laterale:",
+        "turn_intro": "Quando il sedile si apre in fuori, il suo cerchio cresce. A ogni inclinazione corrisponde così un solo tempo di giro.",
+        "turn": "Il cerchio è fatto del tratto fino al gancio e di quanto aggiunge la catena inclinata. Dalla velocità e dal cerchio segue il tempo di un giro.",
+        "turn_numbers": "Nella giostra con cui comincia la pagina, a 28,7° di inclinazione corrispondono 7,5 s per giro, a 51,5° sono 5,5 s e a 65,5° sono 4,3 s.",
+        "meet_intro": "Prolungate verso l’alto, le catene inclinate si incontrano sull’asse. Neanche questo punto chiede il peso.",
+        "meet": "L’altezza del punto d’incontro sopra i sedili dipende solo dalla rotazione, non dalla catena né dall’aggancio.",
+        "meet_numbers": "A 11 giri al minuto si trova 7,4 m sopra i sedili, a 8 sono 14,0 m. Girando al doppio della velocità, scende a un quarto dell’altezza.",
+        "to_governor": "Due sfere che si aprono allo stesso modo e così regolano una macchina a vapore:",
+        "left_out": "Manca soprattutto l’aria. Il vento disturba i sedili vuoti più di quelli occupati, che perciò possono oscillare in modo visibilmente diverso. Mancano anche il peso delle catene, l’assestamento dopo la partenza, il tetto inclinato di molte giostre, che porta i sedili su e giù, e il fatto che il baricentro di una persona alta sta un po’ più in alto sopra il sedile."
+      },
+      "computed": {
+        "intro": "È data la rotazione, si cerca l’inclinazione. Compare in entrambi i membri, perché il cerchio stesso dipende da essa; una formula breve non c’è.",
+        "root": "A sinistra sta ciò che spinge ancora il sedile in fuori, meno ciò che lo riporta indietro. All’inclinazione cercata la differenza è zero.",
+        "solved": "Per questo il browser dimezza 60 volte l’intervallo tra verticale e orizzontale e ogni volta tiene la metà in cui cambia il segno. Le due masse entrano solo dopo, nelle forze."
+      },
+      "symbols": {
+        "S": "tiro della catena",
+        "theta": "inclinazione della catena rispetto alla verticale",
+        "m": "massa della persona con il sedile",
+        "g": "accelerazione di gravità",
+        "v": "velocità del sedile",
+        "r": "raggio del cerchio percorso dal sedile",
+        "T": "tempo di un giro",
+        "R": "distanza del gancio dall’asse",
+        "L": "lunghezza della catena",
+        "h": "altezza del punto d’incontro sopra i sedili",
+        "omega": "velocità angolare"
+      }
+    },
+    "checks": {
+      "cases": {
+        "chairoplane": {
+          "pendulum": {
+            "title": "Tutto da un punto: 45°",
+            "setting": "8 m di catena, agganciata proprio sull’asse, 12,57 giri al minuto.",
+            "reads": "Wikipedia, «Conical pendulum»: il tempo di un giro è 2π per la radice di L·cos θ su g.",
+            "why": "Verifica l’inclinazione con il semplice pendolo conico. Da 45° segue un tempo di 4,77 s; con questo la pagina deve ritrovare 45°. Ammesso: 10⁻⁹."
+          },
+          "copenhagen": {
+            "title": "L’Himmelskibet di Copenaghen: 53°",
+            "setting": "Ganci a 7 m dall’asse, 8 m di catena, un giro in 6,3 s.",
+            "reads": "Pendrill, tabella 1: diametro a riposo 14 m, catena 8 m, carico misurato 1,67; da qui 53° e 6,3 s.",
+            "why": "Verifica l’inclinazione su una giostra vera. L’autrice ha calcolato angolo e tempo dal carico misurato. Ammesso: 2 %, perché la tabella è arrotondata."
+          },
+          "gothenburg": {
+            "title": "La Slänggungan di Göteborg: 50°",
+            "setting": "Ganci a 5 m dall’asse, 5,5 m di catena, un giro in 5,6 s.",
+            "reads": "Pendrill, tabella 1: diametro a riposo 10 m, catena 5,5 m, carico misurato 1,54; da qui 50° e 5,6 s.",
+            "why": "Verifica la stessa cosa su una giostra più piccola. Ammesso: 2 %, perché la tabella è arrotondata."
+          },
+          "timed": {
+            "title": "Cronometrato a mano: 1,54 volte il peso",
+            "setting": "Le misure della giostra di Göteborg, con 5,5 s cronometrati da terra. L’articolo non dice su quale giostra di questo tipo.",
+            "reads": "Pendrill: da terra sono stati misurati 5,5 s per giro; l’accelerometro indossato dalla persona segnava in media 1,54.",
+            "why": "Verifica il peso percepito su due misure separate. La pagina arriva a 1,59, il 3 % in più. Ammesso: 4 %."
+          },
+          "turn": {
+            "title": "Un giro in 6,19 s: 30°",
+            "setting": "Ganci a 3 m dall’asse, 5 m di catena.",
+            "reads": "Pendrill, equazione 2: il tempo di un giro è 2π per la radice del raggio del cerchio su g·tan θ.",
+            "why": "Verifica che la pagina ritorni dal tempo all’inclinazione. Ammesso: 10⁻⁹.",
+            "step": "A 30° la catena aggiunge 2,5 m, il cerchio ha 5,5 m di raggio e tan 30° è 1 su √3. Ne risultano 6,19 s."
+          },
+          "riders": {
+            "title": "Cinque volte più pesante: cinque volte il tiro",
+            "setting": "La giostra della pagina, 20 kg contro 100 kg.",
+            "reads": "Bagge e Pendrill: tutti i sedili allo stesso raggio pendono con lo stesso angolo, indipendentemente dal carico. Wikipedia: la parte verticale del tiro regge il peso.",
+            "why": "Verifica che con la massa cambi solo il tiro. Ammesso: 10⁻⁹.",
+            "step": "A pari inclinazione il tiro è il peso diviso per lo stesso coseno. Il rapporto è quindi quello delle masse, 100 su 20."
+          }
+        }
+      },
+      "symbols": {
+        "chairoplane_theta": "inclinazione della catena rispetto alla verticale",
+        "chairoplane_T": "tempo di un giro",
+        "chairoplane_R": "distanza del gancio dall’asse",
+        "chairoplane_L": "lunghezza della catena",
+        "chairoplane_g": "accelerazione di gravità",
+        "chairoplane_n": "peso percepito, come multiplo di quello reale",
+        "chairoplane_S": "tiro della catena per la persona più leggera e per la più pesante",
+        "chairoplane_m": "massa della persona più leggera e della più pesante, con il sedile"
+      }
+    }
+  }
+}

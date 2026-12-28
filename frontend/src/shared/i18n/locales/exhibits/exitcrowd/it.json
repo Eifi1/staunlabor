@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "exitcrowd": {
+      "view_room": "La sala dall’alto: 120 persone come cerchi, a destra la porta",
+      "view_out": "Quanti sono fuori, nel tempo",
+      "view_paces": "Quanto impiegano 120 persone a seconda di quanto veloce vuole andare ciascuna",
+      "view_pillars": "Quanto impiegano 120 persone con una colonna davanti alla porta, secondo la distanza",
+      "at": {
+        "crowd": "Sta guardando una sala dall’alto. Ogni cerchio è una persona, larga quanto le sue spalle. Tutte vogliono uscire dalla porta a destra, e più il colore è intenso, più la persona è premuta.",
+        "try": "Faccia prima camminare tutti con calma, poi in fretta, poi di corsa. Quando la sala si svuota prima? Metta poi una colonna davanti alla porta."
+      },
+      "room": {
+        "caption": "Chi ha passato la porta diventa grigio. Accanto alla porta è scritta la sua larghezza."
+      },
+      "out": {
+        "axis_time": "secondi",
+        "axis_out": "persone fuori",
+        "caption": "Ogni gradino è qualcuno che esce. Dove la linea resta piatta, tutto è bloccato. Sottile, dietro: l’ultima prova arrivata alla fine."
+      },
+      "paces": {
+        "axis_pace": "andatura voluta, m/s",
+        "axis_time": "secondi finché sono tutti fuori"
+      },
+      "pillars": {
+        "axis_gap": "distanza della colonna dalla porta, m",
+        "middle": "colonna al centro",
+        "aside": "colonna di lato"
+      },
+      "play": {
+        "title": "Tutti fuori",
+        "hint": "Cambi l’andatura e confronti con la prova precedente. Mescolando si dispongono altre persone.",
+        "again": "Mescolare",
+        "pace": "Andatura che ciascuno vorrebbe",
+        "pace_hint": "1 m/s è camminare con calma, 5 m/s è correre.",
+        "pillar": "Colonna davanti alla porta",
+        "pillars": {
+          "none": "Nessuna",
+          "middle": "Al centro",
+          "aside": "40 cm di lato"
+        },
+        "gap": "Spazio libero tra colonna e porta",
+        "gap_hint": "La colonna ha un diametro di 60 cm.",
+        "status": {
+          "ready": "{{people}} persone sono pronte. Ognuna vuole andare alla porta a {{pace}} m/s.",
+          "going": "Fuori: {{out}}, dopo {{time}} s.",
+          "stuck": "Da {{idle}} s non passa nessuno.",
+          "out": "Tutte le {{people}} persone sono fuori, dopo {{time}} s.",
+          "shut": "Fuori: {{out}}. Poi per un minuto non è passato nessuno: la porta è ostruita e la prova finisce qui."
+        },
+        "out_tile": "Fuori",
+        "longest_tile": "Pausa più lunga alla porta",
+        "drive_tile": "Quanto spinge chi non riesce ad avanzare",
+        "row_tile": "Quanti devono spingere in fila perché due si tocchino"
+      },
+      "sweet": {
+        "answer": "Perché le persone si incastrano davanti alla porta. Chi cammina con calma tiene le distanze e passa. Chi spinge viene premuto contro gli altri, e dove i corpi sfregano nessuno passa più facilmente. Allora davanti alla porta un arco di persone resta fermo un momento, finché qualcuno scivola fuori.",
+        "paces": "In questo modello 120 persone impiegano in media {{slow}} s se ognuna vuole andare a 1 m/s, e solo {{best}} s a 2 m/s. Se tutte vogliono uscire a 5 m/s, ci vogliono di nuovo {{fast}} s.",
+        "paces_caption": "Dieci gruppi per ogni andatura: il punto è la loro media, il tratto mostra quanto variano.",
+        "drill": "Lo si è provato anche con le persone. Un gruppo di ricerca di Pamplona ha fatto passare 85 studenti da una porta larga 75 cm. Calcolato per tutti, ci sono voluti {{calm}} ± {{calm_half}} s quando non potevano spingere e {{pushing}} ± {{pushing_half}} s quando potevano farlo con misura. I due intervalli si sovrappongono, ma altre prove dello stesso gruppo hanno mostrato lo stesso. Chi lì poteva spingere, però, andava anche più in fretta verso la porta: le prove non separano la fretta dalle spinte.",
+        "pillar": "E una colonna davanti alla porta? In questo modello conta ogni palmo. A 4 m/s le 120 persone impiegano in media {{free}} s senza colonna. Se sta a 80 cm dal centro della porta, sono {{near}} s. A 1 m di distanza solo {{through}} gruppi su dieci escono del tutto, e questi impiegano {{far}} s. I tre ricercatori autori del modello scrivono che le colonne spostate di lato aiutano. Qui una colonna a 40 cm di lato dal centro non ha portato un vantaggio chiaro, e a 80 cm dalla porta un gruppo su dieci è rimasto bloccato.",
+        "pillars_caption": "Dieci gruppi ogni volta, a 4 m/s. Tratteggiata: la media senza colonna. Dove la porta si è ostruita contano solo i gruppi usciti.",
+        "soldiers": "Con le persone ne è rimasto poco. In diverse serie di prove a Pamplona, una con 180 soldati, una colonna non ha cambiato il tempo in modo apprezzabile. Altri hanno trovato un piccolo vantaggio. Quello che si vede qui è un modello, non un consiglio per un’emergenza."
+      },
+      "model": {
+        "intro": "Il modello è di Dirk Helbing, Illés Farkas e Tamás Vicsek, dell’anno 2000. In esso ogni persona è un disco che vuole arrivare alla porta e tiene le distanze dagli altri.",
+        "motion": "Ognuno porta la propria velocità in circa mezzo secondo all’andatura che vorrebbe. Si aggiungono le forze degli altri, delle pareti e della colonna.",
+        "two": "Tra due persone una forza le tiene lontane e un’altra le fa sfregare. Non è tutta meccanica: a distanza è il desiderio di avere spazio.",
+        "pair": "Sopra: il tenere le distanze, che cresce in fretta con la vicinanza, e la pressione dei corpi. Sotto: l’attrito. Pressione e attrito agiscono solo quando due si toccano, cioè quando d è minore di r.",
+        "touch": "Chi è fermo e vuole proseguire spinge tanto più quanto più veloce vorrebbe andare: 240 N a 1,5 m/s, 640 N a 4 m/s. Se sono in più, uno dietro l’altro, le forze si sommano.",
+        "row": "Tanti devono spingere uno dietro l’altro perché il primo, che sta fermo, venga toccato. A 1 m/s ne servono 13, a 4 m/s solo 4. Per questo chi ha fretta comincia a sfregare molto prima.",
+        "wedge": "Davanti alla porta tutti spingono verso un punto. Lì si sostengono a vicenda come le pietre di un arco, e l’attrito li trattiene. I tre ricercatori hanno trovato l’effetto solo con un attrito abbastanza forte.",
+        "silo_link": "Anche i chicchi si appoggiano l’uno all’altro e alla parete:",
+        "queue_link": "Aspettare senza calca, quando si passa uno dopo l’altro:",
+        "jam_link": "Anche in strada si resta fermi benché nulla sia d’intralcio:"
+      },
+      "computed": {
+        "steps": "La pagina calcola a passi di due millesimi di secondo. A ogni passo determina tutte le forze su ognuna delle 120 persone, poi le velocità, poi le posizioni.",
+        "euler": "Prima la nuova velocità dall’accelerazione, poi la nuova posizione dalla nuova velocità.",
+        "own": "Peso, forze e larghezza delle spalle sono quelli dei tre ricercatori. Loro avevano 200 persone in una sala lunga e larga 15 m, e lì la curva si inverte già a circa 1,5 m/s. Come le persone si dispongono all’inizio e come puntano alla porta e aggirano la colonna non sta nel loro articolo: è una scelta di questa pagina, come la sala larga 10 m.",
+        "chaos": "Una calca così è caotica: se qualcuno parte un millimetro più in là, cambia chi esce e quando. Perciò un solo gruppo dice poco. Le curve nella parte «Il trucco» ne riuniscono dieci ogni volta. Che la porta dietro la colonna si ostruisca del tutto dipende persino da quanto è fine il calcolo.",
+        "left_out": "Manca molto: qui nessuno cade, nessuno si fa male, nessuno parla o cede il passo, e tutti hanno lo stesso peso e la stessa fretta. Il colore mostra quanto le persone sono premute solo come più o meno. Per le forze reali il modello non è verificato."
+      },
+      "symbols": {
+        "m": "massa di una persona, 80 kg",
+        "v": "velocità",
+        "dv": "accelerazione",
+        "v0": "andatura che ciascuno vorrebbe",
+        "e": "direzione verso la porta",
+        "tau": "tempo per prendere quell’andatura, 0,5 s",
+        "f": "forze degli altri, delle pareti e della colonna",
+        "fn": "forza che tiene lontane due persone",
+        "ft": "attrito, perpendicolare a essa",
+        "r": "somma dei due raggi",
+        "d": "distanza tra i loro centri",
+        "A": "forza nel momento del contatto, 2000 N",
+        "B": "distanza in cui scende a poco più di un terzo, 0,08 m",
+        "k": "quanto i corpi resistono alla pressione",
+        "kappa": "quanto forte sfregano i corpi",
+        "slip": "velocità con cui scivolano l’uno accanto all’altro",
+        "n": "persone che spingono in fila, arrotondato per eccesso",
+        "x": "posizione",
+        "dt": "un passo, 0,002 s"
+      }
+    },
+    "checks": {
+      "cases": {
+        "exitcrowd": {
+          "drive": {
+            "title": "240 N a 1,5 m/s",
+            "setting": "Ognuno vuole andare a 1,5 m/s.",
+            "reads": "Massa per andatura voluta, diviso per il tempo di adattamento.",
+            "why": "Verifica quanto spinge chi non riesce ad avanzare.",
+            "step": "La fonte dà l’equazione del moto e i valori. Chi sta fermo ha velocità zero, e resta 80 · 1,5 / 0,5."
+          },
+          "space": {
+            "title": "A 2 m/s restano 15 cm di spazio",
+            "setting": "Ognuno vuole andare a 2 m/s.",
+            "reads": "La distanza alla quale la spinta e il tenere le distanze si equivalgono.",
+            "why": "Verifica che uno solo non tocchi ancora chi gli sta davanti.",
+            "step": "Uno spinge con 80 · 2 / 0,5 = 320 N. Il tenere le distanze parte da 2000 N e scende a poco più di un terzo ogni 8 cm: 0,08 · ln(2000/320) = 0,147 m."
+          },
+          "row": {
+            "title": "A 4 m/s bastano quattro perché due si tocchino",
+            "setting": "Ognuno vuole andare a 4 m/s.",
+            "reads": "La forza al contatto, divisa per quella di una sola persona.",
+            "why": "Verifica perché chi ha fretta sfrega prima.",
+            "step": "Ognuno spinge con 80 · 4 / 0,5 = 640 N, e le forze in fila si sommano. 2000 / 640 = 3,125: tre non bastano, quattro sì."
+          },
+          "push": {
+            "title": "Un centimetro uno dentro l’altro: 3466 N",
+            "setting": "Nulla da impostare: è la forza tra due persone che si toccano.",
+            "reads": "Il tenere le distanze e la pressione dei corpi, insieme.",
+            "why": "Verifica la forza che la pagina usa a ogni passo con la formula della fonte."
+          },
+          "pushing": {
+            "title": "Prova con spinte: 32 s per 85",
+            "setting": "Nulla da impostare: è la prova con gli studenti nella parte «Il trucco».",
+            "reads": "Numero di persone per tempo a persona.",
+            "why": "Verifica il tempo che la pagina ricava dalla prova.",
+            "step": "La fonte dà 0,38 s a persona e 85 studenti. Moltiplicando si ottiene 32,3 s."
+          },
+          "more": {
+            "title": "Spingere è costato nella prova circa il 19 % di tempo in più",
+            "setting": "Nulla da impostare: sono le medie delle due prove.",
+            "reads": "Tempo a persona con spinte, diviso per quello senza, meno uno.",
+            "why": "Verifica che spingere ha richiesto più tempo anche con le persone. Entrambi i tempi hanno un margine d’errore, quindi la differenza è nota solo all’incirca.",
+            "step": "La fonte dà 0,38 e 0,32 s a persona: 0,38 / 0,32 = 1,1875."
+          }
+        }
+      },
+      "symbols": {
+        "exitcrowd_F": "forza con cui uno spinge",
+        "exitcrowd_m": "massa di una persona, 80 kg",
+        "exitcrowd_v0": "andatura che ciascuno vorrebbe",
+        "exitcrowd_tau": "tempo per prendere quell’andatura, 0,5 s",
+        "exitcrowd_A": "forza nel momento del contatto, 2000 N",
+        "exitcrowd_B": "distanza in cui scende a poco più di un terzo, 0,08 m",
+        "exitcrowd_fn": "forza che tiene lontane due persone",
+        "exitcrowd_n": "persone che spingono in fila, arrotondato per eccesso",
+        "exitcrowd_k": "quanto i corpi resistono alla pressione",
+        "exitcrowd_s": "spazio che resta tra due persone",
+        "exitcrowd_u": "di quanto sono premuti l’uno nell’altro, 0,01 m",
+        "exitcrowd_T": "tempo finché sono tutti fuori",
+        "exitcrowd_N": "numero di persone",
+        "exitcrowd_tp": "tempo a persona con spinte",
+        "exitcrowd_tc": "tempo a persona senza spinte"
+      }
+    }
+  }
+}

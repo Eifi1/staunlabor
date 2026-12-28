@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "magicnuclei": {
+      "nucleus": "{{element}}-{{a}}",
+      "elements": {
+        "oxygen": "Oxigén",
+        "calcium": "Kalcium",
+        "zirconium": "Cirkónium",
+        "tin": "Ón",
+        "lead": "Ólom"
+      },
+      "at": {
+        "nucleus": "Ön előtt egy atommag van, protonokból és neutronokból. Ön kihúz egy neutront, és megméri, mennyi energiába kerül. Aztán hozzátesz egyet, és újra mér.",
+        "numbers": "Az ár hol nő, hol csökken, mert a neutronok szeretnek párban ülni. De 2, 8, 20, 28, 50, 82 és 126 után különösen nagyot esik. A protonokra ugyanezek a számok érvényesek, náluk 82-ig igazolva. Ezeket hívják mágikus számoknak.",
+        "tin": "Az ónnak 50 protonja van. Egyetlen más elemnek sincs ennyi olyan magja, amelynek bomlását még soha senki nem látta: tíz van, 62–74 neutronnal."
+      },
+      "view_ladder": "A neutronok helyei a modellben az energiájuk szerint, köztük a nagy hézagokkal",
+      "view_chart": "Az utolsó neutron kiszakításához mért energia a neutronok száma szerint",
+      "view_trick": "A modell szintjei a csatolás erőssége szerint, a nagy hézagokkal",
+      "scene": {
+        "along": "spin a pályával",
+        "against": "spin a pálya ellen",
+        "full_at": "tele:",
+        "orbit": "a pálya perdülete, ℓ"
+      },
+      "chart": {
+        "axis_mev": "MeV az utolsó kiszakításához",
+        "drop": "csepp",
+        "axis_neutrons": "neutronok a magban",
+        "caption": "Mért értékek: mennyibe kerül az utolsó neutron kiszakítása. Telt színnel az Ön magja, keretben az eggyel több neutronos, félkövérrel a mágikus számok. Szaggatva az, amit a csepp képlete vár, amely nem ismer helyeket."
+      },
+      "trick": {
+        "axis_energy": "a szintek energiája",
+        "nature": "mint a magokban",
+        "axis_coupling": "a spin-pálya csatolás erőssége",
+        "caption": "Minden vonal a lapos fenekű modell egy szintje. Balra, csatolás nélkül, 40-nél, 70-nél és 92-nél is van hézag. Jobbra haladva süllyednek azok a szintek, amelyek spinje a pályával forog. 100 %-nál ott áll a hét mágikus szám."
+      },
+      "play": {
+        "title": "Neutronok a helyükre",
+        "hint": "Kapcsolja be a csatolást, és nézze, hogyan vándorolnak a hézagok. A csúszkákkal Ön kereshet: mikor találja el a modell mind a hét számot?",
+        "caption": "A modell: minden sáv egy szint, minél magasabban van, annál nagyobb az energiája. Annyira van tele, amennyi neutron ül rajta; a keretezett szintre kerülne a következő. A széles csíkok a nagy hézagok, jobbra áll, hány neutron fér el alattuk: ✓ mágikus szám, ✗ nem az.",
+        "couple": "Csatolás be",
+        "uncouple": "Csatolás ki",
+        "take": "Eggyel kevesebb neutron",
+        "give": "Eggyel több neutron",
+        "element": "Elem",
+        "neutrons": "Neutronok",
+        "neutrons_hint": "Addig, ameddig a szomszédos magokat megmérték; a jelek mágikus számok",
+        "coupling": "Spin-pálya csatolás a modellben",
+        "coupling_hint": "100 % az az erősség, amely a valódi magokhoz illik",
+        "well": "A gödör feneke a modellben",
+        "wells": {
+          "round": "kerek",
+          "flat": "lapos, mint a magokban"
+        },
+        "last": "Az utolsó neutron, mérve",
+        "next": "Eggyel több, mérve",
+        "drop": "Eggyel több, a csepp szerint",
+        "gap": "Lépés a következő helyig a modellben",
+        "hits": "Eltalált mágikus számok, 7-ből",
+        "wrong": "Hamis hézagok",
+        "status": {
+          "measured": "{{name}}: {{n}} neutron. Az utolsó kiszakítása {{last}} MeV-ba kerül, eggyel többnél {{next}} MeV-ba kerülne.",
+          "magic": "{{n}} mágikus szám.",
+          "closed": "A modellben itt megtelt egy csoport: a következő hely {{gap}} MeV-tal feljebb van.",
+          "small": "A modellben a következő hely {{gap}} MeV-tal feljebb van. Ez itt nem számít nagy hézagnak.",
+          "open": "A modellben ugyanilyen magasan még van hely.",
+          "moving": "A modellben éppen változik a csatolás."
+        }
+      },
+      "model": {
+        "measured": "Először a mérés. Egy atommag könnyebb, mint a részei külön-külön; a hiányzó tömeg az az energia, amely összetartja. Két szomszédos mag tömegéből ezért kiderül, mennyibe kerül egyetlen neutron. Az oldal az AME2020 kiértékelés atomtömegeit használja.",
+        "cost": "A mag az utolsó neutronja nélkül és a neutron egymagában együtt nehezebb, mint az egész mag. A különbség c²-szerese az az energia, amelyet rá kell fordítani.",
+        "numbers": "Az ón-132-ben a 82. neutron 7,35 MeV-ba kerül, egy 83. már csak 2,40 MeV-ba. Az ólom-208-ban a 126. neutronnál 7,37 MeV, a 127.-nél 3,94 MeV. 1 MeV az az energia, amelyet egy elektron egymillió volttól kap.",
+        "drop": "A magot sokáig cseppként írták le: minden rész a legközelebbieket tartja, a felszínen hiányoznak a szomszédok, a protonok taszítják egymást, és a párok előnyben vannak. Ez a képlet a legtöbb magra jól illik, de mágikus számokat nem ismer. Az oldal értékeivel az ón-132 14,2 MeV-tal jobban összetart, mint a képlet várja, az ólom-208 8,0 MeV-tal; a 62–70 neutronos ónnál, 50 és 82 között, a különbség kisebb, mint 1 MeV.",
+        "to_binding": "A csepp és minden mag kötése:",
+        "intro": "Most a modell. Minden neutron egy gödörben mozog, amelyet az összes többi rész együtt alkot. Ebben csak bizonyos energiák lehetségesek, a szintek, és mindegyiken csak néhány neutron fér el. Alulról telnek meg.",
+        "levels": "Egy szint energiájának három része van. Az első egy létra egyforma fokokkal. A második a csatolás: attól függ, hogy a neutron ugyanarra forog-e a saját tengelye körül, amerre a magban kering. A harmadik ellaposítja a gödör fenekét, így a messze kint futó neutronok mélyebbre kerülnek.",
+        "spin": "A neutronnak spinje van, saját perdülete. Ez vagy a pályával egy irányba mutat, vagy ellene. A szinten 2j + 1 neutron fér el.",
+        "spin_numbers": "Minél nagyobb a pálya perdülete, annál messzebb kerül egymástól a kettő: ℓ = 1-nél 0,18, ℓ = 3-nál 0,42, ℓ = 6-nál 0,78 fokkal. A mélyebbik becsúszik a csoportja alatti hézagba, felette pedig új nyílik.",
+        "step": "Ilyen magas a létra egy foka. Nagy magokban a szintek közelebb vannak: az oxigén-16-ban 16,7 MeV, az ólom-208-ban 7,1 MeV.",
+        "compared": "Az ón-132-re a modell 4,6 MeV-os hézagot ad; a mérés szerint a 82. neutron 5,0 MeV-tal kerül többe, mint a 83. Nem mindenütt illik ilyen jól: a hat beállítható mágikus helyen a modell 22 %-kal túl alacsony és 6 %-kal túl magas között van. A mérésben az is benne van, hogy az utolsó neutronnak van párja, a következőnek nincs. Ez minden páros számnál így van, és a modellből hiányzik.",
+        "chosen": "Itt két dolog választás kérdése. Először az erősségek: κ = 0,06 szokásos érték nehéz magokra, μ = 0,4 kissé a szokásos 0,5 alatt van. Másodszor: egy hézag 0,35 foktól számít nagynak. Így éppen a hét marad; a 28 alig van felette 0,36-tal, a 40 alig alatta 0,33-mal. μ = 0,5 esetén a 14-nél lévő hézag kissé nagyobb volna, mint a 126-nál lévő."
+      },
+      "computed": {
+        "closed": "Nincs időlépés. Az oldal 36 szintet számol ki a képletből, energia szerint sorba rakja őket, és alulról tölti fel.",
+        "count": "Ha alulról összeszámoljuk a helyeket, minden nagy hézagnál áll egy szám. A keresés 126-ig megy, ez a legnagyobb szám, amelyet a neutronoknál mágikusnak igazoltak.",
+        "left_out": "Kimaradt: hogy a neutronok párokat alkotnak, a protonok helyei, amelyeknek saját létrájuk van, és a nem gömbölyű magok, amelyekből a mágikus számok között sok van. A valódi magokban az egymáshoz közeli szintek részben más sorrendben állnak."
+      },
+      "sweet": {
+        "answer": "A magban a neutronoknak és a protonoknak rögzített helyeik vannak, hasonló energiájú csoportokban. Ha egy csoport megtelt, a következő részecskének sokkal feljebb kell mennie, és ott lazábban ül. A mágikus számok azt számolják, hány hely van egy ilyen hézagig.",
+        "coupling": "A rejtély az volt, miért éppen ott vannak a hézagok. Csatolás nélkül az oldal mindkét gödre helyesen adja a 2-t, a 8-at és a 20-at, utána viszont 40-et és 70-et. Csak ha számít, hogy a neutron a pályájával vagy ellene forog, kerülnek a hézagok 28-hoz, 50-hez, 82-höz és 126-hoz. Az itteni modellnek ehhez mindkettő kell: a lapos fenék és a csatolás.",
+        "history": "Maria Goeppert Mayer sokáig élt együtt az adatokkal. Nobel-előadásában elmeséli, hogy Enrico Fermi kifelé menet megkérdezte, van-e jele a spin-pálya csatolásnak. Tíz perc alatt megvolt a mágikus számok magyarázata. Otto Haxel, Hans Jensen és Hans Suess nagyjából ugyanakkor jutott ugyanerre a gondolatra. 1963-ban Goeppert Mayer és Jensen együtt kapta a fizikai Nobel-díj felét.",
+        "to_periodic": "Az elektronoknál is vannak telt héjak, más számokkal:",
+        "to_fermisea": "Hogy minden fokon csak kevésnek van helye, az egy fémben is látszik:"
+      },
+      "symbols": {
+        "S": "az utolsó neutron kiszakításához kellő energia",
+        "M": "az atom tömege Z protonnal és ennyi neutronnal",
+        "Z": "a protonok száma",
+        "N": "a neutronok száma",
+        "mn": "a neutron tömege",
+        "c": "fénysebesség",
+        "E": "a szint energiája",
+        "hw": "a létra egy foka",
+        "q": "a fok sorszáma, 0-tól",
+        "l": "a pálya perdülete, egész lépésekben",
+        "ls": "hogyan áll egymáshoz a spin és a pálya",
+        "kappa": "a csatolás erőssége, 0,06",
+        "mu": "mennyire lapos a fenék, 0,4",
+        "j": "a pálya és a spin együttes perdülete",
+        "A": "protonok és neutronok együtt",
+        "nk": "neutronok a k. szintig bezárólag",
+        "k": "a szint sorszáma alulról"
+      }
+    },
+    "checks": {
+      "cases": {
+        "magicnuclei": {
+          "oscillator": {
+            "title": "Csatolás nélkül: hézag 70-nél",
+            "setting": "Ón 70 neutronnal, kerek gödör, csatolás nélkül.",
+            "reads": "Wikipédia: egy egyforma fokú létra 2-nél, 8-nál, 20-nál, 40-nél, 70-nél, 112-nél telne meg. Goeppert Mayer: a 40-nél, 70-nél és 112-nél várt hézagoknak nincs kísérleti nyoma.",
+            "why": "Azt ellenőrzi, hogy a modell csatolás nélkül azokat a hibás számokat adja, amelyeket adnia kell."
+          },
+          "magic": {
+            "title": "A hetedik hézag: 126",
+            "setting": "Ólom 126 neutronnal, lapos fenék, 100 % csatolás.",
+            "reads": "Goeppert Mayer, Nobel-előadás, 1963: a mágikus számok 2, 8, 20, 28, 50, 82, 126, ugyanazok a neutronokra és a protonokra.",
+            "why": "Mind a hetet egyszerre ellenőrzi: ha egy hézag hiányozna vagy eggyel több volna, a hetedik nem 126 lenne."
+          },
+          "twentyeight": {
+            "title": "A 28-nál lévő hézag: 0,36 fok",
+            "setting": "Kalcium 28 neutronnal, lapos fenék, 100 % csatolás.",
+            "reads": "A Wikipédia megadja a szintek képletét és a κ = 0,06 értéket mint nehéz magokra jellemzőt. Goeppert Mayer: ha a spin a pálya irányába mutat, a szint jóval mélyebben van.",
+            "why": "A hét hézag közül a legszűkebbet ellenőrzi kézzel. μ = 0,4-del, az oldal értékével.",
+            "step": "A hézag alatt az ℓ = 3 szint van, felette az ℓ = 1, mindkettő a 3. fokon, pályairányú spinnel. A csatolás 2 · 0,06 · (3/2 − 1/2) = 0,12-t ad. A lapos fenék 0,4 · 0,06 · (12 − 2) = 0,24-et ad. Együtt 0,36."
+          },
+          "tin": {
+            "title": "Ón-132: az utolsó neutron 7,35 MeV-ba kerül",
+            "setting": "Ón 82 neutronnal.",
+            "reads": "AME2020, a leválasztási energiák táblázata: 7353,2928 keV az ón-132-re. Wikipédia: az ónnak van a legtöbb stabil izotópja, héttől tízig.",
+            "why": "A tömegekből végzett számítást veti össze azzal a leválasztási energiával, amelyet ugyanaz a kiértékelés egy másik fájlban ad meg."
+          },
+          "lead": {
+            "title": "Ólom-209: a 127. neutron 3,94 MeV-ba kerül",
+            "setting": "Ólom 126 neutronnal; az eggyel több neutronos mag is látszik.",
+            "reads": "AME2020, a leválasztási energiák táblázata: 3937,3726 keV az ólom-209-re, 7367,8686 keV az ólom-208-ra.",
+            "why": "A legnagyobb mágikus számon túli lépést ellenőrzi."
+          },
+          "gap": {
+            "title": "Hézag 82-nél: 4,6 az 5,0 MeV ellenében",
+            "setting": "Ón 82 neutronnal, lapos fenék, 100 % csatolás.",
+            "reads": "AME2020: a leválasztási energia 7353,2928 keV az ón-132-re és 2398,6548 keV az ón-133-ra. Wikipédia: egy fok 42 MeV osztva a nukleonok számának köbgyökével.",
+            "why": "A modellt a természettel veti össze. 10 % eltérés megengedett, mert a modell durva: minden magra ugyanazokat az erősségeket veszi, és a mért lépésben a párképződés is benne van. Másutt akár 22 % az eltérés.",
+            "step": "82-nél a modell 0,552 fokos hézagot ad. Egy fok az ón-132-ben 8,25 MeV, ez 4,55 MeV. A mért érték 7,3533 − 2,3987 = 4,9546 MeV."
+          }
+        }
+      },
+      "symbols": {
+        "magicnuclei_S": "az N. neutron kiszakításához kellő energia",
+        "magicnuclei_hw": "a létra egy foka",
+        "magicnuclei_M": "az atom tömege",
+        "magicnuclei_mn": "a neutron tömege",
+        "magicnuclei_n": "neutronok száma, amely után hézag jön",
+        "magicnuclei_k": "a fok sorszáma, 0-tól",
+        "magicnuclei_gap": "hézag a következő szintig, fokokban",
+        "magicnuclei_kappa": "a csatolás erőssége",
+        "magicnuclei_mu": "mennyire lapos a fenék"
+      }
+    }
+  }
+}

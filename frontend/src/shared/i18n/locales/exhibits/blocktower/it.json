@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "blocktower": {
+      "view_night": "Di notte una gru fa scendere dei blocchi, e in un villaggio la luce è accesa",
+      "view_chart": "Quanto immagazzina un chilogrammo sollevato a quell’altezza, accanto a una cella di batteria",
+      "at": {
+        "tower": "Di giorno una gru ha sollevato blocchi pesanti su una piattaforma, con elettricità che avanzava. Di notte li fa scendere di nuovo, uno dopo l’altro. Il suo motore gira allora al contrario, da generatore, e rifornisce un villaggio.",
+        "page": "Lei fa passare la notte e vede se la luce resiste fino al mattino. Quanti blocchi sono in alto, quanto pesano, a che altezza stanno e quante economie domestiche dipendono dalla gru lo decide Lei."
+      },
+      "play": {
+        "title": "Superare la notte",
+        "hint": "Avvii la notte. Se la luce si spegne troppo presto, porti su più blocchi, più pesanti o più in alto.",
+        "caption": "Il blocco appeso alla fune scende tanto in fretta quanto il villaggio consuma elettricità. La linea in alto è la notte; il trattino, il momento in cui l’ultimo blocco è giù. Cinque case stanno per tutto il villaggio; nulla è in scala.",
+        "enough": "I blocchi giusti",
+        "too_many": "Per tutta la notte servirebbero più di 200 blocchi. Qui non se ne possono impilare tanti.",
+        "hour": "Ora della notte",
+        "blocks": "Blocchi in alto la sera",
+        "block_t": "Massa di un blocco",
+        "block_t_hint": "Un blocco della torre di prova di Energy Vault in Ticino pesa 35 t. Un’automobile pesa da una a due tonnellate.",
+        "lift_m": "Altezza",
+        "lift_m_hint": "Ogni blocco scende di questa altezza. Per la misura la torre di prova ha sollevato il suo blocco di 42 m.",
+        "homes": "Economie domestiche del villaggio",
+        "homes_hint": "Ognuna consuma 2190 kWh all’anno, come una tipica economia domestica svizzera di due persone. In media sono 0,25 kW.",
+        "status": {
+          "evening": "È sera e tutti i blocchi sono in alto: {{blocks}}. La notte può cominciare.",
+          "lit": "Ora {{hour}}: la luce è accesa. Blocchi arrivati giù: {{down}} su {{blocks}}.",
+          "dark": "Ora {{hour}}: il villaggio è al buio. Dopo {{lasts}} l’ultimo blocco era giù.",
+          "morning": "È mattina, e la luce è rimasta accesa tutta la notte. Blocchi arrivati giù: {{down}} su {{blocks}}."
+        },
+        "tiles": {
+          "taken": "Elettricità per sollevare un blocco",
+          "held": "Immagazzinato in alto nel blocco",
+          "back": "Elettricità che restituisce",
+          "baths": "Bagni caldi che ne vengono",
+          "time": "Un blocco basta per",
+          "night": "Al villaggio servono nella notte",
+          "needed": "Blocchi per tutta la notte"
+        }
+      },
+      "scene": {
+        "hour": "Ora {{hour}} di {{night}}",
+        "left": "Ancora nei blocchi",
+        "homes": "Famiglie: {{homes}} · {{power}} kW",
+        "blocks": "su {{up}} · giù {{down}}"
+      },
+      "chart": {
+        "up": "Wh per kg",
+        "along": "altezza a cui si solleva",
+        "cell": "Cella al litio: {{holds}} Wh/kg",
+        "lake": "Lago, {{height}} m",
+        "block": "Blocco, {{height}} m"
+      },
+      "model": {
+        "intro": "Sollevare un blocco costa lavoro. Questo lavoro resta poi racchiuso nella sua posizione. Quando il blocco scende lo restituisce, e finché resta in alto non si perde nulla.",
+        "energy": "L’energia immagazzinata cresce nella stessa proporzione della massa e dell’altezza.",
+        "numbers": "Con 35 t e 100 m sono 9,53 kWh. Un chilowattora sono 3,6 milioni di joule; per questo una tonnellata deve salire di 367 m.",
+        "losses": "Il motore prende più di quanto arriva nel blocco, e il generatore fornisce meno di quanto il blocco cede. Da 10,1 kWh si passa a 9,53 e poi a 7,58 kWh.",
+        "tower": "Le due quote vengono da una gru vera. Nel dicembre 2020, ad Arbedo-Castione, l’azienda Energy Vault ha sollevato di 42 m un blocco di 35 t. Secondo i suoi dati ci sono voluti 4,124 kWh, nel blocco c’erano 3,906 kWh e ne sono tornati 3,106. È poco più del 75 % dell’elettricità.",
+        "left_out": "Una torre vera può meno. Se la si impila con i blocchi stessi, quello più in basso non viene sollevato affatto e solo quello più in alto sale fino in cima: in media è circa metà dell’altezza. Qui ogni blocco scende per tutta l’altezza. Si trascurano anche il tragitto della gru da un blocco al successivo, il vento e quello che consumano le macchine ferme."
+      },
+      "computed": {
+        "intro": "Qui la notte dura dieci ore. Scende un blocco dopo l’altro, senza pause in mezzo.",
+        "time": "Per questo tempo un blocco rifornisce il villaggio. Con 100 economie domestiche sono 18 minuti.",
+        "needed": "Tanti blocchi servono per tutta la notte; le parentesi indicano che si arrotonda per eccesso. Con 100 economie domestiche sono 33.",
+        "assumed": "Si suppone che ogni economia domestica abbia bisogno della stessa quantità a ogni ora e che le due quote della torre di prova valgano per ogni blocco e ogni altezza. Un bagno sono 130 litri d’acqua scaldati da 15 a 38 °C."
+      },
+      "sweet": {
+        "answer": "Sì, e circa tre quarti dell’elettricità ritornano. Ma i pesi immagazzinano sorprendentemente poco: 35 tonnellate a 100 m di altezza bastano per due bagni caldi. Perché 100 economie domestiche superino una notte devono salire 33 di questi blocchi, in tutto 1155 t. Le celle agli ioni di litio da 144 Wh per chilogrammo pesano circa 1,7 t per gli stessi 250 kWh.",
+        "caption": "Entrambi gli assi crescono di dieci volte in dieci volte. La linea inclinata è qualsiasi peso al mondo, perché il materiale non conta. Quella tratteggiata è una cella agli ioni di litio da 144 Wh per chilogrammo. Si incontrano solo a 53 km, e ancora più in alto con celle che contengono di più.",
+        "height": "A questa altezza bisognerebbe sollevare questa cella di batteria perché la sua posizione racchiudesse tanta energia quanta la sua carica: 53 km. È sei volte l’altezza dell’Everest.",
+        "lake": "Eppure con il peso si immagazzina molta elettricità, cioè con l’acqua. In un lago artificiale 323 m più in alto un chilogrammo contiene poco più del triplo che nel blocco a 100 m di altezza, sempre meno di 1 Wh. Ma un lago ne ha moltissimi. Il lago superiore di Nant de Drance, in Vallese, contiene 25 milioni di metri cubi, pesanti quanto circa 700 000 blocchi di 35 t. Secondo il gestore sono 20 milioni di chilowattora, abbastanza per 80 000 notti di un villaggio così.",
+        "real": "Gli impianti a blocchi si costruiscono comunque. A Rudong, in Cina, c’è un edificio che dovrebbe immagazzinare 100 000 kWh. Con i numeri di questa pagina servirebbero circa 13 000 blocchi di 35 t, ciascuno sollevato di 100 m.",
+        "links": "Il lago come batteria, la corrente dalle proprie gambe e il carico della gru:"
+      },
+      "symbols": {
+        "E": "l’energia racchiusa in alto nel blocco; 3,6 milioni di joule sono un chilowattora",
+        "m": "la massa di un blocco",
+        "g": "l’accelerazione di gravità, 9,81",
+        "h": "l’altezza",
+        "Ein": "l’elettricità che serve al motore per sollevare",
+        "Eout": "l’elettricità che il generatore fornisce nella discesa",
+        "up": "la quota che arriva nel sollevamento, 0,947",
+        "down": "la quota che ritorna nella discesa, 0,795",
+        "t": "quanto dura un blocco",
+        "P": "la potenza che serve al villaggio",
+        "N": "il numero di blocchi per tutta la notte",
+        "T": "la durata della notte",
+        "e": "l’energia che contiene un chilogrammo della cella carica"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "blocktower_E": "l’energia racchiusa in alto nel blocco; 3,6 milioni di joule sono un chilowattora",
+        "blocktower_m": "la massa di un blocco",
+        "blocktower_g": "l’accelerazione di gravità, 9,81",
+        "blocktower_h": "l’altezza",
+        "blocktower_down": "la quota che ritorna nella discesa, 0,795",
+        "blocktower_P": "la potenza che serve al villaggio",
+        "blocktower_N": "il numero di blocchi per tutta la notte",
+        "blocktower_T": "la durata della notte",
+        "blocktower_e": "l’energia che contiene un chilogrammo della cella carica",
+        "blocktower_Q": "il calore dell’acqua del bagno",
+        "blocktower_mw": "la massa dell’acqua; un litro pesa circa un chilogrammo",
+        "blocktower_c": "il calore che serve a un chilogrammo d’acqua per ogni grado, 4184",
+        "blocktower_dT": "di quanto si scalda l’acqua"
+      },
+      "cases": {
+        "blocktower": {
+          "tonne": {
+            "title": "Una tonnellata a 367 m: 1 kWh",
+            "setting": "Un blocco di 1 t, a 367 m di altezza.",
+            "reads": "Quanto è immagazzinato in alto nel blocco.",
+            "why": "Verifica la conversione da tonnellate e metri a chilowattora. La fonte dice «circa 367 m»; la pagina ha 0,9997."
+          },
+          "tower": {
+            "title": "Il blocco della torre di prova: 3,906 kWh",
+            "setting": "Un blocco di 35 t, a 42 m di altezza.",
+            "reads": "Quanto è immagazzinato in alto nel blocco.",
+            "why": "Confronta con un blocco vero. La pagina ha 4,004, il 2,5 % in più: le 35 t e i 42 m sono arrotondati, e l’azienda non dice come arriva al suo valore."
+          },
+          "shaft": {
+            "title": "700 tonnellate in un pozzo: 1900 kWh",
+            "setting": "Un blocco di 700 t, a 1000 m di altezza.",
+            "reads": "Quanto è immagazzinato in alto nel blocco.",
+            "why": "Verifica, lontano dall’inizio della pagina, che l’energia cresce con la massa e l’altezza. La fonte arrotonda; la pagina ha 1907."
+          },
+          "bath": {
+            "title": "Un bagno caldo: 3,5 kWh",
+            "setting": "L’inizio della pagina: un blocco di 35 t, a 100 m di altezza.",
+            "reads": "L’elettricità che un blocco restituisce, divisa per il numero dei bagni.",
+            "why": "Verifica il confronto con il bagno. La fonte arrotonda; la pagina ha 3,475."
+          },
+          "cell": {
+            "title": "In alto quanto la batteria: 53 km",
+            "setting": "L’inizio della pagina.",
+            "reads": "L’altezza nel grafico a cui le due linee si incontrano.",
+            "why": "Verifica il confronto con la batteria, su cui poggia la risposta della pagina.",
+            "step": "3,6 V · 2 Ah = 7,2 Wh in 50 g sono 144 Wh per chilogrammo, cioè 518 400 J. Diviso per 9,80665 m/s² dà 52 862 m. La fonte dice «meno di 50 g»; una cella più leggera dovrebbe salire ancora di più."
+          },
+          "night": {
+            "title": "Una notte nel villaggio: 33 blocchi",
+            "setting": "33 blocchi di 35 t, a 100 m di altezza, 100 economie domestiche.",
+            "reads": "I blocchi per tutta la notte.",
+            "why": "Verifica tutta la catena, dall’economia domestica al blocco.",
+            "step": "100 · 2190 kWh / 8760 h · 10 h = 250 kWh. Un blocco cede 35 000 · 9,80665 · 100 J = 9,534 kWh, di cui ritornano 3,106/3,906: 7,582 kWh. 250 / 7,582 = 32,97, arrotondato per eccesso a 33."
+          }
+        }
+      }
+    }
+  }
+}

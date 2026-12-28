@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "poissonrain": {
+      "view_year": "Une année en 52 cases, une par semaine, chaque accident un point",
+      "view_tally": "Combien de semaines ont eu zéro, un, deux accidents ou plus, à côté de la moyenne du hasard",
+      "view_fields": "Deux champs avec autant de points : à gauche semés au hasard, à droite un dans chaque case",
+      "view_london": "Combien de carrés de Londres ont eu en 1944 zéro, un, deux impacts ou plus, à côté de la moyenne du hasard",
+      "at": {
+        "year": "Chaque case est une semaine, chaque point un accident. Cette année en compte 52, soit un par semaine en moyenne. Aucun n’a de rapport avec un autre : la semaine de chacun est tirée au sort séparément.",
+        "compare": "Pourtant, trois ou quatre se pressent dans certaines semaines, et d’autres restent vides. Y a-t-il quelque chose derrière ? Comparez avec une année où les accidents sont répartis régulièrement, et tirez de nouvelles années."
+      },
+      "year": {
+        "caption": "À lire ligne par ligne ; les numéros des semaines sont à gauche. Les semaines de trois accidents et plus sont mises en couleur."
+      },
+      "tally": {
+        "axis": "accidents dans une semaine",
+        "seen": "semaines de cette année",
+        "expected": "moyenne du hasard",
+        "caption": "Le nombre au-dessus de chaque barre est compté. Tant que l’année avance, les barres et la moyenne ne portent que sur les semaines écoulées."
+      },
+      "fields": {
+        "chance": "hasard",
+        "spread": "répartis régulièrement",
+        "caption": "Les deux champs ont 225 points et 225 cases. À gauche, chaque point est n’importe où et 87 cases restent vides. À droite, chaque case en a exactement un."
+      },
+      "london": {
+        "axis": "impacts dans un carré",
+        "seen": "carrés comptés",
+        "caption": "576 carrés au sud de Londres avec 537 impacts, comptés par R. D. Clarke."
+      },
+      "play": {
+        "title": "Une année de hasard",
+        "hint": "Laissez passer l’année semaine après semaine, ou tirez-en une nouvelle. En vient-il une sans semaines chargées ?",
+        "again": "Nouvelle année",
+        "way": "Comment tombent les accidents",
+        "way_chance": "Au hasard",
+        "way_spread": "Régulièrement",
+        "accidents": "Accidents dans l’année",
+        "accidents_hint": "Avec 52, il y en a un par semaine en moyenne.",
+        "empty_tile": "Semaines sans accident",
+        "busiest_tile": "Accidents dans la semaine la plus chargée",
+        "triples_tile": "Semaines avec trois ou plus",
+        "expected_tile": "Semaines avec trois ou plus, moyenne du hasard",
+        "status": {
+          "year": "Semaines écoulées : {{week}}. Accidents : {{accidents}}, semaines sans : {{empty}}, dans la plus chargée : {{busiest}}.",
+          "spread": "Ici, chaque accident a sa propre tranche de l’année, si bien que les semaines diffèrent peu. Le hasard n’est pas aussi ordonné.",
+          "always": "Avec autant d’accidents, une semaine au moins doit être aussi chargée.",
+          "nearly": "Le hasard amène une semaine au moins aussi chargée dans plus de 99,9 % de ces années.",
+          "hardly": "Le hasard amène une semaine au moins aussi chargée dans moins de 0,1 % de ces années.",
+          "share": "Le hasard amène une semaine au moins aussi chargée dans {{share}} % de ces années."
+        }
+      },
+      "sweet": {
+        "answer": "Parce que le hasard ne répartit pas régulièrement. Si chaque accident est tiré au sort séparément, certaines semaines sont touchées plusieurs fois et d’autres jamais. Avec 52 accidents par an, environ 19 semaines restent vides en moyenne, et environ 4 en ont trois ou plus. Il n’y faut aucune cause.",
+        "threes": "Le nombre trois n’a rien de particulier. En moyenne, un peu moins de 10 semaines ont deux accidents, un peu plus de 3 en ont trois, et une en a quatre ou plus. Mais une semaine d’au moins trois se présente dans 99,7 % de ces années dans ce modèle. Qui ne voit que cette semaine-là cherche vite une raison. On sous-estime volontiers l’irrégularité du hasard ; cela s’appelle l’illusion des séries.",
+        "even": "C’est le contraire qui serait étrange. Que le hasard répartisse 52 accidents de sorte que chaque semaine en reçoive exactement un arrive dans ce modèle une fois en 2 · 10²¹ ans environ.",
+        "london": "La question a été un jour très grave. En 1944, des bombes volantes frappaient Londres, et on disait souvent qu’elles tombaient par groupes. L’actuaire R. D. Clarke a divisé 144 km² du sud de la ville en 576 carrés égaux et compté les impacts. Le résultat s’accorde très bien avec le hasard : à lui seul, il s’écarte au moins autant de sa moyenne dans 88 % des cas.",
+        "limits": "Mais cela ne vaut que pour cette zone, où les bombes tombaient avec une densité à peu près égale. Sur l’ensemble de Londres, il en allait autrement : le sud était touché plus souvent. Une grappe à elle seule ne prouve donc pas une cause, et n’en exclut pas non plus. Elle devient suspecte si elle est plus forte que ce que fait le hasard, ou si elle revient toujours au même endroit."
+      },
+      "model": {
+        "intro": "Dans ce modèle, chaque semaine est aussi probable pour chaque accident, et aucun n’en influence un autre. Le nombre d’accidents que reçoit alors une semaine suit une loi qui porte le nom de Siméon Denis Poisson.",
+        "law": "Voilà la probabilité qu’une semaine ait exactement k accidents. Seule la moyenne compte. Comme le total de l’année est fixé ici, la loi n’est pas tout à fait exacte : avec 52 accidents, 18,9 semaines restent vides en moyenne au lieu de 19,1.",
+        "one_a_week": "Avec un accident par semaine en moyenne, aucun et exactement un sont aussi probables, 36,8 % chacun. Deux ont 18,4 %, trois ou plus 8,0 %. Pour une semaine donnée, c’est peu. Mais une année a 52 semaines, et dans l’une d’elles cela arrive presque toujours.",
+        "causes": "Les vrais accidents ont des causes : le verglas, les départs en vacances, les soirées sombres, et parfois l’un entraîne le suivant. Les semaines diffèrent alors plus qu’ici. La page montre seulement combien de grappes naissent sans aucune raison de ce genre.",
+        "geiger_link": "La même loi à écouter, avec des clics au lieu d’accidents :",
+        "runs_link": "Au jeu de pile ou face aussi, les longues séries paraissent suspectes :",
+        "birthday_link": "Deux le même jour, même dans un petit groupe :"
+      },
+      "computed": {
+        "intro": "Pour chaque accident, la page tire un nombre au hasard et en déduit la semaine. Avec « Régulièrement », l’année est coupée en autant de tranches égales qu’il y a d’accidents. Chacun en reçoit une, et un moment au hasard dedans. La fréquence d’une semaine au moins aussi chargée n’est pas essayée, mais dénombrée :",
+        "year": "Voilà la probabilité d’une année où aucune semaine n’a plus de m accidents. On compte toutes les façons de répartir n accidents sur 52 semaines et, parmi elles, celles sans semaine plus chargée. Ce qui manque pour faire 1 est la probabilité donnée dans la ligne à côté du dessin.",
+        "misfit": "Voilà de combien les comptes de Clarke s’écartent de la moyenne du hasard, au total des six classes : 1,17. D’après le test du khi-deux, le hasard seul donne au moins autant dans 88 % des cas.",
+        "draws": "Le premier tirage porte le numéro 1946, l’année de l’article de Clarke. Il n’a pas été choisi. Ses 4 semaines de trois accidents et plus sont proches de la moyenne.",
+        "left_out": "Est laissé de côté tout ce qui rend certaines semaines plus dangereuses que d’autres, et le fait qu’un accident peut en entraîner d’autres. Les chiffres de Clarke viennent d’un article de Liam et Luke Shaw, qui ont refait son compte en 2019 sur les anciennes cartes des dégâts."
+      },
+      "symbols": {
+        "P": "probabilité qu’une semaine ait exactement k accidents",
+        "k": "accidents dans une semaine",
+        "factorial": "factorielle de k : 1 · 2 · … · k",
+        "lambda": "accidents par semaine en moyenne",
+        "n": "accidents dans l’année",
+        "e": "nombre d’Euler, 2,718",
+        "Q": "probabilité qu’aucune semaine n’ait plus de m accidents",
+        "m": "nombre maximal admis dans une semaine",
+        "coefficient": "le nombre placé devant xⁿ dans le produit",
+        "T": "somme pour une seule semaine",
+        "x": "symbole auxiliaire dont l’exposant compte les accidents",
+        "j": "accidents dans cette semaine",
+        "X": "distance entre le compte et la moyenne",
+        "O": "carrés comptés avec k impacts",
+        "E": "carrés attendus d’après la loi",
+        "hits": "impacts dans un carré"
+      }
+    },
+    "checks": {
+      "cases": {
+        "poissonrain": {
+          "squares": {
+            "title": "Londres : 226,74 carrés sans impact attendus",
+            "setting": "Rien à régler : les nombres appartiennent au graphique des carrés dans la partie « Le tour ».",
+            "reads": "La loi pour k = 0, fois 576 carrés.",
+            "why": "Vérifie la loi sur le tableau imprimé. On en a compté 229."
+          },
+          "fit": {
+            "title": "Londres : dans 88 % des cas, le hasard s’écarte au moins autant",
+            "setting": "Rien à régler : les nombres appartiennent au graphique des carrés dans la partie « Le tour ».",
+            "reads": "Le test du khi-deux avec six classes.",
+            "why": "Vérifie à quel point le compte de Clarke s’accorde avec le hasard. La source donne 0,88."
+          },
+          "calls": {
+            "title": "Trois en moyenne : de 1 à 4 dans 77 % des cas",
+            "setting": "156 accidents par an, trois par semaine en moyenne.",
+            "reads": "Les probabilités de 1, 2, 3 et 4 additionnées.",
+            "why": "Vérifie la loi pour une autre moyenne. La source compte trois appels par minute."
+          },
+          "triples": {
+            "title": "Environ 4 semaines chargées par an",
+            "setting": "52 accidents par an, au hasard.",
+            "reads": "52 fois la probabilité de trois ou plus.",
+            "why": "Vérifie combien de semaines d’au moins trois accidents sont à attendre.",
+            "step": "La source donne la probabilité d’exactement k. On retire de 1 celles de 0, 1 et 2, et on multiplie le reste par 52 semaines. À la main : 52 · (1 − 2,5/2,718) = 4,18."
+          },
+          "even": {
+            "title": "Exactement un chaque semaine : presque jamais",
+            "setting": "52 accidents, répartis régulièrement.",
+            "reads": "Tous les ordres de 52 accidents, divisés par toutes les façons de les répartir sur 52 semaines.",
+            "why": "Vérifie combien il est rare que le hasard soit aussi ordonné que l’année régulière.",
+            "step": "La source demande des anniversaires tous différents. Avec 52 semaines au lieu de 365 jours et 52 accidents au lieu de 23 personnes, on obtient 52/52 · 51/52 · … · 1/52."
+          },
+          "pair": {
+            "title": "Avec 12 accidents, deux partagent le plus souvent une semaine",
+            "setting": "12 accidents par an, au hasard.",
+            "reads": "1 moins la probabilité que tous tombent dans des semaines différentes.",
+            "why": "Vérifie le dénombrement derrière la ligne à côté du dessin. Dans environ 75 % de ces années, deux partagent une semaine.",
+            "step": "Il reste 51 semaines libres au deuxième accident, 50 au troisième, 41 au douzième. La source compte ainsi avec des anniversaires."
+          }
+        }
+      },
+      "symbols": {
+        "poissonrain_E0": "carrés sans impact attendus",
+        "poissonrain_lambda": "moyenne par case",
+        "poissonrain_p": "probabilité que le hasard s’écarte au moins autant",
+        "poissonrain_X": "distance entre le compte et l’attente",
+        "poissonrain_O": "carrés comptés",
+        "poissonrain_E": "carrés attendus",
+        "poissonrain_k": "événements dans une case",
+        "poissonrain_P": "probabilité de 1 à 4 événements",
+        "poissonrain_W": "semaines attendues avec trois accidents ou plus",
+        "poissonrain_Q": "probabilité d’exactement un accident chaque semaine",
+        "poissonrain_factorial": "1 · 2 · … · 52",
+        "poissonrain_pair": "probabilité que deux accidents partagent une semaine"
+      }
+    }
+  }
+}

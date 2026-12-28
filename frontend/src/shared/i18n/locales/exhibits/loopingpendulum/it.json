@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "loopingpendulum": {
+      "at": {
+        "string": "Una tazza di 300 g e un dado di acciaio di 10 g pendono ai due capi di un filo, e il filo passa sopra una matita. Da un lato pende la tazza. Il dado, all’altro capo, è tenuto di lato, in modo che il filo fino a lui sia orizzontale.",
+        "release": "Poi si lascia andare il dado. La tazza cade. Il dado, trenta volte più leggero, passa sotto la matita e le turbina intorno, il filo si avvolge e la tazza resta appesa sopra il pavimento."
+      },
+      "view_scene": "Una matita vista dalla punta con un filo sopra: a destra la tazza pende sopra il pavimento, all’altro capo c’è il dado con la sua traiettoria",
+      "view_height": "L’altezza della tazza sul pavimento nel tempo",
+      "view_pull": "Il tiro del dado, ciò che il filo regge con esso e il peso della tazza nel tempo",
+      "scene": {
+        "turns": "{{n}} giri di matita"
+      },
+      "chart": {
+        "mug": "la tazza",
+        "plain": "se il dado pendesse dritto",
+        "height": "Altezza sul pavimento (cm)",
+        "time": "Tempo (s)",
+        "caption": "A che altezza sul pavimento è la tazza. Tratteggiata, la stessa tazza se il dado pendesse dritto senza turbinare, calcolata senza aria. La linea verticale è l’istante della figura.",
+        "holds": "tanto regge il filo",
+        "weight": "peso della tazza",
+        "nut": "tiro del dado",
+        "axes": "Forza (N) nel tempo (s)"
+      },
+      "play": {
+        "title": "Lasciare andare",
+        "hint": "«Lascia» libera il dado, al rallentatore. Regoli la tazza, il filo, la matita e l’attrito, e dove si trova il dado all’inizio; poi è di nuovo tenuto fermo.",
+        "release": "Lascia",
+        "caption": "Si guarda la matita dalla punta. La linea colorata è il cammino del dado. Il filo e le altezze sono in scala; matita, dado e tazza sono disegnati più grandi. Il dado passa davanti al filo della tazza. All’inizio sotto la tazza c’è tanta aria quanto nove decimi del filo fino al dado.",
+        "starts": {
+          "side": "Dado di lato",
+          "straight": "Dado dritto in giù",
+          "slippery": "Senza attrito"
+        },
+        "mug_g": "Massa della tazza",
+        "mug_g_hint": "Il dado ha 10 g",
+        "below_deg": "Filo del dado, sotto l’orizzontale",
+        "below_deg_hint": "0° è orizzontale; a 90° il dado pende dritto",
+        "mu": "Coefficiente di attrito",
+        "mu_hint": "0,34 è stato misurato per filo da aquilone su alluminio; a 0 il filo scivola senza attrito",
+        "string_m": "Filo dalla matita al dado",
+        "string_m_hint": "Il pavimento si sposta con esso: nove decimi sotto la tazza",
+        "rod_mm": "Spessore della matita",
+        "rod_mm_hint": "Più spessa: meno giri con lo stesso filo",
+        "deepest": "La tazza scende di",
+        "stop": "Primo arresto dopo",
+        "alone": "Fermo, il dado la reggerebbe da questi giri in su",
+        "at_stop": "Al primo arresto della tazza",
+        "at_end": "Alla fine (la tazza non si è mai fermata)",
+        "stop_turns": "Giri intorno alla matita",
+        "pull": "Tiro del dado: il suo peso per",
+        "grip": "L’attrito lo moltiplica per",
+        "nut_speed": "Velocità del dado",
+        "given": "Energia ceduta dalla tazza",
+        "heat": "Di cui calore alla matita",
+        "nut_energy": "Di cui nel dado",
+        "mug_energy": "Di cui ancora nella tazza",
+        "air": "Di cui all’aria",
+        "status": {
+          "ready": "Il dado è tenuto fermo. Sotto la tazza ci sono {{above}} cm di aria.",
+          "sinks": "La tazza scende a {{speed}} m/s. Il filo fa {{turns}} giri di matita.",
+          "rises": "Il dado tira di nuovo su la tazza, a {{speed}} m/s. Il filo fa {{turns}} giri di matita.",
+          "rests": "La tazza è ferma, a {{above}} cm dal pavimento. Il filo fa {{turns}} giri di matita.",
+          "held": "La tazza pende ferma, a {{above}} cm dal pavimento. Il filo è avvolto, {{turns}} giri di matita.",
+          "floor": "Dopo {{time}} s la tazza è sul pavimento.",
+          "pencil": "Dopo {{time}} s il dado è alla matita e il filo scivola ancora. Qui finisce il modello.",
+          "loose": "Dopo {{time}} s il filo è lento o si stacca dalla matita. Qui finisce il modello.",
+          "time": "Dopo {{time}} s il dado è ancora in viaggio. La pagina non calcola oltre."
+        }
+      },
+      "model": {
+        "intro": "La tazza che cade tira il filo sopra la matita, e il tratto libero fino al dado si accorcia. Il tiro del filo punta quasi esattamente verso la matita e non frena il giro. Perciò il dado gira più in fretta, come chi stringe le braccia in una piroetta.",
+        "pirouette": "Il momento angolare del dado rispetto alla matita resta più o meno uguale finché gravità e aria contano poco: con metà del filo, quattro volte tanti giri al secondo.",
+        "pirouette_numbers": "Mentre la tazza frena, il filo libero si accorcia da 23,5 a 11,5 cm, e il dado fa 11,6 giri al secondo invece di 3,3.",
+        "to_platform": "La piroetta da provare su di sé:",
+        "pull": "Il filo deve trattenere il dado sul suo cammino, e il dado tira il filo altrettanto forte. Filo più corto e giro più rapido: questo tiro cresce ripido. Il peso del dado e il moto della tazza si aggiungono nel calcolo.",
+        "capstan": "Dove il filo tocca la matita, striscia. Quando scivola verso la tazza, la tira più forte di quanto il dado tiri dal suo lato, e questo fattore cresce con ogni tratto di filo avvolto in più.",
+        "capstan_numbers": "Con un coefficiente di attrito di 0,34, un giro intero rende il tiro 8,5 volte più grande. Con il suo solo peso il dado reggerebbe la tazza da 1,6 giri in su.",
+        "to_capstan": "Lo stesso attrito tiene una nave alla bitta:",
+        "holds": "La tazza è frenata e trattenuta appena il tiro del dado per questo fattore raggiunge almeno il peso della tazza.",
+        "energy": "L’energia che la tazza cede scendendo si trova, all’arresto, nel dado, in calore alla matita e nell’aria.",
+        "energy_numbers": "La tazza cede 1,38 J. Di questi, 0,99 J diventano calore alla matita, cioè il 71 %. Il dado ha 0,36 J e vola a 8,4 m/s. Il piccolo resto lo prende l’aria.",
+        "measured": "Collin Dannheim e altri quattro lo hanno misurato, con 100 g e 10 g sopra un’asta di alluminio: la massa pesante è scesa di 0,37 m e si è fermata dopo 0,40 s. Questa pagina arriva a 0,38 m e 0,39 s; per questo la lunghezza del filo e l’angolo sono stati letti nella loro figura. Anche il coefficiente 0,34 è loro. Per una matita non se n’è trovato uno misurato."
+      },
+      "computed": {
+        "intro": "Bastano tre grandezze: la lunghezza del filo libero, l’angolo su cui il filo tocca la matita e la velocità della tazza. Il filo non si allunga: quanto scende la tazza e quanto si avvolge manca al tratto libero.",
+        "system": "In alto il dado lungo il filo, in mezzo il dado di traverso, in basso la tazza. Un punto sopra un simbolo vuol dire: il suo cambiamento al secondo. Tra i due tiri c’è l’attrito di sopra, e ovunque si aggiunge la resistenza dell’aria.",
+        "solved": "Una formula pronta non c’è. La pagina calcola a passi di un millesimo di secondo al massimo e controlla a ogni arresto se il filo tiene o scivola di nuovo. Finisce quando il dado è a 1 cm dalla matita, quando la tazza è in basso, quando il filo si allenta e al più tardi dopo 4 s.",
+        "left_out": "Tralasciati: il peso e l’allungamento del filo (nell’esperimento misurato la massa pesante è rimbalzata un poco); il filo che si accavalla; il dado che deve volare un po’ di sbieco per passare accanto al filo della tazza; un filo fermo che può aderire meglio di uno che scivola. La resistenza dell’aria è una stima."
+      },
+      "sweet": {
+        "answer": "Perché due cose crescono insieme. Il dado turbina sempre più in fretta su un filo sempre più corto e tira sempre più forte. E il filo avvolge sempre di più la matita, così che l’attrito moltiplica questo tiro.",
+        "both": "Poco prima di 0,3 s il dado tira con 11,3 volte il suo peso, e l’attrito ne fa 2,73 volte tanto, in tutto 31 volte. La tazza pesa solo 30 volte il dado: rallenta. Dopo 0,35 s e 47 cm è ferma, a 7 cm dal pavimento, prima ancora che il filo abbia fatto un giro intero. Allora il dado tira con 61 volte il suo peso, e l’attrito ne fa 7,2 volte tanto.",
+        "caption": "Ogni tacca a sinistra vale dieci volte quella sotto. Dove il filo regge più di quanto pesa la tazza, questa comincia a rallentare (prima linea punteggiata). Alla seconda è ferma.",
+        "slippery": "Servono tutte e due? Senza attrito, nel modello la tazza si ferma lo stesso, a 1 cm dal pavimento, perché il dado tira allora con 716 volte il suo peso. Ma niente trattiene il filo, e il dado strappa di nuovo in alto la tazza, fino a 7 cm sotto il punto di partenza. Se il dado pende soltanto dritto, niente turbina, e la tazza è in basso dopo 0,37 s. Il turbinare frena, l’attrito trattiene.",
+        "heavier": "Una tazza più pesante scende di più, ma non di molto: una di 100 g di 38 cm, una di 600 g di 50 cm."
+      },
+      "symbols": {
+        "T1": "tiro del filo dal lato del dado",
+        "T2": "tiro del filo dal lato della tazza",
+        "mu": "coefficiente di attrito",
+        "theta": "angolo su cui il filo tocca la matita",
+        "M": "massa della tazza",
+        "m": "massa del dado",
+        "g": "accelerazione di caduta libera",
+        "l": "filo libero dalla matita al dado",
+        "spin": "velocità angolare del dado",
+        "s": "discesa della tazza",
+        "Em": "energia del dado, moto e altezza",
+        "Q": "calore alla matita",
+        "W": "energia ceduta all’aria",
+        "u": "velocità della tazza verso l’alto",
+        "R": "raggio della matita"
+      }
+    },
+    "checks": {
+      "cases": {
+        "loopingpendulum": {
+          "drop": {
+            "title": "Misurato: scesa di 0,37 m",
+            "setting": "100 g contro 10 g, un’asta di 12,5 mm, coefficiente di attrito 0,34; 58,5 cm di filo, 22,6° sotto l’orizzontale.",
+            "reads": "Dannheim e altri: nel loro modello la massa pesante scende di 0,37 m, e hanno misurato anche loro 0,37 m.",
+            "why": "Verifica tutto lo svolgimento con un esperimento. La lunghezza del filo e l’angolo sono letti nella figura del lavoro e la resistenza dell’aria è stimata: perciò è ammesso il 5 %."
+          },
+          "stop": {
+            "title": "Calcolato: arresto dopo 0,38 s",
+            "setting": "Lo stesso esperimento: 100 g contro 10 g.",
+            "reads": "Dannheim e altri: nel loro calcolo la massa pesante si ferma dopo 0,38 s; hanno misurato 0,40 s.",
+            "why": "Verifica il tempo fino al primo arresto, con gli stessi dati letti."
+          },
+          "wound": {
+            "title": "Avvolto: 5,5 giri",
+            "setting": "Lo stesso esperimento: 100 g contro 10 g.",
+            "reads": "Dannheim e altri: all’arresto sono ancora liberi 0,196 m di filo, che tocca l’asta su 4,738 rad; ogni altro tratto si avvolge su di essa.",
+            "why": "Verifica quanti giri fa il filo fino a 1 cm dall’asta. È ammesso l’8 %, perché lunghezza del filo e angolo sono letti."
+          },
+          "straight": {
+            "title": "Dado dritto: 0,448 s fino al pavimento",
+            "setting": "Tazza di 100 g, il dado pende dritto, 54 cm fino al pavimento.",
+            "reads": "Dannheim e altri: se le due masse pendono in verticale, quella pesante scende con un’accelerazione costante che dipende da g, dal coefficiente di attrito e dal rapporto delle masse.",
+            "why": "Verifica attrito e caduta senza il turbinare. La formula tralascia l’aria: perciò è ammesso l’1 %."
+          },
+          "alone": {
+            "title": "Fermo, il dado regge da 1,59 giri",
+            "setting": "Tazza 300 g, dado 10 g, coefficiente di attrito 0,34.",
+            "reads": "Wikipedia: ciò che regge un filo avvolto cresce in modo esponenziale con il coefficiente di attrito e il numero di giri.",
+            "why": "Verifica da solo l’attrito alla matita."
+          },
+          "energy": {
+            "title": "L’energia torna: 1,38 J",
+            "setting": "L’inizio della pagina: tazza 300 g, dado di lato.",
+            "reads": "Dannheim e altri: i tiri dai due lati sono diversi perché il filo striscia sull’asta.",
+            "why": "Verifica i passi del calcolo: se mancasse una forza, la somma non tornerebbe.",
+            "step": "All’arresto la tazza ha ceduto il suo peso per il suo cammino, 2,943 N per 0,470 m. Tanto devono dare insieme l’energia del dado, il calore alla matita (la differenza dei due tiri per il cammino scivolato) e il lavoro contro l’aria. La pagina conta i tre uno per uno."
+          }
+        }
+      },
+      "symbols": {
+        "loopingpendulum_m": "massa leggera (qui il dado)",
+        "loopingpendulum_M": "massa pesante (qui la tazza)",
+        "loopingpendulum_mu": "coefficiente di attrito",
+        "loopingpendulum_g": "accelerazione di caduta libera",
+        "loopingpendulum_s": "discesa della massa pesante",
+        "loopingpendulum_l": "filo libero all’arresto",
+        "loopingpendulum_theta": "angolo del filo sull’asta all’arresto",
+        "loopingpendulum_R": "raggio dell’asta",
+        "loopingpendulum_t": "tempo fino all’arresto",
+        "loopingpendulum_n": "giri",
+        "loopingpendulum_a": "accelerazione della tazza",
+        "loopingpendulum_tf": "tempo fino al pavimento",
+        "loopingpendulum_h": "altezza sul pavimento",
+        "loopingpendulum_Em": "energia del dado",
+        "loopingpendulum_Q": "calore alla matita",
+        "loopingpendulum_W": "energia ceduta all’aria"
+      }
+    }
+  }
+}

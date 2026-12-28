@@ -1,0 +1,138 @@
+{
+  "experiments": {
+    "papersize": {
+      "at": {
+        "task": "Vegyen egy A4-es lapot, és vágja félbe keresztben. Két kisebb lapja lesz, és mindkettő ugyanolyan alakú, mint az egész.",
+        "page": "Itt egy egy négyzetméteres lappal kezdődik, amelyet újra meg újra félbevágunk. Próbálja ki ugyanezt egy amerikai lappal vagy egy maga választotta alakkal."
+      },
+      "view_sheet": "Újra meg újra félbevágott lap: a félretett felek a nevükkel, színesen a megmaradt lap",
+      "view_shape": "Balra a színes lap az egész lap területére nagyítva, szaggatottan az egész alakja; jobbra két oldal egy lapra kicsinyítve, és ami üresen marad",
+      "play": {
+        "title": "A lap felezése",
+        "hint": "Felezze meg a lapot, és figyelje az alakját. Aztán hasonlítsa össze az amerikai lappal.",
+        "sheet": "A lap",
+        "sheets": {
+          "a": "A sorozat",
+          "letter": "USA",
+          "own": "saját"
+        },
+        "cuts": "Hányszor feleztük",
+        "ratio": "Hosszú oldal osztva a röviddel, az elején",
+        "ratio_hint": "Aki ezt mozgatja, saját, egy négyzetméteres lapot választ. Az 1 négyzet; 2-nél a lap kétszer olyan hosszú, mint széles.",
+        "caption": "Mindig a hosszú oldalt vágjuk ketté, és az egyik felet félretesszük. A szám azt mondja meg, hányszor feleztük a lapot. Itt minden kiinduló lap egyforma magas.",
+        "shape_caption": "Balra: a színes lap akkorára nagyítva, hogy a területe az egészével egyezzen. Szaggatottan: az egész alakja. Jobbra: két oldal egy ugyanakkora lapra kicsinyítve; ami köztük és a lap széle között üresen marad, más színű.",
+        "status": {
+          "metre": "Az A0 mérete {{short}}-szer {{long}} mm, ez egy négyzetméter. Mi lesz az alakjával, ha félbevágja?",
+          "same": "Az A{{n}} mérete {{short}} × {{long}} mm. Az alak ugyanaz, mint bármelyik vágás előtt: a hosszú és a rövid oldal aránya {{ratio}}.",
+          "four": "Ez az A4: {{short}} × {{long}} mm. Négy vágás után a színes lap a négyzetméter tizenhatoda, és az alakja még mindig az A0-é.",
+          "start": "Az egész lap mérete {{short}} × {{long}} mm, a hosszú és a rövid oldal aránya {{ratio}}. Mi lesz belőle, ha félbevágja?",
+          "other": "Más alak: a hosszú és a rövid oldal aránya most {{ratio}}, a vágás előtt {{before}} volt.",
+          "back": "A lap mérete {{short}} × {{long}} mm, és visszatért a kezdeti alak: {{ratio}}. Ennél a lapnál ez csak minden második vágásra sikerül."
+        },
+        "tiles": {
+          "short": "Rövid oldal",
+          "long": "Hosszú oldal",
+          "ratio": "Hosszú osztva röviddel",
+          "blank": "Üres, ha két oldal van egy lapon"
+        }
+      },
+      "scene": {
+        "size": "{{short}} × {{long}} mm",
+        "enlarged": "nagyítva",
+        "shape": "hosszú : rövid = {{ratio}}",
+        "two": "kettő egy lapon",
+        "blank": "üres: {{share}} %"
+      },
+      "model": {
+        "intro": "Ha egy lapot a hosszú oldalán vágunk ketté, a régi rövid oldalból lesz az új hosszú. Az új rövid oldal a régi hosszúnak a fele.",
+        "half": "A fél lap aránya tehát 2 osztva az egész lap arányával. Az 1,5-ből 1,333 lesz, a négyzetből kétszer olyan hosszú lap, mint amilyen széles.",
+        "twice": "Ha egy lap legfeljebb kétszer olyan hosszú, mint amilyen széles, a következő felezésnél mindig a régi arány tér vissza. Az ilyen lap ezért csak két alak között váltakozik. A kérdés az, mikor egyforma a kettő.",
+        "root": "Csak akkor egyforma, ha az arány önmagával szorozva 2-t ad. Ez a 2 négyzetgyöke, körülbelül 1,414: a négyzet átlója osztva az oldalával.",
+        "size": "Ezzel az alak megvan, de a nagyság még nem. Ehhez a négyzetmétert vették alapul: az A0 területe ekkora, az A1-é a fele, és így tovább.",
+        "answer": "Ezért ilyen furcsa az A4 mérete. Egy négyzetméter tizenhatoda abban az egyetlen alakban, amely felezéskor megmarad: 210-szer 297 mm. Mindkét feltétel egyszerű, csak a belőlük adódó hosszak nem azok."
+      },
+      "computed": {
+        "sides": "Ennyi az n számú A lap két oldala méterben. Az A4-re ez 210,2-szer 297,3 mm.",
+        "rounding": "A szabvány egész milliméterekkel számol: az A0-t kerekíti, utána minden felezésnél lefelé kerekít. Így két fél sosem nagyobb, mint a lap, amelyből kivágták. Az A5 ezért 148 mm széles, és nem 149. Az alak ekkor már nem egészen pontos: a 26-szor 37 mm-es A10-nél az arány 1,423. Ez az oldal a szabvány szerinti méreteket adja meg, az alakot és az üres területet pedig kerekítés nélkül számolja.",
+        "factor": "Ennyire kell két oldalt kicsinyíteni, hogy egymás mellett elférjenek egy ugyanakkora lapon. Vagy a szélesség a határ, vagy a magasság; a kisebbik számít.",
+        "blank": "A lapnak ez a része ekkor üresen marad. Nulla, ha a két határ egybeesik, és ez megint csak a 2 négyzetgyökénél van így. Négyzetnél a lap fele.",
+        "left_out": "Nem számoltunk ezekkel: a nyomtatónak kellő margó, a papír vastagsága, és hogy az igazi papírt sosem vágják pontosan. Az A4 oldalainál a szabvány 2 mm eltérést enged fölfelé és lefelé."
+      },
+      "sweet": {
+        "trick": "Két A4-es oldal egymás mellett egy A3. 71 %-ra kicsinyítve megint pontosan kitöltenek egy A4-et, üres csík nélkül. Visszafelé 141 % kell. Ezért áll ez a két szám sok fénymásolón.",
+        "simple": "A 20-szor 30 cm-t könnyebb volna megjegyezni. De a fele 15-ször 20 cm volna, más alakkal, és két oldal egy lapon 11,1 %-ot üresen hagyna.",
+        "weight": "A négyzetméter is praktikus. A papír tömegét négyzetméterenként adják meg. Ha ez 80 g, akkor egy A4-es lap ennek a tizenhatoda, vagyis 5 g.",
+        "letter": "Az USA-ban „Letter” lapra írnak, ez 216-szor 279 mm. Kettőből „Tabloid” lesz, amely 1,545-del jóval karcsúbb, mint a Letter 1,294-del. Két Letter oldal egy lapon 16,3 %-ot hagy üresen.",
+        "history": "A 2 négyzetgyökének ötlete régi: Georg Christoph Lichtenberg fizikus 1786-ban írta le egy levélben. Feladatnak adta egy tanítványának, aztán észrevette, hogy a közönséges írópapírjának már ilyen az alakja.",
+        "link_golden": "Egy másik téglalap akkor tartja meg az alakját, ha egy négyzetet vágunk le róla:"
+      },
+      "symbols": {
+        "vnew": "a fél lap aránya, hosszú oldal osztva a röviddel",
+        "a": "az egész lap rövid oldala",
+        "b": "az egész lap hosszú oldala",
+        "v": "az egész lap aránya, hosszú oldal osztva a röviddel",
+        "an": "az n számú A lap rövid oldala",
+        "bn": "az n számú A lap hosszú oldala",
+        "n": "a vágások száma az A0-tól",
+        "f": "egy oldal kicsinyítése, 1 a teljes nagyság",
+        "blank": "a lap üres része, 1 az egész lap"
+      }
+    },
+    "checks": {
+      "cases": {
+        "papersize": {
+          "a4": {
+            "title": "Az A4 297 mm hosszú",
+            "setting": "A sorozat, 4-szer felezve.",
+            "reads": "A hosszú oldal.",
+            "why": "Az oldal kérdésére adott választ ellenőrzi: egy négyzetméter, a 2 négyzetgyöke és négy vágás a szabvány méretét adja."
+          },
+          "a5": {
+            "title": "Az A5 148 mm széles, nem 149",
+            "setting": "A sorozat, 5-ször felezve.",
+            "reads": "A rövid oldal.",
+            "why": "A szabvány szabályát ellenőrzi: minden felezésnél lefelé kerekít. Enélkül 148,65 mm volna, kerekítve 149."
+          },
+          "area": {
+            "title": "Az A4 területe 625 cm²",
+            "setting": "A sorozat, 4-szer felezve.",
+            "reads": "A lap területe, kerekítés nélkül számolva.",
+            "why": "Azt ellenőrzi, hogy négy vágás egy négyzetméter tizenhatodát hagyja meg, ahogy a forrás mondja."
+          },
+          "tabloid": {
+            "title": "A Tabloid más alakú, mint a Letter: 1,545",
+            "setting": "USA, 3-szor felezve.",
+            "reads": "Hosszú oldal osztva a röviddel.",
+            "why": "Azt a lapot ellenőrzi, amely nem tartja meg az alakját. A forrás az amerikai lapokra felváltva 17/11-et és 22/17-et ad."
+          },
+          "copier": {
+            "title": "Két A4 egy lapon: 70,7 %",
+            "setting": "A sorozat, 4-szer felezve; a jobb oldali rajz.",
+            "reads": "Mennyire van kicsinyítve a két oldal.",
+            "why": "A fénymásolón álló számot ellenőrzi. A forrás 71 %-ot ad meg, pontos értékként pedig a 0,5 négyzetgyökét."
+          },
+          "blank": {
+            "title": "Két Letter egy lapon: 16,3 % üres",
+            "setting": "USA, 4-szer felezve.",
+            "reads": "A lap üres része.",
+            "why": "Azt ellenőrzi, mibe kerül a rossz alak. A forrás csak annyit mond, hogy üres szegély marad, azt nem, hogy mekkora.",
+            "step": "Két Letter egymás mellett 17 hüvelyk széles, az elfektetett lap 11 hüvelyk: a kicsinyítés 11/17 = 0,647. A két oldal a lap 2 · 0,647² = 0,837 részét fedi, 16,3 % üresen marad."
+          }
+        }
+      },
+      "symbols": {
+        "papersize_n": "a vágások száma",
+        "papersize_v": "hosszú oldal osztva a röviddel",
+        "papersize_vnew": "hosszú oldal osztva a röviddel egy vágás után",
+        "papersize_f": "egy oldal kicsinyítése",
+        "papersize_b": "hosszú oldal, kerekítés előtt",
+        "papersize_a5": "az A5 rövid oldala",
+        "papersize_b4": "az A4 hosszú oldala",
+        "papersize_floor": "egész milliméterre lefelé kerekítve",
+        "papersize_F": "a lap területe",
+        "papersize_F0": "az A0 területe, 1",
+        "papersize_blank": "a lap üres része"
+      }
+    }
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "craneload": {
+      "at": {
+        "crane": "Hoch oben fährt die Laufkatze eines Krans auf ihrer Schiene, der kleine Wagen, an dem das Seil hängt. Unten am Seil hängt die Last. Fährt die Katze los, bleibt die Last zuerst zurück, schwingt dann nach vorn und pendelt hin und her.",
+        "wait": "Nun fährt die Katze anders los: zuerst nur mit halber Geschwindigkeit. Sie wartet, bis die Last einmal nach vorn geschwungen ist, und gibt dann die zweite Hälfte dazu. Im Modell hängt die Last nun ganz still, obwohl der Kran fährt; an echten Kranen pendelt sie noch ein wenig."
+      },
+      "view_scene": "Ein Kran von der Seite: oben die Laufkatze auf der Schiene, am Seil darunter die Last, beide mit einem Pfeil für ihre Geschwindigkeit",
+      "view_swing": "Wie weit die Last der Katze voraus oder hinter ihr ist, im Lauf der Zeit",
+      "view_parts": "Die Pendelbewegung aus dem ersten und aus dem zweiten Schub und beide zusammen",
+      "view_wait": "Was vom Pendeln übrig bleibt, je nach Wartezeit, für zwei und für drei Schübe",
+      "scene": {
+        "trolley": "Katze: {{speed}} m/s",
+        "load": "Last: {{speed}} m/s"
+      },
+      "chart": {
+        "now": "die Last mit Ihren Schüben",
+        "one": "die Last nach einem einzigen Schub",
+        "ahead": "Last vor (+) oder hinter (−) der Katze, in cm",
+        "time": "Zeit (s)",
+        "caption": "So weit ist die Last der Katze voraus oder hinter ihr. Gepunktet die Schübe; die durchgezogene senkrechte Linie ist der Moment im Bild.",
+        "first": "nur der erste Schub",
+        "second": "nur der zweite Schub",
+        "both": "beide zusammen",
+        "axes": "Last vor (+) oder hinter (−) der Katze (cm), Zeit (s)",
+        "two": "zwei Schübe",
+        "three": "drei Schübe",
+        "left": "Was vom Pendeln übrig bleibt, in %",
+        "wait": "Wartezeit, in halben Schwingungen"
+      },
+      "play": {
+        "title": "Losfahren",
+        "hint": "«Losfahren» setzt die Katze in Bewegung. Mit «Von Hand» bestimmen Sie selbst, wann der zweite Schub kommt; nach 5 s kommt er von allein. Jede Änderung stellt den Kran wieder an den Anfang.",
+        "drive": "Losfahren",
+        "by_hand": "Von Hand",
+        "push_now": "Zweiter Schub, jetzt",
+        "ways": {
+          "one": "In einem Schub",
+          "half": "Zwei, eine halbe Schwingung auseinander",
+          "three": "Drei Schübe"
+        },
+        "caption": "Das Bild fährt mit der Katze mit, Schiene und Boden ziehen vorbei. Die Striche am Boden sind 1 m auseinander. Seil und Ausschlag sind massstäblich, Katze und Last grösser gezeichnet. Gestrichelt: wo das Seil in Ruhe hängt.",
+        "pushes": "Zahl der Schübe",
+        "pushes_hint": "Zwei Schübe geben je die halbe Geschwindigkeit, drei Schübe ein Viertel, die Hälfte und ein Viertel",
+        "wait_s": "Wartezeit zwischen den Schüben",
+        "wait_s_hint": "Zählt erst ab zwei Schüben",
+        "rope_m": "Länge des Seils",
+        "rope_m_hint": "Von der Katze bis zur Mitte der Last",
+        "speed_m_s": "Geschwindigkeit am Ende",
+        "speed_m_s_hint": "So schnell fährt die Katze nach dem letzten Schub",
+        "half_swing": "Eine halbe Schwingung dauert",
+        "one_go": "Ausschlag nach einem einzigen Schub",
+        "left": "Ausschlag nach allen Schüben",
+        "share": "Das ist vom einzigen Schub",
+        "lean": "Neigung des Seils dabei",
+        "later": "Die Katze kommt später an, um",
+        "status": {
+          "ready": "Katze und Last stehen still.",
+          "behind": "Schub {{made}} von {{all}} ist getan. Die Katze fährt mit {{speed}} m/s, die Last ist {{cm}} cm hinter ihr.",
+          "ahead": "Schub {{made}} von {{all}} ist getan. Die Katze fährt mit {{speed}} m/s, die Last ist ihr {{cm}} cm voraus.",
+          "one": "Volle Geschwindigkeit in einem Schub. Die Last pendelt nach jeder Seite {{cm}} cm weit.",
+          "still": "Volle Geschwindigkeit, und die Last hängt still: Sie pendelt um weniger als 1 cm.",
+          "swings": "Volle Geschwindigkeit. Die Last pendelt nach jeder Seite {{cm}} cm weit. Nach einem einzigen Schub wären es {{one}} cm."
+        }
+      },
+      "model": {
+        "intro": "Die Last am Seil ist ein Pendel, dessen Aufhängung fährt. Steigt die Geschwindigkeit der Katze plötzlich, ist die Last noch langsam. Sie bleibt zurück, und das schräge Seil zieht sie nach vorn: Sie pendelt, von der fahrenden Katze aus gesehen wie jedes Pendel.",
+        "half": "Für eine halbe Schwingung, hinter die Katze zurück und wieder unter sie, braucht ein Pendel eine Zeit, die nur vom Seil abhängt. Wie schwer die Last ist, spielt in diesem Modell keine Rolle.",
+        "half_numbers": "Beim Seil von 5.5 m sind es 2.35 s, bei 12 m schon 3.47 s. Bei viermal so langem Seil dauert es doppelt so lange.",
+        "push": "Nach einem Schub schwingt die Last um die Stelle unter der Katze. Das Minuszeichen sagt: zuerst nach hinten.",
+        "left": "Jeder Schub bringt seine eigene Schwingung mit, und sie zählen zusammen. Bei zwei gleichen Schüben bleibt dieser Ausschlag übrig. Wartet man genau eine halbe Schwingung, ist er null.",
+        "caption": "Bei einer halben Schwingung Wartezeit (1.0) geben zwei Schübe und drei Schübe null. Drei Schübe bleiben daneben länger nahe bei null. Der Punkt ist Ihre Einstellung, sofern sie mehr als einen Schub hat und höchstens eine ganze Schwingung wartet.",
+        "exact": "Wie genau muss man treffen? Liegt die Wartezeit um 10 % daneben, bleiben bei zwei Schüben 16 % des Pendelns übrig. Weniger als 5 % sind es nur, wenn man auf 3 % genau trifft.",
+        "three": "Mit drei Schüben, einem Viertel, der Hälfte und einem Viertel, geht es leichter: 10 % daneben lassen nur 2 % übrig, und bis 14 % daneben bleiben es weniger als 5 %. Dafür dauert das Anfahren doppelt so lange.",
+        "brake": "Bremsen ist dasselbe rückwärts. Für die ruhig mitfahrende Last ist ein Bremsschub ein Schub nach hinten, und zwei halbe, eine halbe Schwingung auseinander, lassen sie auch beim Anhalten ruhig.",
+        "real": "An echten Kranen bleibt etwas übrig. Forscher in Atlanta liessen einen Industriekran seine Schübe nach diesem Gedanken setzen: Die Last pendelte weniger als 20 % so weit wie ohne. In einem späteren Versuch fuhren zwölf Ungeübte eine Last um Hindernisse, an einem Seil von etwa 5.5 m. Von Hand brauchten sie im Mittel 140 s; teilte die Steuerung jeden Befehl in zwei Schübe, waren es 32 s.",
+        "to_resonance": "Schübe im Takt können eine Schwingung auch aufschaukeln:",
+        "to_damper": "Ein Gewicht, das selbst ein Schwingen bremst:",
+        "to_crane": "Warum der Kran dabei nicht umfällt:"
+      },
+      "computed": {
+        "pendulum": "Die Seite rechnet mit dem Pendel für kleine Ausschläge. Zwei Punkte über q heissen: Beschleunigung. Ein Schub ist eine so kurze Beschleunigung a, dass die Geschwindigkeit der Katze springt.",
+        "sum": "Dazwischen fährt die Katze gleichmässig, und a ist null. Darum gibt es für jeden Moment eine fertige Formel: die Schwingungen aller bisherigen Schübe, zusammengezählt.",
+        "arrows": "Was am Ende übrig bleibt, ist eine Summe von Pfeilen. Jeder Schub ist ein Pfeil, so lang wie sein Anteil und so weit gedreht, wie die Schwingung seit dem ersten Schub gekommen ist. Zwei halbe Pfeile in entgegengesetzter Richtung heben sich auf.",
+        "tested": "Zur Probe wurde das volle Pendel ohne die Vereinfachung Schritt für Schritt gerechnet. Bei zwei Schüben mit einer halben Schwingung dazwischen bleibt dann weniger als 1 % des Pendelns übrig, auch beim kürzesten Seil und der höchsten Geschwindigkeit.",
+        "left_out": "Weggelassen: Reibung und Luft (eine echte Last kommt mit der Zeit von selbst zur Ruhe), die Zeit, die der Motor für einen Schub braucht, der Zug der Last an der Katze, der Haken als zweites Pendel unter dem Seil, Heben und Senken unterwegs und der Wind."
+      },
+      "sweet": {
+        "answer": "Indem er mit halber Geschwindigkeit losfährt und wartet, bis die Last einmal nach vorn geschwungen und wieder unter der Katze ist. In diesem Moment gibt er die andere Hälfte dazu.",
+        "speeds": "Schauen Sie auf die zwei Pfeile. Die Katze fährt mit 0.75 m/s, und die Last ist zuerst zu langsam. Unter der Katze hindurch schwingt sie dann mit 1.5 m/s, denn beim Pendeln ist sie dort am schnellsten: gleich viel zu schnell, wie sie am Anfang zu langsam war. Genau so schnell fährt die Katze nach dem zweiten Schub. Beide sind gleich schnell, die Last hängt gerade unter der Katze, und nichts bringt sie mehr zum Pendeln.",
+        "caption": "Der zweite Schub (zweite gepunktete Linie) macht die gleiche Schwingung wie der erste, eine halbe Schwingung später. Wo die eine nach vorn geht, geht die andere nach hinten.",
+        "price": "Der Preis ist etwas Zeit: Beim Seil von 5.5 m kommt die Katze um 1.18 s später an, als wenn sie in einem Schub losgefahren wäre. Geübte Kranführer halten das Pendeln manchmal auch von Hand klein, indem sie den Knopf mehrmals im richtigen Moment drücken."
+      },
+      "symbols": {
+        "q": "wie weit die Last der Katze voraus ist (minus: dahinter)",
+        "dv": "wie viel schneller der Schub die Katze macht",
+        "omega": "Takt des Pendels, Wurzel aus g/L",
+        "t": "Zeit seit dem Schub",
+        "T": "Dauer einer ganzen Schwingung",
+        "L": "Länge des Seils",
+        "g": "Fallbeschleunigung",
+        "tau": "Wartezeit zwischen den Schüben",
+        "A": "Ausschlag der Last nach den zwei Schüben",
+        "v": "Geschwindigkeit der Katze am Ende",
+        "a": "Beschleunigung der Katze",
+        "V": "was vom Pendeln eines einzigen Schubs übrig bleibt, als Anteil",
+        "CS": "die zwei Seiten des Summenpfeils",
+        "Ai": "Anteil des Schubs Nummer i",
+        "ti": "Zeitpunkt des Schubs Nummer i"
+      }
+    },
+    "checks": {
+      "cases": {
+        "craneload": {
+          "half": {
+            "title": "Eine halbe Schwingung: 2.35 s",
+            "setting": "Seil 5.5 m, ein einziger Schub.",
+            "reads": "Wikipedia: Die Dauer einer kleinen Schwingung ist 2π mal die Wurzel aus Länge durch Fallbeschleunigung, das Gesetz von Huygens.",
+            "why": "Prüft den Takt an der Bewegung selbst: Gesucht wird der Moment, in dem die Last wieder unter der Katze ist."
+          },
+          "still": {
+            "title": "Zwei Hälften heben sich auf",
+            "setting": "Seil 5.5 m, zwei Schübe, dazwischen eine halbe Schwingung.",
+            "reads": "Singh und Singhose: Der zweite Stoss löscht das Pendeln am schnellsten, wenn er eine halbe Periode nach dem ersten kommt. Wikipedia: Zwei halbe Schritte, eine halbe Periode auseinander, heben sich ganz auf.",
+            "why": "Prüft den Trick der Seite. Es darf nichts übrig bleiben."
+          },
+          "two": {
+            "title": "Zwei Schübe: Spielraum 0.06",
+            "setting": "Seil 5.5 m, zwei Schübe, dazwischen eine halbe Schwingung.",
+            "reads": "Manning: Weniger als 5 % des Pendelns bleiben, wenn der Takt höchstens 3 % daneben liegt, ein Band von 0.06.",
+            "why": "Prüft, wie schnell das Pendeln zurückkommt, wenn das Seil nicht zur Wartezeit passt. Die Quelle gibt zwei Stellen nach dem Punkt, daher 8.4 % Spielraum."
+          },
+          "three": {
+            "title": "Drei Schübe: Spielraum 0.29",
+            "setting": "Seil 5.5 m, drei Schübe, dazwischen je eine halbe Schwingung.",
+            "reads": "Manning: Bei der Folge, die Fehler besser verzeiht, sind es 14.5 % nach jeder Seite, ein Band von 0.29.",
+            "why": "Prüft die Anteile ein Viertel, die Hälfte, ein Viertel. Die Quelle gibt zwei Stellen nach dem Punkt, daher 1.8 % Spielraum."
+          },
+          "swing": {
+            "title": "Ein einziger Schub: 1.12 m Ausschlag",
+            "setting": "Seil 5.5 m, 1.5 m/s in einem Schub.",
+            "reads": "Sorensen, Singhose und Dickerson rechnen den Kran als Pendel, mit dem waagrechten Abstand der Last vom Aufhängepunkt.",
+            "why": "Prüft die Grösse der Schwingung, die alle anderen Zahlen der Seite tragen.",
+            "step": "Gleich nach dem Schub ist die Last gegenüber der Katze um v zu langsam, und das ist beim Pendeln ihre höchste Geschwindigkeit. Diese ist Ausschlag mal Takt, und der Takt ist die Wurzel aus g/L. Also ist der Ausschlag v mal die Wurzel aus L/g, 1.5 mal 0.7488. Die Seite sucht den grössten Abstand im ganzen Lauf."
+          },
+          "later": {
+            "title": "Zwei Schübe kosten 1.18 s",
+            "setting": "Seil 5.5 m, zwei Schübe, dazwischen eine halbe Schwingung.",
+            "reads": "Manning: Der Befehl wird um die Dauer der Schubfolge länger.",
+            "why": "Prüft den Weg der Katze.",
+            "step": "Während der Wartezeit fährt die Katze nur halb so schnell und verliert die Hälfte des Wegs. Um ihn mit voller Geschwindigkeit nachzuholen, braucht sie die halbe Wartezeit: 2.352 s durch 2. Die Seite vergleicht die Wege nach 10 s."
+          }
+        }
+      },
+      "symbols": {
+        "craneload_half": "halbe Schwingung",
+        "craneload_L": "Länge des Seils",
+        "craneload_g": "Fallbeschleunigung",
+        "craneload_A": "Ausschlag der Last nach den Schüben",
+        "craneload_I": "Breite des Bands um den richtigen Takt, in dem weniger als 5 % übrig bleiben, als Anteil",
+        "craneload_v": "Geschwindigkeit der Katze am Ende",
+        "craneload_d": "Verspätung der Katze"
+      }
+    }
+  }
+}

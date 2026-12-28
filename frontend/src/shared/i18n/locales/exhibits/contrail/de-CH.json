@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "contrail": {
+      "at": {
+        "sky": "Ein Flugzeug zieht einen weissen Strich über den Himmel, das nächste auf derselben Höhe keinen. Der Strich ist Eis. Es entsteht zuerst aus dem Wasser des verbrannten Treibstoffs, das hinter dem Triebwerk gefriert.",
+        "page": "Hier fliegen zwei Jets nebeneinander, A und B. B macht aus der Wärme seines Treibstoffs mehr Schub. Sie wählen Höhe, Feuchte und Wärme der Luft und sehen, wer einen Strich zieht, wo er beginnt und wie lange er bleibt."
+      },
+      "view_sky": "Zwei Flugzeuge von unten vor blauem Himmel, nebeneinander auf dem Weg nach rechts; hinter jedem der Strich, den es in dieser Luft zieht, oder keiner",
+      "view_humidity": "Diagramm: Feuchte im Abgas beider Flugzeuge gegen die Zeit seit dem Triebwerk; sie steigt, erreicht nach Bruchteilen einer Sekunde ihren höchsten Wert und sinkt auf die Feuchte der Luft",
+      "view_mixing": "Diagramm: Dampfdruck gegen Temperatur; die geraden Mischungslinien beider Flugzeuge laufen zur kalten Luft hinunter, die von B ist steiler und erreicht die Sättigungskurve früher als die von A",
+      "play": {
+        "title": "Zwei Jets nebeneinander",
+        "hint": "Ändern Sie die Höhe in kleinen Schritten: In einem schmalen Bereich zieht nur eines der beiden einen Strich. Machen Sie danach die Luft feuchter.",
+        "height_km": "Höhe",
+        "humidity_pct": "Feuchte der Luft",
+        "humidity_pct_hint": "Gemessen an flüssigem Wasser, wie im Wetterbericht. So kalte Luft wird selten so feucht: Meist bilden sich vorher von selbst Eiswolken.",
+        "warmer_k": "Wärmer als normal",
+        "warmer_k_hint": "0 ist die Standardatmosphäre: 15 °C auf Meereshöhe und mit jedem Kilometer 6.5 °C kälter, bis 11 km.",
+        "a_pct": "Wirkungsgrad A",
+        "a_pct_hint": "Der Anteil der Wärme im Treibstoff, der zu Vortrieb wird. In den 1950er-Jahren war er im Reiseflug nahe 20 %, 1992 im Mittel nahe 30 %.",
+        "b_pct": "Wirkungsgrad B",
+        "seconds": "Zeit",
+        "caption": "Von unten gesehen; beide fliegen gleich hoch, mit 240 m/s. Die Länge der Striche ist massstäblich, ihre Breite und die Flugzeuge sind es nicht.",
+        "chart_caption": "Feuchte im Abgas in % der Sättigung über Wasser. Kommt sie über 100 %, entstehen Tröpfchen und gefrieren. Fällt sie danach unter die gepunktete Kurve, verschwindet der Strich.",
+        "status": {
+          "none": "Auf {{height}} km zieht keines der beiden einen Strich. Das Abgas von A kommt höchstens auf {{peak_a}} % Feuchte, das von B auf {{peak_b}} %. Es braucht mehr als 100 %.",
+          "only_a_fades": "Nur A zieht einen Strich. Er beginnt {{gap_a}} m hinter dem Flugzeug und ist nach {{gone_a}} weg. Das Abgas von B kommt höchstens auf {{peak_b}} % Feuchte.",
+          "only_a_stays": "Nur A zieht einen Strich. Er beginnt {{gap_a}} m hinter dem Flugzeug und bleibt: Die Luft ist über Eis gesättigt. Das Abgas von B kommt höchstens auf {{peak_b}} % Feuchte.",
+          "only_b_fades": "Nur B zieht einen Strich. Er beginnt {{gap_b}} m hinter dem Flugzeug und ist nach {{gone_b}} weg. Das Abgas von A kommt höchstens auf {{peak_a}} % Feuchte.",
+          "only_b_stays": "Nur B zieht einen Strich. Er beginnt {{gap_b}} m hinter dem Flugzeug und bleibt: Die Luft ist über Eis gesättigt. Das Abgas von A kommt höchstens auf {{peak_a}} % Feuchte.",
+          "both_fades": "Beide ziehen einen Strich, {{gap_a}} m hinter A und {{gap_b}} m hinter B. Die Luft ist über Eis nicht gesättigt: Der von A ist nach {{gone_a}} weg, der von B nach {{gone_b}}.",
+          "both_stays": "Beide ziehen einen Strich, {{gap_a}} m hinter A und {{gap_b}} m hinter B. Beide Striche bleiben: Die Luft ist über Eis gesättigt."
+        },
+        "tiles": {
+          "air": "Luft auf dieser Höhe",
+          "ice": "Ihre Feuchte über Eis",
+          "limit_a": "A: Strich, wenn kälter als",
+          "limit_b": "B: Strich, wenn kälter als",
+          "from_a": "A: tiefste Höhe mit Strich",
+          "from_b": "B: tiefste Höhe mit Strich"
+        },
+        "status_more": {
+          "beyond": "mehr als {{time}}",
+          "beyond_note": "Weiter reicht die Messung der Verdünnung nicht.",
+          "thin_note": "Wo der Strich fehlt, ist die Luft schon zu dünn; weiter unten gäbe es einen."
+        }
+      },
+      "scene": {
+        "jet": "{{which}}: Wirkungsgrad {{n}} %"
+      },
+      "chart": {
+        "axis_time": "Sekunden hinter dem Triebwerk",
+        "axis_air": "Temperatur der Mischung in °C",
+        "water": "Wasser gesättigt",
+        "ice": "Eis gesättigt"
+      },
+      "model": {
+        "intro": "Kerosin enthält Wasserstoff. Beim Verbrennen verbindet er sich mit Sauerstoff aus der Luft, und aus 1 kg Treibstoff werden 1.22 kg Wasser, als heisser Dampf. Hinter dem Triebwerk mischt sich das Abgas mit kalter Luft und verliert dabei Wärme und Dampf im gleichen Verhältnis.",
+        "mixing": "Zu jedem Grad, um das die Mischung noch wärmer ist als die Luft, gehört gleich viel zusätzlicher Dampf. Im Diagramm ist das eine Gerade.",
+        "slope": "So steil ist die Gerade: steil bei viel Wasser, hohem Luftdruck und wenig Wärme im Abgas.",
+        "efficiency": "Hier unterscheiden sich die beiden Flugzeuge. Was als Arbeit in den Vortrieb geht, fehlt als Wärme im Abgas; das Wasser bleibt. Am Anfang ist G für A 1.58 Pa/K und für B 1.76 Pa/K.",
+        "curve": "Kalte Luft kann viel weniger Dampf halten als warme, und diese Grenze ist eine gekrümmte Kurve. Die Gerade kann sie unterwegs überschreiten, obwohl das heisse Abgas und die kalte Luft beide ungesättigt sind. Dann entstehen Tröpfchen, wie beim Atem an einem Wintertag.",
+        "touch": "In der wärmsten Luft, in der es noch reicht, berührt die Gerade die Kurve in einem Punkt. Das ist das Kriterium von Schmidt und Appleman.",
+        "limit": "Am Anfang ist die Luft −49.7 °C kalt. A bräuchte −50.2 °C oder weniger, für B genügen −49.1 °C.",
+        "ice": "Die Tröpfchen gefrieren rasch. Über Eis ist Luft schon früher gesättigt als über Wasser: hier bei 61 % Feuchte. Ist sie trockener, verdunstet das Eis wieder. Ist sie feuchter, bleibt der Strich, und das Eis wächst mit Wasserdampf aus der Luft ringsum."
+      },
+      "computed": {
+        "intro": "Wie schnell sich das Abgas verdünnt, wurde bei mehr als 70 Flügen durch Abgasfahnen gemessen: Nach einer Sekunde hat sich das Abgas von 1 kg Treibstoff mit 7000 kg Luft gemischt, nach zehn mit 44 000 kg.",
+        "thinning": "So viel wärmer als die Luft ist die Mischung nach der Zeit t. Nach einer Sekunde sind es bei A noch 4.7 °C.",
+        "crossings": "Wo die Gerade die beiden Sättigungskurven kreuzt, findet der Rechner durch wiederholtes Halbieren. Die Kurven folgen Formeln von Sonntag. Für so kaltes flüssiges Wasser sind sie unsicher: Bei −60 °C liegen gebräuchliche Formeln zwischen 6 % unter und 3 % über einer älteren Vergleichsformel, der von Goff und Gratch.",
+        "measured": "Schumann, Busen und Plohr liessen zwei vierstrahlige Jets Flügel an Flügel fliegen, mit Wirkungsgraden von 23 und 31 %. Über 80 m Höhe zog nur der sparsamere einen Strich. Die Luft wurde dort mit jedem Kilometer 12 °C kälter; für die Standardatmosphäre geben sie 200 m an. Das Modell ergibt rund 100 m und 212 m.",
+        "left_out": "Nicht enthalten sind die Zeit, die Tröpfchen und Eis zum Wachsen und Verdunsten brauchen, das Absinken der Wirbel, die Wärme beim Gefrieren und dass die Abgasfahne in der Mitte feuchter ist als am Rand. Beginn und Ende des Strichs sind deshalb Schätzungen, das Ende eher zu früh: Beobachtet werden in trockener Luft Sekunden bis Minuten, einer bis mehrere zehn Kilometer hinter dem Flugzeug."
+      },
+      "sweet": {
+        "answer": "Ein Flugzeug zieht einen Strich, wenn die Luft kalt genug ist, und das sparsamere zieht ihn zuerst. Vom Treibstoff bleiben bei B 69 % der Wärme im Abgas, bei A 77 %, bei gleich viel Wasser. Darum ist die Gerade von B steiler und überschreitet die Grenze, unter der A noch bleibt.",
+        "caption": "Dampfdruck in Pa. Das Abgas läuft auf seiner Geraden von rechts oben hinunter zum Punkt, der Luft auf dieser Höhe. Über der Kurve entstehen Tröpfchen.",
+        "height": "Weiter oben ist es kälter, darum entsteht der Strich erst ab einer gewissen Höhe: am Anfang bei B ab 9.84 km, bei A ab 10.05 km. Noch höher hört er wieder auf. Ab 11 km wird die Luft nicht mehr kälter, nur dünner, und die Gerade wird flacher: In ganz trockener Standardluft reicht der Bereich bei 30 % Wirkungsgrad von 10.2 bis 13.8 km.",
+        "frugal": "Sparsamere Triebwerke ziehen also öfter Striche. Steigt der Wirkungsgrad von 30 auf 50 %, beginnen sie im Modell 670 m tiefer.",
+        "weather": "Der Strich verrät auch etwas über die Luft: Verschwindet er rasch, ist sie trocken. Bleibt er, ist sie über Eis gesättigt. In solcher Luft sind Verkehrsflugzeuge etwa 15 % der Flugzeit unterwegs.",
+        "link_mirror": "Dieselbe Grenze, an einem kalten Glas:",
+        "link_engine": "Wie aus der Wärme im Triebwerk Schub wird:"
+      },
+      "symbols": {
+        "e": "Dampfdruck in der Mischung",
+        "eL": "Dampfdruck in der Luft",
+        "G": "Dampfdruck, der mit jedem Grad dazukommt",
+        "T": "Temperatur der Mischung",
+        "TL": "Temperatur der Luft",
+        "E": "Wasser aus einem Kilogramm Treibstoff, 1.223",
+        "p": "Luftdruck",
+        "cp": "Wärme, um 1 kg Luft um 1 °C zu erwärmen, 1004",
+        "eps": "Masse eines Wassermoleküls gegen die mittlere der Luft, 0.622",
+        "Q": "Wärme aus einem Kilogramm Treibstoff, 43.2 Millionen",
+        "eta": "Wirkungsgrad: Anteil der Wärme, der zu Vortrieb wird",
+        "eW": "Dampfdruck, bei dem Luft über Wasser gesättigt ist",
+        "TB": "Temperatur, bei der die Gerade die Kurve berührt",
+        "N": "Luft, die sich mit dem Abgas von einem Kilogramm Treibstoff gemischt hat",
+        "t": "Zeit seit dem Triebwerk"
+      }
+    },
+    "checks": {
+      "cases": {
+        "contrail": {
+          "low_wet": {
+            "title": "Striche in gesättigter Luft: ab 8.2 km",
+            "setting": "Standardatmosphäre, 100 % Feuchte, A mit 30 % Wirkungsgrad.",
+            "reads": "Die Höhe, ab der A einen Strich zieht.",
+            "why": "Prüft die Grenze in der feuchtesten Luft. Die Quelle nennt 8.2 km, das Modell ergibt 8.24 km, 1 % ist erlaubt."
+          },
+          "low_dry": {
+            "title": "Striche in ganz trockener Luft: ab 10.2 km",
+            "setting": "Standardatmosphäre, 0 % Feuchte, A mit 30 % Wirkungsgrad.",
+            "reads": "Die Höhe, ab der A einen Strich zieht.",
+            "why": "Prüft dieselbe Grenze am anderen Ende. Das Modell ergibt 10.19 km, 0.5 % sind erlaubt."
+          },
+          "apart": {
+            "title": "23 gegen 31 % Wirkungsgrad: 200 m",
+            "setting": "Standardatmosphäre, 40 % Feuchte.",
+            "reads": "Wie viel tiefer B beginnt als A.",
+            "why": "Prüft den Einfluss des Wirkungsgrads. Der Wert der Quelle ist gerundet und nennt keine Feuchte. Das Modell ergibt 212 m, 8 % sind erlaubt."
+          },
+          "future": {
+            "title": "30 gegen 50 % Wirkungsgrad: 700 m",
+            "setting": "Standardatmosphäre, 40 % Feuchte.",
+            "reads": "Wie viel tiefer B beginnt als A.",
+            "why": "Prüft einen grossen Schritt im Wirkungsgrad. Die Quelle sagt «etwa 700 m», das Modell ergibt 670 m, 8 % sind erlaubt."
+          },
+          "slope": {
+            "title": "Die Gerade auf 11 km: 1.477 Pa/K",
+            "setting": "11 km Höhe, A mit 30 % Wirkungsgrad.",
+            "reads": "Wie steil die Gerade von A ist. Davon hängt ab, wie kalt die Luft sein muss.",
+            "why": "Prüft die Steigung von Hand, mit dem Luftdruck aus der Tabelle.",
+            "step": "1.223 · 22 632 · 1004 / (0.622 · 43 200 000 · 0.7) = 1.477."
+          },
+          "gone": {
+            "title": "In trockener Luft weg nach 4.1 s",
+            "setting": "11 km Höhe, −56.5 °C, 0 % Feuchte, A mit 30 % Wirkungsgrad.",
+            "reads": "Wann der Strich von A verschwunden ist.",
+            "why": "Prüft das Ende des Strichs mit einer anderen Formel für den Dampfdruck über Eis, der von Murphy und Koop. 1 % ist erlaubt.",
+            "step": "Ohne Dampf in der Luft endet der Strich, wo G · ΔT gleich dem Dampfdruck über Eis ist. Das ΔT dazu durch Probieren, die Zeit aus der gemessenen Verdünnung: 4.07 s."
+          }
+        }
+      },
+      "symbols": {
+        "contrail_z": "Höhe",
+        "contrail_TG": "Wärmste Luft, in der ein Strich entsteht",
+        "contrail_U": "Feuchte der Luft über Wasser",
+        "contrail_dz": "Um so viel tiefer beginnt das sparsamere",
+        "contrail_etas": "Wirkungsgrade der beiden",
+        "contrail_eE": "Dampfdruck, bei dem Luft über Eis gesättigt ist",
+        "contrail_dT": "Wie viel wärmer als die Luft die Mischung noch ist",
+        "contrail_G": "Dampfdruck, der mit jedem Grad dazukommt",
+        "contrail_TL": "Temperatur der Luft",
+        "contrail_Q": "Wärme aus einem Kilogramm Treibstoff, 43.2 Millionen",
+        "contrail_cp": "Wärme, um 1 kg Luft um 1 °C zu erwärmen, 1004",
+        "contrail_eta": "Wirkungsgrad: Anteil der Wärme, der zu Vortrieb wird",
+        "contrail_E": "Wasser aus einem Kilogramm Treibstoff, 1.223",
+        "contrail_p": "Luftdruck",
+        "contrail_eps": "Masse eines Wassermoleküls gegen die mittlere der Luft, 0.622",
+        "contrail_t": "Zeit seit dem Triebwerk"
+      }
+    }
+  }
+}

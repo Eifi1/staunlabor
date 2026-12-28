@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "potlid": {
+      "at": {
+        "kitchen": "Két egyforma fazék áll ugyanannyi vízzel két egyforma főzőlapon. Az egyiken fedő van. Mindkét lap felmelegíti a vizet, aztán melegen tartja, mint amikor valami forráspont alatt, lassan fő.",
+        "page": "Mindkét fazék alatt olvasható, mennyi hőt ad éppen a lap, mennyit adott eddig, és mennyi víz párolgott el. Egy óra kilencven percig jár."
+      },
+      "view_pots": "Két egyforma fazék metszetben izzó főzőlapon, a bal oldali nyitott, gőz száll fel belőle, a jobb oldalin fedő van",
+      "view_hob": "Diagram: az egyes lapok hője kilencven percen át; mindkettő egyformán fűt, utána a nyitott fazéknak sokkal több kell, mint a fedettnek",
+      "view_keep": "Diagram: a szükséges hő 40 és 98 °C között; fedő nélkül egyre meredekebben nő, szinte csak a gőz miatt, fedővel kicsi marad",
+      "play": {
+        "title": "Két fazék, egy fedő",
+        "hint": "Indítsa el az időt, és figyelje, mennyit adnak a lapok, amikor a víz már elég meleg. Utána állítson be alacsonyabb hőmérsékletet.",
+        "minutes": "Idő",
+        "hold_c": "Tartandó vízhőmérséklet",
+        "hold_c_hint": "98 °C-ig: ha a víz már lobogva forr, ez a számítás nem érvényes.",
+        "heat_w": "A lap legnagyobb teljesítménye",
+        "heat_w_hint": "Ez az, ami a fazékba jut. A tűzhely több áramot vesz fel.",
+        "diameter_cm": "A fazekak átmérője",
+        "height_cm": "A fazekak magassága",
+        "fill_pct": "Töltés",
+        "caption": "Felül a víz hőmérséklete, alul félkövéren a hő, amit a lap éppen ad. A fazekak és a vízszint méretarányosak. A gőz és az izzás csak azt mutatja, sok-e vagy kevés.",
+        "chart_caption": "A lap hője W-ban. Az egyes vonalak alatti terület az összes hő, amit a fazék kapott. A függőleges vonal az óra.",
+        "status": {
+          "start": "Mindkét fazékban ugyanannyi 20 °C-os víz van. Mennyivel kevesebb hő kell a fedős fazéknak, hogy {{hold}} °C-os maradjon?",
+          "heating": "Eltelt idő: {{time}} min. Fedő nélkül {{open}} °C, fedővel {{covered}} °C. Mindkét lap még teljes erővel fűt.",
+          "lid": "Eltelt idő: {{time}} min. Fedő nélkül {{open}} °C, fedővel {{covered}} °C. A fedős fazéknak most már {{keeps}} W is elég, a másik lap még teljes erővel fűt.",
+          "both": "Eltelt idő: {{time}} min. Mindkét fazék tartja a {{hold}} °C-ot. Fedővel {{keeps}} W kell hozzá, fedő nélkül {{needs}} W, vagyis {{times}}-szer annyi.",
+          "weak": "Eltelt idő: {{time}} min. Fedő nélkül {{open}} °C, fedővel {{covered}} °C. A nyitott fazék sosem éri el ezt: {{hold}} °C. Ott {{needs}} W-ot veszítene, többet, mint amennyit a lap ad."
+        },
+        "tiles": {
+          "vapour": "Nyitott: a gőzzel",
+          "surface": "Nyitott: a víz felszínéről",
+          "lid": "Fedett: a fedőn át",
+          "wall": "Mindkettő: a falon át",
+          "litres": "Víz fazekanként",
+          "saved": "Eddigi megtakarítás"
+        }
+      },
+      "scene": {
+        "open": "fedő nélkül",
+        "covered": "fedővel",
+        "used": "eddig {{n}} Wh",
+        "lost": "{{n}} g elpárolgott"
+      },
+      "chart": {
+        "axis_time": "idő percben",
+        "axis_water": "a víz hőmérséklete °C-ban",
+        "vapour": "ebből a gőzzel"
+      },
+      "model": {
+        "intro": "Az a fazék, amely tartja a hőmérsékletét, másodpercenként annyi hőt veszít, amennyit a lap ad neki. A melegen tartáshoz szükséges hő tehát egyszerűen a veszteségek összege.",
+        "balance": "A hő három úton hagyja el a fazekat: a gőzzel, felülről a levegőbe és sugárzásként, valamint a falon át.",
+        "shares": "A kezdeti fazéknál 90 °C-on, fedő nélkül ez 308 W a gőzzel, 39 W a víz felszínéről és 38 W a falon át. Minden elpárolgó kilogramm víz 2,28 MJ-t visz magával, és a nyitott fazék egy óra alatt majdnem fél kilogrammot veszít.",
+        "vapour": "A víz annál gyorsabban párolog, minél több gőz van közvetlenül a felszín fölötti levegőben a szoba levegőjéhez képest.",
+        "steep": "Ez a mennyiség meredeken nő a hőmérséklettel: a gőznyomás 40 °C-on 7,4 kPa, 90 °C-on 70 kPa. A nedves, meleg levegő ráadásul könnyebb, és gyorsabban száll fel. Ezért a gőz 90 °C-on 16-szor annyi hőt visz el, mint 40 °C-on.",
+        "lid": "A fedő visszatartja a gőzt. Az lecsapódik rajta, ott leadja a hőjét, és visszacsöpög. Már szinte csak az vész el, amit a meleg fedő és a fal a szobának ad. A mégis kiszökő kevés gőzzel együtt ez 59 W.",
+        "heating": "Felmelegítéskor a fedő keveset segít. A víz sokáig túl hideg ahhoz, hogy sok elpárologjon, és a lap jóval többet ad, mint amennyi elvész: 11,3 perc 12,3 helyett."
+      },
+      "computed": {
+        "intro": "A veszteségek csak a víz hőmérsékletétől és a fazék alakjától függnek. A párolgásra van egy képlet, amelyet Bower és Saylor meleg vizes medencéken mért, nyugodt levegőben:",
+        "sherwood": "Ilyen gyorsan viszi el a felszálló levegő a gőzt. A mérések legfeljebb kb. 43 °C-os vízzel készültek; itt a képletet 98 °C-ig folytatjuk.",
+        "rayleigh": "A Rayleigh-szám azt mondja meg, mekkora a nedves, meleg levegő felhajtóereje a viszkozitásához képest.",
+        "others": "Ugyanez a levegő hőt is visz magával; erre ugyanaz a képlet szolgál, a fedő fölött is, ott gőz nélkül. A falnál Churchill és Chu függőleges lapra szóló képlete érvényes. A víz 0,95-os, a polírozott acél 0,075-os emissziós tényezővel sugároz.",
+        "warming": "Amit a lap a veszteségeken felül ad, az melegíti a vizet. A számítás 30 s-os lépésekben halad. Ha a víz elég meleg, a lap már csak a veszteségeket pótolja.",
+        "measured": "Olamide Opadokun 2019-ben mérte ezt az Iowa State Universityn. Egy 28 cm-es fazékhoz 90 °C-on a tűzhelyének fedő nélkül 865 W kellett, fedővel 217 W, a legkisebb fokozata: négyszer annyi. Az általa feltételezett 83 %-os hatásfokkal ebből 718 és 180 W jutott a fazékba. A modell 773 és 141 W-ot ad, vagyis 5,5-szer annyit. A régebbi mérések, amelyeket idéz, 2-szerestől 6,75-szorosig terjednek.",
+        "assumed": "Feltételezzük: a szoba 20 °C-os, 50 % páratartalommal, a víz 20 °C-os, a fedő olyan meleg, mint a víz, és a gőz századrészét engedi ki. Opadokun kísérleteiben ez átlagosan nagyjából egy század vagy kevesebb volt.",
+        "left_out": "Nem számoljuk: a forrást, a félretolt fedőt, a huzatot és a páraelszívót, az ételt és a sót a vízben, a hőt, amelyet maga a fazék vesz fel, és azt, amit a tűzhely mellé veszít. Azt sem, hogy a forráshoz közel a gőz önmagát is magával sodorja, ami jelentősen növelné a veszteséget; sem azt, hogy a felszín kissé hűvösebb a víznél, és a fazék pereme védi, ami csökkenti. Ezért a 98 °C-os értékek a legbizonytalanabbak."
+      },
+      "sweet": {
+        "answer": "A modellben 90 °C-on a fedő a kezdeti fazéknál a melegen tartás hőjének 85 %-át takarítja meg: 386 helyett 59 W. Olamide Opadokun egy nagyobb fazéknál 75 %-ot mért; az általa idézett régebbi mérések 90 °C-on 85 %-ot adtak. Mivel a felmelegítéshez is hő kell, egy óra után ez összesen a fele: 563 helyett 283 Wh. Minél forróbb a víz, annál többet ér a modellben: 40 °C-on a nyitott fazéknak 3-szor annyi kell, 98 °C-on 7,7-szer annyi.",
+        "caption": "Hő W-ban, amennyi az Ön fazekának az egyes hőmérsékletek tartásához kell. A terület a gőz része a nyitott fazéknál, a függőleges vonal az Ön hőmérséklete.",
+        "boil": "A fedő azonban csak akkor takarít meg hőt, ha a lapot lejjebb veszik. Ha a víz lobogva forr, minden fölösleges hő gőzként távozik, fedővel vagy anélkül. Egy 1979-es méréssorozatban 100 °C-on már szinte semmi különbség nem volt.",
+        "quick": "A felmelegítést sem gyorsítja meg nagyon: Opadokun kísérleteiben 3,6–11,7 %-kal lett rövidebb, a modellben 8 %-kal.",
+        "link_pressure": "Hogy mi történik, ha a fedő teljesen bezárja a gőzt, azt itt látja:",
+        "link_tower": "Ahol a párolgás kívánatos, mert hűt:"
+      },
+      "symbols": {
+        "P": "Hő, amelyet a lap másodpercenként a fazékba ad",
+        "PhiV": "Veszteség a gőzzel",
+        "PhiO": "Veszteség felül: vízfelszín vagy fedő",
+        "PhiW": "Veszteség a falon át",
+        "L": "Hő, amelyet egy kilogramm elpárolgó víz elvisz",
+        "A": "A víz felszíne",
+        "beta": "Sebesség, amellyel a gőz elszáll",
+        "rhoS": "Gőz a levegőben, közvetlenül a víz fölött",
+        "rhoR": "Gőz a szoba levegőjében",
+        "D": "A gőz diffúziós együtthatója levegőben",
+        "d": "A fazék átmérője",
+        "Sc": "Schmidt-szám, 0,60",
+        "Ra": "Rayleigh-szám",
+        "g": "Nehézségi gyorsulás",
+        "dRho": "Sűrűségkülönbség a szoba levegője és a víz melletti nedves levegő között",
+        "rho": "A kettő átlagos sűrűsége",
+        "nu": "A levegő kinematikai viszkozitása",
+        "a": "A levegő hőmérséklet-vezetési tényezője",
+        "m": "A víz tömege",
+        "c": "Hő kilogrammonként és fokonként vízre, 4184",
+        "T": "A víz hőmérséklete",
+        "t": "Idő",
+        "Phi": "Az összes veszteség ezen a hőmérsékleten"
+      }
+    },
+    "checks": {
+      "cases": {
+        "potlid": {
+          "heat_open": {
+            "title": "2,8 liter fedő nélkül: 1189 s 90 °C-ig",
+            "setting": "20 cm-es fazék, 2,79 liter, 800 W a fazékban.",
+            "reads": "Az idő, amíg a nyitott fazék eléri a 90 °C-ot.",
+            "why": "A felmelegítést egy méréssel ellenőrzi. A tűzhely 966 W-ot vett fel; ennek 83 %-a 802 W. A modellnek 1228 s kell, 4 % a megengedett."
+          },
+          "heat_lid": {
+            "title": "2,8 liter fedővel: 1050 s 90 °C-ig",
+            "setting": "Ugyanaz a fazék fedővel, 800 W a fazékban.",
+            "reads": "Az idő, amíg a fedett fazék eléri a 90 °C-ot.",
+            "why": "Ellenőrzi, hogy a fedő annyi időt takarít-e meg, amennyit mértek. A modellnek 1056 s kell, 3 % a megengedett."
+          },
+          "keep_open": {
+            "title": "90 °C tartása fedő nélkül: 718 W",
+            "setting": "28 cm-es, félig telt fazék, 90 °C, 83 perc után.",
+            "reads": "A hő, amely a nyitott fazéknak éppen kell.",
+            "why": "A veszteségek összegét ellenőrzi. A tűzhelynek kevés fokozata van, és a hatásfoka feltételezett, ezért 10 % a megengedett.",
+            "step": "A tűzhely 865 W-ot vett fel. 0,83 · 865 W = 718 W."
+          },
+          "keep_lid": {
+            "title": "90 °C tartása fedővel: 180 W",
+            "setting": "Ugyanaz a fazék fedővel.",
+            "reads": "A hő, amely a fedett fazéknak éppen kell.",
+            "why": "A gőz nélküli veszteségeket ellenőrzi. A tűzhely a legkisebb fokozaton járt, és a víz még legfeljebb 1 °C-ot melegedett, tehát inkább kevesebb kellett. 25 % a megengedett.",
+            "step": "A tűzhely 217 W-ot vett fel. 0,83 · 217 W = 180 W."
+          },
+          "lost": {
+            "title": "Elpárolgott víz: 897 g",
+            "setting": "28 cm-es, félig telt fazék, felmelegítés és 45 perc 90 °C-on.",
+            "reads": "A víz, amelyet a nyitott fazék elveszített.",
+            "why": "A párolgást ellenőrzi. A dolgozat nem mondja meg, beleszámít-e a felmelegítés közbeni veszteség; itt beleszámít. Nélküle a modell 21 %-kal alacsonyabb lenne. 5 % a megengedett."
+          },
+          "vapour": {
+            "title": "A gőz 90 °C-on: 311 W",
+            "setting": "20 cm-es fazék, 90 °C-os víz.",
+            "reads": "A gőzzel távozó veszteség.",
+            "why": "A párolgás képletét egyenletek helyett táblázatok értékeivel ellenőrzi. 2 % a megengedett.",
+            "step": "Táblázat: 0,4235 kg/m³ gőz 90 °C-on, 0,0087 a szobában. Ra = 7,8 · 10⁷, β = 0,0105 m/s, felszín 0,0314 m², 2,283 MJ/kg."
+          }
+        }
+      },
+      "symbols": {
+        "potlid_P": "Hő, amelyet a lap másodpercenként a fazékba ad",
+        "potlid_PhiV": "Veszteség a gőzzel",
+        "potlid_L": "Hő, amelyet egy kilogramm elpárolgó víz elvisz",
+        "potlid_m": "A víz tömege",
+        "potlid_c": "Hő kilogrammonként és fokonként vízre, 4184",
+        "potlid_T": "A víz hőmérséklete",
+        "potlid_t": "Idő",
+        "potlid_Phi": "Az összes veszteség ezen a hőmérsékleten",
+        "potlid_PhiO": "Veszteség felül: vízfelszín vagy fedő",
+        "potlid_PhiW": "Veszteség a falon át",
+        "potlid_mV": "Elpárolgott víz",
+        "potlid_A": "A víz felszíne",
+        "potlid_beta": "Sebesség, amellyel a gőz elszáll",
+        "potlid_rhoS": "Gőz a levegőben, közvetlenül a víz fölött",
+        "potlid_rhoR": "Gőz a szoba levegőjében"
+      }
+    }
+  }
+}

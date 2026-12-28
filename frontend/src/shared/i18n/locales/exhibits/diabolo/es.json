@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "diabolo": {
+      "at": {
+        "spool": "Un diábolo es un carrete de dos copas unidas punta con punta por un eje. Solo ese eje se apoya en una cuerda, y la cuerda cuelga entre dos palos, uno en cada mano. Si está quieto, vuelca enseguida.",
+        "sticks": "Tire del palo derecho hacia arriba una y otra vez: la cuerda impulsa el eje y el diábolo empieza a girar. Ahora se mantiene arriba. Si aun así el eje se inclina, el palo no se mueve hacia arriba ni hacia abajo, sino hacia usted o alejándolo de usted."
+      },
+      "view_scene": "El diábolo sobre la cuerda, visto desde atrás, por encima del hombro de quien juega",
+      "view_top": "Lo mismo desde arriba: el diábolo, la cuerda que lo cruza y la persona con los palos",
+      "view_rate": "Con qué rapidez se desvía el diábolo según su velocidad de giro, para tres tamaños",
+      "scene": {
+        "near": "la copa de su lado"
+      },
+      "top": {
+        "you": "Usted",
+        "caption": "Desde arriba. Línea discontinua: adónde apuntaba el eje al principio. La cuerda está dibujada cinco veces más lejos del centro de lo que está; su inclinación es la real. El modelo supone que usted camina alrededor del diábolo y está siempre justo detrás de él."
+      },
+      "play": {
+        "title": "Mantener el equilibrio",
+        "hint": "Elija un ejemplo o ajústelo usted. El palo, la cuerda y la velocidad de giro se pueden cambiar con el diábolo en marcha: intente mantener el eje horizontal.",
+        "caption": "La línea gruesa es el eje, prolongado; la discontinua, la horizontal. Entre las dos se ve la inclinación. La cuerda y los palos están acortados, y las franjas claras giran 30 veces más despacio que el diábolo.",
+        "rpm": "rpm",
+        "examples": {
+          "still": "Sin girar",
+          "beside": "Cuerda descentrada",
+          "stick": "Palo hacia atrás",
+          "level": "Inclinado: enderécelo"
+        },
+        "back_cm": "Palo derecho hacia usted",
+        "back_cm_hint": "cuánto más cerca de usted está que el izquierdo; con signo menos, más lejos",
+        "off_mm": "Cuerda fuera del centro",
+        "off_mm_hint": "cuánto más cerca de usted está que el centro del eje; con signo menos, más lejos",
+        "spin_rpm": "Velocidad de giro",
+        "spin_rpm_hint": "visto por usted, en sentido antihorario, como cuando impulsa el palo derecho; con signo menos, en sentido horario",
+        "tilt_deg": "Inclinación al principio",
+        "tilt_deg_hint": "cuánto más alto está su extremo; con signo menos, más bajo",
+        "size": "Diámetro",
+        "sizes": {
+          "big": "12,7 cm",
+          "middle": "9,7 cm",
+          "small": "8,2 cm"
+        },
+        "turn": "La cuerda lo desvía a la izquierda a",
+        "lift": "El palo levanta su extremo a",
+        "least": "Giro mínimo que lo sostiene",
+        "touch": "La cuerda toca una copa desde",
+        "status": {
+          "ready_still": "El diábolo está quieto sobre la cuerda. Usted aún lo sujeta.",
+          "ready_right": "El diábolo gira a {{rpm}} rpm, en sentido antihorario visto por usted. Aún nada lo ha perturbado.",
+          "ready_left": "El diábolo gira a {{rpm}} rpm, en sentido horario visto por usted. Aún nada lo ha perturbado.",
+          "level": "El eje está horizontal, con un margen de 1°.",
+          "up": "Su extremo está {{tilt}}° por encima de la horizontal.",
+          "down": "Su extremo está {{tilt}}° por debajo de la horizontal.",
+          "straight": "No se ha desviado de lado.",
+          "left": "Su extremo se ha desviado {{turn}}° a la izquierda.",
+          "right": "Su extremo se ha desviado {{turn}}° a la derecha.",
+          "touches": "A los {{s}} s el eje está tan inclinado que una copa toca la cuerda. Aquí termina el modelo.",
+          "fell": "A los {{s}} s el diábolo ha volcado hasta que una copa toca la cuerda: gira demasiado despacio para sostenerse.",
+          "lost": "A los {{s}} s el diábolo se desvía más rápido de lo que usted puede seguirlo: más de media vuelta por segundo. Aquí termina el modelo."
+        }
+      },
+      "model": {
+        "intro": "El modelo toma un diábolo de dos conos delgados cuya masa se reparte por igual en la pared. Lo difícil que es hacerlo girar lo dice el momento de inercia. Hay dos: alrededor del eje y transversal a él.",
+        "inertia": "Los momentos de inercia de dos conos delgados, punta con punta. Alrededor del eje es aquí algo más de la mitad que el transversal.",
+        "quarter": "Si la cuerda no está justo debajo del centro, el peso tira hacia abajo del lado más largo. Un diábolo quieto vuelca. El que gira ya lleva su impulso en una dirección, la del eje, y el vuelco solo le añade un pequeño trozo transversal. Por eso el eje gira hacia un lado y no hacia abajo: cede un cuarto de vuelta más allá. Esto se llama precesión.",
+        "turn": "Con esta rapidez se desvía el eje cuando la cuerda está fuera del centro. Cuanto más rápido gira el diábolo, más despacio.",
+        "slant": "Si acerca a usted el palo derecho, la cuerda cruza el eje en diagonal: a la derecha tira del eje hacia usted y a la izquierda lo aleja. A un diábolo quieto lo desviaría de lado. El que gira cede de nuevo un cuarto de vuelta más allá, y su extremo baja. Así se endereza un diábolo cuyo extremo cercano está demasiado alto.",
+        "stick": "Con esta rapidez baja su extremo cuando el palo está hacia atrás y el diábolo gira en sentido antihorario.",
+        "weight": "La masa se cancela. En el modelo, un diábolo más pesado de la misma forma no se inclina más despacio. Cuentan el diámetro y la velocidad de giro.",
+        "least": "Este es el giro mínimo que necesita para seguir horizontal. El centro del diábolo está por encima de la cuerda, a medio grosor del eje, y por eso tiende a volcar incluso con la cuerda justo en el centro.",
+        "nod": "Para el diábolo más grande son, en el modelo, solo 61 rpm. Pero justo por encima el eje cabecea con fuerza en cuanto algo lo perturba. A partir de unos cientos de vueltas por minuto apenas se nota."
+      },
+      "computed": {
+        "motion": "La página no calcula solo los desvíos uniformes, sino todo el movimiento de un eje que puede inclinarse y girar de lado.",
+        "height": "La inclinación: el peso vuelca, y el momento angular alrededor del eje se opone en cuanto este gira de lado. Los puntos sobre una letra indican con qué rapidez cambia.",
+        "swing": "El momento angular alrededor de la vertical solo cambia por la cuerda en diagonal.",
+        "steps": "Se calcula en pasos de 1 ms como máximo. La mano y la cuerda no llegan de inmediato a su nuevo sitio, sino que tardan unos 0,3 s; es una suposición, igual que los 50 cm de cuerda hasta cada palo. Las medidas de los tres diábolos proceden de un estudio con robots; el eje de 9,5 mm de grosor, de un dibujo de otro modelo.",
+        "left_out": "Se omite: el diábolo no pierde giro ni se impulsa; al tirar con fuerza la cuerda se tensa más y el palo actúa más rápido que aquí. Faltan también el rozamiento, que pronto acaba con el cabeceo, el desplazamiento de la cuerda por el eje, los rodamientos y los bordes gruesos. Quien no camina con el diábolo y queda en ángulo detrás de él cruza la cuerda sin querer."
+      },
+      "sweet": {
+        "answer": "Porque gira. Lo que vuelca un diábolo quieto solo desvía despacio al que gira. A 400 rpm y con la cuerda a 2 mm del centro son 13° por segundo, y el eje sigue horizontal. Sin giro, en el modelo toca la cuerda a los 0,7 s. Pero sin ayuda no basta: una cuerda en diagonal inclina también a un diábolo que gira, y por eso hay que corregirlo una y otra vez.",
+        "advice": "Las instrucciones parecen contradecirse. Si baja el extremo de su lado, una dice que se empuje el palo derecho hacia delante y otra que se acerque el izquierdo. Ambas cosas cruzan la cuerda sobre el eje con la misma inclinación y levantan su extremo. Si el diábolo gira al revés, todo se invierte: por eso para los zurdos vale la regla reflejada.",
+        "faster": "Más giro hace al diábolo más tranquilo, pero también más lento en responder: se inclina más despacio y se endereza más despacio. Con el palo 20 cm hacia atrás, su extremo baja 6,3° por segundo a 400 rpm y solo 1,3° a 2000 rpm. En una medición de estudiantes del MIT, unos simples toques llevaron un diábolo de 300 a unas 380 rpm en medio segundo; la técnica más rápida alcanzó 5700 rpm.",
+        "gyroscope": "La misma desviación con una rueda que cuelga de un hilo y va dando vueltas despacio:",
+        "frisbee": "Un disco al que su giro mantiene recto en el aire:"
+      },
+      "chart": {
+        "rate": "se desvía (°/s)",
+        "spin": "giro (rpm)",
+        "caption": "Con qué rapidez se desvía el diábolo cuando la cuerda está a 2 mm del centro, para tres diámetros. Los diábolos pequeños necesitan más giro para estar igual de tranquilos."
+      },
+      "symbols": {
+        "C": "momento de inercia alrededor del eje",
+        "A": "momento de inercia transversal al eje",
+        "m": "masa del diábolo",
+        "r": "radio en el borde",
+        "h": "media longitud del diábolo",
+        "g": "aceleración de la gravedad",
+        "e": "distancia de la cuerda al centro, hacia usted",
+        "a": "medio grosor del eje",
+        "b": "cuánto está hacia atrás el palo derecho",
+        "l": "longitud de la cuerda del diábolo a cada palo",
+        "omega": "velocidad angular del giro",
+        "omega0": "velocidad angular mínima que sostiene el diábolo",
+        "Omega": "velocidad angular con que el eje se desvía de lado",
+        "Lambda": "velocidad angular con que baja su extremo",
+        "theta": "inclinación del eje, positiva si su extremo está más alto",
+        "phi": "ángulo que el eje se ha desviado de lado"
+      }
+    },
+    "checks": {
+      "cases": {
+        "diabolo": {
+          "turn": {
+            "title": "Cuerda a 2 mm: 2,66° por segundo",
+            "setting": "Diábolo de 12,7 cm, 2000 rpm, la cuerda 2 mm más cerca de usted que el centro.",
+            "reads": "Wikipedia: la velocidad angular de la precesión es el par del peso dividido por el momento de inercia y la velocidad angular del giro. El tamaño del diábolo: von Drigalski y otros, tabla I.",
+            "why": "Comprueba el movimiento calculado en pasos pequeños, promediado en diez segundos, con la fórmula conocida. La fórmula vale para desvíos lentos; de ahí la pequeña diferencia."
+          },
+          "pull": {
+            "title": "Palo derecho hacia atrás: su extremo baja",
+            "setting": "400 rpm en sentido antihorario, su extremo está 12° demasiado alto y el palo derecho, 20 cm hacia atrás. −1 significa: baja.",
+            "reads": "Crabtree, 1909: cuando sube el extremo cercano de un diábolo impulsado con la derecha, hay que llevar hacia atrás la mano derecha para que vuelva a la horizontal.",
+            "why": "Comprueba que el palo actúa en el modelo en la dirección correcta."
+          },
+          "push": {
+            "title": "Palo derecho hacia delante: su extremo sube",
+            "setting": "400 rpm en sentido antihorario, su extremo está 12° demasiado bajo y el palo derecho, 20 cm hacia delante. +1 significa: sube.",
+            "reads": "University of Oregon: si la copa cercana se inclina hacia usted, lleve el palo derecho hacia delante.",
+            "why": "Comprueba la dirección contraria con una lección de educación física."
+          },
+          "nearer": {
+            "title": "Cuerda más cerca de usted: desvío a la izquierda",
+            "setting": "400 rpm en sentido antihorario, la cuerda 2 mm más cerca de usted que el centro. +1 significa: su extremo se desvía a la izquierda, en sentido horario visto desde arriba.",
+            "reads": "Crabtree, 1909: para que el diábolo gire hacia la derecha, se acerca un poco a uno mismo el punto de apoyo.",
+            "why": "Comprueba la dirección del desvío. Cuando el diábolo entero gira hacia la derecha, el extremo de su lado va a la izquierda."
+          },
+          "sphere": {
+            "title": "Una forma sin eje propio: C = A",
+            "setting": "Dos conos delgados con un semiángulo de 54,7°, más anchos que los diábolos de aquí.",
+            "reads": "Crabtree, 1909: dos láminas cónicas iguales cuyo semiángulo tiene la tangente √2 se comportan al girar como una esfera. Un diábolo así es casi imposible de hacer girar.",
+            "why": "Comprueba los dos momentos de inercia en la única forma en que deben ser iguales."
+          },
+          "least": {
+            "title": "Giro justo suficiente: 61,0 rpm",
+            "setting": "Diábolo de 12,7 cm, la cuerda justo en el centro. Para probar está ajustado a 70 rpm.",
+            "reads": "Wikipedia: el par es igual al momento de inercia por la velocidad angular por la precesión. Las medidas: von Drigalski y otros, y Jia para el grosor del eje.",
+            "why": "Comprueba el límite por debajo del cual el diábolo vuelca aunque nadie lo perturbe.",
+            "step": "Si el eje se inclina el pequeño ángulo θ, se desvía de lado con C·ω·θ/A. Eso da un par (C·ω)²·θ/A que lo devuelve. El peso lo vuelca con m·g·a·θ. Ambos son iguales para ω = √(A·m·g·a)/C; con A/m = 0,003564 m², C/m = 0,002016 m² y a = 4,75 mm son 6,39 rad/s o 61,0 rpm."
+          }
+        }
+      },
+      "symbols": {
+        "diabolo_Omega": "velocidad angular con que el eje se desvía a la izquierda",
+        "diabolo_K": "par del peso",
+        "diabolo_C": "momento de inercia alrededor del eje",
+        "diabolo_A": "momento de inercia transversal al eje",
+        "diabolo_omega": "velocidad angular del giro, positiva en sentido antihorario",
+        "diabolo_theta": "con qué rapidez sube su extremo",
+        "diabolo_b": "cuánto está hacia atrás el palo derecho",
+        "diabolo_m": "masa del diábolo",
+        "diabolo_g": "aceleración de la gravedad",
+        "diabolo_e": "distancia de la cuerda al centro, hacia usted",
+        "diabolo_alpha": "semiángulo de los conos",
+        "diabolo_omega0": "velocidad angular mínima que sostiene el diábolo",
+        "diabolo_a": "medio grosor del eje"
+      }
+    }
+  }
+}

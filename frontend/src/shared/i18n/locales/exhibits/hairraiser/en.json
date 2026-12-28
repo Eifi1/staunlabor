@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "hairraiser": {
+      "at": {
+        "ball": "A motor drives a wide rubber belt. It runs up a column into a hollow metal ball and down again. On the ball sits a head of hair. After a short while the hairs rise, as if they all wanted to get away from each other.",
+        "belt": "The rubber does not rub against the hair. It is a conveyor belt: at the bottom it is charged, and up in the ball a metal comb takes the charge off again. So charge gets onto the ball piece by piece. Here you set the belt, the ball, the air and the hair.",
+        "first": "In 1929 Robert Van de Graaff built his first model from a tin can, a silk ribbon and a small motor. It achieved 80,000 volts."
+      },
+      "view_machine": "A metal ball with hair on a column, in it a belt that carries charge up",
+      "view_chart": "Voltage of the ball over time",
+      "view_inside": "Charge is pushed away from outside, and inside goes to the wall",
+      "scene": {
+        "belt": "Belt",
+        "leak": "Leak",
+        "outside": "From outside:",
+        "outside_then": "the ball pushes it away.",
+        "inside": "Inside:",
+        "inside_then": "nothing pushes it back."
+      },
+      "chart": {
+        "voltage": "Voltage of the ball (kV)",
+        "time": "Time since the ball was empty",
+        "leak": "Leak ends it: {{kv}} kV",
+        "spark": "Spark at {{kv}} kV",
+        "caption": "This is how the empty ball charges up, in the machine’s own time. The dot is the ball now. What lies beyond the picture is written at the top with an arrow."
+      },
+      "play": {
+        "title": "Belt, ball and hair",
+        "hint": "The buttons choose the air, the sliders everything else. The clock runs five times slower than the real thing.",
+        "caption": "The coloured dots are charge: on the right of the belt it rides up, on the ball it gathers, and the dashed line on the left shows what leaks away. When the edge of the ball is full of dots, the air gives way and a spark jumps to the small earthed ball. Each hair drawn stands for many. The belt is drawn slower still than the clock.",
+        "full": "Charge fully",
+        "charge_uc": "Charge on the belt",
+        "charge_uc_hint": "on each square metre; on one side the air allows no more than about 26.6",
+        "speed_m_s": "Speed of the belt",
+        "speed_m_s_hint": "the belt here is 5 cm wide",
+        "leak_gohm": "Resistance of the leak",
+        "leak_gohm_hint": "the larger it is, the less leaks away. The values for damp and dry air are assumed",
+        "radius_cm": "Radius of the ball",
+        "radius_cm_hint": "a larger ball can take more voltage",
+        "hairs_cm2": "Hairs per square centimetre",
+        "hairs_cm2_hint": "on a head there are more than 200 on average",
+        "hair_cm": "Length of the hair",
+        "hair_cm_hint": "a hair here is 0.07 mm thick",
+        "current": "The belt brings",
+        "leak": "Leak ends it at",
+        "spark": "Spark at",
+        "hair_from": "Hair stands from",
+        "lift": "Pull on a hair, in hair weights",
+        "ball_charge": "Charge of the ball",
+        "energy": "Energy of the ball",
+        "drag": "The ball holds the belt back with",
+        "drag_note": "the motor gives {{w}} W for it",
+        "airs": {
+          "start": "Air of the start",
+          "damp": "Damp air",
+          "dry": "Dry air"
+        },
+        "status": {
+          "empty": "The ball is empty.",
+          "climb": "{{kv}} kV and rising: the belt brings more than leaks away. It ends at {{end}} kV.",
+          "steady": "{{kv}} kV, and there it stays: as much leaks away as the belt brings.",
+          "falls": "{{kv}} kV and falling to {{end}} kV: more leaks away than the belt brings.",
+          "to_spark": "{{kv}} kV. At {{end}} kV the air gives way, and a spark empties the ball.",
+          "spark": "{{kv}} kV: the air holds no more. If the belt runs on, the spark jumps."
+        },
+        "hair": {
+          "up": "The hair on the crown stands.",
+          "down": "The hair on the crown lies flat."
+        }
+      },
+      "model": {
+        "intro": "Three things decide the voltage: what the belt brings, how much room the ball has for charge, and what leaks away again.",
+        "belt": "In each second the belt brings the charge that sits on the piece that has gone by. How much is on the ball already does not appear in the formula.",
+        "ball": "The voltage is the charge divided by the capacitance, and the capacitance of a ball standing free grows with its radius.",
+        "numbers": "With the page’s starting values that is 5 µA, a tiny current. But the ball, with a radius of 15 cm, has room for only 16.7 pF. Each centimetre of belt brings 0.01 µC and lifts it by 0.6 kV. If nothing were lost, 167 such portions would already make a hundred thousand volts.",
+        "leak": "Some leaks away along the belt and the column and through the air, in the model the more the higher the voltage is. It rises until the leak takes as much as the belt brings: at U = R·I, 100 kV with the starting values.",
+        "spark": "If the leak is small, the air sets the limit. At about 30 kV on each centimetre it conducts. A smooth ball with a radius of 15 cm could so reach 450 kV at most; in reality the hole, the column and the hair bring the spark on earlier.",
+        "motor": "The belt carries its charge up against the ball’s repulsion. For that the motor works: with the starting values and at 100 kV, with 0.5 W, and the belt then runs 0.1 N harder than when empty.",
+        "hair_intro": "The charge moves out to the tips of the hair. Like charges repel, and so every square metre of the surface is pulled outwards. The hairs share this pull.",
+        "hair": "A hair on the crown stands as soon as its share of the pull is larger than its weight. With the starting values this is so from 50 kV on, and at 100 kV the pull is four times the weight.",
+        "head": "With the starting values the ball carries 5 hairs per square centimetre. As dense as on a head, with 200, hair 20 cm long would in this model stand only from 318 kV on. Where a few hairs stand by themselves, each gets more pull. The model reckons with a head of hair on the ball, not with a person touching it.",
+        "to_kelvin": "Falling drops, too, can carry charge into a vessel until it sparks:",
+        "to_doorhandle": "What a spark passes on to a person:"
+      },
+      "computed": {
+        "climb": "This is how the voltage goes from a value U₀ towards R·I. With the starting values τ = 0.33 s; one second after the empty ball 95 kV are reached. If it meets the air’s limit before, the page sets it to zero, and it begins anew.",
+        "assumed": "Assumed are the belt’s width, speed and charge, and the leak. The leak’s starting value, 20 GΩ, is chosen so that 100 kV come out. A teaching machine at Case Western Reserve University gives about 5 µA and 150 kV on a dry day; that takes 30 GΩ.",
+        "left_out": "Left out: how the belt comes by its charge at the bottom, the charge that runs down on the other side, that dust, points and the hair itself let much more leak away at high voltage, the hair’s stiffness and inertia, and the stronger pull at the edge of the head of hair."
+      },
+      "sweet": {
+        "answer": "Because the belt hands over its charge inside the ball. From outside, the charged ball would push any further charge away. But inside a hollow metal ball nothing is felt of its charge. There every portion goes from the belt to the wall and moves to the outside at once, no matter how full the ball already is. So the voltage grows portion by portion.",
+        "caption": "On the left, charge comes from outside and is pushed away. On the right it is inside the hollow ball, where there is no field, and goes to the wall.",
+        "motor": "So the rubber does not make the voltage, it only carries. The energy comes from the motor: on the way up the ball pushes the belt back, the harder the fuller it is."
+      },
+      "symbols": {
+        "I": "current the belt brings",
+        "sigma": "charge on each square metre of belt",
+        "w": "width of the belt",
+        "v": "speed of the belt",
+        "U": "voltage of the ball",
+        "Q": "charge of the ball",
+        "C": "capacitance of the ball",
+        "eps": "electric constant",
+        "r": "radius of the ball",
+        "t": "time",
+        "R": "resistance of the leak",
+        "Umax": "highest voltage in air",
+        "Emax": "field strength at which air conducts",
+        "P": "power of the motor for the charge",
+        "F": "force with which the ball holds the belt back",
+        "n": "hairs on each square metre",
+        "m": "mass of a hair",
+        "g": "acceleration of free fall",
+        "U0": "voltage at the beginning",
+        "tau": "time constant"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hairraiser": {
+          "ball": {
+            "title": "A ball of 30 cm: 450 kV",
+            "setting": "Radius 15 cm; air conducts at 30 kV/cm.",
+            "reads": "Wikipedia: a polished ball 30 cm in diameter could reach about 450 kV.",
+            "why": "Checks the limit that the air sets."
+          },
+          "capacity": {
+            "title": "Capacitance at a radius of 20 cm: 22.24 pF",
+            "setting": "The ball of the start, but with a radius of 20 cm.",
+            "reads": "Wikipedia gives 22.24 pF for the ball of a belt generator with a radius of 20 cm.",
+            "why": "Checks how much charge one volt takes. The page gets 22.25 pF; the last digit of the source is a little too low."
+          },
+          "belt": {
+            "title": "The belt carries no more: 6.64 µA",
+            "setting": "Belt 5 cm wide, 5 m/s, with as much charge as the air allows on one side.",
+            "reads": "De Queiroz: the current is the highest charge per area times the area the belt moves in a second.",
+            "why": "Checks the belt’s current. The source rounds to 26.55 µC/m²; so a deviation of a thousandth is allowed."
+          },
+          "dryday": {
+            "title": "A dry day: 150 kV",
+            "setting": "The belt of the start with 5 µA, leak 30 GΩ.",
+            "reads": "The teaching machine at Case Western Reserve University gives about 5 µA and charges its ball to about 150 kV.",
+            "why": "Checks where the leak ends the climb.",
+            "step": "In the end as much leaks away as the belt brings. 150 kV divided by 5 µA makes 30 GΩ; with this leak the page must give 150 kV again."
+          },
+          "climb": {
+            "title": "After one time constant: 63.2 kV",
+            "setting": "The machine with the starting values, 0.33 s after the empty ball.",
+            "reads": "Wikipedia: after the time R·C a capacitor has about 63.2 % of its final voltage.",
+            "why": "Checks the climb in time.",
+            "step": "A fixed current beside a resistor charges like a fixed voltage R·I through the same resistor. 63.2 % of 100 kV are 63.2 kV."
+          },
+          "stands": {
+            "title": "From here on the hair stands: 50.3 kV",
+            "setting": "5 hairs per square centimetre, 20 cm long, 0.07 mm thick, on the ball of the start.",
+            "reads": "Wikipedia: the surface of a conductor is pulled with ε₀E²/2. The thickness and density of hair are measured.",
+            "why": "Checks from which voltage on a hair stands.",
+            "step": "The pull on a square metre is shared among n hairs and set equal to the weight of one hair. With E = U/r and solved for U this gives the formula."
+          }
+        }
+      },
+      "symbols": {
+        "hairraiser_U": "voltage of the ball",
+        "hairraiser_r": "radius of the ball",
+        "hairraiser_E": "field strength at which air conducts",
+        "hairraiser_eps": "electric constant",
+        "hairraiser_C": "capacitance of the ball",
+        "hairraiser_I": "current the belt brings",
+        "hairraiser_w": "width of the belt",
+        "hairraiser_v": "speed of the belt",
+        "hairraiser_R": "resistance of the leak",
+        "hairraiser_t": "time",
+        "hairraiser_n": "hairs on each square metre",
+        "hairraiser_m": "mass of a hair",
+        "hairraiser_g": "acceleration of free fall"
+      }
+    }
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "carpet": {
+      "at": {
+        "nudge": "En el suelo hay una alfombra enrollada, de 5 m de largo y 1 cm de grosor. Usted da un leve empujón al rollo. Echa a rodar, y detrás de él la alfombra queda extendida.",
+        "look": "Fíjese en la velocidad: el rollo es cada vez más pequeño, y cuanto más pequeño, más rápido corre. Está calculado y sin pérdidas; puede añadir una resistencia."
+      },
+      "view_scene": "El rollo de alfombra de cerca, al lado su velocidad y cuánto queda enrollado, debajo todo el suelo y una barra: dónde está la energía",
+      "view_speed": "La velocidad del rollo según la longitud ya extendida",
+      "view_shares": "La parte de la alfombra aún enrollada y la parte de la energía que es movimiento, según la longitud ya extendida",
+      "scene": {
+        "speed": "Velocidad",
+        "rolled": "Aún enrollado:",
+        "height": "Altura",
+        "motion": "Movimiento",
+        "lost": "Pérdida"
+      },
+      "chart": {
+        "speed": "velocidad del rollo (m/s)",
+        "laid": "longitud ya extendida (m)",
+        "rolled": "aún enrollado",
+        "motion": "energía en movimiento",
+        "caption": "La velocidad del rollo mientras corre por el suelo. El punto es el instante de la imagen."
+      },
+      "play": {
+        "title": "Desenrollar",
+        "hint": "«Empujar» pone el rollo en marcha. Ajuste la fuerza del empujón, cuánto frena el suelo y el largo y el grosor de la alfombra; después vuelve a estar enrollada.",
+        "nudge": "Empujar",
+        "caption": "Arriba a la izquierda, el rollo de cerca: la imagen viaja con él, y las franjas claras y oscuras muestran cómo gira. A la derecha, su velocidad, como flecha comparada con la mayor de este recorrido, y cuánta alfombra le queda. Debajo, todo el suelo; ahí la alfombra extendida se dibuja más gruesa de lo que es. La barra muestra dónde está la energía del principio: en la altura del rollo, en su movimiento o perdida en la resistencia.",
+        "tries": {
+          "free": "Sin resistencia",
+          "braked": "Con resistencia",
+          "harder": "Empujón más fuerte"
+        },
+        "nudge_m_s": "Velocidad tras el empujón",
+        "nudge_m_s_hint": "con esta velocidad arranca el rollo entero",
+        "resist": "Resistencia a la rodadura",
+        "resist_hint": "fuerza contra el movimiento, como parte del peso del rollo; 0 significa que nada frena",
+        "length_m": "Longitud de la alfombra",
+        "length_m_hint": "desenrollada del todo",
+        "thick_mm": "Grosor de la alfombra",
+        "thick_mm_hint": "una alfombra más gruesa da un rollo mayor",
+        "radius": "Radio del rollo al principio",
+        "layers": "Capas desde el centro hasta fuera",
+        "half": "Velocidad a la mitad del radio",
+        "end": "Velocidad donde acaba el modelo",
+        "time": "El rollo corre durante",
+        "least": "Empujón mínimo que necesita",
+        "status": {
+          "ready": "La alfombra está enrollada: {{length}} m, y el rollo tiene {{r}} cm de radio. Espera el empujón.",
+          "stays": "El rollo no se mueve: la resistencia es mayor que su impulso. Con un empujón de {{least}} m/s llega hasta el final.",
+          "running": "Ya hay {{laid}} m extendidos. Al rollo le quedan {{r}} cm de radio y corre a {{v}} m/s.",
+          "stopped": "Tras {{time}} s el rollo se para, con {{laid}} m extendidos. Con un empujón de {{least}} m/s llegaría hasta el final.",
+          "done": "Tras {{time}} s está extendida casi toda. El radio del rollo ya es solo el grosor de la alfombra; a {{v}} m/s termina aquí el modelo."
+        }
+      },
+      "model": {
+        "intro": "En el modelo, el rollo es un cilindro macizo que rueda por el suelo sin deslizar. Lo que está extendido no se mueve. El ancho y el peso de la alfombra se cancelan.",
+        "radius": "El radio del rollo: visto de lado, tiene la misma superficie que la alfombra desenrollada.",
+        "rolling": "La energía de movimiento del rollo: dos tercios están en el avance y un tercio en el giro.",
+        "balance": "La energía sin resistencia, por cada kilogramo de la alfombra entera. A la izquierda, el movimiento de ahora; a la derecha, el movimiento tras el empujón y lo que ha dado la altura. s es el radio comparado con el del principio; s² es la parte que aún rueda.",
+        "speed": "Despejada la velocidad: la raíz solo crece hasta un valor fijo, pero se divide por s, y s es cada vez menor.",
+        "numbers": "La alfombra de la página da un rollo de 12,6 cm de radio. Empujado a 0,3 m/s, corre a 2,48 m/s cuando el radio es la mitad. Tarda 3,8 s en llegar ahí; el último cuarto de la alfombra necesita solo otros 0,3 s.",
+        "end": "Si s llegara a cero, la velocidad de esta fórmula sería infinita. Eso no puede ser: al final, el rollo ya no es un cilindro. Por eso la página se detiene cuando el radio es tan pequeño como el grosor de la alfombra, aquí a 16,6 m/s. También esta cifra es del modelo, no de una alfombra real.",
+        "resistance": "Una alfombra real pierde energía por el camino, por ejemplo porque se deforma. La página lo resume en una resistencia a la rodadura, como la que se usa para las ruedas.",
+        "force": "La resistencia: una parte fija del peso del rollo.",
+        "gains": "Por debajo de este radio, la altura da más de lo que quita la resistencia. Un rollo grande puede, pues, frenarse; uno pequeño va siempre más rápido.",
+        "braked": "Con una resistencia de 0,05, esto vale aquí por debajo de 9,5 cm de radio. El empujón de 0,3 m/s no llega hasta ahí: tras 4,7 s el rollo se para, con 0,7 m extendidos. Desde 0,41 m/s llega hasta el final. Con 0,5 m/s termina tras 9,3 s, y allí todavía va a 6,5 m/s.",
+        "momentum": "La cantidad de movimiento no se conserva aquí. El suelo sujeta la alfombra extendida y, a través de ella, impulsa o frena el rollo."
+      },
+      "computed": {
+        "closed": "La velocidad se obtiene con una fórmula cerrada para cada radio. El tiempo es una suma a lo largo del camino, calculada en 240 trozos.",
+        "way": "La alfombra extendida crece tan rápido como corre el rollo.",
+        "time": "Sin resistencia, también el tiempo tiene una fórmula cerrada: s por v crece de manera uniforme. Con ella se comprueba la suma.",
+        "left_out": "No se incluye: la rigidez de la alfombra y que tiende a enrollarse de nuevo; el deslizamiento; el aire; un núcleo hueco; que la alfombra extendida levanta el rollo medio grosor y que el centro de una espiral no está justo en el medio.",
+        "unmeasured": "No hemos encontrado ninguna medición con una alfombra real. La resistencia de 0,05 es, pues, un supuesto, y queda abierto si una parte fija del peso se ajusta bien a las alfombras."
+      },
+      "sweet": {
+        "answer": "Porque cada vez menos alfombra lleva todo el movimiento. Al principio, el centro del rollo está alto. Al desenrollarse baja, y la altura se convierte en movimiento. Lo que ya está extendido no se mueve y no se queda con nada. Sin pérdidas, toda la energía sigue en el rollo, que es cada vez más ligero. Con resistencia, una parte se pierde por el camino.",
+        "caption": "La alfombra de la página, sin resistencia: la parte que aún rueda disminuye de manera uniforme. La parte de la energía que es movimiento aumenta.",
+        "half": "A la mitad del radio solo rueda un cuarto de la alfombra, y el 88 % de la energía ya es movimiento. El reparto hace el resto: la misma energía en una masa cuatro veces menor significa el doble de velocidad.",
+        "whip": "También en un látigo el movimiento pasa a cada vez menos masa:",
+        "chain": "Y otra cosa que sigue sola tras un pequeño comienzo:"
+      },
+      "symbols": {
+        "L": "longitud de la alfombra",
+        "R": "radio del rollo al principio",
+        "s": "radio de ahora, dividido por el radio del principio",
+        "v": "velocidad del rollo",
+        "v0": "velocidad justo después del empujón",
+        "g": "aceleración de la gravedad",
+        "m": "masa que sigue enrollada",
+        "C": "resistencia a la rodadura, como parte del peso",
+        "d": "grosor de la alfombra",
+        "E": "energía de movimiento del rollo",
+        "F": "fuerza contra el movimiento",
+        "x": "longitud ya extendida",
+        "t": "tiempo desde el empujón"
+      }
+    },
+    "checks": {
+      "cases": {
+        "carpet": {
+          "half": {
+            "title": "A la mitad del radio: 2,40 m/s",
+            "setting": "5 m de alfombra de 1 cm de grosor, apenas empujada, sin resistencia, hasta la mitad del radio.",
+            "reads": "Un conocido problema de examen: tras un empujón minúsculo, una alfombra se desenrolla sin deslizar. A la mitad del radio, su eje va a √(14gR/3).",
+            "why": "Comprueba la velocidad con la solución del problema."
+          },
+          "quarter": {
+            "title": "Mitad del radio: un cuarto de la alfombra",
+            "setting": "La misma alfombra a la mitad del radio.",
+            "reads": "En la misma conversación: si el radio se reduce a la mitad, la masa no baja a la mitad, sino a un cuarto.",
+            "why": "Comprueba cuánto rueda todavía."
+          },
+          "radius": {
+            "title": "Radio del rollo: 12,6 cm",
+            "setting": "5 m de alfombra de 1 cm de grosor, enrollada del todo.",
+            "reads": "The Math Doctors: desenrollada, la alfombra vista de lado es un rectángulo de longitud por grosor; enrollada, tiene la misma superficie.",
+            "why": "Comprueba el tamaño del rollo."
+          },
+          "time": {
+            "title": "Tiempo hasta la mitad del radio: 4,86 s",
+            "setting": "5 m de alfombra de 1 cm de grosor, apenas empujada, sin resistencia.",
+            "reads": "El mismo problema da la velocidad; Wikipedia: la energía de un cuerpo que rueda es la de avanzar más la de girar.",
+            "why": "Comprueba el tiempo, que la página suma en 240 trozos.",
+            "step": "De la energía sale (s·v)² = 4/3·g·R·(1 − s³). Así, s·v crece de manera uniforme, g·R/L por segundo. A la mitad del radio, s·v es √(7/6·g·R), y el tiempo es L/(g·R) por esta raíz."
+          },
+          "nudge": {
+            "title": "Empujón necesario con resistencia 0,05: 0,405 m/s",
+            "setting": "5 m de alfombra de 1 cm de grosor, resistencia a la rodadura 0,05.",
+            "reads": "Wikipedia: la resistencia a la rodadura es su coeficiente por la fuerza normal.",
+            "why": "Comprueba el menor empujón con el que el rollo llega hasta el final.",
+            "step": "En el camino x, la resistencia cuesta C·g·(x − x²/2L) por kilogramo de alfombra, y la altura da g·R·(1 − (1 − x/L)^(3/2)). La resistencia lleva la mayor ventaja donde √(1 − x/L) = 3R/(2CL). Eso debe aportar el empujón, como ¾·v₀²."
+          }
+        }
+      },
+      "symbols": {
+        "carpet_v": "velocidad del rollo",
+        "carpet_g": "aceleración de la gravedad",
+        "carpet_R": "radio del rollo al principio",
+        "carpet_L": "longitud de la alfombra",
+        "carpet_m": "masa que sigue enrollada",
+        "carpet_d": "grosor de la alfombra",
+        "carpet_t": "tiempo desde el empujón",
+        "carpet_v0": "velocidad justo después del empujón",
+        "carpet_C": "resistencia a la rodadura, como parte del peso",
+        "carpet_x": "longitud ya extendida",
+        "carpet_M": "masa de la alfombra entera"
+      }
+    }
+  }
+}

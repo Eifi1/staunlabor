@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "slipperyice": {
+      "at": {
+        "push": "Két egyforma acélgolyó, úgy rögzítve, hogy csússzon, ne guruljon: az egyik jégen, a másik üvegen. Mindkettő ugyanazt a kis lökést kapja.",
+        "layer": "Az üvegen a golyó szinte azonnal megáll, a jégen tovább csúszik. A különbség a jég legfelső rétegében rejlik: a molekulái nem ülnek olyan szilárdan a helyükön, mint az alattuk lévők."
+      },
+      "view_scene": "Oldalról: fent egy golyó jégen, lent egy üvegen, alatta milliméteres skála",
+      "view_chart": "A súrlódási együttható a jég hőmérséklete szerint, a laza rétegre és a barázdára",
+      "view_trick": "Az a nyomás, amelynél a jég enged, és az, amelynél megolvad, a hőmérséklet szerint",
+      "scene": {
+        "ice": "Jég, {{c}} °C",
+        "glass": "Üveg"
+      },
+      "chart": {
+        "axis_c": "a jég hőmérséklete (°C)",
+        "axis_mu": "súrlódási együttható",
+        "glass": "üveg",
+        "layer": "laza felső réteg",
+        "groove": "barázda a jégben",
+        "measured": "mért érték, acélgolyó",
+        "caption": "Minél kisebb a súrlódási együttható, annál csúszósabb. A két görbe közül a nagyobb számít, mögötte a széles sáv; a pont az Ön jege. Balra a nehezen mozduló felső réteg fékez, jobbra a barázda. A négyzetek, −100 és −7 °C-nál, csak az acélgolyóra érvényesek."
+      },
+      "trick": {
+        "axis_mpa": "nyomás (MPa)",
+        "melts": "ekkora nyomástól megolvad",
+        "yields": "itt enged a jég",
+        "joly": "Joly értéke: {{mpa}} MPa",
+        "caption": "Lassan, 3,8 µm/s-mal nyomva a jég előbb enged, mint megolvad; csak −1,5 °C fölött van fordítva. Gyorsan nyomva sokkal többet bír. Szaggatottan az a nyomás, amelyet Joly egy korcsolyára kiszámított."
+      },
+      "play": {
+        "title": "Lökés és csúszás",
+        "hint": "A „Lökés” mindkét golyót 10 cm/s sebességgel indítja. A kép tízszer lassabb. Utána változtassa meg a jég hőmérsékletét.",
+        "push": "Lökés",
+        "caption": "Az utak méretarányosak, a golyók nem. A pontok molekulákat jelölnek, sokszorosan felnagyítva: színes a jég felső rétege; minél mozgékonyabb, annál jobban remegnek. A vastag vonal a barázda; csak akkor látszik, ha az fékezi a golyót.",
+        "temperature_c": "A jég hőmérséklete",
+        "temperature_c_hint": "A jelek: a három golyó legjobb hőmérséklete",
+        "radius_mm": "A golyó sugara",
+        "radius_mm_hint": "A kis golyó mélyebbre süllyed",
+        "load_n": "A golyó terhelése",
+        "load_n_hint": "1 N körülbelül 100 g súlya",
+        "friction": "Súrlódás a jégen",
+        "best": "Legcsúszósabb",
+        "hardness": "A jég enged",
+        "melting": "A jég megolvad",
+        "balls": {
+          "steel": "Acélgolyó, 2,4 mm",
+          "small": "Kis golyó, 0,75 mm",
+          "large": "Nagy golyó, 6 mm"
+        },
+        "status": {
+          "ready": "Súrlódási együttható a jégen: {{ice}}, az üvegen: {{glass}}. Lökje meg a golyókat.",
+          "under_way": "A jégen még csúszik a golyó. Az üvegen a csúszás ideje csak {{glass}} s.",
+          "slid": "A jégen {{ice}} mm, az üvegen {{glass}} mm.",
+          "best": "A modellben ennek a golyónak a jég aligha lehet csúszósabb: itt találkozik a két görbe.",
+          "groove": "A barázda fékezte, szélessége {{width}} mm: a jég túl puha ennek a golyónak.",
+          "layer": "A felső réteg fékezte: minél hidegebb a jég, annál nehezebben mozdul."
+        }
+      },
+      "model": {
+        "intro": "A modell Amszterdamból való: R. Liefferink és mások 2021-ben megmérték, mennyire fékezi a jég a kis golyókat. Két dolog fékez, és a modellben az erősebb számít.",
+        "surface": "Először a felső réteg. A molekuláinak kevesebb szomszédjuk van, amely tartaná őket, és könnyen helyet cserélnek. Minél melegebb van, annál könnyebben, és annál kisebb a súrlódás. A c a mérésekhez van igazítva.",
+        "surface_says": "−100 °C-on ez 0,44, majdnem annyi, mint acélé üvegen; −7 °C-on 0,027. Ott a réteg a modellben 16-szor olyan mozgékony. Egyes molekulák szimulációi a mozgékonyságukra majdnem ugyanazt a ΔE energiát adták, mint a súrlódás.",
+        "groove": "Másodszor a barázda. Ahol a golyó erősebben nyom, mint amennyit a jég elbír, belesüllyed, és jeget tol maga előtt. A kis golyó mélyebbre süllyed, mint a nagy.",
+        "hardness": "Hogy mennyit bír a jég, a hőmérséklettől függ: az egyenes 0 °C-on 19,2 MPa-ról indul, és minden fok hideggel körülbelül 1 MPa-lal nő. Olyan golyóval mérték, amely csak 3,8 µm/s-mal hatolt be; gyorsabban nyomva a jég sokkal többet bír. A nulla alatti utolsó másfél fokban már nem érvényes: ott az ilyen lassan nyomott jég előbb megolvad.",
+        "measured": "A meleg mozgékonyabbá teszi a réteget, de puhábbá a jeget. A kettő között van egy legjobb hőmérséklet: az acélgolyóé a modellben −7,4 °C, a mérések szerint körülbelül −7 °C, és a kutatók szerint a legtöbb jégpályát is ezen tartják. Egy igazi korcsolya darabjára −7,7 ± 2,3 °C-ot mértek, 0,039-es együtthatóval. A legkisebb értéket a modell kevésbé találja el: az acélgolyóra 0,01-ot mértek, a réteg egymaga 0,027-ot ad.",
+        "melting": "És a nyomás? A jég több helyet foglal, mint a víz, ezért nyomás alatt már nulla fok alatt megolvad: minden fokhoz 13,5 MPa kell.",
+        "melting_says": "−7 °C-on 94,5 MPa kellene. Lassan nyomva a jég már 26 MPa-nál enged; csak körülbelül −1,5 °C fölött olvad meg előbb. Valami gyors alatt, például egy korcsolya alatt, sokkal többet bír. Hogy ott melyik következik be előbb, azt ezek a mérések nem mondják meg."
+      },
+      "computed": {
+        "larger": "Minden zárt alakban áll; csak a legjobb hőmérsékletet keresi az oldal, a tartományt újra meg újra felezve, amíg a két görbe találkozik. Az, hogy a két súrlódás közül a nagyobb számít, ennek az oldalnak az egyszerűsítése, a cikk görbéi nyomán.",
+        "way": "A lökés 0,1 m/s sebességet ad. A jégen az együtthatókat 0,38 mm/s-nál mérték, mintegy 260-szor lassabban; hogy itt is érvényesek, az ennek az oldalnak a feltevése. A súrlódás egyenletesen fékez; a terhelés kiesik. Acélra üvegen 0,5 áll, a száraz súrlódás jellemző értéke.",
+        "left_out": "Kimarad: a dörzsölés hője; hogy a jég súrlódása és keménysége a sebességtől is függ; hogy mennyire érdes a golyó, mert a csúcsainál nagyobb a nyomás; a víz és a hó a jégen. Közvetlenül nulla fok alatt a barázda mély lesz, és a képlete már csak durva közelítés."
+      },
+      "sweet": {
+        "answer": "A jégen azért csúszunk el, mert a legfelső rétege sosem egészen szilárd. A téli jég közel van az olvadáspontjához, és a felszín molekulái könnyen helyet cserélnek. A szobában az üveg nagyon messze van attól, hogy meglágyuljon. Hogy a meleg a lényeg, azt a hideg mutatja meg: −7 °C-on a lökés a golyót a modellben 18,5 mm-re viszi, üvegen 1,0 mm-re. −100 °C-on a jégen is már csak 1,2 mm-re. A számítás olyan együtthatókkal készült, amelyeket sokkal lassabb golyókon mértek.",
+        "pressure": "Sokáig azt mondták, hogy a korcsolya nyomása olvasztja meg a jeget. John Joly 1886-ban 466 atmoszférával, 47 MPa-lal számolt, és így −3,5 °C-os olvadáspontot kapott. Korcsolyázni azonban még −30 °C-on is lehet. Ugyanezzel a számítással ott ennek a nyomásnak több mint nyolcszorosa kellene.",
+        "debate": "A kérdés nincs teljesen eldöntve. Egy 2026-os munka a súrlódás hőjét tartja a fő oknak, amint valami körülbelül 0,1 m/s-nál gyorsabban csúszik. Az amszterdamiak viszont a −20 °C-os jeget akkor is csúszósnak találták, amikor a golyó másodpercenként csak egy ezredmillimétert haladt; ilyenkor alig keletkezik hő.",
+        "to_wire": "Ahol a nyomás valóban megolvasztja a jeget:",
+        "to_glassmaking": "Milyen hőségben lágyul meg az üveg:"
+      },
+      "symbols": {
+        "mu_s": "a laza réteg súrlódási együtthatója",
+        "c": "igazított tényező, 1,5·10⁻⁴",
+        "dE": "a helycsere energiája, 11 500",
+        "R": "gázállandó, 8,314",
+        "T": "a jég hőmérséklete az abszolút nulla fok fölött",
+        "mu_g": "a barázda súrlódási együtthatója",
+        "a": "a golyó sugara",
+        "N": "a golyó terhelése",
+        "Ph": "nyomás, amelynél a jég enged",
+        "theta": "a jég hőmérséklete",
+        "Pm": "nyomás, amelynél a jég megolvad",
+        "s": "út a megállásig",
+        "v": "sebesség a lökés után",
+        "mu": "súrlódási együttható, a kettő közül a nagyobb",
+        "g": "nehézségi gyorsulás"
+      }
+    },
+    "checks": {
+      "cases": {
+        "slipperyice": {
+          "cold": {
+            "title": "−100 °C-on: 0,44 a mért 0,5 mellett",
+            "setting": "−100 °C-os jég, 2,4 mm sugarú acélgolyó, 1 N.",
+            "reads": "Weber és mások: a 0,5-es együttható −100 °C-on a száraz súrlódásra jellemző, mint ugyanazon acélgolyó és üveg között. Liefferink és mások: c = 1,5·10⁻⁴, ΔE = 11,5 kJ/mol.",
+            "why": "Azt ellenőrzi, hogy a nagyon hideg jég nem csúszós. Megengedett 12 %, mert a mért értéknek egyetlen jegye van, és a képletet más golyókhoz igazították."
+          },
+          "best": {
+            "title": "A legjobb hőmérséklet: −7,4 a körülbelül −7 °C mellett",
+            "setting": "A 2,4 mm sugarú acélgolyó 1 N alatt; −7 °C-os jég áll be.",
+            "reads": "Weber és mások: a hidegtől körülbelül −7 °C-ig az együttható meredeken csökken, fölötte ismét hirtelen nő.",
+            "why": "Azt ellenőrzi, hol találkozik a két görbe. Megengedett 7 %, fél fok, mert a forrás azt írja: „körülbelül”."
+          },
+          "joly": {
+            "title": "Joly korcsolyája: 47 MPa −3,5 °C-hoz",
+            "setting": "−3,5 °C-os jég.",
+            "reads": "Rosenberg: Joly 466 atmoszféra nyomást és −3,5 °C olvadáspontot számított.",
+            "why": "Az olvasztó nyomást Joly 1886-os számításával veti össze; egy atmoszféra 0,101325 MPa. Megengedett 1,5 %, mert az olvadáspontjának két jegye van."
+          },
+          "yields": {
+            "title": "Ahol előbb olvad, mint enged: −1,5 °C",
+            "setting": "−1,5 °C-os jég.",
+            "reads": "Liefferink és mások: −1,5 °C fölött az olvasztáshoz kellő nyomás kisebb a keménységnél; a keménység (−1,01·T + 19,2) MPa.",
+            "why": "Azt ellenőrzi, hol egyenlő a két nyomás: −1,54 °C. Megengedett 3,5 %, mert a forrás egy tizedesre kerekít. Mindkettő 3,8 µm/s-mal behatoló golyóra érvényes; gyorsabban nyomva a jég keményebb."
+          },
+          "groove": {
+            "title": "Egy kis golyó barázdája: 0,132",
+            "setting": "−10 °C-os jég, 0,75 mm sugarú golyó, 2,5 N.",
+            "reads": "Liefferink és mások: csúszáskor csak az elülső fél hordoz, ½·π·r²; a mélység r²/2a; a keménység (−1,01·T + 19,2) MPa.",
+            "why": "A barázda képletét veti össze a golyó által félretolt jéggel. Megengedett 10⁻⁹.",
+            "step": "A keménység −10 °C-on 29,3 MPa. A 2,5 N = 29,3·½·π·r² egyenletből adódik r. A barázda keresztmetszete, egy 2r széles parabola, szorozva a keménységgel a hátrafelé ható erő; 2,5 N-nal osztva ez a súrlódási együttható."
+          },
+          "way": {
+            "title": "Az út −20 °C-os jégen: 14,4 mm",
+            "setting": "Az oldal jege, −20 °C, és az acélgolyó.",
+            "reads": "Liefferink és mások: c = 1,5·10⁻⁴, ΔE = 11,5 kJ/mol.",
+            "why": "Annak az útnak a végét ellenőrzi, amelyet az oldal képről képre rajzol. Megengedett 10⁻⁹.",
+            "step": "253,15 K-en a súrlódási együttható 1,5·10⁻⁴·e^(11 500/(8,314·253,15)) = 0,0354. Az út v²/(2·μ·g), 0,1 m/s és 9,80665 m/s² értékkel."
+          }
+        }
+      },
+      "symbols": {
+        "slipperyice_mu": "súrlódási együttható",
+        "slipperyice_theta": "a jég hőmérséklete",
+        "slipperyice_Ph": "nyomás, amelynél a jég enged",
+        "slipperyice_N": "a golyó terhelése",
+        "slipperyice_a": "a golyó sugara",
+        "slipperyice_c": "igazított tényező",
+        "slipperyice_dE": "a helycsere energiája",
+        "slipperyice_R": "gázállandó",
+        "slipperyice_T": "hőmérséklet az abszolút nulla fok fölött",
+        "slipperyice_Pm": "nyomás, amelynél a jég megolvad",
+        "slipperyice_s": "út a megállásig",
+        "slipperyice_v": "sebesség a lökés után",
+        "slipperyice_g": "nehézségi gyorsulás"
+      }
+    }
+  }
+}

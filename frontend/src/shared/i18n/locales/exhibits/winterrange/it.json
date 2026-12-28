@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "winterrange": {
+      "view_road": "Due auto uguali, una d’estate e una al freddo, e fin dove arrivano le loro batterie",
+      "view_chart": "Grafico: energia per 100 km secondo la lunghezza di un viaggio",
+      "at": {
+        "cars": "Due auto uguali partono con batterie ugualmente piene, da 60 kWh: quella in alto in un giorno d’estate, quella in basso al freddo. Ognuna va finché la batteria è vuota. Quella in basso si ferma prima.",
+        "set": "Lei sceglie quanto fa freddo, la velocità e quanto è lungo un singolo viaggio. Tra due viaggi l’auto si raffredda del tutto. Le barre in basso mostrano dove va l’energia per 100 km."
+      },
+      "play": {
+        "title": "Fin dove arriva la batteria",
+        "hint": "Faccia prima viaggi brevi, poi lunghi. Dopo abbassi la velocità: l’auto allora riscalda più a lungo per ogni chilometro.",
+        "caption": "La barra colorata nell’auto è ciò che resta nella batteria. I trattini sotto la strada sono le fini dei singoli viaggi; quando sono troppo fitti, mancano.",
+        "outside_c": "Fuori",
+        "outside_c_hint": "Il confronto è sempre con un giorno d’estate a 20 °C senza riscaldamento né climatizzazione.",
+        "trip_km": "Lunghezza di un viaggio",
+        "trip_km_hint": "Dopo ogni viaggio l’auto è di nuovo fredda come l’aria fuori.",
+        "speed_km_h": "Velocità",
+        "speed_km_h_hint": "L’auto va in modo costante su strada piana, alla stessa velocità d’estate e d’inverno.",
+        "cabin_c": "Calore nell’auto",
+        "cabin_c_hint": "Ciò a cui mira il riscaldamento. Il giorno d’estate resta senza riscaldamento.",
+        "heating": "Riscaldamento",
+        "plain": "Resistenza",
+        "pump": "Pompa di calore",
+        "preheated": "Preriscaldata alla presa",
+        "preheated_hint": "L’auto è già calda alla partenza, con elettricità della rete.",
+        "warming": "Riscaldare, a viaggio",
+        "holding": "Tenere al caldo",
+        "minutes": "Calda dopo",
+        "end": "Nell’auto all’arrivo",
+        "status": {
+          "less": "A {{temperature}} °C la batteria basta per {{range}} km invece di {{summer}} km, il {{percent}} % in meno.",
+          "same": "La batteria basta per {{range}} km, come nel giorno d’estate.",
+          "heating": "100 km richiedono {{more}} kWh in più che d’estate; il riscaldamento prende {{heating}} kWh.",
+          "unheated": "Non si riscalda.",
+          "one_go": "Un viaggio è più lungo di quanto la batteria permetta.",
+          "cold": "All’arrivo nell’auto si sono raggiunti solo {{cabin}} °C."
+        }
+      },
+      "scene": {
+        "outside": "Fuori {{temperature}} °C",
+        "summer": "Estate, {{temperature}} °C",
+        "per_100": "Energia per 100 km",
+        "tyres": "Pneumatici",
+        "air": "Aria",
+        "aux": "Luci, elettronica",
+        "holding": "Tenere al caldo",
+        "warming": "Riscaldare"
+      },
+      "chart": {
+        "up": "kWh per 100 km",
+        "along": "Lunghezza di un viaggio in km",
+        "caption": "Quanto richiedono 100 km con la Sua impostazione se ogni viaggio è così lungo. Solo il riscaldare dipende dalla lunghezza. Tratteggiato: il giorno d’estate. Verticale: il Suo viaggio. I chilometri avanzano a passi che si moltiplicano."
+      },
+      "model": {
+        "intro": "In questo modello il freddo costa in tre modi: pneumatici e aria frenano di più, l’abitacolo caldo perde calore, e prima bisogna riscaldarlo.",
+        "tyres": "La gomma fredda riprende peggio la forma e rotola con più fatica. La formula è la correzione con cui le misure degli pneumatici si riferiscono a 25 °C. Lì vale solo da 20 a 30 °C; che continui fino al gelo è supposto qui. A −10 °C lo pneumatico oppone così un terzo di resistenza in più che a 20 °C.",
+        "air": "L’aria fredda è più densa: a −10 °C un metro cubo ha l’11 % di massa in più che a 20 °C, e frena l’auto altrettanto di più.",
+        "cabin": "L’abitacolo è qui un unico serbatoio di calore. Ciò che dà il riscaldamento lo scalda oppure si perde fuori, tanto più quanto maggiore è la differenza con l’aria esterna.",
+        "numbers": "La perdita viene da misure dell’automobile club tedesco ADAC: a −10 °C sette auto ferme richiedevano da 1,5 a 2 kW per tenere 20 °C; qui sono 1,75 kW. Il riscaldamento dà 4,5 kW, il valore di mezzo di ciò che una misura canadese ha trovato nelle partenze a freddo. Il serbatoio di calore è scelto in modo che riscaldare richieda 1,8 kWh, il valore di mezzo delle quattro auto dell’ADAC diventate calde ovunque. Solo ciò che va oltre il mantenere caldo, al massimo 1,1 kWh, conta in questa pagina come riscaldare. Il serbatoio contiene tanto calore quanto 41 litri d’acqua.",
+        "pump": "Una pompa di calore prende parte del calore dall’aria esterna. Confrontando due auto, i canadesi hanno stimato, a seconda del viaggio, da 1,5 a 3,3 volte l’elettricità in forma di calore a 0 °C, e da 0,8 a 1,9 volte a −10 °C. La pagina prende i valori di mezzo. L’ADAC non ha visto un vantaggio chiaro a −10 °C.",
+        "measured": "Le auto vere richiedono più di questa, già d’estate. 15 auto hanno percorso 23 km in 30 minuti in laboratorio, a 23 e a −7 °C, comprese le perdite di carica: in media 18,3 e 30,9 kWh per 100 km, e l’autonomia è scesa di circa il 40 %. La pagina dà 9,3 e 20,0 kWh. La differenza è simile; la quota qui è maggiore, il 54 %, perché quest’auto richiede pochissimo d’estate."
+      },
+      "computed": {
+        "intro": "L’equazione dell’abitacolo è un’equazione differenziale del primo ordine. Finché il riscaldamento va a piena potenza, la soluzione si può scrivere; non c’è nulla da calcolare passo per passo.",
+        "warm": "Per questo tempo il riscaldamento va a piena potenza, finché l’abitacolo è caldo: 24 minuti con −10 °C fuori e 20 °C nell’auto. Poi compensa solo la perdita.",
+        "trip": "L’energia per ogni metro di un viaggio ha tre parti. La prima dipende solo dalla strada, la seconda dal tempo, la terza si paga una volta a viaggio. Se il viaggio finisce prima che l’abitacolo sia caldo, conta il tempo fino a quel momento.",
+        "range": "60 kWh divisi per questa energia danno l’autonomia. Se la batteria non basta nemmeno per un viaggio, conta solo la strada che l’auto riesce a fare.",
+        "left_out": "Sono tralasciati accelerare e frenare, riscaldare la batteria, ciò che una batteria fredda non cede, il calore di scarto, il sole, la neve, gli pneumatici invernali e la carica. Una batteria fredda riprende anche meno energia in frenata; in viaggi intorno a Monaco di Baviera ciò è costato fino al 21,7 % dell’autonomia. Su 100 km i tecnici dell’ADAC hanno misurato a 0 °C da 5,5 a 7,6 kWh in più che a 20 °C; questa pagina calcola 4,1."
+      },
+      "sweet": {
+        "answer": "Perché d’inverno la batteria deve anche riscaldare, e l’auto avanza con più fatica. A un motore a benzina avanza calore per il riscaldamento; un motore elettrico è troppo parsimonioso per questo.",
+        "km": "Al chilometro: l’aria più densa e gli pneumatici più rigidi frenano allo stesso modo su ogni chilometro, breve o lungo che sia il viaggio.",
+        "hour": "All’ora: tenere caldo l’abitacolo richiede 1,75 kW a −10 °C. A 80 km/h questo si distribuisce su molti chilometri, a 40 km/h sulla metà. Andare piano risparmia resistenza dell’aria e costa riscaldamento.",
+        "trip": "Al viaggio: scaldare l’auto all’inizio costa di nuovo ogni volta. A −10 °C e 80 km/h la batteria di quest’auto basta per 276 km invece di 450 con viaggi di 30 km, e per 318 con viaggi di 200 km. Sotto i 32 km l’auto all’arrivo non è del tutto calda e il riscaldamento va sempre a piena potenza: un viaggio più breve non costa più di così al chilometro.",
+        "levers": "In questo modello ognuna delle tre parti ha la sua leva. Preriscaldare alla presa toglie la parte a viaggio: 328 km invece di 276. Una pompa di calore riduce entrambe le parti del riscaldamento: 296 km. Nessuna delle due cambia qualcosa per aria e pneumatici.",
+        "links": "Per saperne di più:"
+      },
+      "symbols": {
+        "FR": "la forza con cui frenano gli pneumatici",
+        "cR": "la resistenza al rotolamento a 25 °C come parte del peso, qui 0,010",
+        "m": "la massa dell’auto, 1800 kg",
+        "g": "l’accelerazione di gravità",
+        "K": "quanto la temperatura cambia lo pneumatico, 0,008 per grado",
+        "T": "la temperatura fuori",
+        "T0": "la temperatura per cui è data la resistenza al rotolamento, 25 °C",
+        "FL": "la forza con cui frena l’aria",
+        "rho": "la densità dell’aria",
+        "cwA": "quanto è grande l’auto per l’aria, 0,65 m²",
+        "v": "la velocità",
+        "p": "la pressione dell’aria al livello del mare",
+        "Rs": "la costante dell’aria secca, 287,05",
+        "C": "il calore che l’abitacolo assorbe per ogni grado",
+        "Ti": "la temperatura nell’auto",
+        "t": "il tempo",
+        "P": "il calore che dà il riscaldamento a piena potenza",
+        "k": "quanto perde l’abitacolo per grado di differenza",
+        "tw": "il tempo finché l’abitacolo è caldo",
+        "Ph": "quanto perde l’abitacolo caldo",
+        "Tz": "la temperatura voluta nell’auto",
+        "E": "l’energia per un viaggio",
+        "L": "la lunghezza di un viaggio",
+        "eta": "quanto dell’energia della batteria arriva alle ruote, 0,825",
+        "Pn": "la potenza per luci ed elettronica, 500 W",
+        "eps": "il calore per elettricità: 1 con la resistenza, di più con la pompa di calore"
+      }
+    },
+    "checks": {
+      "cases": {
+        "winterrange": {
+          "minutes": {
+            "title": "Calda in 25 minuti",
+            "setting": "−10 °C fuori, 20 °C voluti, riscaldamento a piena potenza.",
+            "reads": "Il tempo finché l’abitacolo è caldo.",
+            "why": "Confronta con due auto nella camera fredda dell’ADAC che hanno impiegato circa 25 minuti. La pagina dà 23,9. Delle altre, una era calda dopo 12,5 minuti, una dopo poco più di 30 e tre non lo sono mai state del tutto."
+          },
+          "heat": {
+            "title": "Il calore per riscaldare: 1,8 kWh",
+            "setting": "−10 °C fuori, 20 °C voluti, un viaggio di 100 km.",
+            "reads": "Quanto dà il riscaldamento finché l’abitacolo è caldo.",
+            "why": "Verifica la soluzione dell’equazione con un calcolo a piccoli passi.",
+            "step": "L’abitacolo è calcolato a passi di un decimo di secondo: 4500 W entrano, 58,3 W per grado escono, 170 000 J per ogni grado in più. Dopo 23,9 minuti si raggiungono 20 °C; 4,5 kW per questo tempo fanno 1,79 kWh."
+          },
+          "night": {
+            "title": "Una notte di gelo nell’auto ferma: 2,5 kW",
+            "setting": "−11,5 °C fuori, 22 °C nell’auto.",
+            "reads": "Tenere al caldo ed elettronica insieme.",
+            "why": "Confronta con due auto che l’ADAC ha lasciato ferme e riscaldate per dodici ore tra −9 e −14 °C. Richiedevano circa 2 e 3 kW; si verifica con il valore di mezzo. La pagina dà 2,45."
+          },
+          "short": {
+            "title": "Breve e freddo: 12,5 kWh in più per 100 km",
+            "setting": "−7 °C fuori, 23 km a 46 km/h, 23 °C nell’auto.",
+            "reads": "L’energia per 100 km a −7 °C, meno quella a 23 °C.",
+            "why": "Confronta con la media di 15 auto misurate. La pagina dà 10,8. Nella misura ci sono anche le perdite di carica e per lo più il riscaldamento della batteria."
+          },
+          "air": {
+            "title": "L’aria più densa frena l’11 % in più",
+            "setting": "−10 °C fuori, a confronto con 20 °C.",
+            "reads": "L’energia per l’aria, divisa per quella d’estate.",
+            "why": "Verifica la densità dell’aria su una tabella."
+          },
+          "tyres": {
+            "title": "Gli pneumatici freddi resistono un terzo di più",
+            "setting": "−10 °C fuori, a confronto con 20 °C.",
+            "reads": "L’energia per gli pneumatici, divisa per quella d’estate.",
+            "why": "Verifica la correzione delle prove di pneumatici, molto sotto i 20 °C fino ai quali vale lì.",
+            "step": "A 20 °C il denominatore è 1 − 0,008 · 5 = 0,96, a −10 °C è 1 − 0,008 · 35 = 0,72. Lo pneumatico frena 0,96 / 0,72 = 1,33 volte più forte."
+          }
+        }
+      },
+      "symbols": {
+        "winterrange_C": "il calore che l’abitacolo assorbe per ogni grado",
+        "winterrange_k": "quanto perde l’abitacolo per grado di differenza",
+        "winterrange_P": "il calore che dà il riscaldamento a piena potenza",
+        "winterrange_T": "la temperatura fuori",
+        "winterrange_Tz": "la temperatura voluta nell’auto",
+        "winterrange_tw": "il tempo finché l’abitacolo è caldo",
+        "winterrange_Ph": "quanto perde l’abitacolo caldo",
+        "winterrange_Ti": "la temperatura nell’auto",
+        "winterrange_Pn": "la potenza per luci ed elettronica, 500 W",
+        "winterrange_K": "quanto la temperatura cambia lo pneumatico, 0,008 per grado",
+        "winterrange_dE": "quanto costa in più il freddo",
+        "winterrange_ET": "l’energia per 100 km a questa temperatura fuori",
+        "winterrange_FL": "la forza dell’aria a questa temperatura",
+        "winterrange_rho": "la densità dell’aria a questa temperatura",
+        "winterrange_FR": "la forza degli pneumatici a questa temperatura"
+      }
+    }
+  }
+}

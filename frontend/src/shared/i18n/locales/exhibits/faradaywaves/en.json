@@ -1,0 +1,187 @@
+{
+  "experiments": {
+    "faradaywaves": {
+      "at": {
+        "dish": "A shallow dish of water stands on a shaker that moves it up and down many times a second. Shaken gently, the water stays smooth. Shaken harder, it is suddenly covered in fine standing ripples, often in a regular pattern.",
+        "slow": "Here everything runs in slow motion. Watch a single hill: after one up and down of the dish it is a hollow, and only after the second is it a hill again.",
+        "glass": "The same ripples can be seen as fine stripes on wine when the glass is ringing."
+      },
+      "views": {
+        "scene": "The shaken dish cut open and its surface from above, at the same moment",
+        "traces": "Four shakes of the dish and, below, two swings of a ripple",
+        "limit": "How hard one must shake for ripples to grow, by the beat",
+        "trick": "What the shaking gives a ripple and takes from it: at half the beat and at the full beat"
+      },
+      "scene": {
+        "side": "from the side",
+        "above": "from above"
+      },
+      "traces": {
+        "dish": "dish: up and down four times",
+        "ripple": "ripple at one place: twice"
+      },
+      "limit": {
+        "up": "shaking (g)",
+        "across": "shakes a second"
+      },
+      "trick": {
+        "half": "ripple at half the beat: only gains",
+        "full": "ripple at the full beat: it cancels out"
+      },
+      "play": {
+        "title": "Shake until ripples stand",
+        "hint": "Set how hard and how fast the dish is shaken. A change acts at once: the ripples grow or fade from where they are.",
+        "skip": "{{shakes}} shakes on",
+        "liquid": "In the dish",
+        "liquids": {
+          "water": "water",
+          "thin": "thin oil",
+          "thick": "thicker oil"
+        },
+        "just": "Just above the threshold",
+        "shake": "Shaking",
+        "shake_hint": "the dish’s greatest acceleration; 1 g is as much as the Earth’s gravity",
+        "hz": "Shakes a second",
+        "hz_hint": "how often the dish goes fully up and down in a second",
+        "depth": "Depth",
+        "depth_hint": "how high the liquid stands",
+        "ripple": "Ripples swing at",
+        "wave": "From hill to hill",
+        "limit": "Threshold",
+        "stroke": "Dish moves by",
+        "damping": "Friction alone halves them in",
+        "caption": "Cut open and from above, at the same moment and scale. Slow motion: {{pace}} shakes a second instead of {{hz}}. The dish’s movement is enlarged. From above, hills have one colour and hollows the other.",
+        "patterns": {
+          "water_squares": "Rayleigh saw squares on water in 1883, at 31 shakes a second; for other beats the page assumes them.",
+          "thin_hexagons": "Hexagons were seen in such oil just above the threshold, below 25 shakes a second.",
+          "thin_squares": "Squares were seen in such oil just above the threshold, from 25 shakes a second on.",
+          "thick_hexagons": "Hexagons were seen in such oil just above the threshold, below 25 shakes a second.",
+          "thick_squares": "Squares were seen in such oil just above the threshold, between 25 and 50 shakes a second.",
+          "thick_stripes": "Stripes were seen in such oil just above the threshold, above 50 shakes a second."
+        },
+        "traces_caption": "Above, the dish; below, the ripple at one fixed place. The dots show where both are now; the heights are not to scale.",
+        "limit_caption": "In the coloured area ripples grow, below it the surface stays smooth. The dot is your shaking. Below 0.03 g the line runs along the edge.",
+        "limit_measured": "The boxes are measured, read off a chart by Kudrolli and Gollub.",
+        "status": {
+          "ready": "The dish is still at rest, and the surface is as good as smooth.",
+          "growing": "Shakes of the dish: {{shakes}}. Swings of the ripples: {{swings}}. The ripples are growing, doubling every {{double}} shakes.",
+          "full": "Shakes of the dish: {{shakes}}. Swings of the ripples: {{swings}}. The ripples stand high; here the page stops their growth.",
+          "fading": "Shakes of the dish: {{shakes}}. Swings of the ripples: {{swings}}. The ripples are fading: to grow they need more than {{limit}} g.",
+          "flat": "Shakes of the dish: {{shakes}}. The surface stays as good as smooth: ripples need more than {{limit}} g."
+        }
+      },
+      "model": {
+        "intro": "Somebody riding with the dish would notice the water getting heavier and lighter with the beat, as you do yourself in a lift that starts and stops. It is heaviest as the dish turns round at the bottom. Weight is what pulls a hill of water down again. So the shaking does not push the ripple; it changes, with the beat, how strongly the ripple is pulled back.",
+        "oscillator": "The height of a small ripple swings like a weight on a spring whose force grows and shrinks with the dish’s beat. Friction eats away at it.",
+        "own": "This is how fast a ripple swings by itself. Gravity and surface tension pull it smooth, both the more strongly the shorter it is. Of all ripples, the one that grows first is the one whose own swing is just half the beat.",
+        "lengths": "In water 3 mm deep, 60 shakes a second give ripples of 8.5 mm, measured from hill to hill. At 20 shakes they are 20.0 mm long, at 100 shakes 5.9 mm. At the page’s start the dish itself moves only 0.03 mm from its middle.",
+        "threshold": "This is how hard one must shake at least. Below it friction takes away more than the shaking gives, and the surface stays smooth.",
+        "friction": "On this page that is 0.13 g for 3 mm of water at 60 shakes a second, 1.37 g for the thin oil and 3.5 g for the thicker one. The bottom brakes as well: at 20 shakes a second water 2 mm deep needs 0.17 g, water 10 mm deep only 0.015 g.",
+        "patterns": "Whether stripes, squares or hexagons appear, this model does not say. The page draws what Arshad Kudrolli and Jerry Gollub saw in 1996 just above the threshold in silicone oil 3 mm deep; the borders between the patterns are approximate. With much harder shaking they turned into a disorder that the page does not show.",
+        "history": "Michael Faraday described the half beat in 1831. Ludwig Matthiessen later disagreed, and in 1883 Lord Rayleigh counted again: his support made 31 shakes a second, the water 15.5 swings. From the length of the ripples and the depth, a mere 0.68 mm, he reckoned 20.8 instead of 15.5, however. He suspected friction. For his measurements our model gives the same number, too high: it serves such thin layers badly."
+      },
+      "computed": {
+        "closed": "The half beat is not put in: in our tests the first equation is worked through step by step, and the growing ripple stands upside down after every shake. The page itself uses first-order approximations, for small ripples and thin liquids.",
+        "damping": "Friction has three parts: at the bottom, throughout the liquid and at the surface. The formula is by Hanns Walter Müller and co-workers.",
+        "growth": "This is how fast the ripples grow if r is above nought; otherwise they fade. At twice the threshold they grow as fast as friction alone would damp them.",
+        "tested": "For the thin oil the threshold is at most 5 % off the measurement at four places we read off Kudrolli and Gollub’s chart. For the thicker one we have no measurement; against the full reckoning for deep oil it comes out up to a good 8 % too low. Density and surface tension of the oils are those of a similar silicone oil.",
+        "chosen": "How high the ripples get in the end the reckoning does not say. The page stops them at a twelfth of their length and lets them grow from a trembling of a twentieth of that height. Both are chosen.",
+        "left_out": "Left out are the dish’s wall and the waves it sends out, a film on the water, drops that fly off, and everything that happens when it is shaken far above the threshold."
+      },
+      "sweet": {
+        "answer": "Because the shaking helps a ripple in every half swing. It falls back from the hill while the water is heavy, and moves out into the hollow while it is light. That fits twice into one swing: once for the hill, once for the hollow. So one swing takes two shakes.",
+        "why": "Whether the surface returns from above or from below is all the same to the weight; it pulls both smooth. That is why every half swing goes with one whole shake.",
+        "caption": "Over two shakes. Above the line the shaking gives the ripple energy, below the line it takes some away.",
+        "full": "A ripple at the full beat would, in this approximation, get as much as it loses. It is not ruled out altogether: in very thin layers, where the bottom brakes strongly, ripples at the full beat have been seen too.",
+        "start": "From a perfectly smooth surface nothing would get going, for the shaking only strengthens what is already there. In reality the water always trembles a little.",
+        "pumping": "Pulling twice in every swing, with your own hand:",
+        "chladni": "Patterns on a plate that swings at the beat of its drive:",
+        "kapitza": "Shaking from below can also hold still instead of building up:"
+      },
+      "symbols": {
+        "zeta": "height of the ripple above the smooth level",
+        "sigma": "damping by friction",
+        "omega0": "the ripple’s own swing without friction, 2π times the swings per second",
+        "a": "greatest acceleration of the dish",
+        "k": "wave number, 2π divided by the ripple’s length",
+        "h": "depth of the liquid",
+        "Omega": "beat of the dish, 2π times the shakes per second",
+        "t": "time",
+        "g": "acceleration of free fall, 9.81 m/s²",
+        "T": "surface tension",
+        "rho": "density of the liquid",
+        "ac": "threshold: least acceleration at which ripples grow",
+        "X1": "friction’s part at the bottom",
+        "X2": "friction’s part throughout the liquid",
+        "X3": "friction’s part at the surface",
+        "eps": "viscosity compared with the ripple’s swing, a pure number",
+        "nu": "viscosity divided by density",
+        "c": "influence of the depth, 1 in deep liquid",
+        "r": "growth of the ripples: their height goes as e to the power r times time"
+      }
+    },
+    "checks": {
+      "cases": {
+        "faradaywaves": {
+          "half": {
+            "title": "Rayleigh’s count: 15.5 out of 31",
+            "setting": "Rayleigh’s bar: 31 shakes a second. The button sets a depth of 2 mm, the page’s smallest; his water was 0.68 mm deep.",
+            "reads": "Rayleigh: the ripples swing 15.5 times a second, exactly half as often as the bar.",
+            "why": "Checks the ripple as drawn: how often it passes upwards through the smooth level in two seconds is counted. Allowed: 10⁻⁹."
+          },
+          "reckoned": {
+            "title": "Rayleigh’s reckoning: 20.8 swings a second",
+            "setting": "Ripples 8.48 mm long on water 0.681 mm deep, without friction. The button sets Rayleigh’s beat and a depth of 2 mm.",
+            "reads": "Rayleigh: length and depth give 20.8 swings a second; it should have been 15.5, probably because of friction.",
+            "why": "Checks the formula for the ripple’s own swing with gravity, surface tension and depth: 20.9. It checks the reckoning, not nature. Allowed: 0.5 %, as he took surface tension and gravity a little differently."
+          },
+          "slowest": {
+            "title": "The slowest wave on water: 1.7 cm",
+            "setting": "Water 10 mm deep, 27 shakes a second: twice 0.23 m/s divided by 1.7 cm.",
+            "reads": "Wikipedia: on water, waves of 1.7 cm travel slowest, at 0.23 m/s.",
+            "why": "Checks which ripple the page picks for a beat, where gravity and surface tension count equally: 17.1 mm. Allowed: 2 %, since the source gives only two digits."
+          },
+          "oil": {
+            "title": "The threshold in thin oil: 1.41 g",
+            "setting": "Silicone oil of 0.1 cm²/s, 3 mm deep, 60 shakes a second.",
+            "reads": "Kudrolli and Gollub, Figure 2: below the lowest line the surface stays flat. Müller and co-workers give the three parts of friction.",
+            "why": "Checks friction and threshold against a measurement: 1.37 g. Allowed: 5 %. We read the value of 1.41 g off the printed chart ourselves, to about 3 %."
+          },
+          "growth": {
+            "title": "How fast the ripples grow: 3.44 per second",
+            "setting": "The page’s start: water 3 mm deep, 60 shakes a second, 0.5 g.",
+            "reads": "Clamond and Rajchenbach: ripples that fit the half beat exactly grow at Fω/4 less the damping σ.",
+            "why": "Checks the growth of the ripples over 20 shakes on the page against the formula worked out by hand. Allowed: 10⁻⁹.",
+            "step": "Their F is a·k·tanh(kh)/ω² here, since surface tension pulls too. So Fω/4 becomes a·k·tanh(kh)/(4ω). From it σ is taken away, the sum of Müller’s three parts of friction times ω/2. The ripple’s length, 8.5 mm, is the page’s."
+          },
+          "fed": {
+            "title": "At half the beat there is always a gain: ½",
+            "setting": "A ripple swinging at half the beat, over two shakes.",
+            "reads": "Wikipedia: if a parameter varies at about twice the natural frequency, the oscillation locks on to it and absorbs energy.",
+            "why": "Checks the trick’s drawing: on average the shaking gives half of the greatest value. Allowed: 10⁻⁹.",
+            "step": "The added weight goes as cos Ωt, the ripple’s fall as sin(2ωt + 90°). At half the beat 2ω equals Ω, and the product becomes cos² Ωt. It is never negative, and its mean is ½."
+          }
+        }
+      },
+      "symbols": {
+        "faradaywaves_lambda": "length of the ripple, from hill to hill",
+        "faradaywaves_k": "wave number, 2π divided by the length",
+        "faradaywaves_h": "depth",
+        "faradaywaves_g": "acceleration of free fall",
+        "faradaywaves_T": "surface tension",
+        "faradaywaves_rho": "density",
+        "faradaywaves_sigma": "damping by friction",
+        "faradaywaves_omega": "swing of the ripple, 2π times the swings per second",
+        "faradaywaves_a": "greatest acceleration of the dish",
+        "faradaywaves_f": "swings of the ripple per second",
+        "faradaywaves_f0": "shakes of the dish per second",
+        "faradaywaves_lambdam": "length of the slowest wave",
+        "faradaywaves_cm": "its speed",
+        "faradaywaves_ac": "threshold of the shaking",
+        "faradaywaves_r": "growth of the ripples",
+        "faradaywaves_Omega": "beat of the dish, 2π times the shakes per second",
+        "faradaywaves_t": "time"
+      }
+    }
+  }
+}

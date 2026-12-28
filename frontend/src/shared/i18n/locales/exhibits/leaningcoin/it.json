@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "leaningcoin": {
+      "view_scene": "La moneta vista da dietro e la sua traccia sul tavolo vista dall’alto",
+      "view_lean": "L’inclinazione della moneta nel tempo, accanto a una moneta su una rotaia",
+      "view_bends": "Il raggio della curva secondo la velocità, per tre inclinazioni",
+      "at": {
+        "coin": "Una moneta rotola di taglio sul tavolo. La si lascia andare un po’ inclinata, puntando dritto.",
+        "bend": "Non cade e nemmeno va dritta: svolta dalla parte verso cui è inclinata. Col tempo rallenta, le curve si stringono e alla fine gira su sé stessa sul posto, quasi sdraiata."
+      },
+      "play": {
+        "title": "Lasciarla andare inclinata e guardare",
+        "hint": "Regolate velocità e inclinazione e lasciate andare la moneta. A sinistra la vedete da dietro, a destra la sua traccia dall’alto.",
+        "caption": "A sinistra: la moneta da dietro, tratteggiata la verticale. A destra: il tavolo dall’alto con la traccia del punto d’appoggio. Lì la moneta è disegnata più grande che in scala, quando altrimenti sarebbe troppo piccola.",
+        "roll": "Lasciare andare",
+        "time": "Tempo",
+        "time_hint": "Secondi da quando è stata lasciata. Fate scorrere per guardare un punto del percorso.",
+        "speed_m_s": "Velocità alla partenza",
+        "speed_m_s_hint": "Quanto in fretta la moneta parte dritta.",
+        "lean_deg": "Inclinazione alla partenza",
+        "lean_deg_hint": "Quanto è inclinata la moneta; 0° sarebbe verticale.",
+        "slowing_1_s": "Rallentamento",
+        "slowing_1_s_hint": "La parte della rotazione attorno al proprio asse che la moneta perde ogni secondo. A 0 conserva la sua energia. Un’ipotesi, non una misura.",
+        "diameter_mm": "Diametro",
+        "diameter_mm_hint": "La moneta svizzera da cinque franchi misura 31,45 mm.",
+        "bend": "Raggio della curva ora",
+        "speed": "Velocità del centro della moneta",
+        "grip": "Coefficiente d’attrito necessario",
+        "circle": "Cerchio uniforme",
+        "upright": "Stabile in verticale da",
+        "rail": "Sulla rotaia, caduta dopo",
+        "status": {
+          "ready": "La moneta è inclinata di {{lean}}° e partirà dritta a {{speed}} m/s.",
+          "ready_slow": "La moneta è inclinata di {{lean}}° e partirà dritta a {{speed}} m/s. È meno di {{upright}} m/s: così piano non rotolerebbe stabile nemmeno in verticale.",
+          "straight": "È inclinata di {{lean}}° e rotola quasi dritta.",
+          "bend": "È inclinata di {{lean}}° e rotola in una curva di {{radius}} cm di raggio. Giri finora: {{turns}}.",
+          "over": "Il calcolo finisce dopo {{time}} s. La moneta è inclinata di {{lean}}°, giri: {{turns}}.",
+          "down": "Dopo {{time}} s è quasi piatta: inclinata di {{lean}}°, giri: {{turns}}."
+        }
+      },
+      "scene": {
+        "behind": "Da dietro",
+        "above": "Dall’alto"
+      },
+      "lean": {
+        "lean": "Inclinazione (°)",
+        "time": "Tempo (s)",
+        "rail": "su una rotaia",
+        "caption": "La linea continua è la moneta che rotola, quella tratteggiata la stessa moneta con una rotaia che le impedisce di svoltare."
+      },
+      "bends": {
+        "speed": "Velocità (m/s)",
+        "radius": "Raggio (cm)",
+        "caption": "Il cerchio uniforme a 5, 10 e 20° di inclinazione. Tratteggiato: qui anche un piccolo urto farebbe lasciare il cerchio alla moneta. La linea verticale è la velocità da cui rotola stabile in verticale."
+      },
+      "symbols": {
+        "theta": "inclinazione rispetto alla verticale",
+        "tilt": "rapidità con cui la moneta si ribalta",
+        "Omega": "rotazione della moneta attorno alla verticale, cioè quanto in fretta svolta",
+        "dOmega": "rapidità con cui cresce la svolta",
+        "omega": "rotazione della moneta attorno al proprio asse",
+        "ddtheta": "rapidità con cui cresce il ribaltamento",
+        "g": "accelerazione di gravità",
+        "a": "raggio della moneta",
+        "v": "velocità del centro della moneta",
+        "b": "raggio del cerchio percorso dal centro della moneta",
+        "domega": "rapidità con cui cambia la rotazione attorno al proprio asse",
+        "s": "rallentamento, parte al secondo"
+      },
+      "model": {
+        "intro": "Una moneta che rotola è un giroscopio. Quando il peso vuole ribaltarla di lato, non cede e basta: mentre si ribalta comincia a svoltare, e proprio dalla parte verso cui è inclinata.",
+        "turn": "Mentre la moneta si ribalta, la sua svolta cresce, e tanto più quanto più in fretta rotola.",
+        "hold": "Il primo termine è il peso, che ribalta la moneta. Il secondo è la svolta mentre rotola: la raddrizza. Se rotola abbastanza in fretta, fa equilibrio al peso.",
+        "rail": "La curva non è dunque un giro largo prima della caduta: la impedisce. Se si costringe la stessa moneta su una rotaia dritta, nessuna velocità l’aiuta: da 5° di inclinazione, nel modello è caduta dopo 0,16 s.",
+        "to_gyroscope": "Che un giroscopio ceda di lato si sente nella mano:",
+        "to_countersteer": "Anche chi va in moto si inclina per la curva:",
+        "circle_intro": "Con la velocità e l’inclinazione giuste la moneta percorre un cerchio su cui non cambia più nulla.",
+        "circle": "Quanto più veloce e stretto è il cerchio, tanto più la moneta deve inclinarsi. Il grosso del giroscopio sta nel numero 3/2: senza la rotazione della moneta sarebbe 1. L’ultima frazione conta solo nei cerchi molto stretti.",
+        "circle_numbers": "A 0,5 m/s e 5° il cerchio ha un raggio di 44 cm. Un corpo senza massa che ruota percorrerebbe, con la stessa inclinazione, un cerchio più stretto di 29 cm. Lasciata andare dritta, la moneta oscilla dapprima attorno a un’inclinazione un po’ maggiore, a questa velocità circa sette volte al secondo.",
+        "upright_intro": "Anche una moneta quasi verticale ha bisogno di velocità.",
+        "upright": "Solo più in fretta di così una moneta rotola stabile in verticale: un piccolo urto allora la fa soltanto oscillare. Un disco quattro volte più grande ha bisogno del doppio della velocità.",
+        "upright_numbers": "Per la moneta da cinque franchi sono 0,23 m/s, per un disco pieno di 70 cm di diametro 1,07 m/s. Con i valori iniziali della pagina, dopo 3 s la moneta ha rallentato a 0,22 m/s. La sua inclinazione, di soli 13° dopo 2 s, è allora di 24°, e di 36° dopo 4 s.",
+        "to_disk": "Che cosa succede poi, quando il disco gira sul bordo quasi piatto:",
+        "left_out": "Sono tralasciati lo slittamento, lo spessore della moneta, il suo bordo zigrinato, l’aria e il cedere del tavolo. Una moneta vera perde velocità in modo più complicato che qui, e dove il tavolo è liscio scivola via. Il nostro rallentamento agisce solo sulla rotazione attorno al proprio asse. Perciò, se si calcola oltre i 6 s di questa pagina, la moneta non si sdraia come una vera: dopo 25 s gira quasi sul posto, inclinata di poco meno di 60°."
+      },
+      "computed": {
+        "loop": "Il computer fa rotolare senza slittare un disco sottile e pieno, a passi di mezzo millesimo di secondo, finché passano 6 s o la moneta è inclinata di 80°. Allora vale come caduta.",
+        "spin": "Alle due equazioni qui sopra se ne aggiunge una terza per la rotazione attorno al proprio asse. Il suo ultimo termine, il rallentamento, è una nostra ipotesi; senza, l’energia si conserverebbe.",
+        "grip": "Dall’accelerazione del centro della moneta segue quale coefficiente d’attrito occorre fra bordo e tavolo. Sul cerchio uniforme dei valori iniziali è 0,06, nel corso dei 6 s fino a 0,46."
+      },
+      "sweet": {
+        "trick": "Metà velocità, un quarto del raggio: a pari inclinazione il cerchio si restringe quasi con il quadrato della velocità. Per questo si vede una moneta fare prima curve larghe e poi arricciarsi all’improvviso, anche se rallenta solo dolcemente.",
+        "numbers": "A 5° di inclinazione il cerchio misura 44 cm a 0,5 m/s e 11 cm a 0,25 m/s. Con il doppio dell’inclinazione, a 10° e 0,5 m/s, sono 22 cm."
+      }
+    },
+    "checks": {
+      "cases": {
+        "leaningcoin": {
+          "upright": {
+            "title": "Stabile in verticale da 0,23 m/s",
+            "setting": "La moneta da cinque franchi, 31,45 mm di diametro.",
+            "reads": "McDonald e McDonald, equazione (52): andando dritto un disco rotola stabile solo se il quadrato della sua rotazione supera g/(2(2k + 1)a); k è 1/4 per un disco pieno.",
+            "why": "Verifica la velocità da cui la pagina dice stabile la moneta. Ammesso: 10⁻⁹."
+          },
+          "swing": {
+            "title": "L’inclinazione va e viene in 0,143 s",
+            "setting": "Mezzo grado di inclinazione, 0,5 m/s, senza rallentamento.",
+            "reads": "McDonald e McDonald, equazione (51): l’oscillazione di un disco che rotola dritto e riceve un piccolo urto.",
+            "why": "Verifica il calcolo nel tempo: si misura il tempo fino al primo punto d’inversione, per due. Ammesso: 10⁻³, perché la formula vale a rigore solo per un’inclinazione minima."
+          },
+          "circle": {
+            "title": "Un cerchio di 20 cm",
+            "setting": "10° di inclinazione e la velocità che serve per 20 cm, 0,48 m/s.",
+            "reads": "McDonald e McDonald, equazione (29): la rotazione attorno alla verticale su un cerchio di raggio b a una data inclinazione.",
+            "why": "Verifica il cerchio della pagina. Essa calcola al contrario, da velocità e inclinazione al raggio. Ammesso: 10⁻⁹.",
+            "step": "La velocità è la rotazione per il raggio. L’equazione (29) con b = 20 cm dà 0,48 m/s; da lì la pagina deve ritrovare 20 cm. Il suo raggio è quello della traccia ed è maggiore di a·sin θ."
+          },
+          "limit": {
+            "title": "Fino a 71,4° con il tavolo ogni cerchio tiene",
+            "setting": "18,6° di inclinazione, cioè 71,4° con il tavolo, e 0,13 m/s.",
+            "reads": "Batista, equazione (5): fino a 71,4° fra disco e tavolo il cerchio uniforme è stabile con ogni raggio. Nel testo della fonte i valori di k per disco e anello sono scambiati; la sua formula dà 71,4° per k = 1/4, il disco pieno.",
+            "why": "Verifica dove la pagina disegna i cerchi tratteggiati. Ammesso: 7·10⁻⁴, perché la fonte dà un decimale."
+          },
+          "rail": {
+            "title": "Caduta sulla rotaia in 0,157 s",
+            "setting": "5° di inclinazione; la moneta non può svoltare.",
+            "reads": "McDonald e McDonald, equazione (24): l’equazione del moto dell’inclinazione.",
+            "why": "Verifica il calcolo nel tempo fino alla grande inclinazione di 80°. Ammesso: 2·10⁻⁶, la precisione dei due calcoli.",
+            "step": "Senza svolta, dell’equazione (24) resta solo il peso. L’energia dà la rapidità del ribaltamento a ogni inclinazione, e la somma dei tempi da 5° a 80° dà 0,157 s."
+          }
+        }
+      },
+      "symbols": {
+        "leaningcoin_g": "accelerazione di gravità",
+        "leaningcoin_a": "raggio della moneta",
+        "leaningcoin_k": "forma del disco: 1/4 per un disco pieno e sottile",
+        "leaningcoin_omega": "rotazione della moneta attorno al proprio asse",
+        "leaningcoin_theta": "inclinazione rispetto alla verticale",
+        "leaningcoin_b": "raggio del cerchio del centro della moneta",
+        "leaningcoin_v0": "minima velocità stabile, in verticale",
+        "leaningcoin_T": "durata di un’oscillazione dell’inclinazione",
+        "leaningcoin_v": "velocità del centro della moneta",
+        "leaningcoin_alpha": "angolo fra moneta e tavolo"
+      }
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "experiments": {
+    "papersize": {
+      "at": {
+        "task": "Take a sheet of A4 and cut it across the middle. You have two smaller sheets, and each has the same shape as the whole one.",
+        "page": "Here it begins with a sheet of one square metre that is halved again and again. Try the same with an American sheet, or with a shape you choose yourself."
+      },
+      "view_sheet": "A sheet halved again and again: the halves put aside with their names, in colour the sheet that is left",
+      "view_shape": "Left, the coloured sheet enlarged to the area of the whole one, dashed the shape of the whole one; right, two pages reduced onto one sheet and what stays empty",
+      "play": {
+        "title": "Halving the sheet",
+        "hint": "Halve the sheet and watch its shape. Then compare it with the American sheet.",
+        "sheet": "The sheet",
+        "sheets": {
+          "a": "A series",
+          "letter": "USA",
+          "own": "your own"
+        },
+        "cuts": "Times halved",
+        "ratio": "Long side over short side, at the start",
+        "ratio_hint": "Moving this chooses a sheet of your own, of one square metre. 1 is a square; at 2 the sheet is twice as long as it is wide.",
+        "caption": "The cut always goes across the long side, and one half is put aside. The number says how many times the sheet has been halved. Every starting sheet is drawn equally tall here.",
+        "shape_caption": "Left: the coloured sheet, enlarged until it has as much area as the whole one. Dashed: the shape of the whole one. Right: two pages, reduced onto one sheet of the same size; what stays empty between them and the edge has another colour.",
+        "status": {
+          "metre": "A0 measures {{short}} by {{long}} mm, which is one square metre. What becomes of its shape when you halve it?",
+          "same": "A{{n}} measures {{short}} by {{long}} mm. The shape is the same as before every cut: the long side is {{ratio}} times as long as the short one.",
+          "four": "This is A4: {{short}} by {{long}} mm. After four cuts the coloured sheet is a sixteenth of the square metre, and its shape is still that of A0.",
+          "start": "The whole sheet measures {{short}} by {{long}} mm, the long side is {{ratio}} times as long as the short one. What becomes of it when you halve it?",
+          "other": "Another shape: the long side is now {{ratio}} times as long as the short one, before the cut it was {{before}} times as long.",
+          "back": "The sheet measures {{short}} by {{long}} mm, and the shape from the start is back: {{ratio}}. With this sheet that works only at every second cut."
+        },
+        "tiles": {
+          "short": "Short side",
+          "long": "Long side",
+          "ratio": "Long over short side",
+          "blank": "Empty with two pages on one sheet"
+        }
+      },
+      "scene": {
+        "size": "{{short}} × {{long}} mm",
+        "enlarged": "enlarged",
+        "shape": "long : short = {{ratio}}",
+        "two": "two on one sheet",
+        "blank": "empty: {{share}} %"
+      },
+      "model": {
+        "intro": "When a sheet is halved across its long side, the old short side becomes the new long one. The new short side is half of the old long one.",
+        "half": "So the half’s ratio is 2 divided by the ratio of the whole sheet. 1.5 becomes 1.333, and a square becomes a sheet twice as long as it is wide.",
+        "twice": "If a sheet is at most twice as long as it is wide, the next halving always brings the old ratio back. So such a sheet only goes back and forth between two shapes. The question is when the two are the same.",
+        "root": "They are the same only if the ratio multiplied by itself gives 2. That is the square root of 2, about 1.414: the diagonal of a square divided by its side.",
+        "size": "That settles the shape, but not yet the size. For that the square metre was taken: A0 has this area, A1 half of it, and so on.",
+        "answer": "That is why A4 has such odd measures. It is a sixteenth of a square metre in the only shape that survives halving: 210 by 297 mm. Both conditions are simple; only the lengths that follow from them are not."
+      },
+      "computed": {
+        "sides": "This is how long the sides of the A sheet with the number n are, in metres. For A4 it gives 210.2 by 297.3 mm.",
+        "rounding": "The standard works in whole millimetres: it rounds A0, and then rounds down at every halving. That way two halves are never larger than the sheet they are cut from. So A5 is 148 mm wide and not 149. The shape is then no longer quite right: for A10, 26 by 37 mm, the ratio is 1.423. This page gives the sides as the standard does, and works out the shape and the empty area without rounding.",
+        "factor": "This is how much two pages must be reduced to fit side by side on one sheet of the same size. Either the width is the limit or the height; the smaller one counts.",
+        "blank": "This part of the sheet then stays empty. It is nought where both limits coincide, and again that is so only for the square root of 2. For a square it is half.",
+        "left_out": "Not included: the margin a printer needs, the thickness of the paper, and that real paper is never cut exactly. For the sides of A4 the standard allows 2 mm more or less."
+      },
+      "sweet": {
+        "trick": "Two pages of A4 side by side are an A3. Reduced to 71 %, they fill an A4 exactly again, with no empty strip. 141 % takes them back. That is why these two numbers stand on many photocopiers.",
+        "simple": "20 by 30 cm would be easier to remember. But the half would be 15 by 20 cm and have another shape, and two pages on one sheet would leave 11.1 % of it empty.",
+        "weight": "The square metre is handy too. The weight of paper is given per square metre. If that is 80 g, a sheet of A4 weighs a sixteenth of it, 5 g.",
+        "letter": "In the USA people write on “Letter”, 216 by 279 mm. Two of them make “Tabloid”, which at 1.545 is clearly slimmer than Letter at 1.294. Two pages of Letter on one sheet leave 16.3 % empty.",
+        "history": "The idea of the square root of 2 is old: the physicist Georg Christoph Lichtenberg described it in a letter in 1786. He had set it to a pupil as an exercise and then noticed that his ordinary writing paper already had that shape.",
+        "link_golden": "Another rectangle keeps its shape when a square is cut off it:"
+      },
+      "symbols": {
+        "vnew": "ratio of the half, long over short side",
+        "a": "short side of the whole sheet",
+        "b": "long side of the whole sheet",
+        "v": "ratio of the whole sheet, long over short side",
+        "an": "short side of the A sheet with the number n",
+        "bn": "long side of the A sheet with the number n",
+        "n": "number of cuts from A0",
+        "f": "reduction of a page, 1 is full size",
+        "blank": "empty part of the sheet, 1 is all of it"
+      }
+    },
+    "checks": {
+      "cases": {
+        "papersize": {
+          "a4": {
+            "title": "A4 is 297 mm long",
+            "setting": "A series, halved 4 times.",
+            "reads": "The long side.",
+            "why": "Checks the answer to the page’s question: one square metre, the square root of 2 and four cuts give the measure in the standard."
+          },
+          "a5": {
+            "title": "A5 is 148 mm wide, not 149",
+            "setting": "A series, halved 5 times.",
+            "reads": "The short side.",
+            "why": "Checks the standard’s rule of rounding down at every halving. Without it, it would be 148.65 mm, rounded 149."
+          },
+          "area": {
+            "title": "A4 has 625 cm²",
+            "setting": "A series, halved 4 times.",
+            "reads": "The area of the sheet, worked out without rounding.",
+            "why": "Checks that four cuts leave a sixteenth of a square metre, as the source says."
+          },
+          "tabloid": {
+            "title": "Tabloid has another shape than Letter: 1.545",
+            "setting": "USA, halved 3 times.",
+            "reads": "Long over short side.",
+            "why": "Checks the sheet that does not keep its shape. For the American sheets the source gives 17/11 and 22/17 by turns."
+          },
+          "copier": {
+            "title": "Two A4 on one: 70.7 %",
+            "setting": "A series, halved 4 times; the drawing on the right.",
+            "reads": "How much the two pages are reduced.",
+            "why": "Checks the number on the photocopier. The source gives 71 % and, as the exact value, the square root of 0.5."
+          },
+          "blank": {
+            "title": "Two Letter on one: 16.3 % empty",
+            "setting": "USA, halved 4 times.",
+            "reads": "The empty part of the sheet.",
+            "why": "Checks what the wrong shape costs. The source only says that an empty margin is left, not how large it is.",
+            "step": "Two Letter side by side are 17 inches wide, the sheet laid on its side is 11 inches wide: reduction 11/17 = 0.647. The two pages cover 2 · 0.647² = 0.837 of the sheet, 16.3 % stay empty."
+          }
+        }
+      },
+      "symbols": {
+        "papersize_n": "number of cuts",
+        "papersize_v": "long over short side",
+        "papersize_vnew": "long over short side after one cut",
+        "papersize_f": "reduction of a page",
+        "papersize_b": "long side, before rounding",
+        "papersize_a5": "short side of A5",
+        "papersize_b4": "long side of A4",
+        "papersize_floor": "rounded down to whole millimetres",
+        "papersize_F": "area of the sheet",
+        "papersize_F0": "area of A0, 1",
+        "papersize_blank": "empty part of the sheet"
+      }
+    }
+  }
+}

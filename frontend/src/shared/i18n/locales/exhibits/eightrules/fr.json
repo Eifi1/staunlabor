@@ -1,0 +1,138 @@
+{
+  "experiments": {
+    "eightrules": {
+      "view_pattern": "Des lignes de cellules noires et blanches, l’une sous l’autre, avec la colonne du milieu marquée",
+      "view_surplus": "Cellules noires moins blanches de la colonne du milieu, à côté de la zone d’une pièce lancée",
+      "at": {
+        "row": "Des cellules se suivent sur une ligne, noires ou blanches. La ligne suivante naît en dessous : chaque nouvelle cellule dépend des trois qui sont au-dessus d’elle, à gauche, au milieu et à droite. Trois cellules donnent huit cas, donc huit petites règles.",
+        "number": "Pour chaque cas, vous décidez si la cellule du dessous devient noire. Cela fait 256 jeux de huit règles, numérotés de 0 à 255. Au départ, il n’y a qu’une seule cellule noire."
+      },
+      "pattern": {
+        "caption": "La ligne du haut est le départ, chacune des autres découle de celle du dessus. Les deux flèches montrent la colonne du milieu, teintée. Si la première ligne est tirée au sort, l’image ne montre que le milieu des lignes, sauf avec 128 lignes."
+      },
+      "surplus": {
+        "column": "colonne du milieu : noires moins blanches",
+        "coin": "zone où une pièce reste le plus souvent",
+        "axis": "cellules de la colonne du milieu, depuis le haut",
+        "caption": "La colonne du milieu continue sous l’image, ici jusqu’à la cellule 1000. Pour la pièce, face compte comme noir et pile comme blanc. En chaque point pris seul, elle est dans la zone colorée dans environ 95 essais sur 100. Ce qui dépasse 100 ou descend sous −100 est coupé."
+      },
+      "rules": {
+        "title": "Les huit règles",
+        "case": "Au-dessus : {{left}}, {{here}}, {{right}}. En dessous : {{below}}.",
+        "black": "noire",
+        "white": "blanche"
+      },
+      "play": {
+        "title": "Régler les huit règles",
+        "hint": "Appuyez sur une règle et sa réponse s’inverse. Quels numéros ressemblent au hasard ?",
+        "again": "Tirer une nouvelle première ligne",
+        "known": "Numéros connus",
+        "start": "Première ligne",
+        "start_one": "Une cellule noire",
+        "start_lot": "Tirée au sort",
+        "rule": "Numéro",
+        "rule_hint": "Les nombres sous les réponses noires s’additionnent et donnent le numéro.",
+        "rows": "Lignes dans l’image",
+        "rows_hint": "Change seulement la part visible du motif.",
+        "last_tile": "Cellules noires dans la dernière ligne de l’image",
+        "all_tile": "Cellules noires dans toute l’image",
+        "middle_tile": "Noires parmi les {{cells}} premières cellules de la colonne du milieu",
+        "status": {
+          "so": "Numéro {{rule}} : dans la colonne du milieu, {{black}} cellules sur {{cells}} sont noires.",
+          "still": "Dans sa moitié inférieure, elle ne change plus de couleur.",
+          "repeats": "Dans sa moitié inférieure, elle se répète toutes les {{steps}} lignes.",
+          "never": "On n’y trouve aucune répétition, bien que rien ne soit tiré au sort.",
+          "never_lot": "On n’y trouve aucune répétition. Mais ici, la première ligne est déjà tirée au sort."
+        }
+      },
+      "sweet": {
+        "answer": "Elles ne créent pas de vrai hasard : les mêmes huit règles et la même première ligne donnent toujours la même image. Mais la colonne du milieu du numéro 30 se distingue à peine du hasard. À partir d’une seule cellule noire, 481 de ses 1000 premières cellules deviennent noires, et cette page n’y trouve aucune répétition. Au bord gauche, en revanche, le motif garde des rayures régulières.",
+        "tests": "Stephen Wolfram, à qui l’on doit les numéros, a compté plus loin. Dans le premier milliard de cellules de la colonne du milieu, {{black}} sont noires, et elle ne s’y répète pas. Son logiciel Mathematica tirait autrefois des nombres aléatoires du numéro 30. Moshe Sipper et Marco Tomassini ont pris toutes les colonnes à la fois. Le numéro 30 a alors donné de mauvais résultats à l’un de leurs tests.",
+        "open": "Peu de choses sont démontrées. Personne ne sait si la colonne du milieu finit un jour par se répéter, ni si les deux couleurs viennent aussi souvent l’une que l’autre à la longue. En 2019, Wolfram a promis au total {{prize}} dollars pour trois questions de ce genre. Il cite aussi ce qu’Erica Jen a montré en 1986 : deux colonnes ne peuvent pas finir toutes les deux par se répéter.",
+        "few": "La plupart des numéros sont sages. À partir d’une cellule noire, cette page ne trouve pas de répétition dans la colonne du milieu pour 13 numéros seulement sur 256. Pour cinq d’entre eux, la colonne est presque toute d’une seule couleur. Il en reste huit : les numéros 30 et 45, puis tous deux en miroir, avec les couleurs échangées, et avec les deux à la fois. Être à moitié noire ne suffit pas. Avec le numéro 50, la colonne du milieu change de couleur à chaque ligne.",
+        "shell": "La coquille du cône Conus textile porte un motif qui ressemble au numéro 30. Cela ne prouve pas que l’animal la colore selon de telles règles."
+      },
+      "model": {
+        "intro": "Toutes les cellules d’une ligne changent en même temps, et chacune ne voit qu’elle-même et ses deux voisines. Stephen Wolfram a décrit et numéroté ces jeux de règles en 1983. On les appelle automates cellulaires élémentaires.",
+        "number": "Chacun des huit cas a un indice de 0 à 7. Si sa réponse est noire, il compte pour 2 puissance cet indice. Le total est le numéro. Pour le numéro 30, c’est 16 + 8 + 4 + 2.",
+        "thirty": "Le numéro 30 en une phrase : la nouvelle cellule est noire si celle de gauche est noire ou si au moins une des deux autres l’est, mais pas les deux à la fois.",
+        "ninety": "Le numéro 90 ignore le milieu : la cellule devient noire si une seule de ses deux voisines est noire. C’est ce qui donne la dentelle. Le nombre de cellules noires de la ligne n se lit dans n écrit en binaire : 2 puissance le nombre de ses uns. La ligne de départ est la ligne 0.",
+        "others": "À partir d’une cellule noire, le numéro 110 ne grandit que vers la gauche. En 2004, Matthew Cook a publié la preuve qu’il peut calculer tout ce qu’un ordinateur peut calculer, si la première ligne est préparée pour cela. Le numéro 184 est une circulation simplifiée. Tirez pour lui la première ligne au sort : les cellules noires sont des voitures, et chacune avance vers la droite si la place est libre.",
+        "left_out": "Le modèle n’a que deux couleurs, deux voisines et une ligne. Avec davantage, il existe bien plus de jeux de règles.",
+        "conway_link": "Des règles pour tout un plan, avec huit voisines au lieu de deux :",
+        "jam_link": "La circulation du numéro 184, avec plus de vitesse et des conducteurs qui traînent :",
+        "runs_link": "À quoi reconnaît-on de vrais lancers de pièce :"
+      },
+      "computed": {
+        "starts": "Avec une cellule noire au départ, la ligne est sans fin. Le calcul est aussi large que le motif a pu grandir, et tout le reste est d’une seule couleur. Une ligne tirée au sort a 255 cellules, chacune noire ou blanche à chances égales. C’est un anneau : après la dernière cellule revient la première. Rien n’est arrondi.",
+        "coin": "C’est la zone colorée de la deuxième image. Après n lancers, l’excès de face sur pile reste sous le double de la racine de n dans environ 95 essais sur 100. Pour 1000 lancers, cela fait 63. Rester dedans ne prouve pas le hasard. Seul ce qui en sort de loin se trahit.",
+        "repeats": "La page cherche une répétition dans les cellules 501 à 1000 de la colonne du milieu, et trouve toutes celles qui reviennent en 300 lignes au plus. Elle ne remarquerait pas une répétition plus longue ou plus tardive.",
+        "sources": "Sources : Wikipédia, « Elementary cellular automaton », « Rule 30 », « Rule 90 », « Rule 110 » et « Rule 184 » ; Stephen Wolfram, « Announcing the Rule 30 Prizes » (2019). La zone de la pièce est l’approximation habituelle."
+      },
+      "symbols": {
+        "N": "numéro du jeu de règles, de 0 à 255",
+        "k": "indice du cas, de 0 à 7",
+        "s": "réponse dans le cas k : 1 pour noir, 0 pour blanc",
+        "lmr": "cellules du dessus, à gauche, au milieu et à droite : 1 pour noir, 0 pour blanc",
+        "below": "nouvelle cellule en dessous",
+        "xor": "l’un ou l’autre, mais pas les deux",
+        "or": "l’un, l’autre ou les deux",
+        "B": "cellules noires de la ligne n pour le numéro 90",
+        "n": "ligne ; le départ est 0",
+        "e": "nombre de uns dans l’écriture binaire de n",
+        "U": "face moins pile après n lancers",
+        "tosses": "nombre de lancers"
+      }
+    },
+    "checks": {
+      "cases": {
+        "eightrules": {
+          "thousand": {
+            "title": "481 sur 1000",
+            "setting": "Numéro 30, une cellule noire au départ.",
+            "reads": "Parmi les 1000 premières cellules de la colonne du milieu, 481 sont noires.",
+            "why": "Vérifie la colonne du milieu avec le décompte de Wolfram. Une seule erreur en 1000 lignes se propagerait."
+          },
+          "ten_thousand": {
+            "title": "5032 sur 10 000",
+            "setting": "Numéro 30, dix fois plus loin que sur la page.",
+            "reads": "Parmi les 10 000 premières cellules de la colonne du milieu, 5032 sont noires.",
+            "why": "Vérifie la même chose sur une distance bien plus longue, où une erreur rare se verrait."
+          },
+          "grown": {
+            "title": "19 cellules noires à la ligne 17",
+            "setting": "Numéro 30, 18 lignes dans l’image.",
+            "reads": "La ligne 17 compte 19 cellules noires.",
+            "why": "Vérifie une ligne entière et pas seulement le milieu. La ligne de départ compte comme ligne 0."
+          },
+          "powers": {
+            "title": "Dentelle : 64 à la ligne 63",
+            "setting": "Numéro 90, 64 lignes dans l’image.",
+            "reads": "63 a six uns en binaire. 2 puissance 6 vaut 64.",
+            "why": "Vérifie la règle des uns là où une cellule sur deux est noire."
+          },
+          "universal": {
+            "title": "Le numéro 110 lu comme un nombre",
+            "setting": "Numéro 110, 10 lignes dans l’image.",
+            "reads": "La ligne 9, avec 1 pour noir et 0 pour blanc, vaut 396 800 en binaire.",
+            "why": "Vérifie chaque cellule d’une ligne à sa place, pas seulement leur nombre."
+          },
+          "lace": {
+            "title": "Dentelle : 729 dans toute l’image",
+            "setting": "Numéro 90, 64 lignes dans l’image.",
+            "reads": "La somme de toutes les lignes de 0 à 63 est 3 puissance 6, soit 729.",
+            "why": "Vérifie les 64 lignes d’un seul coup.",
+            "step": "Les lignes 0 à 63 sont tous les nombres binaires à six chiffres. Un 0 laisse le nombre de cellules tel quel, un 1 le double. Chaque chiffre apporte donc 1 + 2 = 3, et six chiffres donnent 3 puissance 6 = 729."
+          }
+        }
+      },
+      "symbols": {
+        "eightrules_B": "cellules noires de la ligne n",
+        "eightrules_n": "ligne ; le départ est 0",
+        "eightrules_M": "noires parmi les c premières cellules de la colonne du milieu",
+        "eightrules_c": "nombre de cellules, depuis le haut",
+        "eightrules_Z": "ligne n lue comme un nombre binaire"
+      }
+    }
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "coolingfins": {
+      "at": {
+        "chip": "La puce d’un processeur a à peu près la taille d’un ongle de pouce. Toute l’électricité qu’elle consomme devient de la chaleur, ici 65 W. C’est pourquoi une plaque d’aluminium de 5 sur 5 cm repose sur la puce, portant de minces ailettes, et un petit ventilateur souffle de l’air entre elles.",
+        "page": "Vous choisissez le nombre d’ailettes, leur hauteur et leur épaisseur. En dessous, vous lisez la température de la plaque et combien d’air passe encore."
+      },
+      "view_comb": "Le dissipateur, à gauche de face avec ailettes, plaque et puce, à droite de dessus avec l’air dans les fentes",
+      "view_chart": "Graphique : échauffement de la plaque selon le nombre d’ailettes. Avec le ventilateur, il baisse jusqu’à un nombre optimal puis remonte ; par vent constant, il baisse presque partout.",
+      "play": {
+        "title": "Le peigne sur la puce",
+        "hint": "Mettez davantage d’ailettes sur la puce jusqu’à ce que la plaque ne refroidisse plus. Comparez ensuite avec le vent constant.",
+        "winds": {
+          "fan": "Petit ventilateur",
+          "steady": "Vent constant, 2 m/s"
+        },
+        "fins": "Nombre d’ailettes",
+        "height_mm": "Hauteur des ailettes",
+        "thick_mm": "Épaisseur d’une ailette",
+        "power_w": "Chaleur de la puce",
+        "power_w_hint": "Dans le modèle, deux fois plus de chaleur échauffe la plaque deux fois plus au-dessus de l’air.",
+        "caption": "À l’échelle ; plus c’est rouge, plus c’est chaud. En bas à gauche la température de la plaque, à droite l’air qui passe. Les traits sont l’air, ralenti deux cents fois. Les vrais processeurs ralentissent quand ils ont trop chaud, pas le modèle.",
+        "chart_caption": "De combien de degrés la plaque dépasse l’air. Le point est votre dissipateur ; un triangle au bord supérieur signifie : plus chaud que le graphique ne va.",
+        "status": {
+          "few": "{{fins}} ailettes : la plaque atteint {{plate}} °C. {{flow}} L d’air passent chaque seconde, mais trouvent trop peu de surface. Plus d’ailettes refroidiraient mieux.",
+          "good": "{{fins}} ailettes : la plaque atteint {{plate}} °C. Avec ce ventilateur et des ailettes de cette hauteur et de cette épaisseur, on ne fait guère mieux.",
+          "many": "{{fins}} ailettes : la plaque atteint {{plate}} °C. Les fentes ne font plus que {{gap}} mm et le ventilateur y fait passer {{flow}} L d’air par seconde. Moins d’ailettes refroidiraient mieux.",
+          "steady": "{{fins}} ailettes par vent constant : la plaque atteint {{plate}} °C. Pousser l’air dans les fentes demande {{drop}} Pa ; le petit ventilateur fournirait au plus {{most}} Pa.",
+          "steady_strong": "{{fins}} ailettes par vent constant : la plaque atteint {{plate}} °C. Il faut pour cela une pression de {{drop}} Pa. Le petit ventilateur n’y arrive jamais, il donne au plus {{most}} Pa."
+        },
+        "tiles": {
+          "plates": "Surface des ailettes comparée à la plaque",
+          "bare": "Ce que céderait la plaque aussi chaude sans ailettes",
+          "gap": "Fente entre deux ailettes",
+          "drop": "Pression nécessaire à l’air",
+          "tip": "Pointe des ailettes",
+          "efficiency": "Efficacité des ailettes"
+        }
+      },
+      "scene": {
+        "front": "de face",
+        "above": "de dessus",
+        "chip": "puce : {{value}} W",
+        "speed": "fente : {{value}} m/s"
+      },
+      "chart": {
+        "fan": "avec le petit ventilateur",
+        "steady": "par vent constant de 2 m/s",
+        "axis": "nombre d’ailettes (vertical : °C au-dessus de l’air)"
+      },
+      "model": {
+        "intro": "L’air absorbe mal la chaleur. Avec vingt ailettes, chaque mètre carré de ce dissipateur ne cède à l’air qu’environ 23 W par degré d’écart. Pour qu’un petit écart suffise, il faut beaucoup de surface.",
+        "warming": "Voilà de combien le dissipateur dépasse l’air au pied des ailettes. Beaucoup de surface aide tant que h reste grand lui aussi.",
+        "surface": "Vingt ailettes de 5 cm de haut ont quarante fois la surface de la plaque.",
+        "choke": "Mais chaque ailette rétrécit les fentes. L’air frotte contre les parois et le ventilateur peine à vaincre cette résistance. Dans des fentes très étroites, le peu d’air est vite aussi chaud que les ailettes et n’absorbe plus rien.",
+        "fin": "L’efficacité dit combien une ailette cède par rapport à une autre qui serait aussi chaude à la pointe qu’au pied.",
+        "thin": "Des ailettes minces laissent plus de place à l’air, mais conduisent moins bien la chaleur vers le haut. Vingt ailettes de 0,2 mm ont une efficacité de 55 % : leurs pointes ne sont qu’à 43 °C et la plaque atteint 75 °C. À 1 mm, c’est 84 % et 58 °C. Un bon compromis dans le modèle : 26 ailettes de 0,5 mm, 59 °C avec un tiers de métal en moins dans les ailettes."
+      },
+      "computed": {
+        "intro": "Tout est en équilibre : le dissipateur cède autant que la puce fournit. La chaleur transmise à l’air est donnée par une formule que Teertstra et ses collègues ont établie en 1999 pour l’air entre deux plaques :",
+        "nusselt": "La formule relie deux cas limites : des fentes étroites, où l’air devient aussi chaud que les ailettes, et des fentes larges, où seule une mince couche le long de la paroi s’échauffe.",
+        "fan": "Culham et Muzychka ont réuni le reste en 2001 : la pression que l’air perd dans le peigne et ce que peut encore un ventilateur de 4 cm. Plus il déplace d’air, moins il lui reste de pression. L’air s’établit là où les deux pressions sont égales ; la page cherche ce point par dichotomie.",
+        "pressure": "Voici la pression que le peigne coûte à l’air : le frottement aux parois, puis le resserrement à l’entrée et l’élargissement à la sortie.",
+        "measured": "Teertstra et ses collègues ont mesuré un dissipateur à 15 ailettes. Leur formule, efficacité comprise, tombait juste à 2,1 % en moyenne et à 6 % au pire. Dans un essai ultérieur du même laboratoire, la source ne chauffait que 5 % de la plaque. Celle-ci devint bien plus chaude au milieu qu’au bord, et la formule s’écarta jusqu’à 19 %.",
+        "assumed": "On suppose de l’air à 25 °C avec les valeurs des tables pour cette température et un aluminium qui conduit 200 W par mètre et par degré. Pour des ailettes de 5 cm de haut et 1 mm d’épaisseur, la formule de Teertstra vaut avec le ventilateur de 7 à 39 ailettes ; avec moins, elle est employée hors de son domaine.",
+        "left_out": "Ne sont pas pris en compte : le fait que la puce est bien plus petite que la plaque, ni la pâte entre les deux, si bien que la puce elle-même est plus chaude que la plaque ; le rayonnement thermique ; les tourbillons ; l’air qui passe à côté du peigne."
+      },
+      "sweet": {
+        "answer": "Beaucoup d’ailettes donnent beaucoup de surface. Avec vingt, la plaque atteint 58 °C ; sans ailettes, elle ne céderait à cette température que 1,5 au lieu de 65 W. Mais il peut y en avoir trop : avec quarante, les fentes font 0,26 mm, il ne passe que 0,5 au lieu de 2,1 L d’air par seconde et la plaque atteint 144 °C. Pour ce ventilateur et des ailettes de 1 mm, vingt est le mieux dans le modèle. Et pourquoi minces ? Des ailettes minces laissent plus de place à l’air et demandent moins de métal. Trop minces, elles conduisent mal la chaleur jusqu’à leurs pointes.",
+        "steady": "S’il soufflait constamment à 2 m/s, quarante serait le mieux, avec 38 °C. Il faudrait environ 420 Pa, et le petit ventilateur en fournit au plus 44.",
+        "hob": "Ce que cela représente : si l’on prend 1,5 cm² pour la puce, chaque centimètre carré cède 43 W. Pour une plaque de cuisson de 18 cm et 1500 W, c’est 6 W : à surface égale, la puce chauffe donc environ sept fois plus.",
+        "link_pipe": "Là où il n’y a pas de place pour des ailettes, un tube emporte d’abord la chaleur :",
+        "link_lung": "Le corps aussi a besoin de beaucoup de surface dans peu d’espace :"
+      },
+      "symbols": {
+        "dT": "Échauffement au-dessus de l’air",
+        "P": "Chaleur de la puce par seconde",
+        "h": "Chaleur cédée à l’air par surface et par degré",
+        "eta": "Efficacité des ailettes",
+        "AR": "Surface de toutes les ailettes",
+        "AG": "Surface de la plaque entre les ailettes",
+        "m": "Rapidité avec laquelle l’ailette refroidit vers le haut",
+        "lambda": "Conductivité thermique de l’aluminium, 200",
+        "L": "Longueur des ailettes dans le sens de l’air",
+        "nu": "Viscosité cinématique de l’air",
+        "Pr": "Nombre de Prandtl de l’air, 0,73",
+        "v": "Vitesse de l’air dans la fente",
+        "lambdaL": "Conductivité thermique de l’air",
+        "pV": "Pression que l’air perd dans le peigne",
+        "Q": "Air par seconde",
+        "rho": "Masse volumique de l’air",
+        "f": "Coefficient de frottement, plus grand dans les fentes étroites",
+        "AW": "Surface des parois que l’air frotte",
+        "F": "Section devant le peigne",
+        "K": "Perte à l’entrée et à la sortie",
+        "H": "Hauteur des ailettes",
+        "t": "Épaisseur d’une ailette",
+        "b": "Largeur de la fente",
+        "N1": "Cas limite des fentes étroites",
+        "N2": "Cas limite des fentes larges",
+        "R": "Nombre de Reynolds de la fente, fois largeur sur longueur"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "coolingfins_dT": "Échauffement au-dessus de l’air",
+        "coolingfins_P": "Chaleur de la puce par seconde",
+        "coolingfins_h": "Chaleur cédée à l’air par surface et par degré",
+        "coolingfins_eta": "Efficacité des ailettes",
+        "coolingfins_AR": "Surface de toutes les ailettes",
+        "coolingfins_AG": "Surface de la plaque entre les ailettes",
+        "coolingfins_m": "Rapidité avec laquelle l’ailette refroidit vers le haut",
+        "coolingfins_lambda": "Conductivité thermique de l’aluminium, 200",
+        "coolingfins_L": "Longueur des ailettes dans le sens de l’air",
+        "coolingfins_nu": "Viscosité cinématique de l’air",
+        "coolingfins_Pr": "Nombre de Prandtl de l’air, 0,73",
+        "coolingfins_v": "Vitesse de l’air dans la fente",
+        "coolingfins_lambdaL": "Conductivité thermique de l’air",
+        "coolingfins_pV": "Pression que l’air perd dans le peigne",
+        "coolingfins_Q": "Air par seconde",
+        "coolingfins_rho": "Masse volumique de l’air",
+        "coolingfins_f": "Coefficient de frottement, plus grand dans les fentes étroites",
+        "coolingfins_AW": "Surface des parois que l’air frotte",
+        "coolingfins_F": "Section devant le peigne",
+        "coolingfins_K": "Perte à l’entrée et à la sortie",
+        "coolingfins_d": "Épaisseur de la plaque",
+        "coolingfins_A": "Surface de la plaque",
+        "coolingfins_pL": "Pression que le ventilateur fournit encore",
+        "coolingfins_Theta": "Échauffement de l’ailette au-dessus de l’air, à la hauteur y",
+        "coolingfins_y": "Hauteur au-dessus du pied de l’ailette",
+        "coolingfins_P0": "Chaleur cédée par la plaque sans ailettes",
+        "coolingfins_h0": "Chaleur cédée par la plaque lisse par surface et par degré",
+        "coolingfins_V": "Vitesse du vent devant le dissipateur"
+      },
+      "cases": {
+        "coolingfins": {
+          "ten_fins": {
+            "title": "Dix ailettes par vent constant : 36,2 K",
+            "setting": "10 ailettes de 25 mm de haut et 1 mm d’épaisseur, 30 W, vent constant de 2 m/s.",
+            "reads": "De combien la plaque dépasse la température de l’air.",
+            "why": "Vérifie le transfert de chaleur et l’efficacité sur un exemple calculé par Culham et Muzychka. Ils ne donnent pas leurs valeurs pour l’air ; le modèle donne 35,8 K, 2 % sont admis."
+          },
+          "pressure": {
+            "title": "25 ailettes par vent constant : 33,4 Pa",
+            "setting": "25 ailettes de 25 mm de haut et 1 mm d’épaisseur, 30 W, vent constant de 2 m/s.",
+            "reads": "La pression nécessaire à l’air.",
+            "why": "Vérifie la résistance du peigne sur le même article, qui donne 3,41 mm de colonne d’eau. Le modèle donne 32,7 Pa, 3 % sont admis."
+          },
+          "fan_flow": {
+            "title": "Ventilateur et 20 ailettes : 2,09 L d’air par seconde",
+            "setting": "20 ailettes de 50 mm de haut et 1 mm d’épaisseur, 30 W, petit ventilateur.",
+            "reads": "L’air qui traverse le peigne.",
+            "why": "Vérifie où ventilateur et peigne s’équilibrent. L’article donne pour cela une courbe passant par ses points : 0,835 m/s sur 25 cm². Le modèle donne 2,11 L/s, 2 % sont admis."
+          },
+          "fan_warm": {
+            "title": "Ventilateur et 15 ailettes : 17,96 K",
+            "setting": "15 ailettes de 50 mm de haut et 1 mm d’épaisseur, 30 W, petit ventilateur.",
+            "reads": "De combien la plaque dépasse la température de l’air.",
+            "why": "Vérifie le tout ensemble : ventilateur, résistance et chaleur. Le modèle donne 17,75 K, 2 % sont admis."
+          },
+          "tip": {
+            "title": "La pointe de l’ailette : 57,3 °C",
+            "setting": "10 ailettes de 25 mm de haut et 1 mm d’épaisseur, 30 W, vent constant de 2 m/s.",
+            "reads": "La température à la pointe des ailettes.",
+            "why": "Vérifie la formule fermée de l’ailette par un calcul en tranches.",
+            "step": "L’ailette est découpée en 2000 tranches et calculée depuis la pointe, par où aucune chaleur ne sort. Puis on ajuste pour que dix pieds et la plaque entre eux portent ensemble 30 W."
+          },
+          "bare": {
+            "title": "La même plaque sans ailettes : 2,18 W",
+            "setting": "10 ailettes de 25 mm de haut et 1 mm d’épaisseur, 30 W, vent constant de 2 m/s.",
+            "reads": "La chaleur que céderait la plaque sans ailettes, aussi chaude.",
+            "why": "Vérifie la comparaison avec la plaque lisse, calculée à la main.",
+            "step": "À 2 m/s sur 5 cm, h₀ = 24,4 W/(m²·K). Fois 25 cm² et 35,7 K, cela donne 2,18 W."
+          }
+        }
+      }
+    }
+  }
+}

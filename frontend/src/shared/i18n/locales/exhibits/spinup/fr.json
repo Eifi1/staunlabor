@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "spinup": {
+      "at": {
+        "discs": "Deux disques d’acier égaux sont montés sur le même axe, chacun large de 30 cm et lourd de 2 kg. Le disque 1 fait 600 tours par minute, le disque 2 est immobile.",
+        "press": "Vous les pressez l’un contre l’autre. Ils glissent, le disque 1 ralentit et le disque 2 se met en mouvement, jusqu’à ce que les deux tournent aussi vite. Un embrayage à friction accroche de la même façon."
+      },
+      "view_scene": "Les deux disques de face, entre eux les deux de profil sur leur axe, en dessous une barre : où se trouve l’énergie de mouvement",
+      "view_speed": "Les vitesses de rotation des deux disques au cours du temps",
+      "view_power": "La puissance du frottement au cours du temps, pour trois forces différentes",
+      "scene": {
+        "first": "Disque 1",
+        "second": "Disque 2",
+        "heat": "Chaleur"
+      },
+      "chart": {
+        "speed": "Vitesse de rotation (tr/min)",
+        "time": "ils frottent pendant ce temps",
+        "power": "Chaleur par seconde (W)",
+        "caption": "Les deux vitesses vont tout droit l’une vers l’autre jusqu’à n’en faire qu’une. Le coin coloré entre elles est le glissement : de combien un disque tourne plus que l’autre. Le trait vertical est l’instant de l’image."
+      },
+      "play": {
+        "title": "Presser les disques",
+        "hint": "« Presser » rapproche les deux disques, au ralenti. Réglez la force, la masse du second disque et la vitesse des deux avant le contact ; après un changement, les disques sont de nouveau séparés.",
+        "press": "Presser",
+        "caption": "À gauche et à droite les disques, vus tous deux du même côté ; le quart coloré montre qu’ils tournent. Au milieu, les deux de profil : ils se rapprochent, les flèches pressent, et là où ils frottent, le joint est coloré. La barre montre où se trouve maintenant l’énergie du début. Le disque plus lourd est dessiné plus épais, pas à l’échelle.",
+        "rpm": "tr/min",
+        "starts": {
+          "still": "Disque 2 immobile",
+          "along": "Tourne avec, à mi-vitesse",
+          "against": "Tourne à l’envers"
+        },
+        "press_n": "Force de pression",
+        "press_n_hint": "coefficient de frottement 0,25 : 20 N donnent un couple de 0,5 N·m",
+        "second_kg": "Masse du disque 2",
+        "second_kg_hint": "le disque 1 a 2 kg ; les deux ont la même taille",
+        "first_rpm": "Vitesse du disque 1",
+        "first_rpm_hint": "avant de presser",
+        "second_rpm": "Vitesse du disque 2",
+        "second_rpm_hint": "avant de presser ; avec un signe moins, il tourne à l’envers",
+        "common": "À la fin, les deux tournent à",
+        "time": "Durée du frottement",
+        "slipped": "Glissement en tours",
+        "heat": "Chaleur",
+        "first_change": "L’énergie du disque 1 change de",
+        "second_change": "L’énergie du disque 2 change de",
+        "warming": "L’acier se réchauffe de",
+        "status": {
+          "ready_still": "Le disque 1 tourne à {{n1}} tr/min, le disque 2 est immobile. Ils ne se touchent pas encore.",
+          "ready": "Le disque 1 tourne à {{n1}} tr/min, le disque 2 à {{n2}} tr/min. Ils ne se touchent pas encore.",
+          "same": "Les deux tournent déjà aussi vite, à {{n}} tr/min. Presser ne change rien : rien ne glisse, rien ne chauffe.",
+          "apart": "Ils ne se touchent pas encore : chacun tourne comme avant.",
+          "rubbing": "Ils frottent : le disque 1 tourne à {{n1}} tr/min, le disque 2 à {{n2}} tr/min, et {{heat}} J sont déjà de la chaleur.",
+          "stopped": "Après {{time}} s, les deux sont immobiles. Toute l’énergie de mouvement, {{heat}} J, est chaleur.",
+          "done": "Après {{time}} s, les deux tournent à {{n}} tr/min. {{share}} % de l’énergie de mouvement sont chaleur : {{heat}} J."
+        }
+      },
+      "model": {
+        "intro": "Dans le modèle, les deux sont des disques d’acier pleins de 15 cm de rayon. Ils se touchent sur toute leur face, et rien d’autre ne les freine : ni paliers, ni air, ni moteur.",
+        "inertia": "Le moment d’inertie dit combien il est difficile de faire tourner un disque : pour un disque plein, la moitié de la masse fois le rayon au carré.",
+        "common": "Le frottement freine un disque aussi fort qu’il entraîne l’autre. Le moment cinétique des deux ensemble, moment d’inertie fois vitesse angulaire, reste donc le même. On en tire la vitesse des deux à la fin.",
+        "lost": "Le moment cinétique reste, l’énergie de mouvement non. Elle croît avec le carré de la vitesse, et deux disques à mi-vitesse n’en ont ensemble que la moitié d’un seul à pleine vitesse.",
+        "heat": "La chaleur : seuls comptent les deux moments d’inertie et le carré de la différence des vitesses angulaires. La force de pression n’apparaît pas.",
+        "share": "Si le disque 2 était immobile, la part de chaleur est égale à la part du disque 2 dans tout le moment d’inertie.",
+        "numbers": "Disques égaux : 50 %. Un second disque de 6 kg : 75 %, un de 0,2 kg : 9,1 %. Même alors, il se fait plus de chaleur que le disque immobile ne reçoit d’énergie de mouvement : 4,0 J contre 3,7 J.",
+        "torque": "Le couple du frottement entre deux disques pleins, pressés partout aussi fort l’un contre l’autre.",
+        "time": "Ils frottent pendant ce temps : plus le couple est grand, plus c’est court.",
+        "grip": "Pressés deux fois plus fort, ils tournent aussi vite après 0,71 s au lieu de 1,41 s et glissent de 3,5 tours au lieu de 7,1. Un couple double sur un chemin moitié moindre donne la même chaleur, 22,2 J.",
+        "engine": "Un moteur qui garde sa vitesse agit comme un disque 1 très lourd. Dans le modèle, il se fait alors juste autant de chaleur que le disque immobile reçoit d’énergie de mouvement : de nouveau la moitié de ce que le moteur donne pour cela.",
+        "warm": "22,2 J, c’est peu : répartis également sur les deux disques, ils ne réchauffent l’acier que de 0,012 °C. La main ne le sent pas. Mais la chaleur est d’abord dans les faces qui frottent, et celles-ci chauffent davantage pendant un court instant ; de combien, la page ne le calcule pas."
+      },
+      "computed": {
+        "closed": "Tant que les disques glissent, le couple est toujours le même dans le modèle. Les deux vitesses changent donc régulièrement, et tout s’écrit sous forme close, sans pas de temps.",
+        "system": "Le même couple freine un disque et entraîne l’autre jusqu’à ce que les deux vitesses angulaires soient égales. Si le disque 2 est le plus rapide, les signes s’inversent.",
+        "speeds": "vitesses angulaires des deux disques",
+        "slip": "La chaleur est le couple fois l’angle dont les disques glissent l’un par rapport à l’autre.",
+        "left_out": "Laissé de côté : le frottement des paliers et de l’air ; le fait que le coefficient de frottement change avec la vitesse et la chaleur (le calcul prend 0,25) et que la force de pression doit d’abord s’établir ; l’usure et le bruit ; l’endroit des disques où se trouve la chaleur. Un coefficient variable changerait la durée du frottement, mais pas l’énergie que perd le mouvement."
+      },
+      "sweet": {
+        "answer": "Elle va dans les faces qui frottent et y devient chaleur. Le couple est aussi grand sur les deux disques, mais pendant ce temps le disque 1 tourne plus que le disque 2 : 10,6 tours contre 3,5. Le disque 1 cède donc trois fois l’énergie que reçoit le disque 2, 33,3 J contre 11,1 J. Le reste, 22,2 J, demeure dans le frottement.",
+        "grip": "Presser plus fort n’aide pas. Il se fait plus de chaleur chaque seconde, mais c’est fini plus tôt :",
+        "caption": "La chaleur produite chaque seconde quand on presse les deux disques égaux avec 10, 20 ou 40 N. Haut et court ou bas et long : chaque triangle a la même aire, 22,2 J.",
+        "less": "Avec les deux mêmes disques, on ne perd moins qu’en gardant petite la différence des vitesses. Si le disque 2 tourne déjà avec, à mi-vitesse, il se fait le quart de la chaleur, 5,6 J. Si les disques égaux tournent l’un contre l’autre aussi vite, tout devient chaleur et les deux s’arrêtent.",
+        "ballistic": "La même chose en ligne droite : une balle reste plantée dans une caisse pleine de sable, la quantité de mouvement reste, l’énergie de mouvement non."
+      },
+      "symbols": {
+        "I": "moment d’inertie",
+        "m": "masse du disque",
+        "R": "rayon des disques",
+        "I1": "moment d’inertie du disque 1",
+        "I2": "moment d’inertie du disque 2",
+        "w1": "vitesse angulaire du disque 1 avant de presser",
+        "w2": "vitesse angulaire du disque 2 avant de presser",
+        "w": "vitesse angulaire commune à la fin",
+        "Q": "chaleur",
+        "E": "énergie de mouvement avant de presser",
+        "T": "couple du frottement",
+        "mu": "coefficient de frottement",
+        "F": "force de pression",
+        "t": "durée du frottement",
+        "phi": "angle dont les disques glissent l’un par rapport à l’autre"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spinup": {
+          "common": {
+            "title": "Deux volants d’inertie : 150 tr/min",
+            "setting": "Disque 1 à 600 tr/min, disque 2 immobile et de 6 kg, soit le triple du moment d’inertie.",
+            "reads": "OpenStax : un volant tourne sans frottement à 600 tr/min ; un second, immobile, au moment d’inertie trois fois plus grand, tombe dessus. Par conservation du moment cinétique, les deux tournent à 150 tr/min.",
+            "why": "Vérifie la vitesse commune avec l’exemple d’un manuel."
+          },
+          "lost": {
+            "title": "Les mêmes volants : ¾ perdus",
+            "setting": "Disque 1 à 600 tr/min, disque 2 immobile et de 6 kg.",
+            "reads": "OpenStax : trois quarts de l’énergie cinétique initiale sont perdus quand on couple les deux volants.",
+            "why": "Vérifie la part de chaleur avec le même exemple."
+          },
+          "time": {
+            "title": "Jusqu’à tourner ensemble : 0,707 s",
+            "setting": "Deux disques égaux de 2 kg, 600 tr/min contre un disque immobile, pressés avec 40 N : 1 N·m.",
+            "reads": "Gopinath et Mayuram : l’embrayage est terminé quand les deux vitesses angulaires sont égales ; la formule donne le temps nécessaire. Wikipedia : le moment d’inertie d’un disque plein est ½·m·r².",
+            "why": "Vérifie la durée du frottement avec la formule d’un cours de construction de machines."
+          },
+          "heat": {
+            "title": "Tournant avec à mi-vitesse : 5,55 J",
+            "setting": "Deux disques égaux de 2 kg, 600 et 300 tr/min.",
+            "reads": "Gopinath et Mayuram : l’énergie qu’un embrayage absorbe en glissant ne dépend que des moments d’inertie et des vitesses angulaires.",
+            "why": "Vérifie la chaleur quand les deux disques tournent déjà."
+          },
+          "torque": {
+            "title": "Couple de frottement à 20 N : 0,5 N·m",
+            "setting": "Disques de 15 cm de rayon, pressés avec 20 N.",
+            "reads": "Mechanics Map : le moment de frottement d’une face circulaire pleine vaut deux tiers fois le coefficient de frottement fois la force fois le rayon. Gopinath et Mayuram calculent un embrayage avec un coefficient de frottement de 0,25.",
+            "why": "Vérifie le couple du frottement."
+          },
+          "against": {
+            "title": "L’un contre l’autre : tout en chaleur, 88,8 J",
+            "setting": "Deux disques égaux de 2 kg, tous deux à 600 tr/min, mais en sens contraires.",
+            "reads": "Wikipedia : si deux corps restent collés après un choc, ils perdent ½·mₐ·m_b/(mₐ + m_b)·|uₐ − u_b|² d’énergie cinétique.",
+            "why": "Vérifie la chaleur avec la formule du choc où deux corps restent collés.",
+            "step": "En rotation, les moments d’inertie prennent la place des masses, et les vitesses angulaires celle des vitesses. Entre +600 et −600 tr/min il y a 1200 tr/min, soit 125,7 rad/s ; avec 0,0225 kg·m² par disque, cela donne 88,8 J, autant que les deux en avaient avant."
+          }
+        }
+      },
+      "symbols": {
+        "spinup_I1": "moment d’inertie du disque 1",
+        "spinup_I2": "moment d’inertie du disque 2",
+        "spinup_w1": "vitesse angulaire du disque 1",
+        "spinup_w2": "vitesse angulaire du disque 2",
+        "spinup_T": "couple du frottement",
+        "spinup_Q": "chaleur",
+        "spinup_n": "vitesse de rotation commune",
+        "spinup_n1": "vitesse de rotation du disque 1",
+        "spinup_E": "énergie de mouvement avant de presser",
+        "spinup_t": "durée du frottement",
+        "spinup_mu": "coefficient de frottement",
+        "spinup_F": "force de pression",
+        "spinup_R": "rayon des disques"
+      }
+    }
+  }
+}

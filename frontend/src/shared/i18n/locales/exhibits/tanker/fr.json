@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "tanker": {
+      "at": {
+        "lorry": "Un camion-citerne ramasse le lait dans les fermes. Le chauffeur freine, le camion ralentit. Mais le lait dans la citerne continue d’abord sa route, s’accumule contre la paroi avant, reflue et revient.",
+        "fill": "C’est vous qui choisissez le remplissage de la citerne et la force du freinage. Presque vide, peu de lait ballotte. Pleine à ras bord, rien ne ballotte. Entre les deux se trouve le remplissage qui déplace le plus."
+      },
+      "view_lorry": "Un camion-citerne vu de côté, la citerne ouverte : le lait, son centre de gravité et une flèche pour sa poussée sur le camion",
+      "view_push": "La force avec laquelle le lait pousse le camion vers l’avant, au fil du temps",
+      "view_moved": "Ce que le freinage déplace, selon le remplissage de la citerne",
+      "view_three": "Trois citernes sous le même freinage, pleines à 10, 50 et 90 %, avec la masse fois le trajet",
+      "scene": {
+        "lorry": "Camion : {{speed}} km/h",
+        "front": "Le lait pousse vers l’avant : {{push}} kN",
+        "back": "Le lait pousse vers l’arrière : {{push}} kN",
+        "sum": "{{fill}} % : {{mass}} t fois {{way}} m = {{moved}} t·m"
+      },
+      "chart": {
+        "milk": "le lait",
+        "solid": "une charge aussi lourde, mais fixe",
+        "time": "temps depuis le début du freinage (s)",
+        "push": "poussée vers l’avant (+) ou l’arrière (−), en kN",
+        "own": "votre citerne",
+        "open": "la même citerne sans cloisons",
+        "fill": "remplissage (%)",
+        "moved": "masse fois trajet du centre de gravité, en t·m",
+        "moved_caption": "Voilà ce que déplace un freinage régulier, une fois le lait au repos. Le point est votre remplissage.",
+        "push_caption": "Dans le modèle, le lait pousse d’abord à peine, puis plus fort qu’une charge fixe. Le trait vertical est l’instant de l’image."
+      },
+      "play": {
+        "title": "Freiner",
+        "hint": "« Freiner » arrête le camion régulièrement ; l’image continue ensuite pendant 10 s. Tout changement le remet au début.",
+        "brake": "Freiner",
+        "ways": {
+          "low": "Presque vide",
+          "half": "À moitié pleine",
+          "high": "Presque pleine",
+          "full": "À ras bord"
+        },
+        "caption": "L’image roule avec le camion ; les traits sur la route sont espacés de 2 m. Le point est le centre de gravité du lait, le trait tireté au milieu sa place avant le freinage. En pointillé : la surface avec laquelle le lait serait au repos pendant le freinage. La citerne et le lait sont à l’échelle.",
+        "fill": "Remplissage de la citerne",
+        "fill_hint": "Part du volume ; à 100 % rien ne peut bouger",
+        "chambers": "Nombre de compartiments",
+        "chambers_hint": "Des cloisons étanches partagent la citerne en parties de même longueur",
+        "brake_m_s2": "Freinage",
+        "brake_m_s2_hint": "De combien de mètres par seconde le camion ralentit à chaque seconde",
+        "speed_km_h": "Vitesse",
+        "speed_km_h_hint": "La vitesse du camion avant le freinage",
+        "mass": "Lait dans la citerne",
+        "shift": "Le freinage avance son centre de",
+        "moved": "Cela déplace",
+        "solid": "Une charge fixe pousserait avec",
+        "peak": "Plus forte poussée du lait",
+        "period": "Un aller et retour",
+        "status": {
+          "ready": "Le camion roule régulièrement, le lait est à plat dans la citerne.",
+          "brake_front": "Le camion freine. Le lait le pousse vers l’avant avec {{push}} kN ; une charge fixe le ferait avec {{solid}} kN.",
+          "stand_full": "Le camion est arrêté, et le lait aussi : dans une citerne pleine, il n’a pas de place.",
+          "stand_front": "Le camion est arrêté. Le lait ballotte encore et le pousse vers l’avant avec {{push}} kN.",
+          "stand_back": "Le camion est arrêté. Le lait ballotte encore et le pousse vers l’arrière avec {{push}} kN."
+        }
+      },
+      "symbols": {
+        "alpha": "inclinaison de la surface par rapport à l’horizontale",
+        "a": "freinage",
+        "g": "accélération de la pesanteur, 9,81",
+        "B": "ce que le freinage déplace",
+        "m": "masse du lait",
+        "x": "trajet de son centre de gravité vers l’avant",
+        "T": "durée d’un aller et retour",
+        "l": "longueur du compartiment",
+        "h": "profondeur moyenne : section remplie divisée par la largeur de la surface",
+        "A": "section remplie en un endroit",
+        "Q": "lait qui y coule vers l’avant à chaque seconde",
+        "t": "temps",
+        "s": "position le long de la citerne",
+        "I": "mesure de la pression : section remplie fois profondeur de son centre"
+      },
+      "model": {
+        "intro": "Les freins retiennent le camion, pas le lait. Seule une paroi peut ralentir le lait, et pour cela il doit monter plus haut à l’avant qu’à l’arrière. Si le camion continue de freiner régulièrement, le lait se met au repos avec une surface inclinée.",
+        "tilt": "Plus on freine fort, plus la surface est raide. À 3 m/s², c’est 17° : sur 7,55 m de citerne, cela ferait 2,3 m de différence, plus que la hauteur de la citerne. Le lait touche alors le plafond à l’avant, et tout à l’arrière le fond est à nu.",
+        "moved": "Ce que le freinage déplace, c’est la masse du lait fois le trajet de son centre de gravité. Cela dit combien de charge supplémentaire le lait fait ainsi passer des roues arrière aux roues avant. 18,6 t·m agissent comme si l’on portait 18,6 t de 1 m vers l’avant. S’y ajoute ce que tout freinage reporte vers l’avant, même avec une charge fixe ; cette page ne le calcule pas.",
+        "swap": "Pourquoi est-ce à moitié plein que cela déplace le plus ? Le lait ne peut avancer que si de l’air recule. Sans lait, il n’y a rien à déplacer ; sans air, il n’y a pas de place. La citerne ronde a la même forme en haut et en bas ; 10 % de lait déplacent donc exactement autant que 90 %, et le maximum est au milieu.",
+        "push": "La poussée sur le camion est autre chose. Dans ce modèle, elle est presque nulle au début, car le lait continue simplement sa route. Puis la vague arrive : après 1,3 s, la citerne à moitié pleine pousse avec 67 kN, une charge fixe avec 37 kN. Cette poussée croît avec la masse. À 90 %, elle est de 138 kN ; ce n’est donc pas à moitié plein qu’elle est la plus forte.",
+        "beat": "Voilà le temps que met une vague basse pour un aller et retour. Dans la citerne à moitié pleine, c’est 5,4 s, plus que les 4,6 s qu’il faut au camion pour s’arrêter depuis 50 km/h.",
+        "after": "C’est pourquoi le lait ballotte encore quand le camion est déjà arrêté. Dans ce modèle, il le pousse avec 27 kN vers l’avant peu après l’arrêt, puis jusqu’à 20 kN vers l’arrière. Le manuel de conduite de l’État américain de l’Oregon avertit que, sur la glace, la vague peut pousser un camion arrêté dans un carrefour.",
+        "chambers": "Des cloisons aident, car elles raccourcissent le trajet. Avec quatre compartiments étanches, le même freinage déplace 1,4 au lieu de 18,6 t·m. Beaucoup de citernes ont plutôt des brise-lames percés de trous, qui ne font que ralentir le flux ; cette page ne les calcule pas.",
+        "real": "Or les citernes à lait sont souvent lisses à l’intérieur : aux États-Unis, dit le même manuel, des règles d’hygiène interdisent les brise-lames, car ils sont difficiles à nettoyer. Un rapport de 1985 pour le ministère américain des transports cite le ramassage du lait dans les fermes comme premier exemple du danger, parce qu’on y roule souvent avec une citerne en partie remplie.",
+        "to_coffee": "La même chose en petit, au rythme des pas :",
+        "to_seiche": "Et en grand, avec la même formule pour le rythme :",
+        "to_craneload": "Une autre charge qui reste en arrière au démarrage :"
+      },
+      "computed": {
+        "pieces": "La citerne mesure 7,55 m de long et 2,03 m de haut, comme dans une étude sur les camions-citernes. Elle est coupée en 96 morceaux. Pour chacun, l’ordinateur calcule combien de lait il contient et à quelle vitesse ce lait coule.",
+        "volume": "Le lait ne se perd pas : là où il en entre plus qu’il n’en sort, il monte.",
+        "momentum": "Le lait accélère là où la pression baisse vers l’avant, et partout à cause du freinage : vu du camion, il est tiré vers l’avant.",
+        "roof": "Quand le lait atteint le plafond, il ne peut plus monter, seule la pression monte. On calcule comme s’il y avait au-dessus de la citerne une fente très étroite où il continue de monter. La poussée est la pression sur les parois avant moins celle sur les parois arrière, en moyenne sur 0,1 s.",
+        "tested": "Avec la citerne remplie à 40, 60 et 80 % de sa hauteur, une vague basse fait 0,16, 0,21 et 0,27 aller et retour par seconde ; l’étude donne 0,16, 0,21 et 0,26. Avec deux fois plus de morceaux, ou une pression deux fois plus rapide là où la section est pleine, la plus forte poussée du réglage de départ change de moins de 10 %, le plus long trajet du centre de gravité de moins de 1 %.",
+        "left_out": "Absents du modèle : les éclaboussures et le choc dur de la vague contre la paroi, le frottement, les fonds bombés, les brise-lames percés, le ballottement latéral dans les virages et l’effet de la poussée sur la distance de freinage. En réalité, les parois retiennent aussi tout de suite le lait qui les touche ; la poussée ne part donc pas si près de zéro. Le lait compte comme aussi lourd que l’eau ; en réalité il est un peu plus lourd."
+      },
+      "sweet": {
+        "answer": "Quand cela ballotte, le lait et l’air échangent leurs places. L’échange est le plus grand quand il y a autant de l’un que de l’autre.",
+        "caption": "Le même freinage à 3 m/s², le lait au repos. Le point est son centre de gravité, le trait tireté le milieu de la citerne.",
+        "mirror": "Dans la citerne presque vide, peu de lait avance beaucoup ; dans la citerne presque pleine, beaucoup de lait avance à peine. Les deux déplacent autant, 6,8 t·m. À moitié plein, c’est 18,6 t·m.",
+        "price": "À ras bord, rien ne se déplace, mais le camion n’en est pas facile à arrêter pour autant : toute la charge pousse avec 73 kN au freinage, deux fois plus que ne le ferait la moitié si elle était fixe."
+      }
+    },
+    "checks": {
+      "cases": {
+        "tanker": {
+          "low": {
+            "title": "Remplie à 40 % de la hauteur : 0,16 fois par seconde",
+            "setting": "Hauteur du lait 40 % du diamètre, un seul compartiment.",
+            "reads": "Kandasamy et al. : Abramson donne 0,16 Hz pour une citerne ronde à fonds plats.",
+            "why": "Vérifie le rythme avec peu de lait. La source donne deux décimales, d’où une marge de 3 %."
+          },
+          "middle": {
+            "title": "Remplie à 60 % de la hauteur : 0,21 fois par seconde",
+            "setting": "Hauteur du lait 60 % du diamètre, un seul compartiment.",
+            "reads": "Kandasamy et al. : Abramson donne 0,21 Hz pour une citerne ronde à fonds plats.",
+            "why": "Vérifie le rythme au-dessus du milieu, où la surface redevient plus étroite. Marge de 3 %."
+          },
+          "high": {
+            "title": "Remplie à 80 % de la hauteur : 0,26 fois par seconde",
+            "setting": "Hauteur du lait 80 % du diamètre, un seul compartiment.",
+            "reads": "Kandasamy et al. : Abramson donne 0,26 Hz pour une citerne ronde à fonds plats.",
+            "why": "Vérifie le rythme avec du lait profond. La formule des ondes longues donne un peu trop, 0,27, d’où une marge de 5 %."
+          },
+          "full": {
+            "title": "Une citerne pleine ne déplace rien",
+            "setting": "Citerne à ras bord, freinage à 3 m/s².",
+            "reads": "Wikipédia, à propos des navires : si une citerne est vide ou pleine, le centre de gravité ne change pas.",
+            "why": "Vérifie le bout de la courbe. Il ne doit rien rester."
+          },
+          "balance": {
+            "title": "Le lait incliné pousse avec m·a",
+            "setting": "Citerne à moitié pleine, freinage à 3 m/s², le lait au repos.",
+            "reads": "Bar-Meir : dans une citerne accélérée, la surface se met en travers de la direction commune de la pesanteur et de l’accélération.",
+            "why": "Vérifie que l’inclinaison et le remplissage vont ensemble, par un nombre qui ne vient pas de l’inclinaison.",
+            "step": "Le lait ralentit avec le camion, les parois doivent donc le retenir avec la masse fois le freinage : 12,2 t fois 3 m/s². La vérification additionne la pression sur la paroi avant et sur la paroi arrière en 20 000 bandes et fait la différence. La surface est calculée en 200 morceaux, d’où une marge d’un dix-millième."
+          },
+          "swap": {
+            "title": "30 % de lait déplacent autant que 70 %",
+            "setting": "Citerne pleine à 30 %, freinage à 3 m/s², le lait au repos.",
+            "reads": "Bar-Meir : dans une citerne accélérée, la surface est un plan incliné.",
+            "why": "Vérifie l’astuce de la page : le lait et l’air échangent leurs places.",
+            "step": "Retournez la citerne à 30 % de lait et échangez le lait et l’air : vous avez la citerne à 70 %. Ce que le lait déplace vers l’avant, l’air le déplace vers l’arrière ; la masse fois le trajet doit donc être la même."
+          }
+        }
+      },
+      "symbols": {
+        "tanker_f": "ballottements par seconde, un aller et retour",
+        "tanker_g": "accélération de la pesanteur",
+        "tanker_h": "profondeur moyenne : section remplie divisée par la largeur de la surface",
+        "tanker_l": "longueur du compartiment",
+        "tanker_B": "masse fois trajet du centre de gravité",
+        "tanker_F": "poussée du lait sur le camion",
+        "tanker_m": "masse du lait",
+        "tanker_a": "freinage",
+        "tanker_B30": "masse fois trajet à 30 % de remplissage",
+        "tanker_B70": "masse fois trajet à 70 % de remplissage"
+      }
+    }
+  }
+}

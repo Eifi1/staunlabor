@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "magnetpendulum": {
+      "at": {
+        "setup": "An iron ball hangs on a long string over three equally strong magnets. You pull it aside and let it go. It swings, turns off now to one magnet, now to another, slows down and stops above one of the three.",
+        "again": "Let it go once more, as nearly as you can from the same spot, and it often ends above another. So here two balls are let go at once, almost from the same spot. They do not disturb each other."
+      },
+      "view_table": "Three magnets A, B and C from above and two balls with their paths",
+      "view_map": "Map of starts, each spot in the colour of the magnet above which the ball ends",
+      "view_share": "Four bars: how many starts end elsewhere when moved by 10 mm, 1 mm, 0.1 mm and 0.01 mm",
+      "play": {
+        "title": "Let go of two balls",
+        "hint": "“Let go” frees both balls. Choose the spot with the sliders or with a tap on the map.",
+        "release": "Let go",
+        "starts": {
+          "wild": "Wild start",
+          "beside": "Beside a magnet",
+          "balance": "On a knife edge",
+          "far": "From far out"
+        },
+        "nudge": "Second ball this far right of the first",
+        "x_cm": "Start to the right",
+        "x_cm_hint": "From the middle; magnet A lies on the right",
+        "y_cm": "Start upwards",
+        "y_cm_hint": "From the middle, in the picture; magnet C lies above, B below",
+        "damping": "Friction α",
+        "damping_hint": "Without a unit; 0.2 is the value of the paper this page follows",
+        "height_cm": "Height over the magnets",
+        "height_cm_hint": "Lower means: the magnets grip harder",
+        "width": "Width of the map",
+        "caption_table": "Seen from above, the string comes towards you. The first ball is filled, its path a solid line; the second is hollow, its path dashed. The cross is where the first one starts. The paths are drawn until the balls are caught.",
+        "caption_map": "Each spot has the colour of the magnet above which a ball let go there stops. The ring is your start. A narrower map shows its surroundings enlarged.",
+        "caption_share": "Of 400 starts spread over a square of 40 cm: for so many the magnet changes when they are moved to the left or to the right by the length given. Computed for your friction and height; your distance is framed.",
+        "caught": "First ball caught after",
+        "twin_caught": "Second ball caught after",
+        "parted": "More than 2 cm apart for the first time after",
+        "changes": "Changes of the nearest magnet until then",
+        "rest": "First ball at rest to 1 mm after",
+        "settled": "At rest to 1/100 mm after",
+        "rest_place": "Its place at the end, from the middle",
+        "half": "At the end the energy above the resting value halves in",
+        "status": {
+          "ready": "Two balls are waiting, the second {{nudge}} to the right of the first. Above which magnet will they stop?",
+          "open": "After {{time}} s nothing is decided: neither ball is caught.",
+          "one": "The first ball is caught: it cannot get away from magnet {{magnet}} any more. The second is still free.",
+          "two": "The second ball is caught: it cannot get away from magnet {{twin}} any more. The first is still free.",
+          "same": "Both balls are caught above magnet {{magnet}}. {{nudge}} between them at the start made no difference here.",
+          "other": "The first ball is caught above magnet {{magnet}}, the second above magnet {{twin}}. At the start {{nudge}} lay between them.",
+          "edge_both": "Both balls stay balanced between the magnets. In reality a breath would do, and a magnet would fetch them.",
+          "edge_first": "The first ball stays balanced between the magnets; in reality a breath would do, and a magnet would fetch it. The second is caught above magnet {{twin}}.",
+          "edge_second": "The second ball stays balanced between the magnets; in reality a breath would do, and a magnet would fetch it. The first is caught above magnet {{magnet}}."
+        }
+      },
+      "model": {
+        "intro": "Three things act on the ball: its weight pulls it back to the middle, each magnet pulls it towards itself, and friction slows it. Because the string is long, it moves almost in a plane. There is no chance in the calculation: the same start always gives the same path.",
+        "motion": "The ball’s acceleration has three parts: back to the middle, the more the further out it is; against its motion, the more the faster it goes; and towards each of the three magnets. A dot over a letter means its change in time, two dots the change of that.",
+        "pulls": "Close to a magnet all is clear: that one wins. Further out the ball passes places where two magnets pull almost equally hard. There a tiny difference decides which way it turns off, and so the difference grows. At the wild start the two balls lie 1 mm apart. After 2.0 s it is more than 2 cm, and they end above A and B. With 0.1 mm between them both end above A.",
+        "energy": "The ball’s energy: its motion, its height on the string and the attraction of the three magnets. Friction only ever lowers it.",
+        "caught": "Between two magnets lies a pass, as between two valleys. Once the energy no longer suffices for the pass, the ball is caught. At the wild start that is so after 2.3 s; at rest to 1 mm it is only after 10.0 s. In the end it does not stand exactly above the magnet but 5 mm nearer to the middle, since its weight and the other two pull it there.",
+        "uncertain": "If the start is known only to within ε, it stays open for a share f of the starts which magnet wins. If the borders between the colours were smooth lines, θ would be 1: ten times more exact would mean ten times fewer doubts.",
+        "smooth": "Here precision helps less: from 1 mm to 0.1 mm the share falls only from 41.8 % to 11.5 %. Motter, Gruiz, Károlyi and Tél (2013), whose model this page follows, found θ = 0.70 along a line of starts, and 0.85 to 0.87 for much finer differences. The map looks like a fractal, which shows new folds at every magnification. By their work it is none at the very smallest scales: friction takes the ball’s energy, it cannot turn off any number of times, and the borders become ever sparser with magnification.",
+        "to_chaos": "Small differences also grow for a pendulum on a pendulum, though there it is not the place at the end that counts:",
+        "to_mandelbrot": "An edge that shows something new at every magnification:"
+      },
+      "symbols": {
+        "r": "place of the ball, from the middle (in magnet spacings)",
+        "ri": "place of magnet i (in magnet spacings)",
+        "D": "distance of the ball from magnet i (in magnet spacings)",
+        "omega": "angular frequency of the swing without magnets (per unit of time)",
+        "alpha": "friction (per unit of time)",
+        "d": "height of the ball over the magnets (in magnet spacings)",
+        "E": "energy of the ball (in units of the calculation)",
+        "v": "speed of the ball (magnet spacings per unit of time)",
+        "r_len": "distance of the ball from the middle (in magnet spacings)",
+        "f": "share of the starts whose outcome is open",
+        "eps": "how inexactly the start is known",
+        "theta": "how well precision pays",
+        "tau": "unit of time of the calculation",
+        "L": "length of the pendulum",
+        "g": "gravitational acceleration",
+        "h": "duration of a step (in units of time)"
+      },
+      "computed": {
+        "units": "The page solves the equations of Motter, Gruiz, Károlyi and Tél with their values ω₀ = 0.5, α = 0.2 and d = 0.3. They have no centimetres. We assume that the magnets lie 10 cm apart and that the pendulum is 2 m long. The ball then hangs 3 cm over the magnets, and one magnet pulls it sideways with at most 0.86 times its weight.",
+        "time": "A unit of time of the calculation then lasts 0.226 s. Without magnets the pendulum would take 2.84 s to swing there and back.",
+        "step": "The calculation goes in small steps, by the method of Runge and Kutta. The nearer the nearest magnet, the shorter the step; both numbers are in the units of the calculation.",
+        "rounding": "The computer rounds too, and no step is quite exact. That acts like a tiny push: with other steps, some balls that start close to a border end above another magnet. The colour of a single dot in the wild regions is therefore no proof.",
+        "left_out": "Left out are the arc on which the ball rises as it swings out, the shape of the magnets (here they are points), what they do to the iron itself, eddy currents, draughts and a jerk of the hand. With a real pendulum all this is added."
+      },
+      "sweet": {
+        "answer": "Sometimes. Close to a magnet the outcome is certain. In many other places one would have to know the start far more exactly than a hand can hit it. In the model the outcome is fixed by the start all the same: it is not the pendulum that is uncertain but our knowledge of the start.",
+        "price": "Aiming better helps less than one thinks. Move 400 starts by 1 cm to the left or to the right, and for 79 % the magnet changes. With 1 mm it is 41.8 %, with 0.1 mm 11.5 % and with 0.01 mm still 2.5 %.",
+        "friction": "With more friction the pendulum becomes more predictable: at α = 0.4 and a shift of 1 mm it is 9.5 %, at α = 0.15 on the other hand 59.3 %. A ball that is slowed strongly is caught before it could turn off often."
+      }
+    },
+    "checks": {
+      "cases": {
+        "magnetpendulum": {
+          "settle": {
+            "title": "At rest after 21.2 s",
+            "setting": "Start 10 cm left of the middle and 40 cm below it, friction 0.2, height 3 cm.",
+            "reads": "Motter and others, Fig. 4(a): from this start the ball needs 94 units of time until place and speed are right to a ten-thousandth.",
+            "why": "Tests the whole run against someone else’s calculation. The value is read off the figure, so 1 % is allowed."
+          },
+          "band": {
+            "title": "The same start ends above magnet A",
+            "setting": "Start 10 cm left of the middle and 40 cm below it.",
+            "reads": "Motter and others, Fig. 4(a): the strip of colour above the curve has the colour of the first magnet there.",
+            "why": "Tests that the ball ends above the same magnet although it starts far away and on the other side."
+          },
+          "three": {
+            "title": "Three places, no fourth",
+            "setting": "60 starts spread over the square of 40 cm.",
+            "reads": "Motter and others: the pendulum has three stable points of rest.",
+            "why": "Tests that no ball stays hanging in the middle. At a greater height there would be a fourth place there."
+          },
+          "half": {
+            "title": "The energy above the resting value halves in 0.782 s",
+            "setting": "The wild start, from when the ball is at rest to 1 mm.",
+            "reads": "Motter and others: after a long time the energy falls at the rate α. Meant here is what is still left above the energy of the ball at rest.",
+            "why": "Tests the friction and the unit of time."
+          },
+          "rest": {
+            "title": "Place of rest 5.28 cm from the middle",
+            "setting": "The wild start, height 3 cm.",
+            "reads": "Motter and others: the forces on the ball.",
+            "why": "Tests the forces without the time: the run must end where they cancel.",
+            "step": "At the place of rest the force is naught. On the line through the middle and one magnet the two others pull equally hard, and one equation with one unknown is left. Its solution is 0.528 magnet spacings; the magnet itself lies at 0.577."
+          },
+          "balance": {
+            "title": "Balanced 0.77 cm beside the middle",
+            "setting": "Start 10 cm left of the middle, equally far from magnets B and C.",
+            "reads": "Motter and others: on the axes of symmetry there are points of rest that are not stable.",
+            "why": "Tests the pass by which the page judges whether a ball is caught.",
+            "step": "The same equation has a second solution on the other side of the middle, x = −0.0770 magnet spacings. There B and C pull equally hard, and A and the weight hold against them. Only a ball that starts exactly on the line stays there."
+          }
+        }
+      },
+      "symbols": {
+        "magnetpendulum_tau": "unit of time of the calculation",
+        "magnetpendulum_omega": "angular frequency without magnets (per unit of time)",
+        "magnetpendulum_x": "place on the line through magnet A (in magnet spacings)",
+        "magnetpendulum_a": "distance of a magnet from the middle, 0.577 magnet spacings",
+        "magnetpendulum_d": "height over the magnets (in magnet spacings)",
+        "magnetpendulum_t": "time until the ball is at rest",
+        "magnetpendulum_n": "number of the magnet, 1 for A",
+        "magnetpendulum_N": "number of places where balls end",
+        "magnetpendulum_half": "time in which the energy above the resting value halves",
+        "magnetpendulum_alpha": "friction (per unit of time)"
+      }
+    }
+  }
+}

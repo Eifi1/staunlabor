@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "freereturn": {
+      "at": {
+        "apollo": "Nell’aprile 1970, in viaggio verso la Luna, un serbatoio di ossigeno dell’Apollo 13 cedette. Di allunare non se ne parlava più. Ma l’astronave era già sulla rotta per allunare, e da lì nessuna via porta a casa da sola. Cinque ore e mezza dopo l’equipaggio accese per 34 secondi il motore del modulo lunare.",
+        "picture": "Qui vola lei su quella via. L’immagine gira con la Luna, perciò Terra e Luna vi stanno ferme e il percorso sembra un otto. All’inizio l’astronave manca la Terra. Trova la spinta che la riporta a casa?"
+      },
+      "view_scene": "Il percorso dell’astronave dalla Terra intorno alla Luna e ritorno, sotto la Terra e la Luna da vicino",
+      "view_chart": "Distanza a cui l’astronave arriva alla Terra, secondo la spinta",
+      "view_mirror": "Il ritorno libero con la linea dalla Terra alla Luna come specchio e, tratteggiata, la rotta per allunare",
+      "scene": {
+        "earth": "Terra",
+        "moon": "Luna",
+        "turn": "Rotta per allunare",
+        "push": "Spinta",
+        "hour": "{{hour}} h dopo la partenza",
+        "moon_struck": "Luna: schianto",
+        "moon_height": "Luna: a {{height}} km",
+        "earth_never": "Terra: mai",
+        "earth_height": "Terra: a {{height}} km",
+        "earth_angle": "Terra: angolo {{angle}}°",
+        "out": "andata",
+        "back": "ritorno",
+        "caption": "Sopra, tutto il percorso, con Terra e Luna disegnate più grandi del vero. Sotto, i due estremi da vicino, in scala. L’orologio rallenta vicino alla Terra e alla Luna."
+      },
+      "chart": {
+        "height": "Altezza sopra la Terra, 1000 km",
+        "push": "Spinta, m/s",
+        "caption": "A che altezza l’astronave arriva alla Terra. La linea verticale segna la spinta che la riporta a casa, il punto la sua. Sotto la linea tratteggiata punta nel suolo. Dove la curva manca, l’astronave si schianta sulla Luna."
+      },
+      "play": {
+        "title": "Riporti a casa l’astronave",
+        "hint": "Faccia volare l’astronave e regoli la spinta. Decidono pochi centimetri al secondo.",
+        "home": "Rotta verso casa",
+        "course": "Rotta",
+        "courses": {
+          "landing": "Allunaggio",
+          "free": "Ritorno libero"
+        },
+        "push": "Spinta in avanti",
+        "push_hint": "Sotto zero la spinta frena.",
+        "push_at": "Ora della spinta",
+        "push_at_hint": "Per l’Apollo 13 fu 58,8 h dopo l’inizio del calcolo.",
+        "distance": "Distanza della Luna",
+        "distance_hint": "In media 384 400 km, per l’Apollo 13 circa 404 400 km.",
+        "aim": "Altezza del ritorno libero sulla Luna",
+        "aim_hint": "Da questa via si stacca la rotta per allunare.",
+        "needed_tile": "Spinta necessaria",
+        "needed_none": "nessuna spinta su questa scala",
+        "window_tile": "Margine",
+        "flight_tile": "Tempo di volo",
+        "alone_tile": "Senza Luna, di ritorno dopo",
+        "launch_tile": "Velocità alla partenza",
+        "status": {
+          "home": "A casa: dopo {{hours}} h l’astronave incontra l’aria a {{angle}}°, entro il margine sicuro.",
+          "steep": "Troppo ripido: dopo {{hours}} h l’astronave incontra l’aria a {{angle}}°. Verrebbe frenata con troppa forza.",
+          "shallow": "Troppo piatto: dopo {{hours}} h l’astronave sfiora l’aria a {{angle}}°. Forse non la trattiene.",
+          "miss": "Mancata: dopo {{hours}} h l’astronave passa a {{height}} km sopra la Terra.",
+          "moon": "Schianto: dopo {{hours}} h l’astronave si schianta sulla Luna."
+        }
+      },
+      "model": {
+        "intro": "A motore spento solo Terra e Luna attirano l’astronave. La pagina calcola in un’immagine che gira con le due. In essa si aggiungono due forze apparenti, la centrifuga e quella di Coriolis.",
+        "forces": "L’accelerazione dell’astronave: prima la forza di Coriolis e la centrifuga, poi l’attrazione della Terra e quella della Luna.",
+        "mirror_intro": "Queste equazioni hanno una simmetria. Se si specchia un percorso sulla linea dalla Terra alla Luna e si inverte il tempo, si ottiene ancora un percorso possibile. Nel 1963 A. J. Schwaniger della NASA vi basò le sue tabelle dei ritorni liberi.",
+        "mirror": "A ogni percorso corrisponde il suo riflesso, percorso all’indietro.",
+        "air_intro": "Vicino alla Terra conta quasi solo la sua attrazione. Dal punto più basso del percorso segue con quale pendenza e velocità l’astronave incontra l’aria, a 122 km di quota.",
+        "air": "Il momento angolare e l’energia si conservano: legano il punto più basso al bordo dell’aria.",
+        "corridor": "In questa pagina è sicuro un angolo da 5,25° a 7,34°, il margine di un rapporto della NASA sull’Apollo 11. Più piatto, l’astronave rischia di uscire di nuovo dall’aria; più ripido, viene frenata con più di dodici volte la gravità terrestre.",
+        "alone_intro": "Senza la Luna l’astronave seguirebbe una lunga ellisse intorno alla Terra.",
+        "alone": "La velocità alla partenza dà il semiasse maggiore, e questo il periodo: qui 386 h, cioè 16 giorni invece di 6,4.",
+        "real": "In questo modello all’astronave servono 12,1 m/s; all’Apollo 13 ne servirono 11,5 m/s. I due valori non possono coincidere del tutto, perché il percorso vero non stava in un piano. Conta anche la distanza della Luna: alla sua distanza media il modello chiederebbe 15,3 m/s.",
+        "to_lagrange": "In un’immagine così, che gira con due corpi, ci sono anche posti dove stare fermi:",
+        "to_moonlanding": "Per che cosa era stato costruito davvero il motore del modulo lunare:"
+      },
+      "computed": {
+        "steps": "Il percorso nasce passo per passo secondo Runge e Kutta. I passi sono brevi vicino alla Terra e alla Luna e lunghi in mezzo. La partenza è a 6555 km dal centro della Terra. Dopo 28 h una piccola spinta mette l’astronave sulla rotta per allunare, che passa a 117 km sopra la Luna.",
+        "newton": "Il metodo di Newton trova la spinta necessaria. Percorre la via fino in fondo, misura quanto l’arrivo si scosta da 6,5° e corregge la spinta.",
+        "left_out": "Sono tralasciati il Sole, lo schiacciamento della Terra e l’ellisse dell’orbita lunare. Tutto sta in un piano e ogni spinta agisce in un istante, nella direzione del volo. L’Apollo 13 accese ancora il motore dopo la Luna e così arrivò circa nove ore prima."
+      },
+      "sweet": {
+        "mirror": "Il trucco è uno specchio. Chi attraversa ad angolo retto, dietro la Luna, la linea che viene dalla Terra, torna sul riflesso del percorso di andata, fino alla Terra. Per incontrare l’aria e non passarle appena sopra, il ritorno libero la attraversa storto di meno di 0,1°. La rotta per allunare la attraversa storta di soli 3°, e già passa a 14 500 km dalla Terra.",
+        "caption": "Il ritorno libero, specchiato sulla linea dalla Terra alla Luna. Tratteggiata, la rotta per allunare.",
+        "early": "Basta una piccola spinta perché restano giorni in cui può fare effetto. Più si aspetta, più costa: in questo modello 5 m/s dopo 28 h, 12 m/s dopo 58,8 h e 47 m/s dopo 76 h, poco prima della Luna. La spinta dopo 58,8 h deve essere giusta entro 7 cm/s.",
+        "moon": "La Luna non trattiene l’astronave, la devia soltanto. Senza di essa tornerebbe lo stesso, ma solo dopo 16 giorni."
+      },
+      "symbols": {
+        "place": "posizione dell’astronave dal centro comune, la Luna a destra",
+        "omega": "velocità angolare con cui girano Terra e Luna",
+        "mu": "costante di gravitazione per massa, di Terra e Luna",
+        "mu_earth": "costante di gravitazione per la massa della Terra",
+        "bodies": "posizioni di Terra e Luna sulla linea",
+        "r": "distanza dell’astronave da Terra e Luna",
+        "t": "tempo, contato dall’attraversamento della linea",
+        "gamma": "angolo con cui l’astronave incontra l’aria, rispetto all’orizzontale",
+        "air": "distanza dal centro della Terra e velocità al bordo dell’aria",
+        "lowest": "distanza dal centro della Terra e velocità nel punto più basso",
+        "a": "semiasse maggiore dell’ellisse",
+        "start": "distanza dal centro della Terra e velocità alla partenza",
+        "T": "periodo sull’ellisse",
+        "push": "spinta, prima e dopo una correzione",
+        "off": "quanto l’arrivo manca il bersaglio, come momento angolare per massa"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "freereturn_flight": "tempo di volo dalla Terra alla Terra",
+        "freereturn_start_speed": "velocità all’inizio del calcolo",
+        "freereturn_burnt_speed": "velocità dell’Apollo 13 alla fine dell’accensione verso la Luna",
+        "freereturn_burnt_far": "distanza dal centro della Terra alla fine dell’accensione",
+        "freereturn_start_far": "distanza dal centro della Terra all’inizio del calcolo, 6555 km",
+        "freereturn_mu": "costante di gravitazione per la massa della Terra",
+        "freereturn_push": "spinta che riporta a casa l’astronave",
+        "freereturn_air_speed": "velocità al bordo dell’aria, a 122 km di quota",
+        "freereturn_half": "semiasse maggiore dell’ellisse",
+        "freereturn_alone": "periodo senza la Luna"
+      },
+      "cases": {
+        "freereturn": {
+          "transit": {
+            "title": "Ritorno libero: circa 139 h",
+            "setting": "Ritorno libero a 200 km sulla Luna, Luna a 384 400 km.",
+            "reads": "Schwaniger: se la via passa a poche centinaia di chilometri dalla Luna, il volo dura circa da 138 a 140 ore.",
+            "why": "Verifica tutto il percorso con il calcolo che fece conoscere il ritorno libero. È ammesso l’intervallo della fonte."
+          },
+          "start_speed": {
+            "title": "Velocità alla partenza: 10,97 km/s",
+            "setting": "Rotta per allunare senza altra spinta, Luna a 404 400 km.",
+            "reads": "Tabella della NASA: alla fine dell’accensione verso la Luna l’Apollo 13 era a 182,445 miglia nautiche di quota e andava a 35 538,4 ft/s.",
+            "why": "Verifica che l’astronave parta con lo slancio giusto. La pagina dà 10,96 km/s.",
+            "step": "Alla fine dell’accensione l’Apollo 13 era già più in alto dell’inizio del calcolo. Con la conservazione dell’energia se ne riporta la velocità a 6555 km dal centro della Terra."
+          },
+          "rescue": {
+            "title": "La spinta verso casa: 11,5 m/s",
+            "setting": "Rotta per allunare senza altra spinta, Luna a 404 400 km.",
+            "reads": "Rapporto della NASA: 61 ore e 29 minuti dopo il decollo il motore del modulo lunare riportò l’astronave sul ritorno libero con 38 ft/s. La tabella indica 37,8 ft/s.",
+            "why": "Verifica il cuore della pagina. Il modello chiede 12,05 m/s, il 5% in più. È ammesso il 6%, perché la spinta vera portò il percorso anche fuori dal piano. Quanto i due siano vicini dipende dalla distanza della Luna."
+          },
+          "coast_home": {
+            "title": "Di ritorno dopo 149 h",
+            "setting": "Rotta per allunare, spinta di 12,05 m/s dopo 58,8 h.",
+            "reads": "Rapporto della NASA: con questa sola spinta l’astronave sarebbe scesa nell’Oceano Indiano dopo circa 152 ore. Quel tempo conta dal decollo; l’accensione verso la Luna finì dopo 2 h 41 min 47 s.",
+            "why": "Verifica tutto il viaggio di ritorno. Il modello impiega 154,5 h, il 3% in più: passa più alto sulla Luna, la cui orbita nel modello è un cerchio. È ammesso il 5%."
+          },
+          "air_speed": {
+            "title": "Al bordo dell’aria: 11,04 km/s",
+            "setting": "Rotta per allunare, spinta di 12,05 m/s dopo 58,8 h.",
+            "reads": "Tabella della NASA: la capsula entrò nell’aria a 400 000 piedi di quota con 36 210,6 ft/s.",
+            "why": "Verifica la fine del percorso. La pagina dà 11,01 km/s. È ammesso mezzo per cento, perché l’Apollo 13 aveva accelerato ancora dopo la Luna."
+          },
+          "no_moon": {
+            "title": "A mano: 16 giorni senza la Luna",
+            "setting": "Rotta per allunare senza altra spinta, Luna a 404 400 km.",
+            "reads": "Due formule: v² = GM (2/r − 1/a) per l’ellisse e T = 2π √(a³/GM) per il suo periodo.",
+            "why": "Verifica il tempo senza la Luna: 386,1 h. Tanto resterebbe altrimenti in viaggio l’astronave con lo stesso slancio.",
+            "step": "Dalla velocità di partenza della pagina, a 6555 km dal centro della Terra, segue il semiasse di 269 200 km, e da questo il periodo."
+          }
+        }
+      }
+    }
+  }
+}

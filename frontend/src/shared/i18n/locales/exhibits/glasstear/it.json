@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "glasstear": {
+      "at": {
+        "drop": "Se si fa gocciolare vetro fuso nell’acqua fredda, si solidifica in una goccia con una coda lunga e sottile. Si può colpirne la testa con un piccolo martello, e resta intera. Ma se si taglia la coda vicino alla testa, tutto va in frantumi in un colpo solo, in briciole e polvere.",
+        "page": "Ecco una goccia di questo tipo, con la testa aperta. La metà inferiore mostra dove il vetro è compresso (blu) e dove è tirato (arancione), quella superiore quanto è caldo. Colpisca, oppure lasci raffreddare una goccia nuova."
+      },
+      "view_drop": "Goccia di vetro con la coda, la testa aperta: sopra la temperatura, sotto la compressione e la trazione nel vetro",
+      "view_chart": "Grafico: tensione nella testa dalla superficie al centro; nella goccia fredda compressione fuori, trazione dentro",
+      "view_skin": "Grafico: la pelle compressa è circa un settimo dello spessore del vetro; la stessa crepa resta al suo interno nella testa e la supera nella coda",
+      "play": {
+        "title": "Colpire, incidere, raffreddare",
+        "hint": "Colpisca la testa, poi incida la coda, con una crepa della stessa profondità. Poi cambi la profondità e gli spessori.",
+        "strike_head": "Colpire la testa",
+        "nick_tail": "Incidere la coda",
+        "depth": "Profondità della crepa",
+        "depth_hint": "Fin qui arriva la crepa lasciata dal colpo o dalla lama. La pagina non calcola quanto penetra un dato colpo.",
+        "head": "Spessore della testa",
+        "tail": "Spessore della coda",
+        "tail_hint": "Nel punto in cui viene incisa. Le gocce vere hanno code da 0,5 a 3 mm. L’estremità sottile è quasi priva di tensione: in uno studio le gocce andavano in frantumi solo quando la coda veniva tagliata vicino alla testa.",
+        "cooling": "Raffreddamento",
+        "cooling_hint": "È il calore che l’acqua porta via per metro quadrato e grado. Valori tipici sono da 500 a 10 000 per l’acqua e da 10 a 100 per l’aria. Il valore per questa goccia è ipotizzato.",
+        "caption": "Testa, coda e crepa sono ingrandite allo stesso modo, ma la coda è disegnata troppo corta: le gocce intere sono lunghe circa 10 cm. Per la coda è calcolato solo lo spessore della pelle compressa, non la tensione. Qui la rottura corre oltre 30 000 volte più lenta che nella realtà; numero e grandezza dei pezzi sono disegnati liberamente.",
+        "chart_caption": "La tensione nella testa: sopra la linea centrale tira, sotto comprime. La barra spessa è una crepa della profondità scelta nella testa, il punto mostra che cosa c’è alla sua punta.",
+        "status": {
+          "hot": "Il vetro fuso tocca l’acqua a {{hot}} °C. Non c’è ancora tensione.",
+          "runny": "Dopo {{seconds}} s: {{outer}} °C fuori, {{inner}} °C dentro. Il vetro scorre ancora ovunque, senza tensione.",
+          "shell": "Dopo {{seconds}} s: la pelle è solida, il centro a {{inner}} °C scorre ancora. La superficie è compressa con {{squeeze}} MPa.",
+          "frozen": "Dopo {{seconds}} s: tutto è solido. Il nucleo continua a restringersi e stringe la pelle, ora con {{squeeze}} MPa.",
+          "cold": "La goccia è fredda. La superficie è compressa con {{squeeze}} MPa, il centro è tirato con {{pull}} MPa. Colpisca!",
+          "head_holds": "La testa regge. La crepa è profonda {{depth}} mm e finisce nella pelle compressa, spessa {{skin}} mm, che la tiene chiusa.",
+          "head_bursts": "La goccia va in frantumi. La crepa nella testa è profonda {{depth}} mm, la pelle compressa solo {{skin}} mm: è nel nucleo tirato e attraversa tutto in circa {{micro}} milionesimi di secondo.",
+          "tail_holds": "La coda regge. La crepa è profonda {{depth}} mm e finisce nella pelle compressa, che qui è spessa {{skin}} mm.",
+          "tail_bursts": "La goccia va in frantumi. La crepa nella coda è profonda {{depth}} mm, la pelle compressa solo {{skin}} mm: è nel nucleo tirato e attraversa tutto in circa {{micro}} milionesimi di secondo.",
+          "pulled": "Dopo {{seconds}} s: la pelle è solida e vuole restringersi, ma il centro caldo ({{inner}} °C) la tiene larga. Per un momento la superficie è tirata con {{skin_pull}} MPa."
+        },
+        "tiles": {
+          "squeeze": "Compressione in superficie",
+          "pull": "Trazione al centro",
+          "head_skin": "Pelle compressa, testa",
+          "tail_skin": "Pelle compressa, coda",
+          "bears": "Trazione che la pelle regge",
+          "frozen": "Centro solido dopo"
+        }
+      },
+      "scene": {
+        "above": "Sopra: fuori {{outer}} °C, dentro {{inner}} °C",
+        "below": "Sotto: fuori {{outer}} MPa, dentro {{inner}} MPa",
+        "squeezed": "compresso",
+        "pulled": "tirato"
+      },
+      "chart": {
+        "axis_y": "Tensione in MPa",
+        "pulled": "tirato",
+        "squeezed": "compresso",
+        "axis_x": "Profondità sotto la superficie in mm"
+      },
+      "skin": {
+        "axis_y": "Profondità in mm",
+        "bursts": "si frantuma",
+        "holds": "regge",
+        "tail": "coda",
+        "head": "testa",
+        "axis_x": "Spessore del vetro in mm",
+        "caption": "La stessa crepa di 0,3 mm in una coda spessa 1 mm e in una testa spessa 10 mm. In blu la pelle compressa."
+      },
+      "model": {
+        "outside_in": "Il vetro fuso cade nell’acqua e la sua pelle si solidifica per prima. Dentro il vetro è ancora caldo e scorre. Nel modello la pelle è solida dopo poco più di un secondo, il centro solo dopo 8,7 s.",
+        "core": "Raffreddandosi, il nucleo vuole restringersi ancora, ma è attaccato alla pelle, già solida. La stringe e viene a sua volta tirato. Nella goccia fredda restano così 642 MPa di compressione in superficie e 556 MPa di trazione al centro.",
+        "flaws": "Il vetro si rompe per lo più a partire da una crepa sottile in superficie, che una trazione apre. Nella pelle compressa la crepa è tenuta chiusa: una trazione da fuori deve prima annullare la compressione, poi può aprire qualcosa.",
+        "bears": "Questa è la trazione da fuori che la pelle regge nel modello: i 45 MPa che il vetro comune regge a flessione, più la compressione già presente. Insieme fanno 687 MPa, poco più di quindici volte tanto.",
+        "burst": "Nel nucleo è il contrario. Lì il vetro è già tirato senza che nessuno faccia nulla. Una crepa che arriva fin lì viene aperta a forza, prosegue da sola, si ramifica e disfa tutta la goccia.",
+        "time": "Su gocce di vetro comune sono stati misurati 2084 m/s, con un’incertezza di 107 m/s. Per 10 cm, la lunghezza dell’intera goccia, la rottura impiega quindi circa 48 milionesimi di secondo.",
+        "panes": "I vetri temprati, come i finestrini laterali di molte auto, funzionano allo stesso modo. Si raffreddano con l’aria e la loro tensione è molto minore. Una lastra di 5 mm con una trazione interna di 50 MPa si disfa in briciole grandi all’incirca quanto il suo spessore.",
+        "link_glassbreak": "Come un suono possa rompere un bicchiere lo mostra"
+      },
+      "computed": {
+        "ball": "Nel modello la testa è una sfera di 60 gusci. Entra a 1000 °C in acqua a 20 °C, e in 600 passi di tempo si calcola come il calore va verso l’esterno.",
+        "heat": "Un guscio si raffredda quando esce più calore di quanto ne entri. In superficie, più è ancora calda, più calore porta via l’acqua.",
+        "freeze": "A 564 °C il vetro del modello si solidifica di colpo. Sopra scorre, sotto è elastico. Da fuso si restringe per ogni grado tre volte più che da solido. A ogni passo il guscio solido e il nucleo che scorre devono continuare a combaciare, e quello che serve si aggiunge alla tensione. Se il vetro fuso si restringesse solo quanto quello solido, in superficie resterebbe un terzo della compressione, 214 MPa.",
+        "slow": "Con un raffreddamento lento la compressione in superficie si calcola a mano. Il 3 viene dal vetro fuso, i 2/5 dalla forma di sfera. Con un raffreddamento rapido la formula dà troppo: 900 invece di 642 MPa per la goccia della pagina.",
+        "numbers": "In una testa di 10 mm un raffreddamento di 100 W/(m²·K), il limite superiore per l’aria, lascia 135 MPa. Con 1000 sono 734, con 3000 sono 904 MPa.",
+        "measured": "Su teste vere sono stati misurati da 400 a 700 MPa. Che i 642 MPa stiano nel mezzo dipende dal raffreddamento ipotizzato di 700 W/(m²·K). La pelle compressa delle teste vere è più sottile che nel modello: circa il 10 % dello spessore misurato, il 14 % calcolato.",
+        "left_out": "Non è calcolato: che il vetro vicino a 564 °C cede ancora lentamente; i vuoti che si formano nelle gocce vere; il vapore intorno al vetro caldo; la vera forma della goccia; quanto penetra un colpo e in quanti pezzi si disfa la goccia."
+      },
+      "sweet": {
+        "trick": "Testa e coda sono dello stesso vetro. A fare la differenza è lo spessore: la pelle compressa ne occupa ovunque all’incirca la stessa parte, circa un settimo. In una testa di 10 mm sono 1,4 mm, in una coda di 1 mm solo 0,15 mm. Una crepa di 0,3 mm resta bloccata nella pelle della testa. Nella coda è già nel nucleo.",
+        "share": "Questo è lo spessore della pelle compressa quando, mentre il vetro si solidifica, la temperatura scende dal centro verso l’esterno come una parabola. Per la sfera vale con un raffreddamento lento; con i cursori della pagina è dal 14,0 al 14,4 % dello spessore della testa. Per la coda è un’approssimazione.",
+        "hammer": "Alla testa giova anche qualcosa che qui non è calcolato: le crepe di un colpo lì tendono a correre lungo la superficie anziché in profondità. Tra due piastre di metallo duro le teste misurate hanno retto circa 15 000 N."
+      },
+      "symbols": {
+        "max": "trazione da fuori che la pelle regge",
+        "zero": "trazione che il vetro comune regge a flessione, 45",
+        "s": "compressione in superficie",
+        "tb": "durata della rottura",
+        "L": "percorso dall’estremità della coda alla testa, 0,1",
+        "v": "velocità della rottura, 2084",
+        "T": "temperatura",
+        "t": "tempo dall’ingresso in acqua",
+        "r": "distanza dal centro",
+        "kappa": "diffusività termica del vetro, 5,6 · 10⁻⁷",
+        "k": "conducibilità termica del vetro, 1",
+        "h": "raffreddamento da parte dell’acqua",
+        "Tw": "temperatura dell’acqua, 20",
+        "R": "raggio della testa",
+        "alpha": "dilatazione del vetro solido, 9 · 10⁻⁶",
+        "E": "modulo di Young, 70 000",
+        "nu": "coefficiente di Poisson, 0,2",
+        "dT": "differenza di temperatura dal centro alla superficie quando questa si solidifica",
+        "Tg": "temperatura a cui il vetro si solidifica, 564",
+        "d": "spessore della pelle compressa",
+        "D": "spessore del vetro"
+      }
+    },
+    "checks": {
+      "cases": {
+        "glasstear": {
+          "squeeze": {
+            "title": "Misurato: da 400 a 700 MPa di compressione in superficie",
+            "setting": "Testa di 10 mm, raffreddamento di 700 W/(m²·K).",
+            "reads": "La compressione alla superficie della testa.",
+            "why": "Verifica la compressione della testa fredda con la misura in luce polarizzata. Si confronta con la metà dell’intervallo, 550 MPa; è ammesso tutto l’intervallo. Il raffreddamento è ipotizzato."
+          },
+          "skin": {
+            "title": "Misurato: pelle compressa di circa il 10 % dello spessore",
+            "setting": "Testa di 10 mm, raffreddamento di 700 W/(m²·K).",
+            "reads": "Lo spessore della pelle compressa nella testa.",
+            "why": "Verifica fin dove arriva la compressione. Il modello dà 1,41 invece di circa 1,0 mm, due quinti di troppo; è ammesso il 45 %. Il risultato della pagina non cambia: una crepa di 0,3 mm resta bloccata anche in 1,0 mm."
+          },
+          "slow": {
+            "title": "Raffreddata lentamente: 64,3 MPa",
+            "setting": "Testa di 5 mm, raffreddamento di 100 W/(m²·K).",
+            "reads": "La compressione alla superficie della testa.",
+            "why": "Verifica tutto il calcolo della tensione su un caso che si può fare a mano. La formula vale per un raffreddamento sempre più lento; è ammesso l’1 %.",
+            "step": "Mentre il vetro si solidifica, la temperatura scende verso la superficie come una parabola, di ΔT = 100 · 0,0025 / 2 · 544 = 68 K. Nella formula della sfera questo dà 2/5 · 0,7875 · 68 = 21,4 MPa. Il vetro fuso si restringe tre volte tanto: 64,3 MPa."
+          },
+          "freezes": {
+            "title": "Il centro si solidifica dopo 8,7 s",
+            "setting": "Testa di 10 mm, raffreddamento di 700 W/(m²·K).",
+            "reads": "Il tempo finché il centro è a 564 °C.",
+            "why": "Verifica come il calore esce dalla sfera, con la serie esatta. I gusci e i passi di tempo della pagina contano per poco più dello 0,1 %; è ammesso lo 0,5 %.",
+            "step": "hR/k = 3,5 dà le ζ dalla seconda riga. La somma deve scendere a (564 − 20)/(1000 − 20) = 0,555. Lo fa a κt/R² = 0,193, cioè dopo 8,68 s."
+          },
+          "tail": {
+            "title": "Una coda di 3 mm: 0,44 mm di pelle compressa",
+            "setting": "Coda di 3 mm.",
+            "reads": "Lo spessore della pelle compressa nella coda.",
+            "why": "Verifica la parte della pelle nello spessore di un’asta, su cui poggia la risposta della pagina.",
+            "step": "La tensione lungo l’asta è nulla dove la temperatura, mentre il vetro si solidifica, è proprio alla sua media. Una parabola 1 − x² ha sulla sezione rotonda la media 1/2, dunque in x = 0,7071. Di un raggio di 1,5 mm restano 0,2929 · 1,5 = 0,44 mm."
+          },
+          "burst": {
+            "title": "10 cm in 48 milionesimi di secondo",
+            "setting": "Una goccia lunga 10 cm.",
+            "reads": "La durata della rottura.",
+            "why": "Verifica solo la divisione, non che le gocce vere vadano in frantumi così in fretta. La velocità è nota al 5 %, la lunghezza è all’incirca quella di una goccia intera.",
+            "step": "L’intera goccia è lunga circa 0,1 m e la rottura corre a 2084 m/s: 0,1 / 2084 = 0,000048 s."
+          }
+        }
+      },
+      "symbols": {
+        "glasstear_s": "compressione in superficie",
+        "glasstear_d": "spessore della pelle compressa",
+        "glasstear_D": "spessore del vetro",
+        "glasstear_h": "raffreddamento da parte dell’acqua",
+        "glasstear_R": "raggio della testa",
+        "glasstear_k": "conducibilità termica del vetro, 1",
+        "glasstear_Tg": "temperatura a cui il vetro si solidifica, 564",
+        "glasstear_Tw": "temperatura dell’acqua, 20",
+        "glasstear_alpha": "dilatazione del vetro solido, 9 · 10⁻⁶",
+        "glasstear_E": "modulo di Young, 70 000",
+        "glasstear_nu": "coefficiente di Poisson, 0,2",
+        "glasstear_dT": "differenza di temperatura dal centro alla superficie quando questa si solidifica",
+        "glasstear_kappa": "diffusività termica del vetro, 5,6 · 10⁻⁷",
+        "glasstear_tb": "durata della rottura",
+        "glasstear_L": "percorso dall’estremità della coda alla testa, 0,1",
+        "glasstear_v": "velocità della rottura, 2084",
+        "glasstear_tg": "tempo finché il centro è solido",
+        "glasstear_zeta": "soluzioni della seconda riga, una per ogni termine della somma",
+        "glasstear_Cn": "peso di ogni termine",
+        "glasstear_T0": "temperatura del vetro fuso, 1000"
+      }
+    }
+  }
+}

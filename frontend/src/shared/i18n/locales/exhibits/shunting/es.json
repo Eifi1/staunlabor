@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "shunting": {
+      "at": {
+        "hump": "En una estación de clasificación se forman de nuevo los trenes de mercancías. Una locomotora empuja los vagones hasta una pequeña colina, el lomo, de unos dos metros de alto. Arriba se desenganchan, y cada uno rueda solo hasta su vía, donde ya hay otros vagones parados.",
+        "brake": "Abajo, un freno en la vía aprieta las ruedas. Si suelta el vagón demasiado rápido, choca con fuerza contra el siguiente. Si lo suelta demasiado despacio, se para por el camino. Aquí el freno lo ajusta usted."
+      },
+      "view_yard": "Una vía de clasificación vista de lado: arriba todo el recorrido con el lomo, el freno y el vagón parado; debajo la energía en los topes y el vagón que rueda, visto de cerca",
+      "view_run": "La velocidad del vagón en su recorrido, desde el lomo hasta después del contacto",
+      "view_hit": "La energía en los topes según la velocidad del contacto, para el vagón ajustado y para uno vacío",
+      "view_energy": "Adónde va la energía del lomo, en barras",
+      "scene": {
+        "hump": "lomo, 2 m de alto",
+        "brake": "freno",
+        "standing": "vagón parado",
+        "buffers": "En los topes: {{kj}} kJ",
+        "sure": "seguro hasta {{kj}} kJ",
+        "speed": "{{speed}} m/s",
+        "mass": "{{mass}} t"
+      },
+      "chart": {
+        "speed_line": "el vagón que rueda",
+        "target": "tocar como mucho a {{speed}} m/s",
+        "speed": "velocidad, m/s",
+        "way": "recorrido desde la cima, m",
+        "caption": "La franja de color es el freno. En el contacto la línea salta a la velocidad común. El punto es el momento de la imagen.",
+        "wagon": "vagón que rueda, de {{mass}} t",
+        "energy": "energía en los topes, kJ",
+        "touch": "velocidad del contacto, m/s"
+      },
+      "energy": {
+        "hump": "del lomo: {{kj}} kJ",
+        "brake": "en el freno: {{kj}} kJ",
+        "rolling": "perdida al rodar: {{kj}} kJ",
+        "buffers": "en los topes: {{kj}} kJ",
+        "motion": "aún en el movimiento: {{kj}} kJ"
+      },
+      "play": {
+        "title": "Dejar rodar un vagón",
+        "hint": "«Dejar rodar» manda el vagón por encima del lomo. La película va acelerada. Cualquier cambio devuelve el vagón a la cima.",
+        "roll": "Dejar rodar",
+        "lapse": "Cámara rápida",
+        "lapse_of": "{{times}} veces",
+        "brake_right": "Frenar bien",
+        "empty": "Vagón vacío",
+        "full": "Vagón lleno",
+        "caption": "Arriba, todo el recorrido, con la altura muy ampliada. Abajo la imagen viaja con el vagón y muestra la vía siempre horizontal. El relleno indica lo cargado que va un vagón.",
+        "release_m_s": "El freno suelta a",
+        "release_m_s_hint": "La velocidad del vagón al final del freno",
+        "distance_m": "Recorrido hasta el vagón parado",
+        "distance_m_hint": "Desde el final del freno hasta los topes",
+        "resistance_permille": "Resistencia a la rodadura",
+        "resistance_permille_hint": "En milésimas del peso: pequeña si el vagón rueda bien, grande si rueda mal",
+        "wagon_t": "Vagón que rueda",
+        "wagon_t_hint": "Vacío, unas 22 t; bien cargado, 80 t y más",
+        "standing_t": "Vagón parado",
+        "standing_t_hint": "Está sin frenar y puede echar a rodar",
+        "entry": "Llega al freno a",
+        "right": "Lo correcto sería soltar a",
+        "touch": "Contacto a",
+        "together": "Después, los dos juntos",
+        "buffers": "En los topes",
+        "most": "Topes seguros hasta",
+        "status": {
+          "ready": "El vagón está en lo alto del lomo.",
+          "slope": "El vagón baja por el lomo, ahora a {{speed}} m/s.",
+          "level": "Ya abajo, rueda hacia el freno a {{speed}} m/s.",
+          "brake": "El freno aprieta las ruedas: {{speed}} m/s.",
+          "track": "Suelto. Sigue rodando a {{speed}} m/s; faltan {{gap}} m hasta el vagón parado.",
+          "soft": "Contacto suave, a {{touch}} m/s. Después los dos arrancan a {{together}} m/s. Los topes recibieron {{kj}} kJ.",
+          "hard": "Demasiado rápido: contacto a {{touch}} en vez de {{target}} m/s como mucho. Los topes recibieron {{kj}} kJ, no más que los {{sure}} kJ que absorben con seguridad.",
+          "over": "Mucho más rápido de lo debido: contacto a {{touch}} en vez de {{target}} m/s como mucho. Son {{kj}} kJ, más que los {{sure}} kJ que los topes absorben con seguridad.",
+          "short": "Demasiado lento: el vagón se ha parado, a {{gap}} m del siguiente."
+        }
+      },
+      "model": {
+        "intro": "En lo alto del lomo el vagón tiene energía de altura. Al bajar se convierte en movimiento. A partir de ahí, la resistencia a la rodadura le quita lo mismo en cada metro.",
+        "run": "La velocidad tras un tramo del recorrido. La altura suma, el recorrido resta. La masa no aparece: en este modelo los vagones vacíos y los llenos ruedan igual, mientras su resistencia sea la misma parte del peso.",
+        "runners": "En la realidad no lo es. En ensayos suecos fue de 1,0 milésima del peso en vagones llenos y de 1,4 en vacíos. Cuando hiela, en clasificación se cuentan 0,5 milésimas más por cada 5 grados bajo cero. Hay vagones que ruedan bien y otros que ruedan mal.",
+        "release": "A esta velocidad debe soltar el freno el vagón para que llegue a la velocidad deseada: la misma cuenta, hacia atrás.",
+        "together": "El impulso de un vagón se reparte entre los dos. En el momento en que los topes están más hundidos, ambos ruedan a la misma velocidad.",
+        "buffers": "La energía de movimiento que falta entonces está en los topes. Crece con el cuadrado de la velocidad.",
+        "caption": "Adónde va la energía del lomo, con sus ajustes. Si el vagón se para antes, los topes no reciben nada.",
+        "where": "Con 80 t y el freno bien ajustado, el lomo da 1570 kJ. El freno se lleva 1166 kJ y la rodadura, 314. Para los topes quedan 45 kJ, y otro tanto sigue siendo movimiento.",
+        "sure": "Los topes habituales, de categoría A, deben poder absorber al menos 30 kJ cada uno. En el contacto se encuentran cuatro, en total 120 kJ. Si un vagón ha recibido un golpe excepcional, el contrato europeo de vagones CUU supone que iba a más de 12 km/h y exige una serie de revisiones. En el modelo son más de 222 kJ con dos veces 80 t.",
+        "real": "La página hace como si los vagones quedaran juntos. Los topes reales devuelven una parte y los vagones pueden volver a separarse. La energía en el momento más hundido es la misma. Todavía no están enganchados: el enganche de husillo de la mayoría de los vagones de Europa lo coloca una persona, a mano.",
+        "to_headon": "Cuando dos van uno contra otro:",
+        "to_cradle": "Un choque en el que no se pierde casi nada:",
+        "to_rollingtyre": "Por qué las ruedas de acero ruedan tan lejos:"
+      },
+      "computed": {
+        "pieces": "El recorrido tiene cuatro tramos: lomo, llano, freno y vía. En cada uno la fuerza es uniforme, así que hay fórmulas hechas y la página no tiene que calcular paso a paso.",
+        "time": "El tiempo hasta el contacto. Con una fuerza uniforme, la velocidad media de un tramo está a medio camino entre la del principio y la del final.",
+        "chosen": "Hemos elegido nosotros el lomo de 2 m con una pendiente de 40 milésimas, los 100 m hasta el final del freno, su longitud de 20 m y el comienzo con 300 m por delante. Las instalaciones reales suelen tener varios frenos seguidos; aquí uno lo hace todo. Los 1,5 m/s figuran en una solicitud de patente sobre el control de esas instalaciones.",
+        "left_out": "Quedan fuera los desvíos y las curvas, el viento, las vías en pendiente, la fuerza y la duración del golpe y otros vagones detrás del parado. También que las ruedas giran: en un ejercicio de la TU Dresden eso hace a un vagón cargado un 2 % más lento."
+      },
+      "sweet": {
+        "answer": "Si un vagón de 80 t rueda a 1,5 m/s contra otro igual de pesado, después los dos ruedan a 0,75 m/s. La mitad de la energía de movimiento ya no está: se fue a los topes, 45 kJ.",
+        "square": "A doble velocidad no es el doble, sino el cuádruple, 180 kJ. Lo que los topes absorben con seguridad, 120 kJ, se alcanza ya a 2,45 m/s. Si el vagón que rueda está vacío, 22 t, se llega a 3,73 m/s.",
+        "caption": "Energía en los topes según la velocidad del contacto. Punteado horizontal: 120 kJ. Punteado vertical: 1,5 m/s. El punto es su vagón, mientras quepa en la imagen.",
+        "brake": "Por eso el freno calcula desde la meta. Para 300 m y una resistencia de una milésima debe soltar a 2,85 m/s; con dos milésimas, a 3,74 m/s. Tiene que saber, pues, lo bien que rueda el vagón y lo llena que está ya la vía."
+      },
+      "symbols": {
+        "m1": "masa del vagón que rueda",
+        "m2": "masa del vagón parado",
+        "c": "velocidad del contacto",
+        "u": "velocidad común después",
+        "g": "aceleración de la gravedad",
+        "w": "resistencia a la rodadura como parte del peso",
+        "v": "velocidad tras el tramo",
+        "v0": "velocidad al principio del tramo",
+        "h": "altura que pierde el vagón en él",
+        "s": "longitud del recorrido",
+        "b": "velocidad a la que suelta el freno",
+        "d": "recorrido del freno al vagón parado",
+        "E": "energía en los topes",
+        "t": "tiempo hasta el contacto",
+        "si": "longitud del tramo i",
+        "vi": "velocidad a su principio y a su final"
+      }
+    },
+    "checks": {
+      "cases": {
+        "shunting": {
+          "together": {
+            "title": "Tras el contacto: 0,75 m/s",
+            "setting": "Dos vagones de 80 t, contacto a 1,5 m/s.",
+            "reads": "Wikipedia: si dos cuerpos quedan unidos tras el choque, su velocidad es el impulso total entre la masa total. La solicitud de patente da 1,5 m/s como límite.",
+            "why": "Comprueba cómo se reparte el impulso entre los dos vagones, leído en la marcha justo después del contacto."
+          },
+          "buffers": {
+            "title": "En los topes: 45 kJ",
+            "setting": "Dos vagones de 80 t, contacto a 1,5 m/s.",
+            "reads": "Wikipedia: en el choque se pierde de energía de movimiento la mitad de la masa reducida por el cuadrado de la velocidad relativa.",
+            "why": "Comprueba la energía de la que trata la página."
+          },
+          "foot": {
+            "title": "En el freno: 6,14 m/s",
+            "setting": "Lomo de 2 m, resistencia de 1 milésima, 80 m de recorrido.",
+            "reads": "Kache, TU Dresden: en el lomo la energía de altura se vuelve energía de movimiento. La resistencia de los vagones llenos fue de unos 0,0010 en ensayos suecos.",
+            "why": "Comprueba la bajada del lomo.",
+            "step": "En 80 m la resistencia se come tanto como 0,08 m de altura. Quedan 1,92 m. La raíz de 2 por 9,81 por 1,92 es 6,14. El giro de las ruedas, que Kache sí cuenta, se deja fuera."
+          },
+          "release": {
+            "title": "Soltar a 2,85 m/s",
+            "setting": "300 m de recorrido, resistencia de 1 milésima, meta 1,5 m/s.",
+            "reads": "La solicitud de patente da 1,5 m/s como límite; Kache, la resistencia de los vagones llenos.",
+            "why": "Comprueba lo que el freno debe calcular. Se busca el ajuste con el que el vagón llega a 1,5 m/s en el modelo.",
+            "step": "En 300 m el cuadrado de la velocidad pierde 2 por 9,81 por 0,001 por 300, es decir 5,886. Más el cuadrado de 1,5, en total 8,136. La raíz es 2,85."
+          },
+          "full": {
+            "title": "120 kJ a 2,45 m/s",
+            "setting": "Dos vagones de 80 t.",
+            "reads": "Un documento de la OTIF: los topes de categoría A absorben al menos 30 kJ, 60 kJ en cada extremo del vagón.",
+            "why": "Comprueba hasta qué velocidad aguantan con seguridad los topes.",
+            "step": "Se encuentran dos extremos, en total 120 kJ. La masa reducida de dos vagones de 80 t es de 40 t. La raíz de 2 por 120 entre 40 es 2,45."
+          },
+          "twelve": {
+            "title": "A 12 km/h: 222 kJ",
+            "setting": "Dos vagones de 80 t, contacto a 12 km/h.",
+            "reads": "Tras un golpe excepcional, el contrato de vagones CUU supone más de 12 km/h.",
+            "why": "Comprueba qué significa esa velocidad para los topes en el modelo: casi el doble de lo que absorben con seguridad.",
+            "step": "12 km/h son 3,33 m/s, al cuadrado 11,11. Por la mitad de la masa reducida, 20 t, da 222 kJ."
+          }
+        }
+      },
+      "symbols": {
+        "shunting_m1": "masa del vagón que rueda",
+        "shunting_m2": "masa del vagón parado",
+        "shunting_c": "velocidad del contacto",
+        "shunting_E": "energía en los topes",
+        "shunting_g": "aceleración de la gravedad",
+        "shunting_w": "resistencia a la rodadura como parte del peso",
+        "shunting_u": "velocidad común después",
+        "shunting_v": "velocidad en el freno",
+        "shunting_h": "altura del lomo",
+        "shunting_s": "recorrido de la cima al freno",
+        "shunting_b": "velocidad a la que suelta el freno",
+        "shunting_d": "recorrido del freno al vagón parado"
+      }
+    }
+  }
+}

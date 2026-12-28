@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "rollingtyre": {
+      "at": {
+        "let_go": "Un coche y un tren circulan uno al lado del otro por un trazado llano y recto, los dos a 50 km/h. Entonces el coche se pone en punto muerto, el tren corta la corriente y nadie frena.",
+        "roll": "El coche pierde velocidad enseguida y en este modelo se para a unos 800 m. El tren sigue rodando: algo más de diez kilómetros, durante casi media hora.",
+        "swap": "Aquí también se puede hacer lo que fuera no existe: poner el coche sobre ruedas de acero y raíles, o el tren sobre neumáticos y carretera."
+      },
+      "view_scene": "Arriba un coche, abajo un tren, soltados a la vez, y debajo el camino que han rodado",
+      "view_chart": "A qué velocidad van todavía el coche y el tren después de cada camino",
+      "view_ways": "Cuatro barras: hasta dónde ruedan el coche y el tren con neumáticos y con ruedas de acero",
+      "scene": {
+        "car_tyres": "Coche con neumáticos",
+        "car_steel": "Coche con ruedas de acero",
+        "train_tyres": "Tren con neumáticos",
+        "train_steel": "Tren con ruedas de acero",
+        "stands": "parado",
+        "way": "camino desde que se soltó"
+      },
+      "chart": {
+        "speed": "Velocidad (km/h)",
+        "caption": "Esta velocidad les queda después de ese camino. Los puntos muestran dónde están ahora."
+      },
+      "play": {
+        "title": "Dejarlos rodar",
+        "hint": "«Soltar» deja rodar a los dos en el mismo momento. Intercambie después las ruedas y suelte otra vez. Cualquier cambio devuelve a los dos al principio.",
+        "let_go": "Soltar",
+        "caption": "El coche y el tren están dibujados mucho más grandes que el trazado, y del tren solo dos de sus coches. Cuenta la punta: al principio está en la línea discontinua. El reloj va a cámara rápida.",
+        "car_wheels": "Ruedas del coche",
+        "train_wheels": "Ruedas del tren",
+        "wheels": {
+          "tyres": "Neumáticos",
+          "steel": "Acero"
+        },
+        "lapse": "Cámara rápida",
+        "speed_km_h": "Velocidad al soltar",
+        "speed_km_h_hint": "La misma para los dos",
+        "tyres_permille": "Resistencia a la rodadura de los neumáticos",
+        "tyres_permille_hint": "En milésimas del peso. Neumáticos de coche medidos: de 6,2 a 15",
+        "steel_permille": "Resistencia a la rodadura de las ruedas de acero",
+        "steel_permille_hint": "En milésimas del peso. 0,65 en el tren de esta página, de 1,0 a 2,4 en Wikipedia, de 0,3 a 0,4 para la rodadura pura",
+        "car_way": "El coche rueda",
+        "train_way": "El tren rueda",
+        "car_energy": "Coche: por tonelada y kilómetro",
+        "train_energy": "Tren: por tonelada y kilómetro",
+        "car_slope": "Esta pendiente mantendría el coche en marcha",
+        "train_slope": "Esta pendiente mantendría el tren en marcha",
+        "status": {
+          "ready": "Los dos van a {{speed}} km/h y todavía no se han soltado.",
+          "both": "A los {{min}} min ruedan los dos: el coche a {{car}} km/h, el tren a {{train}} km/h.",
+          "car_stands": "El coche se ha parado a los {{car}}. A los {{min}} min el tren aún rueda a {{train}} km/h y lleva {{way}}.",
+          "train_stands": "El tren se ha parado a los {{train}}. A los {{min}} min el coche aún rueda a {{car}} km/h y lleva {{way}}.",
+          "done": "Los dos están parados: el coche a los {{car}} y {{car_min}} min, el tren a los {{train}} y {{train_min}} min."
+        }
+      },
+      "model": {
+        "intro": "A lo que rueda lo frenan dos cosas: las ruedas, que ceden bajo la carga, y el aire. En ellas se va todo el trabajo que llega a las ruedas a velocidad constante y en llano.",
+        "force": "Las ruedas frenan con una parte fija del peso, sea cual sea la velocidad. Esa parte se llama coeficiente de resistencia a la rodadura. El último término es el aire que hay que apartar: crece con el cuadrado de la velocidad. El del medio es aquí solo del tren y es sobre todo el aire que toma para refrigerarse y ventilarse.",
+        "force_numbers": "A 50 km/h, al coche de 1,8 t lo frenan sus neumáticos con 177 N y el aire con 75 N. En el tren de 366 t son 2334 N en las ruedas y 2044 N del aire. Pesa 203 veces más, y la fuerza es solo 17 veces mayor.",
+        "energy": "Lo que cuesta una tonelada en un kilómetro es la fuerza sobre esa tonelada: un newton a lo largo de un kilómetro es un kilojulio.",
+        "energy_numbers": "A 50 km/h son 140 N por cada tonelada de coche y 12 N por cada tonelada de tren, es decir, 39 Wh y 3,3 Wh por kilómetro: en el tren, más o menos una doceava parte. A 160 km/h, una tonelada de tren, con 52 N, sigue necesitando mucho menos que una tonelada de coche a 50 km/h.",
+        "slope": "Si se divide la fuerza por el peso, se obtiene la pendiente en la que la velocidad se mantendría justo. Vale para pendientes suaves.",
+        "slope_numbers": "A 50 km/h, al tren le bastan 1,2 m de desnivel en un kilómetro; el coche necesita 14,3 m.",
+        "person": "Una tonelada de tren no es todavía un viajero. El tren de esta página tiene 310 plazas. El informe del que salen sus valores cuenta con el 55 % de las plazas ocupadas. Son 2,1 t de tren por persona, más que un coche de 1,8 t con una sola persona dentro. Aun así, a 50 km/h son 26 N por cada persona del tren y 252 N por la del coche.",
+        "freight": "En servicio cuentan también los arranques, las frenadas, las subidas y la central eléctrica. Para el transporte de mercancías en 2024, la Agencia Federal de Medio Ambiente alemana da 0,22 MJ por tonelada de carga y kilómetro en tren y 1,64 MJ en camión, incluido el suministro de electricidad y combustible.",
+        "to_cruising": "Lo que le cuesta el aire a un coche en 100 km:",
+        "to_railwheel": "Cómo se mantiene una rueda de acero sobre el raíl:",
+        "to_tyrepressure": "Qué tamaño tiene la zona en la que un neumático queda aplastado:"
+      },
+      "computed": {
+        "motion": "Una vez soltado, solo queda la fuerza que frena. Hace más lento el vehículo, y cuanto más lento va, menor es la fuerza.",
+        "time": "Sumando todos los pequeños trozos de tiempo desde que se suelta hasta que se para, sale este tiempo.",
+        "way": "Lo mismo para el camino. En el coche b es cero y la segunda parte desaparece.",
+        "solved": "Las dos son fórmulas cerradas; nada se aproxima paso a paso. Al revés, dan la velocidad y el lugar en el dibujo para cada momento.",
+        "sources": "El tren es el X 2000 sueco con seis coches. Su masa y su resistencia están en un informe del Real Instituto de Tecnología KTH de Estocolmo: 2350 N en las ruedas, que son 0,65 milésimas del peso, más 43 N·s/m y 7,5 N·s²/m². Los 2350 N contienen toda la resistencia fija, también el rozamiento de los cojinetes de las ruedas; la página lo cuenta todo como rodadura. El coche es supuesto: 1,8 t, neumáticos con 10 milésimas, 0,65 m² de área de resistencia al aire.",
+        "left_out": "No se tienen en cuenta: pendientes, curvas, viento, neumáticos fríos, frenos que rozan ni la caja de cambios. Tampoco el impulso de las ruedas que giran; con él los dos rodarían algo más."
+      },
+      "sweet": {
+        "answer": "Porque una rueda de acero sobre un raíl de acero no pierde casi nada al rodar, y porque detrás de una sola punta viajan muchísimas toneladas.",
+        "wheels": "Un neumático se aplasta por abajo y vuelve a su forma. La goma no devuelve todo lo que costó aplastarla; el resto se convierte en calor. El acero se deforma mucho menos. En esta página los neumáticos cuestan 10 milésimas del peso y las ruedas de acero 0,65 milésimas, unas quince veces menos.",
+        "caption": "Hasta aquí ruedan los dos desde 50 km/h, con neumáticos (arriba) y con ruedas de acero (abajo).",
+        "swap": "Con las ruedas desaparece casi toda la ventaja: con neumáticos el tren llega solo a 954 m y el coche a 819 m. Con ruedas de acero el coche llega a 4,66 km, pero el tren a 10,50 km. Esta segunda diferencia es el aire: a 50 km/h empuja cada tonelada de coche con 42 N y cada tonelada de tren con 5,6 N.",
+        "real": "Los trenes de verdad ruedan distancias muy distintas. En Polonia se dejó rodar a 60 km/h un tren de mercancías cargado de 2903 t; se paró a los 5,05 km. El tren de esta página llegaría en el modelo a 13,8 km desde 60 km/h. Wikipedia da de 1,0 a 2,4 milésimas para ruedas de acero sobre raíles y de 0,3 a 0,4 para la rodadura pura sola; el valor de esta página queda en medio. Con 2 milésimas aún rodaría 4,3 km desde 50 km/h, cinco veces más que el coche."
+      },
+      "symbols": {
+        "F": "fuerza que frena",
+        "c": "coeficiente de resistencia a la rodadura, la parte del peso con la que frenan las ruedas",
+        "m": "masa del vehículo",
+        "g": "aceleración de la caída libre",
+        "b": "parte que crece por igual con la velocidad (solo en el tren)",
+        "k": "parte del aire que crece con el cuadrado de la velocidad",
+        "v": "velocidad",
+        "s": "camino hasta pararse",
+        "E": "energía en las ruedas",
+        "driven": "camino recorrido",
+        "i": "pendiente, altura entre camino",
+        "t": "tiempo",
+        "T": "tiempo hasta pararse",
+        "v0": "velocidad al soltar",
+        "phi": "ángulo auxiliar para la velocidad v",
+        "r": "abreviatura de la raíz de la tercera línea",
+        "F0": "fuerza que frena al soltar"
+      }
+    },
+    "checks": {
+      "cases": {
+        "rollingtyre": {
+          "report": {
+            "title": "El tren a 50 km/h: 4394 N",
+            "setting": "Tren con ruedas de acero, 50 km/h.",
+            "reads": "Lukaszewicz y Andersson: la resistencia a la marcha es un número fijo, una parte con la velocidad y otra con su cuadrado; para el X 2000 con seis coches, 2350, 43 y 7,5.",
+            "why": "Comprueba toda la fuerza sobre el tren. La página redondea el primer valor a 0,65 milésimas del peso, de ahí un margen del 0,5 %."
+          },
+          "tyres": {
+            "title": "Los neumáticos del coche: 177 N",
+            "setting": "Coche con neumáticos de 10 milésimas.",
+            "reads": "Wikipedia: un coche de 1000 kg necesita unos 100 N para rodar sobre asfalto, exactamente 98,1 N.",
+            "why": "Comprueba la resistencia a la rodadura: con 1800 kg es 1,8 veces mayor."
+          },
+          "slow": {
+            "title": "Casi sin aire: 39 m",
+            "setting": "Coche con neumáticos, 10 km/h.",
+            "reads": "Wikipedia: las ruedas frenan con una centésima del peso.",
+            "why": "Comprueba el camino donde el aire apenas cuenta. Aún quita un 0,8 %, de ahí un margen del 1 %.",
+            "step": "Sin aire frena siempre la misma fuerza. La energía de movimiento, media masa por velocidad al cuadrado, se agota tras el camino s: energía entre fuerza. La masa se cancela."
+          },
+          "way": {
+            "title": "El coche se para a los 819 m",
+            "setting": "Coche con neumáticos, 50 km/h.",
+            "reads": "Wikipedia: la fuerza de los neumáticos y la densidad del aire.",
+            "why": "Comprueba el camino con el aire.",
+            "step": "En cada pequeño trozo de camino la velocidad baja en fuerza por camino entre masa por velocidad. Sumado desde 50 km/h hasta cero, da el logaritmo."
+          },
+          "time": {
+            "title": "El coche se para a los 125 s",
+            "setting": "Coche con neumáticos, 50 km/h.",
+            "reads": "Wikipedia: la fuerza de los neumáticos y la densidad del aire.",
+            "why": "Comprueba el reloj del dibujo.",
+            "step": "En cada pequeño trozo de tiempo la velocidad baja en fuerza por tiempo entre masa. Sumado desde 50 km/h hasta cero, da el arcotangente."
+          },
+          "train": {
+            "title": "El tren se para a los 10,5 km",
+            "setting": "Tren con ruedas de acero, 50 km/h.",
+            "reads": "Lukaszewicz y Andersson: las tres partes de la resistencia a la marcha. Wikipedia: en un ensayo de rodadura libre se corta la tracción y la resistencia detiene el vehículo.",
+            "why": "Comprueba el camino del tren, con la parte que crece por igual con la velocidad.",
+            "step": "Como en el coche, la suma da un logaritmo. La parte que crece por igual le quita b por el tiempo entre 2k, y el tiempo T sale del arcotangente."
+          }
+        }
+      },
+      "symbols": {
+        "rollingtyre_c": "coeficiente de resistencia a la rodadura",
+        "rollingtyre_m": "masa",
+        "rollingtyre_g": "aceleración de la caída libre",
+        "rollingtyre_v": "velocidad al soltar",
+        "rollingtyre_s": "camino hasta pararse",
+        "rollingtyre_k": "parte que crece con el cuadrado de la velocidad",
+        "rollingtyre_b": "parte que crece por igual con la velocidad",
+        "rollingtyre_T": "tiempo hasta pararse",
+        "rollingtyre_F": "fuerza que frena",
+        "rollingtyre_A": "parte fija, de las ruedas",
+        "rollingtyre_FR": "fuerza con la que frenan los neumáticos"
+      }
+    }
+  }
+}

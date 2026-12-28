@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "winterrange": {
+      "view_road": "Zwei gleiche Autos, eines im Sommer, eines in der Kälte, und wie weit ihre Batterien reichen",
+      "view_chart": "Diagramm: Strom für 100 km nach der Länge einer Fahrt",
+      "at": {
+        "cars": "Zwei gleiche Autos fahren mit gleich vollen Batterien von 60 kWh los, das obere an einem Sommertag, das untere in der Kälte. Jedes fährt, bis seine Batterie leer ist. Das untere bleibt früher stehen.",
+        "set": "Sie bestimmen, wie kalt es ist, wie schnell gefahren wird und wie lang eine einzelne Fahrt ist. Zwischen zwei Fahrten kühlt das Auto ganz aus. Die Balken darunter zeigen, wohin der Strom für 100 km geht."
+      },
+      "play": {
+        "title": "So weit reicht die Batterie",
+        "hint": "Machen Sie die Fahrten zuerst kurz, dann lang. Stellen Sie danach das Tempo tief: Dann heizt das Auto für jeden Kilometer länger.",
+        "caption": "Der farbige Balken im Auto ist, was noch in der Batterie ist. Die Striche unter der Strasse sind die Enden der einzelnen Fahrten; liegen sie zu dicht, fehlen sie.",
+        "outside_c": "Draussen",
+        "outside_c_hint": "Verglichen wird immer mit einem Sommertag von 20 °C ohne Heizung und Kühlung.",
+        "trip_km": "Länge einer Fahrt",
+        "trip_km_hint": "Nach jeder Fahrt ist das Auto wieder so kalt wie die Luft draussen.",
+        "speed_km_h": "Tempo",
+        "speed_km_h_hint": "Das Auto fährt gleichmässig auf ebener Strasse, im Sommer und im Winter gleich schnell.",
+        "cabin_c": "Wärme im Auto",
+        "cabin_c_hint": "Darauf wird geheizt. Der Sommertag bleibt ohne Heizung.",
+        "heating": "Heizung",
+        "plain": "Heizstab",
+        "pump": "Wärmepumpe",
+        "preheated": "An der Steckdose vorgewärmt",
+        "preheated_hint": "Das Auto ist beim Losfahren schon warm, mit Strom aus dem Netz.",
+        "warming": "Aufwärmen, je Fahrt",
+        "holding": "Warm halten",
+        "minutes": "Warm nach",
+        "end": "Im Auto am Ziel",
+        "status": {
+          "less": "Bei {{temperature}} °C reicht die Batterie {{range}} km weit statt {{summer}} km, {{percent}} % weniger.",
+          "same": "Die Batterie reicht {{range}} km weit, so weit wie am Sommertag.",
+          "heating": "100 km brauchen {{more}} kWh mehr als im Sommer; die Heizung nimmt {{heating}} kWh.",
+          "unheated": "Geheizt wird nicht.",
+          "one_go": "Eine Fahrt ist länger, als die Batterie reicht.",
+          "cold": "Am Ziel sind im Auto erst {{cabin}} °C erreicht."
+        }
+      },
+      "scene": {
+        "outside": "Draussen {{temperature}} °C",
+        "summer": "Sommer, {{temperature}} °C",
+        "per_100": "Strom für 100 km",
+        "tyres": "Reifen",
+        "air": "Luft",
+        "aux": "Licht, Elektronik",
+        "holding": "Warm halten",
+        "warming": "Aufwärmen"
+      },
+      "chart": {
+        "up": "kWh für 100 km",
+        "along": "Länge einer Fahrt in km",
+        "caption": "Was 100 km bei Ihrer Einstellung brauchen, wenn jede Fahrt so lang ist. Nur das Aufwärmen hängt von der Länge ab. Gestrichelt: der Sommertag. Senkrecht: Ihre Fahrt. Die Kilometer stehen in Schritten, die sich vervielfachen."
+      },
+      "model": {
+        "intro": "In der Rechnung kostet die Kälte auf drei Arten: Reifen und Luft bremsen stärker, die warme Kabine verliert Wärme, und vorher muss sie erst warm werden.",
+        "tyres": "Kalter Gummi federt schlechter zurück und rollt schwerer. Die Formel ist die Umrechnung, mit der Reifenprüfer Messungen auf 25 °C beziehen. Dort gilt sie nur von 20 bis 30 °C; dass sie bis in den Frost weitergeht, ist hier angenommen. Bei −10 °C rollt der Reifen damit um einen Drittel schwerer als bei 20 °C.",
+        "air": "Kalte Luft ist dichter: Bei −10 °C hat ein Kubikmeter 11 % mehr Masse als bei 20 °C, und ebenso viel stärker bremst sie das Auto.",
+        "cabin": "Die Kabine ist hier ein einziger Wärmespeicher. Was die Heizung liefert, wärmt ihn auf oder geht nach draussen verloren, umso mehr, je grösser der Unterschied zur Luft draussen ist.",
+        "numbers": "Der Verlust stammt aus Messungen des ADAC: Sieben stehende Autos brauchten bei −10 °C 1.5 bis 2 kW, um 20 °C zu halten; hier sind es 1.75 kW. Die Heizung leistet 4.5 kW, die Mitte dessen, was eine kanadische Messung bei Kaltstarts fand. Der Wärmespeicher ist so gewählt, dass das Aufwärmen 1.8 kWh braucht, die Mitte der vier Autos des ADAC, die überall warm wurden. Nur was davon über das Warmhalten hinausgeht, höchstens 1.1 kWh, zählt die Seite als Aufwärmen. Der Speicher fasst so viel Wärme wie 41 Liter Wasser.",
+        "pump": "Eine Wärmepumpe holt einen Teil der Wärme aus der Luft draussen. Aus dem Vergleich zweier Autos schätzten die Kanadier bei 0 °C je nach Fahrt das 1.5- bis 3.3-Fache des Stroms als Wärme, bei −10 °C das 0.8- bis 1.9-Fache. Die Seite nimmt die Mitten. Der ADAC sah bei −10 °C keinen klaren Vorteil.",
+        "measured": "Wirkliche Autos brauchen mehr als dieses, schon im Sommer. 15 Autos fuhren im Labor 23 km in 30 Minuten, bei 23 und bei −7 °C, mit den Verlusten beim Laden: im Mittel 18.3 und 30.9 kWh für 100 km, die Reichweite sank um rund 40 %. Die Seite kommt auf 9.3 und 20.0 kWh. Der Unterschied ist ähnlich, der Anteil ist bei ihr mit 54 % grösser, weil ihr Auto im Sommer so wenig braucht."
+      },
+      "computed": {
+        "intro": "Die Gleichung für die Kabine ist eine Differentialgleichung erster Ordnung. Solange die Heizung voll läuft, hat sie eine Lösung zum Hinschreiben; Schritt für Schritt muss nichts gerechnet werden.",
+        "warm": "So lange läuft die Heizung voll, bis die Kabine warm ist: bei −10 °C draussen und 20 °C im Auto 24 Minuten. Danach ersetzt sie nur noch den Verlust.",
+        "trip": "Der Strom für jeden Meter einer Fahrt hat drei Teile. Der erste hängt nur vom Weg ab, der zweite von der Zeit, der dritte fällt einmal je Fahrt an. Ist die Fahrt zu Ende, bevor die Kabine warm ist, zählt die Zeit bis dahin.",
+        "range": "60 kWh geteilt durch diesen Strom ergeben die Reichweite. Reicht die Batterie nicht einmal für eine Fahrt, zählt nur der Weg, den das Auto schafft.",
+        "left_out": "Weggelassen sind das Beschleunigen und Bremsen, das Aufwärmen der Batterie, was eine kalte Batterie nicht hergibt, Abwärme, Sonne, Schnee, Winterreifen und das Laden. Eine kalte Batterie nimmt beim Bremsen auch weniger Strom zurück; auf Fahrten um München kostete das bis zu 21.7 % der Reichweite. Auf 100 km massen Prüfer des ADAC bei 0 °C 5.5 bis 7.6 kWh mehr als bei 20 °C, diese Seite rechnet 4.1."
+      },
+      "sweet": {
+        "answer": "Weil die Batterie im Winter auch noch heizt und das Auto dabei schwerer vorankommt. Einem Benzinmotor bleibt Abwärme zum Heizen übrig; ein Elektromotor ist dafür zu sparsam.",
+        "km": "Je Kilometer: Dichtere Luft und steifere Reifen bremsen auf jedem Kilometer gleich, ob die Fahrt kurz oder lang ist.",
+        "hour": "Je Stunde: Eine warme Kabine zu halten braucht bei −10 °C 1.75 kW. Mit 80 km/h verteilt sich das auf viele Kilometer, mit 40 km/h auf halb so viele. Langsam fahren spart Luftwiderstand und kostet Heizung.",
+        "trip": "Je Fahrt: Das Auto erst einmal aufzuwärmen kostet jedes Mal neu. Bei −10 °C und 80 km/h reicht die Batterie dieses Autos auf Fahrten von 30 km noch für 276 km statt 450, auf Fahrten von 200 km für 318. Unter 32 km wird es am Ziel nicht ganz warm, und die Heizung läuft die ganze Zeit voll: Kürzer wird es nicht mehr teurer je Kilometer.",
+        "levers": "Jeder der drei Teile hat in der Rechnung seinen eigenen Hebel. Vorwärmen an der Steckdose streicht den Teil je Fahrt: 328 statt 276 km. Eine Wärmepumpe verkleinert beide Teile der Heizung: 296 km. An Luft und Reifen ändert beides nichts.",
+        "links": "Mehr dazu:"
+      },
+      "symbols": {
+        "FR": "die Kraft, mit der die Reifen bremsen",
+        "cR": "der Rollwiderstand bei 25 °C als Anteil des Gewichts, hier 0.010",
+        "m": "die Masse des Autos, 1800 kg",
+        "g": "die Fallbeschleunigung",
+        "K": "wie stark die Temperatur den Reifen ändert, 0.008 je Grad",
+        "T": "die Temperatur draussen",
+        "T0": "die Temperatur, für die der Rollwiderstand angegeben ist, 25 °C",
+        "FL": "die Kraft, mit der die Luft bremst",
+        "rho": "die Dichte der Luft",
+        "cwA": "wie gross das Auto für die Luft ist, 0.65 m²",
+        "v": "das Tempo",
+        "p": "der Luftdruck auf Meereshöhe",
+        "Rs": "die Gaskonstante trockener Luft, 287.05",
+        "C": "die Wärme, die die Kabine für jedes Grad aufnimmt",
+        "Ti": "die Temperatur im Auto",
+        "t": "die Zeit",
+        "P": "die Wärme, die die Heizung bei voller Leistung liefert",
+        "k": "was die Kabine je Grad Unterschied verliert",
+        "tw": "die Zeit, bis die Kabine warm ist",
+        "Ph": "was die warme Kabine verliert",
+        "Tz": "die gewünschte Temperatur im Auto",
+        "E": "der Strom für eine Fahrt",
+        "L": "die Länge einer Fahrt",
+        "eta": "was vom Strom an den Rädern ankommt, 0.825",
+        "Pn": "die Leistung für Licht und Elektronik, 500 W",
+        "eps": "die Wärme je Strom: 1 beim Heizstab, mehr bei der Wärmepumpe"
+      }
+    },
+    "checks": {
+      "cases": {
+        "winterrange": {
+          "minutes": {
+            "title": "Warm in 25 Minuten",
+            "setting": "−10 °C draussen, 20 °C gewünscht, Heizung voll.",
+            "reads": "Die Zeit, bis die Kabine warm ist.",
+            "why": "Vergleicht mit zwei Autos in der Kältekammer des ADAC, die rund 25 Minuten brauchten. Die Seite rechnet 23.9. Von den übrigen Autos war eines nach 12.5 Minuten warm, eines nach gut 30, drei wurden es nie ganz."
+          },
+          "heat": {
+            "title": "Die Wärme zum Aufwärmen: 1.8 kWh",
+            "setting": "−10 °C draussen, 20 °C gewünscht, eine Fahrt von 100 km.",
+            "reads": "Was die Heizung liefert, bis die Kabine warm ist.",
+            "why": "Prüft die Lösung der Gleichung mit einer Rechnung in kleinen Schritten.",
+            "step": "Die Kabine wird in Schritten von einer Zehntelsekunde gerechnet: 4500 W hinein, 58.3 W je Grad hinaus, 170 000 J für jedes Grad wärmer. Nach 23.9 Minuten sind 20 °C erreicht; 4.5 kW mal diese Zeit sind 1.79 kWh."
+          },
+          "night": {
+            "title": "Eine Frostnacht im stehenden Auto: 2.5 kW",
+            "setting": "−11.5 °C draussen, 22 °C im Auto.",
+            "reads": "Warm halten und Elektronik zusammen.",
+            "why": "Vergleicht mit zwei Autos, die der ADAC zwölf Stunden bei −9 bis −14 °C geheizt stehen liess. Sie brauchten rund 2 und 3 kW; geprüft wird gegen die Mitte. Die Seite rechnet 2.45."
+          },
+          "short": {
+            "title": "Kurz und kalt: 12.5 kWh mehr für 100 km",
+            "setting": "−7 °C draussen, 23 km mit 46 km/h, 23 °C im Auto.",
+            "reads": "Der Strom für 100 km bei −7 °C, weniger der bei 23 °C.",
+            "why": "Vergleicht mit dem Mittel von 15 gemessenen Autos. Die Seite rechnet 10.8. In der Messung stecken auch die Verluste beim Laden und meist das Aufwärmen der Batterie."
+          },
+          "air": {
+            "title": "Dichtere Luft bremst 11 % stärker",
+            "setting": "−10 °C draussen, verglichen mit 20 °C.",
+            "reads": "Der Strom für die Luft, geteilt durch den im Sommer.",
+            "why": "Prüft die Dichte der Luft an einer Tabelle."
+          },
+          "tyres": {
+            "title": "Kalte Reifen rollen einen Drittel schwerer",
+            "setting": "−10 °C draussen, verglichen mit 20 °C.",
+            "reads": "Der Strom für die Reifen, geteilt durch den im Sommer.",
+            "why": "Prüft die Umrechnung der Reifenprüfer, weit unter den 20 °C, bis zu denen sie dort gilt.",
+            "step": "Bei 20 °C ist der Nenner 1 − 0.008 · 5 = 0.96, bei −10 °C ist er 1 − 0.008 · 35 = 0.72. Der Reifen bremst 0.96 / 0.72 = 1.33-mal so stark."
+          }
+        }
+      },
+      "symbols": {
+        "winterrange_C": "die Wärme, die die Kabine für jedes Grad aufnimmt",
+        "winterrange_k": "was die Kabine je Grad Unterschied verliert",
+        "winterrange_P": "die Wärme, die die Heizung bei voller Leistung liefert",
+        "winterrange_T": "die Temperatur draussen",
+        "winterrange_Tz": "die gewünschte Temperatur im Auto",
+        "winterrange_tw": "die Zeit, bis die Kabine warm ist",
+        "winterrange_Ph": "was die warme Kabine verliert",
+        "winterrange_Ti": "die Temperatur im Auto",
+        "winterrange_Pn": "die Leistung für Licht und Elektronik, 500 W",
+        "winterrange_K": "wie stark die Temperatur den Reifen ändert, 0.008 je Grad",
+        "winterrange_dE": "was die Kälte mehr kostet",
+        "winterrange_ET": "der Strom für 100 km bei dieser Temperatur draussen",
+        "winterrange_FL": "die Kraft der Luft bei dieser Temperatur",
+        "winterrange_rho": "die Dichte der Luft bei dieser Temperatur",
+        "winterrange_FR": "die Kraft der Reifen bei dieser Temperatur"
+      }
+    }
+  }
+}

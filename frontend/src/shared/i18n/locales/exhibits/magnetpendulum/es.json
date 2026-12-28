@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "magnetpendulum": {
+      "at": {
+        "setup": "Una bola de hierro cuelga de un hilo largo sobre tres imanes igual de fuertes. Se aparta a un lado y se suelta. Oscila, se desvía ya hacia un imán, ya hacia otro, va más despacio y se detiene encima de uno de los tres.",
+        "again": "Si se suelta otra vez, lo mejor que se pueda desde el mismo punto, a menudo acaba sobre otro. Por eso aquí se sueltan dos bolas a la vez, casi desde el mismo punto. No se estorban entre sí."
+      },
+      "view_table": "Tres imanes A, B y C vistos desde arriba y dos bolas con sus caminos",
+      "view_map": "Mapa de salidas, cada punto con el color del imán sobre el que acaba la bola",
+      "view_share": "Cuatro barras: cuántas salidas acaban en otro lugar al moverlas 10 mm, 1 mm, 0,1 mm y 0,01 mm",
+      "play": {
+        "title": "Soltar dos bolas",
+        "hint": "«Soltar» libera las dos bolas. Elija el punto con los controles o tocando el mapa.",
+        "release": "Soltar",
+        "starts": {
+          "wild": "Salida salvaje",
+          "beside": "Junto a un imán",
+          "balance": "En equilibrio",
+          "far": "Desde muy lejos"
+        },
+        "nudge": "Segunda bola, a la derecha de la primera",
+        "x_cm": "Salida hacia la derecha",
+        "x_cm_hint": "Desde el centro; el imán A está a la derecha",
+        "y_cm": "Salida hacia arriba",
+        "y_cm_hint": "Desde el centro, en la imagen; el imán C está arriba, B abajo",
+        "damping": "Rozamiento α",
+        "damping_hint": "Sin unidad; 0,2 es el valor del trabajo que sigue esta página",
+        "height_cm": "Altura sobre los imanes",
+        "height_cm_hint": "Más abajo, los imanes agarran con más fuerza",
+        "width": "Ancho del mapa",
+        "caption_table": "Vista desde arriba, el hilo viene hacia usted. La primera bola está rellena y su camino es continuo; la segunda está hueca y su camino es discontinuo. La cruz es la salida de la primera. Los caminos se dibujan hasta que las bolas quedan atrapadas.",
+        "caption_map": "Cada punto tiene el color del imán sobre el que se detiene una bola soltada allí. El anillo es su salida. Un mapa más estrecho muestra ampliados sus alrededores.",
+        "caption_share": "De 400 salidas repartidas en un cuadrado de 40 cm: en tantas cambia el imán si se mueven hacia la izquierda o hacia la derecha la longitud indicada. Calculado para su rozamiento y su altura; su distancia está enmarcada.",
+        "caught": "Primera bola atrapada a los",
+        "twin_caught": "Segunda bola atrapada a los",
+        "parted": "Por primera vez a más de 2 cm a los",
+        "changes": "Cambios del imán más cercano hasta entonces",
+        "rest": "Primera bola quieta a menos de 1 mm a los",
+        "settled": "Quieta a menos de 1/100 mm a los",
+        "rest_place": "Su lugar final, desde el centro",
+        "half": "Al final, la energía por encima del valor de reposo se reduce a la mitad en",
+        "status": {
+          "ready": "Dos bolas esperan, la segunda {{nudge}} a la derecha de la primera. ¿Sobre qué imán se detendrán?",
+          "open": "A los {{time}} s no hay nada decidido: ninguna de las dos bolas está atrapada.",
+          "one": "La primera bola está atrapada: ya no puede soltarse del imán {{magnet}}. La segunda sigue libre.",
+          "two": "La segunda bola está atrapada: ya no puede soltarse del imán {{twin}}. La primera sigue libre.",
+          "same": "Las dos bolas están atrapadas sobre el imán {{magnet}}. Los {{nudge}} entre ellas al salir no cambiaron nada aquí.",
+          "other": "La primera bola está atrapada sobre el imán {{magnet}}, la segunda sobre el imán {{twin}}. Al salir las separaban {{nudge}}.",
+          "edge_both": "Las dos bolas se quedan en equilibrio entre los imanes. En la realidad bastaría un soplo, y un imán se las llevaría.",
+          "edge_first": "La primera bola se queda en equilibrio entre los imanes; en la realidad bastaría un soplo, y un imán se la llevaría. La segunda está atrapada sobre el imán {{twin}}.",
+          "edge_second": "La segunda bola se queda en equilibrio entre los imanes; en la realidad bastaría un soplo, y un imán se la llevaría. La primera está atrapada sobre el imán {{magnet}}."
+        }
+      },
+      "model": {
+        "intro": "Tres cosas actúan sobre la bola: su peso la devuelve al centro, cada imán la atrae hacia sí y el rozamiento la frena. Como el hilo es largo, se mueve casi en un plano. En el cálculo no hay azar: la misma salida da siempre el mismo camino.",
+        "motion": "La aceleración de la bola tiene tres partes: de vuelta al centro, tanto mayor cuanto más lejos está; contra el movimiento, tanto mayor cuanto más rápido va; y hacia cada uno de los tres imanes. Un punto sobre una letra significa su cambio en el tiempo, dos puntos el cambio de ese cambio.",
+        "pulls": "Cerca de un imán todo está claro: gana ese. Más afuera, la bola pasa por lugares donde dos imanes tiran casi con la misma fuerza. Allí una diferencia minúscula decide hacia cuál se desvía, y así la diferencia crece. En la salida salvaje las dos bolas están a 1 mm. A los 2,0 s son más de 2 cm, y acaban sobre A y B. Con 0,1 mm entre ellas, las dos acaban sobre A.",
+        "energy": "La energía de la bola: su movimiento, su altura en el hilo y la atracción de los tres imanes. El rozamiento solo la hace bajar.",
+        "caught": "Entre dos imanes hay un puerto de montaña, como entre dos valles. Cuando la energía ya no alcanza para cruzarlo, la bola está atrapada. En la salida salvaje eso ocurre a los 2,3 s; quieta a menos de 1 mm está solo a los 10,0 s. Al final no queda justo encima del imán, sino 5 mm más cerca del centro, porque su peso y los otros dos tiran de ella hacia allí.",
+        "uncertain": "Si la salida solo se conoce con una precisión ε, en una parte f de las salidas queda abierto qué imán gana. Si las fronteras entre los colores fueran líneas lisas, θ sería 1: diez veces más precisión significaría diez veces menos dudas.",
+        "smooth": "Aquí la precisión ayuda menos: de 1 mm a 0,1 mm la parte baja solo del 41,8 % al 11,5 %. Motter, Gruiz, Károlyi y Tél (2013), cuyo modelo sigue esta página, hallaron θ = 0,70 a lo largo de una línea de salidas, y de 0,85 a 0,87 para diferencias mucho más finas. El mapa parece un fractal, que muestra pliegues nuevos en cada ampliación. Según su trabajo, a las escalas más pequeñas no lo es: el rozamiento le quita energía a la bola, esta no puede desviarse un número cualquiera de veces, y las fronteras son cada vez más escasas al ampliar.",
+        "to_chaos": "También en un péndulo colgado de otro crecen las diferencias pequeñas, pero allí no se trata del lugar final:",
+        "to_mandelbrot": "Un borde que muestra algo nuevo en cada ampliación:"
+      },
+      "symbols": {
+        "r": "lugar de la bola, desde el centro (en distancias entre imanes)",
+        "ri": "lugar del imán i (en distancias entre imanes)",
+        "D": "distancia de la bola al imán i (en distancias entre imanes)",
+        "omega": "frecuencia angular sin imanes (por unidad de tiempo)",
+        "alpha": "rozamiento (por unidad de tiempo)",
+        "d": "altura de la bola sobre los imanes (en distancias entre imanes)",
+        "E": "energía de la bola (en unidades del cálculo)",
+        "v": "rapidez de la bola (distancias entre imanes por unidad de tiempo)",
+        "r_len": "distancia de la bola al centro (en distancias entre imanes)",
+        "f": "parte de las salidas con final abierto",
+        "eps": "lo inexacta que es la salida",
+        "theta": "cuánto compensa la precisión",
+        "tau": "unidad de tiempo del cálculo",
+        "L": "longitud del péndulo",
+        "g": "aceleración de la gravedad",
+        "h": "duración de un paso (en unidades de tiempo)"
+      },
+      "computed": {
+        "units": "La página resuelve las ecuaciones de Motter, Gruiz, Károlyi y Tél con sus valores ω₀ = 0,5, α = 0,2 y d = 0,3. Allí no hay centímetros. Suponemos que los imanes están a 10 cm uno de otro y que el péndulo mide 2 m. Entonces la bola cuelga 3 cm por encima de los imanes, y un imán tira de ella hacia un lado con 0,86 veces su peso como mucho.",
+        "time": "Una unidad de tiempo del cálculo dura entonces 0,226 s. Sin imanes, el péndulo tardaría 2,84 s en ir y volver.",
+        "step": "Se calcula en pasos pequeños, con el método de Runge y Kutta. Cuanto más cerca está el imán más próximo, más corto es el paso; los dos números valen en las unidades del cálculo.",
+        "rounding": "También el ordenador redondea, y ningún paso es del todo exacto. Eso actúa como un empujón minúsculo: con otros pasos, algunas bolas que salen muy cerca de una frontera acaban sobre otro imán. Por eso el color de un solo punto en las zonas salvajes no es una prueba.",
+        "left_out": "Se dejan fuera el arco en el que la bola sube al alejarse, la forma de los imanes (aquí son puntos), lo que hacen con el propio hierro, las corrientes parásitas, las corrientes de aire y un tirón de la mano. En un péndulo real se suma todo eso."
+      },
+      "sweet": {
+        "answer": "A veces. Cerca de un imán el final es seguro. En muchos otros lugares habría que conocer la salida con mucha más exactitud de la que logra una mano. En el modelo, el final queda fijado por la salida de todos modos: lo incierto no es el péndulo, sino lo que sabemos de la salida.",
+        "price": "Apuntar mejor ayuda menos de lo que se piensa. Si se mueven 400 salidas 1 cm hacia la izquierda o hacia la derecha, en el 79 % cambia el imán. Con 1 mm es el 41,8 %, con 0,1 mm el 11,5 % y con 0,01 mm todavía el 2,5 %.",
+        "friction": "Con más rozamiento el péndulo se vuelve más previsible: con α = 0,4 y 1 mm de desplazamiento es el 9,5 %, con α = 0,15 en cambio el 59,3 %. Una bola muy frenada queda atrapada antes de haberse desviado muchas veces."
+      }
+    },
+    "checks": {
+      "cases": {
+        "magnetpendulum": {
+          "settle": {
+            "title": "Quieta a los 21,2 s",
+            "setting": "Salida 10 cm a la izquierda del centro y 40 cm por debajo, rozamiento 0,2, altura 3 cm.",
+            "reads": "Motter y otros, figura 4(a): desde esta salida la bola necesita 94 unidades de tiempo hasta que lugar y velocidad son exactos a una diezmilésima.",
+            "why": "Comprueba todo el recorrido con un cálculo ajeno. El valor está leído en la figura, por eso se admite un 1 %."
+          },
+          "band": {
+            "title": "La misma salida acaba sobre el imán A",
+            "setting": "Salida 10 cm a la izquierda del centro y 40 cm por debajo.",
+            "reads": "Motter y otros, figura 4(a): la franja de color sobre la curva tiene allí el color del primer imán.",
+            "why": "Comprueba que la bola acaba sobre el mismo imán aunque sale de lejos y del otro lado."
+          },
+          "three": {
+            "title": "Tres lugares, ningún cuarto",
+            "setting": "60 salidas repartidas en el cuadrado de 40 cm.",
+            "reads": "Motter y otros: el péndulo tiene tres puntos de reposo estables.",
+            "why": "Comprueba que ninguna bola se queda colgada en el centro. A mayor altura habría allí un cuarto lugar."
+          },
+          "half": {
+            "title": "La energía por encima del valor de reposo se reduce a la mitad en 0,782 s",
+            "setting": "La salida salvaje, desde que la bola está quieta a menos de 1 mm.",
+            "reads": "Motter y otros: al cabo de mucho tiempo la energía disminuye con la tasa α. Aquí se trata de lo que queda por encima de la energía de la bola en reposo.",
+            "why": "Comprueba el rozamiento y la unidad de tiempo."
+          },
+          "rest": {
+            "title": "Lugar de reposo a 5,28 cm del centro",
+            "setting": "La salida salvaje, altura 3 cm.",
+            "reads": "Motter y otros: las fuerzas sobre la bola.",
+            "why": "Comprueba las fuerzas sin el tiempo: el recorrido debe acabar donde se anulan.",
+            "step": "En el lugar de reposo la fuerza es cero. En la recta que pasa por el centro y un imán, los otros dos tiran con igual fuerza, y queda una ecuación con una incógnita. Su solución es 0,528 distancias entre imanes; el imán mismo está en 0,577."
+          },
+          "balance": {
+            "title": "En equilibrio a 0,77 cm del centro",
+            "setting": "Salida 10 cm a la izquierda del centro, a igual distancia de los imanes B y C.",
+            "reads": "Motter y otros: en los ejes de simetría hay puntos de reposo que no son estables.",
+            "why": "Comprueba el puerto de montaña con el que la página juzga si una bola está atrapada.",
+            "step": "La misma ecuación tiene una segunda solución al otro lado del centro, x = −0,0770 distancias entre imanes. Allí B y C tiran con igual fuerza, y A y el peso los compensan. Solo una bola que sale exactamente de la recta se queda allí."
+          }
+        }
+      },
+      "symbols": {
+        "magnetpendulum_tau": "unidad de tiempo del cálculo",
+        "magnetpendulum_omega": "frecuencia angular sin imanes (por unidad de tiempo)",
+        "magnetpendulum_x": "lugar en la recta que pasa por el imán A (en distancias entre imanes)",
+        "magnetpendulum_a": "distancia de un imán al centro, 0,577 distancias entre imanes",
+        "magnetpendulum_d": "altura sobre los imanes (en distancias entre imanes)",
+        "magnetpendulum_t": "tiempo hasta que la bola reposa",
+        "magnetpendulum_n": "número del imán, 1 para A",
+        "magnetpendulum_N": "número de lugares donde acaban las bolas",
+        "magnetpendulum_half": "tiempo en que la energía por encima del valor de reposo se reduce a la mitad",
+        "magnetpendulum_alpha": "rozamiento (por unidad de tiempo)"
+      }
+    }
+  }
+}

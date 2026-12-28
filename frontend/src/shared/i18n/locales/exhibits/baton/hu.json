@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "baton": {
+      "at": {
+        "throw": "Valaki feldob egy botot, amelynek egyik végén nehéz gomb, a másikon könnyű hegy ül. A bot átfordul, és végei vad görbéket írnak a levegőbe.",
+        "mark": "A boton egy színes jel ül, amelyet el lehet tolni. A bottal együtt egy kis labda is repül. Tolja a jelet addig, amíg az egész repülés alatt a labdánál marad.",
+        "twirl": "A twirlingbot egyik végén is nagy, a másikon kis gumivég van, de pontosan a közepén kell egyensúlyoznia. A miénk szándékosan egyenlőtlen."
+      },
+      "view_scene": "A repülés oldalról: a pörgő bot a jellel, a jel útja és a vele együtt eldobott labda íve",
+      "view_riding": "Ugyanaz a bot, ahogy az látja, aki a labdával együtt repül",
+      "view_trick": "Mire van szüksége a bot egyes pontjainak a nehézségi erőn kívül, a gombtól a hegyig",
+      "scene": {
+        "mark": "a jel és az útja",
+        "ball": "vele eldobott labda"
+      },
+      "riding": {
+        "caption": "A labdáról nézve, ugyanabban a pillanatban: az áll, a bot pedig egyenletesen forog körülötte. Színes a jel köre, szaggatott a két végé."
+      },
+      "trick": {
+        "caption": "Folytonos vonal az oldal botja, szaggatott egy ugyanolyan tömegű, két egyforma végű bot. Mindegyiknek egyetlen pontja van, amelynek elég a nehézségi erő.",
+        "axis": "szükséges a nehézségi gyorsuláson felül (m/s²)",
+        "ball_end": "a gombnál",
+        "tip_end": "a hegynél"
+      },
+      "play": {
+        "title": "Dobás és a jel eltolása",
+        "hint": "A „Dobás” elrepíti a botot és a labdát. Tolja el a jelet akár repülés közben vagy utána: az útja azonnal újrarajzolódik.",
+        "throw": "Dobás",
+        "caption": "Oldalról, méretarányosan. A gyűrű a jel, a mögötte lévő vonal az útja; szaggatott a labda íve. Halványan a bot, ahogy a repülés minden nyolcada után állt.",
+        "mark_m": "A jel helye",
+        "mark_m_hint": "a gombos végtől mérve",
+        "ball_kg": "Gomb",
+        "ball_kg_hint": "0 g: nincs gomb",
+        "tip_kg": "Hegy",
+        "tip_kg_hint": "0 g: nincs hegy",
+        "rod_kg": "Rúd",
+        "rod_kg_hint": "mindenütt egyforma vastag; 0 g: szinte tömeg nélküli",
+        "length_m": "Hossz",
+        "length_m_hint": "végétől végéig",
+        "turns_s": "Fordulat",
+        "turns_s_hint": "másodpercenként",
+        "up_m_s": "Dobás felfelé",
+        "up_m_s_hint": "a tömegközéppont sebessége az elengedéskor",
+        "along_m_s": "Dobás oldalra",
+        "along_m_s_hint": "0 m/s: egyenesen felfelé",
+        "places": {
+          "ball": "A gombra",
+          "middle": "A közepére",
+          "balance": "A tömegközéppontra",
+          "tip": "A hegyre"
+        },
+        "balance": "Tömegközéppont a gombtól",
+        "off": "A jel ennyivel mellette",
+        "extra": "A jelnek ezen felül kell",
+        "peak": "A labda ívének teteje",
+        "flight": "Repülési idő",
+        "inertia": "Tehetetlenségi nyomaték",
+        "momentum": "Perdület",
+        "status": {
+          "ready": "Még nincs eldobva. A jel {{off}} cm-re ül a labdától.",
+          "ready_on": "Még nincs eldobva. A jel pontosan a labdánál ül, a tömegközépponton.",
+          "flying": "{{t}} s, {{turns}} fordulat: a jel {{off}} cm távolságban kering a labda körül.",
+          "flying_on": "{{t}} s, {{turns}} fordulat: a jel a labdánál marad, annak ívét járja.",
+          "flying_still": "{{t}} s: a bot nem forog, minden pontja egyforma ívben repül egymás mellett.",
+          "done": "{{t}} s után ismét a dobás magasságában, {{turns}} fordulat: a jel {{off}} cm távolságban keringett a labda körül.",
+          "done_on": "{{t}} s után ismét a dobás magasságában, {{turns}} fordulat: a jel pontosan a labda ívét járta be.",
+          "done_still": "{{t}} s után ismét a dobás magasságában: forgás nélkül a bot minden pontja egyforma ívben repült egymás mellett."
+        }
+      },
+      "model": {
+        "intro": "A modellben a bot merev, egyenes rúd, amelynek tömege egyenletesen oszlik el, gombbal és heggyel; ez utóbbi kettőt pontnak vesszük. Egyetlen síkban forog.",
+        "balance": "A tömegközéppont az összes hely tömeggel súlyozott átlaga. A rúd úgy számít, mintha a saját közepén ülne. Ahol ez a pont van, ott egyensúlyoz a bot egy ujjon.",
+        "forces": "Repülés közben a nehézségi erő minden részt húz. A részek egymást is tartják, de minden ilyen erőnek megvan a botban az ugyanakkora ellenereje. Az összegben csak a nehézségi erő marad, és a tömegközéppont úgy repül, mint egy eldobott labda.",
+        "arc": "A tömegközéppont íve: oldalra egyenletesen, felfelé egyre lassabban, majd lefelé, azaz parabola.",
+        "point": "Minden más pont ezen felül egy körön jár a tömegközéppont körül. Minél messzebb ül, annál nagyobb a kör; magában a tömegközéppontban s = a, és csak az ív marad.",
+        "numbers": "Az oldal dobásánál a gomb 120 g, a rúd 100 g, a hegy 30 g. A tömegközéppont 22,4 cm-re van a gombtól és 12,6 cm-re a közepétől. 1,27 m magasra emelkedik, és 1,02 s után ismét a dobás magasságában van; a bot eközben 2,04 fordulatot tesz. Ezeket az értékeket mi választottuk, nem mértük.",
+        "extra": "Hogy a körén maradjon, egy pontnak a nehézségi erőn kívül a kör közepe felé irányuló húzásra van szüksége. A bot közepén ez itt 19,9 m/s², a hegynél 75,2 m/s², több mint hétszerese a nehézségi gyorsulásnak. Ezt a húzást a bot adja. A tömegközéppontban nulla.",
+        "bat": "David Kagan fizikus ezt egy baseballütőre rajzolta meg, amelyet a profi Hanley Ramirez az ütése után pörögve repített a levegőbe: képkockáról képkockára, egy videó alapján. A helyzetek zavarosnak tűnnek; a tömegközéppont egymagában úgy halad, mint egy eldobott labda. Ez vázlat, néhány helyzetet nehéz volt kivenni."
+      },
+      "computed": {
+        "closed": "Nincs időlépés: minden pont helye minden pillanatra zárt alakban adott, ív meg kör. Ezért tolható el a jel akár repülés közben is.",
+        "flight": "A csúcs magassága és a repülési idő csak attól függ, milyen gyorsan emelkedik a tömegközéppont az elengedéskor. A forgás és a tömegek nem szerepelnek benne.",
+        "spin": "A nehézségi erőnek nincs erőkarja a tömegközéppontra nézve. Ezért a perdület, itt 0,232 kg·m²/s, az egész repülés alatt ugyanannyi marad, és vele a forgás is. A tehetetlenségi nyomaték minden tömeget a tömegközépponttól mért távolságának négyzetével számol.",
+        "left_out": "Kimaradt: a levegő; a gomb és a hegy mérete; a rúd hajlása; minden forgás, amely kilép a kép síkjából. A kéz sem szerepel: a dobás vízszintes bottal és a beállított sebességgel kezdődik."
+      },
+      "sweet": {
+        "answer": "A tömegközéppont az: az a pont, amelynél a bot egy ujjon egyensúlyoz. Ennél a botnál 22,4 cm-re van a gombtól, nem a közepén, 35,0 cm-nél.",
+        "why": "A bot egyetlen része sem térítheti le az egész botot az útjáról: amennyire az egyik húzza a másikat, a másik ugyanannyira húzza vissza. Ezért az összes tömeg átlaga úgy repül, mint egy labda. Minden más pontnak ezen felül körbe is kell járnia, és ehhez a bot húzza, annál erősebben, minél messzebb ül a tömegközépponttól.",
+        "middle": "A pont csak akkor van középen, ha a két vég egyforma nehéz. Tegye nehezebbé a gombot, és a pont a gomb felé mozdul. Az viszont nem tolja el, hogy milyen magasra, milyen messzire és milyen gyorsan forgatva dobja. Csak akkor nem árulja el magát, ha a bot egyáltalán nem forog: ekkor minden pont egyforma ívben repül.",
+        "racket": "Itt a bot szépen egy síkban forog. Egy eldobott ütő többre is képes:",
+        "highjump": "Egy test, amely repülés közben a tömegközéppontja köré hajlik:",
+        "sweetspot": "A bot egy másik különleges pontja, ahol egy ütés nyugton hagyja a nyelet:"
+      },
+      "symbols": {
+        "a": "tömegközéppont, a gombtól mérve",
+        "L": "a bot hossza",
+        "m0": "a rúd tömege",
+        "m1": "a gomb tömege",
+        "m2": "a hegy tömege",
+        "XY": "a tömegközéppont helye, oldalra és felfelé",
+        "xy": "a pont helye, oldalra és felfelé",
+        "u": "a tömegközéppont sebessége oldalra",
+        "w": "a tömegközéppont sebessége felfelé az elengedéskor",
+        "t": "az elengedés óta eltelt idő",
+        "g": "nehézségi gyorsulás, 9,81 m/s²",
+        "s": "a pont helye, a gombtól mérve",
+        "omega": "szögsebesség, 2π-szer a másodpercenkénti fordulat",
+        "z": "gyorsulás, amelyre a pontnak a nehézségin felül szüksége van",
+        "h": "a csúcs magassága a dobás fölött",
+        "T": "repülési idő, míg visszaér a dobás magasságába",
+        "D": "perdület a tömegközéppontra nézve",
+        "I": "tehetetlenségi nyomaték a tömegközéppontra nézve"
+      }
+    },
+    "checks": {
+      "cases": {
+        "baton": {
+          "peak": {
+            "title": "Az ív teteje: 1,27 m",
+            "setting": "Az oldal dobása: 5 m/s felfelé.",
+            "reads": "OpenStax: a legnagyobb magasság a felfelé mutató sebesség négyzete osztva 2g-vel. Wikipédia: a szabványos nehézségi gyorsulás 9,80665 m/s².",
+            "why": "Azt ellenőrzi, milyen magasan van a tömegközéppont félúton, az eldobott test képletével: 1,2746 m. Megengedett: 10⁻⁹."
+          },
+          "balance": {
+            "title": "Két súly, három az egyhez: a hossz negyede",
+            "setting": "Tömeg nélküli, 80 cm-es rúd, egyik végén 150 g, a másikon 50 g.",
+            "reads": "Wikipédia: csupán két részecskénél a tömegközéppont helye (m₁r₁ + m₂r₂)/(m₁ + m₂).",
+            "why": "A tömegközéppont helyét ellenőrzi: 20 cm-re a nehéz végtől. Megengedett: 10⁻⁹."
+          },
+          "bare": {
+            "title": "A csupasz rúd: 0,009 kg·m²",
+            "setting": "60 cm-es, 300 g-os rúd gomb és hegy nélkül.",
+            "reads": "OpenStax: egy vékony rúd tehetetlenségi nyomatéka a tömegközéppontjára nézve mL² tizenketted része.",
+            "why": "A rúd tehetetlenségi nyomatékát ellenőrzi önmagában. Megengedett: 10⁻⁹."
+          },
+          "pair": {
+            "title": "Két súly egymagában: 0,024 kg·m²",
+            "setting": "Ugyanaz a tömeg nélküli, 80 cm-es rúd 150 g-mal és 50 g-mal.",
+            "reads": "Wikipédia: két, egymástól x távolságra lévő tömegpont tehetetlenségi nyomatéka a tömegközéppontjukra nézve m₁m₂/(m₁ + m₂) · x².",
+            "why": "Azt ellenőrzi, mennyit ad a két vég a tehetetlenségi nyomatékhoz. Megengedett: 10⁻⁹."
+          },
+          "circle": {
+            "title": "A húzás a hegynél: 75,2 m/s²",
+            "setting": "Az oldal dobása, a jel a hegyen, 47,6 cm-re a tömegközépponttól; másodpercenként két fordulat.",
+            "reads": "Wikipédia: a kör közepe felé mutató erő m·r·ω².",
+            "why": "Azt ellenőrzi, mire van szüksége a hegynek a nehézségi erőn kívül: ω²-szer 0,476 m. Megengedett: 10⁻⁹."
+          },
+          "mean": {
+            "title": "A bot átlaga úgy esik, mint egy labda: 1,215 m",
+            "setting": "Az oldal dobása, 0,4 s-mal az elengedés után.",
+            "reads": "OpenStax: egy szétrobbant tűzijáték-rakéta tömegközéppontja eldobott test, útja parabola. Kagan: az ütő tömegközéppontja pontosan úgy mozog, mint egy ugyanolyan gyorsan és ugyanabba az irányba dobott labda.",
+            "why": "Azt ellenőrzi, hogy a gomb, a rúd és a hegy ott van-e rajzolva, ahol átlaguk a labda ívére esik. Megengedett: 10⁻⁹.",
+            "step": "A gomb, a rúd közepe és a hegy három különböző magasságban van. 120, 100 és 30 g-mal súlyozva és 250 g-mal osztva egyetlen magasságot adnak. Egy 5 m/s-mal felfelé dobott labda 0,4 s után 5 · 0,4 − 9,80665 · 0,4²/2 = 1,215 m magasan van."
+          }
+        }
+      },
+      "symbols": {
+        "baton_I": "tehetetlenségi nyomaték a tömegközéppontra nézve",
+        "baton_L": "a bot hossza",
+        "baton_m1": "a gomb tömege",
+        "baton_m2": "a hegy tömege",
+        "baton_w": "sebesség felfelé az elengedéskor",
+        "baton_g": "nehézségi gyorsulás",
+        "baton_h": "a csúcs magassága a dobás fölött",
+        "baton_a": "tömegközéppont, a gombtól",
+        "baton_m": "a rúd tömege",
+        "baton_z": "gyorsulás a nehézségin felül",
+        "baton_omega": "szögsebesség",
+        "baton_r": "a hegy távolsága a tömegközépponttól",
+        "baton_mi": "a gomb, a rúd vagy a hegy tömege",
+        "baton_yi": "ennek a résznek a magassága",
+        "baton_t": "az elengedés óta eltelt idő"
+      }
+    }
+  }
+}

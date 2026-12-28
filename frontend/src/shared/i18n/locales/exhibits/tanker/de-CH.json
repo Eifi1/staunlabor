@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "tanker": {
+      "at": {
+        "lorry": "Ein Tanklaster holt Milch bei den Höfen ab. Der Fahrer bremst, der Lastwagen wird langsamer. Die Milch im Tank fährt aber zuerst weiter, staut sich an der vorderen Wand, läuft zurück und kommt wieder.",
+        "fill": "Sie bestimmen, wie voll der Tank ist und wie stark gebremst wird. Fast leer schwappt wenig Milch. Randvoll schwappt gar nichts. Dazwischen liegt die Füllung, bei der sich am meisten verschiebt."
+      },
+      "view_lorry": "Ein Tanklaster von der Seite, der Tank aufgeschnitten: die Milch, ihr Schwerpunkt und ein Pfeil für ihren Druck auf den Lastwagen",
+      "view_push": "Wie stark die Milch den Lastwagen nach vorn schiebt, im Lauf der Zeit",
+      "view_moved": "Wie viel das Bremsen verschiebt, je nach Füllung des Tanks",
+      "view_three": "Drei Tanks beim selben Bremsen, zu 10, 50 und 90 % voll, mit Masse mal Weg",
+      "scene": {
+        "lorry": "Lastwagen: {{speed}} km/h",
+        "front": "Milch schiebt nach vorn: {{push}} kN",
+        "back": "Milch schiebt nach hinten: {{push}} kN",
+        "sum": "{{fill}} %: {{mass}} t mal {{way}} m = {{moved}} t·m"
+      },
+      "chart": {
+        "milk": "die Milch",
+        "solid": "eine gleich schwere Ladung, die festsitzt",
+        "time": "Zeit seit dem Bremsbeginn (s)",
+        "push": "Schub nach vorn (+) oder hinten (−), in kN",
+        "own": "Ihr Tank",
+        "open": "derselbe Tank ohne Kammerwände",
+        "fill": "Füllung (%)",
+        "moved": "Masse mal Weg des Schwerpunkts, in t·m",
+        "moved_caption": "So viel verschiebt gleichmässiges Bremsen, wenn die Milch zur Ruhe gekommen ist. Der Punkt ist Ihre Füllung.",
+        "push_caption": "Im Modell schiebt die Milch zuerst kaum, dann stärker als eine feste Ladung. Die senkrechte Linie ist der Moment im Bild."
+      },
+      "play": {
+        "title": "Bremsen",
+        "hint": "«Bremsen» bringt den Lastwagen gleichmässig zum Stehen; danach läuft das Bild noch 10 s weiter. Jede Änderung stellt ihn wieder an den Anfang.",
+        "brake": "Bremsen",
+        "ways": {
+          "low": "Fast leer",
+          "half": "Halb voll",
+          "high": "Fast voll",
+          "full": "Randvoll"
+        },
+        "caption": "Das Bild fährt mit dem Lastwagen mit; die Striche auf der Strasse sind 2 m auseinander. Der Punkt ist der Schwerpunkt der Milch, die gestrichelte Linie in der Mitte sein Platz vor dem Bremsen. Gepunktet: die Oberfläche, bei der die Milch beim Bremsen zur Ruhe käme. Tank und Milch sind massstäblich.",
+        "fill": "Füllung des Tanks",
+        "fill_hint": "Anteil am Rauminhalt; bei 100 % kann sich nichts bewegen",
+        "chambers": "Zahl der Kammern",
+        "chambers_hint": "Dichte Wände teilen den Tank in gleich lange Stücke",
+        "brake_m_s2": "Bremsverzögerung",
+        "brake_m_s2_hint": "So viele Meter pro Sekunde langsamer wird der Lastwagen in jeder Sekunde",
+        "speed_km_h": "Geschwindigkeit",
+        "speed_km_h_hint": "So schnell fährt der Lastwagen vor dem Bremsen",
+        "mass": "Milch im Tank",
+        "shift": "Schwerpunkt rückt beim Bremsen vor um",
+        "moved": "Das verschiebt",
+        "solid": "Eine feste Ladung schöbe mit",
+        "peak": "Grösster Schub der Milch",
+        "period": "Einmal hin und zurück",
+        "status": {
+          "ready": "Der Lastwagen fährt gleichmässig, die Milch steht eben im Tank.",
+          "brake_front": "Der Lastwagen bremst. Die Milch schiebt ihn mit {{push}} kN nach vorn; eine feste Ladung täte es mit {{solid}} kN.",
+          "stand_full": "Der Lastwagen steht, und die Milch auch: Im vollen Tank hat sie keinen Platz.",
+          "stand_front": "Der Lastwagen steht. Die Milch schwappt weiter und schiebt ihn mit {{push}} kN nach vorn.",
+          "stand_back": "Der Lastwagen steht. Die Milch schwappt weiter und schiebt ihn mit {{push}} kN nach hinten."
+        }
+      },
+      "symbols": {
+        "alpha": "Neigung der Oberfläche gegen die Waagrechte",
+        "a": "Bremsverzögerung",
+        "g": "Fallbeschleunigung, 9.81",
+        "B": "was das Bremsen verschiebt",
+        "m": "Masse der Milch",
+        "x": "Weg ihres Schwerpunkts nach vorn",
+        "T": "Zeit für einmal hin und zurück",
+        "l": "Länge der Kammer",
+        "h": "mittlere Tiefe: gefüllter Querschnitt durch Breite der Oberfläche",
+        "A": "gefüllter Querschnitt an einer Stelle",
+        "Q": "Milch, die dort in jeder Sekunde nach vorn fliesst",
+        "t": "Zeit",
+        "s": "Ort entlang des Tanks",
+        "I": "Mass für den Druck: gefüllter Querschnitt mal Tiefe seines Schwerpunkts"
+      },
+      "model": {
+        "intro": "Die Bremsen halten den Lastwagen, nicht die Milch. Erst eine Wand kann sie bremsen, und dafür muss sich die Milch vorn höher stauen als hinten. Bremst der Lastwagen gleichmässig weiter, kommt sie mit schräger Oberfläche zur Ruhe.",
+        "tilt": "Je stärker gebremst wird, desto steiler steht die Oberfläche. Mit 3 m/s² sind es 17°: Auf 7.55 m Tank wären das 2.3 m Unterschied, mehr als der Tank hoch ist. Die Milch reicht dann vorn bis unter die Decke, und am hinteren Ende liegt der Boden frei.",
+        "moved": "Was das Bremsen verschiebt, ist die Masse der Milch mal der Weg ihres Schwerpunkts. Es sagt, wie viel Last die Milch dadurch zusätzlich von den hinteren auf die vorderen Räder bringt. 18.6 t·m wirken so, als trüge man 18.6 t um 1 m nach vorn. Dazu kommt, was jedes Bremsen nach vorn verlagert, auch mit fester Ladung; das rechnet diese Seite nicht.",
+        "swap": "Warum ist halb voll am meisten? Milch kann nur nach vorn, wenn Luft nach hinten geht. Fehlt die Milch, gibt es nichts zu verschieben; fehlt die Luft, gibt es keinen Platz. Der runde Tank ist oben und unten gleich geformt, darum verschieben 10 % Milch genau so viel wie 90 %, und das Höchste liegt in der Mitte.",
+        "push": "Der Schub auf den Lastwagen ist etwas anderes. In diesem Modell ist er am Anfang fast null, denn die Milch fährt einfach weiter. Dann kommt die Welle an: Nach 1.3 s schiebt der halb volle Tank mit 67 kN, eine feste Ladung mit 37 kN. Dieser Schub wächst mit der Masse. Bei 90 % sind es 138 kN, er ist also bei halb voll nicht am grössten.",
+        "beat": "So lange braucht eine flache Welle einmal hin und zurück. Im halb vollen Tank sind es 5.4 s, länger als die 4.6 s, die der Lastwagen aus 50 km/h zum Anhalten braucht.",
+        "after": "Darum schwappt die Milch noch, wenn der Lastwagen schon steht. In diesem Modell schiebt sie ihn kurz nach dem Halt mit 27 kN nach vorn, danach mit bis zu 20 kN nach hinten. Das Fahrhandbuch des US-Staats Oregon warnt: Auf Eis kann die Welle einen stehenden Lastwagen in eine Kreuzung schieben.",
+        "chambers": "Wände helfen, weil sie den Weg kürzen. Mit vier dichten Kammern verschiebt dasselbe Bremsen 1.4 statt 18.6 t·m. Viele Tanks haben stattdessen Schwallwände mit Löchern, die den Strom nur bremsen; die rechnet diese Seite nicht.",
+        "real": "Ausgerechnet Milchtanks sind oft innen glatt: In den USA verbieten laut demselben Handbuch Hygieneregeln die Schwallwände, weil sie schwer zu reinigen sind. Ein Bericht für das US-Verkehrsministerium von 1985 nennt das Milchsammeln bei den Höfen als wichtigstes Beispiel für die Gefahr, weil dabei oft halb leer gefahren wird.",
+        "to_coffee": "Dasselbe im Kleinen, im Takt der Schritte:",
+        "to_seiche": "Und im Grossen, mit derselben Formel für den Takt:",
+        "to_craneload": "Eine andere Ladung, die beim Anfahren zurückbleibt:"
+      },
+      "computed": {
+        "pieces": "Der Tank ist 7.55 m lang und 2.03 m hoch, wie in einer Studie zu Tanklastern. Er wird in 96 Stücke geteilt. Für jedes Stück rechnet der Computer, wie viel Milch darin ist und wie schnell sie fliesst.",
+        "volume": "Milch geht nicht verloren: Wo mehr hereinfliesst als hinaus, steigt sie.",
+        "momentum": "Die Milch wird schneller, wo der Druck nach vorn abnimmt, und überall durch das Bremsen: Vom Lastwagen aus gesehen zieht es sie nach vorn.",
+        "roof": "Erreicht die Milch die Decke, kann sie nicht mehr steigen, nur der Druck steigt. Gerechnet wird das, als stünde über dem Tank ein sehr schmaler Schlitz, in dem sie weiter steigt. Der Schub ist der Druck auf die vorderen Wände weniger der auf die hinteren, gemittelt über 0.1 s.",
+        "tested": "Eine flache Welle schwappt bei 40, 60 und 80 % Füllhöhe 0.16, 0.21 und 0.27 Mal pro Sekunde hin und zurück; die Studie nennt 0.16, 0.21 und 0.26. Rechnet man mit doppelt so vielen Stücken oder mit doppelt so schnellem Druck im vollen Querschnitt, ändert sich der grösste Schub am Start um weniger als 10 %, der grösste Weg des Schwerpunkts um weniger als 1 %.",
+        "left_out": "Nicht im Modell: Spritzer und der harte Schlag, wenn die Welle auf die Wand trifft, die Reibung, gewölbte Tankböden, Schwallwände mit Löchern, das Schwappen zur Seite in Kurven und was der Schub mit dem Bremsweg macht. In Wirklichkeit halten die Wände zudem die Milch unmittelbar neben sich sofort fest; der Schub beginnt also nicht so nahe bei null. Milch zählt so schwer wie Wasser; in Wirklichkeit ist sie etwas schwerer."
+      },
+      "sweet": {
+        "answer": "Beim Schwappen tauschen Milch und Luft die Plätze. Am meisten wird getauscht, wenn von beiden gleich viel da ist.",
+        "caption": "Dasselbe Bremsen mit 3 m/s², die Milch zur Ruhe gekommen. Der Punkt ist ihr Schwerpunkt, gestrichelt die Mitte des Tanks.",
+        "mirror": "Im fast leeren Tank rückt wenig Milch weit vor, im fast vollen rückt viel Milch kaum vor. Beides verschiebt gleich viel, 6.8 t·m. Halb voll sind es 18.6 t·m.",
+        "price": "Randvoll verschiebt sich nichts, aber leicht zu halten ist der Lastwagen deshalb nicht: Die ganze Ladung schiebt beim Bremsen mit 73 kN, doppelt so stark wie die halbe, wenn sie festsässe."
+      }
+    },
+    "checks": {
+      "cases": {
+        "tanker": {
+          "low": {
+            "title": "40 % hoch gefüllt: 0.16 Mal pro Sekunde",
+            "setting": "Füllhöhe 40 % des Durchmessers, eine einzige Kammer.",
+            "reads": "Kandasamy und andere: Abramson gibt für einen runden Tank mit flachen Enden 0.16 Hz an.",
+            "why": "Prüft den Takt bei wenig Milch. Die Quelle gibt zwei Stellen nach dem Punkt, daher 3 % Spielraum."
+          },
+          "middle": {
+            "title": "60 % hoch gefüllt: 0.21 Mal pro Sekunde",
+            "setting": "Füllhöhe 60 % des Durchmessers, eine einzige Kammer.",
+            "reads": "Kandasamy und andere: Abramson gibt für einen runden Tank mit flachen Enden 0.21 Hz an.",
+            "why": "Prüft den Takt über der Mitte, wo die Oberfläche wieder schmaler wird. 3 % Spielraum."
+          },
+          "high": {
+            "title": "80 % hoch gefüllt: 0.26 Mal pro Sekunde",
+            "setting": "Füllhöhe 80 % des Durchmessers, eine einzige Kammer.",
+            "reads": "Kandasamy und andere: Abramson gibt für einen runden Tank mit flachen Enden 0.26 Hz an.",
+            "why": "Prüft den Takt bei tiefer Milch. Die Formel für lange Wellen gibt etwas zu viel, 0.27, daher 5 % Spielraum."
+          },
+          "full": {
+            "title": "Ein voller Tank verschiebt nichts",
+            "setting": "Tank randvoll, Bremsen mit 3 m/s².",
+            "reads": "Wikipedia, zu Schiffen: Ist ein Tank leer oder voll, ändert sich der Schwerpunkt nicht.",
+            "why": "Prüft das Ende der Kurve. Es darf nichts übrig bleiben."
+          },
+          "balance": {
+            "title": "Die schräge Milch schiebt mit m·a",
+            "setting": "Tank halb voll, Bremsen mit 3 m/s², die Milch in Ruhe.",
+            "reads": "Bar-Meir: In einem beschleunigten Tank stellt sich die Oberfläche quer zur gemeinsamen Richtung von Schwere und Beschleunigung.",
+            "why": "Prüft, ob Neigung und Füllung zusammenpassen, an einer Zahl, die nicht aus der Neigung kommt.",
+            "step": "Die Milch wird mit dem Lastwagen langsamer, also müssen die Wände sie mit Masse mal Verzögerung halten: 12.2 t mal 3 m/s². Die Prüfung zählt den Druck auf die vordere und die hintere Wand in 20 000 Streifen zusammen und zieht ab. Die Oberfläche ist in 200 Stücken gerechnet, daher ein Zehntausendstel Spielraum."
+          },
+          "swap": {
+            "title": "30 % Milch verschieben so viel wie 70 %",
+            "setting": "Tank zu 30 % voll, Bremsen mit 3 m/s², die Milch in Ruhe.",
+            "reads": "Bar-Meir: In einem beschleunigten Tank ist die Oberfläche eine schräge Ebene.",
+            "why": "Prüft den Trick der Seite: Milch und Luft tauschen die Plätze.",
+            "step": "Stellt man den Tank mit 30 % Milch auf den Kopf und vertauscht Milch und Luft, hat man den Tank mit 70 %. Was die Milch nach vorn verschiebt, verschiebt die Luft nach hinten, also muss Masse mal Weg gleich sein."
+          }
+        }
+      },
+      "symbols": {
+        "tanker_f": "Schwappen pro Sekunde, einmal hin und zurück",
+        "tanker_g": "Fallbeschleunigung",
+        "tanker_h": "mittlere Tiefe: gefüllter Querschnitt durch Breite der Oberfläche",
+        "tanker_l": "Länge der Kammer",
+        "tanker_B": "Masse mal Weg des Schwerpunkts",
+        "tanker_F": "Schub der Milch auf den Lastwagen",
+        "tanker_m": "Masse der Milch",
+        "tanker_a": "Bremsverzögerung",
+        "tanker_B30": "Masse mal Weg bei 30 % Füllung",
+        "tanker_B70": "Masse mal Weg bei 70 % Füllung"
+      }
+    }
+  }
+}

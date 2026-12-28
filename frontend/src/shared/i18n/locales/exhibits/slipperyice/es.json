@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "slipperyice": {
+      "at": {
+        "push": "Dos bolas de acero iguales, sujetas para que se deslicen y no rueden: una sobre hielo, otra sobre vidrio. Ambas reciben el mismo pequeño empujón.",
+        "layer": "En el vidrio la bola se detiene casi enseguida; en el hielo sigue deslizándose. La diferencia está en la capa más externa del hielo: sus moléculas no están tan firmes como las de debajo."
+      },
+      "view_scene": "De lado: arriba una bola sobre hielo, abajo otra sobre vidrio y debajo una escala en milímetros",
+      "view_chart": "El coeficiente de rozamiento según la temperatura del hielo, para la capa suelta y para el surco",
+      "view_trick": "La presión a la que el hielo cede y la presión a la que se funde, según la temperatura",
+      "scene": {
+        "ice": "Hielo, {{c}} °C",
+        "glass": "Vidrio"
+      },
+      "chart": {
+        "axis_c": "temperatura del hielo (°C)",
+        "axis_mu": "coeficiente de rozamiento",
+        "glass": "vidrio",
+        "layer": "capa superior suelta",
+        "groove": "surco en el hielo",
+        "measured": "medido, bola de acero",
+        "caption": "Cuanto menor es el coeficiente de rozamiento, más resbala. Cuenta la mayor de las dos curvas, con la banda ancha detrás; el punto es su hielo. A la izquierda frena la capa superior, poco móvil; a la derecha, el surco. Los cuadrados, a −100 y −7 °C, valen solo para la bola de acero."
+      },
+      "trick": {
+        "axis_mpa": "presión (MPa)",
+        "melts": "con esta presión se funde",
+        "yields": "aquí cede el hielo",
+        "joly": "Patín de Joly, {{mpa}} MPa",
+        "caption": "Apretado despacio, a 3,8 µm/s, el hielo cede antes de fundirse; solo por encima de −1,5 °C ocurre al revés. Apretado deprisa, aguanta mucho más. En línea discontinua, la presión que Joly calculó para un patín."
+      },
+      "play": {
+        "title": "Empujar y dejar deslizar",
+        "hint": "«Empujar» lanza las dos bolas a 10 cm/s. Se muestra diez veces más lento. Cambie después la temperatura del hielo.",
+        "push": "Empujar",
+        "caption": "Los recorridos están a escala, las bolas no. Los puntos representan moléculas, dibujadas demasiado grandes: en color, la capa superior del hielo; cuanto más móvil es, más tiemblan. La línea gruesa es el surco; solo se dibuja cuando es lo que frena la bola.",
+        "temperature_c": "Temperatura del hielo",
+        "temperature_c_hint": "Las marcas: las mejores temperaturas de las tres bolas",
+        "radius_mm": "Radio de la bola",
+        "radius_mm_hint": "Una bola pequeña se hunde más",
+        "load_n": "Carga sobre la bola",
+        "load_n_hint": "1 N es el peso de unos 100 g",
+        "friction": "Rozamiento en el hielo",
+        "best": "Resbala más a",
+        "hardness": "El hielo cede desde",
+        "melting": "El hielo se funde desde",
+        "balls": {
+          "steel": "Bola de acero, 2,4 mm",
+          "small": "Bola pequeña, 0,75 mm",
+          "large": "Bola grande, 6 mm"
+        },
+        "status": {
+          "ready": "Coeficiente de rozamiento en el hielo: {{ice}}; en el vidrio: {{glass}}. Empuje las bolas.",
+          "under_way": "En el hielo la bola aún se desliza. En el vidrio solo tarda {{glass}} s.",
+          "slid": "{{ice}} mm en el hielo, {{glass}} mm en el vidrio.",
+          "best": "En el modelo, el hielo apenas puede resbalar más para esta bola: aquí se cruzan las dos curvas.",
+          "groove": "La ha frenado el surco, de {{width}} mm de ancho: el hielo es demasiado blando para esta bola.",
+          "layer": "La ha frenado la capa superior: cuanto más frío el hielo, menos móvil es."
+        }
+      },
+      "model": {
+        "intro": "El modelo viene de Ámsterdam: en 2021, R. Liefferink y otros midieron cuánto frena el hielo unas bolas pequeñas. Dos cosas frenan, y en el modelo cuenta la más fuerte.",
+        "surface": "Primero, la capa superior. Sus moléculas tienen menos vecinas que las sujeten y cambian de sitio con facilidad. Cuanto más calor, más fácilmente, y menor es el rozamiento. c está ajustado a las mediciones.",
+        "surface_says": "A −100 °C resulta 0,44, casi tanto como acero sobre vidrio; a −7 °C, 0,027. Allí la capa es, en el modelo, 16 veces más móvil. Las simulaciones de moléculas sueltas dieron para su movilidad casi la misma energía ΔE que el rozamiento.",
+        "groove": "Segundo, el surco. Donde la bola aprieta más de lo que el hielo aguanta, se hunde y empuja hielo por delante. Una bola pequeña se hunde más que una grande.",
+        "hardness": "Cuánto aguanta el hielo depende de la temperatura: la recta empieza en 19,2 MPa a 0 °C y sube alrededor de 1 MPa por cada grado de frío. Se midió con una bola que penetraba a solo 3,8 µm/s; apretado más deprisa, el hielo aguanta mucho más. En el último grado y medio bajo cero ya no vale: allí el hielo apretado tan despacio se funde antes.",
+        "measured": "El calor hace la capa más móvil, pero el hielo más blando. En medio hay una temperatura óptima: para la bola de acero, −7,4 °C en el modelo y unos −7 °C medidos, donde según los investigadores se mantiene también la mayoría de las pistas de hielo. Para un trozo de patín real midieron −7,7 ± 2,3 °C, con un coeficiente de 0,039. El valor mínimo lo acierta peor el modelo: para la bola de acero se midió 0,01; la capa sola da 0,027.",
+        "melting": "¿Y la presión? El hielo ocupa más sitio que el agua; por eso, bajo presión, se funde ya bajo cero: cada grado exige 13,5 MPa.",
+        "melting_says": "A −7 °C harían falta 94,5 MPa. Apretado despacio, el hielo cede ya a 26 MPa; solo por encima de unos −1,5 °C se funde antes. Bajo algo rápido, como un patín, aguanta mucho más. Estas mediciones no dicen qué ocurre primero en ese caso."
+      },
+      "computed": {
+        "larger": "Todo está en forma cerrada; solo la mejor temperatura se busca, partiendo el intervalo por la mitad una y otra vez hasta que las dos curvas se cruzan. Tomar el mayor de los dos rozamientos es una simplificación de esta página, según las curvas del artículo.",
+        "way": "El empujón da 0,1 m/s. Los coeficientes sobre el hielo se midieron a 0,38 mm/s, unas 260 veces más despacio; que valgan también aquí es una suposición de esta página. El rozamiento frena de modo uniforme; la carga se cancela. Para acero sobre vidrio se toma 0,5, un valor típico del rozamiento en seco.",
+        "left_out": "Se omite: el calor que produce el roce; que el rozamiento y la dureza del hielo dependen también de la velocidad; lo rugosa que es la bola, pues en sus picos la presión es mayor; el agua y la nieve sobre el hielo. Justo bajo cero el surco se hace profundo y su fórmula es solo aproximada."
+      },
+      "sweet": {
+        "answer": "En el hielo se resbala porque su capa más externa nunca es del todo sólida. El hielo en invierno está cerca de su punto de fusión, y las moléculas de la superficie cambian de sitio con facilidad. El vidrio de una habitación está muy lejos de ablandarse. Que se debe al calor lo muestra el frío: a −7 °C el empujón lleva la bola 18,5 mm en el modelo; en el vidrio, 1,0 mm. A −100 °C también en el hielo son solo 1,2 mm. El cálculo usa coeficientes medidos con bolas mucho más lentas.",
+        "pressure": "Durante mucho tiempo se dijo que la presión del patín funde el hielo. En 1886 John Joly contó con 466 atmósferas, 47 MPa, y llegó así a un punto de fusión de −3,5 °C. Pero aún se puede patinar a −30 °C. Según el mismo cálculo, allí haría falta más de ocho veces esa presión.",
+        "debate": "No está del todo aclarado. Un trabajo de 2026 considera que el calor del rozamiento es la causa principal en cuanto algo se desliza a más de unos 0,1 m/s. En Ámsterdam, en cambio, hallaron que el hielo a −20 °C resbala incluso cuando la bola avanza solo una milésima de milímetro por segundo, y así apenas se produce calor.",
+        "to_wire": "Donde la presión sí funde el hielo:",
+        "to_glassmaking": "A qué temperatura se ablanda el vidrio:"
+      },
+      "symbols": {
+        "mu_s": "coeficiente de rozamiento de la capa suelta",
+        "c": "factor ajustado, 1,5·10⁻⁴",
+        "dE": "energía para cambiar de sitio, 11 500",
+        "R": "constante de los gases, 8,314",
+        "T": "temperatura del hielo sobre el cero absoluto",
+        "mu_g": "coeficiente de rozamiento del surco",
+        "a": "radio de la bola",
+        "N": "carga sobre la bola",
+        "Ph": "presión a la que cede el hielo",
+        "theta": "temperatura del hielo",
+        "Pm": "presión a la que se funde el hielo",
+        "s": "recorrido hasta detenerse",
+        "v": "velocidad tras el empujón",
+        "mu": "coeficiente de rozamiento, el mayor de los dos",
+        "g": "aceleración de la gravedad"
+      }
+    },
+    "checks": {
+      "cases": {
+        "slipperyice": {
+          "cold": {
+            "title": "A −100 °C: 0,44 frente a 0,5 medido",
+            "setting": "Hielo a −100 °C, una bola de acero de 2,4 mm de radio, 1 N.",
+            "reads": "Weber y otros: el coeficiente de 0,5 a −100 °C es típico del rozamiento en seco, como entre la misma bola de acero y vidrio. Liefferink y otros: c = 1,5·10⁻⁴, ΔE = 11,5 kJ/mol.",
+            "why": "Comprueba que el hielo muy frío no resbala. Se admite un 12 %, pues el valor medido tiene una sola cifra y la fórmula se ajustó a otras bolas."
+          },
+          "best": {
+            "title": "La mejor temperatura: −7,4 frente a unos −7 °C",
+            "setting": "La bola de acero de 2,4 mm de radio bajo 1 N; se ajusta hielo a −7 °C.",
+            "reads": "Weber y otros: desde el frío hasta unos −7 °C el coeficiente baja con fuerza; por encima vuelve a subir bruscamente.",
+            "why": "Comprueba dónde se cruzan las dos curvas. Se admite un 7 %, medio grado, pues la fuente dice «aproximadamente»."
+          },
+          "joly": {
+            "title": "El patín de Joly: 47 MPa para −3,5 °C",
+            "setting": "Hielo a −3,5 °C.",
+            "reads": "Rosenberg: Joly calculó una presión de 466 atmósferas y un punto de fusión de −3,5 °C.",
+            "why": "Comprueba la presión de fusión con el cálculo de Joly de 1886; una atmósfera son 0,101325 MPa. Se admite un 1,5 %, pues su punto de fusión tiene dos cifras."
+          },
+          "yields": {
+            "title": "Donde se funde antes de ceder: −1,5 °C",
+            "setting": "Hielo a −1,5 °C.",
+            "reads": "Liefferink y otros: por encima de −1,5 °C la presión para fundir es menor que la dureza; la dureza es (−1,01·T + 19,2) MPa.",
+            "why": "Comprueba dónde son iguales las dos presiones: −1,54 °C. Se admite un 3,5 %, pues la fuente redondea a un decimal. Ambas valen para una bola que penetra a 3,8 µm/s; apretado más deprisa, el hielo es más duro."
+          },
+          "groove": {
+            "title": "El surco de una bola pequeña: 0,132",
+            "setting": "Hielo a −10 °C, una bola de 0,75 mm de radio, 2,5 N.",
+            "reads": "Liefferink y otros: al deslizarse solo sostiene la mitad delantera, ½·π·r²; la profundidad es r²/2a; la dureza, (−1,01·T + 19,2) MPa.",
+            "why": "Comprueba la fórmula del surco con el hielo que la bola aparta. Se admite 10⁻⁹.",
+            "step": "La dureza a −10 °C es 29,3 MPa. De 2,5 N = 29,3·½·π·r² sale r. La sección del surco, una parábola de ancho 2r, por la dureza es la fuerza hacia atrás; dividida entre 2,5 N da el coeficiente de rozamiento."
+          },
+          "way": {
+            "title": "El recorrido en hielo a −20 °C: 14,4 mm",
+            "setting": "El hielo de la página, −20 °C, y la bola de acero.",
+            "reads": "Liefferink y otros: c = 1,5·10⁻⁴, ΔE = 11,5 kJ/mol.",
+            "why": "Comprueba el final del recorrido que la página dibuja imagen a imagen. Se admite 10⁻⁹.",
+            "step": "A 253,15 K el coeficiente de rozamiento es 1,5·10⁻⁴·e^(11 500/(8,314·253,15)) = 0,0354. El recorrido es v²/(2·μ·g) con 0,1 m/s y 9,80665 m/s²."
+          }
+        }
+      },
+      "symbols": {
+        "slipperyice_mu": "coeficiente de rozamiento",
+        "slipperyice_theta": "temperatura del hielo",
+        "slipperyice_Ph": "presión a la que cede el hielo",
+        "slipperyice_N": "carga sobre la bola",
+        "slipperyice_a": "radio de la bola",
+        "slipperyice_c": "factor ajustado",
+        "slipperyice_dE": "energía para cambiar de sitio",
+        "slipperyice_R": "constante de los gases",
+        "slipperyice_T": "temperatura sobre el cero absoluto",
+        "slipperyice_Pm": "presión a la que se funde el hielo",
+        "slipperyice_s": "recorrido hasta detenerse",
+        "slipperyice_v": "velocidad tras el empujón",
+        "slipperyice_g": "aceleración de la gravedad"
+      }
+    }
+  }
+}

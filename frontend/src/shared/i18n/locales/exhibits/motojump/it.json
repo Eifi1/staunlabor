@@ -1,0 +1,189 @@
+{
+  "experiments": {
+    "motojump": {
+      "at": {
+        "jump": "Una moto da motocross lascia la rampa e il muso scende, più in fretta del dovuto. Niente tocca più il terreno. Eppure il pilota può ancora fare qualcosa: girare la manopola del gas o premere il freno posteriore.",
+        "act": "La faccia saltare e scelga «Gas» o «Freno» in pieno volo. La ruota accelera o si ferma, e tutta la macchina continua a ruotare in modo diverso. L’arco che descrive resta lo stesso.",
+        "riders": "I piloti lo sanno. Una guida per chi passa dalla mountain bike al motocross («Lee Likes Bikes», 2007) lo dice così: davanti troppo basso, un po’ di gas; davanti troppo alto, un po’ di freno posteriore. Questa pagina spiega perché funziona; non è una lezione di guida."
+      },
+      "view_scene": "Il salto visto di lato",
+      "view_close": "La moto da vicino e, sotto, il momento angolare di ruota e macchina",
+      "view_trick": "Inclinazione all’atterraggio secondo il momento in cui il pilota agisce",
+      "close": {
+        "up": "muso su",
+        "down": "muso giù",
+        "wheel": "ruota posteriore",
+        "bike": "moto e pilota",
+        "both": "insieme",
+        "caption": "Tratteggiata, l’orizzontale; a colori, l’inclinazione della discesa di atterraggio. Le frecce mostrano come il motore o il freno fanno ruotare ruota e macchina l’una contro l’altra. Le barre sono momenti angolari: ciò che una guadagna l’altra lo perde. La linea nella ruota posteriore gira otto volte più lenta della ruota."
+      },
+      "trick": {
+        "axis": "Muso all’atterraggio",
+        "moment": "gas o freno dopo … secondi",
+        "throttle": "gas",
+        "slope": "discesa",
+        "nothing": "non fare niente",
+        "brake": "freno",
+        "caption": "Per il salto con cui comincia la pagina: prima il pilota agisce, più l’inclinazione all’atterraggio si scosta da quella che si avrebbe senza il suo intervento. Nel punto segnato arriva inclinata esattamente come la discesa."
+      },
+      "play": {
+        "title": "Saltare e dare gas",
+        "hint": "In volo «Gas» e «Freno» agiscono subito, finché non è ancora stato fatto niente. Scelti prima del salto, agiscono nel momento impostato. Per un salto in cui decide Lei il momento, scelga prima «Niente».",
+        "leap": "Salta",
+        "act": "Che cosa fa il pilota",
+        "caption": "In scala, di lato. Tratteggiata, la traiettoria del centro di massa; pallida, la moto dov’era prima. Pilota e terreno sono schizzi.",
+        "at_s": "Gas o freno dopo",
+        "at_s_hint": "tempo da quando lascia la rampa",
+        "speed_m_s": "Velocità allo stacco",
+        "speed_m_s_hint": "altrettanto veloce rotola il bordo delle ruote",
+        "ramp_deg": "Pendenza della rampa",
+        "ramp_deg_hint": "con questa inclinazione la moto si stacca",
+        "rate_deg_s": "Rotazione allo stacco",
+        "rate_deg_s_hint": "positiva: il muso sale; negativa: scende",
+        "slope_deg": "Pendenza della discesa",
+        "slope_deg_hint": "0°: l’atterraggio è in piano",
+        "top_m_s": "Ruota al massimo",
+        "top_m_s_hint": "velocità del bordo della ruota a cui la marcia è al limite",
+        "torque_nm": "Coppia alla ruota",
+        "torque_nm_hint": "quanto forte fanno ruotare motore o freno",
+        "wheel_kg_m2": "Momento d’inerzia della ruota",
+        "wheel_kg_m2_hint": "attorno al suo asse",
+        "body_kg_m2": "Momento d’inerzia della macchina",
+        "body_kg_m2_hint": "moto con pilota, attorno all’asse trasversale",
+        "flight": "Tempo di volo",
+        "land": "Muso all’atterraggio",
+        "untouched": "Muso senza fare niente",
+        "gain": "Rotazione guadagnata",
+        "spin": "Agisce per",
+        "total": "Momento angolare insieme",
+        "status": {
+          "ready_none": "Ancora sulla rampa, il muso {{ramp}}° verso l’alto. Non è previsto niente: scelga Lei in volo.",
+          "ready_throttle": "Ancora sulla rampa, il muso {{ramp}}° verso l’alto. Previsto: gas dopo {{at}} s.",
+          "ready_brake": "Ancora sulla rampa, il muso {{ramp}}° verso l’alto. Previsto: freno dopo {{at}} s.",
+          "ready_late": "Ancora sulla rampa, il muso {{ramp}}° verso l’alto. A {{at}} s la moto è già atterrata: non succederà niente.",
+          "free": "{{t}} s: muso a {{pitch}}°. La ruota posteriore gira libera.",
+          "throttle": "{{t}} s: muso a {{pitch}}°. La ruota accelera e spinge il muso verso l’alto.",
+          "brake": "{{t}} s: muso a {{pitch}}°. La ruota viene frenata e porta il muso con sé verso il basso.",
+          "no_room": "{{t}} s: muso a {{pitch}}°. La ruota gira già veloce quanto la marcia permette: il gas non fa niente.",
+          "at_top": "{{t}} s: muso a {{pitch}}°. La ruota non accelera più: il gas non dà altro.",
+          "locked": "{{t}} s: muso a {{pitch}}°. La ruota è ferma: il freno non dà altro.",
+          "over": "Atterrata dopo {{t}} s, muso a {{pitch}}°: ribaltata, non sulle ruote.",
+          "along": "Atterrata dopo {{t}} s, muso a {{pitch}}°: inclinata quasi come la discesa, le due ruote quasi insieme.",
+          "front": "Atterrata dopo {{t}} s, muso a {{pitch}}°, {{off}}° più basso della discesa: prima la ruota anteriore.",
+          "rear": "Atterrata dopo {{t}} s, muso a {{pitch}}°, {{off}}° più alto della discesa: prima la ruota posteriore."
+        },
+        "actions": {
+          "none": "Niente",
+          "throttle": "Gas",
+          "brake": "Freno"
+        }
+      },
+      "model": {
+        "intro": "In aria tira solo la gravità, e agisce nel centro di massa: non può far ruotare la moto. Perciò la rotazione nel suo insieme, il momento angolare, resta uguale. Ma il motore sta nella macchina. Se fa girare la ruota in avanti, la ruota fa girare lui all’indietro con la stessa forza, e con lui telaio e pilota.",
+        "kept": "Il momento angolare della ruota in avanti, meno quello della macchina all’indietro: questa somma non cambia in volo. Se la ruota accelera, il muso deve salire più in fretta o scendere più lentamente.",
+        "gain": "Tanta rotazione guadagna la macchina quando la ruota accelera di Δω; in frenata Δω è negativo e il muso scende. La ruota è leggera e piccola, la macchina pesante e lunga: per questo serve molta rotazione della ruota per poca inclinazione.",
+        "numbers": "Nel salto di questa pagina la ruota ha allo stacco 32,2 kg·m²/s e la macchina 47,1, perché il muso scende; insieme 79,3. Il gas dopo 0,3 s porta la ruota a 108 km/h, e la macchina guadagna 30,9° al secondo. Atterra con il muso a −4,1° invece che a −33,2°. Il freno nello stesso momento le toglie 30,0° al secondo, e atterra a −61,4°.",
+        "limit": "Conta solo quanto cambia la velocità della ruota, non quanto veloce gira. Se la marcia è al limite, altro gas non serve; se la ruota è ferma, frenare ancora non serve. Ma la rotazione guadagnata resta fino all’atterraggio.",
+        "car": "Uno studio ha fatto lo stesso calcolo per un’auto fuoristrada di 1383 kg con quattro motori (DART, 2026): in un secondo di volo il suo muso si può alzare al massimo di circa 12,4°. La moto di questa pagina arriverebbe, con i nostri valori, a 28,8° in un secondo. Sono entrambi calcoli, non misure.",
+        "chosen": "Non abbiamo trovato valori per una moto da motocross. La ruota posteriore (0,638 kg·m², raggio di 29,7 cm) viene da un modello di moto stradale dell’Università tecnica di Monaco, il momento d’inerzia di macchina e pilota (60 kg·m²) da un lavoro sulle moto da corsa. Rampa, discesa, velocità, marcia, coppia e il muso che scende li abbiamo scelti noi."
+      },
+      "computed": {
+        "start": "Il tempo di volo finché il centro di massa torna all’altezza dello stacco, e la rotazione della ruota, che sulla rampa rotola senza slittare.",
+        "landing": "L’inclinazione all’atterraggio: la rampa, più la rotazione dello stacco per tutto il volo, più il guadagno per il tempo che resta. Durante il tempo τ sta ancora crescendo, perciò questo conta metà. La formula vale se motore o freno hanno finito prima dell’atterraggio.",
+        "closed": "C’è una formula chiusa per ogni istante, anche mentre la ruota accelera e quando l’atterraggio arriva nel mezzo. Non serve nessun passo di tempo.",
+        "left_out": "Tralasciati: il pilota, che si sporge avanti o indietro e anche così fa ruotare la macchina; le parti rotanti del motore, che aiutano o ostacolano secondo il verso in cui girano; la ruota anteriore, che continua a girare libera e conserva il suo momento angolare; l’aria e le sospensioni. Qui la moto è atterrata quando il suo centro di massa è tornato all’altezza dello stacco."
+      },
+      "sweet": {
+        "answer": "Si appoggia alla propria ruota posteriore. Se il motore accelera la ruota, la macchina ruota all’indietro e il muso si alza; se si frena la ruota, il suo slancio passa alla macchina e il muso si abbassa. La guida citata sopra la chiama forza giroscopica; non ne serve nessuna.",
+        "early": "Ciò che si guadagna è una rotazione, non un angolo: l’effetto cresce fino all’atterraggio. Per questo decide il momento. Nel salto di questa pagina il gas dopo 0,81 s corrisponde esattamente alla discesa. Dato già dopo 0,3 s, il muso arriva 15,9° troppo alto; solo dopo 1 s, 5,8° troppo basso.",
+        "force": "Quanto energicamente si gira la manopola cambia poco. Con 100 o 600 N·m la macchina guadagna gli stessi 30,9° al secondo, solo che ci vogliono 0,32 invece di 0,05 s; l’atterraggio si sposta da −7,5° a −3,3°.",
+        "reactionwheel": "Un telescopio spaziale ruota proprio così, con una ruota al suo interno:",
+        "wheelie": "A terra il gas alza la ruota anteriore per un altro motivo:",
+        "cat": "E chi non ha nessuna ruota si gira con il proprio corpo:"
+      },
+      "symbols": {
+        "D": "momento angolare insieme, positivo in avanti",
+        "J": "momento d’inerzia della ruota posteriore",
+        "Omega": "rotazione della ruota in avanti, vista da fuori",
+        "I": "momento d’inerzia di moto e pilota",
+        "q": "rotazione della macchina, muso verso l’alto",
+        "dq": "rotazione guadagnata, muso verso l’alto",
+        "domega": "variazione della rotazione della ruota, vista dalla sella",
+        "T": "tempo di volo",
+        "v": "velocità allo stacco",
+        "alpha": "pendenza della rampa",
+        "g": "accelerazione di gravità, 9,81 m/s²",
+        "Omega0": "rotazione della ruota allo stacco",
+        "r": "raggio della ruota posteriore, 0,297 m",
+        "theta": "inclinazione del muso all’atterraggio",
+        "q0": "rotazione della macchina allo stacco",
+        "ta": "momento in cui comincia il gas o il freno",
+        "tau": "tempo finché la ruota non cambia più",
+        "M": "coppia di motore o freno"
+      }
+    },
+    "checks": {
+      "cases": {
+        "motojump": {
+          "flight": {
+            "title": "Il tempo di volo: 1,29 s",
+            "setting": "Il salto della pagina: 54 km/h, rampa di 25°, senza fare niente.",
+            "reads": "Wikipedia: un lancio che finisce all’altezza da cui è partito dura 2v·sin(θ)/g.",
+            "why": "Verifica quando la pagina fa atterrare la moto. Ammesso: 10⁻⁹."
+          },
+          "rolling": {
+            "title": "La ruota allo stacco: 8,04 giri al secondo",
+            "setting": "Lo stesso salto; la ruota gira libera fino all’atterraggio.",
+            "reads": "Studio DART: le ruote lasciano la rampa senza slittare, ω₀ = v₀/r. Modello dell’Università tecnica di Monaco: raggio di 0,297 m.",
+            "why": "Verifica di quanto ha girato la ruota in volo, diviso per il tempo di volo. Ammesso: 10⁻⁹."
+          },
+          "budget": {
+            "title": "Un’auto con quattro motori: 9,4° al secondo",
+            "setting": "Le quattro ruote come una sola di 4,8 kg·m², l’auto con 2043 kg·m²; le ruote accelerano di 70 rad/s. Il disegno mostra sempre una moto.",
+            "reads": "Studio DART: con un margine da 70 a 95 rad/s la rotazione si può cambiare di circa 9–13° al secondo.",
+            "why": "Verifica la rotazione guadagnata con l’estremo inferiore di questo intervallo. Lo studio divide per la sola auto, la pagina per auto e ruote: fa lo 0,23 %. Ammesso: 0,3 %."
+          },
+          "reaction": {
+            "title": "La reazione dei motori: 135°/s²",
+            "setting": "La stessa auto, 1200 N·m su ogni ruota, misurato dopo 0,05 s.",
+            "reads": "Studio DART: sul veicolo agisce la coppia stessa dei motori; divisa per 2043 kg·m² dà circa 2,35 rad/s².",
+            "why": "Verifica quanto in fretta cresce la rotazione mentre la ruota accelera. Ammesso: 10⁻⁹."
+          },
+          "kept": {
+            "title": "Frenata, eppure il momento angolare resta: 79,3 kg·m²/s",
+            "setting": "Il salto della pagina con il freno dopo 0,3 s.",
+            "reads": "Studio DART: in volo si conserva il momento angolare di veicolo e ruote insieme.",
+            "why": "Verifica all’atterraggio, a ruota ferma, che la somma sia ancora quella dello stacco. Ammesso: 10⁻⁹.",
+            "step": "Allo stacco la ruota gira a 15/0,297 rad/s, che con 0,638 kg·m² fanno 32,2. Il muso scende a 45° o π/4 al secondo, che con 60 kg·m² fanno 47,1. Entrambi ruotano in avanti, insieme 79,3."
+          },
+          "landing": {
+            "title": "L’atterraggio a piccoli passi: −4,1°",
+            "setting": "Il salto della pagina con il gas dopo 0,3 s.",
+            "reads": "Studio DART: la coppia agisce con la stessa forza su ruota e veicolo, in versi opposti. Wikipedia: il tempo di volo.",
+            "why": "Verifica la formula chiusa dell’inclinazione con un calcolo a passi di un centomillesimo di secondo. Ammesso: 0,1 %.",
+            "step": "A ogni passo da 0,3 s in poi la macchina è accelerata di 300/60 e la ruota di 300/0,638 rad/s², finché il bordo della ruota scorre davanti alla sella a 30 m/s. Le rotazioni di tutti i passi, sommate ai 25° della rampa, danno l’inclinazione."
+          }
+        }
+      },
+      "symbols": {
+        "motojump_J": "momento d’inerzia della ruota",
+        "motojump_I": "momento d’inerzia del veicolo",
+        "motojump_v": "velocità allo stacco",
+        "motojump_r": "raggio della ruota",
+        "motojump_q0": "rotazione allo stacco, muso verso l’alto",
+        "motojump_alpha": "pendenza della rampa",
+        "motojump_T": "tempo di volo",
+        "motojump_M": "coppia sulla ruota",
+        "motojump_g": "accelerazione di gravità",
+        "motojump_n": "giri della ruota al secondo",
+        "motojump_dq": "rotazione guadagnata",
+        "motojump_domega": "variazione della rotazione della ruota",
+        "motojump_qdot": "aumento della rotazione",
+        "motojump_D": "momento angolare insieme, positivo in avanti",
+        "motojump_theta": "inclinazione all’atterraggio",
+        "motojump_q": "rotazione della macchina, muso verso l’alto",
+        "motojump_t": "tempo dallo stacco"
+      }
+    }
+  }
+}

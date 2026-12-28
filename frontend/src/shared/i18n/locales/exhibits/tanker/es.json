@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "tanker": {
+      "at": {
+        "lorry": "Un camión cisterna recoge la leche en las granjas. El conductor frena y el camión va más despacio. Pero la leche de la cisterna primero sigue su camino, se amontona contra la pared delantera, retrocede y vuelve.",
+        "fill": "Usted decide lo llena que está la cisterna y con cuánta fuerza se frena. Casi vacía, se agita poca leche. Llena hasta el borde, no se agita nada. Entre medias está el llenado que más desplaza."
+      },
+      "view_lorry": "Un camión cisterna de lado, con la cisterna abierta: la leche, su centro de masas y una flecha para su empuje sobre el camión",
+      "view_push": "Con cuánta fuerza empuja la leche al camión hacia delante, a lo largo del tiempo",
+      "view_moved": "Cuánto desplaza el frenado, según el llenado de la cisterna",
+      "view_three": "Tres cisternas en el mismo frenado, llenas al 10, 50 y 90 %, con masa por recorrido",
+      "scene": {
+        "lorry": "Camión: {{speed}} km/h",
+        "front": "La leche empuja hacia delante: {{push}} kN",
+        "back": "La leche empuja hacia atrás: {{push}} kN",
+        "sum": "{{fill}} %: {{mass}} t por {{way}} m = {{moved}} t·m"
+      },
+      "chart": {
+        "milk": "la leche",
+        "solid": "una carga igual de pesada, pero fija",
+        "time": "tiempo desde el inicio del frenado (s)",
+        "push": "empuje hacia delante (+) o atrás (−), en kN",
+        "own": "su cisterna",
+        "open": "la misma cisterna sin paredes interiores",
+        "fill": "llenado (%)",
+        "moved": "masa por recorrido del centro de masas, en t·m",
+        "moved_caption": "Esto desplaza un frenado uniforme cuando la leche ha quedado en reposo. El punto es su llenado.",
+        "push_caption": "En el modelo la leche apenas empuja al principio, luego más que una carga fija. La línea vertical es el momento de la imagen."
+      },
+      "play": {
+        "title": "Frenar",
+        "hint": "«Frenar» detiene el camión de manera uniforme; después la imagen sigue 10 s más. Cualquier cambio lo devuelve al principio.",
+        "brake": "Frenar",
+        "ways": {
+          "low": "Casi vacía",
+          "half": "Medio llena",
+          "high": "Casi llena",
+          "full": "Hasta el borde"
+        },
+        "caption": "La imagen viaja con el camión; las marcas de la carretera están a 2 m una de otra. El punto es el centro de masas de la leche, la línea discontinua del medio su lugar antes de frenar. Punteada: la superficie con la que la leche quedaría en reposo durante el frenado. La cisterna y la leche están a escala.",
+        "fill": "Llenado de la cisterna",
+        "fill_hint": "Parte del volumen; al 100 % no se puede mover nada",
+        "chambers": "Número de compartimentos",
+        "chambers_hint": "Paredes estancas dividen la cisterna en partes de igual longitud",
+        "brake_m_s2": "Frenado",
+        "brake_m_s2_hint": "Cuántos metros por segundo pierde el camión en cada segundo",
+        "speed_km_h": "Velocidad",
+        "speed_km_h_hint": "Lo rápido que va el camión antes de frenar",
+        "mass": "Leche en la cisterna",
+        "shift": "El frenado adelanta su centro",
+        "moved": "Esto desplaza",
+        "solid": "Una carga fija empujaría con",
+        "peak": "Mayor empuje de la leche",
+        "period": "Una ida y vuelta",
+        "status": {
+          "ready": "El camión va a velocidad constante, la leche está nivelada en la cisterna.",
+          "brake_front": "El camión frena. La leche lo empuja hacia delante con {{push}} kN; una carga fija lo haría con {{solid}} kN.",
+          "stand_full": "El camión está parado, y la leche también: en la cisterna llena no tiene sitio.",
+          "stand_front": "El camión está parado. La leche sigue agitándose y lo empuja hacia delante con {{push}} kN.",
+          "stand_back": "El camión está parado. La leche sigue agitándose y lo empuja hacia atrás con {{push}} kN."
+        }
+      },
+      "symbols": {
+        "alpha": "inclinación de la superficie respecto a la horizontal",
+        "a": "frenado",
+        "g": "aceleración de la gravedad, 9,81",
+        "B": "lo que desplaza el frenado",
+        "m": "masa de la leche",
+        "x": "recorrido de su centro de masas hacia delante",
+        "T": "tiempo de una ida y vuelta",
+        "l": "longitud del compartimento",
+        "h": "profundidad media: sección llena dividida por el ancho de la superficie",
+        "A": "sección llena en un lugar",
+        "Q": "leche que fluye allí hacia delante en cada segundo",
+        "t": "tiempo",
+        "s": "lugar a lo largo de la cisterna",
+        "I": "medida de la presión: sección llena por la profundidad de su centro"
+      },
+      "model": {
+        "intro": "Los frenos sujetan el camión, no la leche. Solo una pared puede frenar la leche, y para eso tiene que subir más delante que detrás. Si el camión sigue frenando de manera uniforme, la leche queda en reposo con la superficie inclinada.",
+        "tilt": "Cuanto más fuerte se frena, más empinada está la superficie. Con 3 m/s² son 17°: en 7,55 m de cisterna serían 2,3 m de diferencia, más de lo que mide de alto la cisterna. La leche llega entonces delante hasta el techo, y en el extremo de atrás el fondo queda al descubierto.",
+        "moved": "Lo que desplaza el frenado es la masa de la leche por el recorrido de su centro de masas. Dice cuánta carga adicional pasa así la leche de las ruedas traseras a las delanteras. 18,6 t·m actúan como si se llevaran 18,6 t hacia delante 1 m. A eso se suma lo que cualquier frenado pasa hacia delante, también con una carga fija; esta página no lo calcula.",
+        "swap": "¿Por qué medio llena es como más desplaza? La leche solo puede ir hacia delante si el aire va hacia atrás. Sin leche no hay nada que desplazar; sin aire no hay sitio. La cisterna redonda tiene la misma forma arriba que abajo, por eso el 10 % de leche desplaza exactamente lo mismo que el 90 %, y el máximo está en el medio.",
+        "push": "El empuje sobre el camión es otra cosa. En este modelo es casi nulo al principio, porque la leche simplemente sigue su camino. Luego llega la ola: a los 1,3 s la cisterna medio llena empuja con 67 kN, una carga fija con 37 kN. Este empuje crece con la masa. Al 90 % es de 138 kN, así que no es máximo a medio llenar.",
+        "beat": "Esto tarda una ola baja en ir y volver. En la cisterna medio llena son 5,4 s, más que los 4,6 s que necesita el camión para pararse desde 50 km/h.",
+        "after": "Por eso la leche sigue agitándose cuando el camión ya está parado. En este modelo lo empuja poco después de pararse con 27 kN hacia delante, y luego con hasta 20 kN hacia atrás. El manual de conducción del estado de Oregón, en EE. UU., advierte que sobre hielo la ola puede empujar un camión parado hasta meterlo en un cruce.",
+        "chambers": "Las paredes ayudan porque acortan el recorrido. Con cuatro compartimentos estancos, el mismo frenado desplaza 1,4 en vez de 18,6 t·m. Muchas cisternas llevan en cambio rompeolas con agujeros, que solo frenan la corriente; esta página no los calcula.",
+        "real": "Justamente las cisternas de leche suelen ser lisas por dentro: en EE. UU., dice el mismo manual, las normas de higiene prohíben los rompeolas porque son difíciles de limpiar. Un informe de 1985 para el Departamento de Transporte de EE. UU. cita la recogida de leche en las granjas como principal ejemplo del peligro, porque a menudo se circula con la cisterna llena solo en parte.",
+        "to_coffee": "Lo mismo en pequeño, al compás de los pasos:",
+        "to_seiche": "Y en grande, con la misma fórmula para el compás:",
+        "to_craneload": "Otra carga que se queda atrás al arrancar:"
+      },
+      "computed": {
+        "pieces": "La cisterna mide 7,55 m de largo y 2,03 m de alto, como en un estudio sobre camiones cisterna. Se divide en 96 trozos. Para cada uno, el ordenador calcula cuánta leche contiene y con qué rapidez fluye.",
+        "volume": "La leche no se pierde: donde entra más de la que sale, sube.",
+        "momentum": "La leche se acelera donde la presión baja hacia delante, y en todas partes por el frenado: vista desde el camión, algo tira de ella hacia delante.",
+        "roof": "Cuando la leche llega al techo ya no puede subir, solo sube la presión. Se calcula como si sobre la cisterna hubiera una ranura muy estrecha en la que sigue subiendo. El empuje es la presión sobre las paredes delanteras menos la de las traseras, en promedio durante 0,1 s.",
+        "tested": "Con la cisterna llena al 40, 60 y 80 % de su altura, una ola baja va y vuelve 0,16, 0,21 y 0,27 veces por segundo; el estudio da 0,16, 0,21 y 0,26. Con el doble de trozos, o con una presión el doble de rápida donde la sección está llena, el mayor empuje del ajuste inicial cambia menos del 10 %, y el mayor recorrido del centro de masas menos del 1 %.",
+        "left_out": "No están en el modelo: las salpicaduras y el golpe duro de la ola contra la pared, el rozamiento, los fondos abombados, los rompeolas con agujeros, el vaivén lateral en las curvas y lo que el empuje hace con la distancia de frenado. Además, en realidad las paredes retienen de inmediato la leche que tienen al lado, así que el empuje no empieza tan cerca de cero. La leche cuenta como igual de pesada que el agua; en realidad pesa un poco más."
+      },
+      "sweet": {
+        "answer": "Al agitarse, la leche y el aire cambian de sitio. El intercambio es mayor cuando hay tanto de una como del otro.",
+        "caption": "El mismo frenado con 3 m/s², la leche en reposo. El punto es su centro de masas; la línea discontinua, el medio de la cisterna.",
+        "mirror": "En la cisterna casi vacía poca leche avanza mucho; en la casi llena mucha leche apenas avanza. Ambas desplazan lo mismo, 6,8 t·m. Medio llena son 18,6 t·m.",
+        "price": "Hasta el borde no se desplaza nada, pero no por eso es fácil parar el camión: toda la carga empuja al frenar con 73 kN, el doble de lo que lo haría la mitad si estuviera fija."
+      }
+    },
+    "checks": {
+      "cases": {
+        "tanker": {
+          "low": {
+            "title": "Llena al 40 % de la altura: 0,16 veces por segundo",
+            "setting": "Altura de la leche: 40 % del diámetro, un solo compartimento.",
+            "reads": "Kandasamy y otros: Abramson da 0,16 Hz para una cisterna redonda con fondos planos.",
+            "why": "Comprueba el compás con poca leche. La fuente da dos decimales, de ahí un margen del 3 %."
+          },
+          "middle": {
+            "title": "Llena al 60 % de la altura: 0,21 veces por segundo",
+            "setting": "Altura de la leche: 60 % del diámetro, un solo compartimento.",
+            "reads": "Kandasamy y otros: Abramson da 0,21 Hz para una cisterna redonda con fondos planos.",
+            "why": "Comprueba el compás por encima de la mitad, donde la superficie vuelve a estrecharse. Margen del 3 %."
+          },
+          "high": {
+            "title": "Llena al 80 % de la altura: 0,26 veces por segundo",
+            "setting": "Altura de la leche: 80 % del diámetro, un solo compartimento.",
+            "reads": "Kandasamy y otros: Abramson da 0,26 Hz para una cisterna redonda con fondos planos.",
+            "why": "Comprueba el compás con leche profunda. La fórmula de las ondas largas da un poco de más, 0,27, de ahí un margen del 5 %."
+          },
+          "full": {
+            "title": "Una cisterna llena no desplaza nada",
+            "setting": "Cisterna hasta el borde, frenado con 3 m/s².",
+            "reads": "Wikipedia, sobre barcos: si un tanque está vacío o lleno, el centro de masas no cambia.",
+            "why": "Comprueba el final de la curva. No debe quedar nada."
+          },
+          "balance": {
+            "title": "La leche inclinada empuja con m·a",
+            "setting": "Cisterna medio llena, frenado con 3 m/s², la leche en reposo.",
+            "reads": "Bar-Meir: en una cisterna acelerada la superficie se pone perpendicular a la dirección conjunta de la gravedad y la aceleración.",
+            "why": "Comprueba que la inclinación y el llenado concuerdan, con un número que no viene de la inclinación.",
+            "step": "La leche se frena con el camión, así que las paredes tienen que sujetarla con masa por frenado: 12,2 t por 3 m/s². La comprobación suma la presión sobre la pared delantera y la trasera en 20 000 franjas y las resta. La superficie se calcula en 200 trozos, de ahí un margen de una diezmilésima."
+          },
+          "swap": {
+            "title": "El 30 % de leche desplaza lo mismo que el 70 %",
+            "setting": "Cisterna llena al 30 %, frenado con 3 m/s², la leche en reposo.",
+            "reads": "Bar-Meir: en una cisterna acelerada la superficie es un plano inclinado.",
+            "why": "Comprueba el truco de la página: la leche y el aire cambian de sitio.",
+            "step": "Ponga boca abajo la cisterna con el 30 % de leche y cambie leche por aire: tiene la cisterna con el 70 %. Lo que la leche desplaza hacia delante, el aire lo desplaza hacia atrás, así que la masa por el recorrido tiene que ser la misma."
+          }
+        }
+      },
+      "symbols": {
+        "tanker_f": "vaivenes por segundo, una ida y vuelta",
+        "tanker_g": "aceleración de la gravedad",
+        "tanker_h": "profundidad media: sección llena dividida por el ancho de la superficie",
+        "tanker_l": "longitud del compartimento",
+        "tanker_B": "masa por recorrido del centro de masas",
+        "tanker_F": "empuje de la leche sobre el camión",
+        "tanker_m": "masa de la leche",
+        "tanker_a": "frenado",
+        "tanker_B30": "masa por recorrido con un llenado del 30 %",
+        "tanker_B70": "masa por recorrido con un llenado del 70 %"
+      }
+    }
+  }
+}

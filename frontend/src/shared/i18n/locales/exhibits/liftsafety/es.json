@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "liftsafety": {
+      "at": {
+        "rope": "Una cabina de ascensor cuelga en un hueco abierto. Usted corta el cable y la cabina cae. Arriba gira con ella una rueda pequeña, el limitador de velocidad. Si va demasiado rápido, detiene su propio cable fino.",
+        "wedge": "Del cable fino cuelgan dos cuñas junto a las guías. Se quedan atrás mientras la cabina sigue cayendo, y se encajan entre cabina y guía. La imagen grande muestra una de cerca. Hágala más inclinada hasta que ya no sujete.",
+        "real": "Un ascensor de verdad cuelga de varios cables; según Wikipedia, cada uno soporta por sí solo la carga completa y una cuarta parte más. Aquí se rompen todos a la vez, y el contrapeso tampoco cuenta ya."
+      },
+      "view_scene": "Hueco de ascensor abierto con la cabina en su cable o cayendo; al lado, de cerca, una cuña entre guía y cabina",
+      "view_chart": "Velocidad de la cabina según el camino caído",
+      "view_trick": "Cuánto más aprieta una cuña de lo que se la sujeta, según su ángulo",
+      "chart": {
+        "up": "velocidad (m/s)",
+        "across": "camino caído (cm)",
+        "caption": "Toda la caída; el punto es la cabina. En la franja de color debe detenerse, según la norma de California, una cabina con carga completa; para una más ligera no vale."
+      },
+      "trick": {
+        "up": "aprieta tantas veces más de lo que se sujeta",
+        "across": "ángulo de la cuña",
+        "holds": "se sujeta sola",
+        "caption": "Para un rozamiento de 0,2. A la derecha del límite la cuña solo aprieta mientras la sujeta el cable del limitador; cuanto más cerca del límite, más. A la izquierda ya no necesita el cable."
+      },
+      "play": {
+        "title": "Cortar el cable",
+        "hint": "«Cortar» deja caer la cabina a cámara lenta. Después haga la cuña más inclinada o reduzca el rozamiento, y corte otra vez.",
+        "cut": "Cortar",
+        "caption": "A la izquierda el hueco, a escala en altura; en trazos, el suelo de la cabina al principio. A la derecha, de cerca, una cuña (en color) entre guía y cabina: su ángulo es real, las marcas de la guía pasan más despacio que en la realidad. A la derecha de la guía, la zapata opuesta.",
+        "places": {
+          "start": "Como al principio",
+          "steep": "Cuña inclinada",
+          "oily": "Guía aceitosa",
+          "empty": "Cabina vacía"
+        },
+        "angle_deg": "Ángulo de la cuña",
+        "angle_deg_hint": "cuanto menor, más fina la cuña",
+        "mu": "Rozamiento en la guía",
+        "mu_hint": "coeficiente de rozamiento; en un banco de pruebas se midió 0,198 para un material de freno",
+        "spring_kn": "Fuerza del muelle",
+        "spring_kn_hint": "lo máximo que aprieta una cuña contra la guía",
+        "load_kg": "Carga",
+        "load_kg_hint": "personas y equipaje; la cabina vacía pesa 1000 kg",
+        "trip_m_s": "El limitador salta a",
+        "trip_m_s_hint": "en California, como máximo 1,42 m/s para un ascensor que va a 1 m/s",
+        "grip": "La cuña se sujeta sola hasta",
+        "press": "Fuerza por cuña",
+        "brake": "Fuerza de frenado",
+        "weight": "Peso de la cabina",
+        "felt": "Empuje del suelo, veces su peso",
+        "drop": "Caída hasta que salta el limitador",
+        "slide": "Camino desde el agarre",
+        "least": "Norma, como mínimo",
+        "most": "Norma, como máximo",
+        "status": {
+          "ready": "El cable aguanta. Si se rompe, el limitador salta tras {{drop}} cm de caída.",
+          "falling": "{{cm}} cm, {{v}} m/s: la cabina cae libremente.",
+          "tripped": "{{cm}} cm, {{v}} m/s: el limitador ha detenido su cable. Las cuñas se quedan atrás y se acercan a la guía.",
+          "biting": "{{cm}} cm, {{v}} m/s: las cuñas tocan la guía y tensan el muelle.",
+          "braking": "{{cm}} cm, {{v}} m/s: el freno actúa del todo. El suelo empuja con {{felt}} veces el peso.",
+          "failing": "{{cm}} cm, {{v}} m/s: las cuñas rozan, pero no con fuerza suficiente.",
+          "stopped": "Tras {{cm}} cm y {{s}} s la cabina está parada. La cuña se sujeta sola.",
+          "stopped_helped": "Tras {{cm}} cm y {{s}} s la cabina está parada. Sola, la cuña no aguantaría, es demasiado inclinada: la sujeta el cable del limitador.",
+          "bottom_slip": "Abajo, en el amortiguador, a {{v}} m/s. La cuña es demasiado inclinada para este rozamiento: la pendiente la empuja hacia atrás y aprieta poco.",
+          "bottom_weak": "Abajo, en el amortiguador, a {{v}} m/s. Las cuñas aprietan tanto como permite el muelle, y aquí no basta."
+        }
+      },
+      "model": {
+        "intro": "En el modelo todos los cables se rompen en el mismo instante, y la cabina, en reposo, cae libremente. El limitador salta en cuanto va demasiado rápido. No pregunta por el cable, solo por la velocidad.",
+        "drop": "Esto ha caído la cabina cuando alcanza la velocidad v. A 1,42 m/s son 10,3 cm.",
+        "wedge": "Ahora el limitador sujeta su cable, y con él las cuñas. La cabina cae junto a ellas y su pendiente las empuja contra la guía. Allí actúan dos fuerzas sobre la cuña: el rozamiento de la guía la mete más, la pendiente la empuja hacia atrás. Ambas crecen con la presión. Por eso no decide la fuerza, sino el ángulo.",
+        "bind": "Si la cuña es lo bastante fina, gana el rozamiento: se mete sola y se queda. Con un coeficiente de 0,2 eso vale hasta 11,3°.",
+        "steep": "Si es más inclinada, solo aprieta lo que el cable del limitador puede sujetarla. A 15°, de 250 N de tracción salen 3,7 kN de presión, cerca de una décima parte de la fuerza del muelle.",
+        "spring": "Una cuña que se mete sola apretaría cada vez más y pararía la cabina de golpe. Por eso se apoya en un muelle: este limita la presión, y las cuñas resbalan por la guía hasta que la cabina se detiene.",
+        "brake": "Rozan cuatro caras: las dos cuñas y las dos zapatas de enfrente.",
+        "slowing": "Esta velocidad pierde la cabina cada segundo. Si la fuerza de frenado es menor que el peso, acelera a pesar del freno.",
+        "numbers": "Con los valores del principio: tras 12,7 cm las cuñas tocan la guía, tras 36,6 cm y 0,45 s la cabina está parada. Contra su peso de 17,7 kN actúan 28 kN de frenado; el suelo empuja con 1,6 veces el peso. El mismo freno es más duro con una cabina vacía: allí son 2,9 veces.",
+        "rule": "Desde el contacto la cabina resbala 23,9 cm. La norma de California exige, para esta velocidad y carga completa, entre 10,3 y 55,0 cm. Menos sería demasiado brusco: el camino más corto corresponde a frenar con toda la aceleración de la caída libre.",
+        "otis": "Elisha Otis mostró su ascensor de seguridad en Nueva York en 1854. En su patente de 1861 unos muelles empujan dos trinquetes contra cremalleras en cuanto el cable deja de tirar. Eso responde al cable roto, no a la velocidad, y sujeta en un diente, sin resbalar."
+      },
+      "computed": {
+        "closed": "Sin pasos de tiempo: la caída tiene tres tramos, y en cada uno la posición se conoce en forma cerrada. Primero la caída libre, luego la entrada de las cuñas, al final un frenado uniforme.",
+        "going_in": "Mientras la cuña tensa el muelle, la fuerza de frenado crece uniformemente con el camino. Es la ecuación de una oscilación; solo hace falta su primer tramo.",
+        "chosen": "Son elegidos, no medidos: 3 mm de aire entre cuña y guía, 2 mm de recorrido del muelle, 250 N de tracción del cable del limitador en cada cuña y la fuerza del muelle. La cabina es la de la página del contrapeso: 1000 kg vacía, 800 kg de carga. El hueco acaba tras 3 m.",
+        "left_out": "No se cuentan: los cables que aún aguantan y el contrapeso; que el rozamiento cambia con la velocidad, el calor y el aceite, y que arrancar pide más fuerza que resbalar; los rodillos tras la cuña, que también rozan un poco y bajan el ángulo límite; lo que aún recoge el amortiguador de abajo."
+      },
+      "sweet": {
+        "answer": "Si se rompen todos los cables, la cabina de esta página cae 10,3 cm hasta que salta el limitador, y está parada tras 36,6 cm. La sujetan dos cuñas que su propia caída mete entre cabina y guía.",
+        "why": "El truco es el ángulo pequeño. Cuanto más aprieta la cuña, más la mete el rozamiento, y más aprieta. Nadie tiene que empujarla, ni motor ni corriente. El cable fino del limitador solo la lleva hasta la guía.",
+        "limit": "¿Por qué no aún más fina? Una cuña de 3° toca la guía 5,7 cm después de saltar el limitador; una de 7°, ya tras 2,4 cm. Pero más inclinada es delicado: si el rozamiento baja a 0,1, el límite está en 5,7°, y la cuña de 7° ya no se sujeta sola.",
+        "governor": "Cómo un regulador nota la velocidad lo muestra su antepasado en la máquina de vapor:",
+        "liftweight": "El mismo ascensor, mientras los cables aguantan:",
+        "climbingrope": "También aquí algo que cede detiene una caída:"
+      },
+      "symbols": {
+        "alpha": "ángulo de la cuña",
+        "mu": "coeficiente de rozamiento entre cuña y guía",
+        "N": "fuerza con que una cuña aprieta la guía",
+        "Z": "tracción del cable del limitador en una cuña",
+        "F": "fuerza de frenado con el muelle tensado del todo",
+        "a": "deceleración de la cabina",
+        "m": "masa de la cabina con su carga",
+        "g": "aceleración de la gravedad, 9,81 m/s²",
+        "h": "caída hasta que salta el limitador",
+        "v": "velocidad a la que salta el limitador",
+        "x": "camino de la cabina desde el contacto",
+        "s": "camino en que la cuña tensa el muelle"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "liftsafety_v": "velocidad a la que salta el limitador",
+        "liftsafety_g": "aceleración de la gravedad, 9,81 m/s²",
+        "liftsafety_mu": "coeficiente de rozamiento entre cuña y guía",
+        "liftsafety_N": "fuerza con que una cuña aprieta la guía",
+        "liftsafety_h": "caída hasta que salta el limitador",
+        "liftsafety_Z": "tracción del cable del limitador en una cuña",
+        "liftsafety_alpha": "ángulo de la cuña",
+        "liftsafety_m": "masa de la cabina con su carga",
+        "liftsafety_F": "fuerza de frenado con el muelle tensado del todo",
+        "liftsafety_s": "camino en que la cuña tensa el muelle",
+        "liftsafety_alpha0": "mayor ángulo con el que la cuña se sujeta sola",
+        "liftsafety_V": "velocidad de salto del limitador en pies por minuto",
+        "liftsafety_S": "distancia de parada máxima permitida, en pies",
+        "liftsafety_S1": "distancia de parada mínima permitida, en pies",
+        "liftsafety_H": "camino total desde la rotura hasta la parada",
+        "liftsafety_r": "camino con toda la fuerza de frenado"
+      },
+      "cases": {
+        "liftsafety": {
+          "drop": {
+            "title": "La caída hasta que salta el limitador: 10,3 cm",
+            "setting": "Los valores del principio: el limitador salta a 1,42 m/s.",
+            "reads": "OpenStax: en caída libre el cuadrado de la velocidad crece en 2g por el camino. Norma de California: para un ascensor de 200 pies por minuto el limitador salta como máximo a 280.",
+            "why": "Comprueba la primera parte de la caída. Se permiten 10⁻⁹."
+          },
+          "bind": {
+            "title": "Hasta 11,3° la cuña se sujeta sola",
+            "setting": "El coeficiente de rozamiento del principio, 0,2.",
+            "reads": "Wikipedia: una cuña se traba cuando su ángulo es menor que el arcotangente del coeficiente de rozamiento. Una patente de freno de ascensor describe cómo el rozamiento mete más la cuña.",
+            "why": "Comprueba el ángulo límite. Se permiten 10⁻⁹."
+          },
+          "steep": {
+            "title": "La cuña inclinada solo aprieta con 3,7 kN",
+            "setting": "Una cuña de 15° con un coeficiente de 0,2; el cable del limitador tira de ella con 0,25 kN.",
+            "reads": "Wikipedia: una cuña solo se traba por debajo del arcotangente del coeficiente de rozamiento; 15° está por encima.",
+            "why": "Comprueba qué queda de la presión sin sujeción propia. Se permiten 10⁻⁹.",
+            "step": "A lo largo de la guía se equilibran tres fuerzas en la cuña: tracción Z y rozamiento μN hacia dentro, la pendiente con N·tan α hacia fuera. Luego N·tan α = μN + Z, y N = 0,25/(tan 15° − 0,2) = 3,68 kN."
+          },
+          "longest": {
+            "title": "La distancia de parada máxima permitida: 1,72 m",
+            "setting": "El limitador salta a 3,175 m/s, es decir, 625 pies por minuto.",
+            "reads": "Tabla de la norma de California: como máximo 5 pies y 8 pulgadas, es decir, 1,727 m. También da la fórmula.",
+            "why": "Comprueba el límite superior del gráfico con la tabla impresa. Está redondeada a pulgadas enteras; se permite un 2 %."
+          },
+          "shortest": {
+            "title": "La distancia de parada mínima permitida: 0,51 m",
+            "setting": "El limitador salta a 3,175 m/s, es decir, 625 pies por minuto.",
+            "reads": "La misma tabla: como mínimo 1 pie y 8 pulgadas, es decir, 0,508 m.",
+            "why": "Comprueba el límite inferior del gráfico. La tabla está redondeada a pulgadas enteras; se permite un 2 %."
+          },
+          "energy": {
+            "title": "Todo el camino a partir de la energía: 36,6 cm",
+            "setting": "Los valores del principio: 1800 kg, una cuña de 7°, 28 kN de frenado.",
+            "reads": "Norma de California: una vez aplicado del todo el freno, su fuerza es bastante uniforme. OpenStax: la caída libre anterior.",
+            "why": "Comprueba juntos los tres tramos de la caída, sin usar el tiempo. Se permiten 10⁻⁹.",
+            "step": "Lo que la gravedad aporta en todo el camino H lo gasta el freno: mientras se tensa el muelle actúa de media la mitad de la fuerza, después toda. Hasta tensar el muelle son 14,35 cm; con toda la fuerza siguen 22,28 cm, en total 36,63 cm."
+          }
+        }
+      }
+    }
+  }
+}

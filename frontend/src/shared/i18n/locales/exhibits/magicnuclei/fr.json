@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "magicnuclei": {
+      "nucleus": "{{element}} {{a}}",
+      "elements": {
+        "oxygen": "Oxygène",
+        "calcium": "Calcium",
+        "zirconium": "Zirconium",
+        "tin": "Étain",
+        "lead": "Plomb"
+      },
+      "at": {
+        "nucleus": "Devant vous, un noyau atomique, fait de protons et de neutrons. Vous retirez un neutron et mesurez l’énergie que cela coûte. Puis vous en ajoutez un et mesurez à nouveau.",
+        "numbers": "Le coût monte et descend, car les neutrons aiment aller par deux. Mais à 2, 8, 20, 28, 50, 82 et 126, le prix chute particulièrement après le dernier neutron. Les mêmes nombres valent pour les protons, confirmés jusqu’à 82. On les appelle les nombres magiques.",
+        "tin": "L’étain a 50 protons. Aucun autre élément n’a autant de sortes de noyaux que personne n’a jamais vus se désintégrer : il y en a dix, avec 62 à 74 neutrons."
+      },
+      "view_ladder": "Les places des neutrons dans le modèle selon leur énergie, avec les grands écarts entre elles",
+      "view_chart": "Énergie mesurée pour retirer le dernier neutron, selon le nombre de neutrons",
+      "view_trick": "Les niveaux du modèle selon la force du couplage, avec les grands écarts",
+      "scene": {
+        "along": "spin avec l’orbite",
+        "against": "spin contre l’orbite",
+        "full_at": "plein à",
+        "orbit": "moment cinétique de l’orbite ℓ"
+      },
+      "chart": {
+        "axis_mev": "MeV pour retirer le dernier",
+        "drop": "goutte",
+        "axis_neutrons": "neutrons dans le noyau",
+        "caption": "Mesuré : ce que coûte le retrait du dernier neutron. En pleine couleur votre noyau, encadré celui avec un neutron de plus, en gras les nombres magiques. En tirets, ce qu’attend la formule d’une goutte, qui ne connaît pas de places."
+      },
+      "trick": {
+        "axis_energy": "énergie des niveaux",
+        "nature": "comme dans les noyaux",
+        "axis_coupling": "force du couplage spin-orbite",
+        "caption": "Chaque ligne est un niveau du modèle à fond plat. À gauche, sans couplage, il y a aussi des écarts à 40, 70 et 92. Vers la droite, les niveaux dont le spin tourne avec l’orbite descendent. À 100 %, les sept nombres magiques sont là."
+      },
+      "play": {
+        "title": "Les neutrons à leurs places",
+        "hint": "Activez le couplage et regardez les écarts se déplacer. Avec les curseurs, cherchez vous-même : quand le modèle trouve-t-il les sept nombres ?",
+        "caption": "Le modèle : chaque barre est un niveau ; plus elle est haute, plus il a d’énergie. Elle est remplie autant qu’il y a de neutrons dessus ; le niveau encadré est celui où irait le suivant. Les bandes sont de grands écarts, et à droite figure combien de neutrons tiennent dessous : ✓ est un nombre magique, ✗ n’en est pas un.",
+        "couple": "Activer le couplage",
+        "uncouple": "Couper le couplage",
+        "take": "Un neutron de moins",
+        "give": "Un neutron de plus",
+        "element": "Élément",
+        "neutrons": "Neutrons",
+        "neutrons_hint": "Aussi loin que les noyaux voisins sont mesurés ; les repères sont des nombres magiques",
+        "coupling": "Couplage spin-orbite dans le modèle",
+        "coupling_hint": "100 % est la force qui convient aux vrais noyaux",
+        "well": "Fond du puits dans le modèle",
+        "wells": {
+          "round": "rond",
+          "flat": "plat, comme dans les noyaux"
+        },
+        "last": "Le dernier neutron, mesuré",
+        "next": "Un de plus, mesuré",
+        "drop": "Un de plus, selon la goutte",
+        "gap": "Marche vers la place suivante dans le modèle",
+        "hits": "Nombres magiques trouvés, sur 7",
+        "wrong": "Faux écarts",
+        "status": {
+          "measured": "{{name}} a {{n}} neutrons. Retirer le dernier coûte {{last}} MeV ; avec un de plus, ce serait {{next}} MeV.",
+          "magic": "{{n}} est un nombre magique.",
+          "closed": "Dans le modèle, un groupe est plein ici : la place suivante est {{gap}} MeV plus haut.",
+          "small": "Dans le modèle, la place suivante est {{gap}} MeV plus haut. Ici, cela ne compte pas comme un grand écart.",
+          "open": "Dans le modèle, il reste de la place à la même hauteur.",
+          "moving": "Dans le modèle, le couplage est en train de changer."
+        }
+      },
+      "model": {
+        "measured": "D’abord la mesure. Un noyau est plus léger que ses parties séparées ; la masse qui manque est l’énergie qui le tient ensemble. Les masses de deux noyaux voisins disent donc ce que coûte un seul neutron. La page prend les masses atomiques de l’évaluation AME2020.",
+        "cost": "Le noyau sans son dernier neutron et le neutron seul sont ensemble plus lourds que le noyau entier. La différence, multipliée par c², est l’énergie à dépenser.",
+        "numbers": "Dans l’étain 132, le 82e neutron coûte 7,35 MeV, un 83e seulement 2,40 MeV. Dans le plomb 208, c’est 7,37 MeV pour le 126e neutron et 3,94 MeV pour le 127e. 1 MeV est l’énergie qu’un électron reçoit d’un million de volts.",
+        "drop": "On a longtemps décrit le noyau comme une goutte : chaque partie retient ses proches voisines, à la surface il en manque, les protons se repoussent et les paires sont avantagées. Cette formule convient bien à la plupart des noyaux, mais elle ne connaît pas de nombres magiques. Avec les valeurs de cette page, l’étain 132 tient mieux qu’elle ne l’attend, de 14,2 MeV, et le plomb 208 de 8,0 MeV ; pour l’étain comptant 62 à 70 neutrons, entre 50 et 82, c’est moins de 1 MeV.",
+        "to_binding": "La goutte et la liaison de tous les noyaux :",
+        "intro": "Voici le modèle. Chaque neutron se déplace dans un puits que forment ensemble toutes les autres parties. Il n’y existe que certaines énergies, les niveaux, et chacun n’a de place que pour quelques neutrons. Ils se remplissent par le bas.",
+        "levels": "L’énergie d’un niveau a trois parts. La première est une échelle à barreaux égaux. La deuxième est le couplage : elle dépend de ce que le neutron tourne ou non sur lui-même dans le sens où il circule dans le noyau. La troisième aplatit le fond du puits, si bien que les neutrons qui passent loin du centre sont plus bas.",
+        "spin": "Un neutron a un spin, un moment cinétique à lui. Il pointe soit avec l’orbite, soit contre elle. Le niveau a de la place pour 2j + 1 neutrons.",
+        "spin_numbers": "Plus le moment cinétique de l’orbite est grand, plus les deux s’écartent : de 0,18 barreau pour ℓ = 1, de 0,42 pour ℓ = 3, de 0,78 pour ℓ = 6. Le plus bas des deux glisse dans l’écart sous son groupe, et au-dessus un nouveau s’ouvre.",
+        "step": "Voilà la hauteur d’un barreau de l’échelle. Dans les grands noyaux, les niveaux sont plus serrés : 16,7 MeV dans l’oxygène 16, 7,1 MeV dans le plomb 208.",
+        "compared": "Pour l’étain 132, le modèle donne un écart de 4,6 MeV ; selon la mesure, le 82e neutron coûte 5,0 MeV de plus que le 83e. L’accord n’est pas aussi bon partout : aux six endroits magiques que vous pouvez régler, le modèle est entre 22 % trop bas et 6 % trop haut. La mesure contient aussi le fait que le dernier neutron a un partenaire et le suivant non. Cela arrive à chaque nombre pair et manque dans le modèle.",
+        "chosen": "Deux choses sont choisies ici. D’abord les forces : κ = 0,06 est une valeur usuelle pour les noyaux lourds, μ = 0,4 est un peu en dessous de l’usuel 0,5. Ensuite, un écart compte comme grand à partir de 0,35 barreau. Il y en a ainsi exactement sept ; 28 est juste au-dessus avec 0,36, 40 juste en dessous avec 0,33. Avec μ = 0,5, l’écart à 14 serait un peu plus grand que celui à 126."
+      },
+      "computed": {
+        "closed": "Pas de pas de temps. La page calcule 36 niveaux par la formule, les trie par énergie et les remplit par le bas.",
+        "count": "En comptant les places depuis le bas, on trouve un nombre à chaque grand écart. La recherche va jusqu’à 126, le plus grand nombre confirmé comme magique pour les neutrons.",
+        "left_out": "Laissé de côté : le fait que les neutrons forment des paires, les places des protons, qui ont leur propre échelle, et les noyaux qui ne sont pas ronds, nombreux entre les nombres magiques. Dans les vrais noyaux, des niveaux très proches sont en partie dans un autre ordre."
+      },
+      "sweet": {
+        "answer": "Dans un noyau, neutrons et protons ont des places fixes, par groupes d’énergie voisine. Quand un groupe est plein, la particule suivante doit aller beaucoup plus haut, et là elle tient moins bien. Les nombres magiques comptent les places qu’il y a jusqu’à un tel écart.",
+        "coupling": "L’énigme était de savoir pourquoi les écarts sont justement là. Sans couplage, les deux puits de cette page donnent bien 2, 8 et 20, mais ensuite 40 et 70. C’est seulement s’il importe qu’un neutron tourne avec son orbite ou contre elle que les écarts passent à 28, 50, 82 et 126. Il faut pour cela au modèle les deux choses : le fond plat et le couplage.",
+        "history": "Maria Goeppert Mayer avait longtemps vécu avec les données. Dans son discours Nobel, elle raconte qu’Enrico Fermi, en sortant, demanda s’il y avait des indices d’un couplage spin-orbite. En dix minutes, les nombres magiques étaient expliqués. Otto Haxel, Hans Jensen et Hans Suess eurent la même idée à peu près en même temps. En 1963, Goeppert Mayer et Jensen reçurent ensemble la moitié du prix Nobel de physique.",
+        "to_periodic": "Les électrons aussi ont des couches pleines, avec d’autres nombres :",
+        "to_fermisea": "Que chaque marche n’ait de place que pour quelques-uns se voit aussi dans un métal :"
+      },
+      "symbols": {
+        "S": "énergie pour retirer le dernier neutron",
+        "M": "masse de l’atome avec Z protons et ce nombre de neutrons",
+        "Z": "nombre de protons",
+        "N": "nombre de neutrons",
+        "mn": "masse du neutron",
+        "c": "vitesse de la lumière",
+        "E": "énergie du niveau",
+        "hw": "un barreau de l’échelle",
+        "q": "numéro du barreau, à partir de 0",
+        "l": "moment cinétique de l’orbite, par pas entiers",
+        "ls": "position du spin par rapport à l’orbite",
+        "kappa": "force du couplage, 0,06",
+        "mu": "aplatissement du fond, 0,4",
+        "j": "moment cinétique de l’orbite et du spin ensemble",
+        "A": "protons et neutrons ensemble",
+        "nk": "neutrons jusqu’au niveau k compris",
+        "k": "numéro du niveau, compté depuis le bas"
+      }
+    },
+    "checks": {
+      "cases": {
+        "magicnuclei": {
+          "oscillator": {
+            "title": "Sans couplage : un écart à 70",
+            "setting": "Étain avec 70 neutrons, puits rond, sans couplage.",
+            "reads": "Wikipédia : une échelle à barreaux égaux serait pleine à 2, 8, 20, 40, 70, 112. Goeppert Mayer : aucune trace expérimentale d’écarts à 40, 70 et 112.",
+            "why": "Vérifie que le modèle sans couplage donne les nombres faux qu’il doit donner."
+          },
+          "magic": {
+            "title": "Le septième écart : 126",
+            "setting": "Plomb avec 126 neutrons, fond plat, couplage 100 %.",
+            "reads": "Goeppert Mayer, discours Nobel de 1963 : les nombres magiques sont 2, 8, 20, 28, 50, 82, 126, les mêmes pour les neutrons et les protons.",
+            "why": "Vérifie les sept à la fois : s’il manquait un écart ou s’il y en avait un de trop, le septième ne serait pas 126."
+          },
+          "twentyeight": {
+            "title": "L’écart à 28 : 0,36 barreau",
+            "setting": "Calcium avec 28 neutrons, fond plat, couplage 100 %.",
+            "reads": "Wikipédia donne la formule des niveaux et κ = 0,06 comme valeur typique pour les noyaux lourds. Goeppert Mayer : avec le spin dans le sens de l’orbite, le niveau est nettement plus bas.",
+            "why": "Vérifie à la main le plus étroit des sept écarts. Avec μ = 0,4, la valeur de cette page.",
+            "step": "Sous l’écart se trouve le niveau ℓ = 3, au-dessus le niveau ℓ = 1, tous deux sur le barreau 3 et avec le spin dans le sens de l’orbite. Le couplage donne 2 · 0,06 · (3/2 − 1/2) = 0,12. Le fond plat donne 0,4 · 0,06 · (12 − 2) = 0,24. Ensemble, 0,36."
+          },
+          "tin": {
+            "title": "Étain 132 : le dernier neutron coûte 7,35 MeV",
+            "setting": "Étain avec 82 neutrons.",
+            "reads": "AME2020, table des énergies de séparation : 7353,2928 keV pour l’étain 132. Wikipédia : l’étain a le plus d’isotopes stables, de sept à dix.",
+            "why": "Vérifie le calcul à partir des masses avec l’énergie de séparation que la même évaluation donne dans un autre fichier."
+          },
+          "lead": {
+            "title": "Plomb 209 : le 127e neutron coûte 3,94 MeV",
+            "setting": "Plomb avec 126 neutrons ; le noyau avec un de plus est montré aussi.",
+            "reads": "AME2020, table des énergies de séparation : 3937,3726 keV pour le plomb 209, 7367,8686 keV pour le plomb 208.",
+            "why": "Vérifie le pas au-delà du plus grand nombre magique."
+          },
+          "gap": {
+            "title": "Écart à 82 : 4,6 contre 5,0 MeV",
+            "setting": "Étain avec 82 neutrons, fond plat, couplage 100 %.",
+            "reads": "AME2020 : énergies de séparation 7353,2928 keV pour l’étain 132 et 2398,6548 keV pour l’étain 133. Wikipédia : un barreau vaut 42 MeV divisés par la racine cubique du nombre de nucléons.",
+            "why": "Vérifie le modèle avec la nature. 10 % sont permis, car il est grossier : il prend les mêmes forces pour tous les noyaux, et le pas mesuré contient aussi l’appariement. Ailleurs, il s’écarte jusqu’à 22 %.",
+            "step": "À 82, le modèle donne un écart de 0,552 barreau. Un barreau vaut 8,25 MeV dans l’étain 132, ce qui fait 4,55 MeV. La mesure donne 7,3533 − 2,3987 = 4,9546 MeV."
+          }
+        }
+      },
+      "symbols": {
+        "magicnuclei_S": "énergie pour retirer le N-ième neutron",
+        "magicnuclei_hw": "un barreau de l’échelle",
+        "magicnuclei_M": "masse de l’atome",
+        "magicnuclei_mn": "masse du neutron",
+        "magicnuclei_n": "nombre de neutrons suivi d’un écart",
+        "magicnuclei_k": "numéro du barreau, à partir de 0",
+        "magicnuclei_gap": "écart jusqu’au niveau suivant, en barreaux",
+        "magicnuclei_kappa": "force du couplage",
+        "magicnuclei_mu": "aplatissement du fond"
+      }
+    }
+  }
+}

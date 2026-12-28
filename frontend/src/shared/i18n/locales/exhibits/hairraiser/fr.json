@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "hairraiser": {
+      "at": {
+        "ball": "Un moteur entraîne une large courroie en caoutchouc. Elle monte dans une colonne jusqu’à une boule de métal creuse, puis redescend. Sur la boule, une chevelure. Au bout d’un court moment, les cheveux se dressent comme s’ils voulaient tous s’éloigner les uns des autres.",
+        "belt": "Le caoutchouc ne frotte pas les cheveux. C’est un tapis roulant : en bas il est chargé, en haut, dans la boule, un peigne de métal lui reprend la charge. La charge arrive ainsi sur la boule, morceau par morceau. Ici, vous réglez la courroie, la boule, l’air et les cheveux.",
+        "first": "En 1929, Robert Van de Graaff construisit son premier modèle avec une boîte de conserve, un ruban de soie et un petit moteur. Il atteignit 80 000 volts."
+      },
+      "view_machine": "Une boule de métal avec des cheveux sur une colonne, et dedans une courroie qui monte de la charge",
+      "view_chart": "Tension de la boule au cours du temps",
+      "view_inside": "La charge est repoussée de l’extérieur et va à la paroi à l’intérieur",
+      "scene": {
+        "belt": "Courroie",
+        "leak": "Fuite",
+        "outside": "De l’extérieur :",
+        "outside_then": "la boule la repousse.",
+        "inside": "À l’intérieur :",
+        "inside_then": "rien ne la repousse."
+      },
+      "chart": {
+        "voltage": "Tension de la boule (kV)",
+        "time": "Temps depuis la boule vide",
+        "leak": "Fin par fuite : {{kv}} kV",
+        "spark": "Étincelle à {{kv}} kV",
+        "caption": "Voici comment la boule vide se charge, dans le temps de la machine. Le point est la boule en ce moment. Ce qui dépasse l’image est écrit en haut avec une flèche."
+      },
+      "play": {
+        "title": "Courroie, boule et cheveux",
+        "hint": "Les boutons choisissent l’air, les curseurs tout le reste. L’horloge tourne cinq fois plus lentement qu’en réalité.",
+        "caption": "Les points de couleur sont de la charge : à droite de la courroie elle monte, sur la boule elle s’accumule, et la ligne tiretée de gauche montre ce qui fuit. Quand le bord de la boule est plein de points, l’air cède et une étincelle saute vers la petite boule reliée à la terre. Chaque cheveu dessiné en représente beaucoup. La courroie est dessinée plus lente encore que l’horloge.",
+        "full": "Charger à fond",
+        "charge_uc": "Charge sur la courroie",
+        "charge_uc_hint": "sur chaque mètre carré ; sur une face, l’air n’en permet pas plus d’environ 26,6",
+        "speed_m_s": "Vitesse de la courroie",
+        "speed_m_s_hint": "ici la courroie a 5 cm de large",
+        "leak_gohm": "Résistance de la fuite",
+        "leak_gohm_hint": "plus elle est grande, moins il en fuit. Les valeurs de l’air humide et de l’air sec sont supposées",
+        "radius_cm": "Rayon de la boule",
+        "radius_cm_hint": "une boule plus grande supporte plus de tension",
+        "hairs_cm2": "Cheveux par centimètre carré",
+        "hairs_cm2_hint": "sur une tête, il y en a en moyenne plus de 200",
+        "hair_cm": "Longueur des cheveux",
+        "hair_cm_hint": "ici un cheveu a 0,07 mm d’épaisseur",
+        "current": "La courroie apporte",
+        "leak": "La fuite arrête tout à",
+        "spark": "Étincelle à",
+        "hair_from": "Le cheveu se dresse dès",
+        "lift": "Traction sur un cheveu, en poids de cheveu",
+        "ball_charge": "Charge de la boule",
+        "energy": "Énergie de la boule",
+        "drag": "La boule freine la courroie de",
+        "drag_note": "le moteur donne {{w}} W pour cela",
+        "airs": {
+          "start": "Air du départ",
+          "damp": "Air humide",
+          "dry": "Air sec"
+        },
+        "status": {
+          "empty": "La boule est vide.",
+          "climb": "{{kv}} kV, et cela monte : la courroie apporte plus qu’il n’en fuit. Fin à {{end}} kV.",
+          "steady": "{{kv}} kV, et cela reste là : il en fuit autant que la courroie en apporte.",
+          "falls": "{{kv}} kV, et cela baisse vers {{end}} kV : il en fuit plus que la courroie n’en apporte.",
+          "to_spark": "{{kv}} kV. À {{end}} kV, l’air cède et une étincelle vide la boule.",
+          "spark": "{{kv}} kV : l’air n’en supporte pas plus. Si la courroie continue, l’étincelle jaillit."
+        },
+        "hair": {
+          "up": "Le cheveu du sommet est dressé.",
+          "down": "Le cheveu du sommet est couché."
+        }
+      },
+      "model": {
+        "intro": "Trois choses décident de la tension : ce que la courroie apporte, la place que la boule a pour la charge, et ce qui fuit à nouveau.",
+        "belt": "À chaque seconde, la courroie apporte la charge que porte le morceau qui vient de passer. Ce qu’il y a déjà sur la boule n’apparaît pas dans la formule.",
+        "ball": "La tension est la charge divisée par la capacité, et la capacité d’une boule isolée croît avec son rayon.",
+        "numbers": "Avec les valeurs initiales de la page, cela fait 5 µA, un courant minuscule. Mais la boule de 15 cm de rayon n’a que 16,7 pF. Chaque centimètre de courroie apporte 0,01 µC et l’élève de 0,6 kV. Si rien ne se perdait, 167 portions de ce genre feraient déjà cent mille volts.",
+        "leak": "Une partie fuit par la courroie, la colonne et l’air, dans le modèle d’autant plus que la tension est haute. Elle monte jusqu’à ce que la fuite prenne autant que la courroie apporte : à U = R·I, 100 kV avec les valeurs initiales.",
+        "spark": "Si la fuite est faible, c’est l’air qui fixe la limite. À environ 30 kV par centimètre, il conduit. Une boule lisse de 15 cm de rayon atteindrait ainsi 450 kV au plus ; en réalité, le trou, la colonne et les cheveux avancent l’étincelle.",
+        "motor": "La courroie monte sa charge contre la répulsion de la boule. C’est le travail du moteur : 0,5 W avec les valeurs initiales et à 100 kV, et la courroie tourne alors plus dur qu’à vide, de 0,1 N.",
+        "hair_intro": "La charge va jusqu’aux pointes des cheveux. Des charges égales se repoussent, et chaque mètre carré de la surface est ainsi tiré vers l’extérieur. Les cheveux se partagent cette traction.",
+        "hair": "Un cheveu du sommet se dresse dès que sa part de la traction dépasse son poids. Avec les valeurs initiales, c’est le cas à partir de 50 kV, et à 100 kV la traction vaut quatre fois le poids.",
+        "head": "Avec les valeurs initiales, la boule porte 5 cheveux par centimètre carré. Aussi serrés que sur une tête, à 200, des cheveux de 20 cm ne se dresseraient dans ce modèle qu’à partir de 318 kV. Là où quelques cheveux sont isolés, chacun reçoit plus de traction. Le modèle calcule une chevelure posée sur la boule, pas une personne qui la touche.",
+        "to_kelvin": "Des gouttes qui tombent peuvent aussi porter de la charge dans un récipient, jusqu’à l’étincelle :",
+        "to_doorhandle": "Ce qu’une étincelle transmet à une personne :"
+      },
+      "computed": {
+        "climb": "Voici comment la tension va d’une valeur U₀ vers R·I. Avec les valeurs initiales, τ = 0,33 s ; une seconde après la boule vide, 95 kV sont atteints. Si elle rencontre avant la limite de l’air, la page la remet à zéro et tout recommence.",
+        "assumed": "Sont supposés la largeur, la vitesse et la charge de la courroie, et la fuite. La valeur initiale de la fuite, 20 GΩ, est choisie pour obtenir 100 kV. Une machine d’enseignement de la Case Western Reserve University donne environ 5 µA et 150 kV par temps sec ; il y faut 30 GΩ.",
+        "left_out": "Laissés de côté : comment la courroie reçoit sa charge en bas, la charge qui redescend de l’autre côté, le fait que la poussière, les pointes et les cheveux eux-mêmes laissent fuir bien plus à haute tension, la raideur et l’inertie des cheveux, et la traction plus forte au bord de la chevelure."
+      },
+      "sweet": {
+        "answer": "Parce que la courroie livre sa charge à l’intérieur de la boule. De l’extérieur, la boule chargée repousserait toute charge de plus. Mais dans une boule de métal creuse, on ne sent rien de sa charge. Là, chaque portion passe de la courroie à la paroi et gagne aussitôt l’extérieur, aussi pleine que soit déjà la boule. La tension croît ainsi portion par portion.",
+        "caption": "À gauche, la charge vient de l’extérieur et est repoussée. À droite, elle est dans la boule creuse, où il n’y a pas de champ, et va à la paroi.",
+        "motor": "Le caoutchouc ne crée donc pas la tension, il ne fait que porter. L’énergie vient du moteur : à la montée, la boule repousse la courroie, d’autant plus fort qu’elle est pleine."
+      },
+      "symbols": {
+        "I": "courant qu’apporte la courroie",
+        "sigma": "charge sur chaque mètre carré de courroie",
+        "w": "largeur de la courroie",
+        "v": "vitesse de la courroie",
+        "U": "tension de la boule",
+        "Q": "charge de la boule",
+        "C": "capacité de la boule",
+        "eps": "constante électrique",
+        "r": "rayon de la boule",
+        "t": "temps",
+        "R": "résistance de la fuite",
+        "Umax": "tension la plus haute dans l’air",
+        "Emax": "champ auquel l’air conduit",
+        "P": "puissance du moteur pour la charge",
+        "F": "force avec laquelle la boule freine la courroie",
+        "n": "cheveux sur chaque mètre carré",
+        "m": "masse d’un cheveu",
+        "g": "accélération de la chute libre",
+        "U0": "tension au début",
+        "tau": "constante de temps"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hairraiser": {
+          "ball": {
+            "title": "Une boule de 30 cm : 450 kV",
+            "setting": "Rayon 15 cm ; l’air conduit à 30 kV/cm.",
+            "reads": "Wikipédia : une boule polie de 30 cm de diamètre atteindrait environ 450 kV.",
+            "why": "Vérifie la limite que fixe l’air."
+          },
+          "capacity": {
+            "title": "Capacité à 20 cm de rayon : 22,24 pF",
+            "setting": "La boule du départ, mais de 20 cm de rayon.",
+            "reads": "Wikipédia donne 22,24 pF pour la boule d’un générateur à courroie de 20 cm de rayon.",
+            "why": "Vérifie combien de charge il faut pour un volt. La page trouve 22,25 pF ; le dernier chiffre de la source est un peu trop bas."
+          },
+          "belt": {
+            "title": "La courroie n’en porte pas plus : 6,64 µA",
+            "setting": "Courroie de 5 cm de large, 5 m/s, avec autant de charge que l’air en permet sur une face.",
+            "reads": "De Queiroz : le courant est la plus grande charge par surface multipliée par la surface que la courroie déplace en une seconde.",
+            "why": "Vérifie le courant de la courroie. La source arrondit à 26,55 µC/m² ; un écart d’un millième est donc permis."
+          },
+          "dryday": {
+            "title": "Un jour sec : 150 kV",
+            "setting": "La courroie du départ avec 5 µA, fuite de 30 GΩ.",
+            "reads": "La machine d’enseignement de la Case Western Reserve University donne environ 5 µA et charge sa boule à environ 150 kV.",
+            "why": "Vérifie où la fuite arrête la montée.",
+            "step": "À la fin, il en fuit autant que la courroie en apporte. 150 kV divisés par 5 µA font 30 GΩ ; avec cette fuite, la page doit redonner 150 kV."
+          },
+          "climb": {
+            "title": "Après une constante de temps : 63,2 kV",
+            "setting": "La machine avec les valeurs initiales, 0,33 s après la boule vide.",
+            "reads": "Wikipédia : après le temps R·C, un condensateur a environ 63,2 % de sa tension finale.",
+            "why": "Vérifie la montée dans le temps.",
+            "step": "Un courant fixe à côté d’une résistance charge comme une tension fixe R·I à travers la même résistance. 63,2 % de 100 kV font 63,2 kV."
+          },
+          "stands": {
+            "title": "Dès ici, le cheveu se dresse : 50,3 kV",
+            "setting": "5 cheveux par centimètre carré, longs de 20 cm, épais de 0,07 mm, sur la boule du départ.",
+            "reads": "Wikipédia : la surface d’un conducteur subit la traction ε₀E²/2. L’épaisseur et la densité du cheveu sont mesurées.",
+            "why": "Vérifie à partir de quelle tension un cheveu se dresse.",
+            "step": "La traction sur un mètre carré est partagée entre n cheveux et égalée au poids d’un cheveu. Avec E = U/r et résolue en U, cela donne la formule."
+          }
+        }
+      },
+      "symbols": {
+        "hairraiser_U": "tension de la boule",
+        "hairraiser_r": "rayon de la boule",
+        "hairraiser_E": "champ auquel l’air conduit",
+        "hairraiser_eps": "constante électrique",
+        "hairraiser_C": "capacité de la boule",
+        "hairraiser_I": "courant qu’apporte la courroie",
+        "hairraiser_w": "largeur de la courroie",
+        "hairraiser_v": "vitesse de la courroie",
+        "hairraiser_R": "résistance de la fuite",
+        "hairraiser_t": "temps",
+        "hairraiser_n": "cheveux sur chaque mètre carré",
+        "hairraiser_m": "masse d’un cheveu",
+        "hairraiser_g": "accélération de la chute libre"
+      }
+    }
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "shakerfeed": {
+      "at": {
+        "bowl": "Ein Topf voller Schrauben zittert fünfzigmal in der Sekunde, um nicht einmal einen Fünftelmillimeter nach jeder Seite. An seiner Wand steigt eine Bahn in einer Spirale auf, und auf ihr wandern die Schrauben hinauf und zum Topf hinaus. Kein Band trägt sie, und nichts schiebt von hinten.",
+        "act": "Solche Töpfe versorgen Montagemaschinen mit Kleinteilen. Hier stellen Sie ein, in welcher Richtung, wie weit und wie rasch der Topf zittert und wie steil die Bahn ist. Die Lupe zeigt dasselbe hundertmal langsamer und hundertfach vergrössert."
+      },
+      "view_bowl": "Ein Topf ohne Wand: Schrauben wandern auf einer Spiralbahn",
+      "view_lens": "Ein Stück der Bahn durch die Lupe: Teile auf der schwingenden, schrägen Bahn",
+      "view_shake": "Tempo von Bahn und Teil während einer Schwingung",
+      "view_direction": "Tempo des Teils nach der Richtung des Rüttelns",
+      "scene": {
+        "slope": "Steigung",
+        "press": "Druck"
+      },
+      "kinds": {
+        "back": "wird gezogen",
+        "forward": "wird gebremst",
+        "flight": "fliegt",
+        "rest": "haftet"
+      },
+      "chart": {
+        "speed": "Tempo entlang der Bahn (mm/s)",
+        "time": "eine Schwingung",
+        "part": "Teil",
+        "track": "Bahn (gestrichelt)",
+        "climb": "Tempo des Teils (mm/s)",
+        "up": "bergauf",
+        "down": "bergab",
+        "direction": "Richtung des Rüttelns gegen die Bahn",
+        "caption": "Eine Schwingung, wie sie sich ständig wiederholt. Ist das Teil langsamer als die Bahn, zieht die Reibung es mit; ist es schneller, bremst sie. Der senkrechte Strich ist der Augenblick in der Lupe."
+      },
+      "play": {
+        "title": "Der Topf und die Lupe",
+        "hint": "Die Knöpfe wählen ein Rütteln, die Regler verändern es. Oben laufen die Schrauben in wirklichem Tempo, die Lupe geht hundertmal langsamer.",
+        "caption": "Der Topf ist ohne Wand gezeichnet und in wirklichem Tempo. Das Zittern selbst ist zu klein, um es hier zu sehen.",
+        "lens_caption": "Hundertfach vergrössert und hundertmal langsamer; nur die Teile sind nicht im selben Massstab. Auf der gestrichelten Linie schwingt die Bahn. Je länger der Pfeil, desto stärker drückt das Teil auf die Bahn; oben steht, mit dem Wievielfachen seines Gewichts.",
+        "shakes": {
+          "slide": "Rutschen",
+          "hop": "Hüpfen",
+          "along": "Nur längs rütteln"
+        },
+        "shake_deg": "Richtung des Rüttelns",
+        "shake_deg_hint": "gegen die Bahn gemessen: 0° ist genau längs der Bahn",
+        "swing_mm": "Ausschlag",
+        "swing_mm_hint": "nach jeder Seite. Der Regler endet, wo ein Sprung länger dauern würde als eine Schwingung",
+        "rate_hz": "Schwingungen in der Sekunde",
+        "rate_hz_hint": "viele Geräte in Europa laufen mit 50 Hz, kleinere auch mit 100 Hz",
+        "slope_deg": "Steigung der Bahn",
+        "slope_deg_hint": "ohne Rütteln hält jedes Teil auf jeder dieser Bahnen",
+        "friction": "Reibungszahl",
+        "friction_hint": "zwischen Teil und Bahn; 0.4 ist angenommen",
+        "speed": "Tempo bergauf",
+        "way": "Weg je Schwingung",
+        "throw": "Wurfzahl (über 1 hebt das Teil ab)",
+        "push": "Grösste Beschleunigung der Bahn",
+        "flight": "Anteil der Zeit in der Luft",
+        "hop": "Höchster Sprung",
+        "least": "Ausschlag, ab dem es vorwärts rutscht",
+        "status": {
+          "still": "Das Teil haftet: Das Rütteln ist zu schwach, um es zu verschieben.",
+          "nowhere": "Das Teil rutscht hin und her und kommt nicht vom Fleck.",
+          "down": "Das Teil rutscht bergab, {{speed}} mm in der Sekunde.",
+          "slide": "Das Teil rutscht bergauf, {{speed}} mm in der Sekunde, und hebt dabei nie ab.",
+          "slide_level": "Das Teil rutscht auf ebener Bahn vorwärts, {{speed}} mm in der Sekunde, und hebt dabei nie ab.",
+          "hop": "Das Teil hüpft bergauf, {{speed}} mm in der Sekunde.",
+          "hop_level": "Das Teil hüpft auf ebener Bahn vorwärts, {{speed}} mm in der Sekunde."
+        },
+        "climb": {
+          "none": "So gerüttelt käme es auf keiner Bahn hinauf.",
+          "to": "So gerüttelt klettert es bis zu einer Steigung von {{deg}}°.",
+          "all": "So gerüttelt klettert es auch die steilste Bahn hier hinauf, mit 8°."
+        }
+      },
+      "model": {
+        "intro": "Das Modell folgt Sloot und Kruyt (1996): ein einzelnes Teil, als Punkt gedacht, auf einer schrägen Bahn. Die Bahn schwingt um r nach jeder Seite, auf einer Linie, die um den Winkel β steiler ist als sie selbst. Die Reibung hält oder zieht das Teil höchstens mit dem μ-fachen der Kraft, mit der es auf die Bahn drückt.",
+        "press": "Unten wird die Bahn nach oben beschleunigt, und das Teil drückt stärker auf sie. Oben weicht sie unter ihm zurück, und es drückt schwächer.",
+        "throw": "Die Wurfzahl vergleicht die grösste Beschleunigung quer zur Bahn mit der Schwere. Ist sie grösser als 1, hebt das Teil in jeder Schwingung einmal ab.",
+        "numbers": "Am Anfang ist Γ = 0.91. Das Teil bleibt auf der Bahn, drückt aber einmal mit dem 1.9-Fachen seines Gewichts, dann wieder mit weniger als einem Zehntel. Mit 0.5 mm Ausschlag ist Γ = 2.5, und das Teil ist 86 % der Zeit in der Luft.",
+        "starts": "Vom Ausschlag r₊ an rutscht das Teil gegenüber der Bahn vorwärts, von r₋ an rückwärts. Die zweite Formel gilt, solange μ tan β kleiner ist als 1; sonst rutscht es nie rückwärts, solange es liegt.",
+        "gentle": "Kommt r₊ vor r₋, dann bewegt schon das schwächste Rütteln, das überhaupt etwas verschiebt, das Teil bergauf. Es braucht dafür beides, Reibung und eine schräge Richtung: Mit β = 0 geht es nie.",
+        "limit": "Für die Reibung und die Richtung vom Anfang gilt das bis zu einer Steigung von 5.3°. Kräftiger gerüttelt, wie am Anfang, klettert das Teil im Modell bis 7.3°.",
+        "rate": "Bei gleicher Beschleunigung ist langsames, weites Rütteln schneller: 0.1 mm bei 50 Hz geben 5.7 mm/s, 0.4 mm bei 25 Hz das Doppelte.",
+        "trials": "Sloot und Kruyt haben nachgemessen. Ein einzelner Holzklotz, der nicht abhob, lief bis auf 20 % so schnell, wie die Theorie es sagt. Bei Körnern passte sie recht gut, solange sie nicht abhoben, und wieder um Γ = 2.5, dort aber nur bergab; bergauf wich sie stärker ab. Zwischen 1.5 und 2 lag sie weit daneben. Um 2 half schon ein kleiner Rückprall in der Rechnung, den diese Seite weglässt.",
+        "to_washboard": "Auch hier entsteht aus Auf und Ab etwas, das wandert:",
+        "to_spindryer": "Rütteln, das niemand bestellt hat:"
+      },
+      "computed": {
+        "system": "So ändert sich das Tempo des Teils gegenüber der Bahn: durch den Schwung der Bahn, die Schwere und die Reibung R, die immer gegen das Rutschen wirkt. Ruht das Teil auf der Bahn, ist R gerade so gross, wie es zum Haften nötig ist.",
+        "phases": "Solange das Teil haftet, rutscht oder fliegt, ist seine Bewegung eine fertige Formel. Gesucht wird nur, wann ein Abschnitt endet, durch fortgesetztes Halbieren. Beim Aufprall springt das Teil nicht zurück, und der Stoss bremst es mit derselben Reibungszahl.",
+        "steady": "Von einer Schwingung zur nächsten bleibt nur eine Zahl übrig: das Tempo gegenüber der Bahn. Die Schwingungen werden aneinandergereiht, bis diese Zahl sich wiederholt. Diesen Dauerzustand zeigt die Seite.",
+        "left_out": "Weggelassen: dass eine Schraube kippt, rollt, sich dreht und zurückprallt, dass Haften etwas stärker hält als Gleiten, die Luft, die Nachbarn auf der Bahn, die Krümmung der Bahn und die Federn, die den Topf schwingen lassen."
+      },
+      "sweet": {
+        "answer": "Weil dieselbe Reibung vorwärts stärker zieht, als sie bremst. Ist die Bahn schneller als das Teil, zieht sie es mit, und in dieser Zeit drückt es am Anfang im Mittel mit dem 1.26-Fachen seines Gewichts auf sie. Eilt das Teil der Bahn voraus, bremst sie es, aber dann drückt es im Mittel nur mit dem 0.79-Fachen. Das Schräge macht den Unterschied: Wird die Bahn nach vorn beschleunigt, dann zugleich nach oben, und sie presst sich an das Teil. Wird sie nach hinten beschleunigt, dann auch nach unten, und der Druck lässt nach.",
+        "along": "Rüttelt man genau längs der Bahn, ist der Druck immer gleich, und Ziehen und Bremsen heben sich auf. Dann entscheidet die Schwere: Das Teil rutscht mit 10.8 mm/s bergab, auf einer Bahn, auf der es ohne Rütteln liegen bliebe.",
+        "caption": "Das Rütteln vom Anfang auf einer Bahn mit 3° Steigung, in verschiedenen Richtungen; der Punkt ist der Anfang. Unter etwa 13° geht es bergab, bei 49° in diesem Modell am schnellsten bergauf, mit 24 mm/s.",
+        "hops": "Hüpfen muss das Teil dafür nicht. Hebt es ab, geht es aber schneller: Mit 0.5 mm Ausschlag sind es im Modell 127 mm/s, weil das Teil in der Luft weiterfliegt, während die Bahn unter ihm zurückschwingt."
+      },
+      "symbols": {
+        "N": "Kraft, mit der das Teil auf die Bahn drückt",
+        "m": "Masse des Teils",
+        "g": "Fallbeschleunigung",
+        "alpha": "Steigung der Bahn",
+        "beta": "Richtung des Rüttelns gegen die Bahn",
+        "r": "Ausschlag nach jeder Seite",
+        "omega": "Kreisfrequenz, 2π mal die Schwingungen in der Sekunde",
+        "t": "Zeit",
+        "mu": "Reibungszahl",
+        "Gamma": "Wurfzahl",
+        "rplus": "Ausschlag, ab dem das Teil vorwärts rutscht",
+        "rminus": "Ausschlag, ab dem es rückwärts rutscht",
+        "x": "Weg des Teils gegenüber der Bahn",
+        "R": "Reibungskraft"
+      }
+    },
+    "checks": {
+      "cases": {
+        "shakerfeed": {
+          "climbs": {
+            "title": "Hüpfend bergauf: 0.498",
+            "setting": "Steigung 1 : 20, Richtung mit tan β = 0.25, Reibungszahl 0.23, Wurfzahl 2; hier mit 100 Hz.",
+            "reads": "Sloot und Kruyt, Tabelle 1: Das Teil ist im Mittel 0.498-mal so schnell wie die Bahn in ihrem schnellsten Augenblick.",
+            "why": "Prüft Flug, Aufprall und Rutschen zusammen an der Rechnung der Quelle. Es ist deren Theorie, keine Messung."
+          },
+          "slips": {
+            "title": "Bergab trotz Rütteln: −0.065",
+            "setting": "Dieselbe Bahn, Wurfzahl 1.5.",
+            "reads": "Sloot und Kruyt, Tabelle 1: Der Wert ist negativ, −0.065; das Teil rutscht zurück.",
+            "why": "Prüft, ob die Seite auch die Richtung trifft: Etwas schwächer gerüttelt geht es auf derselben Bahn hinunter."
+          },
+          "level": {
+            "title": "Auf ebener Bahn: 0.210",
+            "setting": "Keine Steigung, sonst wie zuvor, Wurfzahl 1.5.",
+            "reads": "Sloot und Kruyt, Tabelle 1: 0.210. An einem Holzklotz, der nicht abhob, stimmte ihre Theorie auf 20 %.",
+            "why": "Prüft das Tempo ohne Steigung. Die Seite kommt auf 0.209."
+          },
+          "half": {
+            "title": "Eine halbe Schwingung in der Luft",
+            "setting": "Ebene Bahn, 30°, 50 Hz, Ausschlag 0.272 mm; das gibt die Wurfzahl 1.37.",
+            "reads": "Sloot und Kruyt, Gleichung 15: Welche Wurfzahl zu einem Flug gehört, der n Schwingungen dauert. Für n = ½ ist sie 1.3685.",
+            "why": "Prüft, wann das Teil abhebt und wann es landet."
+          },
+          "sideways": {
+            "title": "Nur längs gerüttelt: bergab",
+            "setting": "Steigung 3°, Richtung 0°, 100 Hz, Ausschlag 0.5 mm, Reibungszahl 0.3.",
+            "reads": "Sloot und Kruyt, Gleichung 21: Für sehr starkes Rütteln genau längs der Bahn hängt das Tempo nur von Steigung und Reibung ab.",
+            "why": "Prüft das Rutschen in beide Richtungen. Die Formel gilt für unendlich starkes Rütteln, hier sind es 20 g; darum ist ein Tausendstel Abweichung erlaubt."
+          },
+          "least": {
+            "title": "Ab hier rutscht es vorwärts: 0.042 mm",
+            "setting": "Der Anfang der Seite: Steigung 3°, Richtung 30°, 50 Hz, Reibungszahl 0.4.",
+            "reads": "Sloot und Kruyt, Gleichungen 7 und 8: Das Rutschen kann beginnen, wenn Bahn und Teil gleich stark beschleunigt sind.",
+            "why": "Prüft, ab welchem Ausschlag das Teil sich überhaupt vorwärts bewegt.",
+            "step": "Am leichtesten rutscht es, wenn die Bahn am stärksten beschleunigt ist, also bei sin ωt = 1. Das in Gleichung 8 eingesetzt und nach r aufgelöst ergibt die Formel; mit den Werten vom Anfang sind es 0.0421 mm."
+          }
+        }
+      },
+      "symbols": {
+        "shakerfeed_eta": "Tempo des Teils als Anteil am grössten Tempo der Bahn",
+        "shakerfeed_v": "mittleres Tempo des Teils",
+        "shakerfeed_omega": "Kreisfrequenz",
+        "shakerfeed_r": "Ausschlag nach jeder Seite",
+        "shakerfeed_beta": "Richtung des Rüttelns gegen die Bahn",
+        "shakerfeed_alpha": "Steigung der Bahn",
+        "shakerfeed_mu": "Reibungszahl",
+        "shakerfeed_g": "Fallbeschleunigung",
+        "shakerfeed_Gamma": "Wurfzahl",
+        "shakerfeed_n": "Dauer des Flugs in Schwingungen",
+        "shakerfeed_q": "Hilfsgrösse",
+        "shakerfeed_rplus": "Ausschlag, ab dem das Teil vorwärts rutscht"
+      }
+    }
+  }
+}

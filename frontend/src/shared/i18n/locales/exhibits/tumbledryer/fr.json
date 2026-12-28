@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "tumbledryer": {
+      "at": {
+        "wash": "Cinq kilos de linge sortent du rinçage, trempés, avec presque sept litres d’eau. La machine essore d’abord : l’eau s’envole en gouttes. Ce qui reste ensuite dans les fibres doit s’évaporer, dans le sèche-linge ou sur la corde.",
+        "set": "La carafe de gauche recueille l’eau essorée, celle de droite représente la vapeur. En dessous, deux barres grandissent : l’électricité pour l’une et pour l’autre. Choisissez comment sécher le linge et réglez la vitesse d’essorage."
+      },
+      "view_scene": "Une charge de linge perd son eau, d’abord à l’essorage, puis au séchage ; deux barres montrent l’électricité nécessaire",
+      "view_chart": "Électricité par litre d’eau : essorage, sèche-linge à pompe à chaleur, à évacuation, à condensation",
+      "scene": {
+        "wet": "Trempé",
+        "spin": "Essorage",
+        "dry": "Séchage",
+        "done": "Sec",
+        "left": "Dans le linge : {{water}}",
+        "liquid": "liquide",
+        "vapour": "en vapeur",
+        "heat": "pointillé : chaleur pour évaporer, {{energy}}"
+      },
+      "ways": {
+        "spin": "Essorage",
+        "condenser": "Sèche-linge à condensation",
+        "vented": "Sèche-linge à évacuation",
+        "heatpump": "Sèche-linge à pompe à chaleur",
+        "line": "Corde à linge"
+      },
+      "dryers": {
+        "condenser": "Condensation",
+        "vented": "Évacuation",
+        "heatpump": "Pompe à chaleur",
+        "line": "Corde"
+      },
+      "play": {
+        "title": "D’abord essorer, puis sécher",
+        "hint": "Laissez sécher le linge et comparez les deux carafes avec les deux barres. Changez ensuite de sèche-linge.",
+        "caption": "Les carafes montrent où va l’eau. Celle en pointillé représente la vapeur, comme si elle était redevenue de l’eau. Les barres montrent l’électricité, toutes deux à la même échelle. Le temps est raccourci, et l’eau s’en va ici à un rythme régulier.",
+        "rpm": "Vitesse d’essorage",
+        "rpm_unit": "tr/min",
+        "rpm_hint": "À 1000 tr/min, l’eau qui reste pèse 60 % du linge sec, à 1400 c’est 50 % et à 1600 encore 45 %. Ces chiffres viennent de Wikipédia en allemand. Entre eux, la page trace des lignes droites.",
+        "load": "Linge sec",
+        "dryer": "Séché avec",
+        "spin_litre": "Électricité par litre, essorage",
+        "dry_litre": "Électricité par litre, séchage",
+        "less": "Eau restante en moins qu’à 1000 tr/min",
+        "saved": "Électricité économisée par rapport à 1000 tr/min",
+        "status": {
+          "wet": "Trempé : {{load}} kg de linge contiennent {{wet}} d’eau.",
+          "spin": "Essorage : eau sortie {{spun}}, électricité {{spin}}.",
+          "dry": "Séchage : eau évaporée {{dried}}, électricité {{dry}}.",
+          "dry_line": "Sur la corde : eau évaporée {{dried}}, sans électricité. L’air a donné {{heat}} de chaleur.",
+          "done": "Sec. Essorage : {{spun}} pour {{spin}}. Séchage : {{dried}} pour {{dry}}, {{times}} fois plus par litre.",
+          "done_line": "Sec. Essorage : {{spun}} pour {{spin}}. La corde : {{dried}} sans électricité, avec {{heat}} de chaleur tirée de l’air."
+        }
+      },
+      "model": {
+        "intro": "À l’essorage, l’eau reste liquide. Elle est seulement poussée hors du tissu et s’envole. Au séchage, elle devient vapeur, et pour cela chaque particule doit s’arracher à ses voisines. Cela coûte de la chaleur, même si l’eau ne bout jamais.",
+        "vapour": "Voilà la chaleur qu’il faut à l’eau pour s’évaporer. À 25 °C, c’est 0,68 kWh pour chaque litre.",
+        "fling": "Voilà l’énergie de mouvement qu’emporte chaque kilogramme d’eau qui quitte le bord du tambour. À 1400 tr/min, avec un tambour de 50 cm, c’est 37 m/s et seulement 0,19 Wh, moins d’un trois-millième de la chaleur pour l’évaporer.",
+        "motor": "Une vraie machine demande bien plus que cela pour essorer : le moteur lance le tambour et le linge, puis les fait tourner pendant des minutes contre les frottements et l’air. Une étude américaine de 1981 compte 50 Wh pour un peu plus de deux litres. Cela fait 22 Wh par litre, et c’est encore peu.",
+        "dryers": "Un sèche-linge à évacuation chauffe de l’air, le souffle à travers le linge puis dehors. Un sèche-linge à condensation refroidit l’air humide jusqu’à ce que l’eau redevienne liquide, puis le réchauffe. Tous deux demandent environ une fois et demie la chaleur d’évaporation, parce que de la chaleur se perd aussi.",
+        "pump": "Quand la vapeur redevient de l’eau, elle rend toute cette chaleur. Une pompe à chaleur la recueille de son côté froid et s’en sert pour chauffer l’air de son côté chaud. Il lui faut donc moins d’électricité que l’évaporation ne demande de chaleur : 48 %. Le meilleur appareil mettait pour cela 134 minutes au lieu de 76. Dans l’UE, depuis le 1er juillet 2025, seuls des sèche-linge à pompe à chaleur peuvent encore être mis sur le marché."
+      },
+      "computed": {
+        "water": "Dans l’étude de 1981, le linge trempé contient 1,36 fois son poids sec en eau. Il était pour moitié en coton, pour moitié en polyester. Le coton pur en retient davantage ; s’il en restait autant après l’essorage, la part extraite serait plus grande. Sur cette page, un kilogramme d’eau compte pour un litre.",
+        "left": "Voilà l’eau qui reste après l’essorage. À 1400 tr/min, elle pèse la moitié du linge sec.",
+        "spin": "Pour l’essorage, la même valeur vaut à toutes les vitesses : 22 Wh par litre. Elle vient d’une machine à 525 tr/min, et l’étude elle-même n’a fait qu’estimer les 50 Wh, un cinquième de l’électricité de la machine. Une machine rapide d’aujourd’hui peut demander plus ou moins. La comparaison n’en change guère : même cinq fois cette valeur ne ferait qu’un neuvième de ce que demande un sèche-linge à évacuation.",
+        "cycle": "Pour les sèche-linge, la page prend les meilleurs appareils de 7 kg dans l’annexe d’un règlement européen de 2023. Leur consommation est une moyenne entre pleine charge et demi-charge. Divisée par l’eau qui s’en va, elle donne l’électricité par kilogramme.",
+        "heat": "La chaleur d’évaporation suit cette formule, ajustée à des valeurs mesurées. Plus l’eau est chaude, moins il en faut. La page calcule avec 25 °C.",
+        "left_out": "L’électricité du lavage lui-même, qui chauffe surtout de l’eau, n’est pas comptée. Les petites charges, les vieux appareils et les dernières gouttes, que les fibres retiennent plus fort, demandent aussi plus par litre. La page ne calcule pas combien de temps tout cela dure, encore moins sur la corde : là, le vent, le soleil et l’humidité décident."
+      },
+      "sweet": {
+        "answer": "L’essorage jette l’eau dehors, le séchage la change en vapeur. La jeter dehors coûte ici 22 Wh par litre, l’évaporer avec une résistance environ 1000 Wh. Des presque sept litres que contiennent cinq kilos de linge, l’essorage en tire 63 % et demande 95 Wh. Pour les deux litres et demi qui restent, il faut 2,62 kWh au sèche-linge à condensation.",
+        "caption": "Électricité pour un litre d’eau. La ligne en pointillé est la chaleur que demande l’évaporation. Seule la pompe à chaleur reste en dessous, parce qu’elle récupère cette chaleur.",
+        "half": "C’est pourquoi le demi-litre vaut la peine : à 1400 au lieu de 1000 tr/min, il reste un demi-litre de moins dans cinq kilos de linge. Le sèche-linge à condensation économise ainsi 513 Wh, celui à pompe à chaleur 152 Wh. L’essorage supplémentaire est déjà déduit.",
+        "saved": "On économise l’eau que le sèche-linge n’a plus à évaporer, multipliée par la différence entre les deux chemins.",
+        "line": "Et la corde ? Là aussi, le reste demande 1,70 kWh de chaleur, autant que dans n’importe quel sèche-linge. Seulement, elle vient de l’air et du soleil au lieu de la prise. C’est pourquoi le linge mouillé paraît froid au vent.",
+        "links": "Ce qui secoue la machine à l’essorage, comment la chaleur remonte la pente et comment l’évaporation refroidit :"
+      },
+      "symbols": {
+        "Q": "la chaleur pour évaporer",
+        "m": "l’eau qui reste dans le linge après l’essorage",
+        "h": "la chaleur qu’il faut à un kilogramme d’eau pour s’évaporer",
+        "Ek": "l’énergie de mouvement de l’eau",
+        "m_out": "l’eau qui s’envole",
+        "v": "la vitesse au bord du tambour",
+        "w": "l’eau restante, en part du linge sec",
+        "M": "le linge sec",
+        "e": "l’électricité pour un kilogramme d’eau",
+        "E": "l’électricité d’un cycle de séchage, en moyenne",
+        "w_cycle": "l’eau au départ, en part du linge sec, 0,6",
+        "M_rated": "la pleine charge, 7 kg",
+        "g1": "le poids de la pleine charge dans la moyenne, 0,24",
+        "g2": "le poids de la demi-charge dans la moyenne, 0,76",
+        "mu": "la masse molaire de l’eau, 18,02",
+        "tau": "la température absolue en milliers de kelvins, ici 0,298",
+        "dE": "l’électricité économisée",
+        "dm": "l’eau que le sèche-linge n’a plus à évaporer",
+        "ed": "l’électricité du sèche-linge par kilogramme d’eau",
+        "es": "l’électricité de l’essorage par kilogramme d’eau"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tumbledryer": {
+          "vapour": {
+            "title": "Évaporer un kilogramme d’eau : 678 Wh",
+            "setting": "De l’eau à 25 °C.",
+            "reads": "La chaleur d’évaporation par kilogramme.",
+            "why": "Compare la formule avec le tableau qui se trouve à côté : 2441 kJ. La page trouve 2443 kJ, soit 679 Wh."
+          },
+          "old": {
+            "title": "Un sèche-linge de 1981 : 970 Wh par kilogramme",
+            "setting": "Un sèche-linge à évacuation. Dans l’étude : 7 lb de linge, séché une fois à partir de 77 % d’eau, une fois à partir de 40 %.",
+            "reads": "L’électricité du sèche-linge à évacuation par kilogramme d’eau.",
+            "why": "Compare la valeur d’aujourd’hui avec une mesure vieille de plus de quarante ans. La page trouve 991, un peu plus de 2 % en plus. Ce sont deux appareils différents, et l’étude séchait un mélange de coton et de polyester, jusqu’à environ 5 % d’eau seulement. Aujourd’hui, on sèche du coton jusqu’à 0 %. Le bon accord tient donc en partie au hasard."
+          },
+          "condenser": {
+            "title": "Le sèche-linge à condensation : 1048 Wh par kilogramme",
+            "setting": "Le meilleur appareil de 7 kg selon le règlement européen.",
+            "reads": "L’électricité du sèche-linge par kilogramme d’eau.",
+            "why": "Vérifie comment la consommation d’un cycle devient l’électricité par kilogramme d’eau.",
+            "step": "Pleine charge : 60 % de 7 kg font 4,2 kg d’eau ; demi-charge : 2,1 kg. La moyenne est 0,24 · 4,2 + 0,76 · 2,1 = 2,604 kg. 2730 Wh / 2,604 kg = 1048 Wh par kilogramme."
+          },
+          "spin": {
+            "title": "Essorer : 22 Wh par kilogramme",
+            "setting": "La machine de l’étude de 1981.",
+            "reads": "L’électricité de l’essorage par kilogramme d’eau.",
+            "why": "Vérifie la valeur que la page prend pour l’essorage. Le texte de l’étude divise par les 9,5 lb d’eau, y compris ce qui reste dans le linge ; sa figure 1 montre que seules 4,95 lb sortent.",
+            "step": "4,95 lb font 2,245 kg. 50 Wh / 2,245 kg = 22,3 Wh par kilogramme."
+          },
+          "half": {
+            "title": "Le demi-litre : 0,5 kg d’eau en moins",
+            "setting": "5 kg de linge, 1400 au lieu de 1000 tr/min.",
+            "reads": "L’eau épargnée au sèche-linge.",
+            "why": "Vérifie l’exemple qui donne son nom à la page.",
+            "step": "À 1000 tr/min, il reste 60 % de 5 kg, soit 3 kg ; à 1400 encore 50 %, soit 2,5 kg. La différence est de 0,5 kg."
+          },
+          "heatpump": {
+            "title": "Avec pompe à chaleur : 0,82 kWh pour le reste",
+            "setting": "5 kg de linge, essoré à 1400 tr/min, sèche-linge à pompe à chaleur.",
+            "reads": "L’électricité pour sécher.",
+            "why": "Vérifie le chemin de la consommation du règlement européen jusqu’à la barre du dessin.",
+            "step": "Un cycle demande en moyenne 0,85 kWh pour 2,604 kg d’eau. Il en reste 2,5 kg dans le linge : 2,5 · 0,85 / 2,604 = 0,816 kWh."
+          }
+        }
+      },
+      "symbols": {
+        "tumbledryer_e": "l’électricité pour un kilogramme d’eau",
+        "tumbledryer_E": "l’électricité d’un cycle",
+        "tumbledryer_m": "l’eau",
+        "tumbledryer_M": "le linge sec ; pour les sèche-linge, la pleine charge, 7 kg",
+        "tumbledryer_w": "l’eau au départ, en part du linge sec, 0,6",
+        "tumbledryer_g1": "le poids de la pleine charge dans la moyenne, 0,24",
+        "tumbledryer_g2": "le poids de la demi-charge dans la moyenne, 0,76",
+        "tumbledryer_h": "la chaleur qu’il faut à un gramme d’eau pour s’évaporer",
+        "tumbledryer_mu": "la masse molaire de l’eau, 18,02",
+        "tumbledryer_tau": "la température absolue en milliers de kelvins, ici 0,298",
+        "tumbledryer_E12": "l’électricité pour la charge plus mouillée et la plus sèche",
+        "tumbledryer_w12": "l’eau au départ, en part du linge sec, dans les deux cas",
+        "tumbledryer_dm": "l’eau épargnée au sèche-linge",
+        "tumbledryer_Q": "l’électricité pour sécher"
+      }
+    }
+  }
+}

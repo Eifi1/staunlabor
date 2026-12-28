@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "spidersilk": {
+      "at": {
+        "web": "Un insecto vuela de lleno contra una telaraña orbicular. A la izquierda ve la tela de frente; a la derecha, de lado. En color, el hilo que toca: uno de los que van del centro al borde como los radios de una rueda.",
+        "thread": "El hilo radial se estira hasta que el insecto se detiene y luego tira de él hacia atrás. La barra de abajo muestra dónde está la energía: en el movimiento, en el hilo estirado o en el calor.",
+        "real": "Haga el insecto más pesado o más rápido hasta que el hilo se rompa. Una telaraña real ofrece más que este único hilo: los hilos vecinos, un marco que cede, la espiral pegajosa de captura y el aire."
+      },
+      "view_scene": "Telaraña orbicular de frente y de lado; un insecto estira el hilo radial que toca; debajo, una barra con la energía",
+      "view_chart": "Tensión del hilo según su estiramiento, a la ida y a la vuelta",
+      "view_trick": "Oscilación del insecto en el tiempo, en seda de araña y en un hilo que rebota como la goma",
+      "scene": {
+        "motion": "movimiento",
+        "stretch": "estiramiento",
+        "heat": "calor"
+      },
+      "chart": {
+        "up": "tensión (MPa)",
+        "across": "estiramiento (%)",
+        "caption": "El punto es el hilo. Línea continua: la ida hasta la rotura (cruz); a trazos: la vuelta del primer tirón. El área entre ambas se la queda el hilo como calor; si se rompe, es toda el área."
+      },
+      "trick": {
+        "up": "fuera de la tela (cm)",
+        "across": "tiempo (s)",
+        "silk": "seda de araña",
+        "rubber": "rebota como la goma",
+        "caption": "El mismo insecto en dos hilos que a la ida tiran con la misma fuerza. Uno se queda como calor la mitad de la energía de cada tirón; el otro, solo un 5 %."
+      },
+      "play": {
+        "title": "Un insecto vuela contra la tela",
+        "hint": "«Volar» envía el insecto contra la tela, a cámara lenta. Cambie después la masa, la velocidad o el hilo y envíelo otra vez.",
+        "fly": "Volar",
+        "caption": "A la izquierda, la tela de frente, con menos vueltas de espiral que en la realidad. A la derecha, el hilo radial tocado, de lado y a escala, con el marco arriba y el centro abajo; el insecto está dibujado más grande.",
+        "places": {
+          "start": "Como al principio",
+          "heavy": "Insecto pesado",
+          "two": "Pesado, dos hilos",
+          "rubber": "Rebota como la goma"
+        },
+        "mass_mg": "Masa del insecto",
+        "mass_mg_hint": "los insectos que unos investigadores capturaron junto a telarañas pesaban 91 mg de media",
+        "speed_m_s": "Velocidad",
+        "speed_m_s_hint": "esos insectos volaban a 1,3 m/s de media",
+        "threads": "Hilos radiales tocados",
+        "threads_hint": "un insecto grande, o uno cerca del centro, toca varios",
+        "diameter_um": "Grosor del hilo",
+        "diameter_um_hint": "un micrómetro es la milésima parte de un milímetro",
+        "loss_pct": "Parte que se vuelve calor",
+        "loss_pct_hint": "la seda de araña hasta un 70 %, la goma menos de un 5 % por tirón",
+        "energy": "Energía del insecto",
+        "capacity": "Solo se rompe con",
+        "needed": "Hilos que hacen falta",
+        "reach": "Cuánto cede la tela",
+        "strain": "Estiramiento del hilo",
+        "stop": "Tiempo hasta detenerse",
+        "stop_torn": "Tiempo hasta la rotura",
+        "force": "Mayor fuerza sobre el insecto",
+        "weights": "Esa fuerza, en veces su peso",
+        "after": "Velocidad al volver",
+        "after_torn": "Velocidad tras la rotura",
+        "status": {
+          "ready": "El insecto trae {{energy}} µJ. Para romper hacen falta {{capacity}} µJ.",
+          "coming": "El insecto vuela hacia la tela a {{v}} m/s.",
+          "out": "{{cm}} cm, {{v}} m/s: el hilo se estira y frena al insecto.",
+          "back": "{{cm}} cm, {{v}} m/s: el hilo tira del insecto hacia atrás, pero no lo devuelve todo. Calor hasta ahora: {{heat}} %.",
+          "through": "{{cm}} cm, {{v}} m/s: el insecto está pegado, pasa de largo y vuelve a estirar el hilo. Calor hasta ahora: {{heat}} %.",
+          "torn": "Roto tras {{most}} cm. El insecto sigue volando a {{v}} m/s. Hilos necesarios para pararlo: {{needed}}.",
+          "caught": "Atrapado. Tras {{pulls}} tirones queda como mucho una centésima de la energía. La tela cedió como máximo {{most}} cm."
+        }
+      },
+      "model": {
+        "intro": "En el modelo, el insecto toca un hilo radial en su mitad, en perpendicular a la tela. El hilo está sujeto en el centro y en el marco. El insecto lo estira en forma de V y, cuanto más lejos llega, con más fuerza tira el hilo hacia atrás.",
+        "energy": "El insecto se detiene cuando el hilo ha absorbido toda su energía de movimiento. Cuánta absorbe lo dice el área bajo su curva en el gráfico.",
+        "strain": "Así de estirado está el hilo cuando el insecto lo ha sacado de la tela una distancia y. Ya en la tela en reposo está un poco tenso.",
+        "force": "Las dos mitades del hilo tiran del insecto hacia atrás, cada una en diagonal. Al principio tiran casi solo de lado y apenas frenan; al alejarse el insecto, la fuerza crece deprisa.",
+        "numbers": "Al principio, un insecto de 91 mg a 2 m/s trae una energía de 182 µJ. El hilo se estira un 19,4 % y cede 5,9 cm. A los 38 ms el insecto está parado. La fuerza sigue siendo pequeña: 13,7 mN como máximo, unas 15 veces su peso.",
+        "silk": "Después el hilo tira del insecto hacia atrás. Un muelle o una goma lo devolvería casi todo, y el insecto saldría casi tan rápido como llegó. La seda de araña se queda una gran parte como calor.",
+        "back": "A esta velocidad vuelve el insecto a través de la tela. Si el hilo se queda la mitad, son 1,41 en vez de 2 m/s.",
+        "glue": "Así que hacia atrás sí va, pero con menos fuerza. Del resto se encarga el pegamento: sujeta el insecto a la tela, y cada tirón más vuelve a costar la mitad. Tras 7 tirones queda como mucho una centésima; con un hilo que solo se queda un 5 %, hacen falta 90.",
+        "tear": "Un insecto de 300 mg trae 600 µJ; en el modelo, el hilo solo aguanta 371 µJ. Se rompe cuando la tela ha cedido 7,1 cm, y el insecto sigue volando a 1,24 m/s. Dos hilos juntos lo detienen.",
+        "whole": "El resto de la tela queda entero. En un cálculo con una telaraña completa, el daño se limitó al hilo del que se tiraba, y unos ensayos con la tela de una araña de jardín lo confirmaron. Aunque faltara hasta una décima parte de los hilos, la tela aguantaba casi lo mismo."
+      },
+      "computed": {
+        "curve": "La curva de la seda en tres tramos: rígida hasta un estiramiento del 2 %, luego blanda y cada vez más rígida hasta el 17 %, y después empinada hasta la rotura al 27 %. Unos investigadores la ajustaron a ensayos de tracción con seda de la araña de jardín.",
+        "motion": "Arriba, la ida; abajo, la vuelta: en ella el hilo tira con menos fuerza al mismo estiramiento, justo en la parte que se vuelve calor.",
+        "steps": "El punto más lejano sale solo de la energía, buscado por mitades. El tiempo se suma a partir de 48 trozos por tirón; a la vuelta pasa más despacio, porque la fuerza es menor.",
+        "chosen": "La tela está compuesta de dos especies: la curva de la seda es de la araña de jardín; la longitud del hilo (18,3 cm) y su tensión en reposo son de otra araña tejedora, Argiope radon. El 50 % de calor es lo que unos investigadores supusieron para todas las telas en su cálculo; se ha medido hasta un 70 %.",
+        "left_out": "Se deja fuera: los hilos vecinos, que ayudan, y lo que ceden el marco y el centro; la espiral de captura y el aire, que según las mediciones rara vez aportan más de un 30 % y un 10 %; que un hilo muy estirado queda más largo y más blando; el peso y el forcejeo del insecto. Aquí el pegamento aguanta siempre."
+      },
+      "sweet": {
+        "answer": "Porque la seda solo devuelve una parte de la energía. Se estira mucho, frena al insecto a lo largo de varios centímetros y, en el modelo, convierte en calor la mitad de su energía en cada tirón. Así vuelve cada vez con menos fuerza, y el pegamento lo mantiene sujeto a la tela.",
+        "why": "Fuerte y extensible a la vez: solo las dos cosas juntas se tragan mucha energía. Un hilo fuerte pero rígido soportaría una gran fuerza tras un recorrido corto; uno blando ofrecería muy poca resistencia.",
+        "one": "El trabajo lo hacen los hilos radiales, no la espiral pegajosa. Si uno se rompe, a la tela le falta solo ese hilo y sigue atrapando.",
+        "eggcatch": "También aquí un frenado largo ayuda contra una gran fuerza:",
+        "shockabsorber": "También un coche necesita algo que convierta el vaivén en calor:",
+        "rubber": "El hilo que lo devuelve casi todo:"
+      },
+      "symbols": {
+        "m": "masa del insecto",
+        "v": "velocidad en el choque",
+        "n": "número de hilos tocados",
+        "V": "volumen de un hilo",
+        "w": "trabajo por metro cúbico de seda hasta ese estiramiento",
+        "epsilon": "estiramiento del hilo, como parte de su longitud",
+        "epsilon0": "estiramiento en la tela en reposo",
+        "y": "distancia del insecto a la tela",
+        "a": "mitad de la longitud del hilo",
+        "F": "fuerza sobre el insecto",
+        "A": "sección de un hilo",
+        "sigma": "tensión del hilo",
+        "v1": "velocidad al volver",
+        "H": "parte que se vuelve calor",
+        "sigma_n": "tensión en el primer, segundo y tercer tramo",
+        "x": "estiramiento por encima de 0,02",
+        "z": "estiramiento por encima de 0,17"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spidersilk": {
+          "strength": {
+            "title": "El hilo se rompe a 1200 MPa",
+            "setting": "La seda del principio, estirada hasta la rotura al 27 %.",
+            "reads": "Cranford y otros dan para la seda de la araña de jardín una tensión de rotura de 1200 MPa, y todos los valores de la curva.",
+            "why": "Comprueba que los tres tramos de la curva encajan y acaban en el lugar correcto. Se permite una diezmilésima, porque los valores impresos están redondeados."
+          },
+          "toughness": {
+            "title": "Hasta la rotura, la seda absorbe 168 MJ/m³",
+            "setting": "La seda del principio, estirada hasta la rotura al 27 %.",
+            "reads": "Agnarsson y otros dan unos 150 MJ/m³ para este tipo de seda de araña, más que el acero y el kevlar.",
+            "why": "Comprueba el área bajo la curva, de la que sale todo lo demás. El valor de comparación está redondeado y vale para las arañas en general, no para esta seda; se permite un 15 %."
+          },
+          "impact": {
+            "title": "Un insecto pesado trae 1500 µJ",
+            "setting": "750 mg a 2 m/s, el mayor insecto del cálculo de los investigadores.",
+            "reads": "Harmer y otros: masas de 50 a 750 mg a 2 m/s corresponden a energías de 100 a 1500 µJ.",
+            "why": "Comprueba la energía y sus unidades, de miligramos a microjulios. Se permite 10⁻⁹."
+          },
+          "reach": {
+            "title": "El hilo cede 5,9 cm",
+            "setting": "Los valores del principio: 91 mg, 2 m/s, un hilo.",
+            "reads": "Cranford y otros: la curva de la seda. Harmer y otros: los hilos radiales absorben la mayor parte de la energía.",
+            "why": "Comprueba por un segundo camino la búsqueda del punto más lejano, desde la fuerza y no desde el área. Se permite una millonésima, el error de los pasos pequeños.",
+            "step": "La fuerza de las dos mitades del hilo se recalcula cada centésima de milímetro y se multiplica por el paso. El insecto se detiene donde la suma llega a sus 182 µJ: a 5,9 cm."
+          },
+          "back": {
+            "title": "De vuelta a 1,41 en vez de 2 m/s",
+            "setting": "Los valores del principio; la seda se queda la mitad de la energía.",
+            "reads": "Sensenig y otros calcularon para todas las telas con una parte de 0,5 que se pierde en el hilo.",
+            "why": "Comprueba que de la velocidad queda más que de la energía. Se permite 10⁻⁹.",
+            "step": "Queda la mitad de la energía. Esta crece con el cuadrado de la velocidad, así que de la velocidad queda la raíz de un medio: 2 · √0,5 = 1,41 m/s."
+          },
+          "rubber": {
+            "title": "Como la goma: 90 tirones en vez de 7",
+            "setting": "El mismo insecto; el hilo solo se queda un 5 % de cada tirón.",
+            "reads": "Sensenig y otros: la goma pierde menos de un 5 % de la energía en un ciclo.",
+            "why": "Comprueba que cada tirón cuesta la misma parte. Se compara un número entero.",
+            "step": "Tras k tirones queda la parte 0,95 elevado a k. Baja de una centésima cuando k es mayor que ln 0,01 / ln 0,95 = 89,8, es decir, tras 90 tirones."
+          }
+        }
+      },
+      "symbols": {
+        "spidersilk_epsilon": "estiramiento del hilo, como parte de su longitud",
+        "spidersilk_m": "masa del insecto",
+        "spidersilk_v": "velocidad en el choque",
+        "spidersilk_H": "parte que se vuelve calor",
+        "spidersilk_sigma": "tensión del hilo",
+        "spidersilk_w": "trabajo por metro cúbico de seda hasta la rotura",
+        "spidersilk_E": "energía de movimiento del insecto",
+        "spidersilk_y": "recorrido hasta detenerse",
+        "spidersilk_y1": "lugar en la ida, de 0 a y",
+        "spidersilk_F": "fuerza de los hilos estirados sobre el insecto",
+        "spidersilk_v1": "velocidad al volver",
+        "spidersilk_k": "número de tirones hasta que queda una centésima"
+      }
+    }
+  }
+}

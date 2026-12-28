@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "giantswing": {
+      "at": {
+        "bar": "Un ginnasta gira attorno alla sbarra a braccia tese. L’attrito delle mani e l’aria lo frenano a ogni giro. Se restasse rigido, presto non arriverebbe più alla verticale.",
+        "you": "Fatelo cadere dalla verticale. In basso si piega un poco, in alto si distende di nuovo. Cambiate quanto e quando lo fa. Oppure piegatelo e distendetelo a mano.",
+        "real": "Il corpo è semplificato: un pendolo che si accorcia e si allunga. La sua massa e la sua inerzia sono state misurate su un ginnasta di alto livello. L’energia che perde è un valore supposto."
+      },
+      "view_scene": "La sbarra vista di lato, con il ginnasta e il suo centro di massa. Gli archi esterni mostrano dove si piega e dove si distende",
+      "view_energy": "L’energia del ginnasta secondo l’angolo in questo giro: cala per l’attrito e sale quando si piega",
+      "view_trick": "Il guadagno per giro secondo il momento in cui si piega, per 5 e per 3 cm: entrambe le curve sono più alte vicino al punto più basso",
+      "scene": {
+        "turn": "Giro {{n}}",
+        "bend": "si piega",
+        "stretch": "si distende"
+      },
+      "chart": {
+        "axis_energy": "Energia dalla verticale, J",
+        "axis_angle": "Angolo dalla verticale",
+        "caption": "L’energia in questo giro, confrontata con il suo inizio. L’attrito la fa calare, il piegamento la fa salire."
+      },
+      "trick": {
+        "axis_gain": "Guadagno per giro, J",
+        "axis_moment": "Metà del piegamento, 0° è il punto più basso",
+        "caption": "Due curve, per 5 cm e per 3 cm. Si distende esattamente in alto e la perdita è di 120 J per giro. Sotto lo zero il ginnasta perde energia a ogni giro."
+      },
+      "play": {
+        "title": "Girare fino in fondo",
+        "hint": "Avviate lo slancio. Da solo, il ginnasta si piega e si distende agli angoli scelti. A mano, il momento lo decidete voi.",
+        "caption": "Il punto nel corpo è il centro di massa, la linea la sua traccia. Seguirebbe il cerchio tratteggiato se il corpo restasse disteso. È disegnato solo il piegamento dell’anca.",
+        "hand": "Piegarsi e distendersi",
+        "hand_auto": "da solo",
+        "hand_own": "a mano",
+        "bend": "Piegare",
+        "stretch": "Distendere",
+        "shorten": "Il centro di massa si avvicina di",
+        "shorten_hint": "Piegandosi, il ginnasta avvicina il centro di massa alla sbarra di questa distanza.",
+        "bend_at": "Metà del piegamento",
+        "bend_at_hint": "0° è esattamente il punto più basso, gli angoli positivi vengono dopo. Nel modello il piegamento dura 60°.",
+        "stretch_at": "Metà della distensione",
+        "stretch_at_hint": "0° è esattamente la verticale, gli angoli positivi vengono dopo.",
+        "loss": "Perdita per giro",
+        "loss_hint": "L’energia che attrito e aria tolgono in un giro intero. 120 J è un valore supposto.",
+        "push": "Velocità nella prima verticale",
+        "push_hint": "La velocità del centro di massa quando comincia lo slancio.",
+        "status": {
+          "start": "Il ginnasta è in verticale e comincia a cadere a {{push}} m/s.",
+          "turning": "Giro {{n}}: va a {{speed}} m/s, e sulle mani agisce {{weights}} volte il suo peso.",
+          "short": "Si ferma {{deg}}° prima della verticale. L’energia non è bastata per il giro {{n}}.",
+          "done": "Tutti i {{turns}} giri sono fatti. Alla fine va a {{speed}} m/s, all’inizio erano {{push}} m/s."
+        },
+        "arm_tile": "Dalla sbarra al centro di massa",
+        "force_tile": "Forza sulle mani",
+        "force_note": "in multipli del suo peso",
+        "planned": "Con piegamento e distensione ai loro angoli (a mano: esattamente in basso e in alto)",
+        "gain_tile": "Guadagno per giro",
+        "gain_note": "{{joules}} J se si piega e si distende di colpo, esattamente in basso e in alto",
+        "needed_tile": "Tanto compensa la perdita",
+        "needed_note": "più vicino alla sbarra",
+        "needed_none": "Con questi angoli non bastano nemmeno 12 cm.",
+        "peak_tile": "Forza maggiore nel primo giro",
+        "peak_note": "{{deg}}° dopo la verticale",
+        "low_tile": "Velocità nel punto più basso",
+        "time_tile": "Durata del primo giro",
+        "time_none": "Non compie il giro intero.",
+        "straight_tile": "Senza piegarsi gli mancano",
+        "straight_note": "fino alla prima verticale",
+        "straight_round": "Una volta compie il giro anche da rigido."
+      },
+      "sweet": {
+        "trick": "Nel punto più basso si piega. Lì la gravità non ha braccio di leva per farlo girare. Il suo momento angolare resta quindi uguale mentre il centro di massa si avvicina alla sbarra. Così gira più in fretta, come una pattinatrice che raccoglie le braccia. L’energia viene dai suoi muscoli.",
+        "top": "In alto si distende di nuovo. Lì è lento, perciò distendersi costa poco e alza il centro di massa. In questo modello 3,5 cm compensano la perdita supposta di 120 J. La velocità con cui gira non cambia nulla.",
+        "real": "Cinque ginnasti filmati hanno piegato le anche solo dopo il punto più basso, nella prima metà della risalita. Nel modello costa poco: con la metà del piegamento 30° più tardi, 5 cm gli danno ancora 37 invece di 48 J. Perché i ginnasti facciano così, il modello non lo spiega."
+      },
+      "model": {
+        "intro": "Nel modello il ginnasta è un pendolo la cui lunghezza cambia. Conta quanto il suo centro di massa è lontano dalla sbarra e quanto il corpo si oppone alla rotazione.",
+        "inertia": "Questa resistenza si chiama momento d’inerzia. Più il centro di massa è vicino alla sbarra, più è piccolo.",
+        "body": "Su un ginnasta di alto livello di 65,4 kg sono stati misurati 98,5 kg·m² attorno alla sbarra e 13,8 kg·m² attorno al centro di massa. Ne risultano 1,14 m dalla sbarra al centro di massa.",
+        "momentum": "Il momento angolare è il momento d’inerzia per la velocità di rotazione. Solo la gravità e l’attrito lo cambiano. Nel punto più basso e in quello più alto la gravità non ha braccio di leva.",
+        "skater": "Se si piega di colpo nel punto più basso, il momento angolare resta uguale. Poiché il momento d’inerzia diminuisce, deve girare più in fretta.",
+        "skater_numbers": "Con 5 cm gira l’8 % più in fretta. Anche la sua energia cinetica cresce dell’8 %.",
+        "force": "Per questo le mani devono reggere molto. Con i valori iniziali agisce su di esse al primo giro al massimo 5,1 volte il suo peso, al quinto 5,7 volte, senza piegarsi 4,4 volte. Estensimetri sulla sbarra hanno dato in media 3,5 e 3,7 volte per le granvolte in avanti e all’indietro. Calcolata dai filmati di tre ginnasti, in un tipo di granvolta più difficile, la forza era da 4,0 a 4,6 volte il peso. Con il piegamento il modello sta quindi sopra tutti questi valori: la sua sbarra non è elastica, e la rapidità del piegamento è supposta.",
+        "measured": "Ai cinque ginnasti filmati mancava, subito dopo metà del tempo, il 24,3 % dell’energia della verticale. Una parte era nella sbarra piegata. Nella prima metà della risalita l’energia è tornata quasi tutta. Lì hanno lavorato anche e spalle.",
+        "pumping": "Anche un pendolo appeso a una corda prende slancio così:"
+      },
+      "computed": {
+        "system": "Il calcolo non procede di istante in istante, ma di angolo in angolo. Il piegamento è fissato da angoli, e l’effetto della gravità dipende solo dall’angolo e dalla distanza.",
+        "angle": "Così il quadrato del momento angolare cambia con l’angolo. Si somma a passi di un quarto di grado. Dove scende a zero, il ginnasta si ferma.",
+        "gain": "Quanto rende un giro se si piega di colpo esattamente in basso e si distende di colpo esattamente in alto. La velocità non vi compare.",
+        "gain_numbers": "Con 5 cm e una perdita di 120 J sono 51,7 J. Se piegamento e distensione durano 60° ciascuno, come in questa pagina, restano 48,5 J.",
+        "assumed": "Supposti sono la velocità iniziale, i 60° e la perdita. 120 J sono circa l’8 % dell’energia che dà la caduta dalla verticale fino al punto più basso. Nel modello la perdita è uguale a ogni velocità. In realtà l’aria frena di più quanto più in fretta gira.",
+        "left_out": "Manca l’elasticità della sbarra, che accumula energia e la restituisce. Mancano anche la rotazione delle gambe rispetto al tronco e i limiti dei muscoli. Dopo cinque giri il calcolo finisce."
+      },
+      "symbols": {
+        "I": "momento d’inerzia attorno alla sbarra",
+        "m": "massa del ginnasta",
+        "r": "distanza del centro di massa dalla sbarra",
+        "Ic": "momento d’inerzia attorno al centro di massa",
+        "L": "momento angolare attorno alla sbarra",
+        "omega": "velocità di rotazione",
+        "g": "accelerazione di gravità, 9,80665 m/s²",
+        "theta": "angolo dalla verticale",
+        "tau": "momento dell’attrito e dell’aria",
+        "omega0": "velocità di rotazione prima del piegamento",
+        "omega1": "velocità di rotazione dopo il piegamento",
+        "I0": "momento d’inerzia, disteso",
+        "I1": "momento d’inerzia, piegato",
+        "dE": "energia guadagnata per giro",
+        "r0": "distanza del centro di massa, disteso",
+        "r1": "distanza del centro di massa, piegato",
+        "W": "perdita per giro",
+        "q": "rapporto dei momenti d’inerzia, piegato su disteso"
+      }
+    },
+    "checks": {
+      "cases": {
+        "giantswing": {
+          "speed": {
+            "title": "6,2 m/s in basso",
+            "setting": "Corpo rigido, 1,92 m/s in verticale, perdita di 120 J.",
+            "reads": "Tre ginnasti filmati andavano in media a 1,92 m/s in verticale, e a 6,40, 6,16 e 6,07 m/s nel punto più basso.",
+            "why": "Verifica la velocità su slanci veri. È ammesso il 5 %, perché i ginnasti avevano un altro corpo e un’altra presa, e la perdita è supposta."
+          },
+          "force": {
+            "title": "4,3 volte il peso",
+            "setting": "Corpo rigido, 1,92 m/s in verticale, perdita di 120 J.",
+            "reads": "Per gli stessi tre ginnasti, in un tipo di granvolta più difficile (inverted giant swing), la forza sulla sbarra è stata calcolata dal filmato, non misurata: al massimo 4,39, 4,02 e 4,63 volte il loro peso.",
+            "why": "Verifica la forza sulle mani. È ammesso il 10 %: già i tre ginnasti differiscono di più tra loro, e il modello tralascia l’elasticità della sbarra."
+          },
+          "fall": {
+            "title": "La caduta senza attrito",
+            "setting": "Corpo rigido, nessuna perdita, 0,3 m/s in verticale.",
+            "reads": "La massa e il momento d’inerzia del ginnasta sono misurati.",
+            "why": "Verifica la forza nel punto più basso, senza piegarsi e senza attrito.",
+            "step": "Tutta l’altezza, due volte la distanza del centro di massa, diventa energia di rotazione. In basso le mani reggono il peso e tengono il centro di massa sul suo cerchio."
+          },
+          "stops": {
+            "title": "Rigido non compie il giro",
+            "setting": "Corpo rigido, 1 m/s in verticale, perdita di 120 J.",
+            "reads": "Per compiere il giro intero, il ginnasta deve compensare la perdita con lavoro muscolare.",
+            "why": "Verifica dove finisce lo slancio senza piegarsi.",
+            "step": "Si ferma dove l’attrito ha consumato tutta l’energia dell’inizio e dell’altezza. Questo angolo si trova dimezzando più e più volte."
+          },
+          "instant": {
+            "title": "Guadagnato di colpo",
+            "setting": "I valori iniziali.",
+            "reads": "Se il centro di massa si avvicina all’asse, il momento d’inerzia diminuisce e l’energia cinetica aumenta.",
+            "why": "Verifica la formula del guadagno, calcolata passo per passo.",
+            "step": "Si segue l’energia cinetica: giù, piegato in basso, su, disteso in alto. A momento angolare uguale, piegandosi si divide per q e distendendosi si moltiplica per q."
+          }
+        }
+      },
+      "symbols": {
+        "giantswing_m": "massa del ginnasta, 65,4 kg",
+        "giantswing_g": "accelerazione di gravità, 9,80665 m/s²",
+        "giantswing_r0": "distanza del centro di massa dalla sbarra, disteso, 1,138 m",
+        "giantswing_r1": "distanza del centro di massa, piegato",
+        "giantswing_I0": "momento d’inerzia attorno alla sbarra, disteso, 98,5 kg·m²",
+        "giantswing_v0": "velocità del centro di massa in verticale",
+        "giantswing_v": "velocità del centro di massa nel punto più basso",
+        "giantswing_W": "perdita per giro, 120 J",
+        "giantswing_F": "forza maggiore sulle mani",
+        "giantswing_omega": "velocità di rotazione nel punto più basso",
+        "giantswing_theta": "angolo dalla verticale",
+        "giantswing_dE": "energia guadagnata per giro",
+        "giantswing_E0": "energia cinetica in verticale, 1 m/s",
+        "giantswing_E1": "energia cinetica in basso, prima del piegamento",
+        "giantswing_E2": "energia cinetica in alto, prima della distensione",
+        "giantswing_q": "momento d’inerzia piegato su disteso"
+      }
+    }
+  }
+}

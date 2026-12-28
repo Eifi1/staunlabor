@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "tanker": {
+      "at": {
+        "lorry": "Egy tartálykocsi a tejet gyűjti a gazdaságokban. A sofőr fékez, a kocsi lassul. A tartályban a tej azonban először továbbmegy, feltorlódik az elülső falnál, visszafolyik, és újra jön.",
+        "fill": "Ön dönti el, mennyire van tele a tartály, és mennyire erős a fékezés. Majdnem üresen kevés tej lötyög. Színültig telve semmi sem lötyög. A kettő között van az a töltöttség, amelynél a legtöbb tolódik el."
+      },
+      "view_lorry": "Egy tartálykocsi oldalról, felvágott tartállyal: a tej, a tömegközéppontja és egy nyíl a kocsira ható tolásához",
+      "view_push": "Milyen erősen tolja a tej előre a kocsit az idő múlásával",
+      "view_moved": "Mennyit tol el a fékezés a tartály töltöttsége szerint",
+      "view_three": "Három tartály ugyanabban a fékezésben, 10, 50 és 90 %-ig telve, a tömeg és az út szorzatával",
+      "scene": {
+        "lorry": "Kocsi: {{speed}} km/h",
+        "front": "A tej előretol: {{push}} kN",
+        "back": "A tej hátratol: {{push}} kN",
+        "sum": "{{fill}} %: {{mass}} t × {{way}} m = {{moved}} t·m"
+      },
+      "chart": {
+        "milk": "a tej",
+        "solid": "ugyanolyan nehéz, de rögzített rakomány",
+        "time": "a fékezés kezdete óta eltelt idő (s)",
+        "push": "tolás előre (+) vagy hátra (−), kN",
+        "own": "az Ön tartálya",
+        "open": "ugyanaz a tartály belső falak nélkül",
+        "fill": "töltöttség (%)",
+        "moved": "tömeg szorozva a tömegközéppont útjával, t·m",
+        "moved_caption": "Ennyit tol el az egyenletes fékezés, amikor a tej már megnyugodott. A pont az Ön töltöttsége.",
+        "push_caption": "A modellben a tej eleinte alig tol, aztán erősebben, mint egy rögzített rakomány. A függőleges vonal a képen látható pillanat."
+      },
+      "play": {
+        "title": "Fékezés",
+        "hint": "A «Fékezés» egyenletesen megállítja a kocsit; a kép utána még 10 s-ig fut. Minden változtatás visszaállítja a kezdethez.",
+        "brake": "Fékezés",
+        "ways": {
+          "low": "Majdnem üres",
+          "half": "Félig telt",
+          "high": "Majdnem tele",
+          "full": "Színültig"
+        },
+        "caption": "A kép együtt halad a kocsival; az úton a jelek 2 m-re vannak egymástól. A pont a tej tömegközéppontja, a középső szaggatott vonal a helye a fékezés előtt. Pontozva: az a felszín, amellyel a tej fékezés közben megnyugodna. A tartály és a tej méretarányos.",
+        "fill": "A tartály töltöttsége",
+        "fill_hint": "A térfogat hányada; 100 %-nál semmi sem mozdulhat",
+        "chambers": "A kamrák száma",
+        "chambers_hint": "Tömör falak osztják a tartályt egyenlő hosszú részekre",
+        "brake_m_s2": "Fékezés",
+        "brake_m_s2_hint": "Hány méter per szekundummal lassul a kocsi minden másodpercben",
+        "speed_km_h": "Sebesség",
+        "speed_km_h_hint": "Ilyen gyorsan megy a kocsi a fékezés előtt",
+        "mass": "Tej a tartályban",
+        "shift": "A fékezés ennyivel viszi előre a közepét",
+        "moved": "Ennyi tolódik el",
+        "solid": "Egy rögzített rakomány ennyivel tolna",
+        "peak": "A tej legnagyobb tolása",
+        "period": "Egyszer oda és vissza",
+        "status": {
+          "ready": "A kocsi egyenletesen halad, a tej vízszintesen áll a tartályban.",
+          "brake_front": "A kocsi fékez. A tej {{push}} kN erővel tolja előre; egy rögzített rakomány {{solid}} kN erővel tolná.",
+          "stand_full": "A kocsi áll, és a tej is: a teli tartályban nincs helye.",
+          "stand_front": "A kocsi áll. A tej tovább lötyög, és {{push}} kN erővel előre tolja.",
+          "stand_back": "A kocsi áll. A tej tovább lötyög, és {{push}} kN erővel hátrafelé tolja."
+        }
+      },
+      "symbols": {
+        "alpha": "a felszín dőlése a vízszinteshez képest",
+        "a": "a fékezés lassulása",
+        "g": "nehézségi gyorsulás, 9,81",
+        "B": "amennyit a fékezés eltol",
+        "m": "a tej tömege",
+        "x": "a tömegközéppont útja előre",
+        "T": "egy oda-vissza út ideje",
+        "l": "a kamra hossza",
+        "h": "átlagos mélység: a kitöltött keresztmetszet osztva a felszín szélességével",
+        "A": "a kitöltött keresztmetszet egy helyen",
+        "Q": "a tej, amely ott másodpercenként előrefolyik",
+        "t": "idő",
+        "s": "hely a tartály mentén",
+        "I": "a nyomás mértéke: a kitöltött keresztmetszet szorozva a középpontja mélységével"
+      },
+      "model": {
+        "intro": "A fék a kocsit fogja, nem a tejet. A tejet csak egy fal lassíthatja le, és ehhez elöl magasabbra kell torlódnia, mint hátul. Ha a kocsi tovább fékez egyenletesen, a tej ferde felszínnel nyugszik meg.",
+        "tilt": "Minél erősebb a fékezés, annál meredekebb a felszín. 3 m/s² mellett 17°: a 7,55 m hosszú tartályon ez 2,3 m különbség volna, több, mint a tartály magassága. A tej ekkor elöl a mennyezetig ér, a hátsó végén pedig szabadon van a tartály alja.",
+        "moved": "Amit a fékezés eltol, az a tej tömege szorozva a tömegközéppontja útjával. Megmondja, mennyi többletterhet visz át ezzel a tej a hátsó kerekekről az elsőkre. 18,6 t·m úgy hat, mintha 18,6 t terhet vinnénk 1 m-rel előbbre. Ehhez jön még, amit minden fékezés előre helyez át, rögzített rakománynál is; ezt az oldal nem számolja.",
+        "swap": "Miért a félig telt tartály tolja el a legtöbbet? A tej csak akkor mehet előre, ha levegő megy hátra. Tej nélkül nincs mit eltolni; levegő nélkül nincs hely. A kerek tartály alul és felül egyforma alakú, ezért 10 % tej pontosan annyit tol el, mint 90 %, és a legtöbb középen van.",
+        "push": "A kocsira ható tolás más dolog. Ebben a modellben az elején szinte nulla, hiszen a tej egyszerűen továbbmegy. Aztán megérkezik a hullám: 1,3 s után a félig telt tartály 67 kN erővel tol, egy rögzített rakomány 37 kN erővel. Ez a tolás a tömeggel nő. 90 %-nál 138 kN, tehát nem a félig telt tartálynál a legnagyobb.",
+        "beat": "Ennyi idő alatt ér egy lapos hullám oda és vissza. A félig telt tartályban ez 5,4 s, több, mint az a 4,6 s, amely alatt a kocsi 50 km/h sebességről megáll.",
+        "after": "Ezért a tej még akkor is lötyög, amikor a kocsi már áll. Ebben a modellben röviddel a megállás után 27 kN erővel előre tolja, később legfeljebb 20 kN erővel hátra. Az amerikai Oregon állam járművezetői kézikönyve figyelmeztet: jégen a hullám egy álló teherautót kilökhet egy kereszteződésbe.",
+        "chambers": "A falak segítenek, mert megrövidítik az utat. Négy tömör falú kamrával ugyanez a fékezés 1,4 t·m-t tol el 18,6 helyett. Sok tartályban ehelyett lyukas hullámtörő falak vannak, amelyek csak lassítják az áramlást; ezeket ez az oldal nem számolja.",
+        "real": "Éppen a tejes tartályok gyakran simák belül: az USA-ban ugyanazon kézikönyv szerint higiéniai szabályok tiltják a hullámtörő falakat, mert nehéz őket tisztítani. Egy 1985-ös jelentés, amely az USA közlekedési minisztériumának készült, a tej begyűjtését nevezi a veszély fő példájának, mert ilyenkor gyakran csak részben telt tartállyal járnak.",
+        "to_coffee": "Ugyanez kicsiben, a lépések ütemére:",
+        "to_seiche": "És nagyban, az ütem ugyanazon képletével:",
+        "to_craneload": "Egy másik teher, amely induláskor lemarad:"
+      },
+      "computed": {
+        "pieces": "A tartály 7,55 m hosszú és 2,03 m magas, mint egy tartálykocsikról szóló tanulmányban. 96 darabra osztjuk. Mindegyikre kiszámolja a gép, mennyi tej van benne, és milyen gyorsan folyik.",
+        "volume": "A tej nem vész el: ahol több folyik be, mint ki, ott emelkedik.",
+        "momentum": "A tej ott gyorsul, ahol a nyomás előrefelé csökken, és mindenütt a fékezés miatt: a kocsiból nézve valami előre húzza.",
+        "roof": "Ha a tej eléri a mennyezetet, már nem emelkedhet, csak a nyomás nő. Ezt úgy számoljuk, mintha a tartály fölött egy nagyon keskeny rés volna, amelyben tovább emelkedik. A tolás az elülső falakra ható nyomás mínusz a hátsókra ható, 0,1 s átlagában.",
+        "tested": "Ha a tartály a magassága 40, 60 és 80 %-áig telt, egy lapos hullám másodpercenként 0,16, 0,21 és 0,27 alkalommal ér oda és vissza; a tanulmány szerint 0,16, 0,21 és 0,26. Kétszer annyi darabbal, vagy ha a nyomás kétszer olyan gyorsan terjed a teli keresztmetszetben, a legnagyobb tolás a kezdő beállításnál 10 %-nál kevesebbet változik, a tömegközéppont leghosszabb útja 1 %-nál kevesebbet.",
+        "left_out": "Nincs a modellben: a fröccsenés és a hullám kemény ütése a falon, a súrlódás, a domború tartályvég, a lyukas hullámtörő fal, az oldalirányú lötyögés kanyarban, és az, hogy a tolás mit tesz a fékúttal. A valóságban a falak a közvetlenül mellettük lévő tejet azonnal megtartják, így a tolás nem indul ennyire nulla közeléből. A tej olyan nehéznek számít, mint a víz; valójában kicsit nehezebb."
+      },
+      "sweet": {
+        "answer": "Lötyögéskor a tej és a levegő helyet cserél. Akkor cserélődik a legtöbb, ha mindkettőből ugyanannyi van.",
+        "caption": "Ugyanaz a fékezés 3 m/s² mellett, a tej már megnyugodott. A pont a tömegközéppontja, szaggatva a tartály közepe.",
+        "mirror": "A majdnem üres tartályban kevés tej megy messzire előre, a majdnem teliben sok tej alig mozdul. Mindkettő ugyanannyit tol el, 6,8 t·m. Félig telve 18,6 t·m.",
+        "price": "Színültig telve semmi sem tolódik el, de a kocsit ettől még nem könnyű megállítani: az egész rakomány fékezéskor 73 kN erővel tol, kétszer olyan erősen, mint a fele, ha rögzítve volna."
+      }
+    },
+    "checks": {
+      "cases": {
+        "tanker": {
+          "low": {
+            "title": "A magasság 40 %-áig telve: másodpercenként 0,16",
+            "setting": "A tej magassága az átmérő 40 %-a, egyetlen kamra.",
+            "reads": "Kandasamy és társai: Abramson lapos végű kerek tartályra 0,16 Hz-et ad meg.",
+            "why": "Az ütemet ellenőrzi kevés tejnél. A forrás két tizedesjegyet ad, ezért a tűrés 3 %."
+          },
+          "middle": {
+            "title": "A magasság 60 %-áig telve: másodpercenként 0,21",
+            "setting": "A tej magassága az átmérő 60 %-a, egyetlen kamra.",
+            "reads": "Kandasamy és társai: Abramson lapos végű kerek tartályra 0,21 Hz-et ad meg.",
+            "why": "Az ütemet ellenőrzi a közép fölött, ahol a felszín újra keskenyebb. A tűrés 3 %."
+          },
+          "high": {
+            "title": "A magasság 80 %-áig telve: másodpercenként 0,26",
+            "setting": "A tej magassága az átmérő 80 %-a, egyetlen kamra.",
+            "reads": "Kandasamy és társai: Abramson lapos végű kerek tartályra 0,26 Hz-et ad meg.",
+            "why": "Az ütemet ellenőrzi mély tejnél. A hosszú hullámok képlete kicsit többet ad, 0,27-et, ezért a tűrés 5 %."
+          },
+          "full": {
+            "title": "A teli tartály semmit sem tol el",
+            "setting": "Színültig telt tartály, fékezés 3 m/s² mellett.",
+            "reads": "Wikipédia, hajókról: ha egy tartály üres vagy tele van, a tömegközéppont nem változik.",
+            "why": "A görbe végét ellenőrzi. Semmi sem maradhat."
+          },
+          "balance": {
+            "title": "A ferde tej m·a erővel tol",
+            "setting": "Félig telt tartály, fékezés 3 m/s² mellett, a tej nyugalomban.",
+            "reads": "Bar-Meir: gyorsuló tartályban a felszín merőlegesen áll a nehézség és a gyorsulás közös irányára.",
+            "why": "Azt ellenőrzi, hogy a dőlés és a töltöttség összeillik-e, olyan számmal, amely nem a dőlésből jön.",
+            "step": "A tej a kocsival együtt lassul, tehát a falaknak tömeg szorozva lassulás erővel kell tartaniuk: 12,2 t szorozva 3 m/s². Az ellenőrzés 20 000 csíkban összeadja az elülső és a hátsó falra ható nyomást, és kivonja őket. A felszínt 200 darabban számoljuk, ezért a tűrés egy tízezred."
+          },
+          "swap": {
+            "title": "30 % tej annyit tol el, mint 70 %",
+            "setting": "30 %-ig telt tartály, fékezés 3 m/s² mellett, a tej nyugalomban.",
+            "reads": "Bar-Meir: gyorsuló tartályban a felszín ferde sík.",
+            "why": "Az oldal trükkjét ellenőrzi: a tej és a levegő helyet cserél.",
+            "step": "Fordítsa fejre a 30 % tejet tartalmazó tartályt, és cserélje fel a tejet a levegővel: megkapja a 70 %-osat. Amit a tej előre tol, azt a levegő hátra, ezért a tömeg és az út szorzata egyenlő kell legyen."
+          }
+        }
+      },
+      "symbols": {
+        "tanker_f": "lötyögés másodpercenként, egyszer oda és vissza",
+        "tanker_g": "nehézségi gyorsulás",
+        "tanker_h": "átlagos mélység: a kitöltött keresztmetszet osztva a felszín szélességével",
+        "tanker_l": "a kamra hossza",
+        "tanker_B": "tömeg szorozva a tömegközéppont útjával",
+        "tanker_F": "a tej tolása a kocsin",
+        "tanker_m": "a tej tömege",
+        "tanker_a": "a fékezés lassulása",
+        "tanker_B30": "tömeg szorozva az úttal 30 % töltöttségnél",
+        "tanker_B70": "tömeg szorozva az úttal 70 % töltöttségnél"
+      }
+    }
+  }
+}

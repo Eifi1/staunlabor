@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "spinningplate": {
+      "view_scene": "El plato sobre la punta de la varilla, de lado y un poco desde arriba",
+      "view_axis": "El eje del plato desde arriba, con su recorrido de los últimos segundos",
+      "view_chart": "El giro necesario según la altura del centro de masas, para un disco y para un aro",
+      "at": {
+        "plate": "Una varilla está en posición vertical y sobre su punta gira un plato. Mientras gira rápido, se mantiene tranquilo. Pierde velocidad, empieza a tambalearse y resbala.",
+        "row": "En el número de circo hay muchos platos así en fila. Cuando uno se tambalea, la artista corre hacia él y vuelve a impulsarlo. Aquí hay un solo plato y la varilla no se mueve."
+      },
+      "play": {
+        "title": "Hacerlo girar, mirar, impulsarlo otra vez",
+        "hint": "Haga girar el plato. Cuando vaya lento, impúlselo otra vez antes de que resbale. Cada control lo coloca de nuevo sobre la varilla.",
+        "caption": "A escala, visto un poco desde arriba. El punto de color está pintado y muestra el giro; por encima de 6 vueltas por segundo se omite, porque solo parpadearía. El otro punto es el centro de masas.",
+        "spin": "Impulsar",
+        "shape": "El peso está",
+        "shapes": {
+          "disc": "Repartido (disco)",
+          "hoop": "En el borde (aro)"
+        },
+        "height_m": "Centro de masas sobre la punta",
+        "turns_s": "Giro al impulsarlo",
+        "radius_m": "Radio del plato",
+        "point_m": "Radio de la punta de la varilla",
+        "lean_deg": "Inclinación inicial",
+        "needed": "Giro necesario",
+        "now": "Giro ahora",
+        "loss": "Pérdida en cada segundo",
+        "left": "Baja al giro necesario en",
+        "round": "Una vuelta del tambaleo",
+        "seconds": "Tiempo desde que se colocó",
+        "status": {
+          "enough": "{{turns}} vueltas por segundo; con poca inclinación hacen falta {{needed}}. El giro bajará de ahí en {{left}} s.",
+          "free": "{{turns}} vueltas por segundo; con poca inclinación hacen falta {{needed}}. Sin rozamiento el plato no pierde velocidad.",
+          "slow": "Demasiado lento: hacen falta {{needed}} vueltas por segundo. El plato está inclinado {{tilt}}°.",
+          "hangs": "El centro de masas cuelga bajo la punta: este plato se queda en la varilla incluso sin girar.",
+          "level": "El centro de masas está justo en la punta: el peso ni vuelca el plato ni lo endereza.",
+          "off": "Resbaló a los {{t}} s, con {{turns}} vueltas por segundo. Necesitaba {{needed}}.",
+          "tilted": "Resbaló a los {{t}} s, con {{turns}} vueltas por segundo. {{needed}} solo bastan con poca inclinación; tan inclinado, el plato necesitaba más."
+        },
+        "height_m_hint": "Por debajo de cero, el centro de masas cuelga bajo la punta, como con un hueco profundo.",
+        "turns_s_hint": "Vueltas por segundo. Impulsar lleva el plato a este valor.",
+        "radius_m_hint": "Del centro al borde.",
+        "point_m_hint": "El plato roza en esta superficie. Los 3 mm del principio son un supuesto. Con 0 nada roza.",
+        "lean_deg_hint": "Nadie coloca el plato perfectamente horizontal."
+      },
+      "scene": {
+        "turns": "vueltas por segundo",
+        "tilt": "inclinado"
+      },
+      "axis": {
+        "upright": "vertical",
+        "now": "ahora",
+        "limit": "resbala a {{limit}}°",
+        "caption": "Hacia dónde apunta el eje del plato, visto desde arriba. Con giro suficiente da vueltas cerca del centro; con poco, se va hacia fuera."
+      },
+      "chart": {
+        "turns": "Vueltas por segundo necesarias",
+        "height": "Centro de masas sobre la punta en cm",
+        "hangs": "cuelga: ninguna",
+        "disc": "disco",
+        "hoop": "aro",
+        "caption": "Para un plato de 12 cm de radio. A la izquierda de la línea discontinua, el centro de masas está bajo la punta."
+      },
+      "sweet": {
+        "trick": "El giro convierte el vuelco en un paso al lado: el peso tira hacia abajo del plato inclinado, pero su eje se mueve hacia un lado y da vueltas alrededor de la vertical. Para un plato dado, el giro que hace falta depende de la altura del centro de masas sobre la punta. Un hueco en el centro lo baja. Si queda por debajo de la punta, el plato cuelga como un sombrero y no necesita girar.",
+        "numbers": "El plato de esta página tiene 12 cm de radio y su centro de masas está 1 cm por encima de la punta. En el modelo necesita 0,84 vueltas por segundo. Con 2 cm son 1,24 y con 4 cm, 2,00. Si todo el peso está en el borde, bastan 0,59 con 1 cm. Un plato más ancho necesita menos: un disco de 20 cm de radio, 0,50 con 1 cm. Lo que pesa el plato no importa."
+      },
+      "model": {
+        "intro": "Aquí el plato es un cuerpo rígido y redondo que puede girar en cualquier dirección alrededor de la punta de la varilla. El peso quiere volcarlo. Al girar tiene momento angular, el ímpetu de una rotación, y una fuerza solo puede cambiar su dirección poco a poco. Que eso baste depende de la velocidad de giro.",
+        "least": "Si el plato gira más rápido que ω_min, una inclinación pequeña sigue siendo pequeña. Por debajo, crece. Un plato que se coloca ya inclinado necesita algo más, con 10° alrededor de un 6 % más. Bajo la raíz está lo que vuelca; bajo la raya de la fracción, lo que sostiene. Si h es cero o negativa, no hace falta girar.",
+        "inertia_intro": "A y C dicen cuánto cuesta poner a girar el plato: son sus momentos de inercia, aquí por kilogramo. La masa se cancela, porque tira en la misma medida en que se resiste.",
+        "inertia": "Alrededor de su eje cuenta lo lejos del centro que está el peso. En sentido transversal, un plato plano tiene la mitad; a eso se suma la distancia del centro de masas a la punta.",
+        "numbers": "Para el plato de esta página, C = 0,0072 m² y A = 0,0037 m². Eso da 5,3 rad/s, o 0,84 vueltas por segundo. Con el centro de masas a solo 2,5 mm sobre la punta son 0,42: más o menos la mitad con un cuarto de la altura.",
+        "rub_intro": "La punta es una superficie pequeña y el plato roza en ella.",
+        "rub": "Esta es la velocidad de giro que el rozamiento quita en cada segundo si el plato se apoya por igual en toda la superficie. No depende de lo rápido que gire el plato.",
+        "rub_numbers": "Con μ = 0,3 para madera sobre madera y una punta supuesta de 3 mm de radio, el plato pierde en cada segundo 0,13 vueltas por segundo. Impulsado a 3, a los 16,6 s ya gira demasiado lento y a los 17,8 s resbala. Con 6 mm, el giro es insuficiente ya a los 8,3 s. Nadie lo ha medido aquí.",
+        "end": "Aquí el plato se da por caído cuando se inclina 27°: así de empinada debe estar una tabla para que la madera empiece a deslizarse sobre madera. Este límite es un supuesto nuestro; un hueco sujeta más tiempo un plato de verdad. Sin giro, tarda 0,64 s en llegar ahí.",
+        "to_fingerball": "Una pelota, además, rueda sobre la punta del dedo:",
+        "to_gyroscope": "El mismo paso al lado con una rueda colgada de un hilo:",
+        "left_out": "Se omite: la mano que mueve la varilla en círculo para impulsar el plato o que la lleva debajo de él; la flexión de la varilla; el aire; que el rozamiento también amortigua el tambaleo; y la forma real de un plato, con su pie y su hueco. Para muchos números existen además platos con un rodamiento de bolas en el que encaja la varilla. Esos no pueden caerse."
+      },
+      "computed": {
+        "system": "El estado son dos flechas: el eje del plato y su momento angular respecto a la punta de la varilla. Ambos cambian según estas ecuaciones, también con mucha inclinación.",
+        "steps": "Arriba: el momento angular arrastra el eje. Abajo: el peso cambia el momento angular en sentido transversal a la inclinación, y el rozamiento le quita una parte a lo largo del eje. El punto significa cambio en el tiempo; ×, el producto vectorial. α es la pérdida de más arriba.",
+        "small_intro": "Con una inclinación pequeña se puede resolver a mano. Visto desde arriba, el eje está en el lugar u, junto a la vertical.",
+        "small": "El último término empuja u hacia fuera, el del medio desvía todo movimiento hacia un lado. Si ω es bastante grande, la ecuación solo tiene soluciones que dan vueltas; de ahí sale ω_min.",
+        "solved": "El navegador calcula las ecuaciones en pasos de un milisegundo con el método clásico de Runge y Kutta, los mismos pasos que el servidor. Por debajo de 0,5 rad/s el modelo reduce poco a poco el rozamiento, para que un plato quieto no tiemble."
+      },
+      "symbols": {
+        "least": "velocidad de giro necesaria (2π por las vueltas por segundo)",
+        "A": "momento de inercia transversal al eje respecto a la punta, por kilogramo",
+        "C": "momento de inercia alrededor del eje del plato, por kilogramo",
+        "g": "aceleración de la caída libre, 9,80665 m/s²",
+        "h": "altura del centro de masas sobre la punta de la varilla",
+        "c": "número según el reparto del peso: 1/2 disco, 1 aro",
+        "R": "radio del plato",
+        "alpha": "velocidad de giro que el rozamiento quita en cada segundo",
+        "mu": "coeficiente de rozamiento, aquí 0,3",
+        "a": "radio de la punta de la varilla",
+        "e": "eje del plato, una flecha de longitud 1",
+        "L": "momento angular respecto a la punta de la varilla, por kilogramo",
+        "z": "flecha de longitud 1 hacia arriba",
+        "u": "lugar del eje junto a la vertical, desde arriba, como número complejo",
+        "i": "unidad imaginaria: un cuarto de vuelta",
+        "omega": "velocidad de giro del plato alrededor de su eje"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spinningplate": {
+          "needed": {
+            "title": "El giro necesario: 0,84 por segundo",
+            "setting": "El plato de esta página: un disco de 12 cm de radio, con el centro de masas 1 cm sobre la punta.",
+            "reads": "Fowler, según Landau: una peonza vertical es estable si el cuadrado de su velocidad de giro es mayor que 4·I₁′·M·g·ℓ dividido entre I₃².",
+            "why": "Comprueba el umbral del que trata la página. Se admite 10⁻⁹.",
+            "step": "Por kilogramo, un disco tiene C = 0,12²/2 = 0,0072 m². En sentido transversal es la mitad, desplazada 0,01 m: A = 0,0036 + 0,0001 = 0,0037 m². Al sustituir resulta 5,29 rad/s."
+          },
+          "hoop": {
+            "title": "El peso en el borde: 0,59 por segundo",
+            "setting": "El mismo plato como aro: todo el peso en el borde.",
+            "reads": "La misma condición de Fowler; Wikipedia: un aro delgado tiene m·r² alrededor de su eje y la mitad en sentido transversal.",
+            "why": "Comprueba que el peso en el borde reduce el giro necesario. Se admite 10⁻⁹.",
+            "step": "C = 0,12² = 0,0144 m², A = 0,0072 + 0,0001 = 0,0073 m². Al sustituir resulta 3,72 rad/s."
+          },
+          "lasts": {
+            "title": "Cuánto dura el giro: 16,6 s",
+            "setting": "El plato de esta página, soltado a 3 vueltas por segundo sobre una punta de 3 mm de radio.",
+            "reads": "Mechanics Map: en una superficie circular con presión uniforme, el momento del rozamiento es 2/3·μ·F·R. OpenStax: la madera desliza sobre madera con 0,3.",
+            "why": "Comprueba la simulación con sus pasos de tiempo: cuándo el giro baja del necesario. Se admite 10⁻⁶.",
+            "step": "El momento dividido entre el momento de inercia da 0,817 rad/s en cada segundo, es decir, 0,130 vueltas por segundo. De 3 a 0,842 pasan 16,59 s."
+          },
+          "nod": {
+            "title": "Un poco lento: cabecea hasta 23°",
+            "setting": "El 98 % del giro necesario, sin rozamiento, soltado a 0,1° de la vertical.",
+            "reads": "Ejercicio de Fowler: una peonza vertical que gira demasiado lento se inclina, vuelve y así sucesivamente. El ángulo máximo cumple cos(θ/2) = Ω₃/Ω₃crit.",
+            "why": "Comprueba la simulación con mucha inclinación: justo por debajo del umbral, un plato sin rozamiento no cae, solo cabecea. Se admite 1 ‰, porque aquí empieza a 0,1°."
+          },
+          "round": {
+            "title": "Una vuelta del eje: unos 2 s",
+            "setting": "Un giróscopo de 5 cm de radio, con el centro de masas 5 cm sobre la punta, 20 vueltas por segundo, sin rozamiento.",
+            "reads": "OpenStax, ejemplo 11.10: el disco de 5,0 cm de radio a 20 revoluciones por segundo tarda 2,0 s en dar una vuelta.",
+            "why": "Comprueba lo rápido que da vueltas el eje. La fórmula del libro vale si ese movimiento es mucho más lento que el giro; para un giróscopo casi vertical la página da 1,88 s. Por eso se admite un 7 %."
+          },
+          "hangs": {
+            "title": "Un plato que cuelga oscila: 0,90 s",
+            "setting": "El plato de esta página sin giro, con el centro de masas 2 cm bajo la punta.",
+            "reads": "OpenStax, 15.4: un cuerpo cuyo centro de masas cuelga a una distancia l bajo el punto de giro oscila con T = 2π√(I/(m·g·l)).",
+            "why": "Comprueba el otro lado del umbral: si el centro de masas cuelga, el plato vuelve en lugar de volcar. Se admite 10⁻⁹.",
+            "step": "Por kilogramo, el momento de inercia es 0,0036 + 0,02² = 0,0040 m². Así, T = 0,897 s."
+          }
+        }
+      },
+      "symbols": {
+        "spinningplate_least": "velocidad de giro necesaria",
+        "spinningplate_C": "momento de inercia alrededor del eje, por kilogramo",
+        "spinningplate_A": "momento de inercia transversal al eje respecto a la punta, por kilogramo",
+        "spinningplate_g": "aceleración de la caída libre",
+        "spinningplate_h": "altura del centro de masas sobre la punta de la varilla",
+        "spinningplate_omega": "velocidad de giro",
+        "spinningplate_f": "vueltas por segundo necesarias",
+        "spinningplate_t": "tiempo hasta el giro necesario",
+        "spinningplate_alpha": "velocidad de giro que el rozamiento quita en cada segundo",
+        "spinningplate_mu": "coeficiente de rozamiento",
+        "spinningplate_a": "radio de la punta de la varilla",
+        "spinningplate_theta": "inclinación máxima",
+        "spinningplate_T": "duración de una vuelta del eje",
+        "spinningplate_swing": "duración de una oscilación",
+        "spinningplate_l": "profundidad del centro de masas bajo la punta de la varilla"
+      }
+    }
+  }
+}

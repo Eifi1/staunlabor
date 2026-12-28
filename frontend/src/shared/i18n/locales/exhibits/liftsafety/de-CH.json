@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "liftsafety": {
+      "at": {
+        "rope": "Eine Liftkabine hängt in einem offenen Schacht. Sie kappen das Seil, und die Kabine fällt. Oben dreht sich ein kleines Rad mit, der Regler. Wird es zu schnell, hält es sein dünnes Seil fest.",
+        "wedge": "Am dünnen Seil hängen zwei Keile neben den Schienen. Sie bleiben zurück, während die Kabine weiterfällt, und klemmen sich zwischen Kabine und Schiene. Das grosse Bild zeigt einen davon von nahem. Stellen Sie ihn steiler, bis er nicht mehr hält.",
+        "real": "Ein echter Lift hängt an mehreren Seilen; nach Wikipedia trägt jedes allein die volle Last und ein Viertel mehr. Hier reissen alle auf einmal, und auch das Gegengewicht zählt nicht mehr."
+      },
+      "view_scene": "Offener Liftschacht mit der Kabine an ihrem Seil oder im Fall; daneben von nahem ein Keil zwischen Schiene und Kabine",
+      "view_chart": "Geschwindigkeit der Kabine über dem gefallenen Weg",
+      "view_trick": "Wie viel stärker ein Keil presst, als er gehalten wird, über seinem Winkel",
+      "chart": {
+        "up": "Tempo (m/s)",
+        "across": "gefallener Weg (cm)",
+        "caption": "Der ganze Fall, der Punkt ist die Kabine. Im gefärbten Streifen muss nach der Vorschrift Kaliforniens eine Kabine mit voller Last zum Stehen kommen; für eine leichtere gilt er nicht."
+      },
+      "trick": {
+        "up": "presst so viel Mal stärker, als es gehalten wird",
+        "across": "Winkel des Keils",
+        "holds": "hält sich selbst",
+        "caption": "Für die Reibung 0.2. Rechts der Grenze presst der Keil nur, solange ihn das Seil des Reglers hält; je näher an der Grenze, desto stärker. Links davon braucht er das Seil nicht mehr."
+      },
+      "play": {
+        "title": "Das Seil kappen",
+        "hint": "«Kappen» lässt die Kabine fallen, in Zeitlupe. Stellen Sie danach den Keil steiler oder die Reibung kleiner, und kappen Sie noch einmal.",
+        "cut": "Kappen",
+        "caption": "Links der Schacht, in der Höhe massstäblich, gestrichelt der Boden der Kabine am Anfang. Rechts von nahem ein Keil (farbig) zwischen Schiene und Kabine: sein Winkel ist echt, die Striche auf der Schiene ziehen langsamer vorbei als in Wirklichkeit. Rechts der Schiene der Bremsklotz gegenüber.",
+        "places": {
+          "start": "Wie am Anfang",
+          "steep": "Steiler Keil",
+          "oily": "Ölige Schiene",
+          "empty": "Leere Kabine"
+        },
+        "angle_deg": "Winkel des Keils",
+        "angle_deg_hint": "je kleiner, desto schlanker der Keil",
+        "mu": "Reibung an der Schiene",
+        "mu_hint": "Reibungszahl; auf einem Prüfstand mass man für einen Bremswerkstoff 0.198",
+        "spring_kn": "Kraft der Feder",
+        "spring_kn_hint": "so stark presst sie einen Keil höchstens an die Schiene",
+        "load_kg": "Zuladung",
+        "load_kg_hint": "Leute und Gepäck; die leere Kabine wiegt 1000 kg",
+        "trip_m_s": "Regler greift bei",
+        "trip_m_s_hint": "in Kalifornien höchstens 1.42 m/s für einen Lift, der 1 m/s fährt",
+        "grip": "Keil hält sich selbst bis",
+        "press": "Druck je Keil",
+        "brake": "Bremskraft",
+        "weight": "Gewicht der Kabine",
+        "felt": "Boden drückt, mal Ihr Gewicht",
+        "drop": "Fall, bis der Regler greift",
+        "slide": "Weg ab dem Biss",
+        "least": "Vorschrift, mindestens",
+        "most": "Vorschrift, höchstens",
+        "status": {
+          "ready": "Das Seil hält. Reisst es, greift der Regler nach {{drop}} cm Fall.",
+          "falling": "{{cm}} cm, {{v}} m/s: Die Kabine fällt frei.",
+          "tripped": "{{cm}} cm, {{v}} m/s: Der Regler hält sein Seil fest. Die Keile bleiben zurück und nähern sich der Schiene.",
+          "biting": "{{cm}} cm, {{v}} m/s: Die Keile sitzen an der Schiene und spannen die Feder.",
+          "braking": "{{cm}} cm, {{v}} m/s: Die Bremse zieht voll. Der Boden drückt mit dem {{felt}}-Fachen des Gewichts.",
+          "failing": "{{cm}} cm, {{v}} m/s: Die Keile reiben, aber nicht stark genug.",
+          "stopped": "Nach {{cm}} cm und {{s}} s steht die Kabine. Der Keil hält sich selbst fest.",
+          "stopped_helped": "Nach {{cm}} cm und {{s}} s steht die Kabine. Allein hielte der Keil nicht, er ist zu steil: Das Seil des Reglers hält ihn.",
+          "bottom_slip": "Mit {{v}} m/s unten am Puffer. Der Keil ist für diese Reibung zu steil: Die Schräge drückt ihn zurück, und er presst zu schwach.",
+          "bottom_weak": "Mit {{v}} m/s unten am Puffer. Die Keile pressen so stark, wie die Feder es zulässt, und das reicht hier nicht."
+        }
+      },
+      "model": {
+        "intro": "Im Modell reissen alle Seile im selben Augenblick, und die ruhende Kabine fällt frei. Der Regler löst aus, sobald sie zu schnell ist. Er fragt nicht nach dem Seil, nur nach dem Tempo.",
+        "drop": "So tief ist die Kabine gefallen, wenn sie das Tempo v erreicht. Bei 1.42 m/s sind es 10.3 cm.",
+        "wedge": "Nun hält der Regler sein Seil fest, und mit ihm die Keile. Die Kabine fällt an ihnen vorbei, ihre Schräge schiebt sie an die Schiene. Dort ziehen zwei Kräfte am Keil: Die Reibung der Schiene zieht ihn weiter hinein, die Schräge drückt ihn zurück. Beide wachsen mit dem Druck. Darum entscheidet nicht die Kraft, sondern der Winkel.",
+        "bind": "Ist der Keil flach genug, gewinnt die Reibung: Er zieht sich selbst hinein und bleibt sitzen. Bei der Reibungszahl 0.2 reicht das bis 11.3°.",
+        "steep": "Ist er steiler, presst er nur so stark, wie das Seil des Reglers ihn halten kann. Bei 15° werden aus 250 N Zug 3.7 kN Druck, etwa ein Zehntel der Federkraft.",
+        "spring": "Ein Keil, der sich selbst hineinzieht, würde immer fester pressen und die Kabine schlagartig anhalten. Darum stützt er sich auf eine Feder: Sie begrenzt den Druck, und die Keile gleiten an der Schiene, bis die Kabine steht.",
+        "brake": "Vier Flächen reiben: die zwei Keile und die zwei Bremsklötze gegenüber.",
+        "slowing": "So viel Tempo verliert die Kabine je Sekunde. Ist die Bremskraft kleiner als das Gewicht, wird sie trotz Bremse schneller.",
+        "numbers": "Mit den Werten vom Anfang: Nach 12.7 cm berühren die Keile die Schiene, nach 36.6 cm und 0.45 s steht die Kabine. Gegen ihr Gewicht von 17.7 kN wirken 28 kN Bremskraft; der Boden drückt mit dem 1.6-Fachen des Gewichts. Dieselbe Bremse trifft eine leere Kabine härter: Dort ist es das 2.9-Fache.",
+        "rule": "Ab der Berührung gleitet die Kabine 23.9 cm weit. Die kalifornische Vorschrift verlangt für dieses Tempo und volle Last zwischen 10.3 und 55.0 cm. Kürzer wäre zu hart: Der kürzeste Weg entspricht einem Bremsen mit der vollen Fallbeschleunigung.",
+        "otis": "Elisha Otis führte seinen Sicherheitslift 1854 in New York vor. In seinem Patent von 1861 drücken Federn zwei Klinken in Zahnstangen, sobald das Seil nicht mehr zieht. Das wirkt auf das gerissene Seil, nicht auf das Tempo, und es hält am Zahn, ohne zu gleiten."
+      },
+      "computed": {
+        "closed": "Kein Zeitschritt: Der Fall besteht aus drei Stücken, und für jedes steht der Ort in geschlossener Form da. Zuerst der freie Fall, dann das Hineinziehen der Keile, zuletzt ein gleichmässiges Bremsen.",
+        "going_in": "Während der Keil die Feder spannt, wächst die Bremskraft gleichmässig mit dem Weg. Das ist die Gleichung einer Schwingung; gebraucht wird nur ihr erstes Stück.",
+        "chosen": "Gewählt, nicht gemessen, sind: 3 mm Luft zwischen Keil und Schiene, 2 mm Federweg, 250 N Zug am Seil des Reglers je Keil und die Kraft der Feder. Die Kabine ist die der Seite über das Gegengewicht: 1000 kg leer, 800 kg Last. Unten endet der Schacht nach 3 m.",
+        "left_out": "Weggelassen: Seile, die noch halten, und das Gegengewicht; dass sich die Reibung mit Tempo, Wärme und Öl ändert und zum Losreissen mehr Kraft braucht als zum Gleiten; die Rollen im Rücken des Keils, die selbst etwas reiben und den Grenzwinkel verkleinern; was der Puffer unten noch auffängt."
+      },
+      "sweet": {
+        "answer": "Reissen alle Seile, fällt die Kabine auf dieser Seite 10.3 cm, bis der Regler greift, und steht nach 36.6 cm. Gehalten wird sie von zwei Keilen, die ihr eigener Fall zwischen Kabine und Schiene zieht.",
+        "why": "Der Trick ist der flache Winkel. Je stärker der Keil presst, desto stärker zieht ihn die Reibung hinein, und desto stärker presst er. Niemand muss ihn andrücken, kein Motor, kein Strom. Das dünne Seil des Reglers bringt ihn nur bis zur Schiene.",
+        "limit": "Warum nicht noch flacher? Ein Keil von 3° berührt die Schiene erst 5.7 cm nach dem Auslösen, einer von 7° schon nach 2.4 cm. Steiler ist aber heikel: Sinkt die Reibung auf 0.1, liegt die Grenze bei 5.7°, und der Keil von 7° hält sich nicht mehr selbst.",
+        "governor": "Wie ein Regler das Tempo misst, zeigt sein Ahne an der Dampfmaschine:",
+        "liftweight": "Derselbe Lift, solange die Seile halten:",
+        "climbingrope": "Auch hier fängt etwas Nachgiebiges einen Sturz auf:"
+      },
+      "symbols": {
+        "alpha": "Winkel des Keils",
+        "mu": "Reibungszahl zwischen Keil und Schiene",
+        "N": "Kraft, mit der ein Keil auf die Schiene presst",
+        "Z": "Zug des Reglerseils an einem Keil",
+        "F": "Bremskraft, wenn die Feder ganz gespannt ist",
+        "a": "Verzögerung der Kabine",
+        "m": "Masse der Kabine mit Last",
+        "g": "Fallbeschleunigung, 9.81 m/s²",
+        "h": "Fall, bis der Regler greift",
+        "v": "Tempo, bei dem der Regler greift",
+        "x": "Weg der Kabine ab der Berührung",
+        "s": "Weg, auf dem der Keil die Feder spannt"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "liftsafety_v": "Tempo, bei dem der Regler greift",
+        "liftsafety_g": "Fallbeschleunigung, 9.81 m/s²",
+        "liftsafety_mu": "Reibungszahl zwischen Keil und Schiene",
+        "liftsafety_N": "Kraft, mit der ein Keil auf die Schiene presst",
+        "liftsafety_h": "Fall, bis der Regler greift",
+        "liftsafety_Z": "Zug des Reglerseils an einem Keil",
+        "liftsafety_alpha": "Winkel des Keils",
+        "liftsafety_m": "Masse der Kabine mit Last",
+        "liftsafety_F": "Bremskraft, wenn die Feder ganz gespannt ist",
+        "liftsafety_s": "Weg, auf dem der Keil die Feder spannt",
+        "liftsafety_alpha0": "grösster Winkel, bei dem der Keil sich selbst hält",
+        "liftsafety_V": "Auslösetempo des Reglers in Fuss je Minute",
+        "liftsafety_S": "längster erlaubter Bremsweg in Fuss",
+        "liftsafety_S1": "kürzester erlaubter Bremsweg in Fuss",
+        "liftsafety_H": "ganzer Weg vom Seilriss bis zum Stillstand",
+        "liftsafety_r": "Weg mit voller Bremskraft"
+      },
+      "cases": {
+        "liftsafety": {
+          "drop": {
+            "title": "Der Fall, bis der Regler greift: 10.3 cm",
+            "setting": "Die Werte vom Anfang: Der Regler greift bei 1.42 m/s.",
+            "reads": "OpenStax: Im freien Fall wächst das Quadrat des Tempos um 2g mal den Weg. Vorschrift Kaliforniens: Für einen Lift mit 200 Fuss je Minute greift der Regler spätestens bei 280.",
+            "why": "Prüft den ersten Teil des Falls. Erlaubt sind 10⁻⁹."
+          },
+          "bind": {
+            "title": "Bis 11.3° hält sich der Keil selbst",
+            "setting": "Die Reibungszahl vom Anfang, 0.2.",
+            "reads": "Wikipedia: Ein Keil klemmt, wenn sein Winkel kleiner ist als der Arkustangens der Reibungszahl. Ein Patent für eine Liftbremse beschreibt, wie die Reibung den Keil weiter hineinzieht.",
+            "why": "Prüft den Grenzwinkel. Erlaubt sind 10⁻⁹."
+          },
+          "steep": {
+            "title": "Der steile Keil presst nur mit 3.7 kN",
+            "setting": "Ein Keil von 15° bei der Reibungszahl 0.2; das Seil des Reglers zieht mit 0.25 kN an ihm.",
+            "reads": "Wikipedia: Ein Keil klemmt nur unter dem Arkustangens der Reibungszahl; 15° liegen darüber.",
+            "why": "Prüft, was ohne Selbsthalten vom Druck übrig bleibt. Erlaubt sind 10⁻⁹.",
+            "step": "Entlang der Schiene halten sich am Keil drei Kräfte die Waage: Zug Z und Reibung μN nach innen, die Schräge mit N·tan α nach aussen. Also N·tan α = μN + Z, und N = 0.25/(tan 15° − 0.2) = 3.68 kN."
+          },
+          "longest": {
+            "title": "Der längste erlaubte Bremsweg: 1.72 m",
+            "setting": "Der Regler greift bei 3.175 m/s, das sind 625 Fuss je Minute.",
+            "reads": "Tabelle der kalifornischen Vorschrift: höchstens 5 Fuss 8 Zoll, das sind 1.727 m. Dazu nennt sie die Formel.",
+            "why": "Prüft die obere Grenze im Diagramm gegen die gedruckte Tabelle. Sie ist auf ganze Zoll gerundet; erlaubt sind 2 %."
+          },
+          "shortest": {
+            "title": "Der kürzeste erlaubte Bremsweg: 0.51 m",
+            "setting": "Der Regler greift bei 3.175 m/s, das sind 625 Fuss je Minute.",
+            "reads": "Dieselbe Tabelle: mindestens 1 Fuss 8 Zoll, das sind 0.508 m.",
+            "why": "Prüft die untere Grenze im Diagramm. Die Tabelle ist auf ganze Zoll gerundet; erlaubt sind 2 %."
+          },
+          "energy": {
+            "title": "Der ganze Weg aus der Energie: 36.6 cm",
+            "setting": "Die Werte vom Anfang: 1800 kg, ein Keil von 7°, 28 kN Bremskraft.",
+            "reads": "Vorschrift Kaliforniens: Ist die Bremse ganz angezogen, bleibt ihre Kraft einigermassen gleich. OpenStax: der freie Fall davor.",
+            "why": "Prüft alle drei Stücke des Falls zusammen, ohne die Zeit zu benutzen. Erlaubt sind 10⁻⁹.",
+            "step": "Was die Schwere auf dem ganzen Weg H leistet, verreibt die Bremse: Beim Spannen der Feder wirkt im Mittel die halbe Kraft, danach die ganze. Bis die Feder gespannt ist, sind es 14.35 cm; mit voller Kraft folgen 22.28 cm, zusammen 36.63 cm."
+          }
+        }
+      }
+    }
+  }
+}

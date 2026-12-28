@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "craneload": {
+      "at": {
+        "crane": "Fent egy daru futómacskája halad a sínjén: ez az a kis kocsi, amelyről a kötél lóg. A kötél alsó végén függ a teher. Amikor a futómacska elindul, a teher először lemarad, aztán előrelendül, és tovább leng ide-oda.",
+        "wait": "Most a futómacska másképp indul: először csak fele sebességgel. Megvárja, amíg a teher egyszer előrelendül, és akkor adja hozzá a másik felét. A modellben a teher most teljesen nyugodtan lóg, pedig a daru mozog; igazi daruknál még leng egy kicsit."
+      },
+      "view_scene": "Egy daru oldalról: fent a futómacska a sínen, alatta a kötélen a teher, mindkettő a sebességét mutató nyíllal",
+      "view_swing": "Mennyivel van a teher a futómacska előtt vagy mögött, az idő során",
+      "view_parts": "Az első lökésből és a második lökésből eredő lengés, és a kettő együtt",
+      "view_wait": "Ami a lengésből megmarad, a várakozás szerint, két és három lökésnél",
+      "scene": {
+        "trolley": "Futómacska: {{speed}} m/s",
+        "load": "Teher: {{speed}} m/s"
+      },
+      "chart": {
+        "now": "a teher az Ön lökéseivel",
+        "one": "a teher egyetlen lökés után",
+        "ahead": "Teher a futómacska előtt (+) vagy mögött (−), cm",
+        "time": "Idő (s)",
+        "caption": "Ennyivel van a teher a futómacska előtt vagy mögött. Pontozva a lökések; a folytonos függőleges vonal a képen látható pillanat.",
+        "first": "csak az első lökés",
+        "second": "csak a második lökés",
+        "both": "a kettő együtt",
+        "axes": "Teher elöl (+) vagy hátul (−) (cm), idő (s)",
+        "two": "két lökés",
+        "three": "három lökés",
+        "left": "Ami a lengésből megmarad, %",
+        "wait": "Várakozás, fél lengésekben"
+      },
+      "play": {
+        "title": "Indulás",
+        "hint": "Az «Indulás» mozgásba hozza a futómacskát. A «Kézzel» gombnál Ön dönti el, mikor jöjjön a második lökés; 5 s után magától jön. Minden változtatás visszaállítja a darut a kezdethez.",
+        "drive": "Indulás",
+        "by_hand": "Kézzel",
+        "push_now": "Második lökés, most",
+        "ways": {
+          "one": "Egy lökéssel",
+          "half": "Kettő, fél lengésnyi szünettel",
+          "three": "Három lökés"
+        },
+        "caption": "A kép a futómacskával együtt halad, a sín és a padló elvonul mellette. A padlón a jelek 1 m-re vannak egymástól. A kötél és a kilengés méretarányos, a futómacska és a teher nagyobbra van rajzolva. Szaggatva: ahol a kötél nyugalomban lóg.",
+        "pushes": "A lökések száma",
+        "pushes_hint": "Két lökés egyenként a sebesség felét adja, három lökés negyedet, felet és negyedet",
+        "wait_s": "Várakozás a lökések között",
+        "wait_s_hint": "Csak két lökéstől számít",
+        "rope_m": "A kötél hossza",
+        "rope_m_hint": "A futómacskától a teher közepéig",
+        "speed_m_s": "Sebesség a végén",
+        "speed_m_s_hint": "Ilyen gyorsan megy a futómacska az utolsó lökés után",
+        "half_swing": "Fél lengés ideje",
+        "one_go": "Kilengés egyetlen lökés után",
+        "left": "Kilengés az összes lökés után",
+        "share": "Ez az egyetlen lökésének része",
+        "lean": "Közben a kötél dőlése",
+        "later": "A futómacska ennyivel később ér oda",
+        "status": {
+          "ready": "A futómacska és a teher áll.",
+          "behind": "Megvolt a lökés: {{made}} / {{all}}. A futómacska sebessége {{speed}} m/s, a teher {{cm}} cm-rel mögötte van.",
+          "ahead": "Megvolt a lökés: {{made}} / {{all}}. A futómacska sebessége {{speed}} m/s, a teher {{cm}} cm-rel előtte van.",
+          "one": "Teljes sebesség egy lökéssel. A teher mindkét oldalra {{cm}} cm-re leng ki.",
+          "still": "Teljes sebesség, és a teher nyugodtan lóg: 1 cm-nél kevesebbet leng.",
+          "swings": "Teljes sebesség. A teher mindkét oldalra {{cm}} cm-re leng ki. Egyetlen lökés után {{one}} cm lenne."
+        }
+      },
+      "model": {
+        "intro": "A kötélen lógó teher olyan inga, amelynek a felfüggesztése mozog. Amikor a futómacska sebessége hirtelen megnő, a teher még lassú. Lemarad, és a ferde kötél előrehúzza: a mozgó futómacskáról nézve úgy leng, mint bármelyik inga.",
+        "half": "Fél lengéshez, a futómacska mögé és vissza alá, az ingának annyi idő kell, amennyi csak a kötéltől függ. Hogy a teher milyen nehéz, ebben a modellben nem számít.",
+        "half_numbers": "5,5 m kötélnél ez 2,35 s, 12 m-nél már 3,47 s. Négyszer olyan hosszú kötélnél kétszer annyi ideig tart.",
+        "push": "Egy lökés után a teher a futómacska alatti hely körül leng. A mínuszjel azt mondja: először hátrafelé.",
+        "left": "Minden lökés a maga lengését hozza, és ezek összeadódnak. Két egyforma lökés után ennyi kilengés marad. Ha pontosan fél lengésnyit várunk, akkor nulla.",
+        "caption": "Fél lengésnyi várakozásnál (1,0) két lökés és három lökés is nullát ad. Mellette három lökés tovább marad nulla közelében. A pont az Ön beállítása, ha egynél több lökése van, és legfeljebb egy egész lengésnyit vár.",
+        "exact": "Milyen pontosan kell eltalálni? Ha a várakozás 10 %-kal téves, két lökésnél a lengés 16 %-a marad meg. 5 %-nál kevesebb csak akkor marad, ha 3 %-on belül eltaláljuk.",
+        "three": "Három lökéssel, negyed, fél és negyed résszel, könnyebb: 10 % tévedés csak 2 %-ot hagy meg, és 14 % tévedésig 5 % alatt marad. Cserébe az indulás kétszer annyi ideig tart.",
+        "brake": "A fékezés ugyanez visszafelé. A nyugodtan utazó tehernek a féklökés hátrafelé irányuló lökés, és két fél lökés, fél lengésnyi szünettel, megálláskor is nyugodtan hagyja.",
+        "real": "Igazi daruknál marad valamennyi. Atlantai kutatók egy ipari daruval ezen az elven adatták a lökéseket: a teher 20 %-ánál is kevesebbet lengett annak, amennyit enélkül. Egy későbbi kísérletben tizenkét gyakorlatlan ember vitt egy terhet akadályok között, körülbelül 5,5 m hosszú kötélen. Kézzel átlagosan 140 s kellett nekik; olyan vezérléssel, amely minden parancsot két lökésre osztott, 32 s.",
+        "to_resonance": "Az ütemes lökések fel is erősíthetnek egy lengést:",
+        "to_damper": "Egy súly, amely maga fékez egy lengést:",
+        "to_crane": "Miért nem dől fel közben a daru:"
+      },
+      "computed": {
+        "pendulum": "Az oldal kis kilengésű ingával számol. A q fölötti két pont gyorsulást jelent. A lökés olyan rövid a gyorsulás, hogy a futómacska sebessége ugrik egyet.",
+        "sum": "Közben a futómacska egyenletesen halad, és az a nulla. Ezért minden pillanatra kész képlet van: az addigi lökések lengései összeadva.",
+        "arrows": "Ami a végén megmarad, az nyilak összege. Minden lökés egy nyíl, olyan hosszú, mint a része, és annyira elfordítva, amennyit a lengés az első lökés óta haladt. Két ellentétes irányú fél nyíl kioltja egymást.",
+        "tested": "Próbaképpen a teljes ingát is kiszámoltuk lépésről lépésre, az egyszerűsítés nélkül. Két lökésnél, fél lengésnyi szünettel, ekkor a lengésnek kevesebb mint 1 %-a marad, a legrövidebb kötélnél és a legnagyobb sebességnél is.",
+        "left_out": "Kimaradt: a súrlódás és a levegő (egy igazi teher idővel magától megnyugszik), az idő, amely a motornak egy lökéshez kell, a teher húzása a futómacskán, a horog mint második inga a kötél alatt, az emelés és süllyesztés útközben, és a szél."
+      },
+      "sweet": {
+        "answer": "Úgy, hogy fele sebességgel indul, és megvárja, amíg a teher egyszer előrelendül, és újra a futómacska alatt van. Ebben a pillanatban adja hozzá a másik felét.",
+        "speeds": "Nézze a két nyilat. A futómacska 0,75 m/s sebességgel megy, és a teher eleinte túl lassú. Aztán 1,5 m/s sebességgel lendül át a futómacska alatt, mert az inga ott a leggyorsabb: annyival gyorsabb, amennyivel az elején lassúbb volt. Pontosan ilyen gyorsan megy a futómacska a második lökés után. A kettő egyforma gyors, a teher éppen a futómacska alatt lóg, és már semmi sem lendíti ki.",
+        "caption": "A második lökés (második pontozott vonal) ugyanolyan lengést kelt, mint az első, fél lengéssel később. Ahol az egyik előre megy, a másik hátra.",
+        "price": "Az ára egy kis idő: 5,5 m kötélnél a futómacska 1,18 s-mal később ér oda, mintha egyetlen lökéssel indult volna. Gyakorlott darusok néha kézzel is kicsin tudják tartani a lengést úgy, hogy a gombot többször, a megfelelő pillanatban nyomják meg."
+      },
+      "symbols": {
+        "q": "mennyivel van a teher a futómacska előtt (mínusz: mögötte)",
+        "dv": "mennyivel gyorsítja fel a lökés a futómacskát",
+        "omega": "az inga üteme, g/L négyzetgyöke",
+        "t": "a lökés óta eltelt idő",
+        "T": "egy egész lengés ideje",
+        "L": "a kötél hossza",
+        "g": "nehézségi gyorsulás",
+        "tau": "várakozás a lökések között",
+        "A": "a teher kilengése a két lökés után",
+        "v": "a futómacska sebessége a végén",
+        "a": "a futómacska gyorsulása",
+        "V": "ami egyetlen lökés lengéséből megmarad, részként",
+        "CS": "az összegnyíl két oldala",
+        "Ai": "az i-edik lökés része",
+        "ti": "az i-edik lökés időpontja"
+      }
+    },
+    "checks": {
+      "cases": {
+        "craneload": {
+          "half": {
+            "title": "Fél lengés: 2,35 s",
+            "setting": "Kötél 5,5 m, egyetlen lökés.",
+            "reads": "Wikipédia: egy kis lengés ideje 2π szorozva a hossz és a nehézségi gyorsulás hányadosának négyzetgyökével, ez Huygens törvénye.",
+            "why": "Az ütemet magán a mozgáson ellenőrzi: azt a pillanatot keresi, amikor a teher újra a futómacska alatt van."
+          },
+          "still": {
+            "title": "Két fél kioltja egymást",
+            "setting": "Kötél 5,5 m, két lökés, köztük fél lengés.",
+            "reads": "Singh és Singhose: a második lökés akkor oltja ki leghamarabb a lengést, ha fél periódussal az első után jön. Wikipédia: két fél lépcső, fél periódusnyi távolságra, teljesen kioltja egymást.",
+            "why": "Az oldal fogását ellenőrzi. Semmi sem maradhat."
+          },
+          "two": {
+            "title": "Két lökés: 0,06 mozgástér",
+            "setting": "Kötél 5,5 m, két lökés, köztük fél lengés.",
+            "reads": "Manning: a lengésnek kevesebb mint 5 %-a marad, ha az ütem legfeljebb 3 %-kal téves, ez 0,06 széles sáv.",
+            "why": "Azt ellenőrzi, milyen gyorsan tér vissza a lengés, ha a kötél nem illik a várakozáshoz. A forrás két tizedesjegyet ad, ezért a tűrés 8,4 %."
+          },
+          "three": {
+            "title": "Három lökés: 0,29 mozgástér",
+            "setting": "Kötél 5,5 m, három lökés, köztük fél-fél lengés.",
+            "reads": "Manning: a tévedést jobban elnéző sorozatnál mindkét oldalra 14,5 %, ez 0,29 széles sáv.",
+            "why": "A negyed, fél, negyed részeket ellenőrzi. A forrás két tizedesjegyet ad, ezért a tűrés 1,8 %."
+          },
+          "swing": {
+            "title": "Egyetlen lökés: 1,12 m kilengés",
+            "setting": "Kötél 5,5 m, 1,5 m/s egy lökéssel.",
+            "reads": "Sorensen, Singhose és Dickerson ingaként számolja a darut, a teher és a felfüggesztés vízszintes távolságával.",
+            "why": "A lengés nagyságát ellenőrzi, ezen nyugszik az oldal minden más száma.",
+            "step": "Közvetlenül a lökés után a teher v-vel lassúbb a futómacskánál, és ez a lengésben a legnagyobb sebessége. Ez a sebesség a kilengés és az ütem szorzata, az ütem pedig g/L négyzetgyöke. A kilengés tehát v szorozva L/g négyzetgyökével, 1,5 szorozva 0,7488-del. Az oldal az egész mozgásban keresi a legnagyobb távolságot."
+          },
+          "later": {
+            "title": "Két lökés ára 1,18 s",
+            "setting": "Kötél 5,5 m, két lökés, köztük fél lengés.",
+            "reads": "Manning: a parancs a lökéssorozat idejével lesz hosszabb.",
+            "why": "A futómacska útját ellenőrzi.",
+            "step": "A várakozás alatt a futómacska fele olyan gyorsan megy, és elveszti az út felét. Hogy teljes sebességgel behozza, ahhoz a várakozás fele kell: 2,352 s osztva 2-vel. Az oldal 10 s után hasonlítja össze az utakat."
+          }
+        }
+      },
+      "symbols": {
+        "craneload_half": "fél lengés",
+        "craneload_L": "a kötél hossza",
+        "craneload_g": "nehézségi gyorsulás",
+        "craneload_A": "a teher kilengése a lökések után",
+        "craneload_I": "a helyes ütem körüli sáv szélessége, amelyben kevesebb mint 5 % marad, részként",
+        "craneload_v": "a futómacska sebessége a végén",
+        "craneload_d": "a futómacska késése"
+      }
+    }
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "outfielder": {
+      "at": {
+        "ball": "Ein Ball fliegt hoch auf einen Läufer zu, der 45 m entfernt steht. Kommt er vor ihm herunter, bei ihm oder hinter ihm? In der ersten halben Sekunde sehen die drei Flüge fast gleich aus.",
+        "rule": "Lassen Sie werfen und schauen Sie zu. Der Läufer kennt weder das Tempo des Balls noch den Ort, an dem er herunterkommt. Er achtet nur auf eines: wie schnell der Ball vor seinen Augen höher steigt. Dieses Tempo hält er gleich, indem er vor oder zurück läuft.",
+        "others": "Geben Sie den gleichen Ball dann den anderen: einem, der den Blickwinkel festhält, einem, der die Flugbahn ohne Luft berechnet, und einem, der stehen bleibt."
+      },
+      "view_scene": "Ball und Läufer von der Seite",
+      "view_image": "Wie hoch der Läufer den Ball sieht, über die Zeit",
+      "view_trick": "Was drei stehende Zuschauer sehen",
+      "play": {
+        "title": "Werfen und laufen lassen",
+        "hint": "Zuerst schaut der Läufer nur, dann läuft er los. Jede Änderung legt den Ball zurück zum Werfer.",
+        "throw": "Werfen",
+        "caption": "Von der Seite, massstäblich: links der Werfer, rechts der Läufer. Die Punkte zeigen den Ball alle Viertelsekunden, die feinen Linien den Blick des Läufers alle halben Sekunden. Der Strich am Boden ist sein Startplatz, das Kreuz der Ort, an dem der Ball auf Augenhöhe ankommt. Zahlen am Boden: Meter ab dem Werfer.",
+        "which": "Welcher Ball",
+        "balls": {
+          "short": "Kurzer Ball",
+          "right": "Genau auf ihn",
+          "over": "Weiter Ball"
+        },
+        "act": "Wonach der Läufer sich richtet",
+        "runners": {
+          "rule": "Gleichmässig steigen lassen",
+          "angle": "Blickwinkel festhalten",
+          "parabola": "Ohne Luft rechnen",
+          "stand": "Stehen bleiben"
+        },
+        "speed_m_s": "Tempo des Balls",
+        "speed_m_s_hint": "beim Abwurf",
+        "angle_deg": "Steilheit des Wurfs",
+        "angle_deg_hint": "Winkel über dem Boden",
+        "drag_per_m": "Bremsen der Luft",
+        "drag_per_m_hint": "0: keine Luft; 0.007: ein Cricketball",
+        "top_m_s": "Der Läufer schafft höchstens",
+        "top_m_s_hint": "vorwärts wie rückwärts",
+        "wait_s": "Er schaut zuerst",
+        "wait_s_hint": "bis er losläuft",
+        "land": "Ball kommt herunter nach",
+        "vacuum": "Ohne Luft wären es",
+        "most": "Schnellster Lauf",
+        "rate_start": "Bild steigt beim Loslaufen um",
+        "rate_end": "Bild steigt kurz vor Schluss um",
+        "status": {
+          "ready": "Der Ball ist noch beim Werfer. Der Läufer steht 45 m entfernt.",
+          "look": "{{t}} s: Der Läufer schaut nur.",
+          "forward": "{{t}} s: Er läuft nach vorn, mit {{v}} m/s.",
+          "back": "{{t}} s: Er läuft nach hinten, mit {{v}} m/s.",
+          "still": "{{t}} s: Er steht.",
+          "caught_forward": "Gefangen nach {{t}} s. Er läuft dabei noch mit {{v}} m/s nach vorn.",
+          "caught_back": "Gefangen nach {{t}} s. Er läuft dabei noch mit {{v}} m/s nach hinten.",
+          "caught_still": "Gefangen nach {{t}} s, im Stehen.",
+          "front": "Nicht gefangen: Nach {{t}} s kommt der Ball {{miss}} m vor ihm herunter.",
+          "behind": "Nicht gefangen: Nach {{t}} s kommt der Ball {{miss}} m hinter ihm herunter."
+        }
+      },
+      "image": {
+        "axis": "Bild des Balls, cm über dem Horizont",
+        "seconds": "Sekunden",
+        "runner": "was der Läufer sieht",
+        "standing": "was er im Stehen sähe",
+        "caption": "Gemessen auf einer gedachten Glasscheibe 1 m vor den Augen. Eine gerade Linie heisst: Das Bild steigt gleichmässig. Eine Linie, die oben hinausläuft oder abbricht: Der Ball ist über dem Kopf oder dahinter."
+      },
+      "trick": {
+        "short": "kommt vor ihm herunter",
+        "right": "kommt zu ihm",
+        "over": "kommt hinter ihm herunter",
+        "caption": "Drei Bälle, 22.3, 24.0 und 25.7 m/s schnell, von jemandem gesehen, der stehen bleibt. Wird das Bild langsamer und sinkt, muss er nach vorn; wird es deutlich schneller, nach hinten. Ein wenig schneller wird es mit Luft auch beim mittleren Ball, der zu ihm kommt."
+      },
+      "model": {
+        "intro": "Denken Sie sich eine Glasscheibe 1 m vor den Augen des Läufers. Auf ihr steigt das Bild des Balls vom Horizont nach oben. Wie hoch es steht, hängt davon ab, wie hoch der Ball ist und wie weit weg.",
+        "image": "Die Höhe des Bilds auf der Scheibe, in Metern: die Höhe des Balls über den Augen, geteilt durch seinen Abstand am Boden. Es ist der Tangens des Blickwinkels.",
+        "chapman": "Seville Chapman zeigte 1968: Fliegt der Ball ohne Luft, steigt sein Bild genau dort gleichmässig, wo er herunterkommt. Höhe und Abstand werden im selben Augenblick null, bei der Landung; teilt man das eine durch das andere, bleibt ein Wert, der gleichmässig mit der Zeit wächst.",
+        "rule": "Daraus wird eine Regel für alle anderen Plätze: Lauf so, dass das Bild weder schneller noch langsamer wird.",
+        "why": "Warum das zum Ball führt: Das Bild steht dann bis zuletzt irgendwo zwischen dem Horizont und senkrecht über dem Kopf. Sinkt der Ball auf Augenhöhe, muss also auch der Abstand auf null gehen. Käme der Ball vorher herunter, wäre das Bild am Horizont; flöge er hinüber, stiege es ins Unendliche.",
+        "numbers": "Der kurze Ball dieser Seite fliegt 3.0 s und kommt 40.1 m vom Werfer herunter, 4.9 m vor dem Startplatz. Beim Loslaufen steigt sein Bild um 33 cm pro Sekunde, und dabei bleibt es. In diesem Modell ist der Läufer auf den Zentimeter da und läuft dabei noch mit 2.6 m/s. Wo der Ball landet, hat er nie gewusst.",
+        "air": "Die Luft braucht er nicht zu kennen. Wer eine halbe Sekunde nach dem Abwurf die Bahn ohne Luft berechnet, hält den kurzen Ball für einen, der genau zu ihm kommt, bleibt fast stehen und verfehlt ihn um 4.9 m. Beim mittleren Ball läuft er 6.6 m zu weit nach hinten. Stellen Sie das Bremsen der Luft auf 0, und er hat recht.",
+        "studies": "Peter McLeod und Zoltan Dienes filmten geübte Fänger (Studie von 1996). Sie liefen so, dass das Bild fast gleichmässig stieg, und waren beim Fangen meist noch in Bewegung, statt am Ort zu warten. 2009 liess ein Team um Philip Fink in einer virtuellen Welt Bälle mitten im Flug die Bahn ändern: Wer den Ball bekam, hatte sein Laufen angepasst. Das spricht gegen eine Vorausberechnung vom Abwurf her."
+      },
+      "computed": {
+        "ball": "Der Ball wird in Schritten von einer 240stel Sekunde gerechnet, mit Schwerkraft und Luft. Die Luft bremst mit dem Quadrat des Tempos.",
+        "drag": "Die Beschleunigung des Balls: die Schwerkraft nach unten und das Bremsen der Luft gegen die Flugrichtung. k ist für einen Cricketball 0.007 pro Meter.",
+        "wanted": "So muss der Läufer beschleunigen, damit das Tempo des Bilds gleich bleibt. Es folgt, wenn man y/r zweimal nach der Zeit ableitet und null setzt.",
+        "legs": "Mehr als 4 m/s² schaffen seine Beine nicht, und nie mehr als das eingestellte Tempo. Beides haben wir gewählt, nicht gemessen. Reicht es nicht, hält er danach das Tempo des Bilds, das er dann sieht. Gefangen heisst: Der Ball kommt höchstens 1 m von seinen Augen entfernt herunter.",
+        "left_out": "Weggelassen: der Weg zur Seite; der Ball kommt hier genau auf den Läufer zu. Wie Menschen dort ihren Weg wählen, ist weniger klar. Der Läufer des Modells sieht zudem ohne Fehler und ohne Verzug; ein wirkliches Auge erkennt nur grob, ob etwas schneller wird. Es fehlen auch Drall, Wind und der letzte Griff der Hand."
+      },
+      "sweet": {
+        "answer": "Man weiss es nicht und braucht es nicht zu wissen. Man läuft so, dass der Ball vor den Augen gleichmässig höher steigt. Wer das durchhält und schnell genug ist, trifft den Ball genau dann, wenn er herunterkommt.",
+        "see": "Schon im Stehen verrät das Bild die Richtung: Wird es langsamer, kommt der Ball vor Ihnen herunter; wird es deutlich schneller, hinter Ihnen. Mit Luft steigt es auch dann ein wenig schneller, wenn der Ball genau zu Ihnen kommt: beim mittleren Ball dieser Seite von 38 auf 46 cm pro Sekunde.",
+        "angle": "Oft heisst die Regel, man halte den Blickwinkel fest. Hält man ihn von Anfang an fest, läuft man zuerst falsch: beim kurzen Ball in diesem Modell 7.0 m nach hinten, obwohl er vorn herunterkommt. Der Winkel muss wachsen dürfen, nur immer langsamer.",
+        "rulerdrop": "Wie lange es dauert, bis die Hand auf das Auge antwortet, messen Sie hier:",
+        "golfball": "Und warum die Luft einen Ball so stark bremst:"
+      },
+      "symbols": {
+        "alpha": "Blickwinkel zum Ball über dem Horizont",
+        "y": "Höhe des Balls über den Augen",
+        "r": "Abstand des Balls vor dem Läufer, am Boden gemessen",
+        "t": "Zeit seit dem Abwurf",
+        "g": "Fallbeschleunigung, 9.81 m/s²",
+        "vx": "Tempo des Balls über den Boden",
+        "a": "Beschleunigung des Balls",
+        "k": "Bremsen der Luft",
+        "v": "Geschwindigkeit des Balls",
+        "u": "Beschleunigung des Läufers, vom Werfer weg positiv",
+        "ax": "Beschleunigung des Balls über den Boden",
+        "ay": "Beschleunigung des Balls nach oben",
+        "vy": "Tempo des Balls nach oben",
+        "rdot": "Tempo, mit dem der Abstand wächst"
+      }
+    },
+    "checks": {
+      "cases": {
+        "outfielder": {
+          "front": {
+            "title": "Der kurze Ball: 40 m",
+            "setting": "22.3 m/s, 45°, Luft wie bei einem Cricketball.",
+            "reads": "McLeod und Dienes: Dieser Ball kommt 5 m vor einem Fänger herunter, der 45 m entfernt steht.",
+            "why": "Prüft Flug und Bremsen der Luft. Die Quelle nennt ganze Meter; erlaubt ist ein halber."
+          },
+          "behind": {
+            "title": "Der weite Ball: 50 m",
+            "setting": "25.7 m/s, 45°, dieselbe Luft.",
+            "reads": "McLeod und Dienes: Dieser Ball kommt 5 m hinter dem Fänger herunter.",
+            "why": "Prüft, ob der Flug mit dem Tempo richtig wächst. Erlaubt ist ein halber Meter."
+          },
+          "steep": {
+            "title": "Der steile Ball: 36 m",
+            "setting": "24 m/s, 64°, dieselbe Luft.",
+            "reads": "McLeod und Dienes: Im zweiten Versuch flog dieser Ball 36 m weit.",
+            "why": "Prüft gegen einen wirklichen Flug. Die Rechnung kommt auf 34.9 m, 3 % weniger; wie stark die Luft gerade diesen Ball bremste, steht nicht dort. Erlaubt: 4 %."
+          },
+          "no_air": {
+            "title": "Derselbe ohne Luft: 46 m",
+            "setting": "24 m/s, 64°, keine Luft.",
+            "reads": "McLeod und Dienes: Auf einer Parabel wären es rund 46 m gewesen.",
+            "why": "Prüft den Flug ohne das Bremsen. Erlaubt ist ein halber Meter."
+          },
+          "even": {
+            "title": "Das Bild steigt gleichmässig: 33 cm pro Sekunde",
+            "setting": "21.0 m/s, 45°, keine Luft; der Ball landet genau beim Läufer, der stehen bleibt.",
+            "reads": "Chapman, nach McLeod und Dienes: Das Bild wird genau dann weder schneller noch langsamer, wenn der Fänger dort steht, wo der Ball herunterkommt.",
+            "why": "Prüft kurz vor dem Fangen, ob das Bild noch gleich schnell steigt wie am Anfang. Erlaubt: 10⁻⁹.",
+            "step": "Der Ball ist T lang in der Luft. Seine Höhe ist g·t·(T − t)/2, sein Abstand vom Landeort v·cos α·(T − t). Geteilt kürzt sich T − t weg, es bleibt g·t/(2·v·cos α)."
+          },
+          "meets": {
+            "title": "Die Regel führt zum Ball: 0 m daneben",
+            "setting": "Der weite Ball, der Läufer nach der Regel.",
+            "reads": "McLeod und Dienes: Wer so läuft, kommt in dem Augenblick am Ort vorbei, in dem der Ball ankommt, wie stark die Luft auch bremst.",
+            "why": "Prüft, wie weit der Läufer im Augenblick der Landung vom Ball entfernt ist. Erlaubt: 1 cm."
+          }
+        }
+      },
+      "symbols": {
+        "outfielder_x": "Ort, an dem der Ball herunterkommt",
+        "outfielder_a": "Beschleunigung des Balls",
+        "outfielder_v": "Tempo des Balls",
+        "outfielder_alpha": "Steilheit des Wurfs",
+        "outfielder_g": "Fallbeschleunigung",
+        "outfielder_k": "Bremsen der Luft",
+        "outfielder_beta": "Blickwinkel zum Ball",
+        "outfielder_t": "Zeit"
+      }
+    }
+  }
+}

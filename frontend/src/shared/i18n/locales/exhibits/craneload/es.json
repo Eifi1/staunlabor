@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "craneload": {
+      "at": {
+        "crane": "Arriba, el carro de una grúa corre por su carril: es el pequeño vagón del que cuelga el cable. Abajo, en el cable, cuelga la carga. Cuando el carro arranca, la carga primero se queda atrás, luego va hacia delante y sigue oscilando de un lado a otro.",
+        "wait": "Ahora el carro arranca de otra manera: al principio solo a la mitad de la velocidad. Espera a que la carga haya oscilado una vez hacia delante y entonces añade la otra mitad. En el modelo la carga cuelga ahora del todo quieta, aunque la grúa se mueve; en las grúas reales aún oscila un poco."
+      },
+      "view_scene": "Una grúa vista de lado: arriba el carro en su carril, debajo la carga en el cable, cada uno con una flecha para su velocidad",
+      "view_swing": "Cuánto va la carga por delante o por detrás del carro, a lo largo del tiempo",
+      "view_parts": "La oscilación del primer impulso, la del segundo y las dos juntas",
+      "view_wait": "Lo que queda de la oscilación según la espera, con dos y con tres impulsos",
+      "scene": {
+        "trolley": "Carro: {{speed}} m/s",
+        "load": "Carga: {{speed}} m/s"
+      },
+      "chart": {
+        "now": "la carga con sus impulsos",
+        "one": "la carga tras un único impulso",
+        "ahead": "Carga delante (+) o detrás (−) del carro, en cm",
+        "time": "Tiempo (s)",
+        "caption": "Cuánto va la carga por delante o por detrás del carro. En puntos, los impulsos; la línea vertical continua es el momento de la imagen.",
+        "first": "solo el primer impulso",
+        "second": "solo el segundo impulso",
+        "both": "los dos juntos",
+        "axes": "Carga delante (+) o detrás (−) (cm), tiempo (s)",
+        "two": "dos impulsos",
+        "three": "tres impulsos",
+        "left": "Lo que queda de la oscilación, en %",
+        "wait": "Espera, en medias oscilaciones"
+      },
+      "play": {
+        "title": "Arrancar",
+        "hint": "«Arrancar» pone el carro en marcha. Con «A mano» decide usted cuándo llega el segundo impulso; a los 5 s llega solo. Cualquier cambio devuelve la grúa al principio.",
+        "drive": "Arrancar",
+        "by_hand": "A mano",
+        "push_now": "Segundo impulso, ahora",
+        "ways": {
+          "one": "De un impulso",
+          "half": "Dos, a media oscilación",
+          "three": "Tres impulsos"
+        },
+        "caption": "La imagen viaja con el carro; el carril y el suelo pasan de largo. Las marcas del suelo están a 1 m una de otra. El cable y la oscilación están a escala; el carro y la carga, dibujados más grandes. A trazos: donde cuelga el cable en reposo.",
+        "pushes": "Número de impulsos",
+        "pushes_hint": "Dos impulsos dan la mitad de la velocidad cada uno; tres, un cuarto, la mitad y un cuarto",
+        "wait_s": "Espera entre los impulsos",
+        "wait_s_hint": "Solo cuenta a partir de dos impulsos",
+        "rope_m": "Longitud del cable",
+        "rope_m_hint": "Desde el carro hasta el centro de la carga",
+        "speed_m_s": "Velocidad final",
+        "speed_m_s_hint": "A esta velocidad va el carro tras el último impulso",
+        "half_swing": "Media oscilación dura",
+        "one_go": "Amplitud tras un único impulso",
+        "left": "Amplitud tras todos los impulsos",
+        "share": "Parte de la del impulso único",
+        "lean": "Inclinación del cable entonces",
+        "later": "El carro llega más tarde en",
+        "status": {
+          "ready": "El carro y la carga están parados.",
+          "behind": "Impulso {{made}} de {{all}} dado. El carro va a {{speed}} m/s; la carga está {{cm}} cm por detrás.",
+          "ahead": "Impulso {{made}} de {{all}} dado. El carro va a {{speed}} m/s; la carga está {{cm}} cm por delante.",
+          "one": "Velocidad plena de un impulso. La carga oscila {{cm}} cm hacia cada lado.",
+          "still": "Velocidad plena, y la carga cuelga quieta: oscila menos de 1 cm.",
+          "swings": "Velocidad plena. La carga oscila {{cm}} cm hacia cada lado. Tras un único impulso serían {{one}} cm."
+        }
+      },
+      "model": {
+        "intro": "La carga en su cable es un péndulo cuyo punto de apoyo se mueve. Cuando la velocidad del carro sube de golpe, la carga todavía va despacio. Se queda atrás, y el cable inclinado tira de ella hacia delante: vista desde el carro en marcha, oscila como cualquier péndulo.",
+        "half": "Para media oscilación, ir detrás del carro y volver a estar debajo, un péndulo necesita un tiempo que solo depende del cable. Lo que pesa la carga no influye en este modelo.",
+        "half_numbers": "Con 5,5 m de cable son 2,35 s; con 12 m, ya 3,47 s. Con un cable cuatro veces más largo se tarda el doble.",
+        "push": "Tras un impulso, la carga oscila alrededor del punto bajo el carro. El signo menos dice: primero hacia atrás.",
+        "left": "Cada impulso trae su propia oscilación, y se suman. Con dos impulsos iguales queda esta amplitud. Si se espera exactamente media oscilación, es cero.",
+        "caption": "Con una espera de media oscilación (1,0), dos impulsos y tres impulsos dan cero. A su lado, tres impulsos siguen cerca de cero durante más tiempo. El punto es su ajuste, si tiene más de un impulso y espera como mucho una oscilación entera.",
+        "exact": "¿Con qué exactitud hay que acertar? Si la espera se desvía un 10 %, con dos impulsos queda el 16 % de la oscilación. Queda menos del 5 % solo si se acierta con un margen del 3 %.",
+        "three": "Con tres impulsos, un cuarto, la mitad y un cuarto, es más fácil: un 10 % de desvío deja solo el 2 %, y hasta un 14 % de desvío queda menos del 5 %. A cambio, arrancar dura el doble.",
+        "brake": "Frenar es lo mismo al revés. Para la carga que viaja quieta, un impulso de freno es un impulso hacia atrás, y dos medios, separados media oscilación, la dejan quieta también al parar.",
+        "real": "En las grúas reales queda algo. Investigadores de Atlanta hicieron que una grúa industrial diera sus impulsos según esta idea: la carga osciló menos del 20 % de lo que oscilaba sin ella. En un ensayo posterior, doce personas sin práctica llevaron una carga entre obstáculos, con un cable de unos 5,5 m. A mano tardaron 140 s de media; con un mando que partía cada orden en dos impulsos, 32 s.",
+        "to_resonance": "Los impulsos a compás también pueden aumentar una oscilación:",
+        "to_damper": "Un peso que él mismo frena una oscilación:",
+        "to_crane": "Por qué la grúa no se cae mientras tanto:"
+      },
+      "computed": {
+        "pendulum": "La página calcula el péndulo para oscilaciones pequeñas. Dos puntos sobre la q significan aceleración. Un impulso es una aceleración a tan breve que la velocidad del carro da un salto.",
+        "sum": "Entre medias el carro avanza de manera uniforme y a es cero. Por eso hay una fórmula directa para cada momento: las oscilaciones de todos los impulsos dados hasta entonces, sumadas.",
+        "arrows": "Lo que queda al final es una suma de flechas. Cada impulso es una flecha, tan larga como su parte y girada tanto como ha avanzado la oscilación desde el primer impulso. Dos medias flechas en sentidos opuestos se anulan.",
+        "tested": "Como prueba se calculó paso a paso el péndulo completo, sin la simplificación. Con dos impulsos separados media oscilación queda entonces menos del 1 % de la oscilación, también con el cable más corto y la velocidad más alta.",
+        "left_out": "Se ha dejado fuera: el rozamiento y el aire (una carga real se calma sola con el tiempo), el tiempo que necesita el motor para un impulso, el tirón de la carga sobre el carro, el gancho como segundo péndulo bajo el cable, subir y bajar la carga por el camino, y el viento."
+      },
+      "sweet": {
+        "answer": "Arrancando a la mitad de la velocidad y esperando a que la carga haya oscilado una vez hacia delante y esté otra vez bajo el carro. Ese es el momento de añadir la otra mitad.",
+        "speeds": "Fíjese en las dos flechas. El carro va a 0,75 m/s y la carga, al principio, va demasiado despacio. Después pasa bajo el carro a 1,5 m/s, pues ahí es donde un péndulo va más rápido: le sobra tanta velocidad como le faltaba al principio. Exactamente así de rápido va el carro tras el segundo impulso. Los dos van igual de rápido, la carga cuelga justo bajo el carro y ya nada la hace oscilar.",
+        "caption": "El segundo impulso (segunda línea de puntos) produce la misma oscilación que el primero, media oscilación más tarde. Donde una va hacia delante, la otra va hacia atrás.",
+        "price": "El precio es un poco de tiempo: con 5,5 m de cable el carro llega 1,18 s más tarde que si hubiera arrancado de un impulso. Quienes tienen práctica a veces logran también a mano que la carga oscile poco, pulsando el botón varias veces en el momento justo."
+      },
+      "symbols": {
+        "q": "cuánto va la carga por delante del carro (menos: por detrás)",
+        "dv": "cuánto más rápido hace ir al carro el impulso",
+        "omega": "ritmo del péndulo, raíz de g/L",
+        "t": "tiempo desde el impulso",
+        "T": "duración de una oscilación entera",
+        "L": "longitud del cable",
+        "g": "aceleración de la gravedad",
+        "tau": "espera entre los impulsos",
+        "A": "amplitud de la carga tras los dos impulsos",
+        "v": "velocidad final del carro",
+        "a": "aceleración del carro",
+        "V": "lo que queda de la oscilación de un único impulso, como parte",
+        "CS": "los dos lados de la flecha suma",
+        "Ai": "parte del impulso número i",
+        "ti": "momento del impulso número i"
+      }
+    },
+    "checks": {
+      "cases": {
+        "craneload": {
+          "half": {
+            "title": "Media oscilación: 2,35 s",
+            "setting": "Cable 5,5 m, un único impulso.",
+            "reads": "Wikipedia: una oscilación pequeña dura 2π por la raíz de la longitud entre la aceleración de la gravedad, la ley de Huygens.",
+            "why": "Comprueba el ritmo en el propio movimiento: busca el momento en que la carga está otra vez bajo el carro."
+          },
+          "still": {
+            "title": "Dos mitades se anulan",
+            "setting": "Cable 5,5 m, dos impulsos, media oscilación entre ellos.",
+            "reads": "Singh y Singhose: el segundo golpe anula la oscilación lo antes posible si llega medio período después del primero. Wikipedia: dos medios escalones, separados medio período, se anulan por completo.",
+            "why": "Comprueba el truco de la página. No debe quedar nada."
+          },
+          "two": {
+            "title": "Dos impulsos: margen de 0,06",
+            "setting": "Cable 5,5 m, dos impulsos, media oscilación entre ellos.",
+            "reads": "Manning: queda menos del 5 % de la oscilación si el ritmo se desvía como mucho un 3 %, una banda de 0,06.",
+            "why": "Comprueba con qué rapidez vuelve la oscilación cuando el cable no encaja con la espera. La fuente da dos decimales, de ahí una tolerancia del 8,4 %."
+          },
+          "three": {
+            "title": "Tres impulsos: margen de 0,29",
+            "setting": "Cable 5,5 m, tres impulsos, media oscilación entre cada dos.",
+            "reads": "Manning: con la serie que perdona mejor los errores es un 14,5 % hacia cada lado, una banda de 0,29.",
+            "why": "Comprueba las partes un cuarto, la mitad, un cuarto. La fuente da dos decimales, de ahí una tolerancia del 1,8 %."
+          },
+          "swing": {
+            "title": "Un único impulso: 1,12 m de amplitud",
+            "setting": "Cable 5,5 m, 1,5 m/s de un impulso.",
+            "reads": "Sorensen, Singhose y Dickerson calculan la grúa como un péndulo, con la distancia horizontal entre la carga y su punto de apoyo.",
+            "why": "Comprueba el tamaño de la oscilación, del que dependen todas las demás cifras de la página.",
+            "step": "Justo tras el impulso, a la carga le falta v respecto al carro, y esa es su velocidad más alta en la oscilación. Esa velocidad es amplitud por ritmo, y el ritmo es la raíz de g/L. Así que la amplitud es v por la raíz de L/g, 1,5 por 0,7488. La página busca la mayor distancia en todo el recorrido."
+          },
+          "later": {
+            "title": "Dos impulsos cuestan 1,18 s",
+            "setting": "Cable 5,5 m, dos impulsos, media oscilación entre ellos.",
+            "reads": "Manning: la orden se alarga en la duración de la serie de impulsos.",
+            "why": "Comprueba el recorrido del carro.",
+            "step": "Durante la espera el carro va a la mitad de la velocidad y pierde la mitad del camino. Recuperarlo a velocidad plena le cuesta la mitad de la espera: 2,352 s entre 2. La página compara los caminos a los 10 s."
+          }
+        }
+      },
+      "symbols": {
+        "craneload_half": "media oscilación",
+        "craneload_L": "longitud del cable",
+        "craneload_g": "aceleración de la gravedad",
+        "craneload_A": "amplitud de la carga tras los impulsos",
+        "craneload_I": "anchura de la banda en torno al ritmo justo en la que queda menos del 5 %, como parte",
+        "craneload_v": "velocidad final del carro",
+        "craneload_d": "retraso del carro"
+      }
+    }
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "applause": {
+      "at": {
+        "hall": "Tras un buen concierto, el aplauso crepita: todos aplauden deprisa y sin orden. De pronto, toda la sala aplaude a compás. Nadie lo ha marcado, y al cabo de un rato vuelve a perderse.",
+        "play": "Aquí hay mil personas en una sala. Cada una tiene su propio ritmo y se adapta un poco a lo que oye de todas las demás. Primero aplauden deprisa, luego a la mitad de velocidad y después cada vez más rápido. Esa velocidad la fijamos nosotros. El compás no lo fija nadie."
+      },
+      "view_hall": "A la izquierda, la sala con la gente aplaudiendo; a la derecha, todos como puntos en una esfera de reloj",
+      "view_chart": "Cuántos aplaudieron a la vez en los últimos diez segundos y hasta qué punto iban a compás",
+      "view_trade": "El compás y el número de palmadas según la velocidad del aplauso",
+      "play": {
+        "title": "Una sala sin director",
+        "hint": "Observe y escuche un aplauso completo, de 34 segundos. Después haga que la sala aplauda solo deprisa o solo a la mitad, y cambie cuánto se escuchan unos a otros.",
+        "mode": "Velocidad",
+        "modes": {
+          "evening": "Aplauso completo",
+          "fast": "Rápido",
+          "half": "A la mitad"
+        },
+        "count": "Personas",
+        "again": "Otro público",
+        "heed": "Escucharse unos a otros",
+        "heed_hint": "Tantas palmadas por segundo acelera quien va un cuarto de palmada por detrás cuando todos los demás aplauden exactamente a la vez. Con 0 nadie escucha a los demás.",
+        "spread": "Dispersión de los ritmos",
+        "spread_hint": "Unas dos de cada tres personas no se apartan más que esto del ritmo medio.",
+        "rate": "Ritmo rápido",
+        "rate_hint": "Palmadas por segundo, de media entre todos. «A la mitad» es la mitad de ese valor.",
+        "sound_hint": "Un ruido que crece con cada palmada. No suena como una sala real.",
+        "caption": "A la izquierda: cabezas y manos. A la derecha, cada persona es un punto en una esfera que gira al ritmo medio: quienes aplauden a la vez están en el mismo sitio. Cuanto más larga la flecha azul, más a compás van.",
+        "order_tile": "A compás, media de 3 s",
+        "claps_tile": "Palmadas por persona y segundo",
+        "spread_tile": "Dispersión de los ritmos ahora",
+        "limit_tile": "Escucha que necesita ahora un compás",
+        "status": {
+          "alone": "Nadie escucha a los demás. Cada persona aplaude a su propio ritmo y no surge ningún compás.",
+          "start": "Cada uno aplaude como quiere.",
+          "beat": "La sala aplaude a compás: {{order}} % de acuerdo, con {{pace}} palmadas por segundo.",
+          "some": "Una parte aplaude a compás: {{order}} % de acuerdo. En una sala muy grande, a esta velocidad se llegaría con el tiempo al {{settles}} %.",
+          "soon": "Todos aplauden aún sin orden. Pero a esta velocidad puede surgir un compás: en una sala muy grande se llegaría con el tiempo al {{settles}} % de acuerdo.",
+          "fading": "Hay algo de acuerdo: {{order}} %. Con {{pace}} palmadas por segundo los ritmos se dispersan demasiado: en una sala muy grande no duraría ningún compás.",
+          "scattered": "Todos aplauden sin orden. Con {{pace}} palmadas por segundo los ritmos se dispersan demasiado para que haya compás."
+        }
+      },
+      "chart": {
+        "time": "segundos",
+        "share": "por ciento",
+        "claps": "cuántos aplauden a la vez",
+        "order": "acuerdo",
+        "caption": "Cada barra cuenta una veinticincoava de segundo. El ruido continuo se convierte en golpes separados, con silencio entre ellos."
+      },
+      "trade": {
+        "pace": "palmadas por segundo",
+        "percent": "por ciento",
+        "order": "acuerdo en una sala muy grande",
+        "claps": "número de palmadas, comparado con el rápido",
+        "caption": "Con sus valores. Los puntos: a la mitad de velocidad y a la velocidad entera."
+      },
+      "sweet": {
+        "half": "El truco es la mitad de velocidad. Quien omite una palmada de cada dos reduce también a la mitad la diferencia con su vecina: en vez de 4 y 5 palmadas por segundo son 2 y 2,5. Escucharse compensa las diferencias pequeñas, no las grandes.",
+        "numbers": "En nuestra sala los ritmos del aplauso rápido se dispersan 0,58 palmadas por segundo. Un compás necesitaría entonces una escucha de 0,93, y la gente solo tiene 0,65. A la mitad de velocidad bastan 0,46. Unos diez segundos después del cambio, el compás está ahí.",
+        "again": "Pero a compás solo hay la mitad de palmadas, y de media el aplauso suena más flojo. Así explican los investigadores que lo midieron por qué se pierde el compás: el público entusiasmado quiere hacer más ruido, aplaude más deprisa y los ritmos vuelven a separarse. Aquí un compás solo dura hasta 2,8 palmadas por segundo. Las dos cosas a la vez, fuerte y a compás, solo son posibles en este modelo si la gente se escucha más.",
+        "learnt": "¿Cómo sabe un público que tiene que ir más despacio? El modelo no lo dice. Los investigadores suponen que hay que conocer el juego. En Rumanía y Hungría, donde grabaron, era cosa de todos los días; en otros lugares era raro.",
+        "metronomes": "Los metrónomos encuentran su compás a través de una tabla que se mueve:",
+        "firefly": "Las luciérnagas, si todas van igual de rápido, no necesitan ir a la mitad:"
+      },
+      "model": {
+        "intro": "Imagine para cada persona una aguja que gira. Cuando apunta hacia arriba, la persona da una palmada. Cada aguja gira a su propio ritmo y se ve atraída un poco hacia las demás. Este modelo es de Yoshiki Kuramoto. Zoltán Néda y sus colegas lo aplicaron al aplauso en el año 2000.",
+        "turning": "Así de rápido gira una aguja: a su propio ritmo, más un tirón hacia la dirección media de todas. Quien va por detrás acelera, quien va por delante frena. El tirón crece con el acuerdo: cuantos más se han sumado, más arrastran a los demás.",
+        "order": "La media de todas las agujas es también una flecha. Su longitud es el acuerdo: 1 si todos aplauden a la vez, cerca de 0 si se reparten por igual.",
+        "limit_intro": "Que surja un compás depende de un pulso entre la escucha y la dispersión de los ritmos. El modelo de Kuramoto da el límite exacto para una sala sin fin.",
+        "limit": "Así de fuerte tiene que ser como mínimo la escucha. El límite crece con la dispersión. Mitad de velocidad significa mitad de dispersión y, por tanto, mitad de límite.",
+        "settled": "Por encima del límite se alcanza un acuerdo fijo, el r que resuelve esta ecuación. A la mitad de velocidad y con los valores del inicio es el 81 %. El resto falta porque los más rápidos van algo adelantados dentro del compás, y los más rápidos y los más lentos de todos no logran seguirlo.",
+        "measured": "Los investigadores midieron a 73 escolares que aplaudían de uno en uno. En su gráfico leemos unas 4 palmadas por segundo en el aplauso rápido y 2 en el lento. La dispersión del lento era incluso 2,5 veces menor, no solo la mitad como aquí."
+      },
+      "computed": {
+        "system": "El ordenador calcula una ecuación por persona, mil a la vez, 50 veces por segundo. Como todos escuchan solo la flecha común, basta con hallarla unas pocas veces por paso, sin comparar cada pareja.",
+        "step": "Un paso según Runge y Kutta: se pregunta cuatro veces a qué velocidad gira la aguja, y la media ponderada la hace avanzar.",
+        "evening": "«Aplauso completo» sigue un plan: 6 segundos deprisa, 12 segundos a la mitad y luego 16 segundos acelerando por igual hasta la velocidad inicial. También los investigadores impusieron el cambio en su simulación. El ordenador saca los ritmos propios de una campana de Gauss.",
+        "paper": "La dispersión del 14,5 % del ritmo la hemos tomado de su simulación con 70 personas. No hemos encontrado ninguna medición de cuánto se escucha la gente en una sala. Nuestro 0,65 está elegido para que deprisa no surja un compás y despacio sí.",
+        "left_out": "No se tiene en cuenta: una palmada es un golpe breve y no un tirón que actúa sin parar. A los vecinos se les oye más que a la última fila, el sonido tarda en cruzar la sala y nadie mantiene su ritmo con exactitud."
+      },
+      "symbols": {
+        "theta": "ángulo de la aguja de la persona i; arriba del todo da la palmada",
+        "t": "tiempo, s",
+        "s": "velocidad como parte de la rápida: 1 o la mitad",
+        "omega": "ritmo rápido propio de la persona i, rad/s (una palmada son 2π)",
+        "K": "cuánto se escuchan unos a otros, rad/s; el control muestra K dividido por 2π",
+        "r": "acuerdo, de 0 a 1",
+        "psi": "dirección de la flecha media",
+        "N": "número de personas",
+        "Kc": "escucha mínima con la que surge un compás, rad/s",
+        "sigma": "dispersión de los ritmos rápidos (desviación típica), rad/s",
+        "g": "campana de Gauss de los ritmos en torno a su centro, s",
+        "angle": "ángulo que alguien va por delante del compás",
+        "now": "ángulo de una aguja en el instante t",
+        "h": "duración de un paso, 0,02 s",
+        "k": "las cuatro velocidades de giro que se piden en un paso, rad/s"
+      }
+    },
+    "checks": {
+      "cases": {
+        "applause": {
+          "limit": {
+            "title": "Cuánta escucha hace falta",
+            "setting": "1000 personas, todas deprisa: 4 palmadas por segundo, dispersión 14,5 %.",
+            "reads": "Wikipedia, modelo de Kuramoto: el límite es 2 dividido por π y por la altura de la campana en su centro.",
+            "why": "Comprueba el límite del aplauso rápido: 0,926 palmadas por segundo. La sala solo escucha con 0,65, por eso no surge ningún compás."
+          },
+          "paper": {
+            "title": "La simulación de los investigadores",
+            "setting": "70 personas, rápido 1 palmada por segundo, dispersión 1/6,9 de ello, escucha 0,127; puesto a la mitad de velocidad.",
+            "reads": "Néda y otros, 2000, ecuación 4 y sección V: con estos números todos aplauden sin orden, y al reducir a la mitad surge el compás.",
+            "why": "Comprueba el límite a la velocidad rápida con su ecuación: 0,231, más que el 0,127 de la sala. A la mitad es 0,116, es decir, menos. Para la escucha, los investigadores dan 0,8 por segundo. Según nuestra lectura, eso solo encaja con su ecuación si está en rad/s y el límite, en cambio, en palmadas por segundo: 0,8/2π = 0,127."
+          },
+          "settled": {
+            "title": "Hasta dónde llega el acuerdo",
+            "setting": "1000 personas, a la mitad: 2 palmadas por segundo, dispersión 14,5 %, escucha 0,65.",
+            "reads": "Wikipedia, modelo de Kuramoto: la ecuación del acuerdo que se alcanza en una sala sin fin.",
+            "why": "Comprueba su solución, 0,812. A mano se introduce r en la ecuación una y otra vez hasta que ya no cambia. La página lo busca partiendo por la mitad."
+          },
+          "near": {
+            "title": "Justo por encima del límite",
+            "setting": "1000 personas, a la mitad, escucha 0,467: un uno por ciento por encima del límite.",
+            "reads": "Wikipedia, modelo de Kuramoto: justo por encima del límite, el acuerdo crece con la raíz de la distancia a él.",
+            "why": "Comprueba esta aproximación: 0,177 a mano, 0,175 en la página. Con solo un uno por ciento por encima del límite ya hay un 18 % de acuerdo. Se admite un 2 %, porque la aproximación solo es exacta muy cerca del límite."
+          },
+          "crowd": {
+            "title": "Mil personas, paso a paso",
+            "setting": "1000 personas, a la mitad, escucha 0,65; medido tras 20 segundos.",
+            "reads": "Wikipedia, modelo de Kuramoto: el acuerdo en una sala sin fin.",
+            "why": "Comprueba la simulación, de media sobre tres públicos: 0,805 frente a 0,812. Se admite un 3 %, porque mil ritmos sacados al azar nunca dan exactamente la campana."
+          },
+          "quieter": {
+            "title": "A compás hay menos palmadas",
+            "setting": "1000 personas, a la mitad, medido tras 20 segundos.",
+            "reads": "Néda y otros, 2000: el aplauso baja de media porque a compás hay menos palmadas por segundo.",
+            "why": "Comprueba las palmadas por persona y segundo: 1,97 contadas frente a 2. Se admite un 2 %, porque los tres segundos del recuento no acaban con una palmada.",
+            "step": "Deprisa son 4 palmadas por segundo. Con el doble de espera entre dos palmadas queda la mitad: 4 / 2 = 2."
+          }
+        }
+      },
+      "symbols": {
+        "applause_kc": "escucha mínima con la que surge un compás, palmadas por segundo",
+        "applause_g0": "altura de la campana en su centro, s",
+        "applause_D": "dispersión de los ritmos, rad/s",
+        "applause_r": "acuerdo, de 0 a 1",
+        "applause_k": "cuánto se escuchan unos a otros, palmadas por segundo",
+        "applause_g": "campana de Gauss de los ritmos en torno a su centro, s",
+        "applause_theta": "ángulo que alguien va por delante del compás",
+        "applause_mu": "cuánto supera la escucha el límite, como parte de este",
+        "applause_g2": "curvatura de la campana en su centro, s³",
+        "applause_rbar": "acuerdo, media de tres públicos",
+        "applause_ri": "acuerdo del público i",
+        "applause_i": "número del público, de 1 a 3",
+        "applause_n": "palmadas por persona y segundo",
+        "applause_s": "velocidad como parte de la rápida, aquí la mitad",
+        "applause_f": "ritmo rápido, palmadas por segundo"
+      }
+    }
+  }
+}

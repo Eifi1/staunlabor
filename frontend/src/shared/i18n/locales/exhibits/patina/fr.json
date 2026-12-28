@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "patina": {
+      "at": {
+        "roof": "Un toit de cuivre neuf a un éclat rougeâtre. Il brunit bientôt et reste longtemps ainsi. Ce n’est qu’après des années ou des décennies qu’il devient vert, et ensuite son aspect ne change presque plus.",
+        "page": "Ici, trois cents ans passent en vingt secondes. À gauche se trouve la maison, à droite une coupe très agrandie de son toit : en bas le cuivre, dessus une couche brune et une couche verte, épaisses ensemble d’une fraction de millimètre."
+      },
+      "view_roof": "Maison au toit de cuivre et coupe agrandie du toit : cuivre, couche brune, couche verte",
+      "view_chart": "Diagramme : cuivre perdu, couche brune et couche verte sur trois cents ans ; les courbes montent d’abord vite, puis plus lentement ou plus du tout",
+      "view_slower": "Barres : années qu’il faut à l’air de la ville pour le 1er, 5e, 10e, 20e et 30e micromètre de cuivre ; chaque barre dépasse la précédente",
+      "play": {
+        "title": "Laisser vieillir le toit",
+        "hint": "Laissez défiler les années et observez la couche verte. Changez ensuite de lieu ou laissez la pluie emporter plus de cuivre.",
+        "place": "Où se trouve la maison ?",
+        "places": {
+          "industry": "Lieu industriel",
+          "town": "Ville",
+          "country": "Campagne"
+        },
+        "years": "Âge du toit",
+        "years_unit": "ans",
+        "runoff": "Cuivre emporté par la pluie",
+        "runoff_unit": "g/m² par an",
+        "runoff_hint": "À Stockholm, on a mesuré de 1,0 à 1,5 g/m² par an. On suppose ici 1,3 pour les trois lieux ; là où il pleut peu, c’est sans doute moins.",
+        "ratio": "Couche verte par rapport à la brune",
+        "ratio_hint": "L’épaisseur de la couche verte divisée par celle de la brune. Sur une tôle de cuivre pure et moderne, c’est environ 1,1 ; sur huit toits anciens, de 1,1 à 10,6.",
+        "caption": "À droite, la coupe : la barre verticale à côté donne l’échelle, qui change avec l’épaisseur. En tirets : jusqu’où montait le cuivre quand le toit était neuf. Les teintes sont choisies librement.",
+        "chart_caption": "La ligne pointillée est à 12 µm : à partir de cette épaisseur, la couche verte cache entièrement la brune. Les mesures ont duré au plus un peu plus de dix ans ; tout le reste prolonge la même formule.",
+        "status": {
+          "fresh": "Le cuivre est neuf et brille. Qu’en fera l’air ?",
+          "darkens": "Année {{years}} : le cuivre fonce. La couche brune mesure {{brown}} µm ; à partir de {{dark}} µm, elle est aussi foncée que possible.",
+          "brown": "Année {{years}} : le brun n’est pas encore caché. La couche verte qui le recouvre mesure {{layer}} µm ; il en faut {{cover}} µm. Dans le modèle, elle y arrive après environ {{green}} ans.",
+          "brown_never": "Année {{years}} : la couche verte mesure {{layer}} µm. Dans le modèle, elle n’atteint jamais {{cover}} µm, car la pluie emporte trop de cuivre.",
+          "green": "Année {{years}} : le toit est tout vert. L’année à venir coûtera encore {{coming}} µm de cuivre, dont {{washed}} µm partent avec la pluie.",
+          "steady_green": "Année {{years}} : le toit est vert et la couche ne grandit plus. Ce que l’air prend encore au cuivre, la pluie l’emporte.",
+          "steady_bare": "Année {{years}} : la couche ne grandit plus, la pluie emporte tout ce qui se forme. Le vert en reste à {{layer}} µm ; pour tout couvrir, il en faudrait {{cover}} µm."
+        },
+        "tiles": {
+          "green": "Couche verte",
+          "brown": "Couche brune",
+          "loss": "Cuivre perdu",
+          "coming": "Perte de l’année à venir",
+          "covered": "Tout vert après",
+          "steady": "La couche ne grandit plus après"
+        },
+        "never": "jamais dans le modèle",
+        "beyond": "pas en {{years}} ans"
+      },
+      "scene": {
+        "green": "couche verte : {{um}} µm",
+        "brown": "couche brune : {{um}} µm",
+        "copper": "cuivre",
+        "once": "surface d’origine ; {{um}} µm perdus"
+      },
+      "chart": {
+        "loss": "cuivre perdu",
+        "green": "couche verte",
+        "brown": "couche brune",
+        "axis_x": "âge du toit en années"
+      },
+      "slower": {
+        "axis_y": "années pour ce seul micromètre",
+        "axis_x": "quel micromètre de cuivre",
+        "caption": "Le temps qu’il faut dans le modèle à l’air de la ville pour un seul micromètre de cuivre : un peu plus de six mois pour le premier, presque cinq ans pour le trentième."
+      },
+      "model": {
+        "intro": "L’air, l’eau et la pollution transforment le cuivre à sa surface. L’essentiel de ce qui se forme y reste accroché et protège le cuivre dessous : plus il y en a déjà, plus la suite est lente.",
+        "loss": "Voici le cuivre consommé après le temps t. Comme n est inférieur à 1, chaque année coûte moins que la précédente : en ville, la première prend 1,37 µm, la centième seulement 0,2 µm environ.",
+        "brown": "D’abord, le cuivre s’unit à l’oxygène et forme de la cuprite, Cu₂O. Cette couche, brune à noire, repose toujours directement sur le métal.",
+        "green": "Le vert pousse par-dessus. Dans un air chargé de dioxyde de soufre, c’est surtout de la brochantite, Cu₄SO₄(OH)₆ : du cuivre avec du soufre, de l’oxygène et de l’hydrogène venus de la pluie et de l’air. Elle est verte parce qu’il y manque deux électrons au cuivre ; dans la cuprite brune, il n’en manque qu’un.",
+        "balance": "Ce qui reste du cuivre consommé, une fois que la pluie a pris sa part, se trouve dans les deux couches. Elles sont plus épaisses que le cuivre dont elles sont issues : 1 µm de cuivre donne 1,64 µm de couche brune ou 4,0 µm de couche verte.",
+        "cover": "Voilà pourquoi le toit est d’abord brun, puis vert : 0,8 µm suffisent pour le brun complet, atteint en ville dès les six premiers mois. Le vert doit mesurer 12 µm pour que rien ne transparaisse, et cela prend 34 ans dans le modèle.",
+        "verdigris": "Ce n’est pas du vert-de-gris, même si on l’appelle souvent ainsi. Le vrai vert-de-gris se forme avec de l’acide acétique et se dissout dans l’eau ; la patine d’un toit, presque pas.",
+        "others": "Le cuivre profite donc de sa patine. La rouille du fer, elle, est friable et ne protège guère.",
+        "link_rust": "Comment un autre métal protège le fer, c’est ce que montre"
+      },
+      "computed": {
+        "places": "Les trois lieux sont mesurés : en Macédoine du Nord, des plaques de cuivre sont restées dehors pendant des années, puis ont été pesées. A et n viennent des séries de Veles (industrie ; n = 0,76), Bitola (ville ; 0,673) et Demir Kapija (campagne ; 0,631). La première année, 1,12, 1,37 et 0,65 µm de cuivre y sont perdus.",
+        "swell": "Voilà combien de micromètres de couche donne un micromètre de cuivre. M vaut pour la quantité de minéral qui contient une mole de cuivre.",
+        "split": "Le rapport entre l’épaisseur de la couche verte et celle de la brune reste le même chaque année ; c’est une simplification. La pluie emporte autant chaque année : 1,3 g/m², soit 0,15 µm de cuivre.",
+        "steady": "À cet âge, le cuivre ne perd plus que ce que la pluie emporte. Ensuite, le modèle laisse la couche telle quelle. C’est notre hypothèse : avec 1,3 g/m² emportés par la pluie, personne n’a mesuré ces plaques aussi longtemps. Si, à la campagne, la pluie emporte 1,6 g/m² ou plus, cet âge arrive déjà dans les dix premières années, et ensuite le modèle perd plus de cuivre que les plaques mesurées.",
+        "numbers": "En ville, il y a après 10 ans 5,6 µm de brun et 6,2 µm de vert, après 100 ans 18 et 20 µm ; à partir de 280 ans, on en reste à 22 et 25 µm. Sur le lieu industriel, le toit est tout vert après 26 ans. À la campagne, si la pluie emporte 1,3 g/m², le vert s’arrête à 1,7 µm ; si elle n’en emporte que 0,3 g/m², le toit finit par verdir après 131 ans.",
+        "measured": "Ces années sont approximatives. Les 12 µm sont connus à ±2 µm près ; le toit en ville devient donc tout vert quelque part entre 24 et 46 ans. Une association néo-zélandaise de fabricants de toitures indique comme normaux 10 ans dans un air industriel, 5 au bord de la mer, 18 dans un milieu modéré et plus de 30 dans un milieu doux ; en certains lieux secs, dit-elle, le cuivre peut ne jamais verdir. La statue de la Liberté, érigée en 1886, était toute verte en 1906. Le cuivre réel est donc souvent plus rapide que le modèle, sans doute aussi parce qu’il paraît vert avant d’être entièrement couvert.",
+        "old": "Le cuivre ancien contient des grains étrangers plus gros, et sur huit toits historiques le vert était jusqu’à 10,6 fois plus épais que le brun. Avec ce rapport, le toit en ville n’a besoin que de 3,7 µm de cuivre au lieu de 9,7 et, dans le modèle, il est vert après 6 ans. Que le cuivre ancien ait verdi plus tôt, l’étude sur la couleur l’a constaté aussi. Sur les huit toits, on a mesuré de 8,7 à 42,5 µm de vert ; sur une église de la vieille ville de Stockholm, dont la tôle était dehors depuis environ cent ans, 17,4 µm. Avec son rapport de 1,6, le modèle donnerait 25 µm en ville après 100 ans.",
+        "left_out": "Non calculé : l’air marin et d’autres minéraux verts qui s’y forment ou naissent dans l’air propre ; que le rapport des couches change avec le temps ; la suie et la poussière ; la pente du toit ; traînées et taches. Les plaques ont été pesées avec leurs deux faces, alors qu’un toit n’est mouillé que par-dessus. Et quand on a posé les plaques de Veles, en 1984, l’air n’était sans doute pas celui d’aujourd’hui."
+      },
+      "sweet": {
+        "trick": "Le cuivre se protège lui-même. Ce qui s’est déjà formé se trouve entre l’air et le métal, et une couche plus épaisse laisse moins passer. Chaque micromètre de plus prend donc plus de temps que le précédent.",
+        "rate": "La même loi, vue du côté du rythme : plus il y a de cuivre C déjà consommé, plus la suite est lente. Quand il y en a deux fois plus, le rythme en ville tombe à 0,71 fois.",
+        "half": "Avec n = 0,5, ce serait exactement la moitié : épaisseur double, rythme deux fois moindre, comme pour une couche que tout doit traverser. Que n soit plus grand dans les mesures s’accorde avec une couche réelle, qui a des fissures et des pores et dont la pluie emporte une partie.",
+        "link_ice": "La glace d’un lac se freine elle-même de la même façon. C’est ce que montre"
+      },
+      "symbols": {
+        "C": "Cuivre consommé",
+        "A": "Perte de la première année",
+        "t": "Âge du toit (a : années)",
+        "n": "Exposant tiré des mesures, inférieur à 1",
+        "b": "Épaisseur de la couche brune",
+        "g": "Épaisseur de la couche verte",
+        "Zb": "Couche par cuivre pour le brun, 1,64",
+        "Zg": "Couche par cuivre pour le vert, 4,0",
+        "r": "Cuivre emporté par la pluie en un an",
+        "tstar": "Âge à partir duquel la couche ne grandit plus",
+        "Z": "Couche par cuivre",
+        "M": "Masse du minéral par mole de cuivre qu’il contient",
+        "MCu": "Masse molaire du cuivre, 63,546",
+        "rho": "Masse volumique du minéral : brun 6,14, vert 3,97",
+        "rhoCu": "Masse volumique du cuivre, 8,935"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "patina_C": "Cuivre consommé",
+        "patina_A": "Perte de la première année",
+        "patina_t": "Âge du toit (a : années)",
+        "patina_n": "Exposant tiré des mesures, inférieur à 1",
+        "patina_g": "Épaisseur de la couche verte",
+        "patina_Zb": "Couche par cuivre pour le brun, 1,64",
+        "patina_Zg": "Couche par cuivre pour le vert, 4,0",
+        "patina_r": "Cuivre emporté par la pluie en un an",
+        "patina_tstar": "Âge à partir duquel la couche ne grandit plus",
+        "patina_q": "Couche verte par rapport à la brune, g/b",
+        "patina_H": "Cuivre qui doit se trouver dans les couches"
+      },
+      "cases": {
+        "patina": {
+          "town": {
+            "title": "Mesuré à Bitola : 4,92 µm de cuivre en 6,5 ans",
+            "setting": "Ville, 2384 jours.",
+            "reads": "Le cuivre perdu.",
+            "why": "Vérifie la courbe de perte sur la dernière plaque de la série, 440 mg/dm². La formule de l’étude, utilisée ici, est 2 % en dessous ; 3 % sont admis."
+          },
+          "industry": {
+            "title": "Mesuré à Veles : 5,35 µm de cuivre en 8,7 ans",
+            "setting": "Lieu industriel, 3170 jours.",
+            "reads": "Le cuivre perdu.",
+            "why": "Vérifie la courbe du lieu industriel sur sa dernière plaque, 477,77 mg/dm². Ici, la formule de l’étude est 8,3 % trop haute ; 10 % sont admis."
+          },
+          "layer": {
+            "title": "Après 20 ans en ville : 9,1 µm de vert",
+            "setting": "Ville, 1,3 g/m² par an, rapport 1,1, 20 ans.",
+            "reads": "L’épaisseur de la couche verte.",
+            "why": "Vérifie tout le calcul, du cuivre à la couche, avec les formules et les masses volumiques des deux minéraux.",
+            "step": "Consommé : 1,365 · 20^0,673 = 10,25 µm. Dans la pluie : 20 · 0,1455 = 2,91 µm. Il reste 7,34 µm. 1,1 · 7,34 / (1/1,638 + 1,1/4,005) = 9,1 µm."
+          },
+          "green": {
+            "title": "Tôle neuve en ville : verte après 33,6 ans",
+            "setting": "Ville, 1,3 g/m² par an, rapport 1,1, 20 ans.",
+            "reads": "L’âge auquel la couche verte mesure 12 µm.",
+            "why": "Vérifie le chiffre principal de la page. Cet âge n’est pas mesuré ; il découle de quatre sources réunies.",
+            "step": "Il faut 12/4,005 + 12/(1,1 · 1,638) = 9,65 µm de cuivre. Après 33,6 ans, 14,55 µm sont consommés et 4,89 µm partis avec la pluie : il reste 9,65 µm."
+          },
+          "old": {
+            "title": "Avec le rapport d’un toit ancien : vert après 6,0 ans",
+            "setting": "Ville, 1,3 g/m² par an, rapport 10,6, 20 ans.",
+            "reads": "L’âge auquel la couche verte mesure 12 µm.",
+            "why": "Vérifie l’effet du rapport des couches. 10,6 est la moyenne au palais royal d’été de Prague, à ±6,1 près.",
+            "step": "Il faut 12/4,005 + 12/(10,6 · 1,638) = 3,69 µm de cuivre. Après 6,0 ans, 4,56 µm sont consommés et 0,87 µm partis avec la pluie : il reste 3,69 µm."
+          },
+          "steady": {
+            "title": "En ville, la couche grandit pendant 280 ans",
+            "setting": "Ville, 1,3 g/m² par an, rapport 1,1, 300 ans.",
+            "reads": "L’âge à partir duquel la couche ne grandit plus.",
+            "why": "Vérifie quand la perte égale ce que la pluie emporte. C’est calculé bien au-delà des mesures.",
+            "step": "0,673 · 1,365 / 0,1455 = 6,316. 6,316 à la puissance 1/0,327 = 280."
+          }
+        }
+      }
+    }
+  }
+}

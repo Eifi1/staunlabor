@@ -1,0 +1,152 @@
+{
+  "experiments": {
+    "shortestnet": {
+      "at": {
+        "task": "Cuatro pueblos están en las esquinas de un rectángulo. Se debe poder ir de cada uno a todos los demás, construyendo la menor carretera posible. Las carreteras también pueden cruzarse en campo abierto.",
+        "page": "Aquí usted mueve dos cruces y lee cuánta carretera necesita la red. O deja que lo haga una película de jabón: entre dos placas de vidrio con cuatro clavijas se contrae por sí sola."
+      },
+      "view_map": "Mapa: cuatro pueblos A a D en las esquinas de un rectángulo, unidos por dos cruces en el centro; en línea discontinua, tres lados del rectángulo",
+      "view_chart": "Gráfico: la longitud de la red para cada distancia entre los dos cruces, a la izquierda uno encima del otro, a la derecha uno al lado del otro; una bola muestra la red del mapa",
+      "play": {
+        "title": "Mover los cruces",
+        "hint": "Separe los cruces y fíjese en la longitud. Luego ponga en marcha la película de jabón. Pruebe también con un rectángulo que no sea del todo cuadrado.",
+        "way": "Los dos cruces están",
+        "ways": {
+          "across": "uno al lado del otro",
+          "up": "uno encima del otro"
+        },
+        "gap": "Distancia entre los cruces",
+        "gap_hint": "Con 0 km es un solo cruce en el centro; a la mayor distancia, los cruces están sobre dos lados del rectángulo.",
+        "width": "Anchura del rectángulo",
+        "height": "Altura del rectángulo",
+        "caption": "Línea gruesa: la red. Línea discontinua: los tres lados más cortos del rectángulo, que también unen los pueblos. Las flechas muestran hacia dónde tira la película de los cruces; en reposo desaparecen.",
+        "chart_caption": "La bola representa la red del mapa. En el centro es un solo cruce. La película de jabón siempre rueda cuesta abajo, hasta el valle más cercano.",
+        "status": {
+          "cross": "Todas las carreteras se encuentran en un solo cruce: son {{length}} km. Por los tres lados discontinuos serían {{sides}} km. ¿Se puede acortar?",
+          "close": "La red mide {{length}} km. Entre las dos carreteras que van de un cruce a los pueblos hay {{angle}}°, menos de 120°: los cruces están demasiado juntos.",
+          "wide": "La red mide {{length}} km. Entre las dos carreteras que van de un cruce a los pueblos hay {{angle}}°, más de 120°: los cruces están demasiado separados.",
+          "slope": "La red mide {{length}} km. Con este rectángulo y en esta dirección, se acorta cuanto más se acercan los cruces. La película de jabón los junta del todo y luego los separa en la otra dirección.",
+          "best": "Más corta no puede ser: {{length}} km, es decir, {{saved}} km menos que por los tres lados. En ambos cruces, las carreteras forman 120° entre todas ellas.",
+          "trap": "También aquí hay 120° por todas partes, y cualquier pequeño desplazamiento alarga la red. Aun así, con {{length}} km le sobran {{more}} km: en la otra dirección serían {{shortest}} km."
+        },
+        "tiles": {
+          "length": "Longitud de la red",
+          "sides": "Tres lados",
+          "cross": "Con un solo cruce",
+          "angle": "Ángulo entre las carreteras a los pueblos"
+        }
+      },
+      "scene": {
+        "angle": "Ángulo en los cruces: {{angle}}°"
+      },
+      "chart": {
+        "axis_y": "Longitud de la red en km",
+        "sides": "tres lados",
+        "up": "uno encima de otro",
+        "across": "uno al lado de otro",
+        "axis_x": "Distancia entre los cruces en km"
+      },
+      "table": {
+        "towns": "Pueblos",
+        "ways": "redes posibles",
+        "caption": "Tantas redes hay si se construyen tantos cruces como pueden ser útiles como máximo: dos menos que pueblos."
+      },
+      "model": {
+        "intro": "Se busca la red con la menor longitud total. El terreno es llano y vacío, y las carreteras son rectas. Los dos cruces están en la línea media del rectángulo, a igual distancia del centro.",
+        "length": "Tanta carretera necesita la red: el tramo entre los cruces y cuatro carreteras igual de largas hasta los pueblos.",
+        "pull": "Si los cruces se separan, el tramo entre ellos se alarga y las carreteras a los pueblos se acortan. Se puede imaginar que cada carretera tira de su cruce con la misma fuerza, como una goma tensa cuyo tirón no depende de su longitud.",
+        "balance": "El cruce está en reposo cuando las dos carreteras a los pueblos tiran juntas hacia fuera tanto como la otra hacia dentro. Eso ocurre con θ = 60°, o sea, con 120° entre las dos carreteras. Entonces los tres ángulos del cruce son iguales.",
+        "film": "Eso es justo lo que hace una película de jabón. Entre dos placas de vidrio con clavijas contrae cada pared con la misma fuerza, y cuanta menos pared, menos energía contiene. Vistas desde arriba, las paredes son las carreteras.",
+        "two": "Pero la película no busca, solo se desliza cuesta abajo. Si el lado largo mide menos de 1,73 veces el corto, hay dos valles, y el más cercano no siempre es el más hondo. En ensayos reales con tres o cuatro clavijas, la película encontró la mayoría de las veces la red más corta, pero no siempre, y con más clavijas menos a menudo.",
+        "link_film": "Lo que hace una película de jabón entre dos anillos se ve en"
+      },
+      "computed": {
+        "rest": "A esta distancia los tirones se equilibran. Si a es menor que c/√3, en esta dirección no hay posición de reposo: los cruces se encuentran en el centro y se separan en la otra dirección.",
+        "shortest": "Esto mide la red más corta. Sus cruces están a lo largo del lado más largo. En el cuadrado, ambas direcciones son igual de buenas.",
+        "numbers": "En el cuadrado de 100 km de lado, tres lados necesitan 300 km, un solo cruce 282,8 km y la red más corta 273,2 km, un 8,9 % menos que los tres lados. Con 100 por 75 km, la más corta mide 229,9 km; si los cruces están a lo largo del lado corto, la película se detiene en 248,2 km.",
+        "pace": "Así de rápido deja la página que tire la película, calculado paso a paso: cuanto más fuerte el tirón, más deprisa. El ritmo v de 100 km/s se ha elegido libremente. En un ensayo con películas reales, el deslizamiento duró a veces unos diez segundos.",
+        "many": "Con cuatro pueblos solo hay que comparar unas pocas redes. Con n pueblos sirven como máximo n − 2 cruces adicionales, y en cada uno se encuentran tres carreteras. La cuestión es quién se une con quién.",
+        "count": "Tantas maneras hay de unir n pueblos mediante n − 2 cruces.",
+        "hard": "Muchas se pueden descartar enseguida, y para cada una se puede calcular la mejor posición de los cruces. Pero nadie conoce un método que encuentre con seguridad la red más corta para cualquier número de pueblos y cuyo esfuerzo crezca solo moderadamente. Una casi igual de corta se encuentra mucho más fácilmente.",
+        "link_salesman": "Igual de difícil es la pregunta por el circuito más corto:",
+        "left_out": "No se calcula: otras posiciones de los pueblos, montes y ríos, carreteras que ya existen ni cuánta gente quiere ir adónde. Las películas reales también se quedan pegadas a clavijas gruesas o encierran burbujas; eso no ocurre aquí."
+      },
+      "sweet": {
+        "trick": "La red se acorta añadiendo algo: cruces que nadie ha pedido. Allí dos pueblos usan el mismo tramo de carretera, en lugar de necesitar uno cada uno.",
+        "nudge": "Cuánta carretera compartida conviene lo dice el ángulo. Con menos de 120°, dos carreteras van tan juntas que un tramo común compensa. Con más de 120°, el tramo común se ha hecho demasiado largo. Por eso, al final cada cruce tiene el mismo ángulo, sea cual sea el tamaño del rectángulo.",
+        "price": "Poca carretera no significa trayectos cortos. En el cuadrado, de A a C hay 157,7 km por la red más corta y solo 141,4 km por un único cruce.",
+        "most": "¿Cuánto se puede ahorrar así como mucho? Con tres pueblos en un triángulo equilátero es un 13,4 %. Que ninguna posición de los pueblos da más lo conjeturaron Edgar Gilbert y Henry Pollak en 1968. Una demostración de 1990 tenía un hueco, y la pregunta sigue abierta.",
+        "link_honeycomb": "También en el panal se encuentran siempre tres paredes en ángulos de 120°:"
+      },
+      "symbols": {
+        "L": "longitud de toda la red",
+        "d": "distancia entre los dos cruces",
+        "a": "lado del rectángulo a lo largo del cual están los cruces",
+        "c": "el otro lado",
+        "theta": "mitad del ángulo entre las dos carreteras a los pueblos",
+        "d0": "distancia entre los cruces en reposo",
+        "L0": "longitud de la red más corta",
+        "l": "lado más largo del rectángulo",
+        "k": "lado más corto",
+        "t": "tiempo",
+        "v": "ritmo de la película en esta página, 100",
+        "Z": "número de redes",
+        "n": "número de pueblos, al menos 3"
+      }
+    },
+    "checks": {
+      "cases": {
+        "shortestnet": {
+          "square": {
+            "title": "Cuatro pueblos en un cuadrado: 273,2 km",
+            "setting": "100 por 100 km, cruces uno al lado del otro, a 42,3 km.",
+            "reads": "La longitud de la red.",
+            "why": "Comprueba la respuesta a la pregunta de la página. Para un cuadrado de lado 1, la fuente da la longitud 1 + √3."
+          },
+          "sides": {
+            "title": "Tres lados del cuadrado: 300 km",
+            "setting": "100 por 100 km, un solo cruce.",
+            "reads": "La longitud de los tres lados.",
+            "why": "Comprueba con qué compara la página: la red sin cruces adicionales, que en la fuente mide 3 para el lado 1."
+          },
+          "angle": {
+            "title": "En el cruce hay 120°",
+            "setting": "140 por 80 km, cruces uno al lado del otro, a 93,8 km.",
+            "reads": "El ángulo entre las dos carreteras a los pueblos.",
+            "why": "Comprueba que también en un rectángulo que no es un cuadrado el reposo tiene el ángulo que las fuentes dan para todo cruce adicional."
+          },
+          "trap": {
+            "title": "La película de jabón se detiene en 248,2 km",
+            "setting": "100 por 75 km, cruces uno encima del otro, al principio en el centro. Ponga en marcha la película.",
+            "reads": "La longitud con la que queda en reposo.",
+            "why": "Comprueba que la película puede detenerse en un valle que no es el más hondo. La red más corta mide 229,9 km.",
+            "step": "Cada pueblo está a 50 km de la línea media, en la que están los cruces: cuatro carreteras de 50/sen 60° = 57,74 km y, entre los cruces, 75 − 2 · 50/tan 60° = 17,26 km. 230,94 + 17,26 = 248,2 km."
+          },
+          "turn": {
+            "title": "La película cambia de dirección: 236,6 km",
+            "setting": "150 por 50 km, cruces uno encima del otro, a 50 km. Ponga en marcha la película.",
+            "reads": "La longitud con la que queda en reposo.",
+            "why": "Comprueba el rectángulo largo y estrecho: uno encima del otro no hay reposo; los cruces se encuentran y se separan uno al lado del otro.",
+            "step": "Cada pueblo está a 25 km de la línea media, en la que están los cruces: cuatro carreteras de 25/sen 60° = 28,87 km y, entre los cruces, 150 − 2 · 25/tan 60° = 121,13 km. 115,47 + 121,13 = 236,6 km."
+          },
+          "count": {
+            "title": "Diez pueblos: 2 027 025 redes posibles",
+            "setting": "Como al principio; el número está en la tabla de más abajo.",
+            "reads": "El número de redes con ocho cruces.",
+            "why": "Comprueba lo rápido que crece el número de redes posibles. La fuente cuenta árboles genealógicos con diez extremos, que es el mismo problema."
+          }
+        }
+      },
+      "symbols": {
+        "shortestnet_L": "longitud de la red",
+        "shortestnet_l": "lado más largo del rectángulo",
+        "shortestnet_k": "lado más corto",
+        "shortestnet_a": "lado a lo largo del cual están los cruces",
+        "shortestnet_c": "el otro lado",
+        "shortestnet_theta": "mitad del ángulo entre las dos carreteras a los pueblos",
+        "shortestnet_Z": "número de redes",
+        "shortestnet_n": "número de pueblos"
+      }
+    }
+  }
+}

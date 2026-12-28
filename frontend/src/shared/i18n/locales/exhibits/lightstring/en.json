@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "lightstring": {
+      "at": {
+        "strings": "Three strings with as many little filament lamps of the same power hang on the same supply. In all three the same lamps have burnt out; they carry a cross.",
+        "gap": "The top string goes completely dark. In the middle one a bridge closes the gap, and the lamps left shine a little brighter. In the bottom one only the light of the dead lamps is missing. Let more of them burn out."
+      },
+      "view_strings": "Three strings of lights with the same lamps burnt out: in a row, in a row with bridges, side by side",
+      "view_chart": "A lamp’s light and life at 100 to 120 % of its voltage",
+      "scene": {
+        "plain": "In a row (series)",
+        "bridged": "In a row, with bridges",
+        "parallel": "Side by side (parallel)",
+        "each": "{{volts}} V per lamp",
+        "dark": "dark, no current"
+      },
+      "chart": {
+        "up": "Per cent of normal",
+        "along": "Voltage across the lamp, %",
+        "light": "Light",
+        "life": "Life"
+      },
+      "play": {
+        "title": "One lamp burns out",
+        "hint": "Let lamps burn out and compare the three strings. Then change how many lamps a string has.",
+        "caption": "On the left the plug, beside it the wire out and the wire back. Yellow: the lamp is lit, and its halo grows with its light, up to three times at most. Cross: burnt out. Coloured arch: the bridge. Dashed wire: no current flows.",
+        "burn": "Burn one out",
+        "replace": "Replace all",
+        "failed": "Lamps burnt out",
+        "lamps": "Lamps in each string",
+        "lamps_hint": "In a row each lamp is made for its share of the voltage, side by side for the whole of it.",
+        "bridge": "Resistance of the bridge",
+        "bridge_hint": "Compared with a lit lamp. 0 %: a plain short circuit. At 100 % all stays as it was for the others; a patent filed in 1980 describes roughly such bridges.",
+        "supply": "Voltage",
+        "supply_hint": "A socket has 230 V in Switzerland and 120 V in the USA.",
+        "power": "Power per lamp",
+        "power_hint": "At its own voltage. The one watt at the start was chosen for this page.",
+        "figures": "With bridges, and the currents compared",
+        "life": "Life of those left",
+        "string_light": "Light of the whole string",
+        "whole": "Current, all lamps whole",
+        "bridged": "Current with bridges",
+        "parallel": "Current side by side",
+        "status": {
+          "whole": "All {{lamps}} lamps are lit in every string. In a row each gets {{own}} V.",
+          "more": "In a row all is dark. With bridges {{left}} lamps stay lit, each on {{volts}} V instead of {{own}} V and {{light}} times as bright. Side by side the others shine as before.",
+          "rough": "In a row all is dark. With bridges {{left}} lamps stay lit, each on {{volts}} V instead of {{own}} V. That far above their voltage, light and life are only a rough estimate here. Side by side the others shine as before.",
+          "same": "In a row all is dark. With bridges {{left}} lamps stay lit, each on {{own}} V as before: the bridge takes as many volts as the lamp did. Side by side the others shine as before."
+        }
+      },
+      "model": {
+        "intro": "A current needs a closed path: from the socket out and back again. In a row this one path leads through every lamp. When a filament burns out the path is broken, and broken for all.",
+        "row": "In a row, equal lamps share the voltage. 20 lamps on 230 V get 11.5 V each, and that is what they are made for. One of them alone on the socket would burn out.",
+        "power": "The current the whole string draws. It is the same however the lamps are wired: 87 thousandths of an ampere for 20 lamps of 1 W. In a row all of this current runs through every lamp, side by side only a twentieth of it through each, 4.3 thousandths.",
+        "beside": "Side by side, each lamp sits by itself between the two wires, on the whole voltage. If one fails, only its own current is missing. The others keep their voltage, current and light.",
+        "real": "Why a row at all, then? Because little lamps stand only a few volts, and this way no transformer is needed. In the USA, with 120 V, sets of 50 lamps for 2.5 V each are common. Large lamps for the full voltage hang side by side there."
+      },
+      "computed": {
+        "intro": "What is sought is the voltage each lamp left gets in the string with bridges. Current, light and life follow from it.",
+        "current": "More voltage drives more current through the filament, but not in proportion: it gets hotter, and hot tungsten conducts less well. A rule of thumb for filament lamps gives the exponent.",
+        "bridge": "All the voltages in the row add up to the socket’s. If the bridge has no resistance, all of it is left to the other lamps. Otherwise the solution is found by halving.",
+        "limits": "By their source, the rules of thumb hold only for a few per cent more or less voltage. German Wikipedia shows light and life up to 20 % more: the light doubles, the life falls by 95 %. There this page works out 1.86 times the light and 5.4 % of the life. Still further up the numbers are only a hint.",
+        "left_out": "Left out are the wires’ resistance, the moment in which the bridge closes, the surge when switching on, and the small differences between lamps. All the lamps have filaments. Light-emitting diodes do not follow these rules."
+      },
+      "sweet": {
+        "answer": "In a row there is only one path for the current. A single burnt-out lamp breaks it, and so the whole string goes dark. Side by side every lamp has a path of its own, and only the dead one is missing.",
+        "skin": "The trick in many little lamps made for a row: beside the filament lies a wire with a thin insulating skin, of anodised aluminium for instance. While the lamp is lit there are only a few volts across it, and the skin holds. When the filament breaks no current flows any more, and the other lamps take up no voltage. The socket’s whole voltage now stands across the gap. It breaks through the skin, and the wire closes the path again.",
+        "volts": "After that, fewer lamps share the same voltage. With one of 20 gone, the others get 12.1 V instead of 11.5 V. Here the bridge has no resistance.",
+        "powers": "Even a little more voltage counts for much. By the rules of thumb, 5.3 % more (20/19 times as much) gives 19 % more light but leaves only 44 % of the life.",
+        "caption": "What more voltage does to a filament lamp, by the rules of thumb. The dots on the dashed line are your string with bridges; above 120 % they are missing.",
+        "string": "The surprise: with one lamp fewer, this string as a whole shines 13 % brighter than before and draws 3 % more current.",
+        "next": "The lamps left wear faster, though. With one of 20 gone, 44 % of the life is left, with two 19 %, with three 7 %. In a string of 50 lamps a single one matters less: 72 % is left there.",
+        "pulled": "A string with bridges can still go completely dark: when a bridge fails to close, or when a lamp sits loose or is missing, since the bridge is inside it. Some strings also have one marked lamp without a bridge. It acts as a fuse when several others have failed.",
+        "links": "Why bulbs burn out, how a diode bridges solar cells in a row, and what a fuse does:"
+      },
+      "symbols": {
+        "U": "the socket’s voltage",
+        "n": "the number of lamps in the string",
+        "k": "the number of lamps burnt out",
+        "U0": "the voltage a lamp in the row is made for",
+        "UL": "the voltage across each lamp left",
+        "I": "the string’s current when every lamp is lit",
+        "P": "a lamp’s power at its own voltage",
+        "L": "the light of a lamp left, compared with before",
+        "D": "its life, compared with that at its own voltage",
+        "Ip": "the current of the string with its lamps side by side",
+        "IL": "the current through the lamps left",
+        "RB": "the resistance of a bridge"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "lightstring_U": "the socket’s voltage",
+        "lightstring_n": "the number of lamps in the string",
+        "lightstring_k": "the number of lamps burnt out",
+        "lightstring_U0": "the voltage a lamp in the row is made for",
+        "lightstring_UL": "the voltage across each lamp left",
+        "lightstring_I": "the string’s current when every lamp is lit",
+        "lightstring_P": "a lamp’s power at its own voltage",
+        "lightstring_L": "the light of a lamp left, compared with before",
+        "lightstring_D": "its life, compared with that at its own voltage",
+        "lightstring_LK": "the light of the whole string with bridges, compared with before"
+      },
+      "cases": {
+        "lightstring": {
+          "four": {
+            "title": "Four lamps on 12 V: 3 V each",
+            "setting": "Four whole lamps, 12 V.",
+            "reads": "The voltage per lamp in a row.",
+            "why": "Checks that equal lamps share the voltage equally."
+          },
+          "twenty": {
+            "title": "20 lamps on 120 V: 6 V each",
+            "setting": "20 whole lamps on a socket in the USA, 120 V.",
+            "reads": "The voltage per lamp in a row.",
+            "why": "This is what the bridge’s skin withstands while the lamp is lit. The number stands in a patent on such bridges."
+          },
+          "mini": {
+            "title": "50 mini-lights: 0.17 A",
+            "setting": "50 lamps of 0.425 W on 120 V, that is 2.5 V times 0.17 A.",
+            "reads": "The current of the whole string.",
+            "why": "Compares with a common little lamp. The page works out 0.177 A, because it takes the lamps as made for exactly 2.4 V, a fiftieth of 120 V."
+          },
+          "brighter": {
+            "title": "20 % more voltage: twice the light",
+            "setting": "Two of twelve lamps burnt out and bridged: the ten left get 20 % more voltage.",
+            "reads": "The light of a lamp left, compared with before.",
+            "why": "Holds the rule of thumb at its edge against a second source. The page works out 1.86; the source reads “doubles” off a diagram."
+          },
+          "shorter": {
+            "title": "20 % more voltage: 5 % of the life",
+            "setting": "Two of twelve lamps burnt out and bridged: the ten left get 20 % more voltage.",
+            "reads": "The life of a lamp left, compared with that at its own voltage.",
+            "why": "Checks the steepest of the rules of thumb. The source says “by 95 %” less; the page works out 0.054."
+          },
+          "whole": {
+            "title": "One lamp fewer, and the string is brighter",
+            "setting": "One of 20 lamps burnt out, its bridge without resistance.",
+            "reads": "The light of the whole string, compared with before.",
+            "why": "Checks the page’s most surprising result.",
+            "step": "Each lamp left gets 20/19 = 1.0526 times the voltage and gives 1.0526 to the power 3.4 = 1.191 times the light. There are 19 of 20 lamps: 0.95 · 1.191 = 1.13."
+          }
+        }
+      }
+    }
+  }
+}

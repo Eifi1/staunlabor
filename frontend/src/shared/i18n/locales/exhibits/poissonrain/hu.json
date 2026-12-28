@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "poissonrain": {
+      "view_year": "Egy év 52 rekeszben, hetenként egy, minden baleset egy pont",
+      "view_tally": "Hány hétre jutott nulla, egy, két vagy több baleset, mellette a véletlen átlaga",
+      "view_fields": "Két mező ugyanannyi ponttal: balra véletlenül szétszórva, jobbra minden rekeszben egy",
+      "view_london": "London hány négyzetét érte 1944-ben nulla, egy, két vagy több becsapódás, mellette a véletlen átlaga",
+      "at": {
+        "year": "Minden rekesz egy hét, minden pont egy baleset. Ebben az évben 52 van, tehát átlagosan heti egy. Egyiknek sincs köze a másikhoz: mindegyiknek külön sorsoljuk ki a hetét.",
+        "compare": "Mégis van hét, amelyre három vagy négy zsúfolódik, mások pedig üresen maradnak. Van emögött valami? Hasonlítsa össze egy olyan évvel, amelyben a balesetek egyenletesen oszlanak el, és sorsoljon új éveket."
+      },
+      "year": {
+        "caption": "Soronként olvasandó, bal oldalon a hetek sorszáma áll. A három vagy több balesetes hetek színnel kiemelve."
+      },
+      "tally": {
+        "axis": "balesetek egy héten",
+        "seen": "hetek ebben az évben",
+        "expected": "a véletlen átlaga",
+        "caption": "Az oszlopok fölötti szám a megszámolt érték. Amíg az év tart, az oszlopok és az átlag csak az eltelt hetekre vonatkoznak."
+      },
+      "fields": {
+        "chance": "véletlen",
+        "spread": "egyenletesen elosztva",
+        "caption": "Mindkét mezőben 225 pont és 225 rekesz van. Balra minden pont bárhol lehet, és 87 rekesz üres marad. Jobbra minden rekeszben pontosan egy van."
+      },
+      "london": {
+        "axis": "becsapódások egy négyzetben",
+        "seen": "megszámolt négyzetek",
+        "caption": "576 négyzet London déli részén 537 becsapódással, R. D. Clarke számolása."
+      },
+      "play": {
+        "title": "A véletlen egy éve",
+        "hint": "Hagyja, hogy az év hétről hétre elteljen, vagy sorsoljon újat. Akad-e olyan, amelyben nincs zsúfolt hét?",
+        "again": "Új év",
+        "way": "Hogyan esnek a balesetek",
+        "way_chance": "Véletlenül",
+        "way_spread": "Egyenletesen",
+        "accidents": "Balesetek az évben",
+        "accidents_hint": "52 esetén átlagosan heti egy.",
+        "empty_tile": "Baleset nélküli hetek",
+        "busiest_tile": "Balesetek a legzsúfoltabb héten",
+        "triples_tile": "Hetek három vagy több balesettel",
+        "expected_tile": "Hetek három vagy több balesettel, a véletlen átlaga",
+        "status": {
+          "year": "Eltelt hetek: {{week}}. Balesetek: {{accidents}}, baleset nélküli hetek: {{empty}}, a legzsúfoltabb héten: {{busiest}}.",
+          "spread": "Itt minden balesetnek saját szakasza van az évből, ezért a hetek alig különböznek. A véletlen nem ilyen rendes.",
+          "always": "Ennyi balesetnél valamelyik hétnek legalább ennyire zsúfoltnak kell lennie.",
+          "nearly": "A véletlen az ilyen évek több mint 99,9%-ában hoz legalább ennyire zsúfolt hetet.",
+          "hardly": "A véletlen az ilyen évek kevesebb mint 0,1%-ában hoz legalább ennyire zsúfolt hetet.",
+          "share": "Ilyen évek aránya, amelyekben a véletlen legalább ennyire zsúfolt hetet hoz: {{share}}%."
+        }
+      },
+      "sweet": {
+        "answer": "Mert a véletlen nem egyenletesen oszt. Ha minden balesetet külön sorsolunk, van hét, amelyet többször is eltalál, és van, amelyet soha. Évi 52 balesetnél átlagosan mintegy 19 hét marad üresen, és mintegy 4 hétre jut három vagy több. Ehhez nem kell semmilyen ok.",
+        "threes": "A háromban nincs semmi különös. Átlagosan nem egészen 10 hétre jut két baleset, valamivel több mint 3-ra három, és egyre négy vagy több. De legalább hármas hét ebben a modellben az ilyen évek 99,7%-ában akad. Aki csak ezt a hetet látja, könnyen okot keres. Hajlamosak vagyunk alábecsülni, mennyire egyenetlen a véletlen; ezt csoportosulási illúziónak hívják.",
+        "even": "Az ellenkezője volna furcsa. Hogy a véletlen 52 balesetet úgy osszon el, hogy minden hétre pontosan egy jusson, az ebben a modellben nagyjából 2 · 10²¹ évente egyszer fordul elő.",
+        "london": "A kérdés egykor véresen komoly volt. 1944-ben szárnyas bombák csapódtak be Londonban, és gyakran mondták, hogy csoportokban hullanak. R. D. Clarke biztosítási matematikus a város déli részén 144 km²-t 576 egyforma négyzetre osztott, és megszámolta a becsapódásokat. Az eredmény nagyon jól illik a véletlenhez: az önmagában is az esetek 88%-ában legalább ennyire eltér az átlagától.",
+        "limits": "Ez azonban csak arra a területre igaz, ahol a bombák nagyjából egyforma sűrűn hullottak. Egész Londonban más volt a helyzet: a déli részt gyakrabban érte találat. Egy csomó tehát önmagában nem bizonyít okot, de nem is zárja ki. Akkor gyanús, ha erősebb, mint amit a véletlen létrehoz, vagy ha mindig ugyanott bukkan fel."
+      },
+      "model": {
+        "intro": "Ebben a modellben minden hét egyformán valószínű minden balesetnél, és egyik sem hat a másikra. Hogy ekkor hány baleset jut egy hétre, azt egy Siméon Denis Poissonról elnevezett törvény írja le.",
+        "law": "Ennyire valószínű, hogy egy hétre pontosan k baleset jut. Csak az átlag számít. Mivel itt az évi összeg rögzített, a törvény nem teljesen pontos: 52 balesetnél átlagosan 18,9 hét marad üresen 19,1 helyett.",
+        "one_a_week": "Heti átlag egy balesetnél a nulla és a pontosan egy egyformán valószínű, 36,8–36,8%. A kettő 18,4%, a három vagy több 8,0%. Egy adott hétre ez kevés. De egy évben 52 hét van, és valamelyikben szinte mindig megtörténik.",
+        "causes": "A valódi baleseteknek okaik vannak: jég, nyaralóforgalom, sötét esték, és néha az egyik kiváltja a következőt. Ekkor a hetek jobban különböznek, mint itt. Az oldal csak azt mutatja meg, mennyi csomósodás keletkezik minden ilyen ok nélkül.",
+        "geiger_link": "Ugyanez a törvény hallgatva, balesetek helyett kattanásokkal:",
+        "runs_link": "A pénzfeldobásnál is gyanúsnak tűnnek a hosszú sorozatok:",
+        "birthday_link": "Ketten ugyanazon a napon, már egy kis társaságban is:"
+      },
+      "computed": {
+        "intro": "Az oldal minden balesethez húz egy véletlen számot, és abból adódik a hete. Az „Egyenletesen” beállításnál az évet annyi egyforma szakaszra osztja, ahány baleset van. Mindegyik kap egyet, és azon belül egy véletlen időpontot. Hogy milyen gyakran lesz valamelyik hét legalább ennyire zsúfolt, azt nem kipróbálja, hanem megszámolja:",
+        "year": "Ennyire valószínű egy olyan év, amelyben egyik hétre sem jut m-nél több baleset. Megszámoljuk, hányféleképpen osztható el n baleset 52 hétre, és ezek közül hányban nincs zsúfoltabb hét. Ami 1-hez hiányzik, az a kép melletti sorban álló valószínűség.",
+        "misfit": "Ennyire térnek el Clarke számai a véletlen átlagától, mind a hat osztályra összegezve: 1,17. A khi-négyzet-próba szerint a véletlen önmagában az esetek 88%-ában ad legalább ennyit.",
+        "draws": "Az első húzás száma 1946, Clarke cikkének éve. Nem válogattuk. A 4 hete három vagy több balesettel nagyjából az átlag.",
+        "left_out": "Kimaradt minden, ami egyes heteket veszélyesebbé tesz másoknál, és az is, hogy egy baleset továbbiakat válthat ki. Clarke számai Liam és Luke Shaw cikkéből valók, akik 2019-ben a régi kártérképeken megismételték a számolását."
+      },
+      "symbols": {
+        "P": "annak esélye, hogy egy hétre pontosan k baleset jut",
+        "k": "balesetek egy héten",
+        "factorial": "k faktoriálisa: 1 · 2 · … · k",
+        "lambda": "balesetek hetente, átlagosan",
+        "n": "balesetek az évben",
+        "e": "Euler-féle szám, 2,718",
+        "Q": "annak esélye, hogy egyik hétre sem jut m-nél több baleset",
+        "m": "a legnagyobb megengedett szám egy héten",
+        "coefficient": "a szorzatban az xⁿ előtt álló szám",
+        "T": "egyetlen hét összege",
+        "x": "segédjel, amelynek kitevője a baleseteket számolja",
+        "j": "balesetek azon az egy héten",
+        "X": "a számolás és az átlag távolsága",
+        "O": "megszámolt négyzetek k becsapódással",
+        "E": "a törvény szerint várt négyzetek",
+        "hits": "becsapódások egy négyzetben"
+      }
+    },
+    "checks": {
+      "cases": {
+        "poissonrain": {
+          "squares": {
+            "title": "London: 226,74 becsapódás nélküli négyzet várható",
+            "setting": "Nincs mit beállítani: a számok „A trükk” rész négyzetes diagramjához tartoznak.",
+            "reads": "A törvény k = 0 esetén, szorozva 576 négyzettel.",
+            "why": "A törvényt a nyomtatott táblázaton ellenőrzi. 229-et számoltak meg."
+          },
+          "fit": {
+            "title": "London: a véletlen az esetek 88%-ában legalább ennyire eltér",
+            "setting": "Nincs mit beállítani: a számok „A trükk” rész négyzetes diagramjához tartoznak.",
+            "reads": "A khi-négyzet-próba hat osztállyal.",
+            "why": "Azt ellenőrzi, mennyire illik Clarke számolása a véletlenhez. A forrás 0,88-ot ad."
+          },
+          "calls": {
+            "title": "Átlagosan három: az esetek 77%-ában 1–4",
+            "setting": "Évi 156 baleset, átlagosan heti három.",
+            "reads": "Az 1, 2, 3 és 4 esélye összeadva.",
+            "why": "A törvényt másik átlagnál ellenőrzi. A forrás percenként három hívással számol."
+          },
+          "triples": {
+            "title": "Évente mintegy 4 zsúfolt hét",
+            "setting": "Évi 52 baleset, véletlenül.",
+            "reads": "A három vagy több esélyének 52-szerese.",
+            "why": "Azt ellenőrzi, hány legalább hárombalesetes hét várható.",
+            "step": "A forrás a pontosan k esélyét adja meg. A 0, 1 és 2 esélyét levonjuk 1-ből, a maradékot megszorozzuk 52 héttel. Kézzel: 52 · (1 − 2,5/2,718) = 4,18."
+          },
+          "even": {
+            "title": "Minden héten pontosan egy: szinte soha",
+            "setting": "52 baleset, egyenletesen elosztva.",
+            "reads": "52 baleset összes sorrendje, osztva az 52 hétre való összes elosztással.",
+            "why": "Azt ellenőrzi, milyen ritkán olyan rendes a véletlen, mint az egyenletes év.",
+            "step": "A forrás csupa különböző születésnapot kérdez. 365 nap helyett 52 héttel és 23 ember helyett 52 balesettel ez 52/52 · 51/52 · … · 1/52 lesz."
+          },
+          "pair": {
+            "title": "12 balesetnél kettő többnyire egy hétre esik",
+            "setting": "Évi 12 baleset, véletlenül.",
+            "reads": "1 mínusz annak esélye, hogy mind különböző hétre esik.",
+            "why": "A kép melletti sor mögötti számolást ellenőrzi. Az ilyen évek mintegy 75%-ában kettő egy hétre esik.",
+            "step": "A második balesetnek 51 szabad hét marad, a harmadiknak 50, a tizenkettediknek 41. A forrás így számol a születésnapokkal."
+          }
+        }
+      },
+      "symbols": {
+        "poissonrain_E0": "becsapódás nélküli várt négyzetek",
+        "poissonrain_lambda": "átlag rekeszenként",
+        "poissonrain_p": "annak esélye, hogy a véletlen legalább ennyire eltér",
+        "poissonrain_X": "a számolás és a várt érték távolsága",
+        "poissonrain_O": "megszámolt négyzetek",
+        "poissonrain_E": "várt négyzetek",
+        "poissonrain_k": "események egy rekeszben",
+        "poissonrain_P": "1–4 esemény esélye",
+        "poissonrain_W": "várt hetek három vagy több balesettel",
+        "poissonrain_Q": "annak esélye, hogy minden hétre pontosan egy baleset jut",
+        "poissonrain_factorial": "1 · 2 · … · 52",
+        "poissonrain_pair": "annak esélye, hogy két baleset egy hétre esik"
+      }
+    }
+  }
+}

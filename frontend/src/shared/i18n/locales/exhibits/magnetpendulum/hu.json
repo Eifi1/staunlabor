@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "magnetpendulum": {
+      "at": {
+        "setup": "Egy vasgolyó hosszú fonálon lóg három egyforma erős mágnes fölött. Félrehúzzuk és elengedjük. Leng, hol az egyik, hol a másik mágnes felé kanyarodik, lassul, és a három egyike fölött megáll.",
+        "again": "Ha még egyszer elengedjük, amennyire csak lehet, ugyanonnan, gyakran egy másik fölött végzi. Itt ezért egyszerre két golyót engedünk el, majdnem ugyanonnan. Egymást nem zavarják."
+      },
+      "view_table": "Három mágnes, A, B és C felülről, és két golyó az útjával",
+      "view_map": "Az indulások térképe, minden pont annak a mágnesnek a színében, amely fölött a golyó végzi",
+      "view_share": "Négy sáv: hány indulás végződik máshol, ha 10 mm-rel, 1 mm-rel, 0,1 mm-rel és 0,01 mm-rel eltoljuk",
+      "play": {
+        "title": "Két golyó elengedése",
+        "hint": "Az „Elengedés” mindkét golyót szabadon engedi. A helyet a csúszkákkal vagy a térképre koppintva választhatja ki.",
+        "release": "Elengedés",
+        "starts": {
+          "wild": "Vad indulás",
+          "beside": "Egy mágnes mellett",
+          "balance": "Egyensúlyban",
+          "far": "Messziről"
+        },
+        "nudge": "A második golyó ennyivel jobbra az elsőtől",
+        "x_cm": "Indulás jobbra",
+        "x_cm_hint": "A középtől; az A mágnes jobbra van",
+        "y_cm": "Indulás felfelé",
+        "y_cm_hint": "A középtől, a képen; a C mágnes fent van, a B lent",
+        "damping": "Súrlódás, α",
+        "damping_hint": "Mértékegység nélkül; 0,2 annak a munkának az értéke, amelyet az oldal követ",
+        "height_cm": "Magasság a mágnesek fölött",
+        "height_cm_hint": "Lejjebb a mágnesek erősebben fognak",
+        "width": "A térkép szélessége",
+        "caption_table": "Felülnézet, a fonál Ön felé jön. Az első golyó teli, az útja folytonos; a második üres, az útja szaggatott. A kereszt az első indulása. Az utak addig látszanak, amíg a golyók fogságba nem esnek.",
+        "caption_map": "Minden pont annak a mágnesnek a színét viseli, amely fölött az ott elengedett golyó megáll. A gyűrű az Ön indulása. A keskenyebb térkép nagyítva mutatja a környékét.",
+        "caption_share": "400 indulásból, egy 40 cm-es négyzetben elosztva: ennyinél változik a mágnes, ha a megadott hosszal balra vagy jobbra toljuk őket. Az Ön súrlódására és magasságára számolva; az Ön távolsága be van keretezve.",
+        "caught": "Az első golyó fogságban ennyi után",
+        "twin_caught": "A második golyó fogságban ennyi után",
+        "parted": "Először 2 cm-nél távolabb egymástól ennyi után",
+        "changes": "Addig ennyiszer vált a legközelebbi mágnes",
+        "rest": "Az első golyó 1 mm-en belül nyugszik ennyi után",
+        "settled": "1/100 mm-en belül nyugszik ennyi után",
+        "rest_place": "A helye a végén, a középtől",
+        "half": "A végén a nyugalmi érték feletti energia megfeleződik ennyi alatt",
+        "status": {
+          "ready": "Két golyó vár, a második {{nudge}} távolságra jobbra az elsőtől. Melyik mágnes fölött állnak meg?",
+          "open": "{{time}} s után semmi sem dőlt el: egyik golyó sincs fogságban.",
+          "one": "Az első golyó fogságban van, többé nem szabadul. A mágnese: {{magnet}}. A második még szabad.",
+          "two": "A második golyó fogságban van, többé nem szabadul. A mágnese: {{twin}}. Az első még szabad.",
+          "same": "Mindkét golyó ugyanannak a mágnesnek a fogságában van: {{magnet}}. Az induláskor köztük lévő {{nudge}} itt nem számított.",
+          "other": "Az első golyó mágnese: {{magnet}}, a másodiké: {{twin}}. Mindkettő fogságban van. Induláskor {{nudge}} volt köztük.",
+          "edge_both": "Mindkét golyó egyensúlyban marad a mágnesek között. A valóságban egy lehelet elég volna, és egy mágnes elvinné őket.",
+          "edge_first": "Az első golyó egyensúlyban marad a mágnesek között; a valóságban egy lehelet elég volna, és egy mágnes elvinné. A második fogságban van, a mágnese: {{twin}}.",
+          "edge_second": "A második golyó egyensúlyban marad a mágnesek között; a valóságban egy lehelet elég volna, és egy mágnes elvinné. Az első fogságban van, a mágnese: {{magnet}}."
+        }
+      },
+      "model": {
+        "intro": "Három dolog hat a golyóra: a súlya visszahúzza középre, minden mágnes magához vonzza, a súrlódás pedig fékezi. Mivel a fonál hosszú, a golyó majdnem egy síkban mozog. A számításban nincs véletlen: ugyanaz az indulás mindig ugyanazt az utat adja.",
+        "motion": "A golyó gyorsulásának három része van: vissza a közép felé, annál erősebben, minél kijjebb van; a mozgás ellen, annál erősebben, minél gyorsabb; és mindhárom mágnes felé. Egy pont a betű fölött az időbeli változását jelenti, két pont ennek a változásnak a változását.",
+        "pulls": "Egy mágnes közelében minden világos: az nyer. Kijjebb a golyó olyan helyeken megy át, ahol két mágnes majdnem egyforma erősen húz. Ott egy parányi különbség dönti el, merre kanyarodik, és így a különbség nő. A vad indulásnál a két golyó 1 mm-re van egymástól. 2,0 s után ez már több mint 2 cm, és A meg B fölött végzik. Ha 0,1 mm van köztük, mindkettő A fölött végzi.",
+        "energy": "A golyó energiája: a mozgása, a magassága a fonálon és a három mágnes vonzása. A súrlódás csak csökkentheti.",
+        "caught": "Két mágnes között hágó van, mint két völgy között. Ha az energia már nem elég a hágóhoz, a golyó fogságban van. A vad indulásnál ez 2,3 s után van így; 1 mm-en belül csak 10,0 s után nyugszik. A végén nem pontosan a mágnes fölött áll, hanem 5 mm-rel közelebb a középhez, mert a súlya és a másik kettő oda húzza.",
+        "uncertain": "Ha az indulást csak ε pontossággal ismerjük, az indulások f részénél nyitva marad, melyik mágnes nyer. Ha a színek közötti határok sima vonalak volnának, θ értéke 1 volna: tízszer pontosabban tízszer kevesebb kétséget jelentene.",
+        "smooth": "Itt a pontosság kevesebbet segít: 1 mm-ről 0,1 mm-re a rész csak 41,8 %-ról 11,5 %-ra csökken. Motter, Gruiz, Károlyi és Tél (2013), akiknek a modelljét az oldal követi, az indulások egy vonala mentén θ = 0,70 értéket találtak, sokkal finomabb különbségeknél 0,85 és 0,87 közöttit. A térkép fraktálnak látszik, amely minden nagyításban új redőket mutat. A munkájuk szerint a legkisebb méretekben nem az: a súrlódás elveszi a golyó energiáját, az nem kanyarodhat akárhányszor, és a határok a nagyítással egyre ritkábbak lesznek.",
+        "to_chaos": "Az ingára akasztott ingánál is nőnek a kis különbségek, ott azonban nem a végső helyről van szó:",
+        "to_mandelbrot": "Egy perem, amely minden nagyításban újat mutat:"
+      },
+      "symbols": {
+        "r": "a golyó helye, a középtől (mágnestávolságban)",
+        "ri": "az i-edik mágnes helye (mágnestávolságban)",
+        "D": "a golyó távolsága az i-edik mágnestől (mágnestávolságban)",
+        "omega": "a lengés körfrekvenciája mágnesek nélkül (időegységenként)",
+        "alpha": "súrlódás (időegységenként)",
+        "d": "a golyó magassága a mágnesek fölött (mágnestávolságban)",
+        "E": "a golyó energiája (a számítás egységeiben)",
+        "v": "a golyó sebessége (mágnestávolság időegységenként)",
+        "r_len": "a golyó távolsága a középtől (mágnestávolságban)",
+        "f": "a nyitott kimenetelű indulások része",
+        "eps": "ennyire pontatlan az indulás",
+        "theta": "mennyire fizetődik ki a pontosság",
+        "tau": "a számítás időegysége",
+        "L": "az inga hossza",
+        "g": "nehézségi gyorsulás",
+        "h": "egy lépés ideje (időegységben)"
+      },
+      "computed": {
+        "units": "Az oldal Motter, Gruiz, Károlyi és Tél egyenleteit oldja meg, az ő értékeikkel: ω₀ = 0,5, α = 0,2 és d = 0,3. Ott nincsenek centiméterek. Feltesszük, hogy a mágnesek 10 cm-re vannak egymástól, és az inga 2 m hosszú. Ekkor a golyó 3 cm-rel lóg a mágnesek fölött, és egy mágnes legfeljebb a súlyának 0,86-szorosával húzza oldalra.",
+        "time": "A számítás egy időegysége így 0,226 s. Mágnesek nélkül az ingának 2,84 s kellene egy oda-vissza lengéshez.",
+        "step": "A számítás kis lépésekben halad, Runge és Kutta módszerével. Minél közelebb van a legközelebbi mágnes, annál rövidebb a lépés; mindkét szám a számítás egységeiben értendő.",
+        "rounding": "A számítógép is kerekít, és egyik lépés sem egészen pontos. Ez olyan, mint egy parányi lökés: más lépésekkel néhány golyó, amely közvetlenül egy határ mellől indul, egy másik mágnes fölött végzi. Egyetlen pont színe a vad területeken ezért nem bizonyíték.",
+        "left_out": "Kimaradt az ív, amelyen a golyó kilendülve emelkedik, a mágnesek alakja (itt pontok), a hatásuk magára a vasra, az örvényáramok, a huzat és a kéz rándulása. Egy valódi ingánál mindez hozzájön."
+      },
+      "sweet": {
+        "answer": "Néha. Egy mágnes közelében a kimenetel biztos. Sok más helyen az indulást sokkal pontosabban kellene ismerni, mint ahogy egy kéz eltalálja. A modellben a kimenetelt az indulás mégis meghatározza: nem az inga bizonytalan, hanem az, amit az indulásról tudunk.",
+        "price": "Pontosabban célozni kevesebbet segít, mint gondolnánk. Ha 400 indulást 1 cm-rel balra vagy jobbra tolunk, 79 %-uknál változik a mágnes. 1 mm-nél ez 41,8 %, 0,1 mm-nél 11,5 %, 0,01 mm-nél pedig még mindig 2,5 %.",
+        "friction": "Nagyobb súrlódással az inga kiszámíthatóbb lesz: α = 0,4 és 1 mm eltolás mellett ez 9,5 %, α = 0,15 mellett viszont 59,3 %. Az erősen fékezett golyó fogságba esik, mielőtt sokszor kanyarodhatna."
+      }
+    },
+    "checks": {
+      "cases": {
+        "magnetpendulum": {
+          "settle": {
+            "title": "Nyugalom 21,2 s után",
+            "setting": "Indulás a középtől 10 cm-rel balra és 40 cm-rel lejjebb, súrlódás 0,2, magasság 3 cm.",
+            "reads": "Motter és társai, 4(a) ábra: erről a helyről a golyónak 94 időegység kell, amíg a helye és a sebessége egy tízezrednyire pontos.",
+            "why": "Az egész futást egy másik számítással veti össze. Az értéket az ábráról olvastuk le, ezért 1 % megengedett."
+          },
+          "band": {
+            "title": "Ugyanez az indulás az A mágnes fölött végződik",
+            "setting": "Indulás a középtől 10 cm-rel balra és 40 cm-rel lejjebb.",
+            "reads": "Motter és társai, 4(a) ábra: a görbe fölötti színes sáv ott az első mágnes színét mutatja.",
+            "why": "Azt vizsgálja, hogy a golyó ugyanannál a mágnesnél végzi-e, bár messziről és a másik oldalról indul."
+          },
+          "three": {
+            "title": "Három hely, negyedik nincs",
+            "setting": "60 indulás, a 40 cm-es négyzetben elosztva.",
+            "reads": "Motter és társai: az ingának három stabil nyugalmi helye van.",
+            "why": "Azt vizsgálja, hogy egy golyó sem marad középen. Nagyobb magasságnál ott volna egy negyedik hely."
+          },
+          "half": {
+            "title": "A nyugalmi érték feletti energia 0,782 s alatt megfeleződik",
+            "setting": "A vad indulás, attól kezdve, hogy a golyó 1 mm-en belül nyugszik.",
+            "reads": "Motter és társai: hosszú idő után az energia α ütemben csökken. Itt az értendő rajta, ami a nyugvó golyó energiája felett még megmaradt.",
+            "why": "A súrlódást és az időegységet vizsgálja."
+          },
+          "rest": {
+            "title": "Nyugalmi hely 5,28 cm-re a középtől",
+            "setting": "A vad indulás, magasság 3 cm.",
+            "reads": "Motter és társai: a golyóra ható erők.",
+            "why": "Az erőket az idő nélkül vizsgálja: a futásnak ott kell végződnie, ahol kiegyenlítik egymást.",
+            "step": "A nyugalmi helyen az erő nulla. A középen és egy mágnesen átmenő egyenesen a másik kettő egyforma erősen húz, így egy egyenlet marad egy ismeretlennel. A megoldása 0,528 mágnestávolság; maga a mágnes 0,577-nél van."
+          },
+          "balance": {
+            "title": "Egyensúlyban 0,77 cm-re a középtől",
+            "setting": "Indulás a középtől 10 cm-rel balra, a B és a C mágnestől egyforma távolságra.",
+            "reads": "Motter és társai: a szimmetriatengelyeken vannak nem stabil nyugalmi helyek is.",
+            "why": "Azt a hágót vizsgálja, amely alapján az oldal megítéli, fogságban van-e egy golyó.",
+            "step": "Ugyanennek az egyenletnek a közép másik oldalán is van megoldása, x = −0,0770 mágnestávolság. Ott B és C egyforma erősen húz, A és a súly pedig ellentart nekik. Csak az a golyó marad ott, amely pontosan az egyenesről indul."
+          }
+        }
+      },
+      "symbols": {
+        "magnetpendulum_tau": "a számítás időegysége",
+        "magnetpendulum_omega": "körfrekvencia mágnesek nélkül (időegységenként)",
+        "magnetpendulum_x": "hely az A mágnesen átmenő egyenesen (mágnestávolságban)",
+        "magnetpendulum_a": "egy mágnes távolsága a középtől, 0,577 mágnestávolság",
+        "magnetpendulum_d": "magasság a mágnesek fölött (mágnestávolságban)",
+        "magnetpendulum_t": "idő, amíg a golyó megnyugszik",
+        "magnetpendulum_n": "a mágnes száma, 1 az A",
+        "magnetpendulum_N": "hány helyen végzik a golyók",
+        "magnetpendulum_half": "idő, amely alatt a nyugalmi érték feletti energia megfeleződik",
+        "magnetpendulum_alpha": "súrlódás (időegységenként)"
+      }
+    }
+  }
+}

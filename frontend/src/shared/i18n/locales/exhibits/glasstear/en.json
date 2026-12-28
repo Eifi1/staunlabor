@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "glasstear": {
+      "at": {
+        "drop": "Let molten glass drip into cold water and it sets as a drop with a long, thin tail. You can hit its head with a small hammer and it stays whole. But snip the tail close to the head and all of it shatters at once into crumbs and dust.",
+        "page": "Here lies such a drop, its head cut open. The lower half shows where the glass is squeezed (blue) and where it is pulled apart (orange), the upper half how warm it is. Strike it, or let a new drop cool."
+      },
+      "view_drop": "Glass drop with a tail, its head cut open: temperature above, squeeze and pull in the glass below",
+      "view_chart": "Chart: stress in the head from the surface to the middle; in the cold drop squeeze outside, pull inside",
+      "view_skin": "Chart: the squeezed skin is about a seventh of the glass's thickness; the same crack lies within it in the head and beyond it in the tail",
+      "play": {
+        "title": "Strike, nick, cool",
+        "hint": "Strike the head, then nick the tail, both with a crack equally deep. After that, move the depth and the thicknesses.",
+        "strike_head": "Strike the head",
+        "nick_tail": "Nick the tail",
+        "depth": "Depth of the crack",
+        "depth_hint": "This is how deep the crack goes that the blow or the blade leaves. How deep a given blow cuts, the page does not compute.",
+        "head": "Thickness of the head",
+        "tail": "Thickness of the tail",
+        "tail_hint": "Where it is nicked. Real drops have tails 0.5 to 3 mm thick. The thin end is almost free of stress: in one study the drops shattered only when the tail was cut close to the head.",
+        "cooling": "Cooling",
+        "cooling_hint": "This is how much heat the water takes per square metre and degree. Typical values are 500 to 10 000 for water and 10 to 100 for air. The value for this drop is assumed.",
+        "caption": "Head, tail and crack are magnified alike, but the tail is drawn much too short: whole drops are about 10 cm long. For the tail, only the thickness of the squeezed skin is computed, not its stress. The break runs a good 30 000 times slower here than in reality; the number and size of the pieces are drawn freely.",
+        "chart_caption": "The stress in the head: above the middle line it pulls, below it squeezes. The thick bar is a crack of the chosen depth in the head, the dot shows what prevails at its tip.",
+        "status": {
+          "hot": "The melt meets the water at {{hot}} °C. Nothing is strained yet.",
+          "runny": "After {{seconds}} s: {{outer}} °C outside, {{inner}} °C inside. The glass still flows everywhere, nothing is strained.",
+          "shell": "After {{seconds}} s: the skin is solid, the middle at {{inner}} °C still flows. The surface is squeezed with {{squeeze}} MPa.",
+          "frozen": "After {{seconds}} s: all of it is solid. The core goes on shrinking and draws the skin together, now with {{squeeze}} MPa.",
+          "cold": "The drop is cold. The surface is squeezed with {{squeeze}} MPa, the middle pulled with {{pull}} MPa. Strike it!",
+          "head_holds": "The head holds. The crack is {{depth}} mm deep and ends in the squeezed skin, which is {{skin}} mm thick and keeps it shut.",
+          "head_bursts": "The drop shatters. The crack in the head is {{depth}} mm deep, the squeezed skin only {{skin}} mm: it is in the pulled core and runs through everything in about {{micro}} millionths of a second.",
+          "tail_holds": "The tail holds. The crack is {{depth}} mm deep and ends in the squeezed skin, which is {{skin}} mm thick here.",
+          "tail_bursts": "The drop shatters. The crack in the tail is {{depth}} mm deep, the squeezed skin only {{skin}} mm: it is in the pulled core and runs through everything in about {{micro}} millionths of a second.",
+          "pulled": "After {{seconds}} s: the skin is solid and wants to shrink, but the hot middle ({{inner}} °C) keeps it wide. For a moment the surface is pulled with {{skin_pull}} MPa."
+        },
+        "tiles": {
+          "squeeze": "Squeeze at the surface",
+          "pull": "Pull in the middle",
+          "head_skin": "Squeezed skin, head",
+          "tail_skin": "Squeezed skin, tail",
+          "bears": "Pull the skin can bear",
+          "frozen": "Middle solid after"
+        }
+      },
+      "scene": {
+        "above": "Above: outside {{outer}} °C, inside {{inner}} °C",
+        "below": "Below: outside {{outer}} MPa, inside {{inner}} MPa",
+        "squeezed": "squeezed",
+        "pulled": "pulled"
+      },
+      "chart": {
+        "axis_y": "Stress in MPa",
+        "pulled": "pulled",
+        "squeezed": "squeezed",
+        "axis_x": "Depth below the surface in mm"
+      },
+      "skin": {
+        "axis_y": "Depth in mm",
+        "bursts": "shatters",
+        "holds": "holds",
+        "tail": "tail",
+        "head": "head",
+        "axis_x": "Thickness of the glass in mm",
+        "caption": "The same crack of 0.3 mm in a tail 1 mm thick and in a head 10 mm thick. Blue is the squeezed skin."
+      },
+      "model": {
+        "outside_in": "The melt falls into the water, and its skin turns solid first. Inside, the glass is still hot and flows. In the model the skin is solid after a good second, the middle only after 8.7 s.",
+        "core": "As it cools, the core wants to go on shrinking, but it hangs on the skin, which is already solid. It draws the skin together and is itself pulled apart. In the cold drop this leaves a squeeze of 642 MPa at the surface and a pull of 556 MPa in the middle.",
+        "flaws": "Glass mostly breaks from a fine crack at its surface that a pull opens. In the squeezed skin the crack is held shut: a pull from outside must first undo the squeeze before it can open anything.",
+        "bears": "This is the pull from outside that the skin bears in the model: the 45 MPa that ordinary glass bears when bent, plus the squeeze that is already there. Together that is 687 MPa, a good fifteen times as much.",
+        "burst": "In the core it is the other way round. There the glass is pulled without anyone doing anything. A crack that gets that far is torn open, runs on by itself, branches and takes the whole drop apart.",
+        "time": "On drops of ordinary glass 2084 m/s was measured, give or take 107 m/s. For 10 cm, the length of the whole drop, the break then needs about 48 millionths of a second.",
+        "panes": "Toughened glass panes, such as the side windows of many cars, work the same way. They are cooled with air, and their stress is much smaller. A pane 5 mm thick with a pull of 50 MPa inside falls into crumbs of about its own thickness.",
+        "link_glassbreak": "How a tone can break a glass is shown by"
+      },
+      "computed": {
+        "ball": "In the model the head is a ball of 60 shells. It enters water of 20 °C at 1000 °C, and 600 steps in time work out how the heat moves outwards.",
+        "heat": "A shell gets colder when more heat flows out than in. At the surface, the hotter it still is, the more the water takes.",
+        "freeze": "At 564 °C the glass in the model turns solid at a stroke. Above, it flows; below, it is elastic. As a melt it shrinks three times as much per degree as when solid. In every step the solid shell and the flowing core must keep fitting each other, and what that takes is added to the stress. If the melt shrank only as much as the solid glass, a third of the squeeze would remain at the surface, 214 MPa.",
+        "slow": "For slow cooling, the squeeze at the surface can be worked out by hand. The 3 comes from the melt, the 2/5 from the shape of a ball. For fast cooling the formula gives too much: 900 instead of 642 MPa for the page's drop.",
+        "numbers": "In a head 10 mm thick, cooling of 100 W/(m²·K), the upper end for air, leaves 135 MPa. With 1000 it is 734, with 3000 it is 904 MPa.",
+        "measured": "On real heads 400 to 700 MPa were measured. That the 642 MPa lie in between hangs on the assumed cooling of 700 W/(m²·K). The squeezed skin of real heads is thinner than in the model: about 10 % of the thickness measured, 14 % computed.",
+        "left_out": "Not computed: that glass near 564 °C still gives way slowly; the voids that form in real drops; the steam around the hot glass; the drop's true shape; how deep a blow cuts and into how many pieces the drop falls."
+      },
+      "sweet": {
+        "trick": "Head and tail are the same glass. What differs is the thickness: the squeezed skin takes up roughly the same share everywhere, about a seventh. In a head 10 mm thick that is 1.4 mm, in a tail 1 mm thick only 0.15 mm. A crack of 0.3 mm gets stuck in the skin of the head. In the tail it is already in the core.",
+        "share": "This is how thick the squeezed skin is when the temperature falls off like a parabola from the middle outwards as the glass turns solid. For the ball that holds for slow cooling; with the page's sliders it is 14.0 to 14.4 % of the head's thickness. For the tail it is an approximation.",
+        "hammer": "Something not computed here helps the head as well: cracks from a blow there tend to run along the surface rather than into the depth. Between two carbide plates, measured heads withstood about 15 000 N."
+      },
+      "symbols": {
+        "max": "pull from outside that the skin bears",
+        "zero": "pull that ordinary glass bears when bent, 45",
+        "s": "squeeze at the surface",
+        "tb": "duration of the break",
+        "L": "way from the tail's end to the head, 0.1",
+        "v": "speed of the break, 2084",
+        "T": "temperature",
+        "t": "time since it entered the water",
+        "r": "distance from the middle",
+        "kappa": "thermal diffusivity of glass, 5.6 · 10⁻⁷",
+        "k": "thermal conductivity of glass, 1",
+        "h": "cooling by the water",
+        "Tw": "temperature of the water, 20",
+        "R": "radius of the head",
+        "alpha": "expansion of the solid glass, 9 · 10⁻⁶",
+        "E": "Young's modulus, 70 000",
+        "nu": "Poisson's ratio, 0.2",
+        "dT": "difference in temperature from the middle to the surface as the surface turns solid",
+        "Tg": "temperature at which the glass turns solid, 564",
+        "d": "thickness of the squeezed skin",
+        "D": "thickness of the glass"
+      }
+    },
+    "checks": {
+      "cases": {
+        "glasstear": {
+          "squeeze": {
+            "title": "Measured: a squeeze of 400 to 700 MPa at the surface",
+            "setting": "Head 10 mm, cooling 700 W/(m²·K).",
+            "reads": "The squeeze at the surface of the head.",
+            "why": "Checks the squeeze in the cold head against the measurement with polarised light. It is compared with the middle of the range, 550 MPa; the whole range is allowed. The cooling is assumed."
+          },
+          "skin": {
+            "title": "Measured: a squeezed skin of about 10 % of the thickness",
+            "setting": "Head 10 mm, cooling 700 W/(m²·K).",
+            "reads": "The thickness of the squeezed skin in the head.",
+            "why": "Checks how deep the squeeze reaches. The model gives 1.41 instead of about 1.0 mm, two fifths too much; 45 % is allowed. It does not change the page's result: a crack of 0.3 mm gets stuck in 1.0 mm too."
+          },
+          "slow": {
+            "title": "Cooled slowly: 64.3 MPa",
+            "setting": "Head 5 mm, cooling 100 W/(m²·K).",
+            "reads": "The squeeze at the surface of the head.",
+            "why": "Checks the whole reckoning of the stress on a case that can be worked out by hand. The formula holds for ever slower cooling; 1 % is allowed.",
+            "step": "As the glass turns solid, the temperature falls off towards the surface like a parabola, by ΔT = 100 · 0.0025 / 2 · 544 = 68 K. Put into the formula for a ball, that gives 2/5 · 0.7875 · 68 = 21.4 MPa. The melt shrinks three times as much: 64.3 MPa."
+          },
+          "freezes": {
+            "title": "The middle turns solid after 8.7 s",
+            "setting": "Head 10 mm, cooling 700 W/(m²·K).",
+            "reads": "The time until the middle is at 564 °C.",
+            "why": "Checks how the heat moves out of the ball against the exact series. The page's shells and steps in time make a difference of a good 0.1 %; 0.5 % is allowed.",
+            "step": "hR/k = 3.5 gives the ζ from the second line. The sum has to fall to (564 − 20)/(1000 − 20) = 0.555. It does so at κt/R² = 0.193, that is after 8.68 s."
+          },
+          "tail": {
+            "title": "A tail 3 mm thick: 0.44 mm of squeezed skin",
+            "setting": "Tail 3 mm.",
+            "reads": "The thickness of the squeezed skin in the tail.",
+            "why": "Checks the skin's share of a rod's thickness, on which the page's answer rests.",
+            "step": "The stress along the rod is naught where the temperature, as the glass turns solid, is just at its mean. A parabola 1 − x² has the mean 1/2 over a round cross-section, so at x = 0.7071. Of a radius of 1.5 mm there remain 0.2929 · 1.5 = 0.44 mm."
+          },
+          "burst": {
+            "title": "10 cm in 48 millionths of a second",
+            "setting": "A drop 10 cm long.",
+            "reads": "The duration of the break.",
+            "why": "Checks only the division, not that real drops shatter this fast. The speed is known to 5 %, the length is roughly that of a whole drop.",
+            "step": "The whole drop is about 0.1 m long and the break runs at 2084 m/s: 0.1 / 2084 = 0.000048 s."
+          }
+        }
+      },
+      "symbols": {
+        "glasstear_s": "squeeze at the surface",
+        "glasstear_d": "thickness of the squeezed skin",
+        "glasstear_D": "thickness of the glass",
+        "glasstear_h": "cooling by the water",
+        "glasstear_R": "radius of the head",
+        "glasstear_k": "thermal conductivity of glass, 1",
+        "glasstear_Tg": "temperature at which the glass turns solid, 564",
+        "glasstear_Tw": "temperature of the water, 20",
+        "glasstear_alpha": "expansion of the solid glass, 9 · 10⁻⁶",
+        "glasstear_E": "Young's modulus, 70 000",
+        "glasstear_nu": "Poisson's ratio, 0.2",
+        "glasstear_dT": "difference in temperature from the middle to the surface as the surface turns solid",
+        "glasstear_kappa": "thermal diffusivity of glass, 5.6 · 10⁻⁷",
+        "glasstear_tb": "duration of the break",
+        "glasstear_L": "way from the tail's end to the head, 0.1",
+        "glasstear_v": "speed of the break, 2084",
+        "glasstear_tg": "time until the middle is solid",
+        "glasstear_zeta": "solutions of the second line, one for each term of the sum",
+        "glasstear_Cn": "weight of each term",
+        "glasstear_T0": "temperature of the melt, 1000"
+      }
+    }
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "giantswing": {
+      "at": {
+        "bar": "A gymnast circles the high bar with straight arms. Friction at the hands and the air slow him in every turn. If he stayed stiff, he would soon no longer reach the handstand.",
+        "you": "Let him fall from the handstand. At the bottom he bends a little, at the top he stretches again. Change how much and when he does it. Or bend and stretch him by hand.",
+        "real": "The body is simplified to a pendulum that grows shorter and longer. Its mass and its inertia were measured on an elite gymnast. How much energy he loses is assumed."
+      },
+      "view_scene": "The high bar from its end, on it the gymnast with his centre of mass. Arcs outside show where he bends and where he stretches",
+      "view_energy": "The gymnast’s energy over the angle in this turn: it falls through friction and rises as he bends",
+      "view_trick": "What a turn wins against the moment of the bend, for 5 and for 3 cm: both curves are highest near the lowest point",
+      "scene": {
+        "turn": "Turn {{n}}",
+        "bend": "bend",
+        "stretch": "stretch"
+      },
+      "chart": {
+        "axis_energy": "Energy since the handstand, J",
+        "axis_angle": "Angle since the handstand",
+        "caption": "The energy in this turn, compared with its start. Friction pulls it down, the bend lifts it."
+      },
+      "trick": {
+        "axis_gain": "Gain per turn, J",
+        "axis_moment": "Middle of the bend, 0° is the very bottom",
+        "caption": "Two curves, for 5 cm and for 3 cm. He stretches exactly at the top, and the loss is 120 J a turn. Below zero the gymnast loses energy with every turn."
+      },
+      "play": {
+        "title": "Swing all the way round",
+        "hint": "Start the swing. By himself, the gymnast bends and stretches at the angles set. By hand, you choose the moment.",
+        "caption": "The dot in the body is the centre of mass, the line its trail. It would run on the dashed circle if the body stayed stretched. Only the hip is drawn bending.",
+        "hand": "Bending and stretching",
+        "hand_auto": "by himself",
+        "hand_own": "by hand",
+        "bend": "Bend",
+        "stretch": "Stretch",
+        "shorten": "Centre of mass comes nearer by",
+        "shorten_hint": "Bending brings the centre of mass nearer the bar by this distance.",
+        "bend_at": "Middle of the bend",
+        "bend_at_hint": "0° is the very bottom, positive angles come after it. In the model a bend takes 60°.",
+        "stretch_at": "Middle of the stretch",
+        "stretch_at_hint": "0° is exactly in the handstand, positive angles come after it.",
+        "loss": "Loss per turn",
+        "loss_hint": "The energy friction and air take in one full turn. 120 J is assumed.",
+        "push": "Speed in the first handstand",
+        "push_hint": "How fast the centre of mass is as the swing begins.",
+        "status": {
+          "start": "The gymnast is in the handstand and tips over at {{push}} m/s.",
+          "turning": "Turn {{n}}: he moves at {{speed}} m/s, and {{weights}} times his weight acts on his hands.",
+          "short": "He stops {{deg}}° short of the handstand. The energy was not enough for turn {{n}}.",
+          "done": "All {{turns}} turns are done. At the end he moves at {{speed}} m/s, at the start it was {{push}} m/s."
+        },
+        "arm_tile": "Bar to centre of mass",
+        "force_tile": "Force on the hands",
+        "force_note": "as a multiple of his weight",
+        "planned": "With bend and stretch at their angles (by hand: exactly at bottom and top)",
+        "gain_tile": "Gain per turn",
+        "gain_note": "{{joules}} J if he bends and stretches all at once, exactly at bottom and top",
+        "needed_tile": "This much makes up for the loss",
+        "needed_note": "nearer the bar",
+        "needed_none": "At these angles even 12 cm are not enough.",
+        "peak_tile": "Greatest force in the first turn",
+        "peak_note": "{{deg}}° after the handstand",
+        "low_tile": "Speed at the bottom",
+        "time_tile": "Duration of the first turn",
+        "time_none": "He does not get all the way round.",
+        "straight_tile": "Without any bend he is short by",
+        "straight_note": "of the first handstand",
+        "straight_round": "Once, he gets round even when stiff."
+      },
+      "sweet": {
+        "trick": "At the very bottom he bends. There gravity has no lever to turn him with. So his angular momentum stays the same while his centre of mass moves nearer the bar. That makes him turn faster, like a figure skater pulling in her arms. The energy for it comes from his muscles.",
+        "top": "At the top he stretches again. He is slow there, so stretching costs little and lifts his centre of mass. In this model 3.5 cm make up for the assumed loss of 120 J. How fast he circles makes no difference to that.",
+        "real": "Five filmed gymnasts bent their hips only after the lowest point, in the first half of the upswing. In the model that costs little: with the middle of the bend 30° later, 5 cm still win him 37 instead of 48 J. Why gymnasts do it that way, the model does not explain."
+      },
+      "model": {
+        "intro": "In the model the gymnast is a pendulum whose length changes. What counts is how far his centre of mass is from the bar and how strongly his body resists being turned.",
+        "inertia": "This resistance is called the moment of inertia. The nearer the centre of mass is to the bar, the smaller it gets.",
+        "body": "On an elite gymnast of 65.4 kg, 98.5 kg·m² were measured about the bar and 13.8 kg·m² about his centre of mass. From these follow 1.14 m from the bar to the centre of mass.",
+        "momentum": "The angular momentum is the moment of inertia times the rate of turning. Only gravity and friction change it. At the very bottom and the very top gravity has no lever.",
+        "skater": "If he bends all at once at the very bottom, the angular momentum stays the same. As the moment of inertia gets smaller, he must turn faster.",
+        "skater_numbers": "With 5 cm he turns 8 % faster. His kinetic energy grows by 8 % too.",
+        "force": "For this the hands have a lot to hold. With the values at the start at most 5.1 times his weight acts on them in the first turn, 5.7 times in the fifth, without a bend 4.4 times. Strain gauges on the bar gave 3.5 and 3.7 times on average for forward and backward giants. Worked out from film of three gymnasts, in a harder kind of giant, it was 4.0 to 4.6. So with a bend the model lies above all of these: its bar does not spring, and how quickly he bends is assumed.",
+        "measured": "With the five filmed gymnasts, 24.3 % of the energy of the handstand was missing just after half the time. Part of it was stored in the bent bar. In the first half of the upswing almost all the energy came back. That is where hips and shoulders worked.",
+        "pumping": "A pendulum on a rope can be set swinging in the same way:"
+      },
+      "computed": {
+        "system": "The computation does not go from moment to moment but from angle to angle. The bend is set by angles, and gravity’s pull round the bar depends only on angle and distance.",
+        "angle": "This is how the square of the angular momentum changes with the angle. It is added up in steps of a quarter of a degree. Where it falls to zero, the gymnast stops.",
+        "gain": "What a turn wins if he bends all at once exactly at the bottom and stretches all at once exactly at the top. The speed does not appear in it.",
+        "gain_numbers": "With 5 cm and a loss of 120 J it is 51.7 J. If bend and stretch take 60° each, as on this page, 48.5 J are left.",
+        "assumed": "The speed at the start, the 60° and the loss are assumed. 120 J is about 8 % of the energy that the fall from the handstand to the very bottom brings. In the model the loss is the same at any speed. In reality the air slows him more the faster he circles.",
+        "left_out": "Left out is the spring of the bar, which stores energy and gives it back. The turning of the legs against the trunk and the limits of the muscles are missing too. After five turns the computation ends."
+      },
+      "symbols": {
+        "I": "moment of inertia about the bar",
+        "m": "mass of the gymnast",
+        "r": "distance of the centre of mass from the bar",
+        "Ic": "moment of inertia about the centre of mass",
+        "L": "angular momentum about the bar",
+        "omega": "rate of turning",
+        "g": "acceleration of gravity, 9.80665 m/s²",
+        "theta": "angle since the handstand",
+        "tau": "torque of friction and air",
+        "omega0": "rate of turning before the bend",
+        "omega1": "rate of turning after the bend",
+        "I0": "moment of inertia stretched",
+        "I1": "moment of inertia bent",
+        "dE": "energy won per turn",
+        "r0": "distance of the centre of mass, stretched",
+        "r1": "distance of the centre of mass, bent",
+        "W": "loss per turn",
+        "q": "ratio of the moments of inertia, bent to stretched"
+      }
+    },
+    "checks": {
+      "cases": {
+        "giantswing": {
+          "speed": {
+            "title": "6.2 m/s at the bottom",
+            "setting": "Stiff body, 1.92 m/s in the handstand, a loss of 120 J.",
+            "reads": "Three filmed gymnasts moved at 1.92 m/s on average in the handstand, and at 6.40, 6.16 and 6.07 m/s at the bottom.",
+            "why": "Checks the speed against real swings. 5 % are allowed, since the gymnasts had other bodies and another grip, and the loss is assumed."
+          },
+          "force": {
+            "title": "4.3 times the weight",
+            "setting": "Stiff body, 1.92 m/s in the handstand, a loss of 120 J.",
+            "reads": "For the same three gymnasts, in a harder kind of giant (inverted giant swing), the force on the bar was worked out from the film, not measured: at most 4.39, 4.02 and 4.63 times their weight.",
+            "why": "Checks the force on the hands. 10 % are allowed: the three gymnasts themselves lie further apart, and the model leaves out the spring of the bar."
+          },
+          "fall": {
+            "title": "The fall without friction",
+            "setting": "Stiff body, no loss, 0.3 m/s in the handstand.",
+            "reads": "The gymnast’s mass and moment of inertia are measured.",
+            "why": "Checks the force at the bottom, without a bend and without friction.",
+            "step": "The whole height, twice the distance of the centre of mass, turns into energy of rotation. At the bottom the hands carry the weight and hold the centre of mass on its circle."
+          },
+          "stops": {
+            "title": "Stiff, he does not get round",
+            "setting": "Stiff body, 1 m/s in the handstand, a loss of 120 J.",
+            "reads": "To get all the way round, the gymnast has to make up for the loss with muscular work.",
+            "why": "Checks where the swing ends without a bend.",
+            "step": "He stops where friction has used up all the energy from the start and from the height. Halving again and again finds this angle."
+          },
+          "instant": {
+            "title": "Won all at once",
+            "setting": "The values at the start.",
+            "reads": "As the centre of mass moves nearer the axis, the moment of inertia gets smaller and the kinetic energy larger.",
+            "why": "Checks the formula for the gain, worked out step by step.",
+            "step": "One follows the kinetic energy: down, bent at the bottom, up, stretched at the top. With the angular momentum kept, bending divides it by q and stretching multiplies it by q."
+          }
+        }
+      },
+      "symbols": {
+        "giantswing_m": "mass of the gymnast, 65.4 kg",
+        "giantswing_g": "acceleration of gravity, 9.80665 m/s²",
+        "giantswing_r0": "distance of the centre of mass from the bar, stretched, 1.138 m",
+        "giantswing_r1": "distance of the centre of mass, bent",
+        "giantswing_I0": "moment of inertia about the bar, stretched, 98.5 kg·m²",
+        "giantswing_v0": "speed of the centre of mass in the handstand",
+        "giantswing_v": "speed of the centre of mass at the bottom",
+        "giantswing_W": "loss per turn, 120 J",
+        "giantswing_F": "greatest force on the hands",
+        "giantswing_omega": "rate of turning at the bottom",
+        "giantswing_theta": "angle since the handstand",
+        "giantswing_dE": "energy won per turn",
+        "giantswing_E0": "kinetic energy in the handstand, 1 m/s",
+        "giantswing_E1": "kinetic energy at the bottom, before the bend",
+        "giantswing_E2": "kinetic energy at the top, before the stretch",
+        "giantswing_q": "moment of inertia bent over stretched"
+      }
+    }
+  }
+}

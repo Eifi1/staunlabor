@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "nylonrope": {
+      "at": {
+        "beaker": "In un becher due liquidi limpidi stanno uno sull’altro senza mescolarsi. Sotto c’è una diammina sciolta in acqua, sopra un cloruro acilico in cicloesano. Proprio in mezzo si forma subito una pelle sottile: nylon. Chi la prende al centro e la solleva tira fuori dal becher un filo che continua a ricrescere.",
+        "page": "Qui il filo passa su una carrucola e si avvolge su una bobina. Lei decide quanto c’è nei due liquidi e quanto è grosso il filo. Poi stira il filo finito e vede come si allineano le sue catene e quanto diventa resistente.",
+        "care": "Questa pagina non è un’istruzione per l’uso. Le due sostanze sono corrosive e il cicloesano è molto infiammabile. Secondo la Royal Society of Chemistry il filo fresco ne è ancora bagnato e può essere cavo e pieno di soluzione; per questo nessuno lo tocca senza guanti."
+      },
+      "view_rope": "Becher con due liquidi uno sull’altro, con punti per le loro molecole; tra loro una pelle, dal cui centro un filo passa su una carrucola fino a una bobina",
+      "view_chains": "Pezzo ingrandito del filo con pezzetti delle sue catene: non stirati stanno in tutte le direzioni, stirati ruotano lungo il filo",
+      "view_chart": "Grafico: la resistenza alla rottura cresce con lo stiro; punti misurati, la retta per le loro medie e il Suo filo",
+      "play": {
+        "title": "Tirare il filo e stirarlo",
+        "hint": "Tiri prima il filo e si fermi a metà strada. Poi lo stiri fino a quattro volte la lunghezza.",
+        "kind": "Si vuole ottenere",
+        "kinds": {
+          "six_ten": "Nylon 6,10",
+          "six_six": "Nylon 6,6"
+        },
+        "taker": "L’acido cloridrico è legato da",
+        "takers": {
+          "amine": "la diammina stessa",
+          "soda": "soda nell’acqua"
+        },
+        "stretch": "Stirato fino a",
+        "stretch_hint": "Quante volte più lungo diventa il filo finito. Oltre le quattro volte non si è misurato nulla.",
+        "acid": "Cloruro acilico, sopra",
+        "amine": "Diammina, sotto",
+        "fineness": "Grossezza del filo",
+        "fineness_hint": "Quanto pesa un metro del filo asciutto, non stirato. Il valore iniziale è una nostra ipotesi; le fonti non ne danno per il becher.",
+        "speed": "Velocità di tiro",
+        "caption": "I quadrati sono il cloruro acilico, i cerchi la diammina. Ogni segno sta per lo stesso numero di molecole. L’animazione mostra il filo intero in 12 secondi, per quanto lungo sia; il tempo vero è nel testo.",
+        "status": {
+          "ready": "Tra i liquidi c’è una pelle sottile di nylon. Li separa, e finché nessuno tira non se ne forma quasi più.",
+          "pulling": "{{length}} m di filo in {{time}}. Dove la pelle viene tolta, i liquidi si toccano e subito se ne forma un’altra.",
+          "paused": "{{length}} m di filo sono tirati, ora è fermo. La pelle separa di nuovo i liquidi e non si forma quasi più nylon.",
+          "acid": "{{length}} m di filo in {{time}}, poi il cloruro acilico è finito. Avanzano {{left}} g di diammina.",
+          "amine": "{{length}} m di filo in {{time}}, poi la diammina è finita. Avanzano {{left}} g di cloruro acilico.",
+          "both": "{{length}} m di filo in {{time}}, poi le due sostanze sono praticamente finite."
+        },
+        "tiles": {
+          "length": "Filo intero",
+          "nylon": "Nylon contenuto",
+          "hcl": "Cloruro di idrogeno",
+          "drawn": "Lunghezza stirato",
+          "thickness": "Spessore stirato",
+          "aligned": "Catene per il lungo",
+          "strength": "Resistenza alla rottura",
+          "load": "Regge al massimo"
+        }
+      },
+      "scene": {
+        "thread": "Filo: {{length}} m",
+        "acid": "Cloruro acilico",
+        "skin": "Pelle di nylon",
+        "amine": "Diammina in acqua"
+      },
+      "chains": {
+        "drawn": "1 m di filo diventa {{drawn}} m",
+        "aligned": "Allineamento delle catene: {{percent}} %",
+        "caption": "Tratteggiato è il pezzo di filo prima dello stiro. Ogni trattino è un pezzo corto e diritto di una catena. 0 % vuol dire in tutte le direzioni, 100 % esattamente per il lungo. In realtà le catene sono lunghe e aggrovigliate."
+      },
+      "chart": {
+        "axis_y": "Resistenza alla rottura in MPa",
+        "axis_x": "Lunghezza rispetto all’inizio",
+        "caption": "Cerchi: 25 misure su nylon 6,10 filato da una pelle simile. La retta passa per le loro medie. Il punto grande è il Suo filo; per il nylon 6,6 qui mancano queste misure."
+      },
+      "model": {
+        "chain": "Il nylon è fatto di lunghe catene. Ognuna è composta a turno da due piccole molecole: una diammina, con un gruppo amminico a ogni capo, e un acido, con un gruppo acido a ogni capo. Quando un gruppo amminico incontra un gruppo acido, si legano. I numeri nel nome contano gli atomi di carbonio: 6 nella diammina, 10 o 6 nell’acido.",
+        "acid": "Nel becher al posto dell’acido si prende il suo cloruro, che reagisce molto più in fretta. Ogni anello della catena libera allora due molecole di cloruro di idrogeno, che in acqua è acido cloridrico. Bisogna legarlo. Se non lo fa nient’altro, lo fa la diammina, e ogni anello costa due molecole di diammina invece di una. La soda nell’acqua le toglie questo compito.",
+        "links": "Tanti anelli di catena si formano, contati in moli. Vale il più piccolo dei due valori: ciò che finisce per primo mette fine al filo.",
+        "length": "Tanto è lungo il filo. Da 0,15 g di cloruro acilico e 0,22 g di diammina, le quantità di un esperimento scolastico, si ottengono 0,18 g di nylon. Se un metro pesa 10 mg, sono 17,7 m. A mezzo metro al secondo ci vogliono 35 s.",
+        "link_polymer": "Come da tante piccole molecole nascono lunghe catene lo mostra",
+        "factory": "In fabbrica il nylon nasce in un altro modo. Là si uniscono in acqua la diammina e l’acido stesso, tante molecole dell’una quante dell’altro. Scaldandoli e togliendo l’acqua, le catene crescono. Il nylon fuso viene spinto attraverso fori sottili, raffreddato in fili e poi stirato.",
+        "history": "Il primo nylon lo ottenne nel 1935 il gruppo di Wallace Carothers alla DuPont. Che un filo diventa resistente stirandolo a freddo lo aveva scoperto lì Julian Hill già nel 1930, su un poliestere. Paul Morgan e Stephanie Kwolek fecero conoscere il filo dal becher come dimostrazione nel 1959. Più tardi Kwolek inventò il Kevlar.",
+        "link_spidersilk": "Un filo che fila la natura lo mostra"
+      },
+      "computed": {
+        "start": "La pagina conta molecole e calcola con grammi e metri. Suppone che ogni molecola trovi il suo posto in una catena. È il limite superiore: un brevetto del 1955 descrive un filo di nylon 6,6 che ne raggiunse circa i quattro quinti; i dati del brevetto sono arrotondati.",
+        "measured": "Quanto è resistente il filo è stato misurato. Nel 1969 M. Nagano e M. Uosumi hanno filato nylon 6,10 da una pelle simile, lo hanno stirato in forno fino a quattro volte la lunghezza, lo hanno tenuto caldo per un po’ e poi lo hanno strappato. Solo il filo non stirato non passò nel forno. Gli altri contenevano anche più cristalli, e anche questo può rendere più resistenti. Quanto dia lo stiro da solo, le misure non lo separano.",
+        "strength": "Questa è la retta per le loro medie. Singole misure se ne scostano fino a 22 MPa.",
+        "weak": "Quei fili contenevano molte bolle; la loro sezione vera non si poté quindi misurare con precisione, e sembrano più deboli di quanto sia il nylon. Per un nylon filato dalla massa fusa e stirato, il brevetto di Carothers indica circa 320 MPa.",
+        "aligned": "Fino a qui si allineano pezzi diritti che all’inizio puntano in tutte le direzioni e ruotano con il filo. f vale 0 senza alcun ordine e 1 quando tutti stanno per il lungo. Il filo conserva il suo volume: allungandosi si assottiglia.",
+        "left_out": "Non si calcola: quanto in fretta cresce la pelle e come la velocità di tiro cambia la grossezza, che la reazione rallenta verso la fine, il cloruro acilico che reagisce con l’acqua invece che con la diammina, il liquido e le bolle nel filo, i suoi cristalli e il calore. Qui la grossezza la sceglie Lei."
+      },
+      "sweet": {
+        "skin": "Le due sostanze reagiscono così in fretta che si incontrano solo dove i liquidi si toccano. Così facendo si costruiscono da sole un muro: attraverso la pelle non passa quasi più nulla, e la reazione quasi si ferma. Si può aspettare per giorni e la pelle non si ispessisce quasi. Solo togliendola i liquidi si incontrano di nuovo. Per questo il filo termina solo quando finisce una delle sostanze.",
+        "even": "Anche un’altra cosa si regola da sé. Perché in una sola pentola nascano catene lunghe bisogna pesare quasi esattamente lo stesso numero di molecole delle due sostanze. Qui no: al confine la catena prende a turno da ogni lato quello che le serve. Il resto rimane nel liquido.",
+        "drawn": "Il filo diventa più resistente quando lo si stira. Appena fatto, le sue catene stanno in ogni direzione e il carico ne tira molte di traverso. Stirate, ruotano lungo il filo, e più catene aiutano a reggere.",
+        "load": "Il filo stirato ha una sezione più piccola, ma ogni millimetro quadrato resiste di più. Il carico è il prodotto delle due cose.",
+        "numbers": "Stirato fino a quattro volte la lunghezza, gli resta un quarto della sezione, ma si rompe solo a 148 invece di 29 MPa. Così il filo da 10 mg al metro regge 35 invece di 27 g: dallo stesso nylon è venuto quattro volte più filo, e ogni metro regge di più."
+      },
+      "symbols": {
+        "n": "anelli di catena che si formano",
+        "mS": "massa del cloruro acilico",
+        "MS": "massa molare del cloruro acilico, 239,1 (nylon 6,10) o 183,0 (nylon 6,6)",
+        "mD": "massa della diammina",
+        "MD": "massa molare della diammina, 116,2",
+        "z": "molecole di diammina per anello: 2, con la soda 1",
+        "L": "lunghezza del filo",
+        "M": "massa molare di un anello, 282,4 (nylon 6,10) o 226,3 (nylon 6,6)",
+        "tau": "massa di un metro di filo",
+        "sigma": "resistenza alla rottura, forza per superficie",
+        "lambda": "lunghezza dopo lo stiro divisa per quella di prima",
+        "f": "allineamento, da 0 a 1",
+        "theta": "angolo tra un pezzo di catena e il filo; la barra sopra indica la media",
+        "k": "grandezza ausiliaria",
+        "A": "sezione del filo stirato",
+        "tau_kg": "massa di un metro di filo prima dello stiro",
+        "rho": "densità, 1080 per il nylon 6,10",
+        "F": "forza a cui si rompe",
+        "sigma_pa": "resistenza alla rottura"
+      }
+    },
+    "checks": {
+      "cases": {
+        "nylonrope": {
+          "spun": {
+            "title": "Misurato: dieci minuti di filo da un brevetto",
+            "setting": "Nylon 6,6, 0,1 g di cloruro acilico, diammina in abbondanza, 0,333 mg al metro.",
+            "reads": "La lunghezza del filo intero.",
+            "why": "Verifica il passaggio dai grammi ai metri su un filo filato davvero. 0,01 g di cloruro acilico al minuto diedero 100 piedi di filo da 3 denari, cioè 3 g per 9000 m. La pagina dà di più, perché non dà per persa nessuna molecola; inoltre i dati del brevetto sono arrotondati."
+          },
+          "undrawn": {
+            "title": "Misurato: il filo fresco è debole",
+            "setting": "Nylon 6,10, non stirato.",
+            "reads": "La resistenza alla rottura.",
+            "why": "Verifica l’inizio della retta con la misura stessa, 2,8 kg per mm². La misura è una di quelle per cui passa la retta; si verifica quanto bene vi si adatta."
+          },
+          "drawn": {
+            "title": "Misurato: stirato quattro volte, cinque volte più resistente",
+            "setting": "Nylon 6,10, stirato fino a quattro volte la lunghezza.",
+            "reads": "La resistenza alla rottura.",
+            "why": "Verifica l’altro capo della retta, 14,9 kg per mm². Anche questa misura è nella retta. «300 %» nella fonte vuol dire più lungo del 300 %, cioè quattro volte la lunghezza."
+          },
+          "weighed": {
+            "title": "Quello che entra esce di nuovo",
+            "setting": "Le quantità dell’esperimento scolastico: 0,15 g di cloruro acilico, 0,22 g di diammina.",
+            "reads": "La massa del cloruro di idrogeno.",
+            "why": "Verifica le masse molari pesando invece di contare.",
+            "step": "0,15 g di cloruro acilico sono 0,627 mmol. Nella catena entrano altrettante molecole di diammina, 0,0729 g. Insieme fanno 0,2229 g, e il filo pesa 0,1772 g. Mancano 45,7 mg: il cloruro di idrogeno."
+          },
+          "turned": {
+            "title": "Tre quarti della strada verso l’ordine completo",
+            "setting": "Stirato fino a quattro volte la lunghezza.",
+            "reads": "L’allineamento delle catene.",
+            "why": "Verifica la formula dell’allineamento stirando 100 000 direzioni una per una.",
+            "step": "Stirando fino a quattro volte, ogni pezzo diventa quattro volte più lungo per il lungo e largo la metà di traverso. Da ognuna delle 100 000 direzioni, distribuite in modo uniforme sulla sfera, viene così un nuovo angolo. La media di cos² è 0,831, e (3 · 0,831 − 1) / 2 dà 0,746."
+          },
+          "carries": {
+            "title": "Un filo di 0,05 mm regge 35 g",
+            "setting": "Nylon 6,10, 10 mg al metro, stirato fino a quattro volte la lunghezza.",
+            "reads": "La massa che regge al massimo.",
+            "why": "Verifica sezione e carico con il volume del filo intero.",
+            "step": "0,1772 g di nylon da 1,08 g/cm³ sono 0,164 cm³. Distribuiti su 70,9 m danno una sezione di 0,00231 mm². A 148 MPa, cioè 15,1 kg per mm², regge 35 g."
+          }
+        }
+      },
+      "symbols": {
+        "nylonrope_n": "anelli di catena che si formano",
+        "nylonrope_mS": "massa del cloruro acilico",
+        "nylonrope_MS": "massa molare del cloruro acilico, 239,1 (nylon 6,10) o 183,0 (nylon 6,6)",
+        "nylonrope_M": "massa molare di un anello, 282,4 (nylon 6,10) o 226,3 (nylon 6,6)",
+        "nylonrope_tau": "massa di un metro di filo",
+        "nylonrope_sigma": "resistenza alla rottura, forza per superficie",
+        "nylonrope_lambda": "lunghezza dopo lo stiro divisa per quella di prima",
+        "nylonrope_f": "allineamento, da 0 a 1",
+        "nylonrope_theta": "angolo tra un pezzo di catena e il filo; la barra sopra indica la media",
+        "nylonrope_k": "grandezza ausiliaria",
+        "nylonrope_A": "sezione del filo stirato",
+        "nylonrope_tau_kg": "massa di un metro di filo prima dello stiro",
+        "nylonrope_rho": "densità, 1080 per il nylon 6,10",
+        "nylonrope_L": "lunghezza del filo",
+        "nylonrope_sigma_pa": "resistenza alla rottura",
+        "nylonrope_mH": "massa del cloruro di idrogeno",
+        "nylonrope_MH": "massa molare del cloruro di idrogeno, 36,46",
+        "nylonrope_m": "massa che regge",
+        "nylonrope_g": "accelerazione di gravità, 9,80665"
+      }
+    }
+  }
+}

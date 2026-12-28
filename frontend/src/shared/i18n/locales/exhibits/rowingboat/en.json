@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "rowingboat": {
+      "at": {
+        "boat": "A racing rower sits on a seat with wheels, the feet fixed to the boat. He travels backwards: the bow is behind his back. In the pull he stretches his legs and rolls towards the bow. Then he lifts the oars out of the water and, bending his knees, rolls back towards the stern for the next stroke.",
+        "watch": "Watched from the bank, the boat seems to jerk. One would expect it to be fastest while the oars pull. At racing pace it is the other way round."
+      },
+      "view_scene": "A racing rowing boat from the side with the rower on the sliding seat, above it the speeds of boat and rower",
+      "view_stroke": "The speeds of boat and rower through one stroke",
+      "view_still": "The boat’s speed through one stroke, with a rower who slides and with one who sits still",
+      "scene": {
+        "boat": "Boat",
+        "rower": "Rower",
+        "pull": "Oars in the water: they pull",
+        "glide": "Oars in the air: nobody pulls"
+      },
+      "chart": {
+        "boat": "boat",
+        "rower": "rower",
+        "slides": "boat, the rower slides",
+        "sits": "boat, the rower sits still",
+        "drive": "the oars pull",
+        "axes": "speed (m/s) over time (s)",
+        "caption": "One stroke, from blades in to blades in again, measured against the water. Dotted: the mean speed. The upright line is the moment in the picture."
+      },
+      "play": {
+        "title": "Rowing",
+        "hint": "The boat goes in slow motion. Compare the two bars as the rower rolls to and fro. Then let him sit still, or take a heavy boat. The mean speed stays as you set it.",
+        "caption": "You travel alongside at the mean speed: the dashed line is where a boat of even speed would be. The triangle on the hull shows how the real boat swings ahead of it and behind. At the bars above, too, the dashed mark is the mean speed. The boat is drawn shorter than it is.",
+        "starts": {
+          "slides": "Sliding seat",
+          "still": "Rower sits still",
+          "heavy": "Heavy boat"
+        },
+        "travel_m": "Rower’s way in the boat",
+        "travel_m_hint": "How far his centre of mass goes; at 0 he sits still",
+        "rate": "Strokes",
+        "rate_hint": "Men in single sculls rowed about 34 a minute in measured races",
+        "speed_m_s": "Mean speed",
+        "speed_m_s_hint": "The oars’ pull follows from it",
+        "hull_kg": "Boat’s mass",
+        "hull_kg_hint": "A racing single weighs at least 14 kg",
+        "crew_kg": "Rower’s mass",
+        "crew_kg_hint": "The water’s drag stays the same here, even if the boat would lie deeper",
+        "fastest": "Boat at its fastest",
+        "slowest": "Boat at its slowest",
+        "scatter": "Boat’s scatter about the mean",
+        "crew_fastest": "Rower at his fastest",
+        "crew_slowest": "Rower at his slowest",
+        "cost": "What the jerking costs",
+        "drag": "Power against the water",
+        "steady": "At an even speed",
+        "waste": "Share of the jerking",
+        "loss": "Speed lost",
+        "race": "Time lost over 2000 m",
+        "status": {
+          "glide": "The boat is fastest {{when}} s after the oars have left the water, at {{fast}} m/s: nobody pulls. It is slowest during the pull, {{since}} s after the oars went in, at {{slow}} m/s.",
+          "drive": "With this setting the boat is fastest while the oars still pull, {{when}} s before they leave the water: {{fast}} m/s. It is slowest {{since}} s after they went in, at {{slow}} m/s."
+        }
+      },
+      "sweet": {
+        "answer": "Because the rower is then rolling back to the stern, and his feet pull the boat forward under him. As it is much lighter than he is, it speeds up a lot, while he slows only a little. So it is fastest although nobody is rowing just then and the water is slowing the two together. Even a boat of 100 kg, heavier than he is, is fastest only between the strokes in the model; it just varies less.",
+        "numbers": "Here the rower weighs 84 kg and the boat 14 kg, a sixth of that. His speed stays between 3.9 and 4.7 m/s, the boat’s goes from 3.1 to 5.1 m/s. In the model it is fastest 0.47 s after the oars have left the water. In the pull it is the other way round: the rower drives himself towards the bow and his feet push the boat back. That is why it is slowest then.",
+        "caption": "The same boat at the same mean speed (dotted). If the rower slides, the peak lies between the strokes; if he sits still, at the end of the pull.",
+        "still": "The cross-check: if the rower sits still, the boat is fastest while the oars still pull, 0.07 s before they leave the water, and it only goes from 4.0 to 4.6 m/s. With a slow stroke, too, the sliding does less: at 20 strokes a minute and the same mean speed the boat in the model is fastest already at the end of the pull.",
+        "cost": "The jerking costs effort. In the model the boat needs 270 W against the water instead of the 254 W that would do at an even speed. With the same power and no jerking it would finish 2000 m 9.7 s sooner; with the rower sitting still the figure is only 1.2 s. Yet nobody sits still: in a measurement of elite rowers 45 % of the power came from the legs. What would be lost without them, this page does not compute."
+      },
+      "model": {
+        "intro": "Between two strokes almost the only thing acting from outside is the water, which slows the hull. So the common centre of mass of rower and boat gets slower. Inside, though, the rower pulls on the boat and the boat on the rower, equally hard and in opposite directions.",
+        "share": "The momentum the rower loses, the boat gains. The lighter the boat, the more its speed changes. Both speeds are counted here from the common centre of mass.",
+        "share_numbers": "Anu Dudhia of the University of Oxford works it out for a crew with 80 % of the whole mass: if it moves towards the stern at 0.2 m/s, the boat goes 0.8 m/s faster. With 84 and 14 kg it is not four times but six times. In the model the roll back makes up to 0.81 m/s of difference.",
+        "to_boatwalk": "The same on foot, in a boat at rest:",
+        "drag": "The water slows the hull, four times as hard at twice the speed. In a racing shell, according to Dudhia, about 80 % of that is friction on the hull’s skin.",
+        "power": "The power against the water grows with the cube of the speed. So the fast moments cost more than the slow ones save: at the same mean, the even boat needs least.",
+        "power_numbers": "Dudhia’s example, with k = 1 kg/m: half the time at 4 m/s and half at 6 m/s takes 140 W on average, 5 m/s throughout only 125 W, and both get equally far.",
+        "measured": "Does this agree with real boats? With men in single sculls, the boat’s speed scattered by 14.1 % in races over 2000 m; at the same stroke rate and speed this page gets 14.9 %. From the slowest to the fastest moment of a stroke 1.6 m/s was measured; in the model it is more, 2.0 m/s. The result hangs on an assumption: that the rower’s centre of mass goes 50 cm in the boat. With 40 cm it would be 12.3 %, with 60 cm 17.6 %.",
+        "robots": "Would it be better, then, to let the rowers of an eight row one after the other? At the École polytechnique near Paris eight small robots tried it in a model boat. The boat went more evenly but slower on average: the shared push of rolling back together was missing."
+      },
+      "computed": {
+        "intro": "Two masses, the boat and the rower. From outside, the oars’ pull and the water act on both together; how they share that speed is set by the sliding.",
+        "system": "Above: pull minus drag changes the speed of the common centre of mass. The dot means: change per second. Below: the boat is slower by the rower’s share of the mass times his speed in the boat; when he rolls to the stern, w is negative and the boat is faster.",
+        "solved": "What is wanted is the stroke that ends as it began. The mean speed is given. The page cuts the stroke into 500 steps, works out the drag from the speed, from it the pull needed and the new speed, and repeats this until nothing changes any more.",
+        "chosen": "Measured are the drag (3.19 kg/m, the mean of five single sculls) and that the oars are in the water for about 40 % of the time. This page chose how the pull swells and fades (half a sine wave), that the rower sets off and stops smoothly, and his way: the seat of one measured rower went 51 cm, the centre of mass here goes 50 cm.",
+        "left_out": "Left out: the oars’ weight and swing; wind and waves; the pitching of the boat; that the drag may lag a little behind the speed; that a heavier rower sinks the boat deeper; and the power the blades lose in the water."
+      },
+      "symbols": {
+        "mc": "rower’s mass",
+        "mb": "boat’s mass",
+        "vc": "rower’s speed relative to the common centre of mass",
+        "vb": "boat’s speed relative to the common centre of mass",
+        "v": "boat’s speed over the water",
+        "mean": "boat’s mean speed",
+        "cubes": "mean of the speed cubed",
+        "V": "speed of the common centre of mass",
+        "w": "rower’s speed in the boat, positive towards the bow",
+        "k": "drag coefficient of the hull",
+        "R": "the water’s drag",
+        "P": "mean power against the water",
+        "F": "the oars’ forward pull"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "rowingboat_mc": "rower’s mass",
+        "rowingboat_mb": "boat’s mass",
+        "rowingboat_vc": "rower’s speed relative to the common centre of mass",
+        "rowingboat_vb": "boat’s speed relative to the common centre of mass",
+        "rowingboat_v": "boat’s speed over the water",
+        "rowingboat_mean": "boat’s mean speed",
+        "rowingboat_cubes": "mean of the speed cubed",
+        "rowingboat_s": "scatter about the mean",
+        "rowingboat_p": "share of the power that the jerking costs",
+        "rowingboat_q": "share of the speed that is lost",
+        "rowingboat_u": "most by which the boat is faster than the common centre of mass",
+        "rowingboat_d": "rower’s way in the boat",
+        "rowingboat_tg": "time between two pulls"
+      },
+      "cases": {
+        "rowingboat": {
+          "ratio": {
+            "title": "Four times as heavy: four times as much",
+            "setting": "Rower 80 kg, boat 20 kg.",
+            "reads": "Dudhia: if the crew moves towards the stern at 0.2 m/s, the boat goes 0.8 m/s faster.",
+            "why": "Checks how rower and boat share the motion. Masses put the wrong way round would show here."
+          },
+          "scatter": {
+            "title": "Measured in races: 14.13 % scatter",
+            "setting": "Men in single sculls: 33.65 strokes a minute, 15.40 km/h on average; the rower here 84 kg, the boat 14 kg.",
+            "reads": "Leão and others: in races over 2000 m the boat’s speed scattered by 14.13 % of its mean (standard deviation), from rower to rower ± 2.02 %.",
+            "why": "Checks the whole stroke against a measurement on the water. As much is allowed as the rowers differ."
+          },
+          "waste": {
+            "title": "Measured: 6.2 % of the power is lost",
+            "setting": "Single scull, 29.6 strokes a minute (the mean of his three trials), 4.3 m/s.",
+            "reads": "Kleshnev: in the single scull 93.8 % of the power at the hull serves the mean speed, ± 0.8 %; the rest goes into the variation.",
+            "why": "Checks what the jerking costs. How fast those boats went is not given, so 20 % is allowed."
+          },
+          "slow": {
+            "title": "20 strokes a minute: 1.4 % slower",
+            "setting": "20 strokes a minute, 4.3 m/s.",
+            "reads": "Kleshnev: on average about 1.4 % of the speed was lost to the variation at 20 strokes a minute.",
+            "why": "Checks the loss at a calm stroke. The mean is over boats from the single to the eight, so 15 % is allowed."
+          },
+          "fast": {
+            "title": "40 strokes a minute: 2.4 % slower",
+            "setting": "40 strokes a minute, 4.3 m/s.",
+            "reads": "Kleshnev: at 40 strokes a minute it was about 2.4 %.",
+            "why": "Checks that the loss grows with the stroke rate: the rower then rolls to and fro faster. Here, too, the mean is over all boats."
+          },
+          "surge": {
+            "title": "Rolling back gives the boat 0.81 m/s",
+            "setting": "The page’s start: 84 kg and 14 kg, 50 cm of way, 34 strokes a minute.",
+            "reads": "Dudhia: the rower’s move towards the stern drives the boat forward, in the inverse ratio of the masses.",
+            "why": "Checks the lead that makes the boat fastest between the strokes.",
+            "step": "A stroke takes 60 s / 34 = 1.76 s, the time between two pulls is 60 % of that, 1.06 s. In it the rower rolls 0.5 m, smoothly speeding up and slowing, in the middle twice as fast as on average: 0.94 m/s in the boat. The boat gets the rower’s share of the whole mass of it, 84/98."
+          }
+        }
+      }
+    }
+  }
+}

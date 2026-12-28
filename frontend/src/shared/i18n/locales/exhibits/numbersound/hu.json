@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "numbersound": {
+      "at": {
+        "plug": "1987-ben megjelent egy csatlakozó, amely a nyomtatóporton át szólaltatta meg a PC-t. Alig volt benne több néhány ellenállásnál, létra alakban elrendezve. Hamarosan sokan maguk forrasztották össze.",
+        "page": "Itt egy ilyen létra áll. Nyolc kapcsoló állít be egy számot, mindegyik 5 V-on vagy 0 V-on van. A számból feszültség lesz, a feszültség pedig egy hangszóró membránját mozdítja. Ha a számok elég gyorsan követik egymást, hang lesz belőlük."
+      },
+      "view_ladder": "Az ellenálláslétra, minden kettes számjegyhez egy kapcsolóval, balra a hangszóró",
+      "view_tone": "A kimenő feszültség az idő során: a lépcsős és a sima hang",
+      "view_worth": "Négy kapcsoló közül a legfelső a másik három mellett: 8 áll szemben 4 + 2 + 1-gyel",
+      "scene": {
+        "number": "Szám: {{number}}"
+      },
+      "chart": {
+        "axis_volts": "feszültség (V)",
+        "axis_time": "{{numbers}} szám {{ms}} ms alatt",
+        "caption": "Egy 440 Hz-es hang, ahogy a létrából kijön: minden feszültség megmarad, amíg a következő szám meg nem érkezik. Szaggatottan a sima hang. A pont a kapcsolókon álló szám; a kézzel beállított szám vízszintes vonal."
+      },
+      "trick": {
+        "alone": "Négy kapcsoló közül a legfelső",
+        "others": "A másik három együtt",
+        "caption": "Négy kapcsoló: a legfelső 8-at ér, a másik három együtt 7-et. Pontosan egy lépcsőfok hiányzik."
+      },
+      "play": {
+        "title": "Tegyen egy számot a létrára",
+        "hint": "Állítson be egy számot a kapcsolókkal, vagy futtassa végig a ▶ gombbal egy hang számait, erősen lelassítva. Bekapcsolt hanggal teljes sebességgel hallja.",
+        "caption": "Balra a hangszóró, mellette a létra. Minden kapcsoló balra egy 1-es feszültségén, vagy jobbra 0 V-on áll. Alatta a számjegye és az, hogy mennyit ér. A membrán kitérése csak jelzésszerű.",
+        "switches": "Kapcsolók",
+        "switch": "{{worth}} értékű kapcsoló",
+        "sound_hint": "A „Sima” a tiszta 440 Hz-es hang, a „Lépcsős” ugyanaz a hang az Ön létrájából, a „Dallam” egy kánon az Ön létrájából.",
+        "sounds": {
+          "smooth": "Sima",
+          "steps": "Lépcsős",
+          "tune": "Dallam"
+        },
+        "number": "Szám",
+        "number_hint": "Amennyit a kapcsolók együtt kiadnak.",
+        "bits": "Kettes számjegyek",
+        "bits_hint": "Ennyi kapcsolója van a létrának. Minden további megkétszerezi a lépcsőfokok számát.",
+        "off": "A legfelső ellenállás hibája",
+        "off_hint": "Ennyivel tér el 2R-től a legfelső, bal szélső kapcsoló ellenállása. Az összes többi pontos.",
+        "reference": "Egy 1-es feszültsége",
+        "reference_hint": "Ezt kapja a kapcsoló, ha a számjegye 1.",
+        "voltage": "A kimeneten",
+        "levels": "Lehetséges értékek",
+        "step": "Egy lépcsőfok, pontos ellenállásokkal",
+        "jump": "Lépés a legfelső számjegyre",
+        "lead": "Hang a maradék felett",
+        "status": {
+          "output": "{{number}}, kettes számrendszerben {{binary}}: a kimeneten {{volts}} V.",
+          "even": "Egy lépcsőfok {{step}} mV.",
+          "rises": "{{below}} és {{half}} között a feszültség {{jump}} mV-ot nő {{step}} mV helyett.",
+          "falls": "{{below}} és {{half}} között a feszültség {{jump}} mV-ot csökken, ahelyett hogy {{step}} mV-ot nőne."
+        }
+      },
+      "model": {
+        "intro": "A számítógépben egy szám nullák és egyesek sora. Itt minden ilyen számjegy egy kapcsoló: egy 1-eshez 5 V-ot, egy 0-hoz csak 0 V-ot kapcsol. Az ellenállások minden számjegynek megadják azt a súlyt, amely a számban megilleti.",
+        "voltage": "A kimenő feszültség a D számmal arányosan nő. Egy lépcsőfok egy 1-es U feszültsége, elosztva a lehetséges értékek számával. D összeadja az 1-en álló kapcsolókat, mindegyiket a maga kettőhatványával.",
+        "numbers": "A 200 az 128 + 64 + 8, kettes számrendszerben 11001000. A kimeneten ekkor 3,906 V van. Nyolc számjeggyel 256 érték van, mindegyik 19,5 mV-tal az előző felett.",
+        "rounding": "A hang rezgés. Egy 440 Hz-es hangnál az oldal másodpercenként 11 025-ször megnézi, milyen magasan jár a rezgés, és feljegyzi, melyik lépcsőfokba esik az érték. Ami egy foknál finomabb, elvész. Ez a kerekítési hiba sistergésként vagy zümmögésként hallatszik.",
+        "rule": "Közelítés olyan hangra, amely minden lépcsőfokot kihasznál: minden további számjegy mintegy 6 dB-lel emeli feljebb a kerekítési hibája fölé.",
+        "decibels": "Kiszámolva nyolc számjeggyel 49,8 dB, néggyel 25,6 dB, egyetlennel 6,3 dB. Egy számjeggyel a feszültség már csak két érték között ugrál.",
+        "crossing": "Ennyit változik a feszültség, amikor a legfelső számjegy felváltja az összes többit, nyolc számjegynél 127-ről 128-ra. Nulla alatt csökken. ε a legfelső ellenállás hibája, egy százalék többletnél 0,01.",
+        "off": "Ha a modellben a legfelső ellenállás 1 %-kal túl nagy, 127-ről 128-ra a feszültség 5,2 mV-ot csökken, ahelyett hogy 19,5 mV-ot nőne. A határ valamivel 0,8 % alatt van. 5 % többletnél a hang már csak 36,3 dB-lel van a maradék felett, kevesebbel, mint hat számjeggyel és pontos ellenállásokkal (37,7 dB).",
+        "covox": "Az 1987-es csatlakozót Covox Speech Thingnek hívták. Szabadalma nyolc 200 és hét 100 kΩ-os ellenállást említ, meg egy kondenzátort, amely elsimítja a lépcsőket, és azt állítja, hogy nem kellenek precíziós ellenállások. A létrája kissé másképp végződik, mint az itt számolt. Az itteni modellben a fokok csak addig maradnak sorrendben, amíg a legfelső nem túl nagy. Ma az ilyen átalakítók szinte mindig egy csipben vannak, és sok másképp épül fel."
+      },
+      "computed": {
+        "folded": "Az oldal nem a fenti képlettel számol, hogy hibás ellenállás is lehessen a létrában. A távoli végnél kezdi: mindaz, ami egy csomópont mögött van, helyettesíthető egyetlen v feszültséggel egyetlen r ellenállás mögött; ez Thévenin tétele. Aztán jön a következő kapcsoló, és így tovább a kimenetig.",
+        "fold": "Egy lépés: v-hez és r-hez hozzájön a kapcsoló az s ellenállásával, majd az R a következő csomópontig. A legfelső kapcsoló után ez az R elmarad.",
+        "tone": "A decibelekhez az oldal 2205 számot vesz, pontosan 88 rezgést; utána minden ismétlődik. Kivonja a feszültségekből a tiszta hangot, és a teljesítményét összeveti mindannak a teljesítményével, ami marad. A feszültség állandó része nem számít.",
+        "sound": "A hallgatáshoz az oldal minden feszültséget megtart a következő számig, ahogy a létra. Ez a tartás 10 585 Hz-en egy mellékhangot hoz magával, akkor is, ha minden fok pontos. Egy szűrő tompítja, mint egy valódi átalakító mögött; az oldal decibeljeiben nincs benne. A dallam a „Frère Jacques” kezdete.",
+        "left_out": "Kimarad: a rövid feszültségcsúcsok átkapcsoláskor, maguknak a kapcsolóknak az ellenállása, a többi ellenállás hibája, az erősítő és a hangszóró. A modellben az erősítő nem vesz fel áramot a létrából."
+      },
+      "sweet": {
+        "answer": "A számból feszültség lesz, a feszültség membránt mozgat, és sok szám gyors egymásutánban már hang. A fogás az első lépésben van: minden számjegynek feleannyit kell adnia, mint a tőle balra állónak. Ehhez kétféle ellenállás elég, mert bármelyik csomópontból nézve a létra többi részének ugyanakkora, 2R az ellenállása, akárhány fok következik is még.",
+        "same": "Két egyforma 2R ellenállás egymás mellett, a kapcsolóé és minden, ami mögötte van, úgy hat, mint egy R. A következő csomópontig vezető R-rel újra 2R.",
+        "halves": "Ezért egy kapcsoló hozzájárulása minden további csomópontnál feleződik a kimenet felé. 5 V-nál a legfelső 2,5 V-ot ad, a következő 1,25 V-ot, a harmadik 0,625 V-ot.",
+        "worth": "A legfelső kapcsolónak pontosan egy lépcsőfokkal többet kell adnia, mint az összes többinek együtt. Nyolc számjegynél ez 128 a 127-tel szemben, egy százaléknál is kisebb különbség. Ennyire pontosnak kell lennie a legfelső ellenállásnak; a legalsónál 1 % szinte semmit sem számít.",
+        "links": "Milyen gyakran kell mérni, hogyan lesz az áramból hang, és hogyan számolnak a kapcsolók:"
+      },
+      "symbols": {
+        "V": "feszültség a kimeneten",
+        "U": "egy 1-es feszültsége",
+        "n": "a kettes számjegyek száma",
+        "D": "a beállított szám",
+        "b": "a k-adik számjegy: 0 vagy 1",
+        "k": "a számjegy helye, a legalsó a 0",
+        "L": "a hang távolsága a kerekítési hibájától",
+        "jump": "a feszültség lépése a legfelső számjegyre",
+        "off": "a legfelső ellenállás hibája, hányadban",
+        "v": "helyettesítő feszültség a lépés előtt és után",
+        "r": "helyettesítő ellenállás a lépés előtt és után",
+        "s": "a kapcsoló ellenállása, 2R",
+        "b1": "ennek a kapcsolónak a számjegye: 0 vagy 1",
+        "R": "a kétféle ellenállás közül a kisebbik"
+      }
+    },
+    "checks": {
+      "cases": {
+        "numbersound": {
+          "highest": {
+            "title": "Öt számjegy maximuma: 3,197 V",
+            "setting": "Öt számjegy, mind 1-en, tehát a 31; egy 1-es 3,3 V.",
+            "reads": "Wikipédia: öt számjeggyel és 3,3 V-tal a feszültség 0 és 3,3 · 31/32 = 3,196875 V között van.",
+            "why": "Az egész létrát ellenőrzi, amikor minden kapcsoló 1-en áll. Az oldal csomópontról csomópontra számol, nem a képlettel. Megengedett 10⁻⁹."
+          },
+          "step": {
+            "title": "Egy lépcsőfok: 0,103 V",
+            "setting": "Öt számjegy, csak a legalsó áll 1-en; egy 1-es 3,3 V.",
+            "reads": "Wikipédia: a lépcsőfok öt számjegynél és 3,3 V-nál 3,3 · 1/32 = 0,103125 V.",
+            "why": "A távoli végen álló kapcsolót ellenőrzi, amelynek hozzájárulása minden csomópontnál feleződik. Megengedett 10⁻⁹."
+          },
+          "rule": {
+            "title": "Nyolc számjegy: 49,8 dB a 49,9-del szemben",
+            "setting": "Nyolc számjegy, minden ellenállás pontos, mint az elején.",
+            "reads": "Wikipédia: teljes kitérésű szinuszhangnál a kerekítési hiba mintegy 1,761 + 6,02 · Q dB-lel van lejjebb, Q a számjegyek száma. 8-nál ez 49,92 dB.",
+            "why": "A hang és a maradék távolságát veti össze a közelítéssel. Megengedett 0,4 %: az egyenletesen elosztottnak veszi a hibát a lépcsőfokon, az oldal a valódi hibákat adja össze."
+          },
+          "per_digit": {
+            "title": "Eggyel több számjegy: 6,05 dB a 6,02-dal szemben",
+            "setting": "Hét számjegy, majd nyolc; hetet állít be.",
+            "reads": "Wikipédia: eggyel több számjegy négyszeresére változtatja a teljesítmények arányát, vagyis 10 · log₁₀ 4-gyel, körülbelül 6 dB-lel.",
+            "why": "A hetedikről a nyolcadik számjegyre lépés nyereségét ellenőrzi. Megengedett 1 %, mert a forrás azt írja, körülbelül."
+          },
+          "one_digit": {
+            "title": "Egyetlen számjegy: 6,31 dB",
+            "setting": "Csak egy kapcsoló, 1-en.",
+            "reads": "Wikipédia: a négyszögrezgésben az összes felhang együtt az alaphang √(π²/8 − 1)-szerese, 48,3 %. Egy szinuszhang teljesítményét vetjük össze mindazéval, ami marad.",
+            "why": "Azt ellenőrzi, hogyan választja el az oldal a hangot a maradéktól, egy olyan rezgésen, amelynek ismert a maradéka. Megengedett 10⁻⁵, mert 2205 számot vesz, nem minden pillanatot.",
+            "step": "Egy számjeggyel csak két feszültség van, a hang négyszögrezgéssé válik. A teljesítmények aránya 1/0,483 négyzete, tehát 1/(π²/8 − 1); tízes logaritmusának tízszerese 6,31 dB."
+          },
+          "crossing": {
+            "title": "Egy százalékkal több: a 128 a 127 alatt",
+            "setting": "Nyolc számjegy, 5 V, a legfelső ellenállás 1 %-kal túl nagy, a szám 128.",
+            "reads": "Wikipédia: a legfelső számjegyek ellenállásainak kis hibái teljesen elnyomhatják a legalsók hozzájárulását. A nagy átmeneteknél a feszültség ekkor növekedés helyett csökkenhet, például 01111-ről 10000-ra.",
+            "why": "A 127-ről 128-ra lépést ellenőrzi egy hibás ellenállással: −5,247 mV. Megengedett 10⁻⁹.",
+            "step": "A legfelső kapcsoló nélkül a létra többi része egy feszültség 2R mögött: 128-nál nulla, 127-nél 5 V 127/128 része. A legfelső 2,02R-en át csatlakozik, 128-nál 5 V-tal, 127-nél nullával. A két osztó 5 · 2/4,02 és 5 · 127/128 · 2,02/4,02 V-ot ad."
+          }
+        }
+      },
+      "symbols": {
+        "numbersound_U": "egy 1-es feszültsége",
+        "numbersound_n": "a kettes számjegyek száma",
+        "numbersound_V": "feszültség a kimeneten",
+        "numbersound_D": "a beállított szám",
+        "numbersound_L": "a hang távolsága a maradéktól",
+        "numbersound_dV": "a feszültség egy lépcsőfoka",
+        "numbersound_Ln": "a hang távolsága a maradéktól n számjeggyel",
+        "numbersound_jump": "a feszültség lépése 127-ről 128-ra"
+      }
+    }
+  }
+}

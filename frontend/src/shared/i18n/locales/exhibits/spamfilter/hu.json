@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "spamfilter": {
+      "view_balance": "Mérleg a levél szavaival, alatta minden szó a súlyával és az összeg",
+      "view_all": "Milyen gyakran ér el a jó levél és a spam egy-egy összeget, köztük a határral",
+      "at": {
+        "balance": "A mérlegen egy levél szavai vannak. Mindegyiknek súlya van, amelyet a szűrő régi levelekből tanult: a spam szavai jobbra, a jó levelekéi balra kerülnek. Ha a mérleg eléggé jobbra billen, a levél a spammappába kerül.",
+        "try": "Tegyen hozzá szavakat, vagy vegyen el belőlük. Aztán küldje ugyanezt a levelet egy banki postafiókba. Ott a „számla” sok jó levélben szerepel."
+      },
+      "words": {
+        "prize": "nyeremény",
+        "free": "ingyen",
+        "click": "kattintson",
+        "now": "most",
+        "account": "számla",
+        "invoice": "díjbekérő",
+        "regards": "üdvözlettel",
+        "photos": "fotók",
+        "meeting": "találkozó",
+        "lunch": "ebéd"
+      },
+      "view": {
+        "good": "jó levél",
+        "spam": "spam",
+        "sum": "összeg",
+        "limit": "határ: {{limit}} %",
+        "chance": "Spam: {{chance}} %",
+        "spam_folder": "Spammappa",
+        "inbox": "Beérkezett",
+        "caption": "A kitöltött sávok ennek a levélnek a szavaihoz tartoznak. A mellettük álló szám a szó gyakorisága a spamben, osztva a jó levelekben mért gyakoriságával; 1 alatt azt jelenti: ritkább. Ha az egyik oldal sokkal nehezebb, a mérleg ütközésig billen, az összeg viszont tovább számol."
+      },
+      "all": {
+        "arrives": "megérkezik",
+        "sorted_out": "kiszűrve",
+        "axis": "a súlyok összege",
+        "caption": "Minden levél, amely ebben a modellben előfordul: fent a spam, lent a jó levelek; minél magasabb a sáv, annál gyakoribbak. A pont az Ön levele. A szaggatott vonaltól jobbra eső jó levél elvész, a balra eső spam átjut."
+      },
+      "play": {
+        "title": "Egy levél a mérlegen",
+        "hint": "Mely szavaktól lesz egy spam gyanútlan levél? És mit változtat egy másik postafiók?",
+        "words": "Szavak a levélben",
+        "mailbox": "Postafiók",
+        "mailbox_private": "magán",
+        "mailbox_bank": "a bankban",
+        "learned": "A szűrő ebből tanult",
+        "learned_own": "ebből a fiókból",
+        "learned_other": "a másikból",
+        "limit": "Kiszűrés, ha a spam valószínűbb, mint",
+        "lost_tile": "elvesző jó levél",
+        "missed_tile": "átjutó spam",
+        "status": {
+          "nothing": "Nincs ismert szó: a mérleg egyensúlyban van, és a levél megérkezik.",
+          "spam": "E szavak alapján a levél {{chance}} % valószínűséggel spam. Ez több, mint a {{limit}} %-os határ, ezért kiszűrjük.",
+          "good": "E szavak alapján a levél {{chance}} % valószínűséggel spam. Ez nem több, mint a {{limit}} %-os határ, ezért megérkezik."
+        }
+      },
+      "sweet": {
+        "answer": "A szavak keverékéről. Egyetlen szó sem árulja el biztosan a spamet, de mindegyik eltolja egy kicsit az esélyeket. A szűrő régi leveleket olvasott, és megszámolta, milyen gyakori egy szó a spamben és a jó levelekben. Ezeket az arányokat összeszorozza.",
+        "odds": "Az oldal első levelében a „kattintson”, a „most” és a „számla” a spam mellett szól, az „üdvözlettel” ellene. Együtt nagyjából 19 az 1-hez a spam javára, ez 95,0 %.",
+        "own": "A bank postafiókjában ugyanez a négy szó nem spam: 66,3 % nem elég a 90 %-os határhoz. Ott ugyanis a „számla” 100 jó levélből 65-ben szerepel, a magánfiókban csak 6-ban. Ezért a szűrőnek abból a postából kell tanulnia, amelyet válogat. Ha a magánfiók szűrője válogatja a bank leveleit, ebben a modellben minden 14. jó levelet elveszíti, a saját szűrő csak minden 154-ediket.",
+        "limit": "Minden szűrő hibázik, és a határ dönti el, hogyan. A magánfiókban 50 %-nál a jó levelek csaknem 20 %-a elvész, 99 %-nál már csak 0,09 %. Cserébe ekkor a spam 67,4 %-a jut át 7,6 % helyett. Egy elveszett jó levél többnyire rosszabb, mint egy spam a beérkezettek között, ezért magas a határ.",
+        "naive": "A szűrőt naivnak hívják, mert úgy tesz, mintha a szavaknak semmi közük nem volna egymáshoz. Két szó azonban, amely mindig együtt fordul elő, nem mond többet, mint egy. Ha mindkettő tízszer olyan gyakori a spamben, mint a jó levelekben, 90,9 % volna a helyes. A szűrő mindkettőt beszámítja, és 99,0 %-ot kap. Gyakran tehát túl biztos a dolgában."
+      },
+      "model": {
+        "intro": "Először a szűrő tanul. Itt mindkét fajtából 100 levelet olvasott el, és megszámolta, hányban szerepel egy szó.",
+        "share": "Az ezt a szót tartalmazó levelek aránya. Az 1 és a 2 megakadályozza, hogy egy szó egyedül döntsön el mindent: a „nyeremény” a magánfiókban egyetlen jó levélben sem szerepelt, spamben viszont 40-ben. Nélkülük minden ilyen levél biztosan spam volna, velük a szó 41 az 1-hez súlyú.",
+        "sum": "Egy szó súlya az arányának a logaritmusa. Így a szorzásból összeadás lesz, mint a mérlegen. Az a szó, amely mindkét fajtában egyformán gyakori, semmit sem nyom.",
+        "chance": "Az összegből lesz a spam valószínűsége. Nullánál ez 50 %: a szűrő előzetesen azt feltételezi, hogy ugyanannyi a spam, mint a jó levél.",
+        "history": "Ilyen szűrők már 1996-ban is voltak. Paul Graham 2002-ben írta le a sajátját: mindkét fajtából körülbelül 4000 levelet ismert, 1000 spamből 5-nél kevesebbet engedett át, és egyetlen jó levelet sem szűrt ki. Ez a saját leveleire volt érvényes.",
+        "bayestest_link": "Mennyit ér egy riasztás, ha a spam ritka:",
+        "perceptron_link": "Súlyokat egy mesterséges idegsejt is tud tanulni:"
+      },
+      "computed": {
+        "counts": "A számok kitaláltak, úgy, hogy illhessenek egy magán és egy banki postafiókhoz. Senkinek a levelét nem olvastuk el hozzájuk. Amit beállít, az a böngészőjében marad.",
+        "errors": "Hogy a szűrő milyen gyakran téved, azt nem kipróbáltuk, hanem megszámoltuk. Tíz szóval 1024 különböző levél létezik. Az oldal mindegyikre kiszámítja, milyen gyakran fordul elő, és hogy a határ fölött van-e. Itt minden szó a többitől függetlenül fordul elő. Az igazi levelek nem tartják magukat ehhez, az igazi szűrők pedig sokkal több szót ismernek.",
+        "left_out": "Kimaradt, mit jelent, ha egy szó hiányzik, hányszor szerepel egy levélben, ki küldi, és hová vezetnek a hivatkozásai. A spam változik is: aki küldi, ártalmatlan szavakat keverhet bele.",
+        "table": {
+          "word": "Szó",
+          "spam": "Spam",
+          "private": "Jó levél, magán",
+          "bank": "Jó levél, bank",
+          "caption": "100-100 levélből ennyiben szerepelt a szó. Kitalált számok."
+        }
+      },
+      "symbols": {
+        "share": "az ezt a szót tartalmazó levelek aránya",
+        "n": "elolvasott levelek, amelyekben szerepelt",
+        "N": "e fajtából elolvasott levelek, itt 100",
+        "W": "a súlyok összege",
+        "pS": "az i. szót tartalmazó spamek aránya",
+        "pG": "az i. szót tartalmazó jó levelek aránya",
+        "P": "annak valószínűsége, hogy a levél spam",
+        "e": "Euler-féle szám, 2,718",
+        "i": "a levélben szereplő szó sorszáma"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spamfilter": {
+          "fifteen": {
+            "title": "Tizenöt szó 90,27 %-ot ad",
+            "setting": "Nincs mit beállítani: ezek Paul Graham szavai, nem az oldaléi.",
+            "reads": "Az összes valószínűség szorzata, osztva ugyanezzel meg az ellentettjeik szorzatával.",
+            "why": "Egy igazi spamen ellenőrzi az összegzést. Jó és rossz szavak keverednek benne, és az eredmény alig haladja meg a 90 %-ot."
+          },
+          "two": {
+            "title": "Két gyanús szó: 99,97 %",
+            "setting": "Nincs mit beállítani: ezek Paul Graham szavai, nem az oldaléi.",
+            "reads": "Ugyanaz a képlet 0,97-tel és 0,99-cel.",
+            "why": "Ellenőrzi, hogyan erősíti egymást két erős jel."
+          },
+          "unseen": {
+            "title": "Soha jó levélben: 41 az 1-hez",
+            "setting": "Csak a „nyeremény”, magánfiók.",
+            "reads": "40 spam és egyetlen jó levél sem, mindkettő 1-gyel növelve.",
+            "why": "Ellenőrzi, mennyit nyom egy szó, amely egyetlen jó levélben sem szerepelt.",
+            "step": "A forrás az arányt (s + 1)/(n + 2) alakban adja meg. 100-100 levélnél a 102 kiesik: 41/1 = 41."
+          },
+          "private": {
+            "title": "Az első levél, magánfiók: 95,0 %",
+            "setting": "„kattintson”, „most”, „számla” és „üdvözlettel”, magánfiók.",
+            "reads": "Négy arány összeszorozva, majd valószínűséggé alakítva.",
+            "why": "Az egész számítást az első levélen ellenőrzi.",
+            "step": "Kézzel: 51/13 · 56/26 · 36/7 · 31/71 = 18,97, és 18,97/19,97 = 95,0 %."
+          },
+          "bank": {
+            "title": "Ugyanaz a levél a bankban: 66,3 %",
+            "setting": "Ugyanaz a négy szó, postafiók a bankban.",
+            "reads": "Ugyanaz a számítás a bank számaival.",
+            "why": "Ellenőrzi, hogy más levelek más súlyokat adnak.",
+            "step": "Kézzel: 51/11 · 56/26 · 36/66 · 31/86 = 1,96, és 1,96/2,96 = 66,3 %."
+          },
+          "lost": {
+            "title": "Elveszett jó levél: 1,87 %",
+            "setting": "Magánfiók, 90 %-os határ.",
+            "reads": "Minden levél, amelynek aránya 9 az 1-hez fölött van, a jó levelek közti gyakoriságával.",
+            "why": "Mind az 1024 levél megszámlálását ellenőrzi.",
+            "step": "A forrás a szavak arányait szorozza össze. Itt ez mind az 1024 levélre megtörténik, kerekített logaritmusok helyett törtekkel."
+          }
+        }
+      },
+      "symbols": {
+        "spamfilter_P": "annak valószínűsége, hogy a levél spam",
+        "spamfilter_p": "egyetlen szó spamvalószínűsége",
+        "spamfilter_F": "hányszor gyakoribb a szó a spamben",
+        "spamfilter_pS": "a szót tartalmazó spamek aránya",
+        "spamfilter_pG": "a szót tartalmazó jó levelek aránya",
+        "spamfilter_R": "a spam és a jó levél aránya",
+        "spamfilter_nS": "a szót tartalmazó spamek, 100-ból",
+        "spamfilter_nG": "a szót tartalmazó jó levelek, 100-ból",
+        "spamfilter_L": "a jó levelek elvesző része",
+        "spamfilter_W": "egy levél súlyainak összege",
+        "spamfilter_q": "a szó aránya; ha hiányzik, az 1-ig hiányzó rész"
+      }
+    }
+  }
+}

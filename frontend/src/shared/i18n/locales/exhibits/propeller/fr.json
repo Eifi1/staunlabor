@@ -1,0 +1,144 @@
+{
+  "experiments": {
+    "propeller": {
+      "view_scene": "Une hélice vue de côté : le courant arrive large et lent, il repart étroit et rapide",
+      "view_chart": "La puissance minimale selon le diamètre de l’hélice, à l’arrêt et à 20 m/s",
+      "at": {
+        "scales": "Une hélice pousse contre une balance, et un appareil indique sa puissance. Puis vient le tour d’une plus grande. La balance indique la même poussée, mais l’appareil indique moins, et le vent derrière est devenu plus doux.",
+        "page": "Sur cette page, vous choisissez la taille du cercle que balaient les pales, la force de la poussée et la vitesse de marche, dans l’air ou dans l’eau. Les points du dessin sont l’air ou l’eau qui passe au travers."
+      },
+      "play": {
+        "title": "Même poussée, autre disque",
+        "hint": "Agrandissez le disque et observez la puissance ainsi que la vitesse derrière l’hélice.",
+        "caption": "Les points vont de gauche à droite, plus lentement qu’en réalité, et jamais plus vite qu’à 40 m/s. Loin devant, là où tout est presque immobile, ils manquent. La flèche est la poussée. La taille du disque n’est pas à l’échelle.",
+        "enlarge": "Disque fois quatre",
+        "medium": "L’hélice tourne dans",
+        "media": {
+          "air": "Air",
+          "water": "Eau de mer"
+        },
+        "diameter_m": "Diamètre",
+        "diameter_m_hint": "Le cercle que balaient les pales. Un diamètre double veut dire une surface quadruple.",
+        "thrust_n": "Poussée",
+        "thrust_n_hint": "La force avec laquelle l’hélice pousse. Sur Terre, 1000 N portent environ 100 kg.",
+        "speed_m_s": "Marche",
+        "speed_m_s_hint": "La vitesse du véhicule. À 0, il est en vol stationnaire ou amarré.",
+        "tiles": {
+          "power": "Puissance minimale",
+          "fourfold": "Avec un disque quadruple",
+          "useful": "Part qui propulse",
+          "flow": "À travers le disque",
+          "area": "Surface du disque",
+          "density": "Densité"
+        },
+        "status": {
+          "rest": "À l’arrêt, cette poussée coûte au moins {{power}}. Avec un disque quadruple, ce serait la moitié : {{four}}.",
+          "moving": "À {{speed}} m/s, cette poussée coûte au moins {{power}}. {{useful}} % font avancer le véhicule, le reste demeure derrière dans le jet.",
+          "fourfold": "Avec un disque quadruple, ce serait {{four}}.",
+          "spent": "Un disque encore plus grand n’apporterait presque plus rien ici.",
+          "rough": "Le jet dépasse 100 m/s : avec un air aussi rapide, le modèle devient imprécis.",
+          "nearly_all": "À {{speed}} m/s, cette poussée coûte au moins {{power}}. Presque tout fait avancer le véhicule."
+        }
+      },
+      "scene": {
+        "thrust": "Poussée",
+        "power": "au moins",
+        "ahead": "loin devant",
+        "disc": "dans le disque",
+        "behind": "loin derrière"
+      },
+      "chart": {
+        "power": "puissance minimale en kW",
+        "size": "diamètre en m",
+        "rest": "à l’arrêt",
+        "cruise": "à 20 m/s",
+        "caption": "Pour 1000 N dans l’air, les deux axes sont logarithmiques. Les points correspondent à 2 m et à 4 m de diamètre, donc au disque quadruple."
+      },
+      "sweet": {
+        "air": "Une hélice pousse en rejetant de l’air ou de l’eau vers l’arrière. Pour la poussée, c’est la masse par seconde multipliée par sa vitesse qui compte. Pour l’énergie qui s’en va dans le jet, la vitesse compte au carré. Deux fois plus d’air à une vitesse deux fois moindre pousse donc aussi fort et coûte deux fois moins. À l’arrêt, il faut pour cela un disque quatre fois plus grand, car l’air le traverse aussi plus lentement.",
+        "rest": "À l’arrêt : la puissance minimale diminue comme la racine de la surface. Un milieu plus dense aide de la même façon. Avec 2 m de diamètre, 1000 N coûtent 11,4 kW dans l’air et seulement 0,39 kW dans l’eau de mer.",
+        "moving": "En marche, le gain est plus petit. À 20 m/s, 20 kW servent uniquement à avancer, et aucun disque n’y change rien. Avec 2 m, il faut en tout au moins 25,2 kW, avec 4 m encore 21,5 kW.",
+        "ship": "Les navires sont lents et ont besoin d’une forte poussée : la taille en vaut la peine. Le constructeur de moteurs MAN fait le calcul pour un pétrolier de 80 000 tonnes de port en lourd qui file à 14,5 nœuds : la plus grande hélice qui trouve place mesure 7,2 m et demande 8820 kW. Avec 7,4 m, ce serait 8690 kW. C’est la coque qui fixe la limite : l’hélice doit en rester écartée et demeurer entièrement sous l’eau même quand le navire est vide."
+      },
+      "model": {
+        "intro": "Le modèle remplace l’hélice par un disque mince qui pousse uniformément tout ce qui le traverse. Le nombre de pales et leur vitesse de rotation n’y figurent pas. Le résultat est donc une limite inférieure pour toute hélice libre de cette taille.",
+        "thrust": "En haut : ce qui traverse le disque en une seconde est la densité fois la surface fois la vitesse. En bas : la poussée est cette masse fois toute la vitesse qu’elle gagne. Elle en a déjà la moitié, v, dans le disque ; l’autre moitié s’ajoute derrière.",
+        "power": "La puissance a deux parts. La première fait avancer le véhicule, la seconde reste derrière sous forme de jet. Un disque plus grand ne réduit que la seconde.",
+        "numbers": "À l’ouverture de la page, avec 2 m et 1000 N à l’arrêt, 44 kg d’air passent chaque seconde. Dans le disque, l’air va à 11,4 m/s, loin derrière à 22,8 m/s. Avec 4 m, ce sont 88 kg par seconde, et loin derrière il reste 11,4 m/s.",
+        "helicopters": "Pour les hélicoptères, ce qui compte est le poids porté par chaque mètre carré du cercle du rotor. À pleine charge, c’est 14 kg pour le léger Robinson R22 et 71 kg pour le lourd Mil Mi-26. Pour le vol stationnaire, le R22 demande dans le modèle au moins 73 W par kilogramme, le Mi-26 165 W.",
+        "atlas": "En 2013, l’hélicoptère Atlas a volé à la seule force des muscles, avec quatre rotors de 20,4 m de diamètre chacun. Il pesait 55 kg, plus le pilote. Avec 80 kg pour celui-ci, le modèle donne 851 W. L’équipe avait prévu 550 W en moyenne et a eu besoin en vol d’un peu plus de 700 W. S’il en faut parfois moins que dans le modèle, c’est grâce au sol tout proche : il aide le rotor, et cette page n’en tient pas compte.",
+        "to_helicopter": "Pourquoi un hélicoptère a encore besoin d’un petit rotor à l’arrière :",
+        "to_jetengine": "La même idée dans l’avion, avec une soufflante au lieu d’une hélice :",
+        "to_windturbine": "Une éolienne est grande parce qu’elle prend de la puissance au vent au lieu de lui en donner :",
+        "left_out": "Toute hélice réelle demande davantage. Les pales ont une traînée, le jet tourne avec elles, et un peu se perd aux extrémités. Des pales plus grandes sont plus lourdes et ont plus de traînée, il y a donc une taille optimale pour chaque usage. Manquent aussi l’air très rapide, les bulles de vapeur dans l’eau et la coque, dans le sillage de laquelle tourne l’hélice d’un navire."
+      },
+      "computed": {
+        "system": "On donne la poussée, la surface, la marche et la densité. Les deux équations de la masse et de la poussée forment ensemble une équation du second degré en v, et une seule solution est positive.",
+        "solved": "La vitesse gagnée jusque dans le disque. À l’arrêt, V est nul et il ne reste que la racine. Plus la marche est rapide, plus v est petit.",
+        "browser": "La page calcule avec cette formule dans le navigateur. Les deux extrémités du courant et la vitesse dans le disque viennent du modèle. Le passage entre elles est dessiné : c’est ainsi que la vitesse augmente sur l’axe d’un tube régulier de tourbillons."
+      },
+      "symbols": {
+        "flow": "masse qui traverse le disque en une seconde",
+        "rho": "densité de l’air ou de l’eau",
+        "A": "surface du disque",
+        "V": "vitesse de marche",
+        "v": "vitesse gagnée jusque dans le disque",
+        "T": "poussée",
+        "P": "puissance minimale"
+      }
+    },
+    "checks": {
+      "cases": {
+        "propeller": {
+          "static": {
+            "title": "80 N à l’arrêt coûtent au moins 860 W",
+            "setting": "Une hélice de 0,6 m de diamètre, 80 N, à l’arrêt, air au niveau de la mer",
+            "reads": "La puissance est la poussée fois la vitesse dans le disque.",
+            "why": "Vérifie la puissance à l’arrêt sur un exemple résolu d’un manuel. L’hélice mesurée y demande 1,35 kW, nettement plus que ce minimum."
+          },
+          "flight": {
+            "title": "Une hélice d’avion à 55 m/s",
+            "setting": "2 m de diamètre, 1800 N, 55 m/s, air de 1,18 kg/m³",
+            "reads": "La puissance est la poussée fois la marche plus la poussée fois la vitesse gagnée dans le disque.",
+            "why": "Vérifie la puissance en marche. Sur les 106,4 kW, 99 kW font avancer l’avion."
+          },
+          "small": {
+            "title": "Deux tailles : la petite hélice",
+            "setting": "1,5 m de diamètre, 2000 N, 45 m/s, air de 1,10 kg/m³",
+            "reads": "La puissance est la poussée fois la marche plus la poussée fois la vitesse gagnée dans le disque.",
+            "why": "Vérifie l’effet de la taille, avec l’exemple suivant."
+          },
+          "large": {
+            "title": "Deux tailles : la grande hélice",
+            "setting": "2,2 m de diamètre, le reste comme la petite",
+            "reads": "La puissance est la poussée fois la marche plus la poussée fois la vitesse gagnée dans le disque.",
+            "why": "Vérifie que la plus grande hélice demande 9,3 kW de moins. Le manuel nomme aussi ce qui s’y oppose : la traînée des pales, la vitesse de leurs extrémités, le poids et la garde au sol."
+          },
+          "boat": {
+            "title": "Ce qu’utilise la petite hélice d’un bateau",
+            "setting": "0,3 m de diamètre, 1000 N, 4 m/s, eau de mer",
+            "reads": "La part qui fait avancer le bateau ne dépend que de la poussée rapportée à la surface, à la densité et au carré de la marche.",
+            "why": "Vérifie la part utile dans l’eau avec la formule d’un cours du MIT. Les nombres du bateau sont les nôtres."
+          },
+          "fourfold": {
+            "title": "Disque quadruple, puissance moitié",
+            "setting": "4 m de diamètre au lieu de 2 m, 1000 N, à l’arrêt",
+            "reads": "Une surface quadruple sous la racine réduit la puissance de moitié.",
+            "why": "Vérifie la phrase autour de laquelle tourne la page.",
+            "step": "À l’arrêt, la vitesse loin derrière est le double de celle dans le disque. Il en résulte pour 2 m une puissance de 11,4 kW. La surface quadruple la réduit de moitié, à 5,7 kW."
+          }
+        }
+      },
+      "symbols": {
+        "propeller_P": "puissance minimale",
+        "propeller_T": "poussée",
+        "propeller_rho": "densité de l’air ou de l’eau",
+        "propeller_A": "surface du disque",
+        "propeller_V": "vitesse de marche",
+        "propeller_v": "vitesse gagnée jusque dans le disque",
+        "propeller_eta": "part de la puissance qui fait avancer le véhicule",
+        "propeller_P4": "puissance minimale avec un disque quadruple"
+      }
+    }
+  }
+}

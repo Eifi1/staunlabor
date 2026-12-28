@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "carpet": {
+      "at": {
+        "nudge": "Auf dem Boden liegt ein aufgerollter Teppich, 5 m lang und 1 cm dick. Sie stossen die Rolle leicht an. Sie rollt los, und hinter ihr bleibt der Teppich liegen.",
+        "look": "Achten Sie auf das Tempo: Die Rolle wird immer kleiner, und je kleiner sie ist, desto schneller läuft sie. Das ist gerechnet und ohne Verluste; einen Widerstand können Sie zuschalten."
+      },
+      "view_scene": "Die Teppichrolle von nahem, daneben ihr Tempo und wie viel noch aufgerollt ist, darunter der ganze Boden und ein Balken: wo die Energie steckt",
+      "view_speed": "Das Tempo der Rolle über der Länge, die schon liegt",
+      "view_shares": "Der noch aufgerollte Anteil des Teppichs und der Anteil der Bewegung an der Energie, über der Länge, die schon liegt",
+      "scene": {
+        "speed": "Tempo",
+        "rolled": "Noch aufgerollt:",
+        "height": "Höhe",
+        "motion": "Bewegung",
+        "lost": "Verlust"
+      },
+      "chart": {
+        "speed": "Tempo der Rolle (m/s)",
+        "laid": "so viel liegt schon (m)",
+        "rolled": "noch aufgerollt",
+        "motion": "Energie als Bewegung",
+        "caption": "Das Tempo der Rolle, während sie über den Boden läuft. Der Punkt ist der Augenblick im Bild."
+      },
+      "play": {
+        "title": "Ausrollen",
+        "hint": "«Anstossen» lässt die Rolle los. Stellen Sie ein, wie kräftig der Stoss ist, wie stark der Boden bremst und wie lang und dick der Teppich ist; danach liegt er wieder aufgerollt da.",
+        "nudge": "Anstossen",
+        "caption": "Oben links die Rolle von nahem: Das Bild läuft mit ihr mit, und an den hellen und dunklen Streifen sieht man sie drehen. Rechts ihr Tempo, als Pfeil im Vergleich zum grössten dieses Laufs, und wie viel vom Teppich sie noch ist. Darunter der ganze Boden; der liegende Teppich ist dort dicker gezeichnet, als er ist. Der Balken zeigt, wo die Energie vom Anfang steckt: in der Höhe der Rolle, in ihrer Bewegung oder im Widerstand verloren.",
+        "tries": {
+          "free": "Ohne Widerstand",
+          "braked": "Mit Widerstand",
+          "harder": "Kräftiger gestossen"
+        },
+        "nudge_m_s": "Tempo nach dem Stoss",
+        "nudge_m_s_hint": "so schnell läuft die ganze Rolle los",
+        "resist": "Rollwiderstand",
+        "resist_hint": "Kraft gegen die Bewegung, als Anteil am Gewicht der Rolle; 0 heisst: nichts bremst",
+        "length_m": "Länge des Teppichs",
+        "length_m_hint": "ganz ausgerollt",
+        "thick_mm": "Dicke des Teppichs",
+        "thick_mm_hint": "ein dickerer Teppich gibt eine grössere Rolle",
+        "radius": "Radius der Rolle am Anfang",
+        "layers": "Lagen übereinander, vom Kern bis aussen",
+        "half": "Tempo beim halben Radius",
+        "end": "Tempo am Ende des Modells",
+        "time": "So lange läuft die Rolle",
+        "least": "So viel Stoss braucht sie mindestens",
+        "status": {
+          "ready": "Der Teppich ist aufgerollt: {{length}} m, die Rolle hat {{r}} cm Radius. Sie wartet auf den Stoss.",
+          "stays": "Die Rolle bleibt liegen: Der Widerstand ist stärker als ihr Antrieb. Mit einem Stoss von {{least}} m/s kommt sie durch.",
+          "running": "{{laid}} m liegen schon. Die Rolle hat noch {{r}} cm Radius und läuft mit {{v}} m/s.",
+          "stopped": "Nach {{time}} s bleibt die Rolle stehen, {{laid}} m liegen. Mit einem Stoss von {{least}} m/s käme sie durch.",
+          "done": "Nach {{time}} s liegt fast alles. Die Rolle ist nur noch so gross wie der Teppich dick; mit {{v}} m/s endet hier das Modell."
+        }
+      },
+      "model": {
+        "intro": "Im Modell ist die Rolle ein voller Zylinder, der über den Boden rollt und nicht rutscht. Was liegt, steht still. Breite und Gewicht des Teppichs kürzen sich heraus.",
+        "radius": "Der Radius der Rolle: Von der Seite gesehen hat sie dieselbe Fläche wie der ausgerollte Teppich.",
+        "rolling": "Die Bewegungsenergie der Rolle: Zwei Drittel stecken im Vorwärtslaufen, ein Drittel im Drehen.",
+        "balance": "Die Energie ohne Widerstand, für jedes Kilogramm des ganzen Teppichs. Links die Bewegung jetzt, rechts die Bewegung nach dem Stoss und was die Höhe hergegeben hat. s ist der Radius im Vergleich zum Anfang; s² ist der Anteil, der noch rollt.",
+        "speed": "Nach dem Tempo aufgelöst: Die Wurzel wächst nur bis zu einem festen Wert, aber geteilt wird durch s, und s wird immer kleiner.",
+        "numbers": "Der Teppich der Seite gibt eine Rolle von 12.6 cm Radius. Mit 0.3 m/s angestossen, läuft sie beim halben Radius mit 2.48 m/s. Bis dahin vergehen 3.8 s; das letzte Viertel des Teppichs braucht nur noch 0.3 s.",
+        "end": "Ginge s bis null, würde das Tempo in dieser Formel unendlich gross. Das kann nicht stimmen: Am Schluss ist die Rolle kein Zylinder mehr. Die Seite hört darum auf, wenn der Radius so klein ist wie der Teppich dick, hier bei 16.6 m/s. Auch diese Zahl ist die des Modells, nicht die eines echten Teppichs.",
+        "resistance": "Ein echter Teppich verliert unterwegs Energie, zum Beispiel weil er sich verformt. Die Seite fasst das in einem Rollwiderstand zusammen, wie man ihn bei Rädern benutzt.",
+        "force": "Der Widerstand: ein fester Anteil am Gewicht der Rolle.",
+        "gains": "Unter diesem Radius gibt die Höhe mehr her, als der Widerstand nimmt. Eine grosse Rolle kann also langsamer werden, eine kleine wird immer schneller.",
+        "braked": "Mit einem Widerstand von 0.05 gilt das hier unter 9.5 cm Radius. Der Stoss von 0.3 m/s reicht nicht bis dahin: Nach 4.7 s bleibt die Rolle stehen, und 0.7 m liegen. Ab 0.41 m/s kommt sie durch. Mit 0.5 m/s ist sie nach 9.3 s am Ende und hat dort noch 6.5 m/s.",
+        "momentum": "Der Impuls bleibt dabei nicht erhalten. Der Boden hält den liegenden Teppich fest und treibt oder bremst über ihn die Rolle."
+      },
+      "computed": {
+        "closed": "Das Tempo steht für jeden Radius in geschlossener Form da. Die Zeit ist eine Summe über den Weg, in 240 Stücken gerechnet.",
+        "way": "Der liegende Teppich wird länger, so schnell die Rolle läuft.",
+        "time": "Ohne Widerstand geht auch die Zeit in geschlossener Form auf: s mal v wächst gleichmässig. Daran ist die Summe geprüft.",
+        "left_out": "Weggelassen: wie steif der Teppich ist und dass er sich wieder einrollen will; Rutschen; die Luft; ein hohler Kern; dass der liegende Teppich die Rolle um eine halbe Dicke anhebt und die Mitte einer Spirale nicht genau in der Mitte liegt.",
+        "unmeasured": "Eine Messung an einem echten Teppich haben wir nicht gefunden. Der Widerstand von 0.05 ist darum angenommen, und ob ein fester Anteil am Gewicht für Teppiche gut passt, ist offen."
+      },
+      "sweet": {
+        "answer": "Weil immer weniger Teppich die ganze Bewegung trägt. Anfangs liegt die Mitte der Rolle hoch. Beim Ausrollen sinkt sie, und die Höhe wird zu Bewegung. Was sich hingelegt hat, steht still und behält davon nichts. Ohne Verluste bleibt alle Energie in der Rolle, und die wird immer leichter. Mit Widerstand geht unterwegs ein Teil verloren.",
+        "caption": "Der Teppich der Seite, ohne Widerstand: Der Teil, der noch rollt, nimmt gleichmässig ab. Der Teil der Energie, der Bewegung ist, nimmt zu.",
+        "half": "Beim halben Radius rollt nur noch ein Viertel des Teppichs, und 88 % der Energie sind schon Bewegung. Den Rest macht das Teilen: gleich viel Energie in viermal weniger Masse heisst doppelt so schnell.",
+        "whip": "Auch bei einer Peitsche läuft die Bewegung in immer weniger Masse hinein:",
+        "chain": "Und noch etwas, das nach einem kleinen Anstoss von selbst weiterläuft:"
+      },
+      "symbols": {
+        "L": "Länge des Teppichs",
+        "R": "Radius der Rolle am Anfang",
+        "s": "Radius jetzt, geteilt durch den Radius am Anfang",
+        "v": "Tempo der Rolle",
+        "v0": "Tempo gleich nach dem Stoss",
+        "g": "Fallbeschleunigung",
+        "m": "Masse, die noch aufgerollt ist",
+        "C": "Rollwiderstand, als Anteil am Gewicht",
+        "d": "Dicke des Teppichs",
+        "E": "Bewegungsenergie der Rolle",
+        "F": "Kraft gegen die Bewegung",
+        "x": "Länge, die schon liegt",
+        "t": "Zeit seit dem Stoss"
+      }
+    },
+    "checks": {
+      "cases": {
+        "carpet": {
+          "half": {
+            "title": "Beim halben Radius: 2.40 m/s",
+            "setting": "5 m Teppich, 1 cm dick, kaum angestossen, ohne Widerstand, bis zum halben Radius.",
+            "reads": "Eine bekannte Prüfungsaufgabe: Ein Teppich rollt sich nach einem winzigen Stoss ohne Rutschen aus. Beim halben Radius läuft seine Achse mit √(14gR/3).",
+            "why": "Prüft das Tempo gegen die Lösung der Aufgabe."
+          },
+          "quarter": {
+            "title": "Halber Radius: ein Viertel des Teppichs",
+            "setting": "Derselbe Teppich beim halben Radius.",
+            "reads": "Im selben Gespräch: Halbiert sich der Radius, sinkt die Masse nicht auf die Hälfte, sondern auf ein Viertel.",
+            "why": "Prüft, wie viel noch rollt."
+          },
+          "radius": {
+            "title": "Radius der Rolle: 12.6 cm",
+            "setting": "5 m Teppich, 1 cm dick, ganz aufgerollt.",
+            "reads": "The Math Doctors: Ausgerollt ist der Teppich von der Seite ein Rechteck aus Länge mal Dicke; aufgerollt hat er dieselbe Fläche.",
+            "why": "Prüft die Grösse der Rolle."
+          },
+          "time": {
+            "title": "Zeit bis zum halben Radius: 4.86 s",
+            "setting": "5 m Teppich, 1 cm dick, kaum angestossen, ohne Widerstand.",
+            "reads": "Dieselbe Aufgabe gibt das Tempo; Wikipedia: Die Energie eines rollenden Körpers ist die des Laufens und die des Drehens zusammen.",
+            "why": "Prüft die Zeit, die die Seite in 240 Stücken zusammenzählt.",
+            "step": "Aus der Energie folgt (s·v)² = 4/3·g·R·(1 − s³). Damit wächst s·v gleichmässig, um g·R/L in der Sekunde. Beim halben Radius ist s·v gleich √(7/6·g·R), also vergeht die Zeit L/(g·R) mal diese Wurzel."
+          },
+          "nudge": {
+            "title": "Nötiger Stoss bei Widerstand 0.05: 0.405 m/s",
+            "setting": "5 m Teppich, 1 cm dick, Rollwiderstand 0.05.",
+            "reads": "Wikipedia: Der Rollwiderstand ist die Rollwiderstandszahl mal die Normalkraft.",
+            "why": "Prüft den kleinsten Stoss, mit dem die Rolle durchkommt.",
+            "step": "Der Widerstand auf dem Weg x kostet je Kilogramm Teppich C·g·(x − x²/2L), die Höhe gibt g·R·(1 − (1 − x/L)^(3/2)). Am weitesten liegt der Widerstand vorn, wo √(1 − x/L) = 3R/(2CL) ist. So viel muss der Stoss mitbringen, als ¾·v₀²."
+          }
+        }
+      },
+      "symbols": {
+        "carpet_v": "Tempo der Rolle",
+        "carpet_g": "Fallbeschleunigung",
+        "carpet_R": "Radius der Rolle am Anfang",
+        "carpet_L": "Länge des Teppichs",
+        "carpet_m": "Masse, die noch aufgerollt ist",
+        "carpet_d": "Dicke des Teppichs",
+        "carpet_t": "Zeit seit dem Stoss",
+        "carpet_v0": "Tempo gleich nach dem Stoss",
+        "carpet_C": "Rollwiderstand, als Anteil am Gewicht",
+        "carpet_x": "Länge, die schon liegt",
+        "carpet_M": "Masse des ganzen Teppichs"
+      }
+    }
+  }
+}

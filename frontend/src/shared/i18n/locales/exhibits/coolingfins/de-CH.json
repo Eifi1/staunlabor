@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "coolingfins": {
+      "at": {
+        "chip": "Der Chip eines Prozessors ist etwa so gross wie ein Daumennagel. Der Strom, den er braucht, wird ganz zu Wärme, hier 65 W. Auf dem Chip liegt darum eine Aluminiumplatte von 5 mal 5 cm, darauf stehen dünne Rippen, und ein kleiner Lüfter bläst Luft zwischen ihnen hindurch.",
+        "page": "Sie bestimmen, wie viele Rippen es sind, wie hoch und wie dick. Darunter lesen Sie, wie heiss die Platte wird und wie viel Luft noch durchkommt."
+      },
+      "view_comb": "Der Kühler, links von vorn mit Rippen, Platte und Chip, rechts von oben mit der Luft in den Spalten",
+      "view_chart": "Diagramm: Erwärmung der Platte über der Zahl der Rippen. Mit dem Lüfter fällt sie bis zu einer besten Zahl und steigt dann wieder, bei stetigem Wind fällt sie fast überall.",
+      "play": {
+        "title": "Der Kamm auf dem Chip",
+        "hint": "Stellen Sie mehr Rippen auf den Chip, bis die Platte nicht mehr kühler wird. Vergleichen Sie dann mit dem stetigen Wind.",
+        "winds": {
+          "fan": "Kleiner Lüfter",
+          "steady": "Stetiger Wind, 2 m/s"
+        },
+        "fins": "Zahl der Rippen",
+        "height_mm": "Höhe der Rippen",
+        "thick_mm": "Dicke einer Rippe",
+        "power_w": "Wärme aus dem Chip",
+        "power_w_hint": "Doppelt so viel Wärme erwärmt die Platte im Modell doppelt so weit über die Luft.",
+        "caption": "Massstäblich, je röter, desto heisser. Unten links die Temperatur der Platte, rechts die Luft, die durchkommt. Die Striche sind die Luft, zweihundertmal verlangsamt. Echte Prozessoren drosseln sich, wenn es ihnen zu heiss wird, das Modell nicht.",
+        "chart_caption": "Wie viele Grad die Platte über der Luft liegt. Der Punkt ist Ihr Kühler, ein Dreieck am oberen Rand heisst: noch heisser, als das Diagramm reicht.",
+        "status": {
+          "few": "{{fins}} Rippen: Die Platte wird {{plate}} °C heiss. {{flow}} L Luft kommen in der Sekunde durch, aber sie finden zu wenig Fläche. Mehr Rippen würden besser kühlen.",
+          "good": "{{fins}} Rippen: Die Platte wird {{plate}} °C heiss. Viel kühler geht es mit diesem Lüfter und dieser Höhe und Dicke nicht.",
+          "many": "{{fins}} Rippen: Die Platte wird {{plate}} °C heiss. Die Spalten sind nur noch {{gap}} mm breit, der Lüfter bringt {{flow}} L Luft in der Sekunde hindurch. Weniger Rippen würden besser kühlen.",
+          "steady": "{{fins}} Rippen im stetigen Wind: Die Platte wird {{plate}} °C heiss. Die Luft durch die Spalten zu drücken, braucht {{drop}} Pa, der kleine Lüfter brächte höchstens {{most}} Pa auf.",
+          "steady_strong": "{{fins}} Rippen im stetigen Wind: Die Platte wird {{plate}} °C heiss. Dafür braucht es {{drop}} Pa Druck. Das schafft der kleine Lüfter nie, er kommt höchstens auf {{most}} Pa."
+        },
+        "tiles": {
+          "plates": "Fläche der Rippen, verglichen mit der Platte",
+          "bare": "So viel gäbe die gleich heisse Platte ohne Rippen ab",
+          "gap": "Spalt zwischen zwei Rippen",
+          "drop": "Druck, den die Luft braucht",
+          "tip": "Spitze der Rippen",
+          "efficiency": "Wirkungsgrad der Rippen"
+        }
+      },
+      "scene": {
+        "front": "von vorn",
+        "above": "von oben",
+        "chip": "Chip: {{value}} W",
+        "speed": "im Spalt {{value}} m/s"
+      },
+      "chart": {
+        "fan": "mit dem kleinen Lüfter",
+        "steady": "im stetigen Wind von 2 m/s",
+        "axis": "Zahl der Rippen (senkrecht: °C über der Luft)"
+      },
+      "model": {
+        "intro": "Luft nimmt Wärme schlecht auf. An jedem Quadratmeter dieses Kühlers gehen bei zwanzig Rippen nur etwa 23 W je Grad Unterschied in die Luft über. Damit ein kleiner Unterschied genügt, braucht es viel Fläche.",
+        "warming": "So viel wärmer als die Luft wird der Kühler am Fuss der Rippen. Viel Fläche hilft, solange auch h gross bleibt.",
+        "surface": "Zwanzig Rippen von 5 cm Höhe haben vierzigmal die Fläche der Platte.",
+        "choke": "Doch jede Rippe macht die Spalten enger. Die Luft reibt sich an den Wänden, und der Lüfter kommt gegen diesen Widerstand kaum an. In sehr engen Spalten ist die wenige Luft bald so warm wie die Rippen und nimmt nichts mehr auf.",
+        "fin": "Der Wirkungsgrad sagt, wie viel eine Rippe abgibt, verglichen mit einer, die bis zur Spitze so heiss wäre wie an ihrem Fuss.",
+        "thin": "Dünne Rippen lassen der Luft mehr Platz, leiten die Wärme aber schlechter nach oben. Zwanzig Rippen von 0.2 mm haben 55 % Wirkungsgrad: Ihre Spitzen sind nur 43 °C warm, und die Platte wird 75 °C heiss. Bei 1 mm sind es 84 % und 58 °C. Ein guter Mittelweg sind im Modell 26 Rippen von 0.5 mm: 59 °C mit einem Drittel weniger Metall in den Rippen."
+      },
+      "computed": {
+        "intro": "Alles ist im Gleichgewicht: Der Kühler gibt so viel ab, wie der Chip liefert. Wie viel Wärme in die Luft übergeht, sagt eine Formel, die Teertstra und Kollegen 1999 für die Luft zwischen zwei Platten aufgestellt haben:",
+        "nusselt": "Die Formel verbindet zwei Grenzfälle: enge Spalten, in denen die Luft so warm wird wie die Rippen, und weite, in denen nur eine dünne Schicht an der Wand warm wird.",
+        "fan": "Culham und Muzychka haben 2001 den Rest zusammengestellt: was die Luft im Kamm an Druck verliert und was ein Lüfter von 4 cm noch schafft. Je mehr Luft er bewegt, desto weniger Druck bleibt ihm. Die Luft stellt sich dort ein, wo beide Drücke gleich sind; die Seite sucht diese Stelle durch Halbieren.",
+        "pressure": "So viel Druck kostet die Luft im Kamm: Reibung an den Wänden, dazu das Hineinzwängen und das Ausbreiten dahinter.",
+        "measured": "Teertstra und Kollegen haben einen Kühler mit 15 Rippen gemessen. Ihre Formel samt Wirkungsgrad traf ihn im Mittel auf 2.1 %, höchstens lag sie 6 % daneben. In einem späteren Versuch desselben Labors heizte die Quelle nur 5 % der Platte. Diese wurde in der Mitte viel heisser als am Rand, und die Formel lag bis zu 19 % daneben.",
+        "assumed": "Angenommen sind Luft von 25 °C mit den Tabellenwerten für diese Temperatur und Aluminium, das 200 W je Meter und Grad leitet. Bei Rippen von 5 cm Höhe und 1 mm Dicke gilt Teertstras Formel mit dem Lüfter von 7 bis 39 Rippen; mit weniger wird sie über ihren Bereich hinaus verwendet.",
+        "left_out": "Nicht dabei sind: dass der Chip viel kleiner ist als die Platte und die Paste dazwischen, der Chip selbst ist darum heisser als die Platte; Wärmestrahlung; Wirbel; Luft, die am Kamm vorbeiströmt."
+      },
+      "sweet": {
+        "answer": "Viele Rippen geben viel Fläche. Mit zwanzig wird die Platte 58 °C heiss; ohne Rippen gäbe sie bei dieser Temperatur nur 1.5 statt 65 W ab. Aber es gibt ein Zuviel: Bei vierzig sind die Spalten 0.26 mm breit, statt 2.1 kommen nur 0.5 L Luft in der Sekunde durch, und die Platte wird 144 °C heiss. Für diesen Lüfter und Rippen von 1 mm sind zwanzig im Modell am besten. Und dünn? Dünne Rippen lassen der Luft mehr Platz und brauchen weniger Metall. Zu dünne leiten die Wärme aber schlecht bis in ihre Spitzen.",
+        "steady": "Bliese es stetig mit 2 m/s, wären vierzig am besten, mit 38 °C. Dafür bräuchte es rund 420 Pa, und der kleine Lüfter schafft höchstens 44.",
+        "hob": "Wie viel das ist: Nehmen wir für den Chip 1.5 cm² an, so gibt jeder Quadratzentimeter 43 W ab. Bei einer Herdplatte von 18 cm mit 1500 W sind es 6 W, der Chip heizt je Fläche also rund siebenmal so stark.",
+        "link_pipe": "Wo kein Platz für Rippen ist, trägt ein Rohr die Wärme erst fort:",
+        "link_lung": "Viel Fläche auf wenig Raum braucht auch der Körper:"
+      },
+      "symbols": {
+        "dT": "Erwärmung über die Luft",
+        "P": "Wärme aus dem Chip je Sekunde",
+        "h": "Wärme, die je Fläche und Grad in die Luft übergeht",
+        "eta": "Wirkungsgrad der Rippen",
+        "AR": "Fläche aller Rippen",
+        "AG": "Fläche der Platte zwischen den Rippen",
+        "m": "Mass dafür, wie rasch die Rippe nach oben abkühlt",
+        "lambda": "Wärmeleitfähigkeit des Aluminiums, 200",
+        "L": "Länge der Rippen in Richtung der Luft",
+        "nu": "Kinematische Viskosität der Luft",
+        "Pr": "Prandtl-Zahl der Luft, 0.73",
+        "v": "Geschwindigkeit der Luft im Spalt",
+        "lambdaL": "Wärmeleitfähigkeit der Luft",
+        "pV": "Druck, den die Luft im Kamm verliert",
+        "Q": "Luft je Sekunde",
+        "rho": "Dichte der Luft",
+        "f": "Reibungszahl, grösser in engen Spalten",
+        "AW": "Fläche der Wände, an denen die Luft reibt",
+        "F": "Querschnitt vor dem Kamm",
+        "K": "Verlust beim Einströmen und Ausströmen",
+        "H": "Höhe der Rippen",
+        "t": "Dicke einer Rippe",
+        "b": "Breite des Spalts",
+        "N1": "Grenzfall enger Spalten",
+        "N2": "Grenzfall weiter Spalten",
+        "R": "Reynolds-Zahl des Spalts, mal Breite durch Länge"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "coolingfins_dT": "Erwärmung über die Luft",
+        "coolingfins_P": "Wärme aus dem Chip je Sekunde",
+        "coolingfins_h": "Wärme, die je Fläche und Grad in die Luft übergeht",
+        "coolingfins_eta": "Wirkungsgrad der Rippen",
+        "coolingfins_AR": "Fläche aller Rippen",
+        "coolingfins_AG": "Fläche der Platte zwischen den Rippen",
+        "coolingfins_m": "Mass dafür, wie rasch die Rippe nach oben abkühlt",
+        "coolingfins_lambda": "Wärmeleitfähigkeit des Aluminiums, 200",
+        "coolingfins_L": "Länge der Rippen in Richtung der Luft",
+        "coolingfins_nu": "Kinematische Viskosität der Luft",
+        "coolingfins_Pr": "Prandtl-Zahl der Luft, 0.73",
+        "coolingfins_v": "Geschwindigkeit der Luft im Spalt",
+        "coolingfins_lambdaL": "Wärmeleitfähigkeit der Luft",
+        "coolingfins_pV": "Druck, den die Luft im Kamm verliert",
+        "coolingfins_Q": "Luft je Sekunde",
+        "coolingfins_rho": "Dichte der Luft",
+        "coolingfins_f": "Reibungszahl, grösser in engen Spalten",
+        "coolingfins_AW": "Fläche der Wände, an denen die Luft reibt",
+        "coolingfins_F": "Querschnitt vor dem Kamm",
+        "coolingfins_K": "Verlust beim Einströmen und Ausströmen",
+        "coolingfins_d": "Dicke der Platte",
+        "coolingfins_A": "Fläche der Platte",
+        "coolingfins_pL": "Druck, den der Lüfter noch aufbringt",
+        "coolingfins_Theta": "Wärme der Rippe über der Luft, auf der Höhe y",
+        "coolingfins_y": "Höhe über dem Fuss der Rippe",
+        "coolingfins_P0": "Wärme, welche die Platte ohne Rippen abgibt",
+        "coolingfins_h0": "Wärme, die an der glatten Platte je Fläche und Grad übergeht",
+        "coolingfins_V": "Geschwindigkeit des Windes vor dem Kühler"
+      },
+      "cases": {
+        "coolingfins": {
+          "ten_fins": {
+            "title": "Zehn Rippen im stetigen Wind: 36.2 K",
+            "setting": "10 Rippen, 25 mm hoch und 1 mm dick, 30 W, stetiger Wind von 2 m/s.",
+            "reads": "Wie viel wärmer als die Luft die Platte wird.",
+            "why": "Prüft Wärmeübergang und Wirkungsgrad an einem durchgerechneten Beispiel von Culham und Muzychka. Sie nennen ihre Werte für die Luft nicht; das Modell kommt auf 35.8 K, 2 % sind erlaubt."
+          },
+          "pressure": {
+            "title": "25 Rippen im stetigen Wind: 33.4 Pa",
+            "setting": "25 Rippen, 25 mm hoch und 1 mm dick, 30 W, stetiger Wind von 2 m/s.",
+            "reads": "Der Druck, den die Luft braucht.",
+            "why": "Prüft den Widerstand des Kamms an derselben Arbeit, die 3.41 mm Wassersäule nennt. Das Modell kommt auf 32.7 Pa, 3 % sind erlaubt."
+          },
+          "fan_flow": {
+            "title": "Lüfter und 20 Rippen: 2.09 L Luft in der Sekunde",
+            "setting": "20 Rippen, 50 mm hoch und 1 mm dick, 30 W, kleiner Lüfter.",
+            "reads": "Die Luft, die durch den Kamm kommt.",
+            "why": "Prüft, wo sich Lüfter und Kamm einpendeln. Die Arbeit gibt dafür eine Kurve durch ihre Punkte an: 0.835 m/s auf 25 cm². Das Modell kommt auf 2.11 L/s, 2 % sind erlaubt."
+          },
+          "fan_warm": {
+            "title": "Lüfter und 15 Rippen: 17.96 K",
+            "setting": "15 Rippen, 50 mm hoch und 1 mm dick, 30 W, kleiner Lüfter.",
+            "reads": "Wie viel wärmer als die Luft die Platte wird.",
+            "why": "Prüft alles zusammen, Lüfter, Widerstand und Wärme. Das Modell kommt auf 17.75 K, 2 % sind erlaubt."
+          },
+          "tip": {
+            "title": "Die Spitze der Rippe: 57.3 °C",
+            "setting": "10 Rippen, 25 mm hoch und 1 mm dick, 30 W, stetiger Wind von 2 m/s.",
+            "reads": "Die Temperatur an der Spitze der Rippen.",
+            "why": "Prüft die geschlossene Formel der Rippe gegen eine Rechnung in Scheiben.",
+            "step": "Die Rippe wird in 2000 Scheiben geschnitten und von der Spitze her durchgerechnet, an der keine Wärme austritt. Dann wird so skaliert, dass zehn Füsse und die Platte dazwischen zusammen 30 W tragen."
+          },
+          "bare": {
+            "title": "Dieselbe Platte ohne Rippen: 2.18 W",
+            "setting": "10 Rippen, 25 mm hoch und 1 mm dick, 30 W, stetiger Wind von 2 m/s.",
+            "reads": "Die Wärme, welche die gleich heisse Platte ohne Rippen abgäbe.",
+            "why": "Prüft den Vergleich mit der glatten Platte, von Hand gerechnet.",
+            "step": "Bei 2 m/s über 5 cm ist h₀ = 24.4 W/(m²·K). Mal 25 cm² und 35.7 K gibt 2.18 W."
+          }
+        }
+      }
+    }
+  }
+}

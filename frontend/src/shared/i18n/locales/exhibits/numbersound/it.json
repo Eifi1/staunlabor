@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "numbersound": {
+      "at": {
+        "plug": "Nel 1987 uscì sul mercato una spina che faceva suonare un PC attraverso la porta della stampante. Dentro c’era poco più di qualche resistenza, disposta a scala. Presto molti se la saldarono da soli.",
+        "page": "Ecco una scala così. Otto interruttori impostano un numero, ciascuno a 5 V o a 0 V. Il numero diventa una tensione, e la tensione spinge la membrana di un altoparlante. Se i numeri si susseguono abbastanza in fretta, diventano un suono."
+      },
+      "view_ladder": "La scala di resistenze con un interruttore per ogni cifra binaria, l’altoparlante a sinistra",
+      "view_tone": "La tensione in uscita nel tempo: il suono a gradini e il suono liscio",
+      "view_worth": "Il più alto di quattro interruttori accanto agli altri tre: 8 contro 4 + 2 + 1",
+      "scene": {
+        "number": "Numero {{number}}"
+      },
+      "chart": {
+        "axis_volts": "tensione (V)",
+        "axis_time": "{{numbers}} numeri in {{ms}} ms",
+        "caption": "Un suono di 440 Hz come esce dalla scala: ogni tensione resta finché arriva il numero seguente. Tratteggiato, il suono liscio. Il punto è il numero sugli interruttori; un numero impostato a mano è una linea orizzontale."
+      },
+      "trick": {
+        "alone": "Il più alto di quattro interruttori",
+        "others": "Gli altri tre insieme",
+        "caption": "Quattro interruttori: il più alto vale 8, gli altri tre insieme 7. Manca esattamente un gradino."
+      },
+      "play": {
+        "title": "Mettere un numero sulla scala",
+        "hint": "Imposti un numero con gli interruttori, oppure faccia scorrere con ▶ i numeri di un suono, molto rallentati. Con l’audio attivo lo sente a velocità piena.",
+        "caption": "A sinistra l’altoparlante, accanto la scala. Ogni interruttore tocca a sinistra la tensione di un 1 o a destra 0 V. Sotto stanno la sua cifra e quanto vale. Lo spostamento della membrana è solo accennato.",
+        "switches": "Interruttori",
+        "switch": "Interruttore {{worth}}",
+        "sound_hint": "«Liscio» è il suono puro di 440 Hz, «Gradini» lo stesso suono dalla Sua scala, «Melodia» un canone dalla Sua scala.",
+        "sounds": {
+          "smooth": "Liscio",
+          "steps": "Gradini",
+          "tune": "Melodia"
+        },
+        "number": "Numero",
+        "number_hint": "Quanto danno insieme gli interruttori.",
+        "bits": "Cifre binarie",
+        "bits_hint": "Quanti interruttori ha la scala. Ognuno in più raddoppia il numero dei gradini.",
+        "off": "Errore della resistenza più alta",
+        "off_hint": "Di quanto la resistenza dell’interruttore più alto, il primo a sinistra, si scosta da 2R. Tutte le altre sono giuste.",
+        "reference": "Tensione di un 1",
+        "reference_hint": "Quella che l’interruttore riceve quando la sua cifra è 1.",
+        "voltage": "In uscita",
+        "levels": "Valori possibili",
+        "step": "Un gradino, resistenze giuste",
+        "jump": "Passo alla cifra più alta",
+        "lead": "Suono sopra il resto",
+        "status": {
+          "output": "Numero {{number}}, in binario {{binary}}: {{volts}} V in uscita.",
+          "even": "Un gradino è di {{step}} mV.",
+          "rises": "Da {{below}} a {{half}} la tensione sale di {{jump}} mV invece di {{step}} mV.",
+          "falls": "Da {{below}} a {{half}} la tensione scende di {{jump}} mV invece di salire di {{step}} mV."
+        }
+      },
+      "model": {
+        "intro": "In un computer un numero è una fila di zeri e di uno. Ognuna di queste cifre è qui un interruttore: per un 1 applica 5 V, per uno 0 soltanto 0 V. Le resistenze danno a ogni cifra il peso che ha nel numero.",
+        "voltage": "La tensione in uscita cresce in proporzione al numero D. Un gradino è la tensione U di un 1 divisa per la quantità di valori possibili. D somma gli interruttori che stanno su 1, ognuno con la sua potenza di due.",
+        "numbers": "Il numero 200 è 128 + 64 + 8, in binario 11001000. L’uscita è allora a 3,906 V. Otto cifre danno 256 valori, ognuno 19,5 mV sopra il precedente.",
+        "rounding": "Un suono è una vibrazione. Per un suono di 440 Hz la pagina rileva 11 025 volte al secondo l’altezza della vibrazione e annota il gradino in cui cade il valore. Ciò che è più fine di un gradino va perso. Questo errore di arrotondamento si sente come fruscio o ronzio.",
+        "rule": "Un’approssimazione per un suono che usa tutti i gradini: ogni cifra in più lo alza di circa 6 dB in più sopra il suo errore di arrotondamento.",
+        "decibels": "A conti fatti sono 49,8 dB con otto cifre, 25,6 dB con quattro e 6,3 dB con una sola. Con una cifra la tensione salta soltanto fra due valori.",
+        "crossing": "Di tanto cambia la tensione quando la cifra più alta dà il cambio a tutte le altre, con otto cifre da 127 a 128. Sotto zero vuol dire che scende. ε è l’errore della resistenza più alta, 0,01 per un uno per cento di troppo.",
+        "off": "Nel modello, se la resistenza più alta è dell’1 % troppo grande, da 127 a 128 la tensione scende di 5,2 mV invece di salire di 19,5 mV. Il limite sta appena sotto lo 0,8 %. Con il 5 % di troppo il suono sta solo 36,3 dB sopra il resto, meno che con sei cifre e resistenze giuste (37,7 dB).",
+        "covox": "La spina del 1987 si chiamava Covox Speech Thing. Il suo brevetto cita otto resistenze da 200 e sette da 100 kΩ, più un condensatore che smussa i gradini, e sostiene che non servano resistenze di precisione. La sua scala termina in modo un po’ diverso da quella calcolata qui. Nel modello i gradini restano in ordine solo finché la più alta non è troppo grande. Oggi questi convertitori stanno quasi sempre in un chip, e molti sono costruiti in altro modo."
+      },
+      "computed": {
+        "folded": "La pagina non usa la formula di sopra, perché nella scala possa esserci anche una resistenza sbagliata. Comincia dall’estremo lontano: tutto ciò che sta dietro un nodo si può sostituire con una sola tensione v dietro una sola resistenza r, è il teorema di Thévenin. Poi si aggiunge l’interruttore seguente, e così via fino all’uscita.",
+        "fold": "Un passo: a v e r si aggiunge l’interruttore con la sua resistenza s, poi la R fino al nodo seguente. Dopo l’interruttore più alto questa R non c’è.",
+        "tone": "Per i decibel la pagina prende 2205 numeri, esattamente 88 oscillazioni; poi tutto si ripete. Estrae dalle tensioni il suono puro e ne confronta la potenza con quella di tutto ciò che resta. La parte costante della tensione non conta.",
+        "sound": "Per l’ascolto la pagina mantiene ogni tensione finché arriva il numero seguente, come la scala. Questo porta con sé un suono secondario a 10 585 Hz, anche se ogni gradino è giusto. Un filtro lo attenua, come dietro un convertitore vero; i decibel della pagina non lo contano. La melodia è l’inizio di «Frère Jacques».",
+        "left_out": "Tralasciati: i brevi picchi di tensione alla commutazione, la resistenza degli interruttori stessi, gli errori delle altre resistenze, l’amplificatore e l’altoparlante. Nel modello l’amplificatore non preleva corrente dalla scala."
+      },
+      "sweet": {
+        "answer": "Un numero diventa una tensione, la tensione muove una membrana, e molti numeri in rapida successione sono un suono. Il trucco sta nel primo passo: ogni cifra deve dare la metà di quella alla sua sinistra. Bastano due tipi di resistenze, perché visto da qualsiasi nodo il resto della scala ha la stessa resistenza 2R, quanti che siano i pioli che seguono.",
+        "same": "Due resistenze uguali 2R in parallelo, quella dell’interruttore e tutto il resto dietro, agiscono come una R. Con la R fino al nodo seguente si torna a 2R.",
+        "halves": "Perciò il contributo di un interruttore si dimezza a ogni nodo in più verso l’uscita. Con 5 V il più alto dà 2,5 V, il seguente 1,25 V, il terzo 0,625 V.",
+        "worth": "L’interruttore più alto deve dare esattamente un gradino in più di tutti gli altri insieme. Con otto cifre è 128 contro 127, meno di un uno per cento di differenza. Tanto precisa dev’essere la resistenza più alta; per la più bassa l’1 % non cambia quasi nulla.",
+        "links": "Quanto spesso bisogna ascoltare, come la corrente diventa suono e come calcolano gli interruttori:"
+      },
+      "symbols": {
+        "V": "tensione in uscita",
+        "U": "tensione di un 1",
+        "n": "numero di cifre binarie",
+        "D": "il numero impostato",
+        "b": "cifra k: 0 o 1",
+        "k": "posto della cifra, la più bassa è 0",
+        "L": "distanza del suono dal suo errore di arrotondamento",
+        "jump": "passo della tensione alla cifra più alta",
+        "off": "errore della resistenza più alta, come frazione",
+        "v": "tensione equivalente prima e dopo il passo",
+        "r": "resistenza equivalente prima e dopo il passo",
+        "s": "resistenza dell’interruttore, 2R",
+        "b1": "cifra di questo interruttore: 0 o 1",
+        "R": "la minore delle due resistenze"
+      }
+    },
+    "checks": {
+      "cases": {
+        "numbersound": {
+          "highest": {
+            "title": "Il massimo di cinque cifre: 3,197 V",
+            "setting": "Cinque cifre, tutte a 1, cioè il numero 31; un 1 ha 3,3 V.",
+            "reads": "Wikipedia: con cinque cifre e 3,3 V la tensione sta fra 0 e 3,3 · 31/32 = 3,196875 V.",
+            "why": "Verifica tutta la scala con ogni interruttore a 1. La pagina calcola nodo per nodo, non con la formula. È ammesso 10⁻⁹."
+          },
+          "step": {
+            "title": "Un gradino: 0,103 V",
+            "setting": "Cinque cifre, solo la più bassa a 1; un 1 ha 3,3 V.",
+            "reads": "Wikipedia: il gradino con cinque cifre e 3,3 V è 3,3 · 1/32 = 0,103125 V.",
+            "why": "Verifica l’interruttore all’estremo lontano, il cui contributo si dimezza a ogni nodo. È ammesso 10⁻⁹."
+          },
+          "rule": {
+            "title": "Otto cifre: 49,8 dB contro 49,9",
+            "setting": "Otto cifre, tutte le resistenze giuste, come all’inizio.",
+            "reads": "Wikipedia: per un suono sinusoidale a piena ampiezza l’errore di arrotondamento sta circa 1,761 + 6,02 · Q dB più in basso, con Q cifre. Per 8 sono 49,92 dB.",
+            "why": "Confronta la distanza del suono dal resto con l’approssimazione. È ammesso lo 0,4 %: questa suppone l’errore distribuito in modo uniforme sul gradino, la pagina somma gli errori reali."
+          },
+          "per_digit": {
+            "title": "Una cifra in più: 6,05 dB contro 6,02",
+            "setting": "Sette cifre e poi otto; se ne impostano sette.",
+            "reads": "Wikipedia: una cifra in più cambia il rapporto delle potenze di un fattore 4, cioè 10 · log₁₀ 4, circa 6 dB.",
+            "why": "Verifica il guadagno dalla settima all’ottava cifra. È ammesso l’1 %, perché la fonte dice circa."
+          },
+          "one_digit": {
+            "title": "Una sola cifra: 6,31 dB",
+            "setting": "Un solo interruttore, a 1.",
+            "reads": "Wikipedia: in un’onda quadra tutte le armoniche insieme valgono √(π²/8 − 1) volte la fondamentale, il 48,3 %. Si confronta la potenza di un suono sinusoidale con quella di tutto ciò che resta.",
+            "why": "Verifica come la pagina separa il suono dal resto, con un’onda di cui si conosce il resto. È ammesso 10⁻⁵, perché prende 2205 numeri e non tutti gli istanti.",
+            "step": "Con una cifra ci sono solo due tensioni e il suono diventa un’onda quadra. Il rapporto delle potenze è il quadrato di 1/0,483, cioè 1/(π²/8 − 1); dieci volte il suo logaritmo decimale sono 6,31 dB."
+          },
+          "crossing": {
+            "title": "Un uno per cento di troppo: 128 sotto 127",
+            "setting": "Otto cifre, 5 V, la resistenza più alta dell’1 % troppo grande, il numero 128.",
+            "reads": "Wikipedia: piccoli errori nelle resistenze delle cifre più alte possono coprire del tutto il contributo delle più basse. Nei grandi passaggi la tensione può allora scendere invece di salire, per esempio da 01111 a 10000.",
+            "why": "Verifica il passo da 127 a 128 con una resistenza sbagliata: −5,247 mV. È ammesso 10⁻⁹.",
+            "step": "Senza l’interruttore più alto, il resto della scala è una tensione dietro 2R: zero a 128 e 127/128 di 5 V a 127. Il più alto si aggiunge attraverso 2,02R, con 5 V a 128 e zero a 127. I due partitori danno 5 · 2/4,02 e 5 · 127/128 · 2,02/4,02 V."
+          }
+        }
+      },
+      "symbols": {
+        "numbersound_U": "tensione di un 1",
+        "numbersound_n": "numero di cifre binarie",
+        "numbersound_V": "tensione in uscita",
+        "numbersound_D": "il numero impostato",
+        "numbersound_L": "distanza del suono dal resto",
+        "numbersound_dV": "un gradino della tensione",
+        "numbersound_Ln": "distanza del suono dal resto con n cifre",
+        "numbersound_jump": "passo della tensione da 127 a 128"
+      }
+    }
+  }
+}

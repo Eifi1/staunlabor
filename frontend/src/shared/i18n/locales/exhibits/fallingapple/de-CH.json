@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "fallingapple": {
+      "at": {
+        "apple": "Ein Apfel hängt am Ast, und jemand zielt mit einem Ball darauf. Genau in dem Augenblick, in dem der Ball die Hand verlässt, löst sich der Apfel und fällt.",
+        "act": "Werfen Sie, geradeaus auf den Apfel gezielt, und ändern Sie dann das Tempo. Lassen Sie den Apfel danach zu spät los oder gar nicht, und schalten Sie die Luft ein.",
+        "known": "In der Physik heisst die Aufgabe meist «Affe und Jäger». In Hörsälen fliegt eine Kugel aus einem Luftgewehr auf ein Ziel, das ein Elektromagnet hält und im Augenblick des Schusses loslässt."
+      },
+      "view_scene": "Der Wurf von der Seite, mit Ziellinie, Ball und Apfel",
+      "view_apple": "Derselbe Wurf, vom fallenden Apfel aus gesehen",
+      "view_trick": "Wie weit über dem Apfel der Ball durchgeht, je nach Tempo",
+      "trick": {
+        "axis": "So viele Meter geht der Ball über dem Apfel durch",
+        "speed": "Tempo des Wurfs in km/h",
+        "once": "fällt sofort, ohne Luft",
+        "air": "fällt sofort, mit Luft",
+        "late": "fällt {{late}} s zu spät",
+        "stays": "bleibt hängen",
+        "caption": "Geradeaus auf den Apfel gezielt, von der Stelle, an der die Seite beginnt. Null heisst Mitte auf Mitte, unter null geht der Ball zu tief durch."
+      },
+      "play": {
+        "title": "Werfen und treffen",
+        "hint": "«Werfen» startet den Wurf. Jede Änderung an den Reglern stellt Ball und Apfel zurück.",
+        "launch": "Werfen",
+        "caption": "Gestrichelt: die Ziellinie. Die beiden senkrechten Striche zeigen, wie weit der Ball unter die Linie und der Apfel unter den Ast gefallen ist. Die Punkte stehen alle 0.1 s. Alles ist massstäblich, nur Ball und Apfel sind grösser gezeichnet; der Baum steht hinter der Flugbahn.",
+        "caption_apple": "So sieht es der Apfel: Er bleibt an seinem Platz, und der Ball kommt auf ihn zu. Gestrichelt: die Ziellinie.",
+        "apple": "Der Apfel",
+        "apples": {
+          "falls": "fällt",
+          "stays": "bleibt hängen"
+        },
+        "air": "Luft",
+        "airs": {
+          "without": "ohne",
+          "with": "mit"
+        },
+        "above_m": "So weit über den Apfel zielen",
+        "above_m_hint": "0: geradeaus auf den Apfel",
+        "speed_m_s": "Tempo des Wurfs",
+        "speed_m_s_hint": "wie schnell der Ball die Hand verlässt",
+        "late_s": "Apfel löst sich zu spät um",
+        "late_s_hint": "Zeit, nachdem der Ball die Hand verlassen hat",
+        "apart_m": "Abstand zum Apfel",
+        "apart_m_hint": "waagrecht, von der Hand",
+        "up_m": "Höhe des Apfels",
+        "up_m_hint": "über der Hand; die Hand ist 1.5 m über dem Boden",
+        "pass": "Unter dem Ast nach",
+        "gap": "Ball über dem Apfel",
+        "least": "Langsamster gerader Treffer ohne Luft",
+        "still": "Hinge er fest: darüber zielen, ohne Luft",
+        "status": {
+          "ready_falls": "Bereit. Der Apfel löst sich, sobald der Ball die Hand verlässt.",
+          "ready_late": "Bereit. Der Apfel löst sich erst {{late}} s, nachdem der Ball die Hand verlassen hat.",
+          "ready_stays": "Bereit. Der Apfel bleibt am Ast hängen.",
+          "hanging": "{{t}} s: Der Ball ist {{ball}} m unter der Ziellinie, der Apfel hängt.",
+          "falling": "{{t}} s: Der Ball ist {{ball}} m unter der Ziellinie, der Apfel {{apple}} m unter dem Ast.",
+          "hit": "Getroffen nach {{t}} s, {{high}} m über dem Boden.",
+          "under": "Verfehlt: Der Ball ging {{gap}} m unter dem Apfel durch.",
+          "over": "Verfehlt: Der Ball ging {{gap}} m über dem Apfel durch.",
+          "short": "Verfehlt: Der Ball war nach {{t}} s am Boden, bevor er unter dem Ast war."
+        }
+      },
+      "model": {
+        "intro": "Ohne Schwerkraft flöge der Ball auf der Ziellinie, und der Apfel bliebe in der Luft stehen. Die Schwerkraft zieht beide gleich schnell nach unten, auch wenn der Ball dazu noch vorwärts fliegt. Nach derselben Zeit fehlt also beiden dieselbe Höhe.",
+        "both": "Die Höhe des Balls und die des Apfels, ohne Luft. Der Ball verliert gegenüber der Ziellinie dasselbe Stück wie der Apfel gegenüber dem Ast. Ist der Ball unter dem Ast, bei x = d, dann sind beide Höhen gleich.",
+        "numbers": "Zu Beginn hängt der Apfel auf dieser Seite 4 m über der Hand und 9 m entfernt. Mit 54 km/h ist der Ball nach 0.66 s dort, und beide sind bis dahin 2.11 m gefallen. Mit 36 km/h sind es 4.76 m, mit 108 km/h nur 0.53 m. Er trifft jedes Mal, nur weiter unten oder weiter oben.",
+        "late": "So weit über dem Apfel geht der Ball durch, wenn sich dieser um τ zu spät löst: Der Wert ist negativ, also darunter. Die Formel gilt ohne Luft, und solange sich der Apfel löst, bevor der Ball da ist.",
+        "late_numbers": "Löst sich der Apfel 0.2 s zu spät, geht der Ball 1.09 m unter ihm durch. Schon bei 0.02 s sind es 13 cm, und er fliegt vorbei. Bleibt der Apfel hängen, fehlen 2.11 m: Dann müsste man 2.76 m über ihn zielen.",
+        "air": "Mit Luft geht es nicht mehr genau auf. Sie bremst den schnellen Ball stärker als den Apfel, und das auch beim Fallen. In diesem Modell geht der Ball bei 54 km/h darum 13 cm über dem Apfel durch. Bei 108 km/h ist die Abweichung so klein, dass er trifft."
+      },
+      "computed": {
+        "motion": "Die Beschleunigung des Balls: die Schwerkraft und die Luft, die gegen die Flugrichtung bremst, mit dem Quadrat des Tempos. Ohne Luft ist k null.",
+        "solved": "Der Ball wird in Schritten von 0.01 s gerechnet, nach Runge und Kutta; ohne Luft ist das exakt. Für den Apfel gibt es auch mit Luft eine fertige Formel. Als Treffer zählt, wenn sich Ball und Apfel berühren, beide in ihrer wirklichen Grösse.",
+        "least": "Der langsamste gerade Wurf, der den Apfel ohne Luft noch über dem Boden trifft. Für den Wurf, mit dem die Seite beginnt, sind es 33.5 km/h.",
+        "stays": "So steil muss man ohne Luft werfen, wenn der Apfel hängen bleibt; es ist der flachere von zwei möglichen Winkeln. Ist w kleiner als null, kommt der Ball nicht bis zum Apfel.",
+        "chosen": "Der Ball ist ein Tennisball: 57 g, Radius 3.3 cm, Widerstandsbeiwert 0.55 (R. Cross). Der Apfel wiegt 118 g und misst 6.3 cm, das Mittel der Sorte Delbarstival in einer Studie der Universität Teheran; als Widerstandsbeiwert nehmen wir den einer Kugel, 0.47. Abstand, Höhe, Tempo und die Hand 1.5 m über dem Boden haben wir gewählt.",
+        "left_out": "Weggelassen sind Wind und Drall, der Ruck am Stiel, Blätter und Äste und die Frage, wie genau jemand zielt. Die Widerstandsbeiwerte bleiben im Modell bei jedem Tempo gleich."
+      },
+      "sweet": {
+        "answer": "Genau auf den Apfel. Sobald der Ball die Hand verlässt, fallen beide gleich: der Apfel vom Ast weg, der Ball von der Ziellinie weg. Das Tempo entscheidet nur, wie weit unten sie sich treffen.",
+        "frame": "Denken Sie sich, Sie fielen neben dem Apfel mit. Dann bleibt er ruhig neben Ihnen, und der Ball kommt geradeaus und immer gleich schnell auf ihn zu. So zeigt es die zweite Zeichnung.",
+        "condition": "Drei Dinge müssen stimmen: Der Apfel löst sich genau beim Wurf, die Luft stört nicht, und der Ball ist schnell genug, dass sich beide über dem Boden treffen.",
+        "weightless": "Wer mitfällt, spürt keine Schwere. So geht es auch den Leuten in der Raumstation:",
+        "freekick": "Hier zielt man mit Absicht daneben, und die Luft bringt den Ball ins Tor:",
+        "rulerdrop": "Und wie spät man selbst dran ist, wenn etwas zu fallen beginnt:"
+      },
+      "symbols": {
+        "yB": "Höhe des Balls über der Hand",
+        "yA": "Höhe des Apfels über der Hand",
+        "H": "Höhe des Astes über der Hand",
+        "d": "waagrechter Abstand von der Hand zum Ast",
+        "x": "waagrechter Weg des Balls",
+        "g": "Fallbeschleunigung, 9.81 m/s²",
+        "t": "Zeit seit dem Wurf",
+        "a": "Höhe des Balls über dem Apfel, wenn er unter dem Ast ist",
+        "tau": "Verspätung des Apfels",
+        "T": "Zeit, bis der Ball unter dem Ast ist",
+        "vmin": "Tempo des langsamsten geraden Treffers",
+        "L": "Weg von der Hand zum Apfel, geradeaus",
+        "h": "Höhe der Hand über dem Boden, 1.5 m",
+        "theta": "Winkel des Wurfs über der Waagrechten",
+        "v": "Tempo des Wurfs",
+        "w": "Hilfsgrösse unter der Wurzel",
+        "vec_v": "Geschwindigkeit des Balls",
+        "vec_g": "Fallbeschleunigung, nach unten",
+        "k": "Bremswirkung der Luft auf den Ball",
+        "rho": "Dichte der Luft, 1.21 kg/m³",
+        "C": "Widerstandsbeiwert",
+        "A": "Querschnitt",
+        "m": "Masse des Balls"
+      }
+    },
+    "checks": {
+      "cases": {
+        "fallingapple": {
+          "time": {
+            "title": "Unter dem Ast nach 0.66 s",
+            "setting": "Der Wurf, mit dem die Seite beginnt: 54 km/h, Abstand 9 m, Höhe 4 m, ohne Luft.",
+            "reads": "Wikipedia: Der waagrechte Weg ist x = v₀·t·cos θ.",
+            "why": "Prüft, wann der Ball die Senkrechte unter dem Ast kreuzt. Erlaubt: 10⁻⁹."
+          },
+          "meeting": {
+            "title": "Der Treffpunkt: 1.89 m über der Hand",
+            "setting": "Derselbe Wurf.",
+            "reads": "Wikipedia: Die Höhe ist y = v₀·t·sin θ − ½·g·t², und Ziel und Geschoss fallen in derselben Zeit gleich weit.",
+            "why": "Prüft, ob der Apfel dann dort ist, wo die Formel den Ball hinstellt. Erlaubt: 10⁻⁹."
+          },
+          "angle": {
+            "title": "Ein Apfel, der hängen bleibt: 36.9° steil",
+            "setting": "Der Apfel bleibt hängen, gezielt wird 2.76 m über ihn.",
+            "reads": "Wikipedia: der Winkel, um mit gegebenem Tempo einen Punkt zu treffen, der flachere der beiden.",
+            "why": "Prüft, wie weit man laut Seite über den Apfel zielen muss, als Winkel. Erlaubt: 10⁻⁹."
+          },
+          "fall": {
+            "title": "Der Apfel in der Luft: 2.54 m gefallen",
+            "setting": "Der erste Wurf, aber mit Luft; der Ball braucht nun 0.72 s.",
+            "reads": "Wikipedia: der Fallweg mit Luft, y = (v∞²/g)·ln cosh(g·t/v∞). Studie aus Teheran: 118.43 g, 63.38 mm.",
+            "why": "Prüft den Fall des Apfels bis zu dem Augenblick, in dem der Ball unter dem Ast ist. Erlaubt: 10⁻⁹."
+          },
+          "late": {
+            "title": "0.2 s zu spät: 1.09 m darunter",
+            "setting": "Der erste Wurf; der Apfel löst sich 0.2 s nach dem Ball.",
+            "reads": "Wikipedia: Ohne Luft fallen beide in derselben Zeit gleich weit, nämlich ½·g·t².",
+            "why": "Prüft den Abstand, in dem der Ball unter dem Apfel durchgeht. Erlaubt: 10⁻⁹.",
+            "step": "Der Ball ist ½·g·T² gefallen, der Apfel erst ½·g·(T − τ)². Der Unterschied ist g·τ·(T − τ/2) = 9.81 · 0.2 · 0.557 m."
+          },
+          "air": {
+            "title": "Mit Luft: 13 cm darüber",
+            "setting": "Der erste Wurf, aber mit Luft für Ball und Apfel.",
+            "reads": "Wikipedia: Die Luft bremst mit dem Quadrat des Tempos. R. Cross: 0.55 als Widerstandsbeiwert eines Tennisballs, 3.3 cm Radius.",
+            "why": "Prüft die Bahn der Seite gegen eine zweite Rechnung mit anderem Verfahren. Erlaubt: ein Millionstel.",
+            "step": "Die zweite Rechnung geht in Schritten von 0.00002 s vor, jeder mit dem Tempo in seiner Mitte, bis der Ball 9 m weit ist. Von seiner Höhe wird die des Apfels nach der fertigen Formel abgezogen."
+          }
+        }
+      },
+      "symbols": {
+        "fallingapple_s": "Fallweg des Apfels",
+        "fallingapple_u": "höchstes Falltempo des Apfels",
+        "fallingapple_y": "Höhe über der Hand",
+        "fallingapple_m": "Masse des Apfels",
+        "fallingapple_d": "waagrechter Abstand von der Hand zum Ast",
+        "fallingapple_H": "Höhe des Astes über der Hand",
+        "fallingapple_v": "Tempo des Wurfs",
+        "fallingapple_theta": "Winkel des Wurfs über der Waagrechten",
+        "fallingapple_g": "Fallbeschleunigung, 9.81 m/s²",
+        "fallingapple_T": "Zeit, bis der Ball unter dem Ast ist",
+        "fallingapple_a": "Höhe des Balls über dem Apfel, wenn er unter dem Ast ist",
+        "fallingapple_k": "Bremswirkung der Luft auf den Ball",
+        "fallingapple_w": "Hilfsgrösse unter der Wurzel",
+        "fallingapple_rho": "Dichte der Luft, 1.21 kg/m³",
+        "fallingapple_C": "Widerstandsbeiwert",
+        "fallingapple_A": "Querschnitt",
+        "fallingapple_tau": "Verspätung des Apfels",
+        "fallingapple_vec_v": "Geschwindigkeit des Balls",
+        "fallingapple_vec_g": "Fallbeschleunigung, nach unten"
+      }
+    }
+  }
+}

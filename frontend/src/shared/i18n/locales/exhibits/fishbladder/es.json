@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "fishbladder": {
+      "at": {
+        "fish": "Un bacalao de 2 kg está a 30 m de profundidad en el mar. Su carne es más densa que el agua; para no hundirse lleva en el vientre una vejiga con 99 ml de gas, la vejiga natatoria. No tiene salida.",
+        "page": "Usted sube o baja el pez. Más arriba el agua aprieta menos, así que la vejiga crece y tira de él aún más hacia arriba; más abajo ocurre lo contrario. Después deja correr las horas en las que el pez elimina gas o lo repone."
+      },
+      "view_scene": "A la izquierda, el agua con el pez a su profundidad y la profundidad en la que su gas lo equilibra; a la derecha, el pez en grande con su vejiga y la flecha que tira de él hacia arriba o hacia abajo",
+      "view_size": "El tamaño de la vejiga según la profundidad, con el pez como punto",
+      "view_two": "El tamaño de la vejiga según la profundidad para dos peces, en equilibrio a 10 m y a 60 m",
+      "scene": {
+        "balance": "equilibrio a",
+        "sizes": "vejiga {{now}} ml, justa {{right}} ml"
+      },
+      "chart": {
+        "depth": "Profundidad (m)",
+        "size": "Tamaño de la vejiga (% del justo)"
+      },
+      "play": {
+        "title": "Subir el pez",
+        "hint": "Lleve el pez a otra profundidad y deje correr el tiempo: un segundo son 2 horas. Mientras corre, el pez adapta su gas a la profundidad en la que está.",
+        "up": "Deprisa a 10 m",
+        "down": "Deprisa a 30 m",
+        "caption": "A la izquierda el mar: el pez a su profundidad y, con trazos, la profundidad para la que su gas es justo. En la franja que la rodea nada sin esfuerzo extra; en la zona de arriba, una perca ya no nadaría libremente. A la derecha su vejiga; con trazos el tamaño justo, y la flecha muestra con qué peso tira de él hacia arriba o hacia abajo. La vejiga se dibuja como máximo cuatro veces mayor que la justa.",
+        "chart_caption": "La curva muestra cuánto ocupa el mismo gas a cada profundidad; el punto es el pez. La recta continua es el tamaño justo; la de trazos, aquel con el que una perca aún nada libremente. Más allá del 300 % el punto queda en el borde superior.",
+        "depth": "Profundidad del pez",
+        "depth_hint": "Usted lo sujeta ahí; el gas se queda en la vejiga",
+        "balance": "Gas justo para la profundidad",
+        "balance_hint": "Tanto gas hay en la vejiga: a esta profundidad el pez flota. Cambia mientras corre el tiempo",
+        "status": {
+          "balanced": "En equilibrio a {{depth}} m: la vejiga tiene justo el tamaño correcto, {{right}} ml. El pez flota.",
+          "easy": "La vejiga tiene el {{percent}} % del tamaño justo. En este modelo el pez lo compensa al nadar, sin esfuerzo extra.",
+          "light": "La vejiga tiene el {{percent}} % del tamaño justo y tira hacia arriba con el peso de {{lift}} g. Con eso una perca aún nada libremente. Si el pez se queda aquí, el gas será justo en {{hours}} h.",
+          "stranded": "La vejiga tiene el {{percent}} % del tamaño justo y tira hacia arriba con el peso de {{lift}} g: más de lo que una perca compensa al nadar libremente. Cuanto mayor es la vejiga, más le cuesta al pez bajar por sus propias fuerzas. Sujeto aquí, su gas será justo en {{hours}} h.",
+          "heavy": "La vejiga tiene solo el {{percent}} % del tamaño justo: al pez le sobra el peso de {{lift}} g y se hunde si no nada para evitarlo. Reponer aquí el gas suficiente le lleva {{hours}} h."
+        },
+        "tiles": {
+          "pressure": "Presión del agua y del aire",
+          "size": "Vejiga, del tamaño justo",
+          "push": "Tirón hacia arriba",
+          "hours": "Hasta que el gas sea justo aquí",
+          "slow": "Subida con el gas siempre justo",
+          "no_rise": "solo para un pez con demasiado gas",
+          "clock": "Transcurrido"
+        }
+      },
+      "sweet": {
+        "answer": "Con una vejiga llena de gas que lo sostiene exactamente, pero a una sola profundidad. Cerca de ella ayudan las aletas. Si el pez se muda, ajusta la cantidad de gas, y eso lleva horas.",
+        "away": "Este equilibrio no se mantiene solo. Si el pez sube un poco, el agua aprieta menos, la vejiga crece y tira de él aún más arriba. Si baja, se encoge y el pez pesa más. Siempre tiene que contrarrestarlo un poco.",
+        "caption": "Dos peces, en equilibrio a 10 m y a 60 m. Cada curva corta el tamaño justo, la recta continua, una sola vez. A trazos: hasta este tamaño una perca nada libremente.",
+        "shallow": "Cerca de la superficie es donde más delicado resulta, pues allí la presión cambia más deprisa en proporción. Según la medida de la perca, un pez en equilibrio a 10 m solo podría nadar libremente hasta 3,2 m más arriba; uno a 60 m, hasta 11,2 m.",
+        "asymmetry": "Deshacerse del gas es mucho más rápido que reponerlo. En el modelo, el pez que usted sube de 30 m a 10 m y sujeta allí está en equilibrio al cabo de 6,3 h. Si luego vuelve a 30 m, allí necesita 41 h.",
+        "rockfish": "El servicio de pesca estadounidense NOAA lo describe en gallinetas sacadas de lo profundo: la flotabilidad excesiva dificulta a muchas especies volver a sumergirse por sus propias fuerzas, y a menudo quedan flotando en la superficie.",
+        "diver": "Lo mismo con un tubito de vidrio y la presión de la mano:"
+      },
+      "model": {
+        "intro": "El pez del modelo es un bacalao de 2 kg. Para flotar debe desplazar tanta agua como pesa él mismo.",
+        "right": "El tamaño justo de la vejiga: el volumen del agua desplazada menos el de la carne. La profundidad no interviene.",
+        "numbers": "Con 1026 kg/m³ para el agua de mar y 1081 kg/m³ para la carne resultan 99 ml, el 5,1 % del volumen del pez entero.",
+        "pressure": "La presión en la profundidad: una atmósfera de aire y otra más por cada 10 m de agua.",
+        "boyle": "La ley de Boyle: la misma cantidad de gas ocupa el doble a la mitad de presión. De 30 m a 10 m la presión baja de 4 a 2 atmósferas, y 99 ml se convierten en 198 ml.",
+        "push": "Lo que a la vejiga le sobra sostiene tanto como pesa el agua desplazada de más. Con 198 ml son 1,0 N, el peso de 102 g.",
+        "gas": "El gas llega y se va por la sangre. En un lugar de la pared, el óvalo, la sangre se lleva gas; en otro, la glándula de gas, lo entrega. Las fórmulas proceden de un modelo de Strand, Jørgensen y Huse (2005) e indican lo máximo que logra el pez, como volumen a la presión de la superficie.",
+        "taken": "Tanto gas se va: disuelto en la sangre, más cuanto más hondo está el pez, algo ligado al pigmento de la sangre, y la fuga de la pared.",
+        "brought": "Tanto se repone: lo mismo a cualquier profundidad, menos la fuga.",
+        "rates": "A 10 m el pez puede eliminar 0,52 ml por minuto, pero a 30 m solo reponer 0,08 ml por minuto. En la superficie también eliminarlo es lento, porque en la sangre apenas se disuelve gas: sacado de 30 m, allí necesitaría 50 h.",
+        "fins": "Lo que sujetan las aletas está tomado de otros sitios. Sin esfuerzo extra, el bacalao del modelo de 2005 compensa una vejiga del 89 al 106 % del tamaño justo. El límite de más arriba procede de percas (1952): solo nadan libremente hasta donde la presión ha bajado un 16 %; las salidas más allá llegan como máximo al 33 %. Para bacalaos grandes, el trabajo de 2005 indica más: al nadar libremente compensan con las aletas pectorales del 70 al 90 % del empuje de la vejiga.",
+        "nature": "En el mar del Norte se siguieron bacalaos con emisores. Un tercio se hundía de forma constante, de 0,3 a 0,8 m por hora, lo que cuadra con la reposición; en el modelo son 0,48 m a 30 m. La mayoría estaba probablemente en equilibrio solo en lo alto de su zona y pesaba demasiado abajo. En subidas rápidas la presión cayó de un 30 a un 70 %; en dos casos eso habría reventado una vejiga llena."
+      },
+      "computed": {
+        "one_depth": "Mientras el pez permanece a una profundidad, cada minuto se va o llega la misma cantidad de gas. El tiempo es por tanto una simple división; la página calcula sin pasos de tiempo.",
+        "time": "Los minutos hasta que el gas es justo: cuánto sobra o falta, dividido por lo que se va o llega por minuto.",
+        "either": "lo que se va o llega por minuto",
+        "slow": "Una subida con la vejiga siempre justa: la presión solo puede bajar tan deprisa como se va el gas. Es una ecuación lineal de primer orden, resuelta exactamente. De 30 m a 10 m son 3,8 h en el modelo.",
+        "blood": "El modelo de 2005 no da como número cuánta sangre bombea el corazón de un bacalao de 2 kg. Se suponen 26,6 ml por minuto: con ello el pez puede reponer gas, como allí, hasta 533 m de profundidad. Todos los tiempos dependen de esta suposición.",
+        "left_out": "No se incluye: la pared de la vejiga y el vientre, que se resisten a estirarse y pueden desgarrarse. En realidad la vejiga crece pues menos de lo que aquí figura, o revienta. En el modelo la pared pierde siempre como con el tamaño justo. El pez tampoco nada por sí mismo: su profundidad la fija usted. Peces como la carpa tienen un conducto de la vejiga al intestino y pueden expulsar gas."
+      },
+      "symbols": {
+        "Vn": "tamaño justo de la vejiga",
+        "V": "tamaño de la vejiga",
+        "M": "masa del pez",
+        "rw": "densidad del agua de mar",
+        "rf": "densidad de la carne",
+        "P": "presión a la profundidad del pez",
+        "P0": "presión a la que el gas es justo",
+        "z": "profundidad",
+        "taken": "gas que se va",
+        "brought": "gas que se repone",
+        "t": "tiempo",
+        "B": "fuerza hacia arriba",
+        "g": "gravedad, 9,81",
+        "Q": "sangre que bombea el corazón, 26,6",
+        "k": "parte de la sangre por el óvalo, 0,25",
+        "r": "parte de la sangre a la glándula de gas, 0,10",
+        "s": "oxígeno que se disuelve en la sangre, 0,04",
+        "c": "oxígeno en la sangre, 0,10 de su volumen",
+        "h": "sitio libre en el pigmento de la sangre, 0,15",
+        "delta": "parte de oxígeno en el gas, 0,63",
+        "e": "rendimiento de la glándula de gas, 0,20",
+        "G": "fuga de la pared, 0,0016"
+      }
+    },
+    "checks": {
+      "cases": {
+        "fishbladder": {
+          "right": {
+            "title": "El tamaño justo: 99,2 ml",
+            "setting": "Un bacalao de 2 kg, en equilibrio a 30 m.",
+            "reads": "Strand, Jørgensen y Huse: un pez flota cuando el agua que desplaza tiene su misma masa; para la carne del bacalao toman 1081 kg/m³, para el agua 1026 kg/m³.",
+            "why": "Comprueba el tamaño de la vejiga que sostiene al pez."
+          },
+          "doubled": {
+            "title": "De 30 m a 10 m: 198 ml",
+            "setting": "El mismo pez, subido deprisa a 10 m: de 4 a 2 atmósferas.",
+            "reads": "Wikipedia: a temperatura constante, el producto de presión y volumen de un gas encerrado es constante.",
+            "why": "Comprueba la vejiga hinchada con la ley de Boyle."
+          },
+          "easy": {
+            "title": "Sin esfuerzo extra hasta 114 m",
+            "setting": "Un bacalao en equilibrio a 100 m.",
+            "reads": "Strand, Jørgensen y Huse: sin más energía, el bacalao de 2 kg se arregla con el 89 al 106 % del tamaño justo; adaptado a 100 m, eso significa entre 93 y 114 m.",
+            "why": "Comprueba el borde inferior de la franja con los metros enteros del artículo."
+          },
+          "sinking": {
+            "title": "Despacio más hondo: de 0,3 a 0,8 m por hora",
+            "setting": "Gas para 20 m, el pez a 30 m: está reponiendo.",
+            "reads": "Arnold y Greer Walker siguieron bacalaos en el sur del mar del Norte: un tercio bajaba de forma constante, de 0,3 a 0,8 m por hora, lo que cuadra con un equilibrio con reposición continua.",
+            "why": "Comprueba la reposición con peces en el mar; se compara con el centro y se admite todo el intervalo."
+          },
+          "perch": {
+            "title": "Hasta aquí nadaría libre una perca: 23,6 m",
+            "setting": "Un pez en equilibrio a 30 m, es decir, a 4 atmósferas.",
+            "reads": "Harden Jones: por encima de su plano de equilibrio, las percas solo nadan libremente en una zona estrecha que corresponde a un 16 % menos de presión; las salidas más allá llegan como máximo al 33 %.",
+            "why": "Comprueba el límite superior de la zona en que las percas nadan libremente.",
+            "step": "Un 16 % menos que 4 atmósferas son 3,36. Una es el aire, 2,36 son agua: 23,6 m."
+          },
+          "hours": {
+            "title": "Hasta que el gas sea justo a 10 m: 6,31 h",
+            "setting": "Gas para 30 m, el pez se mantiene a 10 m.",
+            "reads": "Strand, Jørgensen y Huse: la diferencia de presión entre vejiga y sangre fija cuánto gas se disuelve; además, el pigmento de la sangre toma oxígeno. Un bacalao de 2 kg puede reponer gas hasta unos 533 m.",
+            "why": "Comprueba las horas que el pez necesita para adaptarse.",
+            "step": "Sobra gas para 2 atmósferas, 198 ml. Por el óvalo fluye un cuarto de los 26,6 ml de sangre por minuto; con una atmósfera de diferencia se llevan 0,04/0,63 y 0,10 · 0,15 de su volumen en gas, con la fuga 0,52 ml por minuto. Resultan 379 min."
+          }
+        }
+      },
+      "symbols": {
+        "fishbladder_Vn": "tamaño justo de la vejiga",
+        "fishbladder_V": "tamaño de la vejiga",
+        "fishbladder_M": "masa del pez",
+        "fishbladder_rw": "densidad del agua de mar",
+        "fishbladder_rf": "densidad de la carne",
+        "fishbladder_P": "presión a la profundidad del pez",
+        "fishbladder_P0": "presión a la que el gas es justo",
+        "fishbladder_z": "profundidad",
+        "fishbladder_taken": "gas que se va",
+        "fishbladder_brought": "gas que se repone",
+        "fishbladder_t": "tiempo",
+        "fishbladder_v": "rapidez con que el pez se hunde en equilibrio"
+      }
+    }
+  }
+}

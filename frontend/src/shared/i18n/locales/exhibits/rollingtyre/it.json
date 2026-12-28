@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "rollingtyre": {
+      "at": {
+        "let_go": "Un’auto e un treno viaggiano affiancati su un tracciato piano e diritto, tutti e due a 50 km/h. Poi l’auto va in folle, il treno stacca la corrente e nessuno frena.",
+        "roll": "L’auto rallenta presto e in questo modello si ferma dopo circa 800 m. Il treno continua: per poco più di dieci chilometri, per quasi mezz’ora.",
+        "swap": "Qui si può fare anche ciò che fuori non esiste: mettere l’auto su ruote d’acciaio e rotaie, o il treno su pneumatici e strada."
+      },
+      "view_scene": "In alto un’auto, in basso un treno, lasciati andare insieme, e sotto la strada che hanno percorso",
+      "view_chart": "La velocità che resta all’auto e al treno dopo ogni distanza",
+      "view_ways": "Quattro barre: fin dove rotolano l’auto e il treno su pneumatici e su ruote d’acciaio",
+      "scene": {
+        "car_tyres": "Auto su pneumatici",
+        "car_steel": "Auto su ruote d’acciaio",
+        "train_tyres": "Treno su pneumatici",
+        "train_steel": "Treno su ruote d’acciaio",
+        "stands": "a riposo",
+        "way": "strada dal momento del via"
+      },
+      "chart": {
+        "speed": "Velocità (km/h)",
+        "caption": "Questa è la velocità che resta loro dopo quella strada. I punti mostrano dove sono adesso."
+      },
+      "play": {
+        "title": "Lasciarli rotolare",
+        "hint": "«Lascia andare» li fa rotolare nello stesso momento. Poi scambi le ruote e li lasci andare di nuovo. Ogni modifica riporta tutti e due all’inizio.",
+        "let_go": "Lascia andare",
+        "caption": "L’auto e il treno sono disegnati molto più grandi del tracciato, e del treno solo due delle sue carrozze. Conta la punta: all’inizio è sulla linea tratteggiata. L’orologio corre accelerato.",
+        "car_wheels": "Ruote dell’auto",
+        "train_wheels": "Ruote del treno",
+        "wheels": {
+          "tyres": "Pneumatici",
+          "steel": "Acciaio"
+        },
+        "lapse": "Tempo accelerato",
+        "speed_km_h": "Velocità al via",
+        "speed_km_h_hint": "Uguale per tutti e due",
+        "tyres_permille": "Resistenza al rotolamento degli pneumatici",
+        "tyres_permille_hint": "In millesimi del peso. Pneumatici d’auto misurati: da 6,2 a 15",
+        "steel_permille": "Resistenza al rotolamento delle ruote d’acciaio",
+        "steel_permille_hint": "In millesimi del peso. 0,65 per il treno di questa pagina, da 1,0 a 2,4 su Wikipedia, da 0,3 a 0,4 per il rotolamento puro",
+        "car_way": "L’auto rotola per",
+        "train_way": "Il treno rotola per",
+        "car_energy": "Auto: per tonnellata e chilometro",
+        "train_energy": "Treno: per tonnellata e chilometro",
+        "car_slope": "Questa pendenza terrebbe l’auto in moto",
+        "train_slope": "Questa pendenza terrebbe il treno in moto",
+        "status": {
+          "ready": "Tutti e due vanno a {{speed}} km/h e non sono ancora stati lasciati andare.",
+          "both": "Dopo {{min}} min rotolano tutti e due: l’auto a {{car}} km/h, il treno a {{train}} km/h.",
+          "car_stands": "L’auto si è fermata dopo {{car}}. Dopo {{min}} min il treno rotola ancora a {{train}} km/h e ha percorso {{way}}.",
+          "train_stands": "Il treno si è fermato dopo {{train}}. Dopo {{min}} min l’auto rotola ancora a {{car}} km/h e ha percorso {{way}}.",
+          "done": "Sono fermi tutti e due: l’auto dopo {{car}} e {{car_min}} min, il treno dopo {{train}} e {{train_min}} min."
+        }
+      },
+      "model": {
+        "intro": "Due cose frenano ciò che rotola: le ruote, che cedono sotto il carico, e l’aria. Tutto il lavoro che arriva alle ruote, a velocità costante e in piano, se ne va lì.",
+        "force": "Le ruote frenano con una parte fissa del peso, a qualunque velocità. Questa parte si chiama coefficiente di resistenza al rotolamento. L’ultimo termine è l’aria da spostare: cresce con il quadrato della velocità. Quello di mezzo qui appartiene solo al treno ed è soprattutto l’aria che aspira per raffreddarsi e ventilarsi.",
+        "force_numbers": "A 50 km/h l’auto di 1,8 t è frenata dai suoi pneumatici con 177 N e dall’aria con 75 N. Per il treno di 366 t sono 2334 N alle ruote e 2044 N dall’aria. È 203 volte più pesante, e la forza è solo 17 volte più grande.",
+        "energy": "Quanto costa una tonnellata per un chilometro è la forza su quella tonnellata: un newton per un chilometro è un kilojoule.",
+        "energy_numbers": "A 50 km/h sono 140 N per ogni tonnellata d’auto e 12 N per ogni tonnellata di treno, cioè 39 Wh e 3,3 Wh per un chilometro: per il treno circa un dodicesimo. A 160 km/h una tonnellata di treno, con 52 N, richiede ancora molto meno di una tonnellata d’auto a 50 km/h.",
+        "slope": "Dividendo la forza per il peso si ottiene la pendenza su cui la velocità si manterrebbe appena. Vale per pendenze dolci.",
+        "slope_numbers": "A 50 km/h al treno basta un dislivello di 1,2 m su un chilometro, all’auto ne servono 14,3 m.",
+        "person": "Una tonnellata di treno non è ancora un viaggiatore. Il treno di questa pagina ha 310 posti. Il rapporto da cui vengono i suoi valori calcola con il 55 % dei posti occupati. Fanno 2,1 t di treno per persona, più di un’auto di 1,8 t con una sola persona a bordo. Eppure a 50 km/h sono 26 N per ogni persona nel treno e 252 N per quella nell’auto.",
+        "freight": "In servizio contano anche le partenze, le frenate, le salite e la centrale elettrica. Per il trasporto merci nel 2024 l’Agenzia tedesca per l’ambiente indica 0,22 MJ per una tonnellata di merce e un chilometro su rotaia e 1,64 MJ con il camion, compresa la fornitura di elettricità e carburante.",
+        "to_cruising": "Quanto costa l’aria a un’auto in 100 km:",
+        "to_railwheel": "Come una ruota d’acciaio resta sulla rotaia:",
+        "to_tyrepressure": "Quanto è grande il punto in cui uno pneumatico è schiacciato:"
+      },
+      "computed": {
+        "motion": "Dopo il via resta solo la forza che frena. Rallenta il veicolo, e più è lento, più la forza è piccola.",
+        "time": "Sommando tutti i piccoli pezzi di tempo dal via fino all’arresto si ottiene questo tempo.",
+        "way": "Lo stesso vale per la strada. Per l’auto b è zero e la seconda parte sparisce.",
+        "solved": "Sono due formule già pronte; niente è approssimato passo per passo. Rovesciate, danno la velocità e il luogo nel disegno per ogni momento.",
+        "sources": "Il treno è l’X 2000 svedese con sei carrozze. Massa e resistenza stanno in un rapporto del Politecnico reale KTH di Stoccolma: 2350 N alle ruote, cioè 0,65 millesimi del peso, più 43 N·s/m e 7,5 N·s²/m². Nei 2350 N c’è tutta la resistenza fissa, anche l’attrito nei cuscinetti delle ruote; la pagina conta tutto come rotolamento. L’auto è ipotizzata: 1,8 t, pneumatici con 10 millesimi, 0,65 m² di area di resistenza all’aria.",
+        "left_out": "Tralasciati: pendenze, curve, vento, pneumatici freddi, freni che strisciano e il cambio. Manca anche lo slancio delle ruote che girano; con esso tutti e due rotolerebbero un po’ più lontano."
+      },
+      "sweet": {
+        "answer": "Perché una ruota d’acciaio su una rotaia d’acciaio, rotolando, non perde quasi niente, e perché dietro un solo muso viaggiano moltissime tonnellate.",
+        "wheels": "Uno pneumatico si schiaccia in basso e poi riprende la forma. La gomma non restituisce tutto ciò che è costato schiacciarla; il resto diventa calore. L’acciaio si deforma molto meno. In questa pagina gli pneumatici costano 10 millesimi del peso, le ruote d’acciaio 0,65 millesimi, circa quindici volte meno.",
+        "caption": "Fin qui rotolano tutti e due da 50 km/h, su pneumatici (in alto) e su ruote d’acciaio (in basso).",
+        "swap": "Con le ruote sparisce quasi tutto il vantaggio: su pneumatici il treno arriva solo a 954 m, l’auto a 819 m. Su ruote d’acciaio l’auto arriva pur sempre a 4,66 km, ma il treno a 10,50 km. Questa seconda differenza è l’aria: a 50 km/h spinge su ogni tonnellata d’auto con 42 N, su ogni tonnellata di treno con 5,6 N.",
+        "real": "I treni veri rotolano per distanze molto diverse. In Polonia si è lasciato rotolare a 60 km/h un treno merci carico di 2903 t; si è fermato dopo 5,05 km. Il treno di questa pagina nel modello arriverebbe a 13,8 km da 60 km/h. Wikipedia indica da 1,0 a 2,4 millesimi per le ruote d’acciaio su rotaia e da 0,3 a 0,4 per il solo rotolamento puro; il valore di questa pagina sta in mezzo. Con 2 millesimi rotolerebbe ancora per 4,3 km da 50 km/h, cinque volte più lontano dell’auto."
+      },
+      "symbols": {
+        "F": "forza che frena",
+        "c": "coefficiente di resistenza al rotolamento, la parte del peso con cui frenano le ruote",
+        "m": "massa del veicolo",
+        "g": "accelerazione di caduta libera",
+        "b": "parte che cresce in modo uniforme con la velocità (solo per il treno)",
+        "k": "parte dell’aria che cresce con il quadrato della velocità",
+        "v": "velocità",
+        "s": "strada fino all’arresto",
+        "E": "energia alle ruote",
+        "driven": "strada percorsa",
+        "i": "pendenza, altezza diviso strada",
+        "t": "tempo",
+        "T": "tempo fino all’arresto",
+        "v0": "velocità al via",
+        "phi": "angolo ausiliario per la velocità v",
+        "r": "abbreviazione della radice nella terza riga",
+        "F0": "forza che frena al via"
+      }
+    },
+    "checks": {
+      "cases": {
+        "rollingtyre": {
+          "report": {
+            "title": "Il treno a 50 km/h: 4394 N",
+            "setting": "Treno su ruote d’acciaio, 50 km/h.",
+            "reads": "Lukaszewicz e Andersson: la resistenza al moto è un numero fisso, una parte con la velocità e una con il suo quadrato; per l’X 2000 con sei carrozze 2350, 43 e 7,5.",
+            "why": "Verifica tutta la forza sul treno. La pagina arrotonda il primo valore a 0,65 millesimi del peso, da cui un margine dello 0,5 %."
+          },
+          "tyres": {
+            "title": "Gli pneumatici dell’auto: 177 N",
+            "setting": "Auto su pneumatici con 10 millesimi.",
+            "reads": "Wikipedia: un’auto di 1000 kg richiede circa 100 N per rotolare sull’asfalto, esattamente 98,1 N.",
+            "why": "Verifica la resistenza al rotolamento: con 1800 kg è 1,8 volte più grande."
+          },
+          "slow": {
+            "title": "Quasi senza aria: 39 m",
+            "setting": "Auto su pneumatici, 10 km/h.",
+            "reads": "Wikipedia: le ruote frenano con un centesimo del peso.",
+            "why": "Verifica la strada dove l’aria conta appena. Ne toglie ancora lo 0,8 %, da cui un margine dell’1 %.",
+            "step": "Senza aria frena sempre la stessa forza. L’energia di moto, metà della massa per la velocità al quadrato, è esaurita dopo la strada s: energia diviso forza. La massa si semplifica."
+          },
+          "way": {
+            "title": "L’auto si ferma dopo 819 m",
+            "setting": "Auto su pneumatici, 50 km/h.",
+            "reads": "Wikipedia: la forza degli pneumatici e la densità dell’aria.",
+            "why": "Verifica la strada con l’aria.",
+            "step": "Su ogni piccolo pezzo di strada la velocità cala di forza per strada diviso massa per velocità. Sommato da 50 km/h a zero, dà il logaritmo."
+          },
+          "time": {
+            "title": "L’auto si ferma dopo 125 s",
+            "setting": "Auto su pneumatici, 50 km/h.",
+            "reads": "Wikipedia: la forza degli pneumatici e la densità dell’aria.",
+            "why": "Verifica l’orologio del disegno.",
+            "step": "In ogni piccolo pezzo di tempo la velocità cala di forza per tempo diviso massa. Sommato da 50 km/h a zero, dà l’arcotangente."
+          },
+          "train": {
+            "title": "Il treno si ferma dopo 10,5 km",
+            "setting": "Treno su ruote d’acciaio, 50 km/h.",
+            "reads": "Lukaszewicz e Andersson: le tre parti della resistenza al moto. Wikipedia: in una prova a ruota libera si stacca la trazione e la resistenza ferma il veicolo.",
+            "why": "Verifica la strada del treno, con la parte che cresce in modo uniforme con la velocità.",
+            "step": "Come per l’auto, la somma dà un logaritmo. La parte che cresce in modo uniforme ne toglie b per il tempo diviso 2k, e il tempo T viene dall’arcotangente."
+          }
+        }
+      },
+      "symbols": {
+        "rollingtyre_c": "coefficiente di resistenza al rotolamento",
+        "rollingtyre_m": "massa",
+        "rollingtyre_g": "accelerazione di caduta libera",
+        "rollingtyre_v": "velocità al via",
+        "rollingtyre_s": "strada fino all’arresto",
+        "rollingtyre_k": "parte che cresce con il quadrato della velocità",
+        "rollingtyre_b": "parte che cresce in modo uniforme con la velocità",
+        "rollingtyre_T": "tempo fino all’arresto",
+        "rollingtyre_F": "forza che frena",
+        "rollingtyre_A": "parte fissa, dalle ruote",
+        "rollingtyre_FR": "forza con cui frenano gli pneumatici"
+      }
+    }
+  }
+}

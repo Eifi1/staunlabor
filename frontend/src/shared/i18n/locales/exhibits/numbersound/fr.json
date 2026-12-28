@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "numbersound": {
+      "at": {
+        "plug": "En 1987 arriva sur le marché une fiche qui faisait sonner un PC par son port d’imprimante. À l’intérieur, guère plus que quelques résistances, disposées en échelle. Bientôt, beaucoup de gens soudèrent la leur.",
+        "page": "Voici une telle échelle. Huit interrupteurs fixent un nombre, chacun relié à 5 V ou à 0 V. Le nombre devient une tension, et la tension pousse la membrane d’un haut-parleur. Quand les nombres se suivent assez vite, ils deviennent un son."
+      },
+      "view_ladder": "L’échelle de résistances avec un interrupteur par chiffre binaire, le haut-parleur à gauche",
+      "view_tone": "La tension à la sortie au fil du temps : le son en marches et le son lisse",
+      "view_worth": "Le plus haut de quatre interrupteurs à côté des trois autres : 8 contre 4 + 2 + 1",
+      "scene": {
+        "number": "Nombre {{number}}"
+      },
+      "chart": {
+        "axis_volts": "tension (V)",
+        "axis_time": "{{numbers}} nombres en {{ms}} ms",
+        "caption": "Un son de 440 Hz tel qu’il sort de l’échelle : chaque tension reste jusqu’à l’arrivée du nombre suivant. En tirets, le son lisse. Le point est le nombre des interrupteurs ; un nombre réglé à la main est un trait horizontal."
+      },
+      "trick": {
+        "alone": "Le plus haut de quatre interrupteurs",
+        "others": "Les trois autres ensemble",
+        "caption": "Quatre interrupteurs : le plus haut compte 8, les trois autres ensemble 7. Il manque exactement une marche."
+      },
+      "play": {
+        "title": "Poser un nombre sur l’échelle",
+        "hint": "Réglez un nombre avec les interrupteurs, ou faites défiler avec ▶ les nombres d’un son, très ralentis. Une fois le son activé, vous l’entendez à pleine vitesse.",
+        "caption": "À gauche le haut-parleur, à côté l’échelle. Chaque interrupteur touche à gauche la tension d’un 1 ou à droite 0 V. En dessous figurent son chiffre et ce qu’il compte. Le mouvement de la membrane n’est que suggéré.",
+        "switches": "Interrupteurs",
+        "switch": "Interrupteur {{worth}}",
+        "sound_hint": "« Lisse » est le son pur de 440 Hz, « Marches » le même son par votre échelle, « Mélodie » un canon par votre échelle.",
+        "sounds": {
+          "smooth": "Lisse",
+          "steps": "Marches",
+          "tune": "Mélodie"
+        },
+        "number": "Nombre",
+        "number_hint": "Ce que donnent les interrupteurs ensemble.",
+        "bits": "Chiffres binaires",
+        "bits_hint": "Le nombre d’interrupteurs de l’échelle. Chaque chiffre de plus double le nombre de marches.",
+        "off": "Erreur de la résistance du haut",
+        "off_hint": "L’écart à 2R de la résistance de l’interrupteur le plus haut, tout à gauche. Toutes les autres sont justes.",
+        "reference": "Tension d’un 1",
+        "reference_hint": "Celle que reçoit l’interrupteur quand son chiffre est 1.",
+        "voltage": "À la sortie",
+        "levels": "Valeurs possibles",
+        "step": "Une marche, résistances justes",
+        "jump": "Pas vers le chiffre le plus haut",
+        "lead": "Son au-dessus du reste",
+        "status": {
+          "output": "Nombre {{number}}, en binaire {{binary}} : {{volts}} V à la sortie.",
+          "even": "Une marche vaut {{step}} mV.",
+          "rises": "De {{below}} à {{half}}, la tension monte de {{jump}} mV au lieu de {{step}} mV.",
+          "falls": "De {{below}} à {{half}}, la tension baisse de {{jump}} mV au lieu de monter de {{step}} mV."
+        }
+      },
+      "model": {
+        "intro": "Dans un ordinateur, un nombre est une suite de zéros et de uns. Chacun de ces chiffres est ici un interrupteur : pour un 1 il applique 5 V, pour un 0 seulement 0 V. Les résistances donnent à chaque chiffre le poids qu’il a dans le nombre.",
+        "voltage": "La tension à la sortie croît en proportion du nombre D. Une marche est la tension U d’un 1 divisée par la quantité de valeurs possibles. D additionne les interrupteurs placés sur 1, chacun avec sa puissance de deux.",
+        "numbers": "Le nombre 200 est 128 + 64 + 8, en binaire 11001000. La sortie est alors à 3,906 V. Huit chiffres donnent 256 valeurs, chacune 19,5 mV au-dessus de la précédente.",
+        "rounding": "Un son est une vibration. Pour un son de 440 Hz, la page relève 11 025 fois par seconde la hauteur de la vibration et note la marche où tombe la valeur. Ce qui est plus fin qu’une marche est perdu. Cette erreur d’arrondi s’entend comme un souffle ou un bourdonnement.",
+        "rule": "Une approximation pour un son qui utilise toutes les marches : chaque chiffre de plus l’élève d’environ 6 dB de plus au-dessus de son erreur d’arrondi.",
+        "decibels": "Calcul fait, on a 49,8 dB avec huit chiffres, 25,6 dB avec quatre et 6,3 dB avec un seul. Avec un chiffre, la tension ne fait plus que sauter entre deux valeurs.",
+        "crossing": "Voilà de combien change la tension quand le chiffre le plus haut relaie tous les autres, avec huit chiffres de 127 à 128. En dessous de zéro, elle baisse. ε est l’erreur de la résistance du haut, 0,01 pour un pour cent de trop.",
+        "off": "Dans le modèle, si la résistance du haut est trop grande de 1 %, la tension baisse de 5,2 mV de 127 à 128 au lieu de monter de 19,5 mV. La limite est juste au-dessous de 0,8 %. Avec 5 % de trop, le son n’est plus qu’à 36,3 dB au-dessus du reste, moins qu’avec six chiffres et des résistances justes (37,7 dB).",
+        "covox": "La fiche de 1987 s’appelait Covox Speech Thing. Son brevet cite huit résistances de 200 et sept de 100 kΩ, avec un condensateur qui lisse les marches, et affirme qu’il ne faut pas de résistances de précision. Son échelle se termine un peu autrement que celle calculée ici. Dans le modèle, les marches ne restent dans l’ordre que tant que celle du haut n’est pas trop grande. Aujourd’hui, ces convertisseurs se trouvent presque toujours dans une puce, et beaucoup sont construits autrement."
+      },
+      "computed": {
+        "folded": "La page n’utilise pas la formule ci-dessus, afin qu’une résistance fausse puisse aussi figurer dans l’échelle. Elle commence à l’extrémité lointaine : tout ce qui est derrière un nœud peut être remplacé par une seule tension v derrière une seule résistance r, c’est le théorème de Thévenin. Puis l’interrupteur suivant s’ajoute, et ainsi de suite jusqu’à la sortie.",
+        "fold": "Un pas : à v et r s’ajoute l’interrupteur avec sa résistance s, puis le R jusqu’au nœud suivant. Après l’interrupteur le plus haut, ce R disparaît.",
+        "tone": "Pour les décibels, la page prend 2205 nombres, exactement 88 oscillations ; ensuite tout se répète. Elle extrait des tensions le son pur et compare sa puissance à celle de tout ce qui reste. La part constante de la tension ne compte pas.",
+        "sound": "Pour l’écoute, la page maintient chaque tension jusqu’au nombre suivant, comme l’échelle. Ce maintien apporte un son parasite à 10 585 Hz, même si chaque marche est juste. Un filtre l’atténue, comme derrière un vrai convertisseur ; les décibels de la page ne le comptent pas. La mélodie est le début de « Frère Jacques ».",
+        "left_out": "Laissés de côté : les brèves pointes de tension à la commutation, la résistance des interrupteurs eux-mêmes, les erreurs des autres résistances, l’amplificateur et le haut-parleur. Dans le modèle, l’amplificateur ne tire aucun courant de l’échelle."
+      },
+      "sweet": {
+        "answer": "Un nombre devient une tension, la tension meut une membrane, et beaucoup de nombres en succession rapide font un son. L’astuce est dans le premier pas : chaque chiffre doit apporter la moitié de celui à sa gauche. Deux sortes de résistances suffisent, car vu de n’importe quel nœud, le reste de l’échelle a la même résistance 2R, quel que soit le nombre d’échelons qui suivent.",
+        "same": "Deux résistances égales 2R côte à côte, celle de l’interrupteur et tout le reste derrière, agissent comme un R. Avec le R jusqu’au nœud suivant, on retrouve 2R.",
+        "halves": "La contribution d’un interrupteur est donc divisée par deux à chaque nœud de plus vers la sortie. Avec 5 V, le plus haut apporte 2,5 V, le suivant 1,25 V, le troisième 0,625 V.",
+        "worth": "L’interrupteur le plus haut doit apporter exactement une marche de plus que tous les autres ensemble. Avec huit chiffres, c’est 128 contre 127, moins d’un pour cent d’écart. La résistance du haut doit être juste à ce point ; pour la plus basse, 1 % ne change presque rien.",
+        "links": "À quelle fréquence il faut écouter, comment le courant devient son et comment des interrupteurs calculent :"
+      },
+      "symbols": {
+        "V": "tension à la sortie",
+        "U": "tension d’un 1",
+        "n": "nombre de chiffres binaires",
+        "D": "le nombre réglé",
+        "b": "chiffre k : 0 ou 1",
+        "k": "rang du chiffre, le plus bas est 0",
+        "L": "écart du son à son erreur d’arrondi",
+        "jump": "pas de la tension vers le chiffre le plus haut",
+        "off": "erreur de la résistance du haut, en fraction",
+        "v": "tension équivalente avant et après le pas",
+        "r": "résistance équivalente avant et après le pas",
+        "s": "résistance de l’interrupteur, 2R",
+        "b1": "chiffre de cet interrupteur : 0 ou 1",
+        "R": "la plus petite des deux résistances"
+      }
+    },
+    "checks": {
+      "cases": {
+        "numbersound": {
+          "highest": {
+            "title": "Le maximum de cinq chiffres : 3,197 V",
+            "setting": "Cinq chiffres, tous à 1, donc le nombre 31 ; un 1 vaut 3,3 V.",
+            "reads": "Wikipédia : avec cinq chiffres et 3,3 V, la tension est comprise entre 0 et 3,3 · 31/32 = 3,196875 V.",
+            "why": "Vérifie toute l’échelle, chaque interrupteur à 1. La page calcule nœud par nœud, non avec la formule. 10⁻⁹ est admis."
+          },
+          "step": {
+            "title": "Une marche : 0,103 V",
+            "setting": "Cinq chiffres, seul le plus bas à 1 ; un 1 vaut 3,3 V.",
+            "reads": "Wikipédia : la marche avec cinq chiffres et 3,3 V est 3,3 · 1/32 = 0,103125 V.",
+            "why": "Vérifie l’interrupteur de l’extrémité lointaine, dont la contribution est divisée par deux à chaque nœud. 10⁻⁹ est admis."
+          },
+          "rule": {
+            "title": "Huit chiffres : 49,8 dB contre 49,9",
+            "setting": "Huit chiffres, toutes les résistances justes, comme au début.",
+            "reads": "Wikipédia : pour un son sinusoïdal à pleine amplitude, l’erreur d’arrondi est plus basse d’environ 1,761 + 6,02 · Q dB, Q étant le nombre de chiffres. Pour 8, cela fait 49,92 dB.",
+            "why": "Compare l’écart du son au reste avec l’approximation. 0,4 % est admis : elle suppose l’erreur répartie également sur la marche, la page additionne les erreurs réelles."
+          },
+          "per_digit": {
+            "title": "Un chiffre de plus : 6,05 dB contre 6,02",
+            "setting": "Sept chiffres, puis huit ; on règle sept.",
+            "reads": "Wikipédia : un chiffre de plus change le rapport des puissances d’un facteur 4, soit 10 · log₁₀ 4, environ 6 dB.",
+            "why": "Vérifie le gain du septième au huitième chiffre. 1 % est admis, car la source dit environ."
+          },
+          "one_digit": {
+            "title": "Un seul chiffre : 6,31 dB",
+            "setting": "Un seul interrupteur, à 1.",
+            "reads": "Wikipédia : dans une onde carrée, toutes les harmoniques ensemble valent √(π²/8 − 1) fois le fondamental, 48,3 %. On compare la puissance d’un son sinusoïdal à celle de tout ce qui reste.",
+            "why": "Vérifie comment la page sépare le son du reste, sur une onde dont on connaît le reste. 10⁻⁵ est admis, car elle prend 2205 nombres et non tous les instants.",
+            "step": "Avec un chiffre, il n’y a que deux tensions et le son devient une onde carrée. Le rapport des puissances est le carré de 1/0,483, donc 1/(π²/8 − 1) ; dix fois son logarithme décimal donne 6,31 dB."
+          },
+          "crossing": {
+            "title": "Un pour cent de trop : 128 sous 127",
+            "setting": "Huit chiffres, 5 V, la résistance du haut trop grande de 1 %, le nombre 128.",
+            "reads": "Wikipédia : de petites erreurs des résistances des chiffres les plus hauts peuvent noyer entièrement l’apport des plus bas. Aux grands passages, la tension peut alors baisser au lieu de monter, par exemple de 01111 à 10000.",
+            "why": "Vérifie le pas de 127 à 128 avec une résistance fausse : −5,247 mV. 10⁻⁹ est admis.",
+            "step": "Sans l’interrupteur le plus haut, le reste de l’échelle est une tension derrière 2R : zéro à 128 et 127/128 de 5 V à 127. Le plus haut s’ajoute à travers 2,02R, avec 5 V à 128 et zéro à 127. Les deux diviseurs donnent 5 · 2/4,02 et 5 · 127/128 · 2,02/4,02 V."
+          }
+        }
+      },
+      "symbols": {
+        "numbersound_U": "tension d’un 1",
+        "numbersound_n": "nombre de chiffres binaires",
+        "numbersound_V": "tension à la sortie",
+        "numbersound_D": "le nombre réglé",
+        "numbersound_L": "écart du son au reste",
+        "numbersound_dV": "une marche de la tension",
+        "numbersound_Ln": "écart du son au reste avec n chiffres",
+        "numbersound_jump": "pas de la tension de 127 à 128"
+      }
+    }
+  }
+}

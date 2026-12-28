@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "shunting": {
+      "at": {
+        "hump": "A rendező pályaudvaron új tehervonatokat állítanak össze. Egy mozdony a kocsikat egy kis dombra, a gurítódombra tolja, amely nagyjából két méter magas. Fent szétkapcsolják őket, és mindegyik magától gurul a vágányára, ahol már más kocsik állnak.",
+        "brake": "Lent egy fék a vágányban megfogja a kerekeket. Ha túl gyorsan engedi el a kocsit, az keményen a következőnek ütközik. Ha túl lassan, útközben megáll. Itt Ön állítja be a féket."
+      },
+      "view_yard": "Egy rendező vágány oldalról: fent a teljes út a dombbal, a fékkel és az álló kocsival, alatta az ütközők energiája és a guruló kocsi közelről",
+      "view_run": "A kocsi sebessége az útja mentén, a dombtól az érintkezés utánig",
+      "view_hit": "Az ütközők energiája az érintkezés sebessége szerint, a beállított és egy üres kocsira",
+      "view_energy": "Hová megy a domb energiája, sávokban",
+      "scene": {
+        "hump": "domb, 2 m magas",
+        "brake": "fék",
+        "standing": "álló kocsi",
+        "buffers": "Az ütközőkben: {{kj}} kJ",
+        "sure": "biztosan bírja: {{kj}} kJ",
+        "speed": "{{speed}} m/s",
+        "mass": "{{mass}} t"
+      },
+      "chart": {
+        "speed_line": "a guruló kocsi",
+        "target": "legfeljebb ekkora érintkezés: {{speed}} m/s",
+        "speed": "sebesség, m/s",
+        "way": "út a tetőtől, m",
+        "caption": "A színes sáv a fék. Érintkezéskor a vonal a közös sebességre ugrik. A pont a kép pillanata.",
+        "wagon": "guruló kocsi, {{mass}} t",
+        "energy": "energia az ütközőkben, kJ",
+        "touch": "az érintkezés sebessége, m/s"
+      },
+      "energy": {
+        "hump": "a dombtól: {{kj}} kJ",
+        "brake": "a fékben: {{kj}} kJ",
+        "rolling": "gurulás közben elveszett: {{kj}} kJ",
+        "buffers": "az ütközőkben: {{kj}} kJ",
+        "motion": "még a mozgásban: {{kj}} kJ"
+      },
+      "play": {
+        "title": "Egy kocsi legurítása",
+        "hint": "A „Legurítás” átküldi a kocsit a dombon. A film gyorsított. Minden változtatás visszateszi a kocsit a tetőre.",
+        "roll": "Legurítás",
+        "lapse": "Gyorsítás",
+        "lapse_of": "{{times}}-szeres",
+        "brake_right": "Jól fékezni",
+        "empty": "Üres kocsi",
+        "full": "Teli kocsi",
+        "caption": "Fent a teljes út, erősen felnagyított magassággal. Lent a kép a kocsival utazik, és a vágányt mindig vízszintesen mutatja. A kitöltés azt jelzi, mennyire van megrakva egy kocsi.",
+        "release_m_s": "A fék elengedi ekkor",
+        "release_m_s_hint": "A kocsi sebessége a fék végén",
+        "distance_m": "Út az álló kocsiig",
+        "distance_m_hint": "A fék végétől az ütközőkig",
+        "resistance_permille": "Gördülési ellenállás",
+        "resistance_permille_hint": "A súly ezredrészeiben: kicsi, ha a kocsi jól fut, nagy, ha rosszul",
+        "wagon_t": "Guruló kocsi",
+        "wagon_t_hint": "Üresen nagyjából 22 t, jól megrakva 80 t és több",
+        "standing_t": "Álló kocsi",
+        "standing_t_hint": "Fékezetlenül áll, és elgurulhat",
+        "entry": "A fékhez ér",
+        "right": "Helyes elengedés",
+        "touch": "Érintkezés",
+        "together": "Utána a kettő együtt",
+        "buffers": "Az ütközőkben",
+        "most": "Az ütközők biztosan bírják eddig",
+        "status": {
+          "ready": "A kocsi a domb tetején áll.",
+          "slope": "A kocsi gurul lefelé a dombról, most {{speed}} m/s.",
+          "level": "Leért, a fék felé gurul: {{speed}} m/s.",
+          "brake": "A fék fogja a kerekeket: {{speed}} m/s.",
+          "track": "Elengedve. Gurul tovább, {{speed}} m/s, még {{gap}} m az álló kocsiig.",
+          "soft": "Szelíd érintkezés: {{touch}} m/s. Utána mindkettő elindul: {{together}} m/s. Az ütközőkbe {{kj}} kJ jutott.",
+          "hard": "Túl gyors: az érintkezés {{touch}} m/s, a legfeljebb megengedett {{target}} helyett. Az ütközőkbe {{kj}} kJ jutott, nem több annál a {{sure}} kJ-nál, amelyet biztosan felvesznek.",
+          "over": "Sokkal gyorsabb a kelleténél: az érintkezés {{touch}} m/s, a legfeljebb megengedett {{target}} helyett. Ez {{kj}} kJ, több annál a {{sure}} kJ-nál, amelyet az ütközők biztosan felvesznek.",
+          "short": "Túl lassú: a kocsi megállt, a következőig {{gap}} m hiányzik."
+        }
+      },
+      "model": {
+        "intro": "A domb tetején a kocsinak magassági energiája van. Lefelé gurulva ez mozgássá alakul. Onnantól a gördülési ellenállás minden méteren ugyanannyit vesz el belőle.",
+        "run": "A sebesség egy útszakasz után. A magasság hozzátesz, az út elvesz. A tömeg nem szerepel: ebben a modellben az üres és a teli kocsi egyformán gurul, amíg az ellenállásuk a súlyuk ugyanakkora része.",
+        "runners": "A valóságban nem az. Svéd kísérletekben teli teherkocsiknál a súly 1,0 ezrede volt, üreseknél 1,4. Fagyban a rendezésnél minden 5 fok után nulla alatt 0,5 ezreddel többet számolnak. Vannak jól futó és rosszul futó kocsik.",
+        "release": "Ilyen gyorsan kell a féknek elengednie a kocsit, hogy a kívánt sebességgel érkezzen: ugyanaz a számítás, visszafelé.",
+        "together": "Az egyik kocsi lendülete megoszlik a kettő között. Abban a pillanatban, amikor az ütközők a legmélyebben vannak benyomva, mindkettő egyforma gyorsan gurul.",
+        "buffers": "A mozgási energia, amely ekkor hiányzik, az ütközőkben van. A sebesség négyzetével nő.",
+        "caption": "Hová megy a domb energiája az Ön beállításaival. Ha a kocsi előbb megáll, az ütközők nem kapnak semmit.",
+        "where": "80 t és jól beállított fék mellett a domb 1570 kJ-t ad. A fék 1166 kJ-t vesz el, a gurulás 314-et. Az ütközőkre 45 kJ marad, és ugyanennyi mozgás marad.",
+        "sure": "A szokásos, A kategóriájú ütközőknek egyenként legalább 30 kJ-t kell felvenniük. Érintkezéskor négy találkozik, együtt 120 kJ. Ha egy teherkocsit rendkívüli ütés ért, az európai kocsiszerződés, a GCU azt feltételezi, hogy 12 km/h-nál gyorsabban futott fel, és egy sor vizsgálatot ír elő. A modellben ez kétszer 80 t esetén több mint 222 kJ.",
+        "real": "Az oldal úgy tesz, mintha a kocsik együtt maradnának. A valódi ütközők részben visszarugóznak, és a kocsik újra szétgurulhatnak. Az energia a legmélyebb pillanatban ugyanannyi. Összekapcsolva még nincsenek: Európában a legtöbb kocsi csavarkapcsát ember akasztja be, kézzel.",
+        "to_headon": "Amikor kettő egymás felé hajt:",
+        "to_cradle": "Ütközés, amelyben szinte semmi sem vész el:",
+        "to_rollingtyre": "Miért gurulnak az acélkerekek olyan messzire:"
+      },
+      "computed": {
+        "pieces": "Az út négy szakaszból áll: domb, sík, fék, vágány. Mindegyiken egyenletes az erő, ezért vannak kész képletek, és az oldalnak nem kell lépésről lépésre számolnia.",
+        "time": "Az idő az érintkezésig. Egyenletes erőnél egy szakasz átlagsebessége félúton van az eleje és a vége között.",
+        "chosen": "Mi választottuk a 2 m magas, 40 ezrelékes lejtésű dombot, a 100 m-t a fék végéig, a fék 20 m-es hosszát és a kezdeti 300 m utat. A valódi pályaudvarokon gyakran több fék van egymás után, itt egyetlen fék végez mindent. Az 1,5 m/s egy ilyen berendezések vezérléséről szóló szabadalmi bejelentésben áll.",
+        "left_out": "Kimaradtak a váltók és az ívek, a szél, a lejtős vágányok, az ütközés ereje és időtartama és az álló kocsi mögötti további kocsik. Az is, hogy a kerekek forognak: a TU Dresden egyik feladatában ettől egy rakott kocsi 2 %-kal lassabb."
+      },
+      "sweet": {
+        "answer": "Ha egy 80 t-s kocsi 1,5 m/s-mal gurul egy ugyanolyan nehéznek, utána mindkettő 0,75 m/s-mal gurul. A mozgási energia fele eltűnt, az ütközőkbe: 45 kJ.",
+        "square": "Kétszeres sebességnél nem kétszer, hanem négyszer annyi, 180 kJ. Amit az ütközők biztosan felvesznek, 120 kJ, már 2,45 m/s-nál megvan. Ha a guruló kocsi üres, 22 t, 3,73 m/s-ig lehet elmenni.",
+        "caption": "Az ütközők energiája az érintkezés sebessége szerint. Vízszintesen pontozva: 120 kJ. Függőlegesen pontozva: 1,5 m/s. A pont az Ön kocsija, amíg elfér a képen.",
+        "brake": "Ezért számol a fék a céltól visszafelé. 300 m-re és egy ezrednyi ellenállásnál 2,85 m/s-nál kell elengednie, két ezrednél 3,74 m/s-nál. Tudnia kell tehát, milyen könnyen gurul a kocsi, és mennyire van már tele a vágány."
+      },
+      "symbols": {
+        "m1": "a guruló kocsi tömege",
+        "m2": "az álló kocsi tömege",
+        "c": "az érintkezés sebessége",
+        "u": "közös sebesség utána",
+        "g": "nehézségi gyorsulás",
+        "w": "gördülési ellenállás a súly részeként",
+        "v": "sebesség az útszakasz után",
+        "v0": "sebesség az elején",
+        "h": "magasság, amelyet a kocsi közben veszít",
+        "s": "az út hossza",
+        "b": "sebesség, amelynél a fék elenged",
+        "d": "út a féktől az álló kocsiig",
+        "E": "energia az ütközőkben",
+        "t": "idő az érintkezésig",
+        "si": "az i. útszakasz hossza",
+        "vi": "sebesség az elején és a végén"
+      }
+    },
+    "checks": {
+      "cases": {
+        "shunting": {
+          "together": {
+            "title": "Az érintkezés után: 0,75 m/s",
+            "setting": "Két 80 t-s kocsi, érintkezés 1,5 m/s-mal.",
+            "reads": "Wikipédia: ha két test az ütközés után együtt marad, a sebességük az összes lendület osztva az összes tömeggel. A szabadalmi bejelentés 1,5 m/s-ot ad határként.",
+            "why": "Azt ellenőrzi, hogyan oszlik meg a lendület a két kocsi között, a futásról leolvasva, közvetlenül az érintkezés után."
+          },
+          "buffers": {
+            "title": "Az ütközőkben: 45 kJ",
+            "setting": "Két 80 t-s kocsi, érintkezés 1,5 m/s-mal.",
+            "reads": "Wikipédia: ütközéskor a mozgási energiából a redukált tömeg fele szorozva a relatív sebesség négyzetével vész el.",
+            "why": "Azt az energiát ellenőrzi, amelyről az oldal szól."
+          },
+          "foot": {
+            "title": "A féknél: 6,14 m/s",
+            "setting": "2 m-es domb, 1 ezrednyi ellenállás, 80 m út.",
+            "reads": "Kache, TU Dresden: a dombon a magassági energia mozgási energiává alakul. A teli teherkocsik ellenállása svéd kísérletekben nagyjából 0,0010 volt.",
+            "why": "A dombról lefelé vezető utat ellenőrzi.",
+            "step": "80 m-en az ellenállás annyit emészt fel, mint 0,08 m magasság. Marad 1,92 m. 2-szer 9,81-szer 1,92 gyöke 6,14. A kerekek forgása, amellyel Kache számol, itt kimaradt."
+          },
+          "release": {
+            "title": "Elengedés 2,85 m/s-nál",
+            "setting": "300 m út, 1 ezrednyi ellenállás, cél 1,5 m/s.",
+            "reads": "A szabadalmi bejelentés 1,5 m/s-ot ad határként, Kache a teli teherkocsik ellenállását.",
+            "why": "Azt ellenőrzi, amit a féknek ki kell számolnia. Azt a beállítást keresi, amellyel a kocsi a modellben 1,5 m/s-mal érkezik.",
+            "step": "300 m-en a sebesség négyzete 2-szer 9,81-szer 0,001-szer 300-at veszít, ez 5,886. Hozzá 1,5 négyzete, együtt 8,136. A gyöke 2,85."
+          },
+          "full": {
+            "title": "120 kJ 2,45 m/s-nál",
+            "setting": "Két 80 t-s kocsi.",
+            "reads": "Az OTIF egyik irata: az A kategóriájú ütközők legalább 30 kJ-t vesznek fel, 60 kJ-t a kocsi mindkét végén.",
+            "why": "Azt ellenőrzi, milyen sebességig bírják biztosan az ütközők.",
+            "step": "Két kocsivég találkozik, együtt 120 kJ. Két 80 t-s kocsi redukált tömege 40 t. 2-szer 120 osztva 40-nel, ennek gyöke 2,45."
+          },
+          "twelve": {
+            "title": "12 km/h-nál: 222 kJ",
+            "setting": "Két 80 t-s kocsi, érintkezés 12 km/h-val.",
+            "reads": "Rendkívüli ütés után a GCU kocsiszerződés 12 km/h-nál többet feltételez.",
+            "why": "Azt ellenőrzi, mit jelent ez a sebesség a modellben az ütközőknek: majdnem kétszer annyit, mint amennyit biztosan felvesznek.",
+            "step": "12 km/h az 3,33 m/s, négyzete 11,11. Szorozva a redukált tömeg felével, 20 t-val, 222 kJ."
+          }
+        }
+      },
+      "symbols": {
+        "shunting_m1": "a guruló kocsi tömege",
+        "shunting_m2": "az álló kocsi tömege",
+        "shunting_c": "az érintkezés sebessége",
+        "shunting_E": "energia az ütközőkben",
+        "shunting_g": "nehézségi gyorsulás",
+        "shunting_w": "gördülési ellenállás a súly részeként",
+        "shunting_u": "közös sebesség utána",
+        "shunting_v": "sebesség a féknél",
+        "shunting_h": "a domb magassága",
+        "shunting_s": "út a tetőtől a fékig",
+        "shunting_b": "sebesség, amelynél a fék elenged",
+        "shunting_d": "út a féktől az álló kocsiig"
+      }
+    }
+  }
+}

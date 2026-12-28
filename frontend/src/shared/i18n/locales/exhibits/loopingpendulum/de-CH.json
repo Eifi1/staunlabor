@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "loopingpendulum": {
+      "at": {
+        "string": "Eine Tasse von 300 g und eine Schraubenmutter von 10 g hängen an den zwei Enden einer Schnur, und die Schnur liegt über einem Bleistift. Auf der einen Seite hängt die Tasse. Die Mutter am anderen Ende hält man seitlich, sodass die Schnur zu ihr waagrecht ist.",
+        "release": "Dann lässt man die Mutter los. Die Tasse fällt. Die dreissigmal leichtere Mutter schwingt unter dem Bleistift durch und wirbelt um ihn herum, die Schnur wickelt sich auf, und die Tasse bleibt über dem Boden hängen."
+      },
+      "view_scene": "Ein Bleistift vom Ende her gesehen, darüber eine Schnur: rechts hängt die Tasse über dem Boden, am anderen Ende ist die Mutter mit ihrer Bahn",
+      "view_height": "Die Höhe der Tasse über dem Boden im Lauf der Zeit",
+      "view_pull": "Der Zug der Mutter, was die Schnur damit hält, und das Gewicht der Tasse im Lauf der Zeit",
+      "scene": {
+        "turns": "{{n}} Mal um den Bleistift"
+      },
+      "chart": {
+        "mug": "die Tasse",
+        "plain": "wenn die Mutter nur gerade hinge",
+        "height": "Höhe über dem Boden (cm)",
+        "time": "Zeit (s)",
+        "caption": "So hoch ist die Tasse über dem Boden. Gestrichelt dieselbe Tasse, wenn die Mutter gerade herunterhinge und nicht wirbelte, ohne Luft gerechnet. Der senkrechte Strich ist der Augenblick im Bild.",
+        "holds": "so viel hält die Schnur",
+        "weight": "Gewicht der Tasse",
+        "nut": "Zug der Mutter",
+        "axes": "Kraft (N) über der Zeit (s)"
+      },
+      "play": {
+        "title": "Loslassen",
+        "hint": "«Loslassen» gibt die Mutter frei, in Zeitlupe. Stellen Sie die Tasse, die Schnur, den Bleistift und die Reibung ein, und wo die Mutter am Anfang ist; danach wird sie wieder festgehalten.",
+        "release": "Loslassen",
+        "caption": "Blick auf das Ende des Bleistifts. Die farbige Linie ist der Weg der Mutter. Schnur und Höhen sind massstäblich, Bleistift, Mutter und Tasse sind grösser gezeichnet. Die Mutter fliegt vor der Schnur der Tasse vorbei. Am Anfang ist unter der Tasse so viel Luft wie neun Zehntel der Schnur zur Mutter.",
+        "starts": {
+          "side": "Mutter seitlich",
+          "straight": "Mutter hängt gerade",
+          "slippery": "Ohne Reibung"
+        },
+        "mug_g": "Masse der Tasse",
+        "mug_g_hint": "Die Mutter hat 10 g",
+        "below_deg": "Schnur zur Mutter unter der Waagrechten",
+        "below_deg_hint": "0° ist waagrecht, bei 90° hängt die Mutter gerade herunter",
+        "mu": "Reibungszahl",
+        "mu_hint": "0.34 wurde für Drachenschnur auf Aluminium gemessen; bei 0 rutscht die Schnur ohne Reibung",
+        "string_m": "Schnur vom Bleistift zur Mutter",
+        "string_m_hint": "Der Boden rückt mit: neun Zehntel davon unter der Tasse",
+        "rod_mm": "Dicke des Bleistifts",
+        "rod_mm_hint": "Dicker heisst: weniger Windungen auf derselben Schnur",
+        "deepest": "So tief sinkt die Tasse",
+        "stop": "Erster Stillstand nach",
+        "alone": "Ruhend hielte die Mutter sie ab so vielen Windungen",
+        "at_stop": "Beim ersten Stillstand der Tasse",
+        "at_end": "Am Ende (die Tasse stand nie still)",
+        "stop_turns": "Windungen um den Bleistift",
+        "pull": "Zug der Mutter: ihr Gewicht mal",
+        "grip": "Verstärkung durch die Reibung, mal",
+        "nut_speed": "Tempo der Mutter",
+        "given": "Energie, die die Tasse abgab",
+        "heat": "Davon Wärme am Bleistift",
+        "nut_energy": "Davon in der Mutter",
+        "mug_energy": "Davon noch in der Tasse",
+        "air": "Davon an die Luft",
+        "status": {
+          "ready": "Die Mutter wird festgehalten. Unter der Tasse sind {{above}} cm Luft.",
+          "sinks": "Die Tasse sinkt mit {{speed}} m/s. Die Schnur liegt {{turns}} Mal um den Bleistift.",
+          "rises": "Die Mutter zieht die Tasse wieder hoch, mit {{speed}} m/s. Die Schnur liegt {{turns}} Mal um den Bleistift.",
+          "rests": "Die Tasse steht still, {{above}} cm über dem Boden. Die Schnur liegt {{turns}} Mal um den Bleistift.",
+          "held": "Die Tasse hängt still, {{above}} cm über dem Boden. Die Schnur ist aufgewickelt, {{turns}} Mal um den Bleistift.",
+          "floor": "Nach {{time}} s ist die Tasse auf dem Boden.",
+          "pencil": "Nach {{time}} s ist die Mutter am Bleistift, und die Schnur rutscht noch. Hier endet das Modell.",
+          "loose": "Nach {{time}} s ist die Schnur schlaff oder löst sich vom Bleistift. Hier endet das Modell.",
+          "time": "Nach {{time}} s ist die Mutter noch unterwegs. So lange rechnet die Seite."
+        }
+      },
+      "model": {
+        "intro": "Die fallende Tasse zieht Schnur über den Bleistift, und das freie Stück bis zur Mutter wird kürzer. Der Zug der Schnur zeigt dabei fast genau zum Bleistift hin und bremst das Kreisen nicht. Darum dreht die Mutter schneller, wie jemand, der in der Pirouette die Arme anzieht.",
+        "pirouette": "Der Drehimpuls der Mutter um den Bleistift bleibt ungefähr gleich, solange Schwerkraft und Luft wenig ausmachen: bei halb so langer Schnur viermal so viele Umdrehungen in der Sekunde.",
+        "pirouette_numbers": "Während die Tasse abbremst, wird die freie Schnur von 23.5 auf 11.5 cm kürzer, und die Mutter dreht statt 3.3 schon 11.6 Mal in der Sekunde.",
+        "to_platform": "Die Pirouette zum Selbermachen:",
+        "pull": "Die Schnur muss die Mutter auf ihrer Bahn halten, und ebenso stark zieht die Mutter an der Schnur. Kürzere Schnur und schnelleres Kreisen: Dieser Zug wächst steil. Ihr Gewicht und die Bewegung der Tasse kommen in der Rechnung noch dazu.",
+        "capstan": "Wo die Schnur am Bleistift anliegt, reibt sie. Rutscht sie zur Tasse hin, zieht sie dort stärker an der Tasse, als die Mutter auf ihrer Seite zieht, und mit jedem Stück mehr Umwicklung wächst dieser Faktor.",
+        "capstan_numbers": "Mit der Reibungszahl 0.34 macht eine ganze Windung den Zug 8.5-mal so gross. Mit ihrem blossen Gewicht hielte die Mutter die Tasse ab 1.6 Windungen.",
+        "to_capstan": "Dieselbe Reibung hält ein Schiff am Poller:",
+        "holds": "Gebremst und gehalten wird die Tasse, sobald der Zug der Mutter mal diesen Faktor mindestens ihr Gewicht erreicht.",
+        "energy": "Die Energie, die die Tasse beim Sinken abgibt, ist beim Stillstand in der Mutter, als Wärme am Bleistift und in der Luft.",
+        "energy_numbers": "Die Tasse gibt 1.38 J ab. Davon werden 0.99 J am Bleistift zu Wärme, das sind 71 %. Die Mutter hat 0.36 J und fliegt mit 8.4 m/s. Den kleinen Rest nimmt die Luft.",
+        "measured": "Collin Dannheim und vier andere haben das gemessen, mit 100 g und 10 g über einem Aluminiumstab: Die schwere Masse sank 0.37 m und stand nach 0.40 s. Diese Seite kommt auf 0.38 m und 0.39 s; Schnurlänge und Winkel sind dafür aus ihrem Bild abgelesen. Auch die Reibungszahl 0.34 ist von dort. Für einen Bleistift fand sich keine gemessene."
+      },
+      "computed": {
+        "intro": "Drei Grössen genügen: die Länge der freien Schnur, der Winkel, mit dem die Schnur am Bleistift anliegt, und das Tempo der Tasse. Die Schnur dehnt sich nicht: Was die Tasse sinkt und was sich aufwickelt, fehlt dem freien Stück.",
+        "system": "Oben die Mutter längs der Schnur, in der Mitte die Mutter quer dazu, unten die Tasse. Ein Punkt über einem Zeichen heisst: seine Änderung pro Sekunde. Zwischen den beiden Zügen steht die Reibung von oben, und überall kommt der Widerstand der Luft dazu.",
+        "solved": "Eine fertige Formel gibt es dafür nicht. Die Seite rechnet in Schritten von höchstens einer Tausendstelsekunde und prüft bei jedem Stillstand, ob die Schnur hält oder wieder rutscht. Sie hört auf, wenn die Mutter 1 cm vor dem Bleistift ist, wenn die Tasse unten ist, wenn die Schnur schlaff wird, spätestens nach 4 s.",
+        "left_out": "Weggelassen: Gewicht und Dehnung der Schnur (im gemessenen Versuch federte die schwere Masse ein wenig nach); Schnur, die sich über sich selbst legt; dass die Mutter etwas schräg fliegen muss, um an der Schnur der Tasse vorbeizukommen; dass eine ruhende Schnur besser haften kann als eine rutschende. Der Widerstand der Luft ist geschätzt."
+      },
+      "sweet": {
+        "answer": "Weil zwei Dinge zugleich wachsen. Die Mutter wirbelt an immer kürzerer Schnur immer schneller und zieht immer stärker. Und die Schnur legt sich immer weiter um den Bleistift, sodass die Reibung diesen Zug vervielfacht.",
+        "both": "Kurz vor 0.3 s zieht die Mutter mit dem 11.3-Fachen ihres Gewichts, und die Reibung macht daraus 2.73-mal so viel, zusammen das 31-Fache. Die Tasse wiegt nur 30-mal so viel wie die Mutter: Sie wird langsamer. Nach 0.35 s und 47 cm steht sie, 7 cm über dem Boden, noch bevor die Schnur einmal ganz herum liegt. Da zieht die Mutter mit dem 61-Fachen ihres Gewichts, und die Reibung macht 7.2-mal so viel daraus.",
+        "caption": "Jede Marke links ist zehnmal die darunter. Wo die Schnur mehr hält, als die Tasse wiegt, beginnt die Tasse zu bremsen (erste punktierte Linie). Bei der zweiten steht sie.",
+        "slippery": "Braucht es beides? Ohne Reibung kommt die Tasse im Modell auch zum Stehen, 1 cm über dem Boden, denn die Mutter zieht da mit dem 716-Fachen ihres Gewichts. Aber nichts hält die Schnur fest, und die Mutter reisst die Tasse wieder hoch, bis 7 cm unter ihren Anfang. Hängt die Mutter dagegen nur gerade herunter, wirbelt nichts, und die Tasse ist nach 0.37 s unten. Das Wirbeln bremst, die Reibung hält fest.",
+        "heavier": "Eine schwerere Tasse sinkt tiefer, aber nicht viel: eine von 100 g 38 cm, eine von 600 g 50 cm."
+      },
+      "symbols": {
+        "T1": "Zug der Schnur auf der Seite der Mutter",
+        "T2": "Zug der Schnur auf der Seite der Tasse",
+        "mu": "Reibungszahl",
+        "theta": "Winkel, mit dem die Schnur am Bleistift anliegt",
+        "M": "Masse der Tasse",
+        "m": "Masse der Mutter",
+        "g": "Fallbeschleunigung",
+        "l": "freie Schnur vom Bleistift zur Mutter",
+        "spin": "Winkelgeschwindigkeit der Mutter",
+        "s": "Weg der Tasse nach unten",
+        "Em": "Energie der Mutter, Bewegung und Höhe",
+        "Q": "Wärme am Bleistift",
+        "W": "Energie an die Luft",
+        "u": "Tempo der Tasse nach oben",
+        "R": "Radius des Bleistifts"
+      }
+    },
+    "checks": {
+      "cases": {
+        "loopingpendulum": {
+          "drop": {
+            "title": "Gemessen: 0.37 m gesunken",
+            "setting": "100 g gegen 10 g, ein Stab von 12.5 mm, Reibungszahl 0.34; 58.5 cm Schnur, 22.6° unter der Waagrechten.",
+            "reads": "Dannheim und andere: Ihr Modell lässt die schwere Masse 0.37 m sinken, und gemessen haben sie ebenfalls 0.37 m.",
+            "why": "Prüft den ganzen Ablauf gegen einen Versuch. Schnurlänge und Winkel sind aus dem Bild der Arbeit abgelesen und der Luftwiderstand ist geschätzt, darum sind 5 % erlaubt."
+          },
+          "stop": {
+            "title": "Gerechnet: Stillstand nach 0.38 s",
+            "setting": "Derselbe Versuch: 100 g gegen 10 g.",
+            "reads": "Dannheim und andere: Ihre Rechnung lässt die schwere Masse nach 0.38 s stehen; gemessen haben sie 0.40 s.",
+            "why": "Prüft die Zeit bis zum ersten Stillstand, mit denselben abgelesenen Angaben."
+          },
+          "wound": {
+            "title": "Aufgewickelt: 5.5 Windungen",
+            "setting": "Derselbe Versuch: 100 g gegen 10 g.",
+            "reads": "Dannheim und andere: Beim Stillstand sind noch 0.196 m Schnur frei, und sie liegt mit 4.738 rad an; jedes weitere Stück legt sich um den Stab.",
+            "why": "Prüft, wie oft sich die Schnur bis 1 cm vor dem Stab aufwickelt. 8 % sind erlaubt, weil Schnurlänge und Winkel abgelesen sind."
+          },
+          "straight": {
+            "title": "Mutter hängt gerade: 0.448 s bis zum Boden",
+            "setting": "Tasse von 100 g, die Mutter hängt gerade herunter, 54 cm bis zum Boden.",
+            "reads": "Dannheim und andere: Hängen beide Massen senkrecht, sinkt die schwere mit gleichbleibender Beschleunigung, die von g, der Reibungszahl und dem Verhältnis der Massen abhängt.",
+            "why": "Prüft Reibung und Fall ohne das Wirbeln. Die Formel lässt die Luft weg, darum ist 1 % erlaubt."
+          },
+          "alone": {
+            "title": "Die ruhende Mutter hält ab 1.59 Windungen",
+            "setting": "Tasse 300 g, Mutter 10 g, Reibungszahl 0.34.",
+            "reads": "Wikipedia: Was eine umgelegte Schnur hält, wächst exponentiell mit der Reibungszahl und der Zahl der Windungen.",
+            "why": "Prüft die Reibung am Bleistift für sich allein."
+          },
+          "energy": {
+            "title": "Die Energie geht auf: 1.38 J",
+            "setting": "Der Anfang der Seite: Tasse 300 g, Mutter seitlich.",
+            "reads": "Dannheim und andere: Die Züge auf den zwei Seiten sind verschieden, weil die Schnur am Stab reibt.",
+            "why": "Prüft die Schritte der Rechnung: Fehlte eine Kraft, ginge die Summe nicht auf.",
+            "step": "Beim Stillstand hat die Tasse Gewicht mal Weg abgegeben, 2.943 N mal 0.470 m. So viel müssen die Energie der Mutter, die Wärme am Bleistift (der Unterschied der zwei Züge mal der gerutschte Weg) und die Arbeit gegen die Luft zusammen ergeben. Die Seite zählt diese drei einzeln."
+          }
+        }
+      },
+      "symbols": {
+        "loopingpendulum_m": "leichte Masse (hier die Mutter)",
+        "loopingpendulum_M": "schwere Masse (hier die Tasse)",
+        "loopingpendulum_mu": "Reibungszahl",
+        "loopingpendulum_g": "Fallbeschleunigung",
+        "loopingpendulum_s": "Weg der schweren Masse nach unten",
+        "loopingpendulum_l": "freie Schnur beim Stillstand",
+        "loopingpendulum_theta": "Winkel der anliegenden Schnur beim Stillstand",
+        "loopingpendulum_R": "Radius des Stabs",
+        "loopingpendulum_t": "Zeit bis zum Stillstand",
+        "loopingpendulum_n": "Windungen",
+        "loopingpendulum_a": "Beschleunigung der Tasse",
+        "loopingpendulum_tf": "Zeit bis zum Boden",
+        "loopingpendulum_h": "Höhe über dem Boden",
+        "loopingpendulum_Em": "Energie der Mutter",
+        "loopingpendulum_Q": "Wärme am Bleistift",
+        "loopingpendulum_W": "Energie an die Luft"
+      }
+    }
+  }
+}

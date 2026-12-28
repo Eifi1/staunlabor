@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "spinup": {
+      "at": {
+        "discs": "Dos discos de acero iguales están en el mismo eje, cada uno de 30 cm de diámetro y 2 kg. El disco 1 da 600 vueltas por minuto, el disco 2 está parado.",
+        "press": "Usted los aprieta uno contra otro. Resbalan, el disco 1 se frena y el disco 2 se pone en marcha, hasta que ambos giran igual de rápido. Así agarra también un embrague de fricción."
+      },
+      "view_scene": "Los dos discos de frente, entre ellos ambos de lado sobre su eje, debajo una barra: dónde está la energía de movimiento",
+      "view_speed": "Las velocidades de giro de los dos discos a lo largo del tiempo",
+      "view_power": "La potencia del roce a lo largo del tiempo, con tres fuerzas distintas",
+      "scene": {
+        "first": "Disco 1",
+        "second": "Disco 2",
+        "heat": "Calor"
+      },
+      "chart": {
+        "speed": "Velocidad de giro (rpm)",
+        "time": "este tiempo rozan",
+        "power": "Calor por segundo (W)",
+        "caption": "Las dos velocidades van en línea recta una hacia la otra hasta ser una sola. La cuña de color entre ellas es el deslizamiento: cuánto más gira un disco que el otro. La línea vertical es el instante de la imagen."
+      },
+      "play": {
+        "title": "Apretar los discos",
+        "hint": "«Apretar» junta los dos discos, a cámara lenta. Ajuste con qué fuerza se aprietan, cuánto pesa el segundo disco y a qué velocidad giran antes; tras un cambio, los discos vuelven a estar separados.",
+        "press": "Apretar",
+        "caption": "A izquierda y derecha los discos, vistos ambos desde el mismo lado; el cuarto de color deja ver cómo giran. En el centro, ambos de lado: se juntan, las flechas aprietan y, donde rozan, la junta tiene color. La barra muestra dónde está ahora la energía del principio. El disco más pesado está dibujado más grueso, no a escala.",
+        "rpm": "rpm",
+        "starts": {
+          "still": "Disco 2 parado",
+          "along": "Acompaña a media velocidad",
+          "against": "Gira al revés"
+        },
+        "press_n": "Fuerza de apriete",
+        "press_n_hint": "coeficiente de rozamiento 0,25: 20 N dan un par de 0,5 N·m",
+        "second_kg": "Masa del disco 2",
+        "second_kg_hint": "el disco 1 tiene 2 kg; ambos son igual de grandes",
+        "first_rpm": "Velocidad del disco 1",
+        "first_rpm_hint": "antes de apretar",
+        "second_rpm": "Velocidad del disco 2",
+        "second_rpm_hint": "antes de apretar; con signo menos gira al revés",
+        "common": "Al final ambos giran a",
+        "time": "Tiempo de roce",
+        "slipped": "Deslizamiento en vueltas",
+        "heat": "Calor",
+        "first_change": "La energía del disco 1 cambia en",
+        "second_change": "La energía del disco 2 cambia en",
+        "warming": "El acero se calienta",
+        "status": {
+          "ready_still": "El disco 1 gira a {{n1}} rpm, el disco 2 está parado. Todavía no se tocan.",
+          "ready": "El disco 1 gira a {{n1}} rpm, el disco 2 a {{n2}} rpm. Todavía no se tocan.",
+          "same": "Ambos giran ya igual de rápido, a {{n}} rpm. Apretar no cambia nada: nada resbala, nada se calienta.",
+          "apart": "Todavía no se tocan: cada uno gira como giraba.",
+          "rubbing": "Rozan: el disco 1 gira a {{n1}} rpm, el disco 2 a {{n2}} rpm, y {{heat}} J ya son calor.",
+          "stopped": "Tras {{time}} s ambos están parados. Toda la energía de movimiento, {{heat}} J, es calor.",
+          "done": "Tras {{time}} s ambos giran a {{n}} rpm. El {{share}} % de la energía de movimiento es calor: {{heat}} J."
+        }
+      },
+      "model": {
+        "intro": "En el modelo ambos son discos macizos de acero de 15 cm de radio. Se tocan con toda la cara, y nada más los frena: ni cojinetes, ni aire, ni motor.",
+        "inertia": "El momento de inercia dice cuánto cuesta poner un disco a girar: para un disco macizo, la mitad de la masa por el radio al cuadrado.",
+        "common": "El rozamiento frena un disco con la misma fuerza con que impulsa el otro. Por eso el momento angular de los dos juntos, momento de inercia por velocidad angular, no cambia. De ahí se sigue a qué velocidad giran ambos al final.",
+        "lost": "El momento angular se conserva, la energía de movimiento no. Crece con el cuadrado de la velocidad, y dos discos a media velocidad tienen juntos solo la mitad que uno a velocidad completa.",
+        "heat": "El calor: solo cuentan los dos momentos de inercia y el cuadrado de la diferencia de las velocidades angulares. La fuerza de apriete no aparece.",
+        "share": "Si el disco 2 estaba parado, la parte de calor es igual a la parte del disco 2 en todo el momento de inercia.",
+        "numbers": "Discos iguales: 50 %. Un segundo disco de 6 kg: 75 %, uno de 0,2 kg: 9,1 %. Incluso entonces se convierte en calor más de lo que el disco parado recibe como energía de movimiento: 4,0 J frente a 3,7 J.",
+        "torque": "El par del rozamiento entre dos discos macizos que se aprietan por igual en toda la cara.",
+        "time": "Este tiempo rozan: cuanto mayor es el par, menos dura.",
+        "grip": "Apretados con el doble de fuerza, giran igual tras 0,71 s en vez de 1,41 s y resbalan 3,5 vueltas en vez de 7,1. El doble de par en la mitad de recorrido da el mismo calor, 22,2 J.",
+        "engine": "Un motor que mantiene su velocidad actúa como un disco 1 muy pesado. Entonces, en el modelo, se convierte en calor justo tanto como recibe el disco parado en energía de movimiento: otra vez la mitad de lo que el motor entrega para ello.",
+        "warm": "22,2 J es poco: repartidos por igual entre ambos discos, calientan el acero solo 0,012 °C. La mano no lo nota. Pero al principio el calor está en las caras que rozan, y estas se calientan más durante un momento; cuánto, la página no lo calcula."
+      },
+      "computed": {
+        "closed": "Mientras los discos resbalan, en el modelo el par es siempre el mismo. Por eso ambas velocidades cambian de manera uniforme, y todo queda en forma cerrada, sin pasos de tiempo.",
+        "system": "El mismo par frena un disco e impulsa el otro hasta que las dos velocidades angulares son iguales. Si el disco 2 es el más rápido, los signos se invierten.",
+        "speeds": "velocidades angulares de los dos discos",
+        "slip": "El calor es el par por el ángulo que los discos resbalan uno respecto al otro.",
+        "left_out": "No se incluye: el rozamiento de los cojinetes y del aire; que el coeficiente de rozamiento cambia con la velocidad y el calor (se calcula con 0,25) y que la fuerza de apriete tarda en establecerse; el desgaste y el ruido; en qué parte de los discos está el calor. Un coeficiente variable cambiaría el tiempo de roce, pero no la energía que pierde el movimiento."
+      },
+      "sweet": {
+        "answer": "Va a las caras que rozan y allí se convierte en calor. El par es igual de grande en ambos discos, pero mientras tanto el disco 1 gira más que el disco 2: 10,6 vueltas frente a 3,5. Por eso el disco 1 cede el triple de la energía que recibe el disco 2, 33,3 J frente a 11,1 J. El resto, 22,2 J, se queda en el roce.",
+        "grip": "Apretar más no ayuda. Cada segundo se produce más calor, pero termina antes:",
+        "caption": "El calor que se produce cada segundo al apretar los dos discos iguales con 10, 20 o 40 N. Alto y corto o bajo y largo: todos los triángulos tienen la misma área, 22,2 J.",
+        "less": "Con los mismos dos discos, solo se pierde menos si la diferencia de velocidades es pequeña. Si el disco 2 ya acompaña a media velocidad, se produce la cuarta parte del calor, 5,6 J. Si los discos iguales giran uno contra otro igual de rápido, todo se convierte en calor y ambos se paran.",
+        "ballistic": "Lo mismo en línea recta: una pelota se queda clavada en una caja llena de arena, la cantidad de movimiento se conserva, la energía de movimiento no."
+      },
+      "symbols": {
+        "I": "momento de inercia",
+        "m": "masa del disco",
+        "R": "radio de los discos",
+        "I1": "momento de inercia del disco 1",
+        "I2": "momento de inercia del disco 2",
+        "w1": "velocidad angular del disco 1 antes de apretar",
+        "w2": "velocidad angular del disco 2 antes de apretar",
+        "w": "velocidad angular común al final",
+        "Q": "calor",
+        "E": "energía de movimiento antes de apretar",
+        "T": "par del rozamiento",
+        "mu": "coeficiente de rozamiento",
+        "F": "fuerza de apriete",
+        "t": "tiempo de roce",
+        "phi": "ángulo que los discos resbalan uno respecto al otro"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spinup": {
+          "common": {
+            "title": "Dos volantes de inercia: 150 rpm",
+            "setting": "Disco 1 a 600 rpm, disco 2 parado y de 6 kg, el triple de momento de inercia.",
+            "reads": "OpenStax: un volante gira sin rozamiento a 600 rpm; otro parado, con el triple de momento de inercia, cae sobre él. Por la conservación del momento angular ambos giran a 150 rpm.",
+            "why": "Comprueba la velocidad común con el ejemplo de un libro de texto."
+          },
+          "lost": {
+            "title": "Los mismos volantes: ¾ perdidos",
+            "setting": "Disco 1 a 600 rpm, disco 2 parado y de 6 kg.",
+            "reads": "OpenStax: tres cuartas partes de la energía cinética inicial se pierden al acoplar los dos volantes.",
+            "why": "Comprueba la parte de calor con el mismo ejemplo."
+          },
+          "time": {
+            "title": "Hasta girar igual: 0,707 s",
+            "setting": "Dos discos iguales de 2 kg, 600 rpm contra uno parado, apretados con 40 N: 1 N·m.",
+            "reads": "Gopinath y Mayuram: el embrague termina cuando las dos velocidades angulares son iguales; la fórmula da el tiempo necesario. Wikipedia: el momento de inercia de un disco macizo es ½·m·r².",
+            "why": "Comprueba el tiempo de roce con la fórmula de un curso de diseño de máquinas."
+          },
+          "heat": {
+            "title": "Acompañando a media velocidad: 5,55 J",
+            "setting": "Dos discos iguales de 2 kg, 600 y 300 rpm.",
+            "reads": "Gopinath y Mayuram: la energía que absorbe un embrague al resbalar depende solo de las inercias y de las velocidades angulares.",
+            "why": "Comprueba el calor cuando ambos discos ya giran."
+          },
+          "torque": {
+            "title": "Par de rozamiento con 20 N: 0,5 N·m",
+            "setting": "Discos de 15 cm de radio, apretados con 20 N.",
+            "reads": "Mechanics Map: el momento de rozamiento de una cara circular completa es dos tercios por el coeficiente de rozamiento por la fuerza por el radio. Gopinath y Mayuram calculan un embrague con un coeficiente de rozamiento de 0,25.",
+            "why": "Comprueba el par del rozamiento."
+          },
+          "against": {
+            "title": "Uno contra otro: todo calor, 88,8 J",
+            "setting": "Dos discos iguales de 2 kg, ambos a 600 rpm, pero en sentidos contrarios.",
+            "reads": "Wikipedia: si dos cuerpos quedan unidos tras un choque, pierden ½·mₐ·m_b/(mₐ + m_b)·|uₐ − u_b|² de energía cinética.",
+            "why": "Comprueba el calor con la fórmula del choque en que dos cuerpos quedan unidos.",
+            "step": "Al girar, los momentos de inercia ocupan el lugar de las masas, y las velocidades angulares el de las velocidades. Entre +600 y −600 rpm hay 1200 rpm, es decir 125,7 rad/s; con 0,0225 kg·m² por disco salen 88,8 J, tanto como tenían ambos antes."
+          }
+        }
+      },
+      "symbols": {
+        "spinup_I1": "momento de inercia del disco 1",
+        "spinup_I2": "momento de inercia del disco 2",
+        "spinup_w1": "velocidad angular del disco 1",
+        "spinup_w2": "velocidad angular del disco 2",
+        "spinup_T": "par del rozamiento",
+        "spinup_Q": "calor",
+        "spinup_n": "velocidad de giro común",
+        "spinup_n1": "velocidad de giro del disco 1",
+        "spinup_E": "energía de movimiento antes de apretar",
+        "spinup_t": "tiempo de roce",
+        "spinup_mu": "coeficiente de rozamiento",
+        "spinup_F": "fuerza de apriete",
+        "spinup_R": "radio de los discos"
+      }
+    }
+  }
+}

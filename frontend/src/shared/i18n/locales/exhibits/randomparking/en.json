@@ -1,0 +1,137 @@
+{
+  "experiments": {
+    "randomparking": {
+      "view_street": "A street from above in up to four rows, cars parked along the kerb and the gaps between them",
+      "view_gaps": "All gaps as bars, the longest first, beside the length of a car",
+      "view_filling": "How much of a long street is taken, the more cars have come by",
+      "at": {
+        "street": "No bays are painted along this kerb. Each car arrives at a random spot. If there is room, it stays there for good. If not, it drives on and does not come back.",
+        "compare": "At some point no further car fits, although much of the street is still free. Compare with cars that close right up, and with painted bays."
+      },
+      "street": {
+        "caption": "The street carries on in the next row, like lines of text. Shaded: gaps that still take a car. Until the street is full, the car that came last has a colour of its own."
+      },
+      "gaps": {
+        "open": "gap that takes a car",
+        "short": "gap that is too short",
+        "car": "length of a car",
+        "axis": "gaps, the longest first",
+        "caption": "On the left in car lengths. Gaps of more than two car lengths are cut off at the top. Where the cars stand bumper to bumper there are no bars."
+      },
+      "filling": {
+        "axis": "cars arriving per car length of street",
+        "percent": "{{value}}%",
+        "caption": "From mark to mark there are ten times as many cars. Dashed: how full a long street gets in the end, on average."
+      },
+      "play": {
+        "title": "Parking until nothing fits",
+        "hint": "Let the cars come, or draw a new street. Does one ever fill up completely?",
+        "again": "New street",
+        "way": "How the cars park",
+        "way_random": "At random",
+        "way_close": "Close up",
+        "way_bays": "In bays",
+        "street": "Street, in car lengths",
+        "street_hint": "All cars are equally long.",
+        "bay": "Bay, in car lengths",
+        "bay_hint": "At 1 the bay is exactly as long as the car.",
+        "cars_tile": "Parked cars",
+        "average_tile": "Cars on average, parked at random",
+        "longest_tile": "Longest gap, in car lengths",
+        "away_tile": "Looked in vain",
+        "status": {
+          "empty": "The street is empty.",
+          "so": "Cars: {{cars}}. Taken: {{covered}}%.",
+          "looking": "Looked in vain: {{away}}. Gaps that still take a car: {{open}}.",
+          "full": "Looked in vain: {{away}}. Now no more fit, for the longest gap measures {{gap}} car lengths.",
+          "close": "Every car closes right up to the last one.",
+          "close_full": "It cannot get any fuller. But no car in the middle could get out again.",
+          "bays": "Free bays: {{open}}.",
+          "bays_full": "All bays are taken. Parked at random there would be {{average}} cars on average."
+        }
+      },
+      "sweet": {
+        "answer": "About three quarters of what would fit bumper to bumper. On 40 car lengths it is 29.7 cars on average in this model, and 28 to 31 in nine streets out of ten. A quarter of the street stays free, but in pieces: every gap is shorter than a car. No car moves up, so the space cannot be put together.",
+        "slow": "At first it goes fast. Once one car per car length has arrived, a long street is already 47.1% taken on average, after ten 71.6%, after a hundred 74.4%. The last gaps are hardly longer than a car, and almost nobody hits them. By the time 40 car lengths are full, about 700 cars or more have looked in vain in half of all cases.",
+        "bays": "Is it worth painting bays? In this model yes, on a long street, as long as a bay measures at most about 1.34 car lengths. Longer bays waste more space than chance does. On a short street it depends on how many whole bays fit: on 10 car lengths there are 7 bays of 1.3, against 7.2 cars on average parked at random.",
+        "london": "Real streets look different. In London {{gaps}} gaps between parked cars were measured, {{width}} cm wide on average. The simple random model did not match them: in it the smallest gaps are the most frequent, while in London very small ones were rare. People do not park blindly, after all, and they need room to manoeuvre.",
+        "molecules": "The idea fits better for particles that hit a surface and stick there, proteins for instance. In the simplest model they do not move aside either. For round discs on a surface it is then over at {{discs}}% already."
+      },
+      "model": {
+        "intro": "The model is that of the Hungarian mathematician Alfréd Rényi (1958). All cars are equally long, and every spot along the kerb is equally likely. Whoever would touch a parked car drives on.",
+        "average": "This is how many cars stand in the end, on average, on a street of L car lengths. The share m of a very long street is 0.7476. On a short one it is a little less: 74.1% at 40 car lengths.",
+        "late": "This is how much is still missing once a cars per car length have arrived. It holds for large a: ten times as many cars leave a tenth of what was missing.",
+        "left_out": "Left out: cars differ in length, parking takes more room than the length of the car, drivers look for a good spot, and cars leave again.",
+        "packing_link": "Balls that may slide into place pack much more tightly:",
+        "parking_link": "How much room parking really takes:",
+        "poissonrain_link": "There, too, chance does not spread things evenly:"
+      },
+      "computed": {
+        "draws": "The page does not try spot after spot, for near the end hundreds of tries would often fail. It draws the spot straight from those still possible. It also draws how many cars arrived in vain before. That gives streets with the same probabilities. The first street has the number 1958, after Rényi’s paper. With 28 cars it lies below the average.",
+        "filling": "This is how full a long street is on average once a cars per car length have arrived. For ever larger a it becomes m, Rényi’s constant. The page works it out in 200 steps.",
+        "others": "Close up means that every car drives right up to the last one. In bays each car stands in the middle of its bay, and the bays fill in a random order. Both are this page’s own comparisons, not measurements.",
+        "sources": "Rényi’s paper itself was not read. His formulas are in MathWorld, in Wikipedia and in a review by Julian Talbot and others (1999). The London figures are by S. Rawal and G. J. Rodgers (2005), taken here from articles by A. Y. Abul-Magd and M. Girardi."
+      },
+      "symbols": {
+        "M": "cars in the end, on average",
+        "L": "length of the street in car lengths",
+        "m": "Rényi’s constant, 0.7476: share of a very long street taken in the end",
+        "theta": "share taken after a cars per car length have arrived",
+        "a": "cars arrived per car length",
+        "f": "inner integral: it counts how fast the gaps get shorter",
+        "u": "cars per car length arrived up to then",
+        "v": "placeholder for the sum from 0 to u"
+      }
+    },
+    "checks": {
+      "cases": {
+        "randomparking": {
+          "limit": {
+            "title": "Long street: 74.76% taken",
+            "setting": "Nothing to set: the number holds for an endless street.",
+            "reads": "The integral as the source has it.",
+            "why": "Checks the page’s reckoning against Rényi’s constant. The source gives 0.7475979."
+          },
+          "average": {
+            "title": "40 car lengths: 29.65 cars on average",
+            "setting": "40 car lengths, parked at random.",
+            "reads": "Rényi’s constant times 41, minus 1.",
+            "why": "Checks the drawn streets against the average. 1000 streets are counted, so a small difference remains."
+          },
+          "late": {
+            "title": "After 100 cars per car length 0.32% is missing",
+            "setting": "Nothing to set: the number belongs to the curve under “The trick”.",
+            "reads": "The formula for late times, at a = 100.",
+            "why": "Checks how slowly the last gaps fill."
+          },
+          "three": {
+            "title": "Three car lengths: always two cars",
+            "setting": "3 car lengths, parked at random.",
+            "reads": "1 plus 2/2 times the integral of the averages from 0 to 2.",
+            "why": "Checks the drawn streets in a case without chance. A third car would only fit if the first one stood on the exact point.",
+            "step": "Below one car length no car fits, from 1 to 2 exactly one. So the integral of the averages from 0 to 2 is 1. The source’s rule turns this into 1 + 2/2 · 1 = 2."
+          },
+          "four": {
+            "title": "Four car lengths: 2.74 cars on average",
+            "setting": "4 car lengths, parked at random.",
+            "reads": "1 plus 2/3 times the integral of the averages from 0 to 3.",
+            "why": "Checks the drawn streets where chance decides between two and three cars. 1000 streets are counted.",
+            "step": "Between 2 and 3 car lengths the source’s rule gives 3 − 2/(x − 1). Its integral is 3 − 2 ln 2, and 1 is added from 0 to 2. Together: 1 + 2/3 · (4 − 1.386) = 2.742."
+          }
+        }
+      },
+      "symbols": {
+        "randomparking_m": "share of an endless street taken in the end",
+        "randomparking_f": "inner integral",
+        "randomparking_x": "cars arrived per car length",
+        "randomparking_y": "placeholder for the sum from 0 to x",
+        "randomparking_M": "cars in the end, on average",
+        "randomparking_L": "length of the street in car lengths",
+        "randomparking_theta": "share taken after a cars per car length have arrived",
+        "randomparking_a": "cars arrived per car length",
+        "randomparking_gamma": "Euler’s constant, 0.5772",
+        "randomparking_ln": "natural logarithm of 2, 0.693"
+      }
+    }
+  }
+}

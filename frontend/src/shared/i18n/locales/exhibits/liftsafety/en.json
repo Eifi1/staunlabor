@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "liftsafety": {
+      "at": {
+        "rope": "A lift car hangs in an open shaft. You cut the rope, and the car falls. At the top a small wheel turns along with it, the governor. If it gets too fast, it stops its own thin rope.",
+        "wedge": "Two wedges beside the rails hang on the thin rope. They stay behind while the car falls on, and jam between car and rail. The large picture shows one of them close up. Make it steeper until it no longer holds.",
+        "real": "A real lift hangs on several ropes; according to Wikipedia each alone carries the full load and a quarter more. Here all break at once, and the counterweight no longer counts either."
+      },
+      "view_scene": "Open lift shaft with the car on its rope or falling; beside it, close up, a wedge between rail and car",
+      "view_chart": "Speed of the car over the way fallen",
+      "view_trick": "How much harder a wedge presses than it is held, over its angle",
+      "chart": {
+        "up": "speed (m/s)",
+        "across": "way fallen (cm)",
+        "caption": "The whole fall, the dot is the car. In the coloured strip a fully loaded car must come to rest by California’s rule; it does not apply to a lighter one."
+      },
+      "trick": {
+        "up": "presses this many times harder than it is held",
+        "across": "angle of the wedge",
+        "holds": "holds itself",
+        "caption": "For a friction of 0.2. Right of the limit the wedge presses only as long as the governor’s rope holds it; the nearer the limit, the harder. Left of it, it no longer needs the rope."
+      },
+      "play": {
+        "title": "Cutting the rope",
+        "hint": "“Cut” lets the car fall, in slow motion. Then make the wedge steeper or the friction smaller, and cut again.",
+        "cut": "Cut",
+        "caption": "Left the shaft, to scale in height, dashed the car’s floor at the start. Right, close up, a wedge (coloured) between rail and car: its angle is true, the marks on the rail pass more slowly than they really would. Right of the rail the brake pad opposite.",
+        "places": {
+          "start": "As at the start",
+          "steep": "Steep wedge",
+          "oily": "Oily rail",
+          "empty": "Empty car"
+        },
+        "angle_deg": "Angle of the wedge",
+        "angle_deg_hint": "the smaller, the slimmer the wedge",
+        "mu": "Friction on the rail",
+        "mu_hint": "coefficient of friction; on a test rig 0.198 was measured for one brake material",
+        "spring_kn": "Force of the spring",
+        "spring_kn_hint": "the hardest it presses a wedge onto the rail",
+        "load_kg": "Load",
+        "load_kg_hint": "people and luggage; the empty car weighs 1000 kg",
+        "trip_m_s": "Governor trips at",
+        "trip_m_s_hint": "in California at most 1.42 m/s for a lift that travels at 1 m/s",
+        "grip": "Wedge holds itself up to",
+        "press": "Force per wedge",
+        "brake": "Braking force",
+        "weight": "Weight of the car",
+        "felt": "Floor’s push, times your weight",
+        "drop": "Fall until the governor trips",
+        "slide": "Way from the bite on",
+        "least": "Rule, at least",
+        "most": "Rule, at most",
+        "status": {
+          "ready": "The rope holds. If it breaks, the governor trips after a fall of {{drop}} cm.",
+          "falling": "{{cm}} cm, {{v}} m/s: the car falls freely.",
+          "tripped": "{{cm}} cm, {{v}} m/s: the governor has stopped its rope. The wedges stay behind and close in on the rail.",
+          "biting": "{{cm}} cm, {{v}} m/s: the wedges are on the rail and load the spring.",
+          "braking": "{{cm}} cm, {{v}} m/s: the brake is full on. The floor pushes with {{felt}} times the weight.",
+          "failing": "{{cm}} cm, {{v}} m/s: the wedges rub, but not hard enough.",
+          "stopped": "After {{cm}} cm and {{s}} s the car stands still. The wedge holds itself.",
+          "stopped_helped": "After {{cm}} cm and {{s}} s the car stands still. Alone the wedge would not hold, it is too steep: the governor’s rope holds it.",
+          "bottom_slip": "At the buffer below with {{v}} m/s. The wedge is too steep for this friction: the slope pushes it back, and it presses too weakly.",
+          "bottom_weak": "At the buffer below with {{v}} m/s. The wedges press as hard as the spring allows, and here that is not enough."
+        }
+      },
+      "model": {
+        "intro": "In the model all ropes break at the same instant, and the car, at rest until then, falls freely. The governor trips as soon as it is too fast. It does not ask about the rope, only about the speed.",
+        "drop": "This is how far the car has fallen when it reaches the speed v. At 1.42 m/s it is 10.3 cm.",
+        "wedge": "Now the governor holds its rope, and with it the wedges. The car falls past them, and its slope pushes them onto the rail. There two forces act on the wedge: the rail’s friction draws it further in, the slope pushes it back. Both grow with the pressing. So it is not the force that decides but the angle.",
+        "bind": "If the wedge is slim enough, friction wins: it draws itself in and stays put. With a coefficient of friction of 0.2 that holds up to 11.3°.",
+        "steep": "If it is steeper, it presses only as hard as the governor’s rope can hold it. At 15° a pull of 250 N becomes a pressing force of 3.7 kN, about a tenth of the spring’s.",
+        "spring": "A wedge that draws itself in would press ever harder and stop the car with a blow. So it leans on a spring: the spring limits the pressing, and the wedges slide along the rail until the car stands still.",
+        "brake": "Four faces rub: the two wedges and the two brake pads opposite.",
+        "slowing": "This is how much speed the car loses each second. If the braking force is smaller than the weight, it gets faster in spite of the brake.",
+        "numbers": "With the values from the start: after 12.7 cm the wedges touch the rail, after 36.6 cm and 0.45 s the car stands still. Against its weight of 17.7 kN acts a braking force of 28 kN; the floor pushes with 1.6 times the weight. The same brake is harder on an empty car: there it is 2.9 times.",
+        "rule": "From the touch on, the car slides 23.9 cm. California’s rule asks for between 10.3 and 55.0 cm at this speed and full load. Shorter would be too hard: the shortest way corresponds to braking at the full acceleration of free fall.",
+        "otis": "Elisha Otis showed his safety lift in New York in 1854. In his patent of 1861 springs push two pawls into toothed racks as soon as the rope no longer pulls. That answers to the broken rope, not to the speed, and it holds at a tooth, without sliding."
+      },
+      "computed": {
+        "closed": "No time step: the fall has three pieces, and for each the place is known in closed form. First the free fall, then the wedges being drawn in, last an even braking.",
+        "going_in": "While the wedge loads the spring, the braking force grows evenly with the way. This is the equation of an oscillation; only its first piece is needed.",
+        "chosen": "Chosen, not measured, are: 3 mm of air between wedge and rail, 2 mm of spring travel, a pull of 250 N by the governor’s rope on each wedge, and the force of the spring. The car is that of the page on the counterweight: 1000 kg empty, 800 kg of load. The shaft ends after 3 m.",
+        "left_out": "Left out: ropes that still hold, and the counterweight; that friction changes with speed, heat and oil and takes more force to break loose than to slide; the rollers behind the wedge, which rub a little themselves and lower the limiting angle; what the buffer at the bottom still catches."
+      },
+      "sweet": {
+        "answer": "If all ropes break, the car on this page falls 10.3 cm until the governor trips, and stands still after 36.6 cm. It is held by two wedges that its own fall draws in between car and rail.",
+        "why": "The trick is the slim angle. The harder the wedge presses, the harder friction draws it in, and the harder it presses. Nobody has to push it, no motor, no electricity. The governor’s thin rope only brings it to the rail.",
+        "limit": "Why not slimmer still? A wedge of 3° touches the rail only 5.7 cm after the governor has tripped, one of 7° after just 2.4 cm. But steeper is delicate: if the friction falls to 0.1, the limit is at 5.7°, and the wedge of 7° no longer holds itself.",
+        "governor": "How a governor senses speed is shown by its ancestor on the steam engine:",
+        "liftweight": "The same lift, as long as the ropes hold:",
+        "climbingrope": "Here too something that gives catches a fall:"
+      },
+      "symbols": {
+        "alpha": "angle of the wedge",
+        "mu": "coefficient of friction between wedge and rail",
+        "N": "force with which a wedge presses on the rail",
+        "Z": "pull of the governor’s rope on one wedge",
+        "F": "braking force with the spring fully loaded",
+        "a": "deceleration of the car",
+        "m": "mass of the car with its load",
+        "g": "acceleration of free fall, 9.81 m/s²",
+        "h": "fall until the governor trips",
+        "v": "speed at which the governor trips",
+        "x": "way of the car from the touch on",
+        "s": "way over which the wedge loads the spring"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "liftsafety_v": "speed at which the governor trips",
+        "liftsafety_g": "acceleration of free fall, 9.81 m/s²",
+        "liftsafety_mu": "coefficient of friction between wedge and rail",
+        "liftsafety_N": "force with which a wedge presses on the rail",
+        "liftsafety_h": "fall until the governor trips",
+        "liftsafety_Z": "pull of the governor’s rope on one wedge",
+        "liftsafety_alpha": "angle of the wedge",
+        "liftsafety_m": "mass of the car with its load",
+        "liftsafety_F": "braking force with the spring fully loaded",
+        "liftsafety_s": "way over which the wedge loads the spring",
+        "liftsafety_alpha0": "largest angle at which the wedge holds itself",
+        "liftsafety_V": "governor’s tripping speed in feet per minute",
+        "liftsafety_S": "longest stopping distance allowed, in feet",
+        "liftsafety_S1": "shortest stopping distance allowed, in feet",
+        "liftsafety_H": "whole way from the rope’s break to the stop",
+        "liftsafety_r": "way with the full braking force"
+      },
+      "cases": {
+        "liftsafety": {
+          "drop": {
+            "title": "The fall until the governor trips: 10.3 cm",
+            "setting": "The values from the start: the governor trips at 1.42 m/s.",
+            "reads": "OpenStax: in free fall the square of the speed grows by 2g times the way. California’s rule: for a lift of 200 feet per minute the governor trips at 280 at the latest.",
+            "why": "Checks the first part of the fall. Allowed are 10⁻⁹."
+          },
+          "bind": {
+            "title": "Up to 11.3° the wedge holds itself",
+            "setting": "The coefficient of friction from the start, 0.2.",
+            "reads": "Wikipedia: a wedge binds when its angle is less than the arctangent of the coefficient of friction. A patent for a lift brake describes how friction draws the wedge further in.",
+            "why": "Checks the limiting angle. Allowed are 10⁻⁹."
+          },
+          "steep": {
+            "title": "The steep wedge presses with only 3.7 kN",
+            "setting": "A wedge of 15° with a coefficient of friction of 0.2; the governor’s rope pulls on it with 0.25 kN.",
+            "reads": "Wikipedia: a wedge binds only below the arctangent of the coefficient of friction; 15° is above it.",
+            "why": "Checks what is left of the pressing without self-holding. Allowed are 10⁻⁹.",
+            "step": "Along the rail three forces on the wedge balance: pull Z and friction μN inwards, the slope with N·tan α outwards. So N·tan α = μN + Z, and N = 0.25/(tan 15° − 0.2) = 3.68 kN."
+          },
+          "longest": {
+            "title": "The longest stopping distance allowed: 1.72 m",
+            "setting": "The governor trips at 3.175 m/s, that is 625 feet per minute.",
+            "reads": "Table in California’s rule: at most 5 feet 8 inches, that is 1.727 m. It gives the formula as well.",
+            "why": "Checks the upper limit in the chart against the printed table. It is rounded to whole inches; allowed are 2%."
+          },
+          "shortest": {
+            "title": "The shortest stopping distance allowed: 0.51 m",
+            "setting": "The governor trips at 3.175 m/s, that is 625 feet per minute.",
+            "reads": "The same table: at least 1 foot 8 inches, that is 0.508 m.",
+            "why": "Checks the lower limit in the chart. The table is rounded to whole inches; allowed are 2%."
+          },
+          "energy": {
+            "title": "The whole way from the energy: 36.6 cm",
+            "setting": "The values from the start: 1800 kg, a wedge of 7°, 28 kN of braking force.",
+            "reads": "California’s rule: once the brake is fully applied, its force is reasonably uniform. OpenStax: the free fall before it.",
+            "why": "Checks all three pieces of the fall together, without using time. Allowed are 10⁻⁹.",
+            "step": "What gravity does over the whole way H, the brake rubs away: while the spring is being loaded half the force acts on average, after that the whole. Until the spring is loaded it is 14.35 cm; with full force 22.28 cm follow, 36.63 cm in all."
+          }
+        }
+      }
+    }
+  }
+}

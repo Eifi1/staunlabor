@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "slipperyice": {
+      "at": {
+        "push": "Deux billes d’acier identiques, tenues de façon à glisser sans rouler : l’une sur la glace, l’autre sur du verre. Toutes deux reçoivent la même petite poussée.",
+        "layer": "Sur le verre, la bille s’arrête presque aussitôt ; sur la glace, elle continue de glisser. La différence tient à la couche la plus haute de la glace : ses molécules sont moins fermement en place que celles du dessous."
+      },
+      "view_scene": "De côté : en haut une bille sur la glace, en bas une bille sur le verre, et dessous une échelle en millimètres",
+      "view_chart": "Le coefficient de frottement selon la température de la glace, pour la couche mobile et pour le sillon",
+      "view_trick": "La pression sous laquelle la glace cède et celle sous laquelle elle fond, selon la température",
+      "scene": {
+        "ice": "Glace, {{c}} °C",
+        "glass": "Verre"
+      },
+      "chart": {
+        "axis_c": "température de la glace (°C)",
+        "axis_mu": "coefficient de frottement",
+        "glass": "verre",
+        "layer": "couche supérieure mobile",
+        "groove": "sillon dans la glace",
+        "measured": "mesuré, bille d’acier",
+        "caption": "Plus le coefficient de frottement est petit, plus cela glisse. C’est la plus haute des deux courbes qui compte, doublée d’une bande large ; le point est votre glace. À gauche freine la couche supérieure, peu mobile, à droite le sillon. Les carrés, à −100 et −7 °C, ne valent que pour la bille d’acier."
+      },
+      "trick": {
+        "axis_mpa": "pression (MPa)",
+        "melts": "sous cette pression, elle fond",
+        "yields": "ici, la glace cède",
+        "joly": "Patin de Joly, {{mpa}} MPa",
+        "caption": "Pressée lentement, à 3,8 µm/s, la glace cède avant de fondre ; c’est l’inverse seulement au-dessus de −1,5 °C. Pressée vite, elle supporte bien davantage. En tirets, la pression que Joly calcula pour un patin."
+      },
+      "play": {
+        "title": "Pousser et laisser glisser",
+        "hint": "« Pousser » lance les deux billes à 10 cm/s. C’est montré dix fois plus lentement. Changez ensuite la température de la glace.",
+        "push": "Pousser",
+        "caption": "Les distances sont à l’échelle, les billes non. Les points figurent des molécules, dessinées beaucoup trop grandes : en couleur, la couche supérieure de la glace ; plus elle est mobile, plus ils tremblent. Le trait épais est le sillon ; il n’est dessiné que lorsque c’est lui qui freine la bille.",
+        "temperature_c": "Température de la glace",
+        "temperature_c_hint": "Les repères : les meilleures températures des trois billes",
+        "radius_mm": "Rayon de la bille",
+        "radius_mm_hint": "Une petite bille s’enfonce davantage",
+        "load_n": "Charge sur la bille",
+        "load_n_hint": "1 N est le poids d’environ 100 g",
+        "friction": "Frottement sur la glace",
+        "best": "Glisse le mieux à",
+        "hardness": "La glace cède dès",
+        "melting": "La glace fond dès",
+        "balls": {
+          "steel": "Bille d’acier, 2,4 mm",
+          "small": "Petite bille, 0,75 mm",
+          "large": "Grande bille, 6 mm"
+        },
+        "status": {
+          "ready": "Coefficient de frottement sur la glace : {{ice}} ; sur le verre : {{glass}}. Poussez les billes.",
+          "under_way": "Sur la glace, la bille glisse encore. Sur le verre, cela ne dure que {{glass}} s.",
+          "slid": "{{ice}} mm sur la glace, {{glass}} mm sur le verre.",
+          "best": "Dans le modèle, la glace ne peut guère mieux glisser pour cette bille : ici, les deux courbes se croisent.",
+          "groove": "C’est le sillon qui l’a freinée, large de {{width}} mm : la glace est trop molle pour cette bille.",
+          "layer": "C’est la couche supérieure qui l’a freinée : plus la glace est froide, moins elle est mobile."
+        }
+      },
+      "model": {
+        "intro": "Le modèle vient d’Amsterdam : en 2021, R. Liefferink et d’autres ont mesuré combien la glace freine de petites billes. Deux choses freinent, et dans le modèle c’est la plus forte qui compte.",
+        "surface": "D’abord, la couche supérieure. Ses molécules ont moins de voisines pour les retenir et changent facilement de place. Plus il fait chaud, plus c’est facile, et plus le frottement est petit. c est ajusté aux mesures.",
+        "surface_says": "À −100 °C, cela donne 0,44, presque autant que l’acier sur le verre ; à −7 °C, 0,027. La couche y est, dans le modèle, 16 fois plus mobile. Des simulations de molécules isolées ont donné pour leur mobilité presque la même énergie ΔE que le frottement.",
+        "groove": "Ensuite, le sillon. Là où la bille appuie plus que la glace ne supporte, elle s’enfonce et pousse de la glace devant elle. Une petite bille s’enfonce plus qu’une grande.",
+        "hardness": "Ce que la glace supporte dépend de la température : la droite part de 19,2 MPa à 0 °C et monte d’environ 1 MPa par degré de froid. Elle a été mesurée avec une bille enfoncée à 3,8 µm/s seulement ; pressée plus vite, la glace supporte bien davantage. Dans le dernier degré et demi au-dessous de zéro, elle ne vaut plus : là, la glace pressée si lentement fond d’abord.",
+        "measured": "La chaleur rend la couche plus mobile, mais la glace plus molle. Entre les deux se trouve une meilleure température : pour la bille d’acier, −7,4 °C dans le modèle, environ −7 °C selon les mesures, là où, d’après les chercheurs, la plupart des patinoires sont maintenues. Pour un morceau de vrai patin, ils ont mesuré −7,7 ± 2,3 °C, avec un coefficient de 0,039. La valeur minimale, le modèle la rend moins bien : on a mesuré 0,01 pour la bille d’acier, la couche seule donne 0,027.",
+        "melting": "Et la pression ? La glace prend plus de place que l’eau ; sous pression, elle fond donc déjà au-dessous de zéro : chaque degré demande 13,5 MPa.",
+        "melting_says": "À −7 °C, il faudrait 94,5 MPa. Pressée lentement, la glace cède dès 26 MPa ; ce n’est qu’au-dessus d’environ −1,5 °C qu’elle fond d’abord. Sous un objet rapide, un patin par exemple, elle supporte bien davantage. Ces mesures ne disent pas ce qui se produit d’abord dans ce cas."
+      },
+      "computed": {
+        "larger": "Tout est sous forme close ; seule la meilleure température est cherchée, en coupant l’intervalle en deux encore et encore jusqu’à ce que les deux courbes se croisent. Prendre le plus grand des deux frottements est une simplification de cette page, d’après les courbes de l’article.",
+        "way": "La poussée donne 0,1 m/s. Les coefficients sur la glace ont été mesurés à 0,38 mm/s, environ 260 fois plus lentement ; qu’ils valent aussi ici est une hypothèse de cette page. Le frottement freine uniformément ; la charge se simplifie. Pour l’acier sur le verre, on prend 0,5, une valeur typique du frottement à sec.",
+        "left_out": "Laissés de côté : la chaleur due au frottement ; le fait que le frottement et la dureté de la glace dépendent aussi de la vitesse ; la rugosité de la bille, car la pression est plus forte à ses pointes ; l’eau et la neige sur la glace. Juste au-dessous de zéro, le sillon devient profond et sa formule n’est plus que grossière."
+      },
+      "sweet": {
+        "answer": "On glisse sur la glace parce que sa couche la plus haute n’est jamais tout à fait solide. En hiver, la glace est proche de son point de fusion, et les molécules de la surface changent facilement de place. Le verre d’une pièce est très loin de ramollir. Que cela tienne à la chaleur, le froid le montre : à −7 °C, la poussée porte la bille à 18,5 mm dans le modèle, sur le verre à 1,0 mm. À −100 °C, ce n’est plus que 1,2 mm sur la glace aussi. Ce calcul emploie des coefficients mesurés sur des billes bien plus lentes.",
+        "pressure": "On a longtemps dit que la pression du patin faisait fondre la glace. En 1886, John Joly compta 466 atmosphères, 47 MPa, et arriva ainsi à un point de fusion de −3,5 °C. Or on peut encore patiner à −30 °C. D’après le même calcul, il y faudrait plus de huit fois cette pression.",
+        "debate": "La question n’est pas entièrement tranchée. Un travail de 2026 tient la chaleur du frottement pour la cause principale dès que quelque chose glisse à plus de 0,1 m/s environ. Les chercheurs d’Amsterdam ont pourtant trouvé la glace à −20 °C glissante même quand la bille n’avançait que d’un millième de millimètre par seconde, ce qui ne produit presque pas de chaleur.",
+        "to_wire": "Là où la pression fait vraiment fondre la glace :",
+        "to_glassmaking": "À quelle chaleur le verre ramollit :"
+      },
+      "symbols": {
+        "mu_s": "coefficient de frottement de la couche mobile",
+        "c": "facteur ajusté, 1,5·10⁻⁴",
+        "dE": "énergie pour changer de place, 11 500",
+        "R": "constante des gaz, 8,314",
+        "T": "température de la glace au-dessus du zéro absolu",
+        "mu_g": "coefficient de frottement du sillon",
+        "a": "rayon de la bille",
+        "N": "charge sur la bille",
+        "Ph": "pression sous laquelle la glace cède",
+        "theta": "température de la glace",
+        "Pm": "pression sous laquelle la glace fond",
+        "s": "distance jusqu’à l’arrêt",
+        "v": "vitesse après la poussée",
+        "mu": "coefficient de frottement, le plus grand des deux",
+        "g": "accélération de la pesanteur"
+      }
+    },
+    "checks": {
+      "cases": {
+        "slipperyice": {
+          "cold": {
+            "title": "À −100 °C : 0,44 contre 0,5 mesuré",
+            "setting": "De la glace à −100 °C, une bille d’acier de 2,4 mm de rayon, 1 N.",
+            "reads": "Weber et d’autres : le coefficient de 0,5 à −100 °C est typique du frottement à sec, comme entre la même bille d’acier et du verre. Liefferink et d’autres : c = 1,5·10⁻⁴, ΔE = 11,5 kJ/mol.",
+            "why": "Vérifie que la glace très froide ne glisse pas. Toléré : 12 %, car la valeur mesurée n’a qu’un chiffre et la formule a été ajustée à d’autres billes."
+          },
+          "best": {
+            "title": "La meilleure température : −7,4 contre environ −7 °C",
+            "setting": "La bille d’acier de 2,4 mm de rayon sous 1 N ; c’est la glace à −7 °C qui est réglée.",
+            "reads": "Weber et d’autres : du froid jusqu’à environ −7 °C, le coefficient baisse fortement ; au-dessus, il remonte brusquement.",
+            "why": "Vérifie où les deux courbes se croisent. Toléré : 7 %, un demi-degré, car la source dit « environ »."
+          },
+          "joly": {
+            "title": "Le patin de Joly : 47 MPa pour −3,5 °C",
+            "setting": "De la glace à −3,5 °C.",
+            "reads": "Rosenberg : Joly calcula une pression de 466 atmosphères et un point de fusion de −3,5 °C.",
+            "why": "Vérifie la pression de fusion d’après le calcul de Joly de 1886 ; une atmosphère vaut 0,101325 MPa. Toléré : 1,5 %, car son point de fusion a deux chiffres."
+          },
+          "yields": {
+            "title": "Où elle fond avant de céder : −1,5 °C",
+            "setting": "De la glace à −1,5 °C.",
+            "reads": "Liefferink et d’autres : au-dessus de −1,5 °C, la pression de fusion est inférieure à la dureté ; la dureté est (−1,01·T + 19,2) MPa.",
+            "why": "Vérifie où les deux pressions sont égales : −1,54 °C. Toléré : 3,5 %, car la source arrondit à une décimale. Les deux valent pour une bille enfoncée à 3,8 µm/s ; pressée plus vite, la glace est plus dure."
+          },
+          "groove": {
+            "title": "Le sillon d’une petite bille : 0,132",
+            "setting": "De la glace à −10 °C, une bille de 0,75 mm de rayon, 2,5 N.",
+            "reads": "Liefferink et d’autres : en glissant, seule la moitié avant porte, ½·π·r² ; la profondeur est r²/2a ; la dureté (−1,01·T + 19,2) MPa.",
+            "why": "Vérifie la formule du sillon d’après la glace que la bille écarte. Toléré : 10⁻⁹.",
+            "step": "La dureté à −10 °C est de 29,3 MPa. De 2,5 N = 29,3·½·π·r² on tire r. La section du sillon, une parabole de largeur 2r, multipliée par la dureté donne la force vers l’arrière ; divisée par 2,5 N, c’est le coefficient de frottement."
+          },
+          "way": {
+            "title": "La distance sur la glace à −20 °C : 14,4 mm",
+            "setting": "La glace de la page, −20 °C, et la bille d’acier.",
+            "reads": "Liefferink et d’autres : c = 1,5·10⁻⁴, ΔE = 11,5 kJ/mol.",
+            "why": "Vérifie la fin du trajet que la page dessine image par image. Toléré : 10⁻⁹.",
+            "step": "À 253,15 K, le coefficient de frottement vaut 1,5·10⁻⁴·e^(11 500/(8,314·253,15)) = 0,0354. La distance est v²/(2·μ·g) avec 0,1 m/s et 9,80665 m/s²."
+          }
+        }
+      },
+      "symbols": {
+        "slipperyice_mu": "coefficient de frottement",
+        "slipperyice_theta": "température de la glace",
+        "slipperyice_Ph": "pression sous laquelle la glace cède",
+        "slipperyice_N": "charge sur la bille",
+        "slipperyice_a": "rayon de la bille",
+        "slipperyice_c": "facteur ajusté",
+        "slipperyice_dE": "énergie pour changer de place",
+        "slipperyice_R": "constante des gaz",
+        "slipperyice_T": "température au-dessus du zéro absolu",
+        "slipperyice_Pm": "pression sous laquelle la glace fond",
+        "slipperyice_s": "distance jusqu’à l’arrêt",
+        "slipperyice_v": "vitesse après la poussée",
+        "slipperyice_g": "accélération de la pesanteur"
+      }
+    }
+  }
+}

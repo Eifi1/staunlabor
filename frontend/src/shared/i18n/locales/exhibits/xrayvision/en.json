@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "xrayvision": {
+      "at": {
+        "film": "X-rays come from above, pass through a piece of a body and land on a film below it. Every ray that arrives makes the film darker. You see the film from above: the air at the edges is black, the flesh dark grey, the bones lighter.",
+        "bones": "On the left there is a bone in the flesh, 1 cm thick. On the right there is the same bone, only every gram of its calcium has been swapped for a gram of oxygen. No such bone exists. It shows what the calcium does.",
+        "you": "You set how much energy each ray has, how thick the body part is and how many rays are sent to a pixel. Nothing runs by itself: every setting gives a new picture."
+      },
+      "view_film": "The film from above: dark flesh with two lighter bones, on the left with calcium and on the right without, grainy from counted rays",
+      "view_atoms": "Bars for calcium, phosphorus, oxygen and the other elements in bone: their share of the weight and of the rays stopped",
+      "view_trick": "How many rays are missing behind the bone, with and without calcium, by their energy. The two curves draw close for hard rays",
+      "percent": "{{share}}%",
+      "film": {
+        "bone": "Bone",
+        "swapped": "without calcium",
+        "fewer": "{{share}}% fewer",
+        "caption": "Each little square is a pixel: the more rays it counts, the darker it is. The film is exposed so that the flesh is always equally dark, as long as at least one ray a pixel arrives there on average. Below the picture stands how many fewer arrive on average than beside the bones."
+      },
+      "atoms": {
+        "weight": "Share of the bone’s weight",
+        "stopped": "Share of the rays it stops",
+        "Ca": "Calcium",
+        "P": "Phosphorus",
+        "O": "Oxygen",
+        "rest": "Others",
+        "caption": "Which atoms of the bone on the left stop the rays, at the energy set. The others are mostly carbon, nitrogen and hydrogen."
+      },
+      "play": {
+        "title": "X-ray a bone",
+        "hint": "Move the energy from 40 to 100 keV. Which of the two bones fades more?",
+        "best": "Clearest energy",
+        "again": "Expose anew",
+        "energy": "Energy of a ray",
+        "energy_hint": "All rays have the same energy here. Soft rays have little of it, hard rays a lot.",
+        "limb": "Thickness of the body part",
+        "limb_hint": "With the bone in it, which is always 1 cm thick. Marked are 5 and 20 cm.",
+        "rays": "Rays per pixel",
+        "rays_hint": "So many are sent to each pixel on average. With four times as many, the grain is half as strong in proportion. Four times as many then hit the body too.",
+        "status": {
+          "missing": "Behind the bone, {{bone}}% fewer rays arrive on average than beside it; behind the one without calcium, {{swapped}}% fewer.",
+          "clear": "Between a pixel behind the bone and one beside it, the difference is {{times}} times as large as the grain, the random noise.",
+          "grainy": "Between a pixel behind the bone and one beside it, the difference is smaller than the grain, the random noise. Only many pixels together show it.",
+          "empty": "Beside the bones, less than one ray per pixel arrives on average. Within the body the film shows only scattered dots or nothing at all."
+        },
+        "tiles": {
+          "atoms": "Calcium atom against oxygen atom, rays swallowed",
+          "power": "Power n of the number of protons",
+          "bone_stops": "1 cm of bone stops",
+          "flesh_stops": "1 cm of flesh stops",
+          "bone_swallowed": "Of these swallowed, in bone",
+          "flesh_swallowed": "Of these swallowed, in flesh",
+          "beside": "Rays per pixel beside the bones",
+          "behind": "Rays per pixel behind the bone",
+          "behind_swapped": "Rays per pixel behind the one without calcium",
+          "clarity": "Difference against the grain, bone",
+          "clarity_swapped": "Difference against the grain, without calcium",
+          "best": "Clearest energy at this thickness"
+        }
+      },
+      "model": {
+        "intro": "An X-ray passes between the atoms until one of them takes it out of its path. That happens in two ways: the atom swallows the ray and gives its energy to an electron, or it throws the ray aside. In this model both are missing on the film.",
+        "power": "How easily an atom swallows a ray depends steeply on its number of protons and falls with the third power of the energy. This is a crude approximation: n lies between 4 and 5.",
+        "power_numbers": "Calcium has 20 protons and as many electrons, oxygen 8. By the tables of the American institute NIST, a calcium atom swallows 57 times as many rays at 30 keV as an oxygen atom. That corresponds to n = 4.4. For throwing aside it is only 4.1 times as many.",
+        "mixture": "A material stops what its atoms stop together: each element by its share of the weight, and all of it times the density.",
+        "mixture_numbers": "Calcium makes up 22.5% of the bone’s weight. Yet at 40 keV it accounts for 62% of the rays the bone stops. Bone is also denser: a cubic centimetre weighs 1.92 g, for flesh it is 1.06 g.",
+        "through": "On every stretch of the way the same share vanishes. Beside the bone there is only flesh in the way; otherwise one centimetre of it is bone.",
+        "missing": "What is missing behind the bone depends only on the bone and on the energy. The thickness of the body part cancels out.",
+        "missing_numbers": "At 40 keV, 63% are missing. If the bone held as much oxygen in place of its calcium, it would be 27%. That remainder comes from the density and from the phosphorus.",
+        "grain": "The rays arrive at random. If N arrive on average, the number varies by about the square root of N. In the difference of two pixels, both vary.",
+        "grain_numbers": "At the start, of 300 rays an average of 72 arrive beside the bones and 27 behind the one on the left. The difference is 4.6 times as large as its variation; for the bone without calcium only 1.7 times.",
+        "real": "In reality the picture is flatter: many rays thrown aside still hit the film, in the wrong place. And a real bone is often hollow or spongy inside. It stops less than one of the same thickness that is solid throughout."
+      },
+      "computed": {
+        "system": "Nothing here runs in time. Behind the reckoning stands a differential equation of first order: on every stretch of the way the same share vanishes. Its solution is an exponential function. For eleven elements, NIST’s database XCOM says how much a gram swallows and how much it throws aside.",
+        "between": "Between two energies of the table the page reads along a straight line, both scales logarithmic. The same holds for throwing aside.",
+        "film": "For each pixel, the number of rays it counts is drawn at random, with Poisson’s probabilities. The symbol with the crossed arrows draws a new picture.",
+        "left_out": "Left out are the mixture of energies a tube delivers, the rays thrown aside that still hit the film, the build of a real bone and the ways of a real film. No dose is worked out. So the clearest energy is no advice for taking a picture."
+      },
+      "sweet": {
+        "answer": "Bone stops more than flesh for two reasons. There is more matter in each cubic centimetre. And a good part of it is calcium, which swallows soft rays far more strongly than the light atoms in flesh.",
+        "hard": "At 30 keV, 88% of the rays are missing behind the bone, without calcium 43%. At 100 keV it is 16 and 12%. Hard rays are mostly just thrown aside, and what counts for that is above all how much matter is in the way. At 150 keV a gram of flesh even stops a trace more than a gram of bone.",
+        "between": "So why not use very soft rays? Because then hardly anything gets through the flesh either. In this model, at a thickness of 5 cm the bone stands out most clearly from the grain with 32 keV, at 20 cm with 45 keV. The comparison is always for the same number of rays sent to the body.",
+        "xraytube": "Where the rays come from and which energies a tube mixes:",
+        "shielding": "What stops other radiation:",
+        "poissonrain": "Why chance does not spread evenly:"
+      },
+      "trick": {
+        "bone": "behind the bone",
+        "swapped": "behind the bone without calcium",
+        "axis": "Energy of a ray, keV",
+        "caption": "How many fewer rays arrive than beside the bone. The area between is what calcium does beyond the same weight of oxygen."
+      },
+      "symbols": {
+        "sigma": "how easily an atom swallows a ray, as the area it puts in its way",
+        "Z": "number of protons in the nucleus",
+        "n": "power, between 4 and 5",
+        "E": "energy of a ray",
+        "mu": "how fast the material stops the rays",
+        "rho": "density",
+        "w": "share of element i in the weight",
+        "a": "what a gram of it swallows",
+        "s": "what a gram of it throws aside",
+        "N": "rays per pixel beside the bone, on average",
+        "NK": "rays per pixel behind the bone, on average",
+        "N0": "rays sent to a pixel",
+        "mus": "how fast flesh and bone stop the rays",
+        "D": "thickness of the body part with the bone",
+        "d": "thickness of the bone, 1 cm",
+        "C": "share missing behind the bone",
+        "k": "how many times as large the difference is as its random noise",
+        "between": "what a gram of an element swallows at the energy in between",
+        "rows": "the same at the two neighbouring energies of the table",
+        "energies": "these two energies",
+        "q": "slope between the two"
+      }
+    },
+    "checks": {
+      "cases": {
+        "xrayvision": {
+          "bone": {
+            "title": "1 cm of bone at 60 keV: 45.4% stopped",
+            "setting": "Rays of 60 keV, the thickness and the number of rays as at the start.",
+            "reads": "NIST: bone weakens rays of 60 keV with 0.3148 cm² per gram, its density is 1.92 g/cm³. A narrow beam falls off exponentially.",
+            "why": "Checks the bone the page adds up from nine elements against the table for the whole bone. A thousandth is allowed, as finely as the tables are rounded."
+          },
+          "power": {
+            "title": "How steeply it goes with the protons: n = 4.4",
+            "setting": "Rays of 30 keV.",
+            "reads": "Wikipedia: n is a number which varies between 4 and 5.",
+            "why": "Checks the power between oxygen and calcium against the middle of this range, 4.5. Half its width is allowed, that is 0.5."
+          },
+          "crossing": {
+            "title": "Flesh at 26 keV: half swallowed, half thrown aside",
+            "setting": "Rays of 26 keV.",
+            "reads": "Wikipedia: in soft tissue swallowing dominates up to about 26 keV, above that Compton scattering, throwing aside with a loss of energy.",
+            "why": "Checks that the two balance there: a share of one half. 3% is allowed, about half a keV more or less. The page also counts throwing aside without a loss of energy; against Compton scattering alone the balance would lie between 28 and 29 keV."
+          },
+          "missing": {
+            "title": "Behind the bone at 30 keV: 88.4% fewer",
+            "setting": "Rays of 30 keV.",
+            "reads": "NIST: 1.331 cm² per gram for bone and 0.379 for soft tissue, with densities of 1.92 and 1.06 g/cm³.",
+            "why": "Checks how much is missing behind the bone. A thousandth is allowed, as finely as the tables are rounded.",
+            "step": "Both ways pass through the same flesh, except for one centimetre. There, 1.331 · 1.92 stands against 0.379 · 1.06. The difference goes into the exponential function."
+          },
+          "swapped": {
+            "title": "The bone without calcium at 40 keV: 26.9% fewer",
+            "setting": "Rays of 40 keV.",
+            "reads": "NIST: at 40 keV bone weakens with 0.6655 cm² per gram, calcium with 1.830, oxygen with 0.2585, soft tissue with 0.2688. Calcium makes up 22.5% of the bone’s weight.",
+            "why": "Checks the bone on the right, which does not exist. Two thousandths are allowed, because the subtraction makes the tables’ rounding weigh more.",
+            "step": "From the whole bone its calcium is taken away and as much oxygen added: 0.6655 − 0.225 · (1.830 − 0.2585) = 0.3119. From there it goes on as for the bone."
+          },
+          "grain": {
+            "title": "The bone against the grain: 4.57 times as large",
+            "setting": "The page’s start: 40 keV, 5 cm, 300 rays per pixel.",
+            "reads": "Wikipedia: the standard deviation of a random count is the square root of its average. The contrast-to-noise ratio is the difference of two signals divided by the noise.",
+            "why": "Checks how clearly a single pixel shows the bone. A thousandth is allowed, as finely as the tables are rounded.",
+            "step": "Beside the bone 72.2 rays arrive, behind it 26.7. Both numbers vary independently, so the squares of the deviations add up: 45.4 divided by the square root of 98.9."
+          }
+        }
+      },
+      "symbols": {
+        "xrayvision_P": "share of the rays that 1 cm of bone stops",
+        "xrayvision_mK": "what a gram of bone stops",
+        "xrayvision_rhoK": "density of bone",
+        "xrayvision_d": "thickness of the bone, 1 cm",
+        "xrayvision_n": "power of the number of protons",
+        "xrayvision_sigmaCa": "how easily a calcium atom swallows a ray",
+        "xrayvision_sigmaO": "the same for an oxygen atom",
+        "xrayvision_a": "what a gram of flesh swallows",
+        "xrayvision_s": "what a gram of flesh throws aside",
+        "xrayvision_C": "share missing behind the bone",
+        "xrayvision_mF": "what a gram of flesh stops",
+        "xrayvision_rhoF": "density of flesh",
+        "xrayvision_Cs": "share missing behind the bone without calcium",
+        "xrayvision_ms": "what a gram of bone without calcium stops",
+        "xrayvision_w": "calcium’s share of the bone’s weight",
+        "xrayvision_mCaO": "what a gram of calcium and a gram of oxygen stop",
+        "xrayvision_k": "how many times as large the difference is as its random noise",
+        "xrayvision_N": "rays per pixel beside the bone",
+        "xrayvision_NK": "rays per pixel behind the bone"
+      }
+    }
+  }
+}

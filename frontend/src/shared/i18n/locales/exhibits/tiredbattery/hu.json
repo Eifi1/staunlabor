@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "tiredbattery": {
+      "at": {
+        "torch": "Kialszik egy zseblámpa. Kivesszük belőle az elemet, és egy faliórába tesszük: az óra úgy ketyeg tovább, mintha mi sem történt volna.",
+        "set": "Itt egy elem áll a két készülék között. Fogyassza el a töltését, és nézze meg, melyik adja fel előbb. Azt is beállíthatja, mennyit kér a lámpa, és milyen hideg van benne."
+      },
+      "view_scene": "Elem egy zseblámpa és egy falióra között",
+      "view_power": "Az elem teljesítménye az áram szerint, a lámpa igényével",
+      "view_voltage": "A feszültség a töltés szerint, nyugalomban és a lámpában",
+      "scene": {
+        "torch": "Zseblámpa",
+        "clock": "Falióra",
+        "lit": "világít",
+        "dark": "sötét",
+        "runs": "jár",
+        "stopped": "áll"
+      },
+      "power": {
+        "up": "Teljesítmény",
+        "along": "Áram",
+        "need": "A lámpa igénye {{power}} W",
+        "caption": "A görbe azt mutatja, mennyit ad le az elem az egyes áramoknál. A halvány részen 0,8 V alatt van, és a lámpa feladja. A pont az égő lámpa. Ha a görbe erős része végig a szaggatott vonal alatt van, sötét marad."
+      },
+      "voltage": {
+        "up": "Feszültség",
+        "along": "Maradék töltés",
+        "clock": "az órában",
+        "torch": "a lámpában"
+      },
+      "play": {
+        "title": "Egy elem, két készülék",
+        "hint": "Hagyja fogyni a töltést, vagy mozgassa a csúszkát. Azután: meddig jut ugyanaz az elem fagyban vagy gyengébb lámpával?",
+        "caption": "Mindkét készülék ugyanazzal az elemmel: mit tennének most? Az elem alatt a töltése és a nyugalmi, vagyis készülék nélküli feszültsége áll. A mutatók csak annak jeléül forognak, hogy az óra jár, nem a valódi ütemben.",
+        "charge": "Maradék töltés",
+        "power": "A lámpa teljesítménye",
+        "power_hint": "Amennyit a lámpa az elemtől kér. Az elektronikája egyenletesen tartja a fényt, és legalább 0,8 V kell neki. Az értéket mi választottuk.",
+        "celsius": "Hőmérséklet a lámpában",
+        "celsius_hint": "A hideg megnöveli az elem belső ellenállását. Az óra a szobában lóg, rá ez nem vonatkozik.",
+        "frost": "Fagy",
+        "warm": "Szoba",
+        "inner": "Belső ellenállás",
+        "most": "Legfeljebb a lámpának",
+        "heat": "Hőként az elemben marad",
+        "torch_left": "A lámpa még világít",
+        "clock_left": "Az óra még jár",
+        "clock_drop": "Az óra ennyivel csökkenti a feszültséget",
+        "status": {
+          "both": "Töltés {{charge}} %: a lámpa megkapja a {{need}} W teljesítményt {{under}} V feszültségen. Az elem legfeljebb {{most}} W leadására képes. Az óra is jár.",
+          "dark": "Töltés {{charge}} %: a lámpának kevés. {{need}} W kellene neki, az elem csak {{most}} W leadására képes. Az óra még {{days}} d ideig jár vele.",
+          "light": "Töltés {{charge}} %: most az óra áll. 1,2 V alatt nem jár, és az elem feszültsége nyugalomban sem több már, mint {{rest}} V. Ennek a gyenge lámpának ez még elég.",
+          "none": "Töltés {{charge}} %: mindkettő leállt. Az elem feszültsége nyugalomban sem több már, mint {{rest}} V, ez kevés az órának, {{most}} W teljesítménye pedig a lámpának."
+        }
+      },
+      "model": {
+        "intro": "Az elemben nemcsak feszültség van, hanem ellenállás is: az áramnak magán az elemen is át kell jutnia. Úgy képzeljük el, mint egy tökéletes feszültségforrást, amely elé ellenállást kötöttek.",
+        "drop": "Minél nagyobb az áram, annál több feszültség vész el már az elemben. Áram nélkül a teljes feszültséget mérjük, a fáradt elemen is.",
+        "power": "A készülék teljesítménye feszültség szorozva árammal. Az utolsó tag az elemben maradó hő. Az áram négyzetével nő, és egy idő után felemészti a nyereséget: a nagyobb áram ekkor már nem több, hanem kevesebb teljesítményt ad.",
+        "most": "Legfeljebb ennyit adhat az elem a lámpának anélkül, hogy 0,8 V alá esne. Fogyás közben csökken a nyugalmi feszültség, és nő az ellenállás: tele 0,45 Ω, félig 0,61 Ω, üresen 0,90 Ω. Mindkettő lejjebb nyomja a határt, 1,40 W értékről 0,27 W értékre.",
+        "cold": "A hideg úgy hat, mint a kor. Az Energizer szerint lassítja a kémiai folyamatokat, és kevésbé mozgékonnyá teszi az elektrolit ionjait; −20 °C hőmérsékleten a friss elem ellenállása a diagramjukon 2,7-szerese a 20 °C-on mértnek. Ebben a modellben ekkor még a teli elem is csak 0,52 W leadására képes. A töltés azonban nem vész el: melegben visszatér a teljesítmény.",
+        "chemistry": "Az alkáli elemben cink és mangán-dioxid fogy. A cinkből cink-oxid lesz, a mangán-dioxid felveszi az elektronokat. Az Energizer a növekvő ellenállást az elektródok felületén képződő melléktermékekkel és a fogyó anyagokkal magyarázza."
+      },
+      "computed": {
+        "intro": "Az elem görbéi mértek, nem számítottak. A Texas Instruments 2004-ben állandó 330 mW teljesítménnyel merített le egy AA elemet, és feljegyezte a nyugalmi és a terhelt feszültséget. A Wikipédia mindkét görbét a töltés minden tizedére megadja; közöttük ez az oldal egyeneseket húz.",
+        "inner": "Az ellenállás a két feszültségből adódik: a terhelés alatt hiányzó rész osztva az árammal. Feltevés, hogy erősebb és gyengébb áramnál is ugyanakkora. A 330 mW-ot valószínűleg a feszültséget emelő átalakító kimenetén mérték; az elem ekkor valamivel többet adott le, és az ellenállása valamivel kisebb volna.",
+        "under": "A világító lámpában lévő feszültség. Ha csökken, az elektronika több áramot vesz fel, hogy ugyanakkora legyen a teljesítmény, és ez tovább nyomja a feszültséget. Teli elemnél és 1 W mellett 1,22 V.",
+        "hours": "A világítás idejét a töltés 200 kis lépésének összege adja. A teljes töltést 2 Ah értékkel vesszük: az adatlap szerint ennyit adott le egy Duracell AA elem 0,25 W mellett, amíg 0,8 V feszültségre nem esett.",
+        "compared": "Mennyire pontos ez? 0,5 W mellett a lámpa itt 3,8 h ideig világít, a Duracell elemé 3,7 h volt. 1 W mellett itt csak 0,5 h, ott körülbelül 0,9 h: az ilyen erős lámpák a modellben túl korán alszanak ki. A Texas Instruments saját eleme pedig 330 mW mellett körülbelül 5,2 h ideig bírta 6,7 h helyett. Az elemek különböznek.",
+        "left_out": "Kimaradt, hogy az elem szünetben magához tér, hogy kis áramnál több töltést ad le, és hogy az évek során magától is veszít valamennyit. Egy régebbi, izzós, elektronika nélküli lámpa nem hirtelen aludna ki: egyre halványabb lenne."
+      },
+      "sweet": {
+        "answer": "Egy elem mindig csak egy bizonyos készülék számára üres: akkor, ha már nem tudja elegendő feszültségen leadni a készülék teljesítményét. Az 1 W-os lámpánál ez a modellben már akkor bekövetkezik, amikor a töltés 77 %-a még megvan; egy Duracell elemben a gyártó diagramja szerint ekkor még körülbelül 60 % volt. Az óra még 370 napig jár vele.",
+        "caption": "Ugyanaz az elem, a bal szélen tele, a jobbon üres. Az órában szinte megtartja a nyugalmi feszültségét, az 1 W-os lámpában viszont ez összeomlik. A pontok azt mutatják, hol áll le a készülék, a szaggatott vonalak pedig, hány volt kell neki.",
+        "torch": "Közvetlenül a kialvás előtt a lámpa 1,25 A áramot vesz fel, és a munka 41 %-a hőként az elemben marad. Egy pillanattal később már semmilyen áram nem tudja leadni ezt az egy wattot anélkül, hogy a feszültség 0,8 V alá esne. Az óra viszont ennek a négyezred részét sem kéri. Még egy tized millivolttal sem csökkenti a feszültséget.",
+        "clock": "Ennyi ideig elég a töltés. A számítás 150 µA árammal és legalább 1,2 V feszültséggel készült. Ezek egy két AA elemes, ingás és ütős óraszerkezet adatlapjáról valók; az inga hajtása nincs bennük, és itt egyetlen elem csak a mutatókat hajtja. Nyugalomban 1,2 V a feszültsége, amíg 10 % marad. Egy friss elem 500 napig elég hozzá. A takarékosabb szerkezetek tovább járnak.",
+        "tester": "Ezért csal a feszültségmérő a nyugvó elemen: 77 % mellett ebben a modellben még 1,37 V feszültséget mutat. Az Energizer azt tanácsolja, hogy terhelés alatt mérjük a feszültséget, egy 1,5 V-os elemnél körülbelül 10 Ω ellenálláson.",
+        "links": "Honnan jön a feszültség, mi mozog egy tölthető akkumulátorban, és mennyire rúg egy év alatt a kis fogyasztás:"
+      },
+      "symbols": {
+        "V": "a készülékre jutó feszültség",
+        "V0": "az elem nyugalmi feszültsége",
+        "r": "az elem belső ellenállása",
+        "I": "az áram",
+        "P": "a készülékre jutó teljesítmény",
+        "Vmin": "a lámpának szükséges legkisebb feszültség, 0,8 V",
+        "VT": "a feszültség a kísérletben, 330 mW mellett",
+        "PT": "a teljesítmény a kísérletben, 0,33 W",
+        "t": "a készülék működési ideje",
+        "Q": "a felhasználható töltés; 1 Ah az 3600 coulomb",
+        "Pmax": "a legnagyobb teljesítmény, amelyet az elem a lámpának adhat"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "tiredbattery_V": "a készülékre jutó feszültség",
+        "tiredbattery_V0": "az elem nyugalmi feszültsége",
+        "tiredbattery_r": "az elem belső ellenállása",
+        "tiredbattery_I": "az áram",
+        "tiredbattery_P": "a készülékre jutó teljesítmény",
+        "tiredbattery_Vmin": "a lámpának szükséges legkisebb feszültség, 0,8 V",
+        "tiredbattery_VT": "a feszültség a kísérletben, 330 mW mellett",
+        "tiredbattery_PT": "a teljesítmény a kísérletben, 0,33 W",
+        "tiredbattery_t": "a készülék működési ideje",
+        "tiredbattery_Q": "a felhasználható töltés; 1 Ah az 3600 coulomb",
+        "tiredbattery_f": "hányszor nagyobb az ellenállás ebben a hidegben, mint 20 °C-on",
+        "tiredbattery_Vm": "az átlagos feszültség a lámpában"
+      },
+      "cases": {
+        "tiredbattery": {
+          "loaded": {
+            "title": "Félig üresen, 330 mW mellett: 1,12 V",
+            "setting": "Töltés 50 %, 0,33 W-os lámpa, 20 °C.",
+            "reads": "A feszültség a lámpában.",
+            "why": "Azt ellenőrzi, hogy az oldal visszaadja-e a mérést. Nem független bizonyíték: az ellenállás ugyanabból a táblázatból származik."
+          },
+          "tester": {
+            "title": "Egyötöd maradt, mérve: 1,1 V",
+            "setting": "Töltés 20 %. 10 Ω ellenálláson 1,1 V az 0,121 W teljesítmény; itt ennyit vesz fel a lámpa.",
+            "reads": "A feszültség a lámpában.",
+            "why": "Az Energizer ökölszabályával vet össze. Az oldalon 1,17 V jön ki: másik elemről van szó, és a forrás is azt írja, „körülbelül”."
+          },
+          "half": {
+            "title": "0,5 W-os lámpa: 3,7 h",
+            "setting": "Teli elem, 0,5 W-os lámpa, 20 °C.",
+            "reads": "Mennyi ideig világít a lámpa, amíg ki nem alszik.",
+            "why": "Egy Duracell elemmel vet össze 0,8 V feszültségig, az adatlap diagramjáról leolvasva. Az oldalon 3,79 h jön ki."
+          },
+          "dark": {
+            "title": "Mikor alszik ki a lámpa: 77 %-nál",
+            "setting": "1 W-os lámpa, 20 °C.",
+            "reads": "A kialváskor még meglévő töltés.",
+            "why": "Az oldal válaszát ellenőrzi: azt a töltést, amelynél 1 W éppen még megkapható 0,8 V feszültségen.",
+            "step": "80 %-nál a bal oldal 0,8 · 0,58 = 0,464, a jobb 0,423: elég. 70 %-nál 0,432 és 0,509: nem elég. A többlet tehát 0,041-ről −0,077-re esik, és az út 0,35 részénél nulla, 76,5 %-nál."
+          },
+          "frost": {
+            "title": "Teli elem fagyban: 1,2 Ω",
+            "setting": "Teli elem, −20 °C a lámpában.",
+            "reads": "Az elem belső ellenállása.",
+            "why": "Azt ellenőrzi, hogyan számítja bele az oldal a hideget az ellenállásba.",
+            "step": "A kísérletből: (1,59 − 1,49) · 1,49 / 0,33 = 0,4515 Ω 20 °C-on. Az Energizer diagramján 0,4 Ω −20 °C-on és 0,15 Ω 20 °C-on, vagyis 2,67-szer annyi: 1,204 Ω."
+          },
+          "clock": {
+            "title": "Friss elem az órában: 500 nap",
+            "setting": "Teli elem.",
+            "reads": "Hány napig jár még az óra.",
+            "why": "Az óra járási idejét ellenőrzi. Az adatlap „≥ 6 hónapot” ígér, de egy két elemes szerkezetre, amely üt is, és ingát is hajt. Ebből csak az inga nélküli 150 µA-t és az 1,2 V-ot vettük át, itt egy elemre.",
+            "step": "A 2 Ah 90 %-a használható fel, amíg a nyugalmi feszültség 1,2 V értékre nem esik: 1,8 Ah. Osztva 0,00015 A árammal ez 12000 h, vagyis 500 nap."
+          }
+        }
+      }
+    }
+  }
+}

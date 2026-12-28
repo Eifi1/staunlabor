@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "trickroping": {
+      "at": {
+        "rope": "Una corda passa in un piccolo occhiello a una delle sue estremità e forma così un cappio. Il pezzo che dall’occhiello risale alla mano lo chiamiamo qui il tratto.",
+        "spin": "La mano descrive un piccolo cerchio. Se gira abbastanza in fretta, il cappio fluttua sotto di lei, rotondo e quasi orizzontale. Se gira troppo piano, il cappio si chiude."
+      },
+      "view_scene": "Il lazo visto dall’alto di sbieco: in alto la mano sul suo piccolo cerchio, il tratto che scende all’occhiello, sotto il cappio che gira",
+      "view_map": "Quanta corda è nel cappio, in funzione della velocità della mano",
+      "view_pull": "La tensione nel cappio che gira e la tensione che serve al tratto, in funzione della grandezza del cappio",
+      "scene": {
+        "hand": "Mano"
+      },
+      "chart": {
+        "share": "Corda nel cappio (%)",
+        "speed": "giri al secondo",
+        "grows": "cresce",
+        "shuts": "si chiude",
+        "pull": "Tensione (N)",
+        "spin": "quanto tira la rotazione",
+        "carry": "quanto serve al carico",
+        "caption": "Il punto è il cappio adesso. Sulla linea continua resta; nella zona colorata cresce fino a lì. Sotto la linea tratteggiata e a sinistra della zona si chiude."
+      },
+      "play": {
+        "title": "Far girare il lazo",
+        "hint": "«Gira» comincia con il cappio impostato. La velocità della mano si può cambiare mentre il lazo gira.",
+        "begin": "Gira",
+        "caption": "Il punto scuro in alto è la mano, quello colorato sul tratto è l’occhiello; il segno di fronte mostra come gira la corda. La mano è un quarto di giro avanti rispetto all’occhiello. Se il cappio pende più in basso dell’immagine, il tratto ha un’interruzione.",
+        "per_second": "/s",
+        "starts": {
+          "large": "Cappio grande (75 %)",
+          "small": "Cappio piccolo (45 %)"
+        },
+        "hand_hz": "Velocità della mano",
+        "hand_hz_hint": "giri al secondo",
+        "start_share": "Corda nel cappio all’inizio",
+        "start_share_hint": "il resto è il tratto",
+        "rope_m": "Lunghezza della corda",
+        "rope_m_hint": "cappio e tratto insieme",
+        "gram_per_m": "Peso della corda",
+        "gram_per_m_hint": "cambia solo quanto tira la mano",
+        "least": "Velocità minima per questa corda",
+        "open": "Resta aperto con",
+        "edge": "Si chiude sotto",
+        "angle": "Inclinazione del tratto",
+        "spin_n": "Tensione data dalla rotazione",
+        "carry_n": "Tensione che serve al carico",
+        "rope_speed": "Velocità della corda",
+        "status": {
+          "ready": "Nel cappio c’è il {{share}} % della corda. La mano non gira ancora.",
+          "grows": "La rotazione tira più di quanto serve al carico: il cappio cresce e contiene il {{share}} % della corda.",
+          "shrinks": "Al carico serve più tensione di quanta ne dia la rotazione: il cappio rimpicciolisce e contiene il {{share}} % della corda.",
+          "open": "Il cappio è aperto: {{share}} % della corda, {{across}} m di diametro, il tratto inclinato di {{angle}}°.",
+          "shut_slow": "Si è chiuso: la mano gira troppo piano. A questa corda servono almeno {{least}} giri al secondo.",
+          "shut_small": "Si è chiuso: il cappio era troppo piccolo. A questa velocità deve contenere più del {{edge}} % della corda."
+        }
+      },
+      "model": {
+        "intro": "Nel modello il cappio è un cerchio orizzontale e la mano sta esattamente sopra il suo centro. La corda scorre senza attrito nell’occhiello. Così calcolano Chris Tully e Kirk McDonald dell’Università di Princeton.",
+        "spin": "Ogni pezzo del cappio che gira vuole andare dritto e la corda lo costringe sul cerchio. Per questo serve questa tensione nella corda.",
+        "carry": "La stessa tensione agisce nel tratto. La sua parte verso l’alto regge il cappio e l’occhiello.",
+        "size": "Le due cose insieme danno la grandezza di un cappio che resta aperto.",
+        "mass": "Il peso della corda si semplifica: una corda pesante forma lo stesso cappio di una leggera, tira soltanto di più sulla mano.",
+        "rope": "Tutta la corda sta nel contorno del cappio e nel tratto. Così grandezza e inclinazione seguono dalla velocità della mano.",
+        "least": "La mano deve fare almeno questo numero di giri al secondo. L’8,0 è il valore più piccolo che il calcolo dà fra tutte le inclinazioni del tratto.",
+        "numbers": "Per 4,6 m di corda sono 1,86 giri al secondo; per 8 m ne bastano 1,41. A 2 giri al secondo il cappio di 4,6 m di corda resta aperto con l’81 % della corda: 1,19 m di diametro, il tratto inclinato di 43°. A 2,5 sono l’85 % e 63°.",
+        "tilt": "Non è del tutto orizzontale. Per un tratto inclinato di 45°, Tully e McDonald calcolano un’inclinazione del cappio di circa 7°.",
+        "hand": "Il piccolo cerchio della mano nel modello non c’è. In realtà è quello che spinge il cappio, perché l’aria lo frena: la mano è un quarto di giro avanti rispetto all’occhiello e così lo trascina. Carey Bunks descrive questo quarto di giro nel suo libro sul lazo.",
+        "dent": "Un’ammaccatura nel cappio che gira risale lungo la corda esattamente alla velocità con cui la corda gira. Vista da fuori resta ferma, come in una catena in corsa:"
+      },
+      "computed": {
+        "balance": "Dove il cappio resta aperto e dove si chiude, il computer lo cerca dimezzando: restringe la grandezza alla quale le due tensioni sono uguali.",
+        "way": "Nel mezzo il cappio cresce o rimpicciolisce. Il verso viene dalla differenza fra le due tensioni. La rapidità è un’ipotesi: τ vale 0,5 s.",
+        "steps": "Il computer risolve questa equazione a passi di 5 ms al massimo, con il metodo di Runge e Kutta. Un cappio con meno del 10 % della corda vale come chiuso.",
+        "left_out": "Sono tralasciati: l’aria, e con essa la spinta della mano; l’attrito nell’occhiello, che può trattenere un cappio anche fuori dall’equilibrio; il peso del tratto; la rigidezza della corda e il fatto che si attorcigli. L’occhiello pesa quanto basta perché il cappio resti rotondo. Manca anche il pavimento: un cappio con un tratto lungo in realtà vi sarebbe presto appoggiato."
+      },
+      "sweet": {
+        "answer": "Lo tiene aperto la rotazione. Ogni pezzo del cappio spinge verso l’esterno e tende la corda. Il peso agisce al contrario: fa passare corda attraverso l’occhiello nel tratto e così chiude il cappio.",
+        "twice": "Entrambe crescono con la grandezza del cappio, ma non allo stesso modo. A 2 giri al secondo e con 4,6 m di corda le due tensioni sono uguali due volte:",
+        "caption": "La tensione in funzione della grandezza del cappio. Sotto il 56 % della corda vince il carico e il cappio si chiude. Fra il 56 % e l’81 % vince la rotazione e il cappio cresce. All’81 % resta, perché oltre il tratto è così piatto che quasi non regge più il carico.",
+        "large": "Per questo, nel modello, è meglio cominciare in grande che in piccolo. Se la mano gira più piano, i due punti si avvicinano. A 1,86 giri al secondo si incontrano, con il 72 % della corda nel cappio. Ancora più piano, nessun cappio tiene.",
+        "ropers": "Gli artisti del lazo conoscono numeri simili: una corda di circa 4,6 m, il tratto inclinato di circa 45° e lungo da un quarto a un quinto del contorno. Il fisico Pierre-Thomas Brun, che ha studiato il lazo con un modello più esatto e un robot, consiglia circa due giri al secondo e dal 70 al 75 % della corda nel cappio. Sono regole pratiche; il confronto non va preso all’uno per cento.",
+        "whirl": "Anche una corda senza cappio si allarga quando gira, ma solo in certe forme:"
+      },
+      "symbols": {
+        "T": "tensione della corda",
+        "mu": "massa della corda per metro",
+        "omega": "velocità angolare del cappio",
+        "r": "raggio del cappio",
+        "theta": "angolo del tratto con la verticale",
+        "g": "accelerazione di gravità",
+        "S": "lunghezza di tutta la corda",
+        "n0": "minimo numero di giri della mano al secondo",
+        "q": "parte della corda che è nel cappio",
+        "t": "tempo",
+        "tau": "tempo ipotizzato che fissa la rapidità del cambiamento",
+        "T1": "tensione data dalla rotazione",
+        "T2": "tensione che serve al carico"
+      }
+    },
+    "checks": {
+      "cases": {
+        "trickroping": {
+          "radius": {
+            "title": "Tratto inclinato di 45°: raggio di 0,614 m",
+            "setting": "4,73 m di corda, 2 giri al secondo.",
+            "reads": "Tully e McDonald: la grandezza del cappio dipende dalla velocità angolare e dall’angolo del tratto, secondo la loro equazione (4).",
+            "why": "Verifica la grandezza del cappio aperto con la formula. La lunghezza della corda è scelta in modo che il tratto sia inclinato di 45°."
+          },
+          "pull": {
+            "title": "Tensione della corda: 3,57 N",
+            "setting": "4,73 m di corda da 60 g al metro, 2 giri al secondo.",
+            "reads": "Tully e McDonald: la tensione nel cappio è la massa per metro moltiplicata per il quadrato della velocità della corda, e nel tratto è altrettanto grande.",
+            "why": "Verifica la tensione che serve al tratto per il carico con quella data dalla rotazione."
+          },
+          "tilt": {
+            "title": "Quasi orizzontale: circa 7° di inclinazione",
+            "setting": "4,73 m di corda, 2 giri al secondo, il tratto inclinato di 45°.",
+            "reads": "Tully e McDonald danno come esempio circa 7° per 45°.",
+            "why": "Verifica l’inclinazione del cappio con l’esempio della fonte. Questa arrotonda al grado intero, da cui la tolleranza di mezzo grado."
+          },
+          "spoke": {
+            "title": "Il tratto: da un quarto a un quinto del contorno",
+            "setting": "4,6 m di corda, 2 giri al secondo.",
+            "reads": "Bunks: un lazo per principianti è lungo circa 4,6 m, e il tratto misura fra un quarto e un quinto del contorno del cappio. Brun: circa due giri al secondo.",
+            "why": "Verifica il rapporto fra tratto e cappio con la regola pratica di un artista del lazo. La tolleranza va dal quinto al quarto."
+          },
+          "share": {
+            "title": "Dal 70 al 75 % della corda nel cappio",
+            "setting": "4,6 m di corda, 1,9 giri al secondo, appena sopra la velocità minima; all’inizio il 75 % della corda nel cappio.",
+            "reads": "Live Science sul lavoro di Brun, Audoly e Ribe: il lazo ideale ha un cappio grande, con il 70–75 % di tutta la lunghezza della corda.",
+            "why": "Confronta la parte alla velocità minima con il consiglio dei ricercatori. Loro usano un modello più esatto, e il consiglio non riguarda espressamente la velocità minima; la tolleranza va dal 70 al 75 %."
+          },
+          "slowest": {
+            "title": "Velocità minima: 1,86 giri al secondo",
+            "setting": "4,6 m di corda.",
+            "reads": "Tully e McDonald danno il raggio del cappio per ogni angolo del tratto; Bunks indica 4,6 m per un lazo.",
+            "why": "Verifica la velocità più bassa alla quale un cappio resta aperto.",
+            "step": "Contorno e tratto insieme fanno tutta la corda. Con l’equazione (4) per il raggio, ogni angolo richiede una sua velocità. La più piccola fra 10 000 angoli da 20° a 30° è a circa 25°."
+          }
+        }
+      },
+      "symbols": {
+        "trickroping_T": "tensione della corda",
+        "trickroping_mu": "massa della corda per metro",
+        "trickroping_omega": "velocità angolare del cappio",
+        "trickroping_r": "raggio del cappio",
+        "trickroping_theta": "angolo del tratto con la verticale",
+        "trickroping_g": "accelerazione di gravità",
+        "trickroping_S": "lunghezza di tutta la corda",
+        "trickroping_n0": "minimo numero di giri della mano al secondo",
+        "trickroping_q": "parte della corda che è nel cappio",
+        "trickroping_L": "lunghezza del tratto",
+        "trickroping_alpha": "inclinazione del cappio",
+        "trickroping_e": "massa dell’occhiello divisa per quella del cappio",
+        "trickroping_l": "massa del tratto divisa per quella del cappio"
+      }
+    }
+  }
+}

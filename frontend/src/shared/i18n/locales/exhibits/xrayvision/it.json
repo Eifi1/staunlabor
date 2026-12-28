@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "xrayvision": {
+      "at": {
+        "film": "I raggi X vengono dall’alto, attraversano una parte del corpo e cadono sotto su una pellicola. Ogni raggio che arriva scurisce la pellicola. Lei vede la pellicola dall’alto: nera è l’aria ai bordi, grigio scuro la carne, più chiare le ossa.",
+        "bones": "A sinistra c’è un osso nella carne, spesso 1 cm. A destra c’è lo stesso osso, solo che ogni grammo di calcio è sostituito da un grammo di ossigeno. Un osso così non esiste. Mostra che cosa fa il calcio.",
+        "you": "Lei regola quanta energia ha ogni raggio, quanto è spessa la parte del corpo e quanti raggi vengono mandati su ogni pixel. Nulla scorre da solo: ogni regolazione dà una nuova immagine."
+      },
+      "view_film": "La pellicola dall’alto: carne scura con due ossa più chiare, a sinistra con calcio e a destra senza, con la grana dei raggi contati",
+      "view_atoms": "Barre per il calcio, il fosforo, l’ossigeno e gli altri elementi dell’osso: la loro parte del peso e dei raggi fermati",
+      "view_trick": "Quanti raggi mancano dietro l’osso, con e senza calcio, secondo la loro energia. Le due curve si avvicinano per i raggi duri",
+      "percent": "{{share}} %",
+      "film": {
+        "bone": "Osso",
+        "swapped": "senza calcio",
+        "fewer": "{{share}} % in meno",
+        "caption": "Ogni quadratino è un pixel: più raggi conta, più è scuro. La pellicola è esposta in modo che la carne sia sempre ugualmente scura, finché vi arriva in media almeno un raggio per pixel. Sotto l’immagine si legge quanti ne arrivano in meno, in media, che accanto alle ossa."
+      },
+      "atoms": {
+        "weight": "Parte del peso dell’osso",
+        "stopped": "Parte dei raggi che ferma",
+        "Ca": "Calcio",
+        "P": "Fosforo",
+        "O": "Ossigeno",
+        "rest": "Gli altri",
+        "caption": "Quali atomi dell’osso di sinistra fermano i raggi, all’energia regolata. Gli altri sono soprattutto carbonio, azoto e idrogeno."
+      },
+      "play": {
+        "title": "Faccia la radiografia di un osso",
+        "hint": "Porti l’energia da 40 a 100 keV. Quale delle due ossa svanisce di più?",
+        "best": "Energia più nitida",
+        "again": "Esporre di nuovo",
+        "energy": "Energia di un raggio",
+        "energy_hint": "Qui tutti i raggi hanno la stessa energia. I raggi molli ne hanno poca, quelli duri molta.",
+        "limb": "Spessore della parte del corpo",
+        "limb_hint": "Con dentro l’osso, sempre spesso 1 cm. Sono segnati 5 e 20 cm.",
+        "rays": "Raggi per pixel",
+        "rays_hint": "Tanti ne vengono mandati in media su ogni pixel. Con quattro volte tanti, la grana è in proporzione la metà. Anche il corpo ne riceve allora quattro volte tanti.",
+        "status": {
+          "missing": "Dietro l’osso arriva in media il {{bone}} % di raggi in meno che accanto; dietro quello senza calcio, il {{swapped}} % in meno.",
+          "clear": "Tra un pixel dietro l’osso e uno accanto, la differenza è {{times}} volte la grana, il rumore del caso.",
+          "grainy": "Tra un pixel dietro l’osso e uno accanto, la differenza è più piccola della grana, il rumore del caso. Solo molti pixel insieme la mostrano.",
+          "empty": "Accanto alle ossa arriva in media meno di un raggio per pixel. Nel corpo la pellicola mostra solo punti sparsi o nulla."
+        },
+        "tiles": {
+          "atoms": "Atomo di calcio contro atomo di ossigeno, raggi inghiottiti",
+          "power": "Esponente n del numero di protoni",
+          "bone_stops": "1 cm di osso ferma",
+          "flesh_stops": "1 cm di carne ferma",
+          "bone_swallowed": "Di questi inghiottiti, nell’osso",
+          "flesh_swallowed": "Di questi inghiottiti, nella carne",
+          "beside": "Raggi per pixel accanto alle ossa",
+          "behind": "Raggi per pixel dietro l’osso",
+          "behind_swapped": "Raggi per pixel dietro quello senza calcio",
+          "clarity": "Differenza rispetto alla grana, osso",
+          "clarity_swapped": "Differenza rispetto alla grana, senza calcio",
+          "best": "Energia più nitida con questo spessore"
+        }
+      },
+      "model": {
+        "intro": "Un raggio X passa tra gli atomi finché uno lo toglie dalla sua strada. Succede in due modi: l’atomo inghiotte il raggio e dà la sua energia a un elettrone, oppure lo devia. In questo modello entrambi mancano sulla pellicola.",
+        "power": "La facilità con cui un atomo inghiotte un raggio cresce molto in fretta con il suo numero di protoni e cala con il cubo dell’energia. È un’approssimazione grossolana: n sta tra 4 e 5.",
+        "power_numbers": "Il calcio ha 20 protoni e altrettanti elettroni, l’ossigeno 8. Secondo le tabelle dell’istituto americano NIST, a 30 keV un atomo di calcio inghiotte 57 volte più raggi di un atomo di ossigeno. Corrisponde a n = 4,4. Per la deviazione il rapporto è solo 4,1.",
+        "mixture": "Un materiale ferma ciò che i suoi atomi fermano insieme: ogni elemento secondo la sua parte del peso, il tutto per la densità.",
+        "mixture_numbers": "Il calcio è il 22,5 % del peso dell’osso. Ma a 40 keV gli spetta il 62 % dei raggi che l’osso ferma. Inoltre l’osso è più denso: un centimetro cubo pesa 1,92 g, nella carne 1,06 g.",
+        "through": "Su ogni tratto di strada sparisce la stessa parte. Accanto all’osso c’è solo carne sulla strada; altrimenti un centimetro è osso.",
+        "missing": "Ciò che manca dietro l’osso dipende solo dall’osso e dall’energia. Lo spessore della parte del corpo si semplifica.",
+        "missing_numbers": "A 40 keV manca il 63 %. Se l’osso avesse altrettanto ossigeno al posto del calcio, sarebbe il 27 %. Questo resto viene dalla densità e dal fosforo.",
+        "grain": "I raggi arrivano a caso. Se ne arrivano in media N, il numero varia all’incirca della radice di N. Nella differenza di due pixel variano entrambi.",
+        "grain_numbers": "All’inizio, di 300 raggi ne arrivano in media 72 accanto alle ossa e 27 dietro quello di sinistra. La differenza è 4,6 volte la sua variazione; per l’osso senza calcio solo 1,7 volte.",
+        "real": "Nella realtà l’immagine è meno contrastata: molti raggi deviati colpiscono comunque la pellicola, nel punto sbagliato. E un osso vero è spesso cavo o spugnoso all’interno. Ferma meno di uno altrettanto spesso e tutto pieno."
+      },
+      "computed": {
+        "system": "Qui nulla scorre nel tempo. Dietro il calcolo c’è un’equazione differenziale del primo ordine: su ogni tratto di strada sparisce la stessa parte. La sua soluzione è una funzione esponenziale. Per undici elementi la banca dati XCOM del NIST dice quanto un grammo inghiotte e quanto devia.",
+        "between": "Tra due energie della tabella la pagina legge su una retta, con entrambe le scale logaritmiche. Per la deviazione vale lo stesso.",
+        "film": "Per ogni pixel si sorteggia quanti raggi conta, con le probabilità di Poisson. Il simbolo con le frecce incrociate sorteggia una nuova immagine.",
+        "left_out": "Sono tralasciati la miscela di energie che dà un tubo, i raggi deviati che colpiscono comunque la pellicola, la struttura di un osso vero e le particolarità di una pellicola vera. Non si calcola nessuna dose. L’energia più nitida non è quindi un consiglio per una radiografia."
+      },
+      "sweet": {
+        "answer": "L’osso ferma più della carne per due motivi. In ogni centimetro cubo c’è più materia. E una buona parte è calcio, che inghiotte i raggi molli molto più degli atomi leggeri della carne.",
+        "hard": "A 30 keV dietro l’osso manca l’88 % dei raggi, senza calcio il 43 %. A 100 keV sono il 16 e il 12 %. I raggi duri vengono per lo più solo deviati, e lì conta soprattutto quanta materia c’è sulla strada. A 150 keV un grammo di carne ferma persino un’inezia in più di un grammo di osso.",
+        "between": "E allora perché non raggi molto molli? Perché così quasi nulla attraversa nemmeno la carne. In questo modello, con 5 cm di spessore l’osso risalta meglio dalla grana a 32 keV, con 20 cm a 45 keV. Si confronta sempre a parità di raggi mandati sul corpo.",
+        "xraytube": "Da dove vengono i raggi e quali energie mescola un tubo:",
+        "shielding": "Che cosa ferma altre radiazioni:",
+        "poissonrain": "Perché il caso non distribuisce in modo uniforme:"
+      },
+      "trick": {
+        "bone": "dietro l’osso",
+        "swapped": "dietro l’osso senza calcio",
+        "axis": "Energia di un raggio, keV",
+        "caption": "Quanti raggi in meno arrivano che accanto all’osso. L’area tra le curve è ciò che il calcio fa in più dello stesso peso di ossigeno."
+      },
+      "symbols": {
+        "sigma": "con quale facilità un atomo inghiotte un raggio, come l’area che gli oppone",
+        "Z": "numero di protoni nel nucleo",
+        "n": "esponente, tra 4 e 5",
+        "E": "energia di un raggio",
+        "mu": "quanto in fretta il materiale ferma i raggi",
+        "rho": "densità",
+        "w": "parte dell’elemento i nel peso",
+        "a": "ciò che un suo grammo inghiotte",
+        "s": "ciò che un suo grammo devia",
+        "N": "raggi per pixel accanto all’osso, in media",
+        "NK": "raggi per pixel dietro l’osso, in media",
+        "N0": "raggi mandati su un pixel",
+        "mus": "quanto in fretta carne e osso fermano i raggi",
+        "D": "spessore della parte del corpo con l’osso",
+        "d": "spessore dell’osso, 1 cm",
+        "C": "parte che manca dietro l’osso",
+        "k": "quante volte la differenza supera il suo rumore",
+        "between": "ciò che un grammo di un elemento inghiotte all’energia intermedia",
+        "rows": "lo stesso alle due energie vicine della tabella",
+        "energies": "queste due energie",
+        "q": "pendenza tra le due"
+      }
+    },
+    "checks": {
+      "cases": {
+        "xrayvision": {
+          "bone": {
+            "title": "1 cm di osso a 60 keV: 45,4 % fermato",
+            "setting": "Raggi di 60 keV, lo spessore e il numero di raggi dell’inizio.",
+            "reads": "NIST: l’osso attenua i raggi di 60 keV con 0,3148 cm² per grammo, la sua densità è 1,92 g/cm³. Un fascio stretto cala in modo esponenziale.",
+            "why": "Verifica l’osso che la pagina somma da nove elementi con la tabella dell’osso intero. È ammesso un millesimo, cioè l’arrotondamento delle tabelle."
+          },
+          "power": {
+            "title": "Quanto cresce con i protoni: n = 4,4",
+            "setting": "Raggi di 30 keV.",
+            "reads": "Wikipedia: n è un numero che varia tra 4 e 5.",
+            "why": "Verifica l’esponente tra ossigeno e calcio con il centro di questo intervallo, 4,5. È ammessa metà della sua larghezza, cioè 0,5."
+          },
+          "crossing": {
+            "title": "La carne a 26 keV: metà inghiottiti, metà deviati",
+            "setting": "Raggi di 26 keV.",
+            "reads": "Wikipedia: nei tessuti molli l’assorbimento prevale fino a circa 26 keV, oltre prevale la diffusione Compton, una deviazione con perdita di energia.",
+            "why": "Verifica che lì i due si equilibrano: una parte di un mezzo. È ammesso il 3 %, circa mezzo keV in più o in meno. La pagina conta anche la deviazione senza perdita di energia; rispetto alla sola diffusione Compton l’equilibrio sarebbe tra 28 e 29 keV."
+          },
+          "missing": {
+            "title": "Dietro l’osso a 30 keV: 88,4 % in meno",
+            "setting": "Raggi di 30 keV.",
+            "reads": "NIST: 1,331 cm² per grammo per l’osso e 0,379 per i tessuti molli, con densità di 1,92 e 1,06 g/cm³.",
+            "why": "Verifica quanto manca dietro l’osso. È ammesso un millesimo, cioè l’arrotondamento delle tabelle.",
+            "step": "Le due strade attraversano la stessa carne, tranne un centimetro. Lì 1,331 · 1,92 sta contro 0,379 · 1,06. La differenza entra nella funzione esponenziale."
+          },
+          "swapped": {
+            "title": "L’osso senza calcio a 40 keV: 26,9 % in meno",
+            "setting": "Raggi di 40 keV.",
+            "reads": "NIST: a 40 keV l’osso attenua con 0,6655 cm² per grammo, il calcio con 1,830, l’ossigeno con 0,2585, i tessuti molli con 0,2688. Il calcio è il 22,5 % del peso dell’osso.",
+            "why": "Verifica l’osso di destra, che non esiste. Sono ammessi due millesimi, perché nella sottrazione l’arrotondamento delle tabelle pesa di più.",
+            "step": "All’osso intero si toglie il suo calcio e si aggiunge altrettanto ossigeno: 0,6655 − 0,225 · (1,830 − 0,2585) = 0,3119. Poi si continua come per l’osso."
+          },
+          "grain": {
+            "title": "L’osso contro la grana: 4,57 volte più grande",
+            "setting": "L’inizio della pagina: 40 keV, 5 cm, 300 raggi per pixel.",
+            "reads": "Wikipedia: la deviazione standard di un conteggio casuale è la radice della sua media. Il rapporto contrasto-rumore è la differenza di due segnali divisa per il rumore.",
+            "why": "Verifica con quale nitidezza un solo pixel mostra l’osso. È ammesso un millesimo, cioè l’arrotondamento delle tabelle.",
+            "step": "Accanto all’osso arrivano 72,2 raggi, dietro 26,7. I due numeri variano in modo indipendente, perciò si sommano i quadrati delle deviazioni: 45,4 diviso per la radice di 98,9."
+          }
+        }
+      },
+      "symbols": {
+        "xrayvision_P": "parte dei raggi che 1 cm di osso ferma",
+        "xrayvision_mK": "ciò che un grammo di osso ferma",
+        "xrayvision_rhoK": "densità dell’osso",
+        "xrayvision_d": "spessore dell’osso, 1 cm",
+        "xrayvision_n": "esponente del numero di protoni",
+        "xrayvision_sigmaCa": "con quale facilità un atomo di calcio inghiotte un raggio",
+        "xrayvision_sigmaO": "lo stesso per un atomo di ossigeno",
+        "xrayvision_a": "ciò che un grammo di carne inghiotte",
+        "xrayvision_s": "ciò che un grammo di carne devia",
+        "xrayvision_C": "parte che manca dietro l’osso",
+        "xrayvision_mF": "ciò che un grammo di carne ferma",
+        "xrayvision_rhoF": "densità della carne",
+        "xrayvision_Cs": "parte che manca dietro l’osso senza calcio",
+        "xrayvision_ms": "ciò che un grammo di osso senza calcio ferma",
+        "xrayvision_w": "parte del calcio nel peso dell’osso",
+        "xrayvision_mCaO": "ciò che fermano un grammo di calcio e un grammo di ossigeno",
+        "xrayvision_k": "quante volte la differenza supera il suo rumore",
+        "xrayvision_N": "raggi per pixel accanto all’osso",
+        "xrayvision_NK": "raggi per pixel dietro l’osso"
+      }
+    }
+  }
+}

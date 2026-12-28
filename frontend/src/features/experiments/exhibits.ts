@@ -1055,7 +1055,107 @@ export type Exhibit =
   | "kidney"
   | "bonfire"
   | "speedyvoice"
-  | "crust";
+  | "writingdoll"
+  | "standbypower"
+  | "crust"
+  | "patina"
+  | "sauna"
+  | "risingland"
+  | "ringingearth"
+  | "poissonrain"
+  | "baton"
+  | "spinup"
+  | "didgeridoo"
+  | "fermisea"
+  | "exitcrowd"
+  | "roundabout"
+  | "moonface"
+  | "jumpoff"
+  | "giantswing"
+  | "motojump"
+  | "leaningcoin"
+  | "spamfilter"
+  | "trickroping"
+  | "wheelbarrow"
+  | "loopingpendulum"
+  | "spinningplate"
+  | "diabolo"
+  | "shortestnet"
+  | "xrayvision"
+  | "carpet"
+  | "oneminute"
+  | "applause"
+  | "rowingboat"
+  | "liftsafety"
+  | "lightstring"
+  | "emptyforce"
+  | "fishbladder"
+  | "graphene"
+  | "neutronbrake"
+  | "ollie"
+  | "spacegyros"
+  | "magicnuclei"
+  | "bubblecolours"
+  | "atomhop"
+  | "buckywave"
+  | "glasstear"
+  | "craneload"
+  | "pairmaking"
+  | "fallinglight"
+  | "fallingapple"
+  | "nuclearbattery"
+  | "rollingtyre"
+  | "wrongpresent"
+  | "collider"
+  | "superheavy"
+  | "giantatom"
+  | "propeller"
+  | "skijump"
+  | "freereturn"
+  | "stackedballs"
+  | "wedge"
+  | "seasalt"
+  | "shunting"
+  | "numbersound"
+  | "woodpecker"
+  | "backspinhoop"
+  | "papersize"
+  | "glassmaking"
+  | "outfielder"
+  | "deadball"
+  | "freethrow"
+  | "dropjet"
+  | "spidersilk"
+  | "silentchain"
+  | "swingingmasses"
+  | "magnetpendulum"
+  | "lidar"
+  | "greystrip"
+  | "potlid"
+  | "shakerfeed"
+  | "buttress"
+  | "protonmass"
+  | "tanker"
+  | "slipperyice"
+  | "polevault"
+  | "microscopelimit"
+  | "winterrange"
+  | "tumbledryer"
+  | "randomparking"
+  | "firewalk"
+  | "blocktower"
+  | "faradaywaves"
+  | "eightrules"
+  | "hollowwire"
+  | "coolingfins"
+  | "slipstream"
+  | "lavalamp"
+  | "tiredbattery"
+  | "stallcurrent"
+  | "chairoplane"
+  | "contrail"
+  | "nylonrope"
+  | "hairraiser";
 
 /** What an exhibit is about, as a reader would look for it: one word each,
  *  and an exhibit may be about two. */
@@ -7129,6 +7229,628 @@ const LATER_EXHIBITS: readonly ExhibitEntry[] = [
     since: TWENTYTHIRD_SERIES,
   },
   // The twenty-fourth series: from TWENTYFOURTH_SERIES on.
+  {
+    exhibit: "hollowwire",
+    path: "/hollowwire",
+    topics: ["electricity", "technique"],
+    lessons: ["numerics"],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "hairraiser",
+    path: "/hairraiser",
+    topics: ["electricity"],
+    lessons: ["first_order"],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "contrail",
+    path: "/contrail",
+    topics: ["earth", "heat", "chemistry"],
+    lessons: [],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "nylonrope",
+    path: "/nylonrope",
+    topics: ["chemistry", "technique"],
+    lessons: [],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "chairoplane",
+    path: "/chairoplane",
+    topics: ["angular_momentum", "equilibrium"],
+    lessons: [],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "stallcurrent",
+    path: "/stallcurrent",
+    topics: ["electricity", "technique"],
+    lessons: ["first_order"],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "slipstream",
+    path: "/slipstream",
+    topics: ["flow", "technique"],
+    lessons: ["numerics"],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "coolingfins",
+    path: "/coolingfins",
+    topics: ["heat", "technique"],
+    lessons: [],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "tiredbattery",
+    path: "/tiredbattery",
+    topics: ["electricity", "chemistry"],
+    lessons: [],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "lavalamp",
+    path: "/lavalamp",
+    topics: ["heat", "flow"],
+    lessons: ["first_order"],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "eightrules",
+    path: "/eightrules",
+    topics: ["information", "chance"],
+    lessons: [],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "slipperyice",
+    path: "/slipperyice",
+    topics: ["heat", "atoms"],
+    lessons: [],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "faradaywaves",
+    path: "/faradaywaves",
+    topics: ["oscillation", "energy"],
+    lessons: ["second_order"],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "blocktower",
+    path: "/blocktower",
+    topics: ["energy", "technique"],
+    lessons: [],
+    since: TWENTYFOURTH_SERIES,
+  },
+  { exhibit: "firewalk", path: "/firewalk", topics: ["heat", "life"], lessons: [], since: TWENTYFOURTH_SERIES },
+  {
+    exhibit: "winterrange",
+    path: "/winterrange",
+    topics: ["energy", "technique"],
+    lessons: ["first_order"],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "randomparking",
+    path: "/randomparking",
+    topics: ["chance", "geometry"],
+    lessons: [],
+    since: TWENTYFOURTH_SERIES,
+  },
+  { exhibit: "protonmass", path: "/protonmass", topics: ["atoms", "energy"], lessons: [], since: TWENTYFOURTH_SERIES },
+  {
+    exhibit: "tumbledryer",
+    path: "/tumbledryer",
+    topics: ["energy", "heat"],
+    lessons: [],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "microscopelimit",
+    path: "/microscopelimit",
+    topics: ["light", "life"],
+    lessons: [],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "tanker",
+    path: "/tanker",
+    topics: ["oscillation", "technique"],
+    lessons: ["numerics"],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "polevault",
+    path: "/polevault",
+    topics: ["energy", "momentum"],
+    lessons: ["numerics", "second_order"],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "ringingearth",
+    path: "/ringingearth",
+    topics: ["oscillation", "earth"],
+    lessons: ["second_order"],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "buttress",
+    path: "/buttress",
+    topics: ["equilibrium", "technique"],
+    lessons: [],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "shakerfeed",
+    path: "/shakerfeed",
+    topics: ["oscillation", "technique"],
+    lessons: [],
+    since: TWENTYFOURTH_SERIES,
+  },
+  { exhibit: "potlid", path: "/potlid", topics: ["heat", "energy"], lessons: [], since: TWENTYFOURTH_SERIES },
+  {
+    exhibit: "greystrip",
+    path: "/greystrip",
+    topics: ["perception", "light"],
+    lessons: [],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "lidar",
+    path: "/lidar",
+    topics: ["technique", "light", "information"],
+    lessons: [],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "didgeridoo",
+    path: "/didgeridoo",
+    topics: ["sound", "life"],
+    lessons: [],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "magnetpendulum",
+    path: "/magnetpendulum",
+    topics: ["oscillation", "chance"],
+    lessons: ["second_order", "numerics"],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "swingingmasses",
+    path: "/swingingmasses",
+    topics: ["oscillation", "momentum"],
+    lessons: ["second_order", "numerics"],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "silentchain",
+    path: "/silentchain",
+    topics: ["oscillation", "sound"],
+    lessons: ["two_mass"],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "spidersilk",
+    path: "/spidersilk",
+    topics: ["life", "equilibrium", "energy"],
+    lessons: ["second_order"],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "dropjet",
+    path: "/dropjet",
+    topics: ["momentum", "energy"],
+    lessons: [],
+    since: TWENTYFOURTH_SERIES,
+  },
+  { exhibit: "shunting", path: "/shunting", topics: ["momentum", "energy"], lessons: [], since: TWENTYFOURTH_SERIES },
+  {
+    exhibit: "freethrow",
+    path: "/freethrow",
+    topics: ["momentum", "geometry", "chance"],
+    lessons: [],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "fallingapple",
+    path: "/fallingapple",
+    topics: ["momentum", "geometry"],
+    lessons: ["numerics"],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "numbersound",
+    path: "/numbersound",
+    topics: ["electricity", "information", "sound"],
+    lessons: [],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "freereturn",
+    path: "/freereturn",
+    topics: ["space", "momentum"],
+    lessons: ["numerics"],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "deadball",
+    path: "/deadball",
+    topics: ["momentum", "energy"],
+    lessons: ["second_order", "numerics"],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "outfielder",
+    path: "/outfielder",
+    topics: ["momentum", "perception"],
+    lessons: ["numerics"],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "glassmaking",
+    path: "/glassmaking",
+    topics: ["chemistry", "heat"],
+    lessons: [],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "papersize",
+    path: "/papersize",
+    topics: ["geometry"],
+    lessons: [],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "backspinhoop",
+    path: "/backspinhoop",
+    topics: ["angular_momentum", "momentum"],
+    lessons: [],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "skijump",
+    path: "/skijump",
+    topics: ["momentum", "flow"],
+    lessons: ["numerics"],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "woodpecker",
+    path: "/woodpecker",
+    topics: ["momentum", "life"],
+    lessons: ["second_order"],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "seasalt",
+    path: "/seasalt",
+    topics: ["earth", "chemistry"],
+    lessons: ["first_order"],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "ollie",
+    path: "/ollie",
+    topics: ["momentum", "angular_momentum"],
+    lessons: [],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "wedge",
+    path: "/wedge",
+    topics: ["equilibrium", "technique"],
+    lessons: [],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "stackedballs",
+    path: "/stackedballs",
+    topics: ["momentum", "energy"],
+    lessons: [],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "propeller",
+    path: "/propeller",
+    topics: ["flow", "momentum"],
+    lessons: [],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "nuclearbattery",
+    path: "/nuclearbattery",
+    topics: ["atoms", "energy", "space"],
+    lessons: [],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "rollingtyre",
+    path: "/rollingtyre",
+    topics: ["energy", "technique"],
+    lessons: ["first_order"],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "giantatom",
+    path: "/giantatom",
+    topics: ["atoms", "space", "light"],
+    lessons: [],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "superheavy",
+    path: "/superheavy",
+    topics: ["atoms", "chance"],
+    lessons: [],
+    since: TWENTYFOURTH_SERIES,
+  },
+  { exhibit: "collider", path: "/collider", topics: ["atoms", "momentum"], lessons: [], since: TWENTYFOURTH_SERIES },
+  { exhibit: "wrongpresent", path: "/wrongpresent", topics: ["chance"], lessons: [], since: TWENTYFOURTH_SERIES },
+  {
+    exhibit: "liftsafety",
+    path: "/liftsafety",
+    topics: ["technique", "equilibrium"],
+    lessons: ["second_order"],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "fallinglight",
+    path: "/fallinglight",
+    topics: ["atoms", "space"],
+    lessons: [],
+    since: TWENTYFOURTH_SERIES,
+  },
+  { exhibit: "pairmaking", path: "/pairmaking", topics: ["atoms", "energy"], lessons: [], since: TWENTYFOURTH_SERIES },
+  {
+    exhibit: "craneload",
+    path: "/craneload",
+    topics: ["oscillation", "technique"],
+    lessons: ["second_order"],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "glasstear",
+    path: "/glasstear",
+    topics: ["chemistry", "equilibrium"],
+    lessons: ["numerics"],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "bubblecolours",
+    path: "/bubblecolours",
+    topics: ["light", "chemistry", "flow"],
+    lessons: [],
+    since: TWENTYFOURTH_SERIES,
+  },
+  { exhibit: "magicnuclei", path: "/magicnuclei", topics: ["atoms"], lessons: [], since: TWENTYFOURTH_SERIES },
+  { exhibit: "sauna", path: "/sauna", topics: ["heat", "life"], lessons: [], since: TWENTYFOURTH_SERIES },
+  { exhibit: "buckywave", path: "/buckywave", topics: ["atoms", "light"], lessons: [], since: TWENTYFOURTH_SERIES },
+  { exhibit: "emptyforce", path: "/emptyforce", topics: ["atoms", "light"], lessons: [], since: TWENTYFOURTH_SERIES },
+  {
+    exhibit: "graphene",
+    path: "/graphene",
+    topics: ["atoms", "light"],
+    lessons: [],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "applause",
+    path: "/applause",
+    topics: ["sound", "chance"],
+    lessons: ["first_order", "numerics"],
+    since: TWENTYFOURTH_SERIES,
+  },
+  { exhibit: "atomhop", path: "/atomhop", topics: ["atoms", "heat"], lessons: [], since: TWENTYFOURTH_SERIES },
+  {
+    exhibit: "spacegyros",
+    path: "/spacegyros",
+    topics: ["angular_momentum", "space"],
+    lessons: [],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "rowingboat",
+    path: "/rowingboat",
+    topics: ["momentum", "flow"],
+    lessons: ["first_order", "numerics"],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "neutronbrake",
+    path: "/neutronbrake",
+    topics: ["atoms", "momentum"],
+    lessons: [],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "fishbladder",
+    path: "/fishbladder",
+    topics: ["life", "equilibrium", "flow"],
+    lessons: ["first_order"],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "lightstring",
+    path: "/lightstring",
+    topics: ["electricity", "technique"],
+    lessons: [],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "oneminute",
+    path: "/oneminute",
+    topics: ["perception", "information"],
+    lessons: [],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "carpet",
+    path: "/carpet",
+    topics: ["angular_momentum", "energy"],
+    lessons: ["first_order"],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "jumpoff",
+    path: "/jumpoff",
+    topics: ["space", "energy"],
+    lessons: [],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "xrayvision",
+    path: "/xrayvision",
+    topics: ["atoms", "life"],
+    lessons: ["first_order"],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "shortestnet",
+    path: "/shortestnet",
+    topics: ["geometry", "information"],
+    lessons: ["first_order"],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "diabolo",
+    path: "/diabolo",
+    topics: ["angular_momentum", "technique"],
+    lessons: [],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "exitcrowd",
+    path: "/exitcrowd",
+    topics: ["flow", "information"],
+    lessons: ["numerics"],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "spinningplate",
+    path: "/spinningplate",
+    topics: ["angular_momentum", "equilibrium"],
+    lessons: ["second_order", "eigenvalues", "numerics"],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "loopingpendulum",
+    path: "/loopingpendulum",
+    topics: ["angular_momentum", "energy"],
+    lessons: ["second_order", "numerics"],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "wheelbarrow",
+    path: "/wheelbarrow",
+    topics: ["equilibrium", "technique"],
+    lessons: [],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "risingland",
+    path: "/risingland",
+    topics: ["earth", "equilibrium"],
+    lessons: ["first_order"],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "trickroping",
+    path: "/trickroping",
+    topics: ["angular_momentum", "oscillation"],
+    lessons: ["first_order", "numerics"],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "spamfilter",
+    path: "/spamfilter",
+    topics: ["information", "chance"],
+    lessons: [],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "leaningcoin",
+    path: "/leaningcoin",
+    topics: ["angular_momentum", "geometry"],
+    lessons: ["second_order", "numerics"],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "motojump",
+    path: "/motojump",
+    topics: ["angular_momentum", "technique"],
+    lessons: [],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "giantswing",
+    path: "/giantswing",
+    topics: ["angular_momentum", "energy"],
+    lessons: ["second_order", "numerics"],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "moonface",
+    path: "/moonface",
+    topics: ["angular_momentum", "space"],
+    lessons: ["first_order"],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "roundabout",
+    path: "/roundabout",
+    topics: ["angular_momentum", "momentum"],
+    lessons: [],
+    since: TWENTYFOURTH_SERIES,
+  },
+  { exhibit: "fermisea", path: "/fermisea", topics: ["atoms", "heat"], lessons: [], since: TWENTYFOURTH_SERIES },
+  {
+    exhibit: "spinup",
+    path: "/spinup",
+    topics: ["angular_momentum", "energy"],
+    lessons: [],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "standbypower",
+    path: "/standbypower",
+    topics: ["energy", "electricity"],
+    lessons: [],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "writingdoll",
+    path: "/writingdoll",
+    topics: ["technique", "information"],
+    lessons: [],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "patina",
+    path: "/patina",
+    topics: ["chemistry", "electricity"],
+    lessons: ["first_order"],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "baton",
+    path: "/baton",
+    topics: ["angular_momentum", "momentum"],
+    lessons: [],
+    since: TWENTYFOURTH_SERIES,
+  },
+  {
+    exhibit: "poissonrain",
+    path: "/poissonrain",
+    topics: ["chance"],
+    lessons: [],
+    since: TWENTYFOURTH_SERIES,
+  },
 ];
 
 /** Every exhibit, in the order they came. */

@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "rollingtyre": {
+      "at": {
+        "let_go": "Une voiture et un train avancent côte à côte sur une ligne plate et droite, tous deux à 50 km/h. Puis la voiture passe au point mort, le train coupe le courant, et personne ne freine.",
+        "roll": "La voiture ralentit vite et s’arrête, dans ce modèle, après quelque 800 m. Le train continue : un peu plus de dix kilomètres, pendant près d’une demi-heure.",
+        "swap": "Ici, on peut aussi faire ce qui n’existe pas dehors : mettre la voiture sur des roues d’acier et des rails, ou le train sur des pneus et une route."
+      },
+      "view_scene": "En haut une voiture, en bas un train, lâchés côte à côte, et dessous le chemin qu’ils ont parcouru",
+      "view_chart": "La vitesse qui reste à la voiture et au train après chaque distance",
+      "view_ways": "Quatre barres : jusqu’où roulent la voiture et le train sur pneus et sur roues d’acier",
+      "scene": {
+        "car_tyres": "Voiture sur pneus",
+        "car_steel": "Voiture sur roues d’acier",
+        "train_tyres": "Train sur pneus",
+        "train_steel": "Train sur roues d’acier",
+        "stands": "à l’arrêt",
+        "way": "distance depuis le lâcher"
+      },
+      "chart": {
+        "speed": "Vitesse (km/h)",
+        "caption": "Voilà la vitesse qui leur reste après cette distance. Les points montrent où ils sont en ce moment."
+      },
+      "play": {
+        "title": "Laisser rouler",
+        "hint": "« Lâcher » laisse rouler les deux au même moment. Échangez ensuite les roues et lâchez encore une fois. Chaque changement ramène les deux au départ.",
+        "let_go": "Lâcher",
+        "caption": "La voiture et le train sont dessinés bien plus grands que la ligne, et du train on ne voit que deux de ses voitures. C’est l’avant qui compte : au départ, il est sur la ligne en tirets. L’horloge tourne en accéléré.",
+        "car_wheels": "Roues de la voiture",
+        "train_wheels": "Roues du train",
+        "wheels": {
+          "tyres": "Pneus",
+          "steel": "Acier"
+        },
+        "lapse": "Accéléré",
+        "speed_km_h": "Vitesse au lâcher",
+        "speed_km_h_hint": "La même pour les deux",
+        "tyres_permille": "Résistance au roulement des pneus",
+        "tyres_permille_hint": "En millièmes du poids. Pneus de voiture mesurés : 6,2 à 15",
+        "steel_permille": "Résistance au roulement des roues d’acier",
+        "steel_permille_hint": "En millièmes du poids. 0,65 pour le train de cette page, 1,0 à 2,4 chez Wikipédia, 0,3 à 0,4 pour le roulement pur",
+        "car_way": "La voiture roule",
+        "train_way": "Le train roule",
+        "car_energy": "Voiture : par tonne et kilomètre",
+        "train_energy": "Train : par tonne et kilomètre",
+        "car_slope": "Cette pente garderait la voiture en marche",
+        "train_slope": "Cette pente garderait le train en marche",
+        "status": {
+          "ready": "Les deux avancent à {{speed}} km/h et ne sont pas encore lâchés.",
+          "both": "Après {{min}} min, les deux roulent : la voiture à {{car}} km/h, le train à {{train}} km/h.",
+          "car_stands": "La voiture s’est arrêtée après {{car}}. Après {{min}} min, le train roule encore à {{train}} km/h et a parcouru {{way}}.",
+          "train_stands": "Le train s’est arrêté après {{train}}. Après {{min}} min, la voiture roule encore à {{car}} km/h et a parcouru {{way}}.",
+          "done": "Les deux sont à l’arrêt : la voiture après {{car}} et {{car_min}} min, le train après {{train}} et {{train_min}} min."
+        }
+      },
+      "model": {
+        "intro": "Deux choses freinent ce qui roule : les roues, qui cèdent sous la charge, et l’air. Tout le travail qui arrive aux roues, à vitesse constante et sur le plat, y passe.",
+        "force": "Les roues freinent avec une part fixe du poids, quelle que soit la vitesse. Cette part s’appelle coefficient de résistance au roulement. Le dernier terme est l’air qu’il faut écarter : il croît avec le carré de la vitesse. Celui du milieu n’appartient ici qu’au train ; c’est surtout l’air qu’il aspire pour se refroidir et s’aérer.",
+        "force_numbers": "À 50 km/h, la voiture de 1,8 t est freinée par ses pneus avec 177 N et par l’air avec 75 N. Pour le train de 366 t, ce sont 2334 N aux roues et 2044 N dus à l’air. Il est 203 fois plus lourd, et la force n’est que 17 fois plus grande.",
+        "energy": "Ce que coûte une tonne sur un kilomètre, c’est la force sur cette tonne : un newton sur un kilomètre fait un kilojoule.",
+        "energy_numbers": "À 50 km/h, ce sont 140 N par tonne de voiture et 12 N par tonne de train, soit 39 Wh et 3,3 Wh pour un kilomètre : pour le train, environ un douzième. À 160 km/h, une tonne de train, avec 52 N, demande encore bien moins qu’une tonne de voiture à 50 km/h.",
+        "slope": "En divisant la force par le poids, on obtient la pente sur laquelle la vitesse se maintiendrait tout juste. Cela vaut pour des pentes douces.",
+        "slope_numbers": "À 50 km/h, il suffit au train de 1,2 m de dénivelé sur un kilomètre ; il en faut 14,3 m à la voiture.",
+        "person": "Une tonne de train n’est pas encore un voyageur. Le train de cette page a 310 places. Le rapport d’où viennent ses valeurs compte 55 % de places occupées. Cela fait 2,1 t de train par personne, plus qu’une voiture de 1,8 t avec une seule personne à bord. Et pourtant, à 50 km/h, ce sont 26 N par personne dans le train et 252 N pour celle de la voiture.",
+        "freight": "En service, les démarrages, les freinages, les montées et la centrale électrique comptent aussi. Pour le transport de marchandises en 2024, l’Agence allemande de l’environnement donne 0,22 MJ par tonne de fret et par kilomètre sur le rail et 1,64 MJ en camion, fourniture de l’électricité et du carburant comprise.",
+        "to_cruising": "Ce que l’air coûte à une voiture sur 100 km :",
+        "to_railwheel": "Comment une roue d’acier reste sur le rail :",
+        "to_tyrepressure": "La taille de l’endroit où un pneu est aplati :"
+      },
+      "computed": {
+        "motion": "Une fois lâché, il ne reste que la force qui freine. Elle ralentit le véhicule, et plus il est lent, plus elle est petite.",
+        "time": "En additionnant tous les petits morceaux de temps du lâcher à l’arrêt, on obtient cette durée.",
+        "way": "De même pour la distance. Pour la voiture, b est nul et la seconde partie disparaît.",
+        "solved": "Ce sont deux formules toutes faites ; rien n’est approché pas à pas. À l’envers, elles donnent la vitesse et la place dans l’image à chaque instant.",
+        "sources": "Le train est le X 2000 suédois à six voitures. Sa masse et sa résistance figurent dans un rapport de l’Institut royal de technologie KTH de Stockholm : 2350 N aux roues, soit 0,65 millième du poids, plus 43 N·s/m et 7,5 N·s²/m². Les 2350 N contiennent toute la résistance fixe, y compris le frottement dans les roulements des roues ; la page compte tout comme roulement. La voiture est supposée : 1,8 t, des pneus à 10 millièmes, une surface de traînée de 0,65 m².",
+        "left_out": "Laissés de côté : les pentes, les courbes, le vent, les pneus froids, les freins qui frottent et la boîte de vitesses. L’élan des roues qui tournent manque aussi ; avec lui, les deux rouleraient un peu plus loin."
+      },
+      "sweet": {
+        "answer": "Parce qu’une roue d’acier sur un rail d’acier ne perd presque rien en roulant, et parce que derrière un seul nez voyagent énormément de tonnes.",
+        "wheels": "Un pneu s’aplatit en bas puis reprend sa forme. Le caoutchouc ne rend pas tout ce que l’écrasement a coûté ; le reste devient chaleur. L’acier se déforme bien moins. Sur cette page, les pneus coûtent 10 millièmes du poids, les roues d’acier 0,65 millième, environ quinze fois moins.",
+        "caption": "Voilà jusqu’où les deux roulent depuis 50 km/h, sur pneus (en haut) et sur roues d’acier (en bas).",
+        "swap": "Avec les roues, presque toute l’avance disparaît : sur pneus, le train ne va qu’à 954 m, la voiture à 819 m. Sur roues d’acier, la voiture atteint tout de même 4,66 km, mais le train 10,50 km. Cette seconde différence, c’est l’air : à 50 km/h, il pousse sur chaque tonne de voiture avec 42 N, sur chaque tonne de train avec 5,6 N.",
+        "real": "Les vrais trains roulent plus ou moins loin, et l’écart est grand. En Pologne, on a laissé rouler à 60 km/h un train de marchandises chargé de 2903 t ; il s’est arrêté après 5,05 km. Le train de cette page irait dans le modèle à 13,8 km depuis 60 km/h. Wikipédia donne 1,0 à 2,4 millièmes pour des roues d’acier sur rails et 0,3 à 0,4 pour le roulement pur seul ; la valeur de cette page se situe entre les deux. Avec 2 millièmes, il roulerait encore 4,3 km depuis 50 km/h, cinq fois plus loin que la voiture."
+      },
+      "symbols": {
+        "F": "force qui freine",
+        "c": "coefficient de résistance au roulement, la part du poids avec laquelle les roues freinent",
+        "m": "masse du véhicule",
+        "g": "accélération de la chute libre",
+        "b": "part qui croît régulièrement avec la vitesse (train seulement)",
+        "k": "part de l’air qui croît avec le carré de la vitesse",
+        "v": "vitesse",
+        "s": "distance jusqu’à l’arrêt",
+        "E": "énergie aux roues",
+        "driven": "distance parcourue",
+        "i": "pente, hauteur sur distance",
+        "t": "temps",
+        "T": "durée jusqu’à l’arrêt",
+        "v0": "vitesse au lâcher",
+        "phi": "angle auxiliaire pour la vitesse v",
+        "r": "abréviation de la racine de la troisième ligne",
+        "F0": "force qui freine au lâcher"
+      }
+    },
+    "checks": {
+      "cases": {
+        "rollingtyre": {
+          "report": {
+            "title": "Le train à 50 km/h : 4394 N",
+            "setting": "Train sur roues d’acier, 50 km/h.",
+            "reads": "Lukaszewicz et Andersson : la résistance à l’avancement est un nombre fixe, une part avec la vitesse et une avec son carré ; pour le X 2000 à six voitures, 2350, 43 et 7,5.",
+            "why": "Vérifie toute la force sur le train. La page arrondit la première valeur à 0,65 millième du poids, d’où une marge de 0,5 %."
+          },
+          "tyres": {
+            "title": "Les pneus de la voiture : 177 N",
+            "setting": "Voiture sur pneus à 10 millièmes.",
+            "reads": "Wikipédia : une voiture de 1000 kg demande environ 100 N pour rouler sur l’asphalte, exactement 98,1 N.",
+            "why": "Vérifie la résistance au roulement : à 1800 kg, elle est 1,8 fois plus grande."
+          },
+          "slow": {
+            "title": "Presque sans air : 39 m",
+            "setting": "Voiture sur pneus, 10 km/h.",
+            "reads": "Wikipédia : les roues freinent avec un centième du poids.",
+            "why": "Vérifie la distance là où l’air compte à peine. Il en retire encore 0,8 %, d’où une marge de 1 %.",
+            "step": "Sans air, c’est toujours la même force qui freine. L’énergie du mouvement, la moitié de la masse fois la vitesse au carré, est épuisée après la distance s : énergie divisée par force. La masse s’élimine."
+          },
+          "way": {
+            "title": "La voiture s’arrête après 819 m",
+            "setting": "Voiture sur pneus, 50 km/h.",
+            "reads": "Wikipédia : la force des pneus et la densité de l’air.",
+            "why": "Vérifie la distance avec l’air.",
+            "step": "Sur chaque petit bout de chemin, la vitesse baisse de force fois distance divisée par masse fois vitesse. Additionné de 50 km/h à zéro, cela donne le logarithme."
+          },
+          "time": {
+            "title": "La voiture s’arrête après 125 s",
+            "setting": "Voiture sur pneus, 50 km/h.",
+            "reads": "Wikipédia : la force des pneus et la densité de l’air.",
+            "why": "Vérifie l’horloge de l’image.",
+            "step": "Dans chaque petit bout de temps, la vitesse baisse de force fois temps divisé par masse. Additionné de 50 km/h à zéro, cela donne l’arc tangente."
+          },
+          "train": {
+            "title": "Le train s’arrête après 10,5 km",
+            "setting": "Train sur roues d’acier, 50 km/h.",
+            "reads": "Lukaszewicz et Andersson : les trois parts de la résistance à l’avancement. Wikipédia : lors d’un essai en roue libre, la traction est coupée et la résistance arrête le véhicule.",
+            "why": "Vérifie la distance du train, avec la part qui croît régulièrement avec la vitesse.",
+            "step": "Comme pour la voiture, l’addition donne un logarithme. La part qui croît régulièrement en retire b fois le temps divisé par 2k, et le temps T vient de l’arc tangente."
+          }
+        }
+      },
+      "symbols": {
+        "rollingtyre_c": "coefficient de résistance au roulement",
+        "rollingtyre_m": "masse",
+        "rollingtyre_g": "accélération de la chute libre",
+        "rollingtyre_v": "vitesse au lâcher",
+        "rollingtyre_s": "distance jusqu’à l’arrêt",
+        "rollingtyre_k": "part qui croît avec le carré de la vitesse",
+        "rollingtyre_b": "part qui croît régulièrement avec la vitesse",
+        "rollingtyre_T": "durée jusqu’à l’arrêt",
+        "rollingtyre_F": "force qui freine",
+        "rollingtyre_A": "part fixe, due aux roues",
+        "rollingtyre_FR": "force avec laquelle les pneus freinent"
+      }
+    }
+  }
+}

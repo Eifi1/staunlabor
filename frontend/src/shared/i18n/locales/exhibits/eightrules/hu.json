@@ -1,0 +1,138 @@
+{
+  "experiments": {
+    "eightrules": {
+      "view_pattern": "Fekete és fehér cellák sorai egymás alatt, a középső oszlop megjelölve",
+      "view_surplus": "A középső oszlop fekete mínusz fehér cellái, mellette egy feldobott érme sávja",
+      "at": {
+        "row": "Itt cellák állnak egy sorban, feketék vagy fehérek. Alattuk születik a következő sor: minden új cella a fölötte lévő három cellához igazodik, a balhoz, a középsőhöz és a jobbhoz. Három cellának nyolc esete van, ezért nyolc apró szabály kell.",
+        "number": "Ön minden esetre eldönti, hogy az alatta lévő cella fekete lesz-e. Így 256 szabálykészlet van, 0-tól 255-ig számozva. Az elején egyetlen fekete cella áll."
+      },
+      "pattern": {
+        "caption": "A legfelső sor a kezdet, minden további a fölötte lévőből következik. A két nyíl a színezett középső oszlopra mutat. Ha az első sort kisorsoltuk, a kép a soroknak csak a közepét mutatja, kivéve 128 sornál."
+      },
+      "surplus": {
+        "column": "középső oszlop: fekete mínusz fehér cellák",
+        "coin": "sáv, amelyben egy érme többnyire marad",
+        "axis": "a középső oszlop cellái felülről számolva",
+        "caption": "A középső oszlop a kép alatt folytatódik, itt az 1000. celláig. Az érménél a fej feketének, az írás fehérnek számít. Bármely egyes helyen 100 próbából körülbelül 95-ször a színes sávban van. Ami 100 fölé vagy −100 alá megy, azt levágtuk."
+      },
+      "rules": {
+        "title": "A nyolc szabály",
+        "case": "Fent: {{left}}, {{here}}, {{right}}. Alatta: {{below}}.",
+        "black": "fekete",
+        "white": "fehér"
+      },
+      "play": {
+        "title": "A nyolc szabály beállítása",
+        "hint": "Nyomjon meg egy szabályt, és a válasza megfordul. Mely számok látszanak véletlennek?",
+        "again": "Új első sor sorsolása",
+        "known": "Ismert számok",
+        "start": "Első sor",
+        "start_one": "Egy fekete cella",
+        "start_lot": "Kisorsolt",
+        "rule": "Szám",
+        "rule_hint": "A fekete válaszok alatti számok összege adja a számot.",
+        "rows": "Sorok a képen",
+        "rows_hint": "Csak azt változtatja, mennyi látszik a mintából.",
+        "last_tile": "Fekete cellák a kép utolsó sorában",
+        "all_tile": "Fekete cellák az egész képen",
+        "middle_tile": "Feketék a középső oszlop első {{cells}} cellájában",
+        "status": {
+          "so": "{{rule}}. számú készlet: a középső oszlopban {{cells}} cellából {{black}} fekete.",
+          "still": "Az alsó felében már nem vált színt.",
+          "repeats": "Az alsó felében {{steps}} soronként ismétlődik.",
+          "never": "Ismétlődés nem található benne, pedig semmit sem sorsoltunk.",
+          "never_lot": "Ismétlődés nem található benne. Itt azonban már az első sort is kisorsoltuk."
+        }
+      },
+      "sweet": {
+        "answer": "Valódi véletlent nem teremtenek: ugyanaz a nyolc szabály és ugyanaz az első sor mindig ugyanazt a képet adja. A 30-as középső oszlopa azonban alig különböztethető meg a véletlentől. Egyetlen fekete cellából indulva az első 1000 cellájából 481 lesz fekete, és ez az oldal nem talál benne ismétlődést. A bal szélen viszont a minta szabályosan csíkos marad.",
+        "tests": "Stephen Wolfram, akitől a számozás származik, tovább számolt. A középső oszlop első milliárd cellájából {{black}} fekete, és ott nem ismétlődik. Mathematica nevű programja régebben a 30-asból vett véletlen számokat. Moshe Sipper és Marco Tomassini az összes oszlopot egyszerre vette. Így a 30-as az egyik próbájukon rosszul szerepelt.",
+        "open": "Kevés a bizonyított dolog. Senki sem tudja, hogy a középső oszlop egyszer mégis ismétlődni kezd-e, és hogy hosszú távon a két szín egyforma gyakori-e. Wolfram 2019-ben három ilyen kérdésre összesen {{prize}} dollárt ajánlott fel. Azt is leírja, amit Erica Jen 1986-ban megmutatott: nincs két olyan oszlop, amely egyaránt ismétlődésbe torkollik.",
+        "few": "A legtöbb szám szelíd. Egy fekete cellából indulva ez az oldal a 256 számból csak 13-nál nem talál ismétlődést a középső oszlopban. Ezek közül ötnél az oszlop szinte végig egyszínű. Marad nyolc: a 30-as és a 45-ös, továbbá mindkettő tükrözve, felcserélt színekkel, és a kettő együtt. Az, hogy félig fekete, nem elég. Az 50-esnél a középső oszlop minden sorban színt vált.",
+        "shell": "A Conus textile nevű kúpcsiga házán a 30-ashoz hasonló minta van. Ebből nem következik, hogy a csiga ilyen szabályok szerint színez."
+      },
+      "model": {
+        "intro": "Egy sor minden cellája egyszerre vált, és mindegyik csak önmagát és két szomszédját látja. Stephen Wolfram 1983-ban írta le és számozta meg ezeket a szabálykészleteket. Elemi sejtautomatáknak hívják őket.",
+        "number": "A nyolc eset mindegyikének van egy sorszáma 0-tól 7-ig. Ha a válasza fekete, 2-nek ennyiedik hatványát éri. Az összeg a készlet száma. A 30-asnál ez 16 + 8 + 4 + 2.",
+        "thirty": "A 30-as egy mondatban: az új cella fekete, ha vagy a bal oldali fekete, vagy a másik kettő közül legalább az egyik, de nem mindkettő egyszerre.",
+        "ninety": "A 90-es kihagyja a középsőt: a cella akkor lesz fekete, ha a két szomszédja közül pontosan az egyik fekete. Ebből lesz a csipke. Hogy az n-edik sorban hány cella fekete, azt n kettes számrendszerben elárulja: 2 annyiadik hatványa, ahány egyes van benne. A kezdő sor a 0. sor.",
+        "others": "Egy fekete cellából a 110-es csak balra nő. Matthew Cook 2004-ben tette közzé a bizonyítást, hogy mindent ki tud számítani, amit egy számítógép, ha az első sort ehhez állítják be. A 184-es egyszerű forgalom. Ehhez sorsolja ki az első sort: a fekete cellák autók, és mindegyik jobbra lép, ha ott szabad a hely.",
+        "left_out": "A modellben csak két szín, két szomszéd és egy sor van. Többel jóval több szabálykészlet létezik.",
+        "conway_link": "Szabályok egy egész síkra, kettő helyett nyolc szomszéddal:",
+        "jam_link": "A 184-es forgalma nagyobb sebességgel és bambuló sofőrökkel:",
+        "runs_link": "Miről ismerhetők fel a valódi érmedobások:"
+      },
+      "computed": {
+        "starts": "Ha egy fekete cella áll az elején, a sor végtelen. A számítás olyan széles, amekkorára a minta nőhetett, és azon kívül minden egyszínű. A kisorsolt sornak 255 cellája van, mindegyik egyenlő eséllyel fekete vagy fehér. Ez egy gyűrű: az utolsó cella után újra az első jön. Sehol sincs kerekítés.",
+        "coin": "Ez a második kép színes sávja. A fejek többlete az írásokhoz képest n dobás után 100 próbából körülbelül 95-ször n négyzetgyökének kétszerese alatt marad. 1000 dobásnál ez 63. Aki benne marad, attól még nem bizonyítottan véletlen. Csak az árulja el magát, ami messze kifut belőle.",
+        "repeats": "Az oldal a középső oszlop 501–1000. cellájában keres ismétlődést, és minden olyat megtalál, amely legfeljebb 300 soron belül visszatér. Egy hosszabbat vagy későbbit nem venne észre.",
+        "sources": "Források: Wikipédia, „Elementary cellular automaton”, „Rule 30”, „Rule 90”, „Rule 110” és „Rule 184”; Stephen Wolfram, „Announcing the Rule 30 Prizes” (2019). Az érme sávja a szokásos közelítés."
+      },
+      "symbols": {
+        "N": "a szabálykészlet száma, 0-tól 255-ig",
+        "k": "az eset sorszáma, 0-tól 7-ig",
+        "s": "válasz a k. esetben: 1 a fekete, 0 a fehér",
+        "lmr": "a fölötte lévő bal, középső és jobb cella: 1 a fekete, 0 a fehér",
+        "below": "az alatta lévő új cella",
+        "xor": "vagy az egyik, vagy a másik, de nem mindkettő",
+        "or": "az egyik, a másik vagy mindkettő",
+        "B": "fekete cellák az n. sorban a 90-esnél",
+        "n": "sor, a kezdet a 0.",
+        "e": "egyesek száma n kettes számrendszerbeli alakjában",
+        "U": "fejek mínusz írások n dobás után",
+        "tosses": "dobások száma"
+      }
+    },
+    "checks": {
+      "cases": {
+        "eightrules": {
+          "thousand": {
+            "title": "1000-ből 481",
+            "setting": "30-as, az elején egy fekete cella.",
+            "reads": "A középső oszlop első 1000 cellájából 481 fekete.",
+            "why": "A középső oszlopot Wolfram számlálásával veti össze. 1000 sorban egyetlen hiba is továbbterjedne."
+          },
+          "ten_thousand": {
+            "title": "10 000-ből 5032",
+            "setting": "30-as, tízszer olyan messzire, mint az oldalon.",
+            "reads": "A középső oszlop első 10 000 cellájából 5032 fekete.",
+            "why": "Ugyanezt ellenőrzi sokkal hosszabb szakaszon, ahol egy ritka hiba is kiderülne."
+          },
+          "grown": {
+            "title": "19 fekete cella a 17. sorban",
+            "setting": "30-as, 18 sor a képen.",
+            "reads": "A 17. sorban 19 cella fekete.",
+            "why": "Egy egész sort ellenőriz, nem csak a közepét. A kezdő sor a 0. sornak számít."
+          },
+          "powers": {
+            "title": "Csipke: 64 a 63. sorban",
+            "setting": "90-es, 64 sor a képen.",
+            "reads": "A 63-ban kettes számrendszerben hat egyes van. 2 a hatodikon 64.",
+            "why": "Az egyesek szabályát ott ellenőrzi, ahol minden második cella fekete."
+          },
+          "universal": {
+            "title": "A 110-es számként olvasva",
+            "setting": "110-es, 10 sor a képen.",
+            "reads": "A 9. sor, a feketét 1-nek, a fehéret 0-nak olvasva, kettes számrendszerben 396 800.",
+            "why": "Egy sor minden celláját a helyén ellenőrzi, nem csak a számukat."
+          },
+          "lace": {
+            "title": "Csipke: 729 az egész képen",
+            "setting": "90-es, 64 sor a képen.",
+            "reads": "A 0. és a 63. közötti összes sor összege 3 a hatodikon, azaz 729.",
+            "why": "Mind a 64 sort egyszerre ellenőrzi.",
+            "step": "A 0-tól 63-ig számozott sorok éppen a hatjegyű kettes számrendszerbeli számok. Egy 0 változatlanul hagyja a darabszámot, egy 1 megduplázza. Így minden jegy 1 + 2 = 3-mal járul hozzá, hat jegy tehát 3 a hatodikon = 729."
+          }
+        }
+      },
+      "symbols": {
+        "eightrules_B": "fekete cellák az n. sorban",
+        "eightrules_n": "sor, a kezdet a 0.",
+        "eightrules_M": "feketék a középső oszlop első c cellájában",
+        "eightrules_c": "cellák száma felülről számolva",
+        "eightrules_Z": "az n. sor kettes számrendszerbeli számként olvasva"
+      }
+    }
+  }
+}

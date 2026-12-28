@@ -1,0 +1,187 @@
+{
+  "experiments": {
+    "faradaywaves": {
+      "at": {
+        "dish": "Eine flache Schale mit Wasser steht auf einem Rüttler, der sie viele Male in der Sekunde auf und ab bewegt. Bei schwachem Rütteln bleibt das Wasser glatt. Wird es stärker, stehen plötzlich feine Wellen darauf, oft in einem regelmässigen Muster.",
+        "slow": "Hier läuft alles in Zeitlupe. Achten Sie auf einen einzelnen Wellenberg: Nach einem Auf und Ab der Schale ist er ein Tal, und erst nach dem zweiten ist er wieder ein Berg.",
+        "glass": "Dieselben Wellen lassen sich als feine Streifen auf dem Wein sehen, wenn das Glas klingt."
+      },
+      "views": {
+        "scene": "Die gerüttelte Schale aufgeschnitten und ihre Oberfläche von oben, im selben Augenblick",
+        "traces": "Vier Takte der Schale und darunter zwei Schwünge eines Wellenbergs",
+        "limit": "Wie stark man rütteln muss, damit Wellen wachsen, je nach Takt",
+        "trick": "Was das Rütteln einer Welle gibt und nimmt: im halben und im ganzen Takt"
+      },
+      "scene": {
+        "side": "von der Seite",
+        "above": "von oben"
+      },
+      "traces": {
+        "dish": "Schale: viermal auf und ab",
+        "ripple": "Welle an einem Ort: zweimal"
+      },
+      "limit": {
+        "up": "Rütteln (g)",
+        "across": "Takte je Sekunde"
+      },
+      "trick": {
+        "half": "Welle im halben Takt: es kommt nur hinzu",
+        "full": "Welle im ganzen Takt: es hebt sich auf"
+      },
+      "play": {
+        "title": "Rütteln, bis Wellen stehen",
+        "hint": "Stellen Sie ein, wie stark und wie schnell gerüttelt wird. Die Änderung wirkt sofort: Die Wellen wachsen oder verebben von dort aus, wo sie gerade sind.",
+        "skip": "{{shakes}} Takte weiter",
+        "liquid": "In der Schale",
+        "liquids": {
+          "water": "Wasser",
+          "thin": "dünnes Öl",
+          "thick": "dickeres Öl"
+        },
+        "just": "Knapp über die Schwelle",
+        "shake": "Rütteln",
+        "shake_hint": "die grösste Beschleunigung der Schale; 1 g ist so viel wie die Schwerkraft der Erde",
+        "hz": "Takte je Sekunde",
+        "hz_hint": "wie oft die Schale in einer Sekunde ganz auf und ab geht",
+        "depth": "Tiefe",
+        "depth_hint": "wie hoch die Flüssigkeit steht",
+        "ripple": "Wellen schwingen mit",
+        "wave": "Von Berg zu Berg",
+        "limit": "Schwelle",
+        "stroke": "Schale bewegt sich um",
+        "damping": "Reibung allein halbiert in",
+        "caption": "Aufgeschnitten und von oben, im selben Augenblick und Massstab. Zeitlupe: {{pace}} Takte je Sekunde statt {{hz}}. Der Weg der Schale ist vergrössert. Von oben hat jeder Berg die eine Farbe, jedes Tal die andere.",
+        "patterns": {
+          "water_squares": "Quadrate auf Wasser sah Rayleigh 1883 bei 31 Takten je Sekunde; für andere Takte nimmt die Seite sie an.",
+          "thin_hexagons": "Sechsecke sah man in solchem Öl knapp über der Schwelle unter 25 Takten je Sekunde.",
+          "thin_squares": "Quadrate sah man in solchem Öl knapp über der Schwelle ab 25 Takten je Sekunde.",
+          "thick_hexagons": "Sechsecke sah man in solchem Öl knapp über der Schwelle unter 25 Takten je Sekunde.",
+          "thick_squares": "Quadrate sah man in solchem Öl knapp über der Schwelle zwischen 25 und 50 Takten je Sekunde.",
+          "thick_stripes": "Streifen sah man in solchem Öl knapp über der Schwelle über 50 Takten je Sekunde."
+        },
+        "traces_caption": "Oben die Schale, unten die Welle an einem festen Ort. Die Punkte zeigen, wo beide gerade sind; die Höhen sind nicht massstäblich.",
+        "limit_caption": "In der farbigen Fläche wachsen Wellen, darunter bleibt es glatt. Der Punkt ist Ihr Rütteln. Unter 0.03 g läuft die Linie dem Rand entlang.",
+        "limit_measured": "Die Kästchen sind gemessen, abgelesen aus einem Diagramm von Kudrolli und Gollub.",
+        "status": {
+          "ready": "Noch steht die Schale still, und die Oberfläche ist so gut wie glatt.",
+          "growing": "Takte der Schale: {{shakes}}. Schwünge der Wellen: {{swings}}. Die Wellen wachsen, in je {{double}} Takten auf das Doppelte.",
+          "full": "Takte der Schale: {{shakes}}. Schwünge der Wellen: {{swings}}. Die Wellen stehen hoch; hier hält die Seite ihr Wachsen an.",
+          "fading": "Takte der Schale: {{shakes}}. Schwünge der Wellen: {{swings}}. Die Wellen verebben: Zum Wachsen braucht es mehr als {{limit}} g.",
+          "flat": "Takte der Schale: {{shakes}}. Die Oberfläche bleibt so gut wie glatt: Für Wellen braucht es mehr als {{limit}} g."
+        }
+      },
+      "model": {
+        "intro": "Wer mit der Schale mitfährt, merkt, dass das Wasser im Takt schwerer und leichter wird, wie man selbst in einem Lift, der anfährt und bremst. Am schwersten ist es, wenn die Schale unten umkehrt. Das Gewicht ist es, was einen Wellenberg wieder nach unten zieht. Das Rütteln stösst die Welle also nicht an, es ändert im Takt, wie stark sie zurückgezogen wird.",
+        "oscillator": "Die Höhe einer kleinen Welle schwingt wie ein Gewicht an einer Feder, deren Kraft im Takt der Schale stärker und schwächer wird. Reibung zehrt daran.",
+        "own": "So schnell schwingt eine Welle von selbst. Schwerkraft und Oberflächenspannung ziehen sie glatt, beide umso stärker, je kürzer sie ist. Von allen Wellen wächst zuerst jene, deren eigenes Schwingen gerade der halbe Takt ist.",
+        "lengths": "In 3 mm tiefem Wasser sind das bei 60 Takten je Sekunde Wellen von 8.5 mm, von Berg zu Berg gemessen. Bei 20 Takten sind es 20.0 mm, bei 100 Takten 5.9 mm. Die Schale selbst bewegt sich auf der Seite zu Beginn nur um 0.03 mm aus ihrer Mitte.",
+        "threshold": "So stark muss man mindestens rütteln. Darunter nimmt die Reibung mehr weg, als das Rütteln gibt, und die Oberfläche bleibt glatt.",
+        "friction": "Auf der Seite sind das für 3 mm Wasser bei 60 Takten je Sekunde 0.13 g, für das dünne Öl 1.37 g und für das dickere 3.5 g. Auch der Boden bremst: Bei 20 Takten je Sekunde braucht Wasser von 2 mm Tiefe 0.17 g, solches von 10 mm nur 0.015 g.",
+        "patterns": "Ob Streifen, Quadrate oder Sechsecke entstehen, sagt dieses Modell nicht. Die Seite zeichnet, was Arshad Kudrolli und Jerry Gollub 1996 in 3 mm tiefem Silikonöl knapp über der Schwelle sahen; die Grenzen zwischen den Mustern sind ungefähr. Bei viel stärkerem Rütteln wurde daraus ein Durcheinander, das die Seite nicht zeigt.",
+        "history": "Michael Faraday beschrieb den halben Takt 1831. Ludwig Matthiessen widersprach ihm später, und Lord Rayleigh zählte 1883 nach: Der Stab unter dem Wasser machte 31 Takte je Sekunde, das Wasser 15.5 Schwünge. Aus der Länge der Wellen und der Tiefe, nur 0.68 mm, errechnete er aber 20.8 statt 15.5. Er vermutete die Reibung. Unser Modell gibt für seine Masse dieselbe zu hohe Zahl: Für so dünne Schichten taugt es schlecht."
+      },
+      "computed": {
+        "closed": "Der halbe Takt ist nicht vorausgesetzt: In unseren Tests wird die erste Gleichung Schritt für Schritt gerechnet, und die wachsende Welle steht nach jedem Takt kopfüber da. Auf der Seite selbst stehen Näherungen erster Ordnung, für kleine Wellen und dünne Flüssigkeiten.",
+        "damping": "Die Reibung hat drei Teile: am Boden, in der ganzen Flüssigkeit und an der Oberfläche. Die Formel stammt von Hanns Walter Müller und Mitarbeitern.",
+        "growth": "So rasch wachsen die Wellen, wenn dieses r über null liegt; sonst verebben sie. Beim Doppelten der Schwelle wachsen sie so schnell, wie die Reibung allein sie dämpfen würde.",
+        "tested": "Für das dünne Öl liegt die Schwelle an vier Stellen, die wir aus Kudrollis und Gollubs Diagramm abgelesen haben, höchstens 5 % neben der Messung. Für das dickere fehlt uns eine Messung; gegen die volle Rechnung für tiefes Öl kommt sie bis gut 8 % zu tief heraus. Dichte und Oberflächenspannung der Öle sind die eines ähnlichen Silikonöls.",
+        "chosen": "Wie hoch die Wellen am Ende werden, sagt die Rechnung nicht. Die Seite hält sie bei einem Zwölftel ihrer Länge an und lässt sie aus einem Zittern von einem Zwanzigstel dieser Höhe wachsen. Beides ist gewählt.",
+        "left_out": "Weggelassen sind der Rand der Schale und die Wellen, die er aussendet, ein Film auf dem Wasser, abspringende Tropfen und alles, was bei Rütteln weit über der Schwelle geschieht."
+      },
+      "sweet": {
+        "answer": "Weil das Rütteln einer Welle bei jedem halben Schwung hilft. Sie sinkt vom Berg zurück, wenn das Wasser gerade schwer ist, und schwingt weiter ins Tal, wenn es leicht ist. Das passt zweimal in einen Schwung: einmal für den Berg, einmal für das Tal. Ein Schwung braucht also zwei Takte.",
+        "why": "Ob die Oberfläche von oben oder von unten zurückkehrt, ist dem Gewicht gleich; beides zieht es glatt. Darum kommt auf jeden halben Schwung ein ganzer Takt.",
+        "caption": "Zwei Takte lang. Über der Linie gibt das Rütteln der Welle Energie, unter der Linie nimmt es ihr welche.",
+        "full": "Eine Welle im ganzen Takt bekäme in dieser Näherung so viel, wie sie verliert. Ganz ausgeschlossen ist sie nicht: In sehr dünnen Schichten, wo der Boden stark bremst, hat man auch Wellen im ganzen Takt gesehen.",
+        "start": "Von einer vollkommen glatten Oberfläche käme nichts in Gang, denn das Rütteln verstärkt nur, was schon da ist. In Wirklichkeit zittert das Wasser immer ein wenig.",
+        "pumping": "Zweimal ziehen in jeder Schwingung, mit der eigenen Hand:",
+        "chladni": "Muster auf einer Platte, die im Takt des Antriebs schwingt:",
+        "kapitza": "Rütteln von unten kann auch festhalten statt aufschaukeln:"
+      },
+      "symbols": {
+        "zeta": "Höhe der Welle über dem glatten Stand",
+        "sigma": "Dämpfung durch Reibung",
+        "omega0": "eigenes Schwingen der Welle ohne Reibung, 2π mal die Schwünge je Sekunde",
+        "a": "grösste Beschleunigung der Schale",
+        "k": "Wellenzahl, 2π geteilt durch die Länge der Welle",
+        "h": "Tiefe der Flüssigkeit",
+        "Omega": "Takt der Schale, 2π mal die Takte je Sekunde",
+        "t": "Zeit",
+        "g": "Fallbeschleunigung, 9.81 m/s²",
+        "T": "Oberflächenspannung",
+        "rho": "Dichte der Flüssigkeit",
+        "ac": "Schwelle: kleinste Beschleunigung, bei der Wellen wachsen",
+        "X1": "Anteil der Reibung am Boden",
+        "X2": "Anteil der Reibung in der ganzen Flüssigkeit",
+        "X3": "Anteil der Reibung an der Oberfläche",
+        "eps": "Zähigkeit im Vergleich zum Schwung der Welle, eine reine Zahl",
+        "nu": "Zähigkeit geteilt durch die Dichte",
+        "c": "Einfluss der Tiefe, 1 in tiefer Flüssigkeit",
+        "r": "Wachstum der Wellen: Ihre Höhe geht wie e hoch r mal Zeit"
+      }
+    },
+    "checks": {
+      "cases": {
+        "faradaywaves": {
+          "half": {
+            "title": "Rayleighs Zählung: 15.5 von 31",
+            "setting": "Rayleighs Stab: 31 Takte je Sekunde. Der Knopf stellt 2 mm Tiefe ein, die kleinste der Seite; sein Wasser war 0.68 mm tief.",
+            "reads": "Rayleigh: Die Wellen schwingen 15.5-mal je Sekunde, genau halb so oft wie der Stab.",
+            "why": "Prüft die gezeichnete Welle: Gezählt wird, wie oft sie in zwei Sekunden nach oben durch die glatte Lage geht. Erlaubt: 10⁻⁹."
+          },
+          "reckoned": {
+            "title": "Rayleighs Rechnung: 20.8 Schwünge je Sekunde",
+            "setting": "Wellen von 8.48 mm Länge auf 0.681 mm tiefem Wasser, ohne Reibung. Der Knopf stellt Rayleighs Takt und 2 mm Tiefe ein.",
+            "reads": "Rayleigh: Aus Länge und Tiefe ergeben sich 20.8 Schwünge je Sekunde; es hätten 15.5 sein sollen, wohl wegen der Reibung.",
+            "why": "Prüft die Formel für das eigene Schwingen mit Schwerkraft, Oberflächenspannung und Tiefe: 20.9. Sie prüft die Rechnung, nicht die Natur. Erlaubt: 0.5 %, weil er Oberflächenspannung und Schwerkraft etwas anders ansetzte."
+          },
+          "slowest": {
+            "title": "Die langsamste Welle auf Wasser: 1.7 cm",
+            "setting": "10 mm tiefes Wasser, 27 Takte je Sekunde: das Doppelte von 0.23 m/s geteilt durch 1.7 cm.",
+            "reads": "Wikipedia: Auf Wasser laufen Wellen von 1.7 cm am langsamsten, mit 0.23 m/s.",
+            "why": "Prüft, welche Welle die Seite zu einem Takt wählt, dort, wo Schwerkraft und Oberflächenspannung gleich viel ausmachen: 17.1 mm. Erlaubt: 2 %, denn die Quelle gibt nur zwei Ziffern."
+          },
+          "oil": {
+            "title": "Die Schwelle in dünnem Öl: 1.41 g",
+            "setting": "Silikonöl von 0.1 cm²/s, 3 mm tief, 60 Takte je Sekunde.",
+            "reads": "Kudrolli und Gollub, Abbildung 2: Unter der untersten Linie bleibt die Oberfläche glatt. Müller und Mitarbeiter geben die drei Teile der Reibung an.",
+            "why": "Prüft Reibung und Schwelle gegen eine Messung: 1.37 g. Erlaubt: 5 %. Den Wert 1.41 g haben wir selbst aus dem gedruckten Diagramm abgelesen, auf etwa 3 % genau."
+          },
+          "growth": {
+            "title": "Wie rasch die Wellen wachsen: 3.44 je Sekunde",
+            "setting": "Der Anfang der Seite: Wasser, 3 mm tief, 60 Takte je Sekunde, 0.5 g.",
+            "reads": "Clamond und Rajchenbach: Die Wellen wachsen mit Fω/4 weniger der Dämpfung σ, wenn sie genau zum halben Takt passen.",
+            "why": "Prüft das Wachsen der Wellen über 20 Takte auf der Seite gegen die von Hand eingesetzte Formel. Erlaubt: 10⁻⁹.",
+            "step": "Ihr F ist hier a·k·tanh(kh)/ω², weil auch die Oberflächenspannung zieht. Damit wird Fω/4 zu a·k·tanh(kh)/(4ω). Davon geht σ ab, die Summe der drei Teile der Reibung nach Müller mal ω/2. Die Länge der Welle, 8.5 mm, ist die der Seite."
+          },
+          "fed": {
+            "title": "Im halben Takt kommt immer etwas hinzu: ½",
+            "setting": "Eine Welle, die im halben Takt schwingt, über zwei Takte.",
+            "reads": "Wikipedia: Ändert sich eine Grösse mit etwa dem Doppelten der eigenen Frequenz, rastet die Schwingung darauf ein und nimmt Energie auf.",
+            "why": "Prüft die Zeichnung zum Trick: Im Mittel gibt das Rütteln die Hälfte des grössten Werts. Erlaubt: 10⁻⁹.",
+            "step": "Das zusätzliche Gewicht geht wie cos Ωt, das Fallen der Welle wie sin(2ωt + 90°). Im halben Takt ist 2ω gleich Ω, und das Produkt wird cos² Ωt. Es ist nie negativ, und sein Mittel ist ½."
+          }
+        }
+      },
+      "symbols": {
+        "faradaywaves_lambda": "Länge der Welle, von Berg zu Berg",
+        "faradaywaves_k": "Wellenzahl, 2π geteilt durch die Länge",
+        "faradaywaves_h": "Tiefe",
+        "faradaywaves_g": "Fallbeschleunigung",
+        "faradaywaves_T": "Oberflächenspannung",
+        "faradaywaves_rho": "Dichte",
+        "faradaywaves_sigma": "Dämpfung durch Reibung",
+        "faradaywaves_omega": "Schwingen der Welle, 2π mal die Schwünge je Sekunde",
+        "faradaywaves_a": "grösste Beschleunigung der Schale",
+        "faradaywaves_f": "Schwünge der Welle je Sekunde",
+        "faradaywaves_f0": "Takte der Schale je Sekunde",
+        "faradaywaves_lambdam": "Länge der langsamsten Welle",
+        "faradaywaves_cm": "ihre Geschwindigkeit",
+        "faradaywaves_ac": "Schwelle des Rüttelns",
+        "faradaywaves_r": "Wachstum der Wellen",
+        "faradaywaves_Omega": "Takt der Schale, 2π mal die Takte je Sekunde",
+        "faradaywaves_t": "Zeit"
+      }
+    }
+  }
+}

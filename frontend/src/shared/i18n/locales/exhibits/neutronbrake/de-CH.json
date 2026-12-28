@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "neutronbrake": {
+      "at": {
+        "neutron": "Ein Neutron, ein Baustein der Atomkerne ohne elektrische Ladung, fliegt durch einen Stoff und stösst dabei an einen Atomkern nach dem andern. Frisch aus einer Kernspaltung ist es mit rund 20 000 km/s unterwegs.",
+        "page": "Hier wählen Sie den Kern und sehen Stoss für Stoss zu. Von Blei prallt das Neutron fast so schnell ab, wie es kam. Der Kern des gewöhnlichen Wasserstoffs ist fast genau so schwer wie das Neutron: Trifft es ihn in der Mitte, bleibt es stehen, und der Kern fliegt an seiner Stelle weiter."
+      },
+      "view_hit": "Ein Neutron stösst an einen Atomkern",
+      "view_journey": "Energie des Neutrons nach jedem Stoss",
+      "view_transfer": "Abgegebener Anteil der Energie nach der Masse des Kerns",
+      "play": {
+        "title": "Stoss um Stoss",
+        "hint": "Lassen Sie das Neutron an Wasserstoff stossen und dann an Blei. Danach zielen Sie selbst: genau in die Mitte.",
+        "again": "Neues Neutron",
+        "end": "Ans Ende",
+        "nucleus": "Atomkern (Masse, Neutron = 1)",
+        "nuclei": {
+          "hydrogen": "Wasserstoff (1)",
+          "deuterium": "Schwerer Wasserstoff (2)",
+          "carbon": "Kohlenstoff (12)",
+          "oxygen": "Sauerstoff (16)",
+          "lead": "Blei (207)"
+        },
+        "way": "Wie das Neutron trifft",
+        "way_chance": "Zufällig",
+        "way_aimed": "Gezielt",
+        "offset": "Abstand von der Mitte",
+        "offset_hint": "0 trifft genau die Mitte; bei 1 würden sich die beiden Kugeln nur noch streifen. Gezielt trifft jeder Stoss gleich, was in Wirklichkeit niemand kann.",
+        "hits": "Stösse bisher",
+        "hits_hint": "Schieben Sie, um Stösse zu überspringen.",
+        "loss_tile": "Verlust je Stoss, im Mittel",
+        "loss_aimed_tile": "Verlust je Stoss",
+        "total_tile": "Stösse dieses Neutrons bis ans Ende",
+        "mean_tile": "Stösse im Mittel vieler Neutronen",
+        "status": {
+          "start": "Noch kein Stoss: {{energy}}, {{speed}} km/s. Bis zum Ende braucht dieses Neutron noch so viele Stösse: {{total}}.",
+          "flying": "Nach Stoss {{hits}} von {{total}}: {{energy}}, {{speed}} km/s. Das sind {{share}} % der Geschwindigkeit am Anfang.",
+          "thermal": "Nach Stoss {{hits}}, dem letzten: {{energy}}, {{speed}} km/s. Das Neutron gilt nun als gebremst: Es hat nicht mehr Energie, als zur Wärme eines Zimmers passt.",
+          "stopped": "Ein einziger Stoss, und das Neutron steht still. Seine ganze Energie hat jetzt der gleich schwere Kern."
+        }
+      },
+      "scene": {
+        "before": "Vorher",
+        "after": "Nachher",
+        "neutron": "Neutron",
+        "nucleus": "Kern:",
+        "caption": "Gestrichelt der Weg des Neutrons vor dem Stoss, ausgezogen die Wege danach, alle gleich lange Zeit gezeigt: Je kürzer eine Spur, desto langsamer. Vor jedem Stoss ist das Neutron wieder gleich schnell gezeichnet, wie langsam es auch schon ist. Je schwerer der Kern, desto grösser die Kugel; so aussehen tun Kerne nicht."
+      },
+      "journey": {
+        "hits": "Stösse",
+        "warm": "So warm wie ein Zimmer: 0.025 eV",
+        "caption": "Die Energie dieses Neutrons nach jedem Stoss; jede Linie nach oben ist tausendmal mehr. Blass, was noch kommt. Gestrichelt, wie es im Mittel vieler Neutronen hinuntergeht. Die Skala endet bei 0.001 eV; was darunter liegt, steht auf ihr.",
+        "caption_aimed": "Die Energie dieses Neutrons nach jedem Stoss; jede Linie nach oben ist tausendmal mehr. Blass, was noch kommt. Gezielt nimmt jeder Stoss denselben Anteil. Die Skala endet bei 0.001 eV; auch ein Neutron, das stillsteht, steht dort."
+      },
+      "transfer": {
+        "lost": "Abgegebene Energie bei einem Stoss",
+        "mass": "Masse des Kerns (Neutron = 1)",
+        "caption": "Ausgezogen: in der Mitte getroffen. Gestrichelt: im Mittel, wenn der Zufall trifft. H Wasserstoff, D schwerer Wasserstoff, C Kohlenstoff, O Sauerstoff, Pb Blei. Leichter als ein Wasserstoffkern ist kein Atomkern; der linke Teil gilt für Kugeln."
+      },
+      "sweet": {
+        "equal": "Es kommt nicht darauf an, dass der Kern schwer ist, sondern dass er gleich schwer ist. Nur dann kann ein Stoss dem Neutron alles nehmen. Ein hundertmal schwererer Partner nimmt ihm so wenig wie ein hundertmal leichterer, höchstens 4 %.",
+        "why": "Ein sehr schwerer Kern weicht kaum aus; das Neutron prallt ab wie ein Ball von der Wand. Ein sehr leichter Partner spritzt weg und kann nur wenig mitnehmen. Beim gleich schweren tauschen die beiden ihre Rollen, wie zwei Billardkugeln: Die eine bleibt liegen, die andere rollt weiter.",
+        "count": "So viele Stösse braucht ein Neutron in diesem Modell im Mittel, bis es gebremst ist: 19 an Wasserstoff, 26 an schwerem Wasserstoff, 116 an Kohlenstoff, 152 an Sauerstoff, 1890 an Blei."
+      },
+      "model": {
+        "push": "Bei einem elastischen Stoss bleiben Impuls und Bewegungsenergie der beiden zusammen gleich. Wie viel davon das Neutron abgibt, hängt nur von zweierlei ab: wie schwer der Kern ist und wie nahe an der Mitte es ihn trifft.",
+        "kept": "So viel seiner Energie behält das Neutron: am wenigsten, wenn es die Mitte trifft (b = 0), alles, wenn es nur streift (b = 1). Bei gleicher Masse ist α null, bei Blei 0.98.",
+        "chance": "In einem Stoff zielt niemand. Das Neutron trifft jede Stelle der Kernscheibe gleich wahrscheinlich, und so ist jeder Verlust zwischen null und dem grössten möglichen gleich wahrscheinlich.",
+        "mean": "Im Mittel geht die Hälfte des grösstmöglichen Verlusts weg: an Wasserstoff 50 % der Energie, an Kohlenstoff 14 %, an Blei knapp 1 %.",
+        "water": "Wasser bremst also seines Wasserstoffs wegen: Zwei von drei seiner Atome sind welche. Die Sauerstoffkerne nehmen dem Neutron im Mittel nur 11 % je Stoss. Auch Paraffin und viele Kunststoffe enthalten viel Wasserstoff.",
+        "real": "Ganz so machtlos wie hier ist ein schwerer Kern in Wirklichkeit nicht. Ein schnelles Neutron kann ihn anregen und dabei viel mehr Energie verlieren als beim blossen Abprallen. Ist es dafür zu langsam geworden, bleibt nur das Abprallen.",
+        "caught": "Gebremst heisst nicht verschwunden: Auch ein langsames Neutron fliegt weiter, bis ein Kern es einfängt. Und die Seite zählt Stösse, nicht Zentimeter; wie weit es zwischen zweien fliegt, ist je nach Stoff verschieden.",
+        "to_cradle": "Gleich schwere Kugeln, die einander alles weitergeben:",
+        "to_reactor": "Was Neutronen in einem Reaktor tun:",
+        "to_shielding": "Gegen andere Strahlung hilft Blei sehr wohl:"
+      },
+      "computed": {
+        "system": "Hier läuft keine Differentialgleichung, nur eine Rechnung nach der andern: Jeder Stoss multipliziert die Energie mit dem Anteil, der bleibt. b² zieht der Zufall gleichmässig zwischen 0 und 1. Gezählt wird von 2 MeV bis höchstens 0.025 eV, auf den achtzigmillionsten Teil.",
+        "decrement": "Weil sich die Anteile multiplizieren, zählt man mit Logarithmen: ξ ist, um wie viel der Logarithmus der Energie je Stoss im Mittel sinkt. Für Wasserstoff (α = 0) ist ξ = 1, für Blei 0.0096.",
+        "count": "N ist die übliche Formel; für Wasserstoff gibt sie 18.2. Im Mittel sind es etwas mehr, weil der letzte Stoss meist über das Ziel hinausschiesst: 19.2. Der Zusatz ist hier nie grösser als ein Stoss.",
+        "halving": "Eine Falle: An Wasserstoff halbiert ein Stoss die Energie im Mittel, und wer rund 26-mal halbiert, ist am Ziel. Trotzdem reichen im Mittel 19 Stösse, denn einzelne Volltreffer nehmen fast alles und sparen viele andere.",
+        "drawn": "Glatte Kugeln sind das Bild. Dass bei echten Kernen jeder Verlust bis zum grössten gleich wahrscheinlich ist, gilt, solange das Neutron vom gemeinsamen Schwerpunkt aus gesehen in alle Richtungen gleich oft abprallt. Davon geht die Seite bei jeder Energie aus. Die Massen sind auf ganze Neutronenmassen gerundet.",
+        "left_out": "Weggelassen: dass ein Neutron schwere Kerne anregen und eingefangen werden kann, dass die Kerne sich selbst bewegen, was am Schluss des Weges zählt, und dass der Wasserstoff im Wasser in Molekülen gebunden ist."
+      },
+      "symbols": {
+        "energies": "Energie des Neutrons vor und nach dem Stoss",
+        "E": "Energie des Neutrons vor dem Stoss",
+        "b": "Abstand von der Mitte, 0 bis 1 (1: gestreift)",
+        "alpha": "kleinster Anteil der Energie, der bleiben kann",
+        "A": "Masse des Kerns in Neutronenmassen",
+        "loss": "Energieverlust je Stoss, im Mittel",
+        "xi": "mittlere Abnahme von ln E je Stoss",
+        "N": "Zahl der Stösse nach der üblichen Formel",
+        "mean": "Zahl der Stösse im Mittel vieler Neutronen",
+        "ends": "Energie am Anfang und am Ziel"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "neutronbrake_E": "Energie des Neutrons vor dem Stoss",
+        "neutronbrake_A": "Masse des Kerns in Neutronenmassen",
+        "neutronbrake_loss": "Energieverlust je Stoss, im Mittel",
+        "neutronbrake_xi": "mittlere Abnahme von ln E je Stoss",
+        "neutronbrake_N": "Zahl der Stösse nach der üblichen Formel",
+        "neutronbrake_mean": "Zahl der Stösse im Mittel vieler Neutronen",
+        "neutronbrake_ends": "Energie am Anfang und am Ziel",
+        "neutronbrake_v": "Geschwindigkeit des Neutrons vor und nach dem Stoss",
+        "neutronbrake_speed": "Geschwindigkeit des Neutrons",
+        "neutronbrake_joule": "Energie des Neutrons (0.025 eV = 4.0·10⁻²¹ J)",
+        "neutronbrake_m": "Masse des Neutrons"
+      },
+      "cases": {
+        "neutronbrake": {
+          "kick": {
+            "title": "Zurück von Blei",
+            "setting": "Blei, gezielt in die Mitte, ein Stoss.",
+            "reads": "Der Kern ist 207-mal so schwer. Das Neutron behält 206/208 seiner Geschwindigkeit, 99 %, und fliegt zurück.",
+            "why": "Prüft den Stoss an der Formel für zwei Kugeln, die sich in der Mitte treffen. Der Betrag allein: Das Neutron kehrt um."
+          },
+          "half": {
+            "title": "Die Hälfte an Wasserstoff",
+            "setting": "Wasserstoff, zufällig getroffen.",
+            "reads": "Im Mittel verliert das Neutron die halbe Energie.",
+            "why": "Prüft den mittleren Verlust an der Vorlesung des MIT, die ihn aus der gleichmässigen Verteilung gewinnt."
+          },
+          "hydrogen": {
+            "title": "18 Stösse an Wasserstoff",
+            "setting": "Wasserstoff, zufällig getroffen; die übliche Formel.",
+            "reads": "Von 2 MeV auf 0.025 eV: ln 80 000 000 = 18.2, durch ξ = 1.",
+            "why": "Prüft die übliche Zahl der Stösse an Wikipedias Tabelle, die ganze Stösse angibt."
+          },
+          "carbon": {
+            "title": "114 Stösse an Kohlenstoff",
+            "setting": "Kohlenstoff, zufällig getroffen; die übliche Formel.",
+            "reads": "Mit A = 12 ist ξ = 0.158, und 18.2 durch 0.158 gibt 115.3.",
+            "why": "Prüft die Formel für ξ. Die Tabelle rechnet mit ξ = 0.1589 und kommt darum auf gut einen Stoss weniger."
+          },
+          "slow": {
+            "title": "Das Ziel als Geschwindigkeit",
+            "setting": "Ein Neutron von genau 0.025 eV. Einzustellen gibt es nichts.",
+            "reads": "Aus der Energie und der Masse folgt die Geschwindigkeit: 2.19 km/s.",
+            "why": "Prüft die Umrechnung von Energie in Geschwindigkeit, die in der Statuszeile steht."
+          },
+          "mean": {
+            "title": "Ein Stoss mehr als üblich",
+            "setting": "Wasserstoff, zufällig getroffen, im Mittel vieler Neutronen.",
+            "reads": "Genau ein Stoss kommt zu ln 80 000 000 = 18.2 hinzu: 19.2.",
+            "why": "Prüft den Zusatz zur üblichen Formel dort, wo er sich von Hand ausrechnen lässt.",
+            "step": "Bei gleicher Masse ist E′/E gleichmässig zwischen 0 und 1 verteilt. Dann fallen die Stösse, der Reihe nach auf ln E aufgetragen, wie zufällige Ereignisse mit im Mittel einem je Einheit. Oberhalb des Ziels liegen also im Mittel 18.2, und dazu kommt der Stoss, der es unterschreitet."
+          }
+        }
+      }
+    }
+  }
+}

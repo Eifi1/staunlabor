@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "exitcrowd": {
+      "view_room": "La salle vue d’en haut : 120 personnes en cercles, la porte à droite",
+      "view_out": "Combien sont dehors, au fil du temps",
+      "view_paces": "Le temps que mettent 120 personnes selon l’allure que chacune voudrait",
+      "view_pillars": "Le temps que mettent 120 personnes avec un pilier devant la porte, selon sa distance",
+      "at": {
+        "crowd": "Vous voyez une salle d’en haut. Chaque cercle est une personne, large comme ses épaules. Toutes veulent sortir par la porte de droite, et plus la couleur est forte, plus la personne est pressée.",
+        "try": "Laissez d’abord tout le monde marcher tranquillement, puis vite, puis courir. Quand la salle est-elle vide le plus tôt ? Placez ensuite un pilier devant la porte."
+      },
+      "room": {
+        "caption": "Qui a passé la porte devient gris. La largeur de la porte est indiquée à côté."
+      },
+      "out": {
+        "axis_time": "secondes",
+        "axis_out": "personnes dehors",
+        "caption": "Chaque marche est quelqu’un qui sort. Où la ligne reste plate, tout est bloqué. En fin, derrière : le dernier essai arrivé à son terme."
+      },
+      "paces": {
+        "axis_pace": "allure voulue, m/s",
+        "axis_time": "secondes jusqu’à ce que tous soient dehors"
+      },
+      "pillars": {
+        "axis_gap": "distance du pilier à la porte, m",
+        "middle": "pilier au milieu",
+        "aside": "pilier sur le côté"
+      },
+      "play": {
+        "title": "Tout le monde dehors",
+        "hint": "Changez l’allure et comparez avec l’essai précédent. Mélanger place d’autres personnes.",
+        "again": "Mélanger",
+        "pace": "Allure que chacun voudrait",
+        "pace_hint": "1 m/s, c’est marcher tranquillement ; 5 m/s, c’est courir.",
+        "pillar": "Pilier devant la porte",
+        "pillars": {
+          "none": "Aucun",
+          "middle": "Au milieu",
+          "aside": "40 cm sur le côté"
+        },
+        "gap": "Espace libre entre le pilier et la porte",
+        "gap_hint": "Le pilier a 60 cm de diamètre.",
+        "status": {
+          "ready": "{{people}} personnes sont prêtes. Chacune veut aller vers la porte à {{pace}} m/s.",
+          "going": "Dehors : {{out}}, après {{time}} s.",
+          "stuck": "Depuis {{idle}} s, personne ne passe.",
+          "out": "Les {{people}} personnes sont dehors, après {{time}} s.",
+          "shut": "Dehors : {{out}}. Puis personne n’est passé pendant une minute : la porte est bouchée, l’essai s’arrête ici."
+        },
+        "out_tile": "Dehors",
+        "longest_tile": "Plus longue pause à la porte",
+        "drive_tile": "Force de chacun quand il n’avance plus",
+        "row_tile": "Combien doivent pousser en file pour que deux se touchent"
+      },
+      "sweet": {
+        "answer": "Parce que les gens se coincent devant la porte. Qui marche calmement garde ses distances et passe. Qui pousse est pressé contre les autres, et là où les corps frottent, plus personne ne se faufile facilement. Un arc de personnes reste alors un instant immobile devant la porte, jusqu’à ce que quelqu’un glisse au travers.",
+        "paces": "Dans ce modèle, 120 personnes mettent en moyenne {{slow}} s si chacune veut aller à 1 m/s, et seulement {{best}} s à 2 m/s. Si toutes veulent sortir à 5 m/s, il faut de nouveau {{fast}} s.",
+        "paces_caption": "Dix groupes à chaque allure : le point est leur moyenne, le trait montre leur dispersion.",
+        "drill": "On l’a essayé aussi avec des personnes. Une équipe de Pampelune a fait passer 85 étudiants par une porte large de 75 cm. Rapporté à tous, il a fallu {{calm}} ± {{calm_half}} s quand il était interdit de pousser, et {{pushing}} ± {{pushing_half}} s quand c’était permis avec mesure. Les deux plages se recouvrent, mais d’autres essais du même groupe ont montré la même chose. Ceux qui pouvaient y pousser allaient toutefois aussi plus vite vers la porte : ces essais ne séparent pas la hâte des poussées.",
+        "pillar": "Et un pilier devant la porte ? Dans ce modèle, chaque largeur de main compte. À 4 m/s, les 120 mettent en moyenne {{free}} s sans pilier. S’il se dresse à 80 cm du milieu de la porte, il faut {{near}} s. À 1 m de distance, seuls {{through}} groupes sur dix sortent en entier, et ceux-là mettent {{far}} s. Les trois chercheurs à l’origine du modèle écrivent que des piliers décalés sur le côté aident. Ici, un pilier à 40 cm à côté du milieu n’a pas apporté de gain net, et à 80 cm de la porte un groupe sur dix est resté coincé.",
+        "pillars_caption": "Dix groupes chaque fois, à 4 m/s. En tirets : la moyenne sans pilier. Où la porte s’est bouchée, seuls comptent les groupes sortis.",
+        "soldiers": "Avec des personnes, il en est resté peu. Dans plusieurs séries d’essais menées à Pampelune, dont une avec 180 soldats, un pilier n’a rien changé de notable au temps. D’autres ont trouvé un petit avantage. Ce que l’on voit ici est un modèle, pas un conseil pour une urgence."
+      },
+      "model": {
+        "intro": "Le modèle est de Dirk Helbing, Illés Farkas et Tamás Vicsek et date de 2000. Chaque personne y est un disque qui veut gagner la porte et garde ses distances avec les autres.",
+        "motion": "Chacun ajuste sa vitesse en une demi-seconde environ à l’allure qu’il voudrait. S’y ajoutent les forces des autres, des murs et du pilier.",
+        "two": "Entre deux personnes, une force les tient écartées et une autre les fait frotter. Tout n’est pas mécanique : à distance, c’est l’envie d’avoir de la place.",
+        "pair": "En haut : la mise à distance, qui croît vite quand on s’approche, et la pression des corps. En bas : le frottement. Pression et frottement n’agissent que si deux personnes se touchent, donc si d est plus petit que r.",
+        "touch": "Qui est arrêté et veut avancer pousse d’autant plus fort qu’il voudrait aller vite : 240 N à 1,5 m/s, 640 N à 4 m/s. À plusieurs en file, cela s’additionne.",
+        "row": "C’est le nombre de personnes qui doivent pousser en file pour que la première, immobile, soit touchée. À 1 m/s il en faut 13, à 4 m/s seulement 4. Voilà pourquoi les gens pressés frottent bien plus tôt.",
+        "wedge": "Devant la porte, tous poussent vers un même point. Ils s’y appuient les uns contre les autres comme les pierres d’un arc, et le frottement les retient. Les trois chercheurs n’ont trouvé l’effet qu’avec un frottement assez fort.",
+        "silo_link": "Les grains aussi s’appuient les uns sur les autres et sur la paroi :",
+        "queue_link": "Attendre sans bousculade, quand on passe l’un après l’autre :",
+        "jam_link": "Sur la route aussi, on reste bloqué alors que rien ne gêne :"
+      },
+      "computed": {
+        "steps": "La page calcule par pas de deux millièmes de seconde. À chaque pas, elle détermine toutes les forces sur chacune des 120 personnes, puis leurs vitesses, puis leurs positions.",
+        "euler": "D’abord la nouvelle vitesse à partir de l’accélération, puis la nouvelle position à partir de la nouvelle vitesse.",
+        "own": "Le poids, les forces et les largeurs d’épaules sont ceux des trois chercheurs. Ils avaient 200 personnes dans une salle de 15 m de long et de large, et chez eux la courbe se retourne déjà vers 1,5 m/s. Leur article ne dit pas comment les gens se placent au départ ni comment ils visent la porte et contournent le pilier : c’est un choix de cette page, comme la salle large de 10 m.",
+        "chaos": "Une telle cohue est chaotique : si quelqu’un part un millimètre plus loin, l’ordre et les moments des sorties changent. Un seul groupe dit donc peu de chose. Les courbes de la partie « Le tour » en réunissent dix chaque fois. Que la porte derrière le pilier se bouche tout à fait dépend même de la finesse du calcul.",
+        "left_out": "Beaucoup est laissé de côté : ici, personne ne tombe, personne n’est blessé, personne ne parle ni ne cède le passage, et tous ont le même poids et la même hâte. La couleur ne montre la pression subie que comme plus ou moins forte. Le modèle n’est pas vérifié pour des forces réelles."
+      },
+      "symbols": {
+        "m": "masse d’une personne, 80 kg",
+        "v": "vitesse",
+        "dv": "accélération",
+        "v0": "allure que chacun voudrait",
+        "e": "direction de la porte",
+        "tau": "temps pour prendre cette allure, 0,5 s",
+        "f": "forces des autres, des murs et du pilier",
+        "fn": "force qui tient deux personnes écartées",
+        "ft": "frottement, perpendiculaire à elle",
+        "r": "somme des deux rayons",
+        "d": "distance entre leurs centres",
+        "A": "force au moment du contact, 2000 N",
+        "B": "distance sur laquelle elle tombe à un bon tiers, 0,08 m",
+        "k": "résistance des corps à la pression",
+        "kappa": "intensité du frottement des corps",
+        "slip": "vitesse à laquelle ils glissent l’un contre l’autre",
+        "n": "personnes qui poussent en file, arrondi vers le haut",
+        "x": "position",
+        "dt": "un pas, 0,002 s"
+      }
+    },
+    "checks": {
+      "cases": {
+        "exitcrowd": {
+          "drive": {
+            "title": "240 N à 1,5 m/s",
+            "setting": "Chacun veut aller à 1,5 m/s.",
+            "reads": "Masse fois allure voulue, divisé par le temps d’ajustement.",
+            "why": "Vérifie avec quelle force pousse qui n’avance plus.",
+            "step": "La source donne l’équation du mouvement et les valeurs. Qui est immobile a une vitesse nulle, et il reste 80 · 1,5 / 0,5."
+          },
+          "space": {
+            "title": "À 2 m/s, il reste 15 cm d’espace",
+            "setting": "Chacun veut aller à 2 m/s.",
+            "reads": "La distance à laquelle la poussée et la mise à distance se valent.",
+            "why": "Vérifie qu’une personne seule ne touche pas encore celle de devant.",
+            "step": "Une personne pousse avec 80 · 2 / 0,5 = 320 N. La mise à distance part de 2000 N et tombe à un bon tiers tous les 8 cm : 0,08 · ln(2000/320) = 0,147 m."
+          },
+          "row": {
+            "title": "À 4 m/s, quatre suffisent pour que deux se touchent",
+            "setting": "Chacun veut aller à 4 m/s.",
+            "reads": "La force au contact, divisée par celle d’une seule personne.",
+            "why": "Vérifie pourquoi les gens pressés frottent plus tôt.",
+            "step": "Chacun pousse avec 80 · 4 / 0,5 = 640 N, et les forces en file s’additionnent. 2000 / 640 = 3,125 : trois ne suffisent pas, quatre oui."
+          },
+          "push": {
+            "title": "Un centimètre l’un dans l’autre : 3466 N",
+            "setting": "Rien à régler : c’est la force entre deux personnes qui se touchent.",
+            "reads": "La mise à distance et la pression des corps, ensemble.",
+            "why": "Vérifie la force que la page utilise à chaque pas d’après la formule de la source."
+          },
+          "pushing": {
+            "title": "Essai avec poussées : 32 s pour 85",
+            "setting": "Rien à régler : c’est l’essai avec des étudiants de la partie « Le tour ».",
+            "reads": "Nombre de personnes fois temps par personne.",
+            "why": "Vérifie le temps que la page tire de l’essai.",
+            "step": "La source donne 0,38 s par personne et 85 étudiants. Le produit fait 32,3 s."
+          },
+          "more": {
+            "title": "Pousser a coûté environ 19 % de temps en plus dans l’essai",
+            "setting": "Rien à régler : ce sont les moyennes des deux essais.",
+            "reads": "Temps par personne avec poussées, divisé par celui sans, moins un.",
+            "why": "Vérifie que pousser a aussi pris plus de temps avec des personnes. Les deux temps ont une marge d’erreur, l’écart n’est donc connu qu’en gros.",
+            "step": "La source donne 0,38 et 0,32 s par personne : 0,38 / 0,32 = 1,1875."
+          }
+        }
+      },
+      "symbols": {
+        "exitcrowd_F": "force avec laquelle on pousse",
+        "exitcrowd_m": "masse d’une personne, 80 kg",
+        "exitcrowd_v0": "allure que chacun voudrait",
+        "exitcrowd_tau": "temps pour prendre cette allure, 0,5 s",
+        "exitcrowd_A": "force au moment du contact, 2000 N",
+        "exitcrowd_B": "distance sur laquelle elle tombe à un bon tiers, 0,08 m",
+        "exitcrowd_fn": "force qui tient deux personnes écartées",
+        "exitcrowd_n": "personnes qui poussent en file, arrondi vers le haut",
+        "exitcrowd_k": "résistance des corps à la pression",
+        "exitcrowd_s": "espace qui reste entre deux personnes",
+        "exitcrowd_u": "de combien ils sont pressés l’un dans l’autre, 0,01 m",
+        "exitcrowd_T": "temps jusqu’à ce que tous soient dehors",
+        "exitcrowd_N": "nombre de personnes",
+        "exitcrowd_tp": "temps par personne avec poussées",
+        "exitcrowd_tc": "temps par personne sans poussées"
+      }
+    }
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "stallcurrent": {
+      "at": {
+        "motor": "Ein kleiner Elektromotor dreht eine Trommel. Er hängt an 12 V, und die Trommel zieht mit einem Drehmoment von 10 mN·m an seiner Welle. Zwei Backen können sie festhalten, ohne dass jemand den Strom abschaltet.",
+        "page": "Halten Sie die Welle fest und achten Sie auf drei Dinge: auf den Strom über dem Draht, auf den Balken, der zeigt, was aus den 12 V wird, und auf die Wicklung im Motor, die ihre Farbe wechselt. Die Uhr läuft so schnell wie in Wirklichkeit."
+      },
+      "view_motor": "Ein Motor an einer Stromquelle, mit Trommel und zwei Backen; darunter, wie sich die Spannung aufteilt und wie warm die Wicklung ist",
+      "view_chart": "Diagramm: Der Strom fällt geradlinig, je schneller der Motor dreht; am grössten ist er im Stillstand",
+      "view_warm": "Diagramm: Temperatur der Wicklung in den ersten zehn Sekunden; festgehalten an 12 V steigt sie bis 100 °C, drehend fast gar nicht",
+      "rpm": "U/min",
+      "scene": {
+        "winding": "Wicklung {{n}} °C",
+        "back": "Gegenspannung des Motors: {{n}} V",
+        "rest": "Rest, er treibt den Strom: {{n}} V"
+      },
+      "chart": {
+        "current": "Strom in Ampere, je nach Drehzahl",
+        "lasting": "auf Dauer erträglich: {{n}} A",
+        "axis_speed": "Umdrehungen in der Minute"
+      },
+      "warm": {
+        "held": "festgehalten, an 12 V",
+        "half": "festgehalten, an 6 V",
+        "turning": "drehend, an 12 V, Last 10 mN·m",
+        "axis": "Zeit in Sekunden",
+        "caption": "Temperatur der Wicklung in °C, vom kalten Motor an. Die durchgezogene Linie endet bei 100 °C, wo die Rechnung anhält."
+      },
+      "play": {
+        "title": "Festhalten und loslassen",
+        "hint": "Halten Sie den drehenden Motor fest und zählen Sie die Sekunden. Lassen Sie ihn beim nächsten Mal rechtzeitig los, oder halten Sie ihn bei weniger Spannung fest.",
+        "shaft": "Die Welle",
+        "shafts": {
+          "free": "frei",
+          "held": "festgehalten"
+        },
+        "volts": "Spannung der Quelle",
+        "load_mnm": "Last an der Welle",
+        "load_hint": "Bei rund {{n}} mN·m bliebe der Motor jetzt von selbst stehen.",
+        "caption": "Links die Stromquelle, in der Mitte der aufgeschnittene Motor mit seiner Wicklung, rechts die Trommel; sie dreht hier hundertmal langsamer als in Wirklichkeit. Je mehr Strom fliesst, desto schneller laufen die Striche auf den Drähten. Der unterste Balken zeigt, wie warm die Wicklung ist, bis zur höchsten erlaubten Temperatur von 100 °C.",
+        "chart_caption": "Je langsamer der Motor dreht, desto mehr Strom fliesst; ganz links steht er still. Der Punkt ist der Motor jetzt. Bleibt er über der gestrichelten Linie, wird die Wicklung mit der Zeit heisser als 100 °C.",
+        "not_soon": "nicht in der ersten Minute",
+        "too_hot": "über 100 °C",
+        "tiles": {
+          "in": "Aufgenommene Leistung",
+          "heat": "Davon Wärme in der Wicklung",
+          "out": "Davon für die Last",
+          "efficiency": "Wirkungsgrad",
+          "limit": "Vom kalten Motor bis 100 °C",
+          "settled": "Wicklung nach langer Zeit"
+        },
+        "status": {
+          "turning": "Der Motor dreht. Seine Gegenspannung hebt {{back}} von {{volts}} V auf, und es fliessen {{current}} A. Die Wicklung hat {{temp}} °C.",
+          "over": "Der Motor dreht, und es fliessen {{current}} A. Das ist mehr, als die Wicklung auf Dauer erträgt ({{lasting}} A). Sie hat {{temp}} °C und würde mit der Zeit heisser als {{limit}} °C.",
+          "held": "Die Welle steht, und es gibt keine Gegenspannung. Alle {{volts}} V treiben den Strom: {{current}} A. Daraus werden {{heat}} W Wärme, und die Wicklung hat {{temp}} °C.",
+          "cool": "Die Welle steht, und alle {{volts}} V treiben den Strom: {{current}} A. Daraus werden {{heat}} W Wärme. Die Wicklung hat {{temp}} °C; bei so wenig Spannung bliebe sie unter {{limit}} °C.",
+          "heavy": "Die Last ist zu gross: Der Motor steht, obwohl ihn niemand hält. Alle {{volts}} V treiben den Strom, {{current}} A, und daraus werden {{heat}} W Wärme. Die Wicklung hat {{temp}} °C.",
+          "limit": "{{time}} s nach dem kalten Start hat die Wicklung {{limit}} °C, mehr erlaubt das Datenblatt nicht. Hier hält die Seite an; von vorn beginnt der Motor wieder kalt."
+        }
+      },
+      "model": {
+        "intro": "In einem Motor bewegen sich Drähte durch das Feld eines Magneten. Dabei entsteht in ihnen eine Spannung, genau wie in einem Dynamo. Sie wirkt der Stromquelle entgegen und wächst mit der Drehzahl; darum heisst sie Gegenspannung. Nur was von der Spannung der Quelle übrig bleibt, treibt den Strom:",
+        "current": "Der Strom ist die übrige Spannung, geteilt durch den Widerstand. Bei 4494 Umdrehungen in der Minute macht dieser Motor 11.0 V Gegenspannung. Von 12 V bleibt 1.0 V übrig, und es fliessen 0.45 A.",
+        "held": "Steht die Welle, so gibt es keine Gegenspannung. Nun treiben alle 12 V den Strom durch den kleinen Widerstand von 2.18 Ω, und es fliessen 5.5 A, zwölfmal so viel wie mit der Last von 10 mN·m.",
+        "heat": "Strom erwärmt den Draht, durch den er fliesst. Die Wärme wächst mit dem Quadrat des Stroms: Zwölfmal so viel Strom macht hier rund 147-mal so viel Wärme.",
+        "square": "Dreht der Motor, so werden in der Wicklung 0.45 W zu Wärme, und 4.7 W gehen an die Last. Steht er, so bewegt er nichts mehr, und alle 66 W werden Wärme.",
+        "away": "Diese Wärme muss aus der Wicklung ins Gehäuse, und das geht langsam: Selbst bei 100 °C gibt die Wicklung nur 24 W weiter, während 51 W hinzukommen. Zu Beginn wird sie in jeder Sekunde um 17 °C wärmer, und nach 6.7 s sind im Modell 100 °C erreicht. Drehend käme sie auch nach langer Zeit nur auf 33 °C.",
+        "insulation": "Darum brennt ein blockierter Motor durch: Die Drähte der Wicklung sind gegeneinander isoliert, und zu heisse Isolation altert sehr rasch. Für diesen Motor nennt das Datenblatt 100 °C als höchste Temperatur; dort hält die Seite an. Was darüber geschieht, ist nicht gerechnet.",
+        "link_dynamo": "Dieselbe Spannung, diesmal erwünscht:"
+      },
+      "computed": {
+        "motor": "Der Motor stammt aus einem Katalog: ein RE 25 von maxon für 12 V, 130 g schwer, nach dem Datenblatt von 2005. Wie viel Strom er braucht, bestimmt seine Last:",
+        "load": "Das Drehmoment wächst mit dem Strom. Zur Last kommt die Reibung im Motor selbst; für sie allein braucht er 0.026 A. Er dreht gerade so schnell, dass dieser Strom fliesst. Reicht auch die ganze Spannung nicht dafür, bleibt er stehen.",
+        "copper": "Warmes Kupfer leitet schlechter. Bei 100 °C hat die Wicklung 29 % mehr Widerstand als bei 25 °C. Der Strom des stehenden Motors sinkt dadurch von 5.5 auf 4.3 A, und statt 128 mN·m Last hält ihn schon 99 mN·m an.",
+        "warms": "Zwei Speicher für Wärme, die Wicklung und das Gehäuse: Die Wärme des Stroms fliesst zuerst ins Gehäuse und dann in die Luft von 25 °C. Gerechnet wird in Schritten von höchstens 0.05 s.",
+        "sheet": "Aus dem Datenblatt kommen der Widerstand, das Drehmoment je Ampere, der Strom ohne Last und die Zahlen zur Wärme. Daraus errechnet das Modell den Strom, den die Wicklung auf Dauer erträgt, 1.25 A, und den besten Wirkungsgrad, 87 %. Beide stehen auch im Datenblatt; die Beispiele zum Nachrechnen vergleichen sie.",
+        "assumed": "Wie viel Wärme das Gehäuse speichert, sagt das Datenblatt nicht. Angenommen ist, es seien 130 g Eisen. Auf die ersten Sekunden hat das wenig Einfluss: Bis die festgehaltene Wicklung an 12 V auf 100 °C ist, wird das Gehäuse keine 2 °C wärmer.",
+        "left_out": "Nicht gerechnet: der kurze Anlauf des Motors, die Magnete, die warm etwas schwächer werden, und Stellen der Wicklung, die heisser sind als andere. Der ganze Widerstand ist als Kupfer gerechnet, obwohl ein Teil in den Bürsten sitzt, die den Strom auf die Wicklung bringen.",
+        "mains": "Motoren am Wechselstromnetz sind oft anders gebaut und hier nicht gerechnet. Auch sie nehmen viel Strom auf, solange sie stehen. Läuft ein grosser Motor an, kann darum das Licht kurz dunkler werden.",
+        "link_homopolar": "Woher die Kraft in einem Motor kommt, zeigt"
+      },
+      "sweet": {
+        "trick": "Ein Motor regelt seinen Strom selbst. Belastet man ihn mehr, so dreht er etwas langsamer. Damit sinkt seine Gegenspannung, und der Strom wächst gerade so weit, wie die Last es verlangt. Diese Bremse wirkt nur, solange er dreht. Hält man ihn fest, ist sie weg.",
+        "voltage": "An der halben Spannung fliesst durch den stehenden Motor der halbe Strom, und es entsteht ein Viertel der Wärme: Nach zehn Sekunden sind es erst 52 °C. An 3.5 V könnte dieser Motor im Modell sogar stehen bleiben, ohne je 100 °C zu erreichen.",
+        "start": "Auch beim Einschalten steht ein Motor einen Augenblick still und nimmt den vollen Strom auf. Weil dieser kleine Motor sehr rasch anläuft, erwärmt er sich dabei kaum.",
+        "best": "Am besten nutzt er den Strom bei kleiner Last. Bei 8 mN·m werden im Modell 87 % der Leistung zu Bewegung; das ist etwa ein Sechzehntel der Last, die den kalten Motor anhält.",
+        "link_fuse": "Was Leitungen vor zu viel Strom schützt:"
+      },
+      "symbols": {
+        "I": "Strom durch die Wicklung",
+        "U": "Spannung der Quelle",
+        "k": "Gegenspannung je Winkelgeschwindigkeit, 0.0234",
+        "omega": "Winkelgeschwindigkeit, 2π mal die Umdrehungen in der Sekunde",
+        "R": "Widerstand der Wicklung",
+        "P": "Wärme in jeder Sekunde",
+        "M": "Drehmoment der Last",
+        "Mf": "Drehmoment der Reibung im Motor",
+        "kt": "Drehmoment je Ampere, dieselbe Zahl wie oben, 0.0234",
+        "R25": "Widerstand bei 25 °C, 2.18 Ω",
+        "alpha": "Zunahme des Widerstands je Grad, 0.00385",
+        "T": "Temperatur der Wicklung",
+        "TG": "Temperatur des Gehäuses",
+        "t": "Zeit",
+        "C": "Wärme, die die Wicklung um ein Grad erwärmt, 3.87",
+        "CG": "Dasselbe für das Gehäuse, 58.4 (angenommen)",
+        "r": "Wärmewiderstand von der Wicklung zum Gehäuse, 3.1",
+        "rG": "Wärmewiderstand vom Gehäuse zur Luft, 14"
+      }
+    },
+    "checks": {
+      "cases": {
+        "stallcurrent": {
+          "stall": {
+            "title": "Strom des stehenden Motors: 5.5 A",
+            "setting": "12 V, die Welle festgehalten, der Motor kalt.",
+            "reads": "Der Strom über dem Draht.",
+            "why": "Prüft, ob ohne Gegenspannung nur noch der Widerstand den Strom begrenzt. Das Datenblatt nennt 5500 mA."
+          },
+          "idle": {
+            "title": "Drehzahl ohne Last: 4860 in der Minute",
+            "setting": "12 V, die Welle frei, keine Last.",
+            "reads": "Die Drehzahl neben der Trommel.",
+            "why": "Prüft, ob der Motor so schnell wird, bis seine Gegenspannung die Quelle fast aufhebt. Die Zahl für k ist gerundet; darum ist ein halbes Prozent Abweichung erlaubt."
+          },
+          "best": {
+            "title": "Bester Wirkungsgrad: 87 %",
+            "setting": "12 V, Last 8.25 mN·m, der Motor kalt.",
+            "reads": "Der Wirkungsgrad.",
+            "why": "Prüft, wie sich die Leistung auf Bewegung, Reibung und Wärme verteilt. Das Datenblatt rundet auf ganze Prozent."
+          },
+          "lasting": {
+            "title": "Strom, den die Wicklung auf Dauer erträgt: 1.25 A",
+            "setting": "12 V, Last 28.6 mN·m: Damit fliesst fast genau dieser Strom.",
+            "reads": "Die gestrichelte Linie im Diagramm.",
+            "why": "Prüft, bei welchem Strom die Wicklung nach langer Zeit gerade 100 °C hat. Das Datenblatt nennt 1250 mA."
+          },
+          "joule": {
+            "title": "Wärme im stehenden Motor: 66 W",
+            "setting": "12 V, die Welle festgehalten, der Motor kalt.",
+            "reads": "Die Wärme in der Wicklung.",
+            "why": "Prüft das joulesche Gesetz an der ganzen Spannung."
+          },
+          "time": {
+            "title": "Vom kalten Motor bis 100 °C: 6.7 s",
+            "setting": "12 V, die Welle festgehalten, bis die Seite anhält.",
+            "reads": "Die Zeit, nach der die Wicklung 100 °C hat.",
+            "why": "Prüft die Rechnung in Schritten mit einem zweiten, einfacheren Verfahren. Gemessen ist diese Zeit nicht.",
+            "step": "In jeder Zehntausendstelsekunde: Wärme hinein, 144 / R(T); Wärme hinaus, der Unterschied zum Gehäuse durch 3.1 K/W. Was übrig bleibt, geteilt durch 3.87 J/K, erwärmt die Wicklung. Nach 67 025 solchen Schritten sind 100 °C erreicht."
+          }
+        }
+      },
+      "symbols": {
+        "stallcurrent_U": "Spannung der Quelle",
+        "stallcurrent_k": "Gegenspannung je Winkelgeschwindigkeit, 0.0234",
+        "stallcurrent_I": "Strom durch die Wicklung",
+        "stallcurrent_P": "Wärme in jeder Sekunde",
+        "stallcurrent_T": "Temperatur der Wicklung",
+        "stallcurrent_TG": "Temperatur des Gehäuses",
+        "stallcurrent_t": "Zeit",
+        "stallcurrent_C": "Wärme, die die Wicklung um ein Grad erwärmt, 3.87",
+        "stallcurrent_CG": "Dasselbe für das Gehäuse, 58.4 (angenommen)",
+        "stallcurrent_r": "Wärmewiderstand von der Wicklung zum Gehäuse, 3.1",
+        "stallcurrent_rG": "Wärmewiderstand vom Gehäuse zur Luft, 14",
+        "stallcurrent_R": "Widerstand bei 25 °C, 2.18 Ω",
+        "stallcurrent_RT": "Widerstand der Wicklung bei der Temperatur T",
+        "stallcurrent_I0": "Strom ohne Last, 0.026 A",
+        "stallcurrent_IA": "Strom des stehenden Motors",
+        "stallcurrent_n0": "Drehzahl ohne Last",
+        "stallcurrent_eta": "Bester Wirkungsgrad",
+        "stallcurrent_Tm": "Höchste Temperatur der Wicklung, 100 °C",
+        "stallcurrent_TU": "Temperatur der Luft, 25 °C",
+        "stallcurrent_Rm": "Widerstand der Wicklung bei 100 °C, 2.81 Ω"
+      }
+    }
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "xrayvision": {
+      "at": {
+        "film": "A röntgensugarak felülről jönnek, áthaladnak egy testrészen, és alatta egy filmre esnek. Minden sugár, amely megérkezik, sötétíti a filmet. Ön felülről látja a filmet: fekete a levegő a széleken, sötétszürke a hús, világosabbak a csontok.",
+        "bones": "Balra egy 1 cm vastag csont van a húsban. Jobbra ugyanez a csont, csak minden gramm kalcium helyén egy gramm oxigén van. Ilyen csont nincs. Azt mutatja meg, mit tesz a kalcium.",
+        "you": "Ön állítja be, mennyi energiája van egy sugárnak, milyen vastag a testrész, és hány sugár jut egy képpontra. Magától semmi sem mozog: minden beállítás új képet ad."
+      },
+      "view_film": "A film felülről: sötét hús két világosabb csonttal, balra kalciummal, jobbra anélkül, a megszámolt sugaraktól szemcsésen",
+      "view_atoms": "Sávok a csontban lévő kalciumhoz, foszforhoz, oxigénhez és a többi elemhez: részük a tömegből és a megállított sugarakból",
+      "view_trick": "Hány sugár hiányzik a csont mögött, kalciummal és anélkül, az energiájuk szerint. A két görbe a kemény sugaraknál közeledik egymáshoz",
+      "percent": "{{share}}%",
+      "film": {
+        "bone": "Csont",
+        "swapped": "kalcium nélkül",
+        "fewer": "{{share}}%-kal kevesebb",
+        "caption": "Minden kis négyzet egy képpont: minél több sugarat számol, annál sötétebb. A film megvilágítása olyan, hogy a hús mindig egyformán sötét, amíg ott képpontonként átlagosan legalább egy sugár megérkezik. A kép alatt az áll, átlagosan mennyivel kevesebb érkezik, mint a csontok mellett."
+      },
+      "atoms": {
+        "weight": "Rész a csont tömegéből",
+        "stopped": "Rész a megállított sugarakból",
+        "Ca": "Kalcium",
+        "P": "Foszfor",
+        "O": "Oxigén",
+        "rest": "A többi",
+        "caption": "A bal oldali csont mely atomjai állítják meg a sugarakat a beállított energián. A többi főleg szén, nitrogén és hidrogén."
+      },
+      "play": {
+        "title": "Világítson át egy csontot",
+        "hint": "Állítsa az energiát 40-ről 100 keV-ra. A két csont közül melyik halványul el jobban?",
+        "best": "Legtisztább energia",
+        "again": "Új felvétel",
+        "energy": "Egy sugár energiája",
+        "energy_hint": "Itt minden sugárnak ugyanakkora az energiája. A lágy sugaraknak kevés van, a keményeknek sok.",
+        "limb": "A testrész vastagsága",
+        "limb_hint": "A benne lévő csonttal együtt, amely mindig 1 cm vastag. Az 5 és a 20 cm van megjelölve.",
+        "rays": "Sugarak képpontonként",
+        "rays_hint": "Átlagosan ennyi sugár indul minden képpont felé. Négyszer ennyinél a szemcsézettség arányosan feleakkora. Akkor a testet is négyszer annyi éri.",
+        "status": {
+          "missing": "A csont mögé átlagosan {{bone}}%-kal kevesebb sugár érkezik, mint mellé, a kalcium nélküli mögé {{swapped}}%-kal kevesebb.",
+          "clear": "Egy csont mögötti és egy mellette lévő képpont különbsége a szemcsézettséghez, vagyis a véletlen zajhoz mérve {{times}}.",
+          "grainy": "Egy csont mögötti és egy mellette lévő képpont között a különbség kisebb, mint a szemcsézettség, vagyis a véletlen zaj. Csak sok képpont együtt mutatja meg.",
+          "empty": "A csontok mellé képpontonként átlagosan egynél kevesebb sugár érkezik. A testben a film csak elszórt pontokat mutat, vagy semmit."
+        },
+        "tiles": {
+          "atoms": "Kalciumatom az oxigénatomhoz képest, elnyelt sugarak",
+          "power": "A protonszám n kitevője",
+          "bone_stops": "1 cm csont megállít",
+          "flesh_stops": "1 cm hús megállít",
+          "bone_swallowed": "Ebből elnyelt, a csontban",
+          "flesh_swallowed": "Ebből elnyelt, a húsban",
+          "beside": "Sugarak képpontonként a csontok mellett",
+          "behind": "Sugarak képpontonként a csont mögött",
+          "behind_swapped": "Sugarak képpontonként a kalcium nélküli mögött",
+          "clarity": "Különbség a szemcsézettséghez képest, csont",
+          "clarity_swapped": "Különbség a szemcsézettséghez képest, kalcium nélkül",
+          "best": "Legtisztább energia ennél a vastagságnál"
+        }
+      },
+      "model": {
+        "intro": "A röntgensugár az atomok között halad, amíg valamelyik ki nem veszi az útjából. Ez kétféleképpen történik: az atom elnyeli a sugarat, és az energiáját egy elektronnak adja, vagy eltéríti. Ebben a modellben mindkettő hiányzik a filmről.",
+        "power": "Hogy egy atom milyen könnyen nyel el egy sugarat, az meredeken nő a protonjai számával, és az energia harmadik hatványával csökken. Ez durva közelítés: n 4 és 5 között van.",
+        "power_numbers": "A kalciumnak 20 protonja és ugyanennyi elektronja van, az oxigénnek 8. Az amerikai NIST intézet táblázatai szerint egy kalciumatom 30 keV-on 57-szer annyi sugarat nyel el, mint egy oxigénatom. Ennek n = 4,4 felel meg. Az eltérítésnél az arány csak 4,1.",
+        "mixture": "Egy anyag annyit állít meg, amennyit az atomjai együtt: minden elem a tömegből való része szerint, és mindez szorozva a sűrűséggel.",
+        "mixture_numbers": "A csont tömegének 22,5%-a kalcium. 40 keV-on mégis a csont által megállított sugarak 62%-a jut rá. A csont ráadásul sűrűbb: egy köbcentimétere 1,92 g, a húsé 1,06 g.",
+        "through": "Az út minden darabján ugyanakkora rész tűnik el. A csont mellett csak hús van az útban, különben egy centiméter belőle csont.",
+        "missing": "Hogy mennyi hiányzik a csont mögött, az csak a csonttól és az energiától függ. A testrész vastagsága kiesik.",
+        "missing_numbers": "40 keV-on 63% hiányzik. Ha a csontban a kalcium helyén ugyanannyi oxigén lenne, 27% volna. Ez a maradék a sűrűségből és a foszforból jön.",
+        "grain": "A sugarak véletlenszerűen érkeznek. Ha átlagosan N érkezik, a szám nagyjából N gyökével ingadozik. Két képpont különbségében mindkettő ingadozik.",
+        "grain_numbers": "Kezdetben 300 sugárból átlagosan 72 érkezik a csontok mellé és 27 a bal oldali mögé. A különbség az ingadozásának 4,6-szorosa, a kalcium nélküli csontnál csak 1,7-szerese.",
+        "real": "A valóságban a kép laposabb: sok eltérített sugár mégis a filmre esik, rossz helyen. Egy valódi csont pedig belül gyakran üreges vagy szivacsos. Kevesebbet állít meg, mint egy ugyanolyan vastag, teljesen tömör."
+      },
+      "computed": {
+        "system": "Itt semmi sem zajlik az időben. A számítás mögött egy elsőrendű differenciálegyenlet áll: az út minden darabján ugyanakkora rész tűnik el. A megoldása exponenciális függvény. A NIST XCOM adatbázisa tizenegy elemre megadja, mennyit nyel el és mennyit térít el egy gramm.",
+        "between": "A táblázat két energiája között az oldal egy egyenesről olvas le, mindkét skála logaritmikus. Az eltérítésre ugyanez érvényes.",
+        "film": "Minden képpontra kisorsoljuk, hány sugarat számol, Poisson valószínűségeivel. A keresztezett nyilak jele új képet sorsol.",
+        "left_out": "Kimaradt az energiák keveréke, amelyet egy cső ad, az eltérített sugarak, amelyek mégis a filmre esnek, a valódi csont szerkezete és a valódi film sajátosságai. Dózist nem számolunk. A legtisztább energia ezért nem tanács egy felvételhez."
+      },
+      "sweet": {
+        "answer": "A csont két okból állít meg többet, mint a hús. Minden köbcentiméterében több anyag van. Ennek pedig jó része kalcium, amely a lágy sugarakat sokkal erősebben nyeli el, mint a hús könnyű atomjai.",
+        "hard": "30 keV-on a csont mögött a sugarak 88%-a hiányzik, kalcium nélkül 43%-a. 100 keV-on 16 és 12%. A kemény sugarak többnyire már csak eltérülnek, és ehhez főleg az számít, mennyi anyag van az útban. 150 keV-on egy gramm hús még egy hajszállal többet is megállít, mint egy gramm csont.",
+        "between": "Akkor miért nem egészen lágy sugarak? Mert akkor a húson sem jut át szinte semmi. Ebben a modellben 5 cm vastagságnál a csont 32 keV-on emelkedik ki legtisztábban a szemcsézettségből, 20 cm-nél 45 keV-on. Az összehasonlítás mindig a testre küldött ugyanannyi sugárra vonatkozik.",
+        "xraytube": "Honnan jönnek a sugarak, és milyen energiákat kever egy cső:",
+        "shielding": "Mi állít meg más sugárzást:",
+        "poissonrain": "Miért nem oszt egyenletesen a véletlen:"
+      },
+      "trick": {
+        "bone": "a csont mögött",
+        "swapped": "a kalcium nélküli csont mögött",
+        "axis": "Egy sugár energiája, keV",
+        "caption": "Mennyivel kevesebb sugár érkezik, mint a csont mellé. A görbék közötti terület az, amit a kalcium az ugyanolyan tömegű oxigénnél többet tesz."
+      },
+      "symbols": {
+        "sigma": "milyen könnyen nyel el egy atom egy sugarat, mint felület, amelyet elé tart",
+        "Z": "a protonok száma az atommagban",
+        "n": "kitevő, 4 és 5 között",
+        "E": "egy sugár energiája",
+        "mu": "milyen gyorsan állítja meg az anyag a sugarakat",
+        "rho": "sűrűség",
+        "w": "az i elem része a tömegből",
+        "a": "amennyit egy grammja elnyel",
+        "s": "amennyit egy grammja eltérít",
+        "N": "sugarak képpontonként a csont mellett, átlagosan",
+        "NK": "sugarak képpontonként a csont mögött, átlagosan",
+        "N0": "egy képpontra küldött sugarak",
+        "mus": "milyen gyorsan állítja meg a hús és a csont a sugarakat",
+        "D": "a testrész vastagsága a csonttal",
+        "d": "a csont vastagsága, 1 cm",
+        "C": "a csont mögött hiányzó rész",
+        "k": "hányszorosa a különbség a véletlen zajának",
+        "between": "amennyit egy elem egy grammja a közbeeső energián elnyel",
+        "rows": "ugyanez a táblázat két szomszédos energiáján",
+        "energies": "ez a két energia",
+        "q": "a kettő közötti meredekség"
+      }
+    },
+    "checks": {
+      "cases": {
+        "xrayvision": {
+          "bone": {
+            "title": "1 cm csont 60 keV-on: 45,4% megállítva",
+            "setting": "60 keV-os sugarak, a vastagság és a sugarak száma a kezdeti.",
+            "reads": "NIST: a csont a 60 keV-os sugarakat grammonként 0,3148 cm²-rel gyengíti, sűrűsége 1,92 g/cm³. Egy keskeny nyaláb exponenciálisan csökken.",
+            "why": "A csontot, amelyet az oldal kilenc elemből ad össze, az egész csont táblázatával veti össze. Egy ezrelék megengedett, ennyire kerekítettek a táblázatok."
+          },
+          "power": {
+            "title": "Milyen meredeken nő a protonokkal: n = 4,4",
+            "setting": "30 keV-os sugarak.",
+            "reads": "Wikipédia: n egy 4 és 5 között változó szám.",
+            "why": "Az oxigén és a kalcium közötti kitevőt e tartomány közepével, 4,5-del veti össze. A szélesség fele, azaz 0,5 megengedett."
+          },
+          "crossing": {
+            "title": "Hús 26 keV-on: fele elnyelve, fele eltérítve",
+            "setting": "26 keV-os sugarak.",
+            "reads": "Wikipédia: a lágy szövetben körülbelül 26 keV-ig az elnyelés a több, fölötte a Compton-szórás, az energiaveszteséggel járó eltérítés.",
+            "why": "Azt ellenőrzi, hogy ott a kettő egyensúlyban van: a rész egy fél. 3% megengedett, körülbelül fél keV-vel több vagy kevesebb. Az oldal az energiaveszteség nélküli eltérítést is számolja; csak a Compton-szóráshoz mérve az egyensúly 28 és 29 keV között volna."
+          },
+          "missing": {
+            "title": "A csont mögött 30 keV-on: 88,4%-kal kevesebb",
+            "setting": "30 keV-os sugarak.",
+            "reads": "NIST: grammonként 1,331 cm² a csontra és 0,379 a lágy szövetre, 1,92 és 1,06 g/cm³ sűrűséggel.",
+            "why": "Azt ellenőrzi, mennyi hiányzik a csont mögött. Egy ezrelék megengedett, ennyire kerekítettek a táblázatok.",
+            "step": "Mindkét út ugyanazon a húson megy át, egy centiméter kivételével. Ott 1,331 · 1,92 áll szemben 0,379 · 1,06-tal. A különbség kerül az exponenciális függvénybe."
+          },
+          "swapped": {
+            "title": "A kalcium nélküli csont 40 keV-on: 26,9%-kal kevesebb",
+            "setting": "40 keV-os sugarak.",
+            "reads": "NIST: 40 keV-on a csont grammonként 0,6655 cm²-rel gyengít, a kalcium 1,830-del, az oxigén 0,2585-del, a lágy szövet 0,2688-del. A csont tömegének 22,5%-a kalcium.",
+            "why": "A jobb oldali csontot ellenőrzi, amely nem létezik. Két ezrelék megengedett, mert a kivonásnál a táblázatok kerekítése többet számít.",
+            "step": "Az egész csontból levonjuk a kalciumát, és ugyanannyi oxigént adunk hozzá: 0,6655 − 0,225 · (1,830 − 0,2585) = 0,3119. Innen úgy megy tovább, mint a csontnál."
+          },
+          "grain": {
+            "title": "A csont a szemcsézettséghez képest: 4,57-szeres",
+            "setting": "Az oldal kezdete: 40 keV, 5 cm, képpontonként 300 sugár.",
+            "reads": "Wikipédia: egy véletlen szám szórása az átlagának a gyöke. A kontraszt-zaj arány két jel különbsége osztva a zajjal.",
+            "why": "Azt ellenőrzi, milyen tisztán mutatja egyetlen képpont a csontot. Egy ezrelék megengedett, ennyire kerekítettek a táblázatok.",
+            "step": "A csont mellé 72,2 sugár érkezik, mögé 26,7. A két szám egymástól függetlenül ingadozik, ezért a szórások négyzete adódik össze: 45,4 osztva 98,9 gyökével."
+          }
+        }
+      },
+      "symbols": {
+        "xrayvision_P": "a sugarak része, amelyet 1 cm csont megállít",
+        "xrayvision_mK": "amennyit egy gramm csont megállít",
+        "xrayvision_rhoK": "a csont sűrűsége",
+        "xrayvision_d": "a csont vastagsága, 1 cm",
+        "xrayvision_n": "a protonszám kitevője",
+        "xrayvision_sigmaCa": "milyen könnyen nyel el egy kalciumatom egy sugarat",
+        "xrayvision_sigmaO": "ugyanez egy oxigénatomra",
+        "xrayvision_a": "amennyit egy gramm hús elnyel",
+        "xrayvision_s": "amennyit egy gramm hús eltérít",
+        "xrayvision_C": "a csont mögött hiányzó rész",
+        "xrayvision_mF": "amennyit egy gramm hús megállít",
+        "xrayvision_rhoF": "a hús sűrűsége",
+        "xrayvision_Cs": "a kalcium nélküli csont mögött hiányzó rész",
+        "xrayvision_ms": "amennyit egy gramm kalcium nélküli csont megállít",
+        "xrayvision_w": "a kalcium része a csont tömegéből",
+        "xrayvision_mCaO": "amennyit egy gramm kalcium és egy gramm oxigén megállít",
+        "xrayvision_k": "hányszorosa a különbség a véletlen zajának",
+        "xrayvision_N": "sugarak képpontonként a csont mellett",
+        "xrayvision_NK": "sugarak képpontonként a csont mögött"
+      }
+    }
+  }
+}

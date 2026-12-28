@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "shunting": {
+      "at": {
+        "hump": "Dans une gare de triage, on recompose les trains de marchandises. Une locomotive pousse les wagons sur une petite butte, la bosse, haute d’environ deux mètres. En haut, on les détache, et chacun roule tout seul vers sa voie, où d’autres wagons attendent déjà.",
+        "brake": "En bas, un frein dans la voie serre les roues. S’il lâche le wagon trop vite, celui-ci heurte durement le suivant. S’il le lâche trop lentement, il s’arrête en chemin. Ici, c’est vous qui réglez le frein."
+      },
+      "view_yard": "Une voie de triage vue de côté : en haut, tout le trajet avec la bosse, le frein et le wagon arrêté ; dessous, l’énergie dans les tampons et le wagon qui roule, vu de près",
+      "view_run": "La vitesse du wagon le long de son trajet, de la bosse jusqu’après le contact",
+      "view_hit": "L’énergie dans les tampons selon la vitesse du contact, pour le wagon réglé et pour un wagon vide",
+      "view_energy": "Où va l’énergie de la bosse, en barres",
+      "scene": {
+        "hump": "bosse, haute de 2 m",
+        "brake": "frein",
+        "standing": "wagon arrêté",
+        "buffers": "Dans les tampons : {{kj}} kJ",
+        "sure": "sûr jusqu’à {{kj}} kJ",
+        "speed": "{{speed}} m/s",
+        "mass": "{{mass}} t"
+      },
+      "chart": {
+        "speed_line": "le wagon qui roule",
+        "target": "toucher au plus à {{speed}} m/s",
+        "speed": "vitesse, m/s",
+        "way": "trajet depuis le sommet, m",
+        "caption": "La bande colorée est le frein. Au contact, la ligne saute à la vitesse commune. Le point est l’instant de l’image.",
+        "wagon": "wagon qui roule, {{mass}} t",
+        "energy": "énergie dans les tampons, kJ",
+        "touch": "vitesse du contact, m/s"
+      },
+      "energy": {
+        "hump": "de la bosse : {{kj}} kJ",
+        "brake": "dans le frein : {{kj}} kJ",
+        "rolling": "perdue en roulant : {{kj}} kJ",
+        "buffers": "dans les tampons : {{kj}} kJ",
+        "motion": "encore dans le mouvement : {{kj}} kJ"
+      },
+      "play": {
+        "title": "Lâcher un wagon",
+        "hint": "« Laisser rouler » envoie le wagon par-dessus la bosse. Le film est accéléré. Tout changement ramène le wagon au sommet.",
+        "roll": "Laisser rouler",
+        "lapse": "Accéléré",
+        "lapse_of": "{{times}} fois",
+        "brake_right": "Bien freiner",
+        "empty": "Wagon vide",
+        "full": "Wagon plein",
+        "caption": "En haut, tout le trajet, la hauteur très agrandie. En bas, l’image voyage avec le wagon et montre la voie toujours horizontale. Le remplissage indique la charge d’un wagon.",
+        "release_m_s": "Le frein lâche à",
+        "release_m_s_hint": "La vitesse du wagon à la fin du frein",
+        "distance_m": "Trajet jusqu’au wagon arrêté",
+        "distance_m_hint": "De la fin du frein jusqu’aux tampons",
+        "resistance_permille": "Résistance au roulement",
+        "resistance_permille_hint": "En millièmes du poids : petite si le wagon roule bien, grande s’il roule mal",
+        "wagon_t": "Wagon qui roule",
+        "wagon_t_hint": "Vide, environ 22 t ; bien chargé, 80 t et plus",
+        "standing_t": "Wagon arrêté",
+        "standing_t_hint": "Il n’est pas freiné et peut se mettre à rouler",
+        "entry": "Arrive au frein à",
+        "right": "Il faudrait lâcher à",
+        "touch": "Contact à",
+        "together": "Ensuite, les deux ensemble",
+        "buffers": "Dans les tampons",
+        "most": "Tampons sûrs jusqu’à",
+        "status": {
+          "ready": "Le wagon est au sommet de la bosse.",
+          "slope": "Le wagon descend la bosse, à présent à {{speed}} m/s.",
+          "level": "Arrivé en bas, il roule vers le frein à {{speed}} m/s.",
+          "brake": "Le frein serre les roues : {{speed}} m/s.",
+          "track": "Lâché. Il continue à {{speed}} m/s, encore {{gap}} m jusqu’au wagon arrêté.",
+          "soft": "Contact en douceur, à {{touch}} m/s. Ensuite, les deux partent à {{together}} m/s. Les tampons ont reçu {{kj}} kJ.",
+          "hard": "Trop vite : contact à {{touch}} au lieu de {{target}} m/s au plus. Les tampons ont reçu {{kj}} kJ, pas plus que les {{sure}} kJ qu’ils absorbent à coup sûr.",
+          "over": "Beaucoup trop vite : contact à {{touch}} au lieu de {{target}} m/s au plus. Cela fait {{kj}} kJ, plus que les {{sure}} kJ que les tampons absorbent à coup sûr.",
+          "short": "Trop lent : le wagon s’est arrêté, à {{gap}} m du suivant."
+        }
+      },
+      "model": {
+        "intro": "Au sommet de la bosse, le wagon a de l’énergie de hauteur. En descendant, elle devient du mouvement. Ensuite, la résistance au roulement lui en prend autant à chaque mètre.",
+        "run": "La vitesse après un bout de trajet. La hauteur ajoute, le trajet retire. La masse n’apparaît pas : dans ce modèle, wagons vides et pleins roulent pareil tant que leur résistance est la même part du poids.",
+        "runners": "En réalité, elle ne l’est pas. Lors d’essais suédois, c’était 1,0 millième du poids pour des wagons pleins et 1,4 pour des vides. Par temps de gel, on compte au triage 0,5 millième de plus pour 5 degrés au-dessous de zéro. Il y a donc de bons et de mauvais rouleurs.",
+        "release": "À cette vitesse, le frein doit lâcher le wagon pour qu’il arrive à la vitesse voulue : le même calcul, à rebours.",
+        "together": "L’élan d’un wagon se partage entre les deux. À l’instant où les tampons sont le plus enfoncés, tous deux roulent à la même vitesse.",
+        "buffers": "L’énergie de mouvement qui manque alors est dans les tampons. Elle croît avec le carré de la vitesse.",
+        "caption": "Où va l’énergie de la bosse, avec vos réglages. Si le wagon s’arrête avant, les tampons ne reçoivent rien.",
+        "where": "Avec 80 t et le frein bien réglé, la bosse donne 1570 kJ. Le frein en prend 1166, le roulement 314. Il reste 45 kJ pour les tampons, et autant demeure du mouvement.",
+        "sure": "Les tampons courants, de catégorie A, doivent pouvoir absorber au moins 30 kJ chacun. Au contact, quatre se rencontrent, soit 120 kJ. Quand un wagon a subi un choc exceptionnel, le contrat européen des wagons CUU suppose qu’il roulait à plus de 12 km/h et exige une série de contrôles. Dans le modèle, cela fait plus de 222 kJ pour deux fois 80 t.",
+        "real": "La page fait comme si les wagons restaient ensemble. De vrais tampons rebondissent en partie, et les wagons peuvent se séparer. L’énergie à l’instant le plus enfoncé est la même. Ils ne sont pas encore attelés : l’attelage à vis de la plupart des wagons d’Europe est accroché par une personne, à la main.",
+        "to_headon": "Quand deux véhicules roulent l’un vers l’autre :",
+        "to_cradle": "Un choc où presque rien ne se perd :",
+        "to_rollingtyre": "Pourquoi les roues d’acier roulent si loin :"
+      },
+      "computed": {
+        "pieces": "Le trajet a quatre morceaux : bosse, plat, frein, voie. Sur chacun, la force est constante ; il existe donc des formules toutes faites, et la page n’a pas à calculer pas à pas.",
+        "time": "Le temps jusqu’au contact. Avec une force constante, la vitesse moyenne d’un morceau est à mi-chemin entre son début et sa fin.",
+        "chosen": "Nous avons choisi nous-mêmes la bosse de 2 m avec une pente de 40 millièmes, les 100 m jusqu’à la fin du frein, sa longueur de 20 m et le départ avec 300 m à parcourir. Les vraies installations ont souvent plusieurs freins à la suite ; ici, un seul fait tout. Les 1,5 m/s figurent dans une demande de brevet sur la commande de ces installations.",
+        "left_out": "Sont laissés de côté les aiguillages et les courbes, le vent, les voies en pente, la force et la durée du choc et d’autres wagons derrière celui qui est arrêté. De même la rotation des roues : dans un exercice de la TU Dresden, elle rend un wagon chargé 2 % plus lent."
+      },
+      "sweet": {
+        "answer": "Quand un wagon de 80 t roule à 1,5 m/s contre un autre aussi lourd, les deux roulent ensuite à 0,75 m/s. La moitié de l’énergie de mouvement est partie, dans les tampons : 45 kJ.",
+        "square": "À vitesse double, ce n’est pas le double, mais le quadruple, 180 kJ. Ce que les tampons absorbent à coup sûr, 120 kJ, est atteint dès 2,45 m/s. Si le wagon qui roule est vide, 22 t, on va jusqu’à 3,73 m/s.",
+        "caption": "Énergie dans les tampons selon la vitesse du contact. Pointillé horizontal : 120 kJ. Pointillé vertical : 1,5 m/s. Le point est votre wagon, tant qu’il tient dans l’image.",
+        "brake": "C’est pourquoi le frein calcule à partir du but. Pour 300 m et une résistance d’un millième, il doit lâcher à 2,85 m/s ; pour deux millièmes, à 3,74 m/s. Il doit donc savoir comment roule le wagon et combien la voie est déjà remplie."
+      },
+      "symbols": {
+        "m1": "masse du wagon qui roule",
+        "m2": "masse du wagon arrêté",
+        "c": "vitesse du contact",
+        "u": "vitesse commune ensuite",
+        "g": "accélération de la pesanteur",
+        "w": "résistance au roulement, en part du poids",
+        "v": "vitesse après le bout de trajet",
+        "v0": "vitesse à son début",
+        "h": "hauteur que le wagon y perd",
+        "s": "longueur du trajet",
+        "b": "vitesse à laquelle le frein lâche",
+        "d": "trajet du frein au wagon arrêté",
+        "E": "énergie dans les tampons",
+        "t": "temps jusqu’au contact",
+        "si": "longueur du morceau i",
+        "vi": "vitesse à son début et à sa fin"
+      }
+    },
+    "checks": {
+      "cases": {
+        "shunting": {
+          "together": {
+            "title": "Après le contact : 0,75 m/s",
+            "setting": "Deux wagons de 80 t, contact à 1,5 m/s.",
+            "reads": "Wikipédia : si deux corps restent collés après le choc, leur vitesse est l’impulsion totale divisée par la masse totale. La demande de brevet donne 1,5 m/s comme limite.",
+            "why": "Vérifie comment l’élan se partage entre les deux wagons, lu sur le trajet juste après le contact."
+          },
+          "buffers": {
+            "title": "Dans les tampons : 45 kJ",
+            "setting": "Deux wagons de 80 t, contact à 1,5 m/s.",
+            "reads": "Wikipédia : le choc fait perdre en énergie de mouvement la moitié de la masse réduite fois le carré de la vitesse relative.",
+            "why": "Vérifie l’énergie dont parle cette page."
+          },
+          "foot": {
+            "title": "Au frein : 6,14 m/s",
+            "setting": "Bosse de 2 m, résistance de 1 millième, 80 m de trajet.",
+            "reads": "Kache, TU Dresden : sur la bosse, l’énergie de hauteur devient énergie de mouvement. La résistance de wagons pleins était d’environ 0,0010 lors d’essais suédois.",
+            "why": "Vérifie la descente de la bosse.",
+            "step": "Sur 80 m, la résistance mange autant que 0,08 m de hauteur. Il reste 1,92 m. La racine de 2 fois 9,81 fois 1,92 est 6,14. La rotation des roues, que Kache compte, est laissée de côté."
+          },
+          "release": {
+            "title": "Lâcher à 2,85 m/s",
+            "setting": "300 m de trajet, résistance de 1 millième, but 1,5 m/s.",
+            "reads": "La demande de brevet donne 1,5 m/s comme limite, Kache la résistance de wagons pleins.",
+            "why": "Vérifie ce que le frein doit calculer. On cherche le réglage avec lequel le wagon arrive à 1,5 m/s dans le modèle.",
+            "step": "Sur 300 m, le carré de la vitesse perd 2 fois 9,81 fois 0,001 fois 300, soit 5,886. Plus le carré de 1,5, en tout 8,136. La racine est 2,85."
+          },
+          "full": {
+            "title": "120 kJ à 2,45 m/s",
+            "setting": "Deux wagons de 80 t.",
+            "reads": "Un document de l’OTIF : les tampons de catégorie A absorbent au moins 30 kJ, 60 kJ à chaque bout du wagon.",
+            "why": "Vérifie jusqu’à quelle vitesse les tampons suffisent à coup sûr.",
+            "step": "Deux bouts de wagon se rencontrent, soit 120 kJ. La masse réduite de deux wagons de 80 t est de 40 t. La racine de 2 fois 120 sur 40 est 2,45."
+          },
+          "twelve": {
+            "title": "À 12 km/h : 222 kJ",
+            "setting": "Deux wagons de 80 t, contact à 12 km/h.",
+            "reads": "Après un choc exceptionnel, le contrat des wagons CUU suppose plus de 12 km/h.",
+            "why": "Vérifie ce que cette vitesse veut dire pour les tampons dans le modèle : presque le double de ce qu’ils absorbent à coup sûr.",
+            "step": "12 km/h font 3,33 m/s, au carré 11,11. Fois la moitié de la masse réduite, 20 t, cela donne 222 kJ."
+          }
+        }
+      },
+      "symbols": {
+        "shunting_m1": "masse du wagon qui roule",
+        "shunting_m2": "masse du wagon arrêté",
+        "shunting_c": "vitesse du contact",
+        "shunting_E": "énergie dans les tampons",
+        "shunting_g": "accélération de la pesanteur",
+        "shunting_w": "résistance au roulement, en part du poids",
+        "shunting_u": "vitesse commune ensuite",
+        "shunting_v": "vitesse au frein",
+        "shunting_h": "hauteur de la bosse",
+        "shunting_s": "trajet du sommet au frein",
+        "shunting_b": "vitesse à laquelle le frein lâche",
+        "shunting_d": "trajet du frein au wagon arrêté"
+      }
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "winterrange": {
+      "view_road": "Két egyforma autó, az egyik nyáron, a másik hidegben, és hogy meddig elég az akkumulátoruk",
+      "view_chart": "Diagram: energia 100 km-re egy út hossza szerint",
+      "at": {
+        "cars": "Két egyforma autó indul egyformán teli, 60 kWh-s akkumulátorral: a felső egy nyári napon, az alsó hidegben. Mindkettő addig megy, amíg az akkumulátora kiürül. Az alsó hamarabb megáll.",
+        "set": "Ön dönti el, mennyire van hideg, milyen gyorsan mennek az autók, és milyen hosszú egyetlen út. Két út között az autó teljesen kihűl. Az alsó sávok mutatják, mire megy el 100 km energiája."
+      },
+      "play": {
+        "title": "Eddig elég az akkumulátor",
+        "hint": "Először rövid, aztán hosszú utakat állítson be. Utána vegye le a sebességet: az autó ekkor minden kilométeren tovább fűt.",
+        "caption": "Az autóban a színes sáv az, ami még az akkumulátorban van. Az út alatti vonalkák az egyes utak végei; ha túl sűrűn állnának, nem látszanak.",
+        "outside_c": "Kint",
+        "outside_c_hint": "Az összehasonlítás mindig egy 20 °C-os nyári nap, fűtés és hűtés nélkül.",
+        "trip_km": "Egy út hossza",
+        "trip_km_hint": "Minden út után az autó megint olyan hideg, mint a kinti levegő.",
+        "speed_km_h": "Sebesség",
+        "speed_km_h_hint": "Az autó egyenletesen megy sík úton, nyáron és télen ugyanolyan gyorsan.",
+        "cabin_c": "Meleg az autóban",
+        "cabin_c_hint": "Erre fűt az autó. A nyári napon nincs fűtés.",
+        "heating": "Fűtés",
+        "plain": "Fűtőszál",
+        "pump": "Hőszivattyú",
+        "preheated": "A konnektornál előmelegítve",
+        "preheated_hint": "Az autó induláskor már meleg, a hálózat áramával.",
+        "warming": "Felmelegítés, utanként",
+        "holding": "Melegen tartás",
+        "minutes": "Meleg ennyi idő után",
+        "end": "Az autóban érkezéskor",
+        "status": {
+          "less": "{{temperature}} °C-on az akkumulátor {{range}} km-re elég {{summer}} km helyett, ez {{percent}} %-kal kevesebb.",
+          "same": "Az akkumulátor {{range}} km-re elég, mint a nyári napon.",
+          "heating": "100 km-hez {{more}} kWh-val több kell, mint nyáron; a fűtésre {{heating}} kWh megy el.",
+          "unheated": "Nincs fűtés.",
+          "one_go": "Egy út hosszabb, mint ameddig az akkumulátor kitart.",
+          "cold": "Érkezéskor az autóban még csak {{cabin}} °C van."
+        }
+      },
+      "scene": {
+        "outside": "Kint {{temperature}} °C",
+        "summer": "Nyár, {{temperature}} °C",
+        "per_100": "Energia 100 km-re",
+        "tyres": "Gumik",
+        "air": "Levegő",
+        "aux": "Fény, elektronika",
+        "holding": "Melegen tartás",
+        "warming": "Felmelegítés"
+      },
+      "chart": {
+        "up": "kWh 100 km-re",
+        "along": "Egy út hossza km-ben",
+        "caption": "Ennyi kell 100 km-hez az Ön beállításával, ha minden út ilyen hosszú. Csak a felmelegítés függ a hossztól. Szaggatott vonal: a nyári nap. Függőleges vonal: az Ön útja. A kilométerek szorzódó lépésekben nőnek."
+      },
+      "model": {
+        "intro": "Ebben a modellben a hideg háromféleképpen kerül energiába: a gumik és a levegő jobban fékeznek, a meleg utastér hőt veszít, előtte pedig fel kell melegíteni.",
+        "tyres": "A hideg gumi rosszabbul rugózik vissza, és nehezebben gördül. A képlettel a gumik mérési eredményeit számítják át 25 °C-ra. Ott csak 20 és 30 °C között érvényes; hogy a fagyban is folytatódik, azt itt feltételezzük. −10 °C-on a gumi így egyharmaddal nehezebben gördül, mint 20 °C-on.",
+        "air": "A hideg levegő sűrűbb: −10 °C-on egy köbméter tömege 11 %-kal nagyobb, mint 20 °C-on, és ugyanennyivel jobban fékezi az autót.",
+        "cabin": "Az utastér itt egyetlen hőtároló. Amit a fűtés ad, az felmelegíti, vagy kifelé elvész, annál inkább, minél nagyobb a különbség a kinti levegőhöz képest.",
+        "numbers": "A veszteség a német ADAC autóklub méréseiből való: hét álló autónak −10 °C-on 1,5–2 kW kellett, hogy tartsa a 20 °C-ot; itt 1,75 kW. A fűtés 4,5 kW-ot ad, annak a közepét, amit egy kanadai mérés hidegindításkor talált. A hőtárolót úgy választottuk, hogy a felmelegítés 1,8 kWh legyen, az ADAC négy olyan autójának a közepe, amelyek mindenütt átmelegedtek. Ebből az oldal csak azt számítja felmelegítésnek, ami a melegen tartáson felül kell, legfeljebb 1,1 kWh-t. A tároló annyi hőt fogad be, mint 41 liter víz.",
+        "pump": "A hőszivattyú a hő egy részét a kinti levegőből veszi. Két autó összevetéséből a kanadaiak úttól függően 0 °C-on az áram 1,5–3,3-szeresére, −10 °C-on a 0,8–1,9-szeresére becsülték a hőt. Az oldal a középértékeket veszi. Az ADAC −10 °C-on nem látott egyértelmű előnyt.",
+        "measured": "A valódi autóknak ennél több kell, már nyáron is. 15 autó tett meg a laboratóriumban 23 km-t 30 perc alatt, 23 és −7 °C-on, a töltés veszteségeivel együtt: átlagosan 18,3 és 30,9 kWh kellett 100 km-hez, a hatótáv mintegy 40 %-kal csökkent. Az oldal 9,3 és 20,0 kWh-t ad. A különbség hasonló; az arány itt nagyobb, 54 %, mert ennek az autónak nyáron nagyon kevés kell."
+      },
+      "computed": {
+        "intro": "Az utastér egyenlete elsőrendű differenciálegyenlet. Amíg a fűtés teljes erővel megy, a megoldása felírható; semmit sem kell lépésről lépésre számolni.",
+        "warm": "Ennyi ideig megy a fűtés teljes erővel, amíg az utastér meleg lesz: 24 percig, ha kint −10 °C, az autóban 20 °C a cél. Utána már csak a veszteséget pótolja.",
+        "trip": "Az út minden méterének energiája három részből áll. Az első csak az úttól függ, a második az időtől, a harmadik utanként egyszer jelentkezik. Ha az út véget ér, mielőtt az utastér meleg lenne, az addig eltelt idő számít.",
+        "range": "60 kWh osztva ezzel az energiával adja a hatótávot. Ha az akkumulátor egyetlen útra sem elég, csak az számít, ameddig az autó eljut.",
+        "left_out": "Kimaradt a gyorsítás és a fékezés, az akkumulátor melegítése, az, amit a hideg akkumulátor nem ad le, a hulladékhő, a napsütés, a hó, a téli gumi és a töltés. A hideg akkumulátor fékezéskor kevesebb energiát is vesz vissza; München környéki utakon ez a hatótáv akár 21,7 %-ába került. 100 km-en az ADAC 0 °C-on 5,5–7,6 kWh-val többet mért, mint 20 °C-on; ez az oldal 4,1-et számol."
+      },
+      "sweet": {
+        "answer": "Mert télen az akkumulátornak fűtenie is kell, és közben az autó nehezebben halad. Egy benzinmotornak marad hője a fűtésre; egy villanymotor ehhez túl takarékos.",
+        "km": "Kilométerenként: a sűrűbb levegő és a merevebb gumi minden kilométeren egyformán fékez, akár rövid az út, akár hosszú.",
+        "hour": "Óránként: az utastér melegen tartásához −10 °C-on 1,75 kW kell. 80 km/h-nál ez sok kilométerre oszlik el, 40 km/h-nál feleannyira. A lassú haladás légellenállást takarít meg, és fűtésbe kerül.",
+        "trip": "Utanként: az autó felmelegítése minden alkalommal újra energiába kerül. −10 °C-on és 80 km/h-nál ennek az autónak az akkumulátora 30 km-es utakon 276 km-re elég 450 helyett, 200 km-es utakon 318-ra. 32 km alatt az autó érkezéskor még nem egészen meleg, és a fűtés végig teljes erővel megy: a még rövidebb út kilométerenként már nem drágább.",
+        "levers": "Ebben a modellben mindhárom résznek megvan a maga ellenszere. A konnektornál való előmelegítés eltünteti az utankénti részt: 276 helyett 328 km. A hőszivattyú a fűtés mindkét részét csökkenti: 296 km. A levegőn és a gumikon egyik sem változtat.",
+        "links": "Bővebben:"
+      },
+      "symbols": {
+        "FR": "az erő, amellyel a gumik fékeznek",
+        "cR": "a gördülési ellenállás 25 °C-on a súly hányadában, itt 0,010",
+        "m": "az autó tömege, 1800 kg",
+        "g": "a nehézségi gyorsulás",
+        "K": "mennyit változtat a hőmérséklet a gumin, 0,008 fokonként",
+        "T": "a kinti hőmérséklet",
+        "T0": "a hőmérséklet, amelyre a gördülési ellenállást megadják, 25 °C",
+        "FL": "az erő, amellyel a levegő fékez",
+        "rho": "a levegő sűrűsége",
+        "cwA": "mekkora az autó a levegő számára, 0,65 m²",
+        "v": "a sebesség",
+        "p": "a légnyomás a tenger szintjén",
+        "Rs": "a száraz levegő gázállandója, 287,05",
+        "C": "a hő, amelyet az utastér fokonként felvesz",
+        "Ti": "a hőmérséklet az autóban",
+        "t": "az idő",
+        "P": "a hő, amelyet a fűtés teljes erővel ad",
+        "k": "amennyit az utastér fokonkénti különbségnél veszít",
+        "tw": "az idő, amíg az utastér meleg lesz",
+        "Ph": "amennyit a meleg utastér veszít",
+        "Tz": "a kívánt hőmérséklet az autóban",
+        "E": "egy út energiája",
+        "L": "egy út hossza",
+        "eta": "ami az akkumulátor energiájából a kerekekhez jut, 0,825",
+        "Pn": "a világítás és az elektronika teljesítménye, 500 W",
+        "eps": "a hő az áramhoz képest: a fűtőszálnál 1, a hőszivattyúnál több"
+      }
+    },
+    "checks": {
+      "cases": {
+        "winterrange": {
+          "minutes": {
+            "title": "Meleg 25 perc alatt",
+            "setting": "Kint −10 °C, a cél 20 °C, teljes fűtés.",
+            "reads": "Az idő, amíg az utastér meleg lesz.",
+            "why": "Két autóval hasonlít össze az ADAC hidegkamrájában, amelyeknek mintegy 25 perc kellett. Az oldal 23,9-et ad. A többi közül egy 12,5 perc után meleg volt, egy valamivel több mint 30 perc után, három sosem lett egészen az."
+          },
+          "heat": {
+            "title": "A felmelegítés hője: 1,8 kWh",
+            "setting": "Kint −10 °C, a cél 20 °C, egy 100 km-es út.",
+            "reads": "Amit a fűtés ad, amíg az utastér meleg lesz.",
+            "why": "Az egyenlet megoldását kis lépésekben végzett számítással ellenőrzi.",
+            "step": "Az utasteret tizedmásodperces lépésekben számoljuk: 4500 W be, fokonként 58,3 W ki, 170 000 J minden további fokhoz. 23,9 perc után megvan a 20 °C; 4,5 kW szorozva ezzel az idővel 1,79 kWh."
+          },
+          "night": {
+            "title": "Fagyos éjszaka az álló autóban: 2,5 kW",
+            "setting": "Kint −11,5 °C, az autóban 22 °C.",
+            "reads": "A melegen tartás és az elektronika együtt.",
+            "why": "Két autóval hasonlít össze, amelyeket az ADAC tizenkét órán át fűtve állni hagyott −9 és −14 °C között. Mintegy 2 és 3 kW kellett nekik; az ellenőrzés a középértékkel történik. Az oldal 2,45-öt ad."
+          },
+          "short": {
+            "title": "Rövid és hideg: 12,5 kWh-val több 100 km-re",
+            "setting": "Kint −7 °C, 23 km 46 km/h-val, az autóban 23 °C.",
+            "reads": "A 100 km energiája −7 °C-on, levonva a 23 °C-osat.",
+            "why": "15 megmért autó átlagával hasonlít össze. Az oldal 10,8-at ad. A mérésben benne vannak a töltés veszteségei és többnyire az akkumulátor melegítése is."
+          },
+          "air": {
+            "title": "A sűrűbb levegő 11 %-kal jobban fékez",
+            "setting": "Kint −10 °C, összehasonlítva 20 °C-kal.",
+            "reads": "A levegőre menő energia, osztva a nyárival.",
+            "why": "A levegő sűrűségét egy táblázattal ellenőrzi."
+          },
+          "tyres": {
+            "title": "A hideg gumi egyharmaddal nehezebben gördül",
+            "setting": "Kint −10 °C, összehasonlítva 20 °C-kal.",
+            "reads": "A gumikra menő energia, osztva a nyárival.",
+            "why": "A gumivizsgálók átszámítását ellenőrzi, messze az ott érvényes 20 °C alatt.",
+            "step": "20 °C-on a nevező 1 − 0,008 · 5 = 0,96, −10 °C-on 1 − 0,008 · 35 = 0,72. A gumi 0,96 / 0,72 = 1,33-szor olyan erősen fékez."
+          }
+        }
+      },
+      "symbols": {
+        "winterrange_C": "a hő, amelyet az utastér fokonként felvesz",
+        "winterrange_k": "amennyit az utastér fokonkénti különbségnél veszít",
+        "winterrange_P": "a hő, amelyet a fűtés teljes erővel ad",
+        "winterrange_T": "a kinti hőmérséklet",
+        "winterrange_Tz": "a kívánt hőmérséklet az autóban",
+        "winterrange_tw": "az idő, amíg az utastér meleg lesz",
+        "winterrange_Ph": "amennyit a meleg utastér veszít",
+        "winterrange_Ti": "a hőmérséklet az autóban",
+        "winterrange_Pn": "a világítás és az elektronika teljesítménye, 500 W",
+        "winterrange_K": "mennyit változtat a hőmérséklet a gumin, 0,008 fokonként",
+        "winterrange_dE": "amennyivel többe kerül a hideg",
+        "winterrange_ET": "100 km energiája ennél a kinti hőmérsékletnél",
+        "winterrange_FL": "a levegő ereje ezen a hőmérsékleten",
+        "winterrange_rho": "a levegő sűrűsége ezen a hőmérsékleten",
+        "winterrange_FR": "a gumik ereje ezen a hőmérsékleten"
+      }
+    }
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "experiments": {
+    "faradaywaves": {
+      "at": {
+        "dish": "Un recipiente llano con agua está sobre un vibrador que lo mueve arriba y abajo muchas veces por segundo. Con sacudidas suaves el agua queda lisa. Con más fuerza se cubre de pronto de ondas finas que no avanzan, a menudo en un dibujo regular.",
+        "slow": "Aquí todo va a cámara lenta. Siga una sola cresta: tras una subida y bajada del recipiente es un valle, y solo tras la segunda vuelve a ser cresta.",
+        "glass": "Las mismas ondas se ven como finas rayas en el vino cuando la copa suena."
+      },
+      "views": {
+        "scene": "El recipiente sacudido, en corte, y su superficie desde arriba, en el mismo instante",
+        "traces": "Cuatro sacudidas del recipiente y, debajo, dos oscilaciones de una onda",
+        "limit": "Con qué fuerza hay que sacudir para que crezcan ondas, según el compás",
+        "trick": "Lo que la sacudida da y quita a una onda: a la mitad del compás y al compás entero"
+      },
+      "scene": {
+        "side": "de lado",
+        "above": "desde arriba"
+      },
+      "traces": {
+        "dish": "recipiente: cuatro veces arriba y abajo",
+        "ripple": "onda en un lugar: dos veces"
+      },
+      "limit": {
+        "up": "sacudida (g)",
+        "across": "sacudidas por segundo"
+      },
+      "trick": {
+        "half": "onda a la mitad del compás: solo gana",
+        "full": "onda al compás entero: se compensa"
+      },
+      "play": {
+        "title": "Sacudir hasta que haya ondas",
+        "hint": "Ajuste con qué fuerza y con qué rapidez se sacude. El cambio actúa enseguida: las ondas crecen o se apagan desde donde están.",
+        "skip": "{{shakes}} sacudidas más",
+        "liquid": "En el recipiente",
+        "liquids": {
+          "water": "agua",
+          "thin": "aceite fluido",
+          "thick": "aceite más espeso"
+        },
+        "just": "Justo sobre el umbral",
+        "shake": "Sacudida",
+        "shake_hint": "la mayor aceleración del recipiente; 1 g equivale a la gravedad terrestre",
+        "hz": "Sacudidas por segundo",
+        "hz_hint": "cuántas veces por segundo sube y baja del todo el recipiente",
+        "depth": "Profundidad",
+        "depth_hint": "la altura del líquido",
+        "ripple": "Las ondas oscilan a",
+        "wave": "De cresta a cresta",
+        "limit": "Umbral",
+        "stroke": "El recipiente se mueve",
+        "damping": "El rozamiento solo las reduce a la mitad en",
+        "caption": "En corte y desde arriba, en el mismo instante y a la misma escala. Cámara lenta: {{pace}} sacudidas por segundo en vez de {{hz}}. El movimiento del recipiente está ampliado. Desde arriba, las crestas tienen un color y los valles el otro.",
+        "patterns": {
+          "water_squares": "Rayleigh vio cuadrados en el agua en 1883, a 31 sacudidas por segundo; para otros compases la página los supone.",
+          "thin_hexagons": "En un aceite así se vieron hexágonos justo sobre el umbral, por debajo de 25 sacudidas por segundo.",
+          "thin_squares": "En un aceite así se vieron cuadrados justo sobre el umbral, a partir de 25 sacudidas por segundo.",
+          "thick_hexagons": "En un aceite así se vieron hexágonos justo sobre el umbral, por debajo de 25 sacudidas por segundo.",
+          "thick_squares": "En un aceite así se vieron cuadrados justo sobre el umbral, entre 25 y 50 sacudidas por segundo.",
+          "thick_stripes": "En un aceite así se vieron franjas justo sobre el umbral, por encima de 50 sacudidas por segundo."
+        },
+        "traces_caption": "Arriba el recipiente, abajo la onda en un lugar fijo. Los puntos muestran dónde están ahora; las alturas no están a escala.",
+        "limit_caption": "En la zona coloreada crecen ondas, por debajo la superficie queda lisa. El punto es su sacudida. Por debajo de 0,03 g la línea sigue el borde.",
+        "limit_measured": "Los cuadritos son medidas, leídas en un gráfico de Kudrolli y Gollub.",
+        "status": {
+          "ready": "El recipiente aún está quieto, y la superficie, casi lisa.",
+          "growing": "Sacudidas del recipiente: {{shakes}}. Oscilaciones de las ondas: {{swings}}. Las ondas crecen y se duplican cada {{double}} sacudidas.",
+          "full": "Sacudidas del recipiente: {{shakes}}. Oscilaciones de las ondas: {{swings}}. Las ondas son altas; aquí la página detiene su crecimiento.",
+          "fading": "Sacudidas del recipiente: {{shakes}}. Oscilaciones de las ondas: {{swings}}. Las ondas se apagan: para crecer necesitan más de {{limit}} g.",
+          "flat": "Sacudidas del recipiente: {{shakes}}. La superficie sigue casi lisa: para que haya ondas hacen falta más de {{limit}} g."
+        }
+      },
+      "model": {
+        "intro": "Quien viajara con el recipiente notaría que el agua se hace más pesada y más ligera al compás, como uno mismo en un ascensor que arranca y frena. Pesa más cuando el recipiente da la vuelta abajo. El peso es lo que tira de una cresta hacia abajo. La sacudida, pues, no empuja la onda: cambia al compás la fuerza con que vuelve.",
+        "oscillator": "La altura de una onda pequeña oscila como un peso en un muelle cuya fuerza crece y mengua al compás del recipiente. El rozamiento la va gastando.",
+        "own": "Así de rápido oscila una onda por sí sola. La gravedad y la tensión superficial la alisan, ambas con más fuerza cuanto más corta es. De todas las ondas crece primero aquella cuya propia oscilación es justo la mitad del compás.",
+        "lengths": "En agua de 3 mm de profundidad, 60 sacudidas por segundo dan ondas de 8,5 mm, medidas de cresta a cresta. Con 20 sacudidas miden 20,0 mm, con 100 sacudidas 5,9 mm. Al empezar la página, el propio recipiente solo se aparta 0,03 mm de su centro.",
+        "threshold": "Con esta fuerza hay que sacudir como mínimo. Por debajo, el rozamiento quita más de lo que da la sacudida, y la superficie queda lisa.",
+        "friction": "En esta página son 0,13 g para 3 mm de agua a 60 sacudidas por segundo, 1,37 g para el aceite fluido y 3,5 g para el más espeso. También frena el fondo: a 20 sacudidas por segundo, el agua de 2 mm de profundidad necesita 0,17 g; la de 10 mm, solo 0,015 g.",
+        "patterns": "Si salen franjas, cuadrados o hexágonos, este modelo no lo dice. La página dibuja lo que Arshad Kudrolli y Jerry Gollub vieron en 1996 justo sobre el umbral en aceite de silicona de 3 mm de profundidad; los límites entre los dibujos son aproximados. Con sacudidas mucho más fuertes aquello se volvió un desorden que la página no muestra.",
+        "history": "Michael Faraday describió la mitad del compás en 1831. Ludwig Matthiessen lo contradijo más tarde, y en 1883 Lord Rayleigh volvió a contar: su soporte daba 31 sacudidas por segundo, el agua 15,5 oscilaciones. Pero a partir de la longitud de las ondas y de la profundidad, apenas 0,68 mm, calculó 20,8 en vez de 15,5. Sospechó del rozamiento. Con sus medidas nuestro modelo da el mismo número, demasiado alto: para capas tan finas sirve mal."
+      },
+      "computed": {
+        "closed": "La mitad del compás no está puesta de antemano: en nuestras pruebas la primera ecuación se calcula paso a paso, y la onda que crece queda cabeza abajo tras cada sacudida. La página misma usa aproximaciones de primer orden, para ondas pequeñas y líquidos fluidos.",
+        "damping": "El rozamiento tiene tres partes: en el fondo, en todo el líquido y en la superficie. La fórmula es de Hanns Walter Müller y colaboradores.",
+        "growth": "Así de rápido crecen las ondas si r está por encima de cero; si no, se apagan. Al doble del umbral crecen tan deprisa como el rozamiento solo las amortiguaría.",
+        "tested": "Para el aceite fluido, el umbral se aparta como mucho un 5 % de la medida en cuatro puntos que leímos en el gráfico de Kudrolli y Gollub. Para el más espeso no tenemos medida; frente al cálculo completo para aceite profundo sale hasta algo más de un 8 % demasiado bajo. La densidad y la tensión superficial de los aceites son las de un aceite de silicona parecido.",
+        "chosen": "El cálculo no dice qué altura alcanzan al final las ondas. La página las detiene en un doceavo de su longitud y las hace crecer desde un temblor de un veinteavo de esa altura. Ambas cosas están elegidas.",
+        "left_out": "Quedan fuera la pared del recipiente y las ondas que emite, una película sobre el agua, las gotas que saltan y todo lo que ocurre muy por encima del umbral."
+      },
+      "sweet": {
+        "answer": "Porque la sacudida ayuda a la onda en cada media oscilación. La onda vuelve de la cresta cuando el agua pesa más, y sale hacia el valle cuando pesa menos. Eso cabe dos veces en una oscilación: una para la cresta, otra para el valle. Una oscilación necesita, pues, dos sacudidas.",
+        "why": "Al peso le da igual que la superficie vuelva desde arriba o desde abajo; en ambos casos la alisa. Por eso a cada media oscilación le toca una sacudida entera.",
+        "caption": "Durante dos sacudidas. Por encima de la línea la sacudida da energía a la onda; por debajo se la quita.",
+        "full": "Una onda al compás entero recibiría, en esta aproximación, tanto como pierde. No está del todo excluida: en capas muy finas, donde el fondo frena mucho, también se han visto ondas al compás entero.",
+        "start": "Desde una superficie perfectamente lisa no empezaría nada, porque la sacudida solo refuerza lo que ya hay. En realidad el agua siempre tiembla un poco.",
+        "pumping": "Tirar dos veces en cada oscilación, con la propia mano:",
+        "chladni": "Dibujos en una placa que oscila al compás de quien la mueve:",
+        "kapitza": "Sacudir desde abajo también puede sujetar en vez de aumentar:"
+      },
+      "symbols": {
+        "zeta": "altura de la onda sobre el nivel liso",
+        "sigma": "amortiguación por rozamiento",
+        "omega0": "oscilación propia de la onda sin rozamiento, 2π por las oscilaciones por segundo",
+        "a": "mayor aceleración del recipiente",
+        "k": "número de onda, 2π dividido por la longitud de la onda",
+        "h": "profundidad del líquido",
+        "Omega": "compás del recipiente, 2π por las sacudidas por segundo",
+        "t": "tiempo",
+        "g": "aceleración de caída, 9,81 m/s²",
+        "T": "tensión superficial",
+        "rho": "densidad del líquido",
+        "ac": "umbral: la menor aceleración con la que crecen ondas",
+        "X1": "parte del rozamiento en el fondo",
+        "X2": "parte del rozamiento en todo el líquido",
+        "X3": "parte del rozamiento en la superficie",
+        "eps": "viscosidad comparada con la oscilación de la onda, un número puro",
+        "nu": "viscosidad dividida por la densidad",
+        "c": "influencia de la profundidad, 1 en líquido profundo",
+        "r": "crecimiento de las ondas: su altura va como e elevado a r por el tiempo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "faradaywaves": {
+          "half": {
+            "title": "La cuenta de Rayleigh: 15,5 de 31",
+            "setting": "La barra de Rayleigh: 31 sacudidas por segundo. El botón pone 2 mm de profundidad, la menor de la página; su agua tenía 0,68 mm.",
+            "reads": "Rayleigh: las ondas oscilan 15,5 veces por segundo, exactamente la mitad que la barra.",
+            "why": "Comprueba la onda dibujada: se cuenta cuántas veces en dos segundos pasa hacia arriba por el nivel liso. Se admite: 10⁻⁹."
+          },
+          "reckoned": {
+            "title": "El cálculo de Rayleigh: 20,8 oscilaciones por segundo",
+            "setting": "Ondas de 8,48 mm en agua de 0,681 mm de profundidad, sin rozamiento. El botón pone el compás de Rayleigh y 2 mm de profundidad.",
+            "reads": "Rayleigh: de la longitud y la profundidad salen 20,8 oscilaciones por segundo; deberían haber sido 15,5, probablemente por el rozamiento.",
+            "why": "Comprueba la fórmula de la oscilación propia con gravedad, tensión superficial y profundidad: 20,9. Comprueba el cálculo, no la naturaleza. Se admite: 0,5 %, pues él tomó la tensión superficial y la gravedad algo distintas."
+          },
+          "slowest": {
+            "title": "La onda más lenta en el agua: 1,7 cm",
+            "setting": "Agua de 10 mm de profundidad, 27 sacudidas por segundo: el doble de 0,23 m/s dividido por 1,7 cm.",
+            "reads": "Wikipedia: en el agua, las ondas de 1,7 cm son las más lentas, a 0,23 m/s.",
+            "why": "Comprueba qué onda elige la página para un compás, allí donde gravedad y tensión superficial cuentan igual: 17,1 mm. Se admite: 2 %, porque la fuente solo da dos cifras."
+          },
+          "oil": {
+            "title": "El umbral en aceite fluido: 1,41 g",
+            "setting": "Aceite de silicona de 0,1 cm²/s, 3 mm de profundidad, 60 sacudidas por segundo.",
+            "reads": "Kudrolli y Gollub, figura 2: por debajo de la línea más baja la superficie queda lisa. Müller y colaboradores dan las tres partes del rozamiento.",
+            "why": "Comprueba el rozamiento y el umbral con una medida: 1,37 g. Se admite: 5 %. El valor de 1,41 g lo leímos nosotros en el gráfico impreso, con un error de un 3 %."
+          },
+          "growth": {
+            "title": "Con qué rapidez crecen las ondas: 3,44 por segundo",
+            "setting": "El comienzo de la página: agua de 3 mm, 60 sacudidas por segundo, 0,5 g.",
+            "reads": "Clamond y Rajchenbach: las ondas que se ajustan exactamente a la mitad del compás crecen con Fω/4 menos la amortiguación σ.",
+            "why": "Comprueba el crecimiento de las ondas de la página durante 20 sacudidas con la fórmula calculada a mano. Se admite: 10⁻⁹.",
+            "step": "Su F es aquí a·k·tanh(kh)/ω², porque también tira la tensión superficial. Así Fω/4 pasa a ser a·k·tanh(kh)/(4ω). De ahí se resta σ, la suma de las tres partes del rozamiento de Müller por ω/2. La longitud de la onda, 8,5 mm, es la de la página."
+          },
+          "fed": {
+            "title": "A la mitad del compás siempre se gana: ½",
+            "setting": "Una onda que oscila a la mitad del compás, durante dos sacudidas.",
+            "reads": "Wikipedia: si un parámetro varía a cerca del doble de la frecuencia propia, la oscilación se engancha a él y absorbe energía.",
+            "why": "Comprueba el dibujo del truco: de media, la sacudida da la mitad del valor máximo. Se admite: 10⁻⁹.",
+            "step": "El peso añadido va como cos Ωt, la caída de la onda como sin(2ωt + 90°). A la mitad del compás 2ω es igual a Ω, y el producto queda cos² Ωt. Nunca es negativo, y su media es ½."
+          }
+        }
+      },
+      "symbols": {
+        "faradaywaves_lambda": "longitud de la onda, de cresta a cresta",
+        "faradaywaves_k": "número de onda, 2π dividido por la longitud",
+        "faradaywaves_h": "profundidad",
+        "faradaywaves_g": "aceleración de caída",
+        "faradaywaves_T": "tensión superficial",
+        "faradaywaves_rho": "densidad",
+        "faradaywaves_sigma": "amortiguación por rozamiento",
+        "faradaywaves_omega": "oscilación de la onda, 2π por las oscilaciones por segundo",
+        "faradaywaves_a": "mayor aceleración del recipiente",
+        "faradaywaves_f": "oscilaciones de la onda por segundo",
+        "faradaywaves_f0": "sacudidas del recipiente por segundo",
+        "faradaywaves_lambdam": "longitud de la onda más lenta",
+        "faradaywaves_cm": "su velocidad",
+        "faradaywaves_ac": "umbral de la sacudida",
+        "faradaywaves_r": "crecimiento de las ondas",
+        "faradaywaves_Omega": "compás del recipiente, 2π por las sacudidas por segundo",
+        "faradaywaves_t": "tiempo"
+      }
+    }
+  }
+}

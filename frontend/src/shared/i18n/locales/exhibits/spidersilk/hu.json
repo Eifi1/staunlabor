@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "spidersilk": {
+      "at": {
+        "web": "Egy rovar egyenesen egy kerekhálóba repül. Balra szemből látja a hálót, jobbra oldalról. Színes az a fonal, amelyet eltalál: egyike azoknak, amelyek küllőként futnak a közepétől a széléig.",
+        "thread": "A küllőfonal addig nyúlik, amíg a rovar megáll, aztán visszahúzza. Az alsó sáv mutatja, hol van az energia: a mozgásban, a megnyúlt fonalban vagy a hőben.",
+        "real": "Tegye a rovart nehezebbé vagy gyorsabbá, amíg a fonal elszakad. Egy igazi háló többet tud ennél az egy fonalnál: ott vannak a szomszédos fonalak, az engedő keret, a ragadós fogóspirál és a levegő."
+      },
+      "view_scene": "Kerekháló szemből és oldalról; egy rovar megnyújtja az eltalált küllőfonalat; alatta egy sáv az energiával",
+      "view_chart": "A fonal feszültsége a nyúlása szerint, kifelé és visszafelé",
+      "view_trick": "A rovar kilengése az időben, pókselyemben és egy gumiként rugózó fonalban",
+      "scene": {
+        "motion": "mozgás",
+        "stretch": "nyúlás",
+        "heat": "hő"
+      },
+      "chart": {
+        "up": "feszültség (MPa)",
+        "across": "nyúlás (%)",
+        "caption": "A pont a fonal. Folytonos vonal: az út kifelé a szakadásig (kereszt); szaggatott: az első húzás visszaútja. A köztük lévő terület hőként a fonalban marad; ha elszakad, akkor az egész terület."
+      },
+      "trick": {
+        "up": "a hálón kívül (cm)",
+        "across": "idő (s)",
+        "silk": "pókselyem",
+        "rubber": "gumiként rugózik",
+        "caption": "Ugyanaz a rovar két fonalban, amelyek kifelé egyforma erősen húznak. Az egyik minden húzás energiájának felét tartja meg hőként, a másik csak 5%-át."
+      },
+      "play": {
+        "title": "Egy rovar a hálóba repül",
+        "hint": "Az „Indulás” lassítva a hálóba küldi a rovart. Utána változtassa meg a tömegét, a sebességét vagy a fonalat, és küldje el újra.",
+        "fly": "Indulás",
+        "caption": "Balra a háló szemből, a valóságosnál kevesebb spirálmenettel. Jobbra az eltalált küllőfonal oldalról, méretarányosan, fent a keret, lent a háló közepe; a rovar nagyobbra van rajzolva.",
+        "places": {
+          "start": "Mint az elején",
+          "heavy": "Nehéz rovar",
+          "two": "Nehéz, két fonal",
+          "rubber": "Gumiként rugózik"
+        },
+        "mass_mg": "A rovar tömege",
+        "mass_mg_hint": "a kutatók által pókhálók mellett fogott rovarok átlagosan 91 mg-ot nyomtak",
+        "speed_m_s": "Sebesség",
+        "speed_m_s_hint": "ugyanezek a rovarok átlagosan 1,3 m/s-mal repültek",
+        "threads": "Eltalált küllőfonalak",
+        "threads_hint": "egy nagy rovar, vagy egy a közép közelében, többet is eltalál",
+        "diameter_um": "A fonal vastagsága",
+        "diameter_um_hint": "egy mikrométer a milliméter ezredrésze",
+        "loss_pct": "Hővé váló hányad",
+        "loss_pct_hint": "a pókselyemé legfeljebb 70%, a gumié 5%-nál kevesebb húzásonként",
+        "energy": "A rovar energiája",
+        "capacity": "Csak ennyinél szakad",
+        "needed": "Ennyi fonal kell",
+        "reach": "Ennyit enged a háló",
+        "strain": "A fonal nyúlása",
+        "stop": "Idő a megállásig",
+        "stop_torn": "Idő a szakadásig",
+        "force": "A legnagyobb erő a rovaron",
+        "weights": "Ez az erő a súlyához képest",
+        "after": "Sebesség visszalendüléskor",
+        "after_torn": "Sebesség a szakadás után",
+        "status": {
+          "ready": "A rovar {{energy}} µJ energiát hoz. A szakadáshoz {{capacity}} µJ kell.",
+          "coming": "A rovar {{v}} m/s sebességgel repül a háló felé.",
+          "out": "{{cm}} cm, {{v}} m/s: a fonal megnyúlik, és fékezi a rovart.",
+          "back": "{{cm}} cm, {{v}} m/s: a fonal visszahúzza a rovart, de nem ad vissza mindent. Eddig hővé vált: {{heat}}%.",
+          "through": "{{cm}} cm, {{v}} m/s: a rovar odaragadt, átlendül, és újra megnyújtja a fonalat. Eddig hővé vált: {{heat}}%.",
+          "torn": "{{most}} cm után elszakadt. A rovar {{v}} m/s sebességgel repül tovább. A megtartásához szükséges fonalak: {{needed}}.",
+          "caught": "Megfogva. {{pulls}} húzás után az energiának legfeljebb a századrésze maradt. A háló legfeljebb {{most}} cm-t engedett."
+        }
+      },
+      "model": {
+        "intro": "A modellben a rovar egy küllőfonalat a közepén talál el, a hálóra merőlegesen. A fonal a háló közepén és a keretnél rögzített. A rovar V alakban húzza ki, és minél messzebb jut, annál erősebben húz vissza a fonal.",
+        "energy": "A rovar akkor áll meg, amikor a fonal felvette a teljes mozgási energiáját. Hogy mennyit vesz fel, azt az ábrán a görbéje alatti terület mondja meg.",
+        "strain": "Ennyire nyúlt meg a fonal, amikor a rovar y távolságra húzta ki a hálóból. Már a nyugvó hálóban is kissé feszes.",
+        "force": "A fonal mindkét fele visszahúzza a rovart, mindegyik ferdén. Eleinte szinte csak oldalra húznak, és alig fékeznek; ahogy a rovar távolodik, az erő gyorsan nő.",
+        "numbers": "Az elején egy 91 mg-os rovar 2 m/s sebességgel 182 µJ energiát hoz. A fonal 19,4%-kal nyúlik meg, és 5,9 cm-t enged. 38 ms múlva a rovar áll. Az erő kicsi marad: legfeljebb 13,7 mN, a súlyának nagyjából 15-szöröse.",
+        "silk": "Aztán a fonal visszahúzza a rovart. Egy rugó vagy egy gumiszalag szinte mindent visszaadna, és a rovar majdnem olyan gyorsan repülne ki, ahogy jött. A pókselyem nagy részét hőként megtartja.",
+        "back": "Ilyen gyorsan lendül vissza a rovar a hálón át. Ha a fonal a felét tartja meg, ez 2 helyett 1,41 m/s.",
+        "glue": "Visszalendül tehát, csak gyengébben. A többit a ragasztó végzi: a hálón tartja a rovart, és minden további húzás megint a felébe kerül. 7 húzás után legfeljebb egy századrész marad, egy csak 5%-ot megtartó fonalnál ehhez 90 kell.",
+        "tear": "Egy 300 mg-os rovar 600 µJ-t hoz, a fonal a modellben csak 371 µJ-t bír ki. Akkor szakad el, amikor a háló 7,1 cm-t engedett, és a rovar 1,24 m/s sebességgel repül tovább. Két fonal együtt megtartja.",
+        "whole": "A háló többi része ép marad. Egy teljes hálóval végzett számításban a kár arra a fonalra korlátozódott, amelyet húztak, és ezt egy koronás keresztespók hálóján végzett kísérletek is megerősítették. Ha a fonalaknak akár a tizede hiányzott, a háló szinte ugyanannyit bírt."
+      },
+      "computed": {
+        "curve": "A selyem görbéje három darabban: 2% nyúlásig merev, aztán lágy és 17%-ig egyre merevebb, majd meredek a 27%-os szakadásig. Kutatók a koronás keresztespók selymének húzókísérleteihez illesztették.",
+        "motion": "Fent az út kifelé, lent visszafelé: ott a fonal ugyanakkora nyúlásnál gyengébben húz, éppen a hővé váló hányaddal.",
+        "steps": "A legtávolabbi pont egyedül az energiából következik, felezéssel megkeresve. Az időt húzásonként 48 darabból adjuk össze; visszafelé lassabban telik, mert kisebb az erő.",
+        "chosen": "A háló két fajból van összerakva: a selyem görbéje a koronás keresztespóké, a fonal hossza (18,3 cm) és nyugalmi feszessége egy másik kerekhálós póké, az Argiope radoné. Az 50% hőt kutatók minden hálóra feltették a számításukban; mértek már 70%-ot is.",
+        "left_out": "Kimaradt: a szomszédos fonalak, amelyek segítenek, valamint a keret és a háló közepének engedése; a fogóspirál és a levegő, amelyek a mérések szerint ritkán adnak többet 30, illetve 10%-nál; hogy az egyszer erősen megnyújtott fonal hosszabb és lágyabb marad; a rovar súlya és vergődése. A ragasztó itt mindig tart."
+      },
+      "sweet": {
+        "answer": "Mert a selyem az energiának csak egy részét adja vissza. Messzire megnyúlik, több centiméteren át fékezi a rovart, és a modellben minden húzásnál hővé alakítja az energiája felét. Így az minden alkalommal gyengébben lendül vissza, és közben a ragasztó a hálóban tartja.",
+        "why": "Egyszerre erős és nyúlékony: csak a kettő együtt nyel el sok energiát. Egy erős, de merev fonal már rövid út után nagy erő alatt állna, egy lágy túl kevés ellenállást adna.",
+        "one": "A munkát a küllőfonalak végzik, nem a ragadós spirál. Ha az egyik elszakad, a hálóból csak az az egy fonal hiányzik, és tovább fog.",
+        "eggcatch": "Itt is a hosszú fékút segít a nagy erő ellen:",
+        "shockabsorber": "Az autónak is kell valami, ami a lengést hővé alakítja:",
+        "rubber": "A fonal, amely szinte mindent visszaad:"
+      },
+      "symbols": {
+        "m": "a rovar tömege",
+        "v": "sebesség az ütközéskor",
+        "n": "az eltalált fonalak száma",
+        "V": "egy fonal térfogata",
+        "w": "munka a selyem köbméterenként eddig a nyúlásig",
+        "epsilon": "a fonal nyúlása, a hosszának hányadaként",
+        "epsilon0": "nyúlás a nyugvó hálóban",
+        "y": "a rovar távolsága a hálótól",
+        "a": "a fonal hosszának fele",
+        "F": "a rovarra ható erő",
+        "A": "egy fonal keresztmetszete",
+        "sigma": "feszültség a fonalban",
+        "v1": "sebesség visszalendüléskor",
+        "H": "a hővé váló hányad",
+        "sigma_n": "feszültség az első, a második és a harmadik darabban",
+        "x": "nyúlás 0,02 fölött",
+        "z": "nyúlás 0,17 fölött"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spidersilk": {
+          "strength": {
+            "title": "A fonal 1200 MPa-nál szakad",
+            "setting": "Az elején beállított selyem, a 27%-os szakadásig megnyújtva.",
+            "reads": "Cranford és társai a koronás keresztespók selymére 1200 MPa szakítófeszültséget adnak meg, és a görbe minden értékét.",
+            "why": "Azt ellenőrzi, hogy a görbe három darabja jól illeszkedik, és a jó helyen ér véget. Egy tízezred megengedett, mert a nyomtatott értékek kerekítettek."
+          },
+          "toughness": {
+            "title": "A szakadásig a selyem 168 MJ/m³-t vesz fel",
+            "setting": "Az elején beállított selyem, a 27%-os szakadásig megnyújtva.",
+            "reads": "Agnarsson és társai az ilyen pókselyemre mintegy 150 MJ/m³-t adnak meg, többet, mint az acélé és a kevlaré.",
+            "why": "A görbe alatti területet ellenőrzi, amelyből minden más következik. Az összehasonlító érték kerekített, és a pókokra általában érvényes, nem erre a selyemre; 15% megengedett."
+          },
+          "impact": {
+            "title": "Egy nehéz rovar 1500 µJ-t hoz",
+            "setting": "750 mg 2 m/s sebességgel, a kutatók számításának legnagyobb rovara.",
+            "reads": "Harmer és társai: 50 és 750 mg közötti tömegek 2 m/s mellett 100 és 1500 µJ közötti energiáknak felelnek meg.",
+            "why": "Az energiát és mértékegységeit ellenőrzi, a milligrammtól a mikrojoule-ig. Megengedett: 10⁻⁹."
+          },
+          "reach": {
+            "title": "A fonal 5,9 cm-t enged",
+            "setting": "Az elején beállított értékek: 91 mg, 2 m/s, egy fonal.",
+            "reads": "Cranford és társai: a selyem görbéje. Harmer és társai: a küllőfonalak nyelik el az energia legnagyobb részét.",
+            "why": "A legtávolabbi pont keresését egy második úton ellenőrzi, a terület helyett az erőből. Egy milliomod megengedett, a kis lépések hibája.",
+            "step": "A fonal két felének erejét századmilliméterenként újra kiszámítjuk, és megszorozzuk a lépéssel. A rovar ott áll meg, ahol az összeg eléri a 182 µJ-t: 5,9 cm-nél."
+          },
+          "back": {
+            "title": "Vissza 2 helyett 1,41 m/s-mal",
+            "setting": "Az elején beállított értékek; a selyem az energia felét tartja meg.",
+            "reads": "Sensenig és társai minden hálóra 0,5-ös, a fonalban elvesző hányaddal számoltak.",
+            "why": "Azt ellenőrzi, hogy a sebességből több marad, mint az energiából. Megengedett: 10⁻⁹.",
+            "step": "Az energia fele marad. Ez a sebesség négyzetével nő, tehát a sebességből az egyketted gyöke marad: 2 · √0,5 = 1,41 m/s."
+          },
+          "rubber": {
+            "title": "Mint a gumi: 7 helyett 90 húzás",
+            "setting": "Ugyanaz a rovar; a fonal minden húzásból csak 5%-ot tart meg.",
+            "reads": "Sensenig és társai: a gumi ciklusonként az energia 5%-ánál kevesebbet veszít.",
+            "why": "Azt ellenőrzi, hogy minden húzás ugyanakkora hányadba kerül. Egész számot hasonlítunk össze.",
+            "step": "k húzás után a 0,95 k-adik hatványa marad. Ez akkor csökken egy század alá, amikor k nagyobb, mint ln 0,01 / ln 0,95 = 89,8, vagyis 90 húzás után."
+          }
+        }
+      },
+      "symbols": {
+        "spidersilk_epsilon": "a fonal nyúlása, a hosszának hányadaként",
+        "spidersilk_m": "a rovar tömege",
+        "spidersilk_v": "sebesség az ütközéskor",
+        "spidersilk_H": "a hővé váló hányad",
+        "spidersilk_sigma": "feszültség a fonalban",
+        "spidersilk_w": "munka a selyem köbméterenként a szakadásig",
+        "spidersilk_E": "a rovar mozgási energiája",
+        "spidersilk_y": "út a megállásig",
+        "spidersilk_y1": "hely a kifelé vezető úton, 0-tól y-ig",
+        "spidersilk_F": "a megnyúlt fonalak ereje a rovaron",
+        "spidersilk_v1": "sebesség visszalendüléskor",
+        "spidersilk_k": "a húzások száma, amíg egy századrész marad"
+      }
+    }
+  }
+}

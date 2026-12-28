@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "roundabout": {
+      "view_scene": "A körhinta felülről a nekifutó vagy rajta utazó gyerekkel",
+      "view_bars": "A körhinta és a gyerek perdülete oszlopokkal",
+      "view_chart": "A fordulatszám az ugrás után a gyerek perem menti sebessége szerint",
+      "at": {
+        "jump": "A játszótéren egy meglökhető körhinta áll: tengelyen forgó korong, kapaszkodókkal. Egy gyerek nekifut, és a peremnél felugrik rá.",
+        "ways": "Futhat a forgással együtt, egyenesen a tengely felé vagy a forgással szemben. Utána besétálhat középre, majd vissza a peremre."
+      },
+      "play": {
+        "title": "Nekifutás, felugrás, séta középre",
+        "hint": "Válassza ki, merről jön a gyerek, és ugrassa fel. Aztán küldje középre és vissza.",
+        "caption": "Felülről, méretarányosan. Az egyik nyíl a perem sebességét mutatja, a másik a gyerekét; 10 m/s fölött a perem nyila már nem nő.",
+        "jump": "Felugrás",
+        "inwards": "Középre",
+        "outwards": "A peremre",
+        "way": "A gyerek így fut",
+        "ways": {
+          "with": "A forgással",
+          "in": "Egyenesen be",
+          "against": "Szemben"
+        },
+        "run_m_s": "A gyerek sebessége",
+        "turns_s": "Fordulatok előtte",
+        "child_kg": "A gyerek tömege",
+        "disc_kg": "A körhinta tömege",
+        "radius_m": "Sugár",
+        "place": "A gyerek helye",
+        "rim": "A perem sebessége előtte",
+        "now": "Fordulat másodpercenként",
+        "total": "Perdület összesen",
+        "lost": "Veszteség a felugráskor",
+        "axle": "Lökés a tengelyen",
+        "walked": "A gyerek munkája séta közben",
+        "status": {
+          "before": "A körhinta másodpercenként {{turns}} fordulatot tesz; a pereme {{rim}} m/s sebességgel halad.",
+          "still": "A körhinta áll.",
+          "rest": "A körhinta állt, és most sem forog, vagy alig.",
+          "started": "A körhinta állt. Az ugrás elindította: másodpercenként {{to}} fordulat.",
+          "stopped": "Az ugrás megállította a körhintát, vagy majdnem; előtte másodpercenként {{from}} fordulatot tett.",
+          "reversed": "Az ugrás megfordította a körhintát: előtte másodpercenként {{from}} fordulat, most {{to}} az ellenkező irányban.",
+          "same": "A körhinta gyakorlatilag ugyanolyan gyorsan forog tovább, másodpercenként {{to}} fordulattal: a gyerek olyan gyorsan futott, mint a perem, vagy túl könnyű ahhoz, hogy sokat változtasson.",
+          "slowed": "Lassabb: másodpercenként {{to}} fordulat {{from}} helyett. A forgás irányában a gyerek lassabb volt a peremnél, és a körhintának magával kellett vinnie.",
+          "sped": "Gyorsabb: másodpercenként {{to}} fordulat {{from}} helyett. A gyerek gyorsabban futott a peremnél, és meglökte a körhintát.",
+          "inside": "Ahol a gyerek most áll, ott ez {{now}}."
+        },
+        "run_m_s_hint": "Milyen gyorsan fut a gyerek az ugráskor. 0-nál a perem mellett áll, és megkapaszkodik.",
+        "turns_s_hint": "Hányszor fordul körbe a körhinta egy másodperc alatt az ugrás előtt.",
+        "child_kg_hint": "Minél nagyobb, annál többet változtat az ugrás.",
+        "disc_kg_hint": "Egyenletes korongként számolva. Minél nagyobb, annál kevesebbet változtat az ugrás.",
+        "radius_m_hint": "A tengelytől a peremig, ahol a gyerek felugrik.",
+        "place_hint": "0 % a közép, 100 % a perem. Akkor állítható, ha a gyerek már fent van."
+      },
+      "scene": {
+        "turns": "fordulat másodpercenként",
+        "child": "Gyerek",
+        "rim": "Perem"
+      },
+      "bars": {
+        "disc": "Körhinta előtte: {{disc}} kg·m²/s",
+        "child": "A gyerek hozza: {{child}} kg·m²/s",
+        "both": "Együtt: {{total}} kg·m²/s, ebből a gyereké {{child}}",
+        "waiting": "Együtt: az ugrás után",
+        "caption": "A perdület a forgás lendülete. Ha a gyerek középre megy, csak az elosztás változik; az összeg marad."
+      },
+      "chart": {
+        "turns": "Fordulat másodpercenként az ugrás után",
+        "speed": "A gyerek sebessége a perem mentén, m/s",
+        "before": "előtte",
+        "rim": "perem",
+        "caption": "Az oldal körhintája. A mínusz azt jelenti: a forgással szemben. Az egyenesen befelé 0-nak számít."
+      },
+      "sweet": {
+        "trick": "A perem sebessége dönt. Ha a gyerek a forgás irányában lassabb a peremnél, fékezi a körhintát; ha gyorsabb, meglöki; ha ugyanolyan gyors, semmi sem változik. Aki áll, egyenesen beugrik vagy szembefut, az mind lassabb a peremnél, ezért a felugrás többnyire fékez.",
+        "numbers": "Az oldal körhintájának pereme 3,4 m/s sebességgel halad, és másodpercenként 0,30 fordulatot tesz. Ha a gyerek 2 m/s sebességgel ugrik fel, utána ez 0,27 a forgással együtt, 0,22 egyenesen befelé és 0,17 szemben. 5 m/s sebességgel a forgás irányában 0,34 lesz."
+      },
+      "model": {
+        "intro": "A felugráskor kívülről csak a tengely nyomja a körhintát és a gyereket. A tengelyen átmenő lökésnek nincs erőkarja, és semmilyen forgást nem változtathat meg. Ezért a perdület ugyanaz marad: a forgás lendülete, tehetetlenségi nyomaték szorozva szögsebességgel. A tehetetlenségi nyomaték azt mondja meg, milyen nehéz valamit forgásba hozni; a tengelytől távoli tömeg számít a legtöbbet. Itt a körhinta egyenletes korong, a gyerek pedig pont.",
+        "jump": "Bal oldalt a körhinta és a gyerek perdülete az ugrás előtt, jobb oldalt a kettőé együtt utána. A gyereknek csak a perem menti sebessége számít.",
+        "numbers": "Az oldal körhintájának tehetetlenségi nyomatéka 194,4 kg·m², a peremen álló gyereké 71,3 kg·m². A forgással együtt, 2 m/s sebességgel a gyerek 79 kg·m²/s perdületet ad a körhinta 366 kg·m²/s perdületéhez; a (kerekített) 446 megoszlik kettejük között, és másodpercenként 0,27 fordulat marad.",
+        "walk_intro": "Ha a gyerek utána középre megy, a perdület megint ugyanaz marad, mert a gyerek és a körhinta csak egymást nyomja. A tehetetlenségi nyomaték viszont csökken.",
+        "walk": "A perdület osztva a tehetetlenségi nyomatékkal, amely a gyerek tengelytől mért távolságával együtt csökken: minél közelebb a tengelyhez, annál gyorsabb.",
+        "walk_numbers": "Egy 2 m/s sebességű, egyenesen befelé tett ugrás után ez másodpercenként 0,22 fordulat. Ha a gyerek középen áll, a modellben újra 0,30, mint előtte: a perdület nem veszett el, egy részét a gyerek vitte. A körhintának és a gyereknek együtt ekkor 93 J-lal több a mozgási energiája. Ez a gyerek munkája; befelé kell húznia magát.",
+        "to_platform": "Ugyanez a saját testünkkel:",
+        "energy_intro": "A perdület megmarad, a mozgási energia nem. Amíg a gyerek és a perem nem egyforma gyors, egymáson súrlódnak.",
+        "energy": "Az első rész a gyerek perem menti sebessége és magának a peremnek a sebessége közti különbségen múlik; nulla, ha a kettő egyenlő. A második a tengely felé futás energiája, amely teljesen elvész.",
+        "energy_numbers": "2 m/s sebességnél 16 J vész el a forgással együtt, 137 J egyenesen befelé és 234 J szemben. Egyenesen befelé a tengely 70 N·s lökést kap: a gyerek közönséges lendülete nem marad a körhintában, a tengelyen át a talajba megy.",
+        "left_out": "Kihagytuk: a csapágy súrlódását és a levegőt, amelyek az igazi körhintát idővel megállítják; a gyerek méretét, akinek középen is marad valamennyi tehetetlensége; a kapaszkodókat, amelyekkel a körhinta már nem egyenletes korong; és azt, hogy egy gyerek meg tudna-e kapaszkodni ilyen sebességnél.",
+        "to_spinup": "Mennyi marad a súrlódásban, ha két korong összeér:"
+      },
+      "computed": {
+        "system": "Nincs szükség időlépésekre: az ugrás egyetlen egyenlet, és a gyerek minden lépése után újra ugyanaz érvényes.",
+        "mean": "Az új szögsebesség súlyozott átlag: a körhintáé és azé, amellyel a gyerek egyedül futna a tengely körül. A súlyok a tehetetlenségi nyomatékok. Ezért mindig a kettő közé esik.",
+        "solved": "A böngésző ezt minden képhez újra kiszámolja, és annyival fordítja el a korongot, amennyi szög közben összegyűlik. Hogy a rajzon milyen gyorsan megy a gyerek középre, a mi választásunk, és nem változtatja meg az ottani forgást."
+      },
+      "symbols": {
+        "I": "a körhinta tehetetlenségi nyomatéka",
+        "M": "a körhinta tömege",
+        "R": "sugár",
+        "omega0": "szögsebesség az ugrás előtt",
+        "omega": "szögsebesség az ugrás után",
+        "m": "a gyerek tömege",
+        "u": "a gyerek sebessége a perem mentén, a forgás irányában pozitív",
+        "L": "a kettő együttes perdülete",
+        "r": "a gyerek távolsága a tengelytől",
+        "omega_r": "szögsebesség, ha a gyerek r távolságban áll",
+        "dE": "elveszett mozgási energia",
+        "w": "a gyerek sebessége a tengely felé",
+        "own": "szögsebesség, amellyel a gyerek egyedül futna a tengely körül"
+      }
+    },
+    "checks": {
+      "cases": {
+        "roundabout": {
+          "runner": {
+            "title": "Nekifutás egy álló körhintának: 0,80 rad/s",
+            "setting": "Egy álló körhinta, sugara 2 m, 300 kg·m², itt 150 kg tömegű korong; egy 50 kg tömegű fiú a perem mentén fut 4 m/s sebességgel.",
+            "reads": "OpenStax, 61. feladat: egy 50 kg tömegű fiú a perem érintője mentén fut 4,0 m/s sebességgel, és felugrik egy nyugvó, 300 kg·m² tehetetlenségi nyomatékú körhintára. Megoldás: 0,80 rad/s.",
+            "why": "Az ugrás lökését veti össze a nyomtatott megoldással. Ez másodpercenként 0,127 fordulat. Megengedett: 10⁻⁹."
+          },
+          "middle": {
+            "title": "Egy gyerek középre megy: percenként 25,33 fordulat",
+            "setting": "Három gyerek a peremen, percenként 20 fordulat; a 28 kg tömegű középre megy. A másik kettő a körhintához számít, együtt úgy, mint egy 210 kg tömegű korong. A harmadik a perem sebességével ugrik fel, 3,35 m/s, és így semmit sem változtat.",
+            "reads": "OpenStax, 63. feladat: 100 kg tömegű, 1,60 m sugarú körhinta, 22, 28 és 33 kg tömegű gyerekek. Megoldás: előtte 340,48 kg·m², utána 268,8 kg·m², percenként 25,33 fordulat.",
+            "why": "A középre sétálást veti össze a nyomtatott megoldással. Megengedett: 2·10⁻⁴, mert az két tizedesjegyű."
+          },
+          "grab": {
+            "title": "Kapaszkodás a peremen: 0,366 a 0,5 helyett",
+            "setting": "Az oldal körhintája másodpercenként 0,5 fordulattal; a gyerek a perem mellett áll, és megkapaszkodik.",
+            "reads": "OpenStax, 62. feladat: 120 kg tömegű, 1,80 m sugarú körhinta, másodpercenként 0,500 fordulat; egy kezdetben nyugvó, 22,0 kg tömegű gyerek megragadja a külső peremét. 11.9. példa: egy korong tehetetlenségi nyomatéka a peremén lévő testtel (m + M/2)·R².",
+            "why": "Azt ellenőrzi, mennyit fékez egy gyerek nekifutás nélkül. Megengedett: 10⁻⁹.",
+            "step": "A perdület megmarad, a sugár kiesik: 0,5-ször 60 osztva (60 + 22)-vel. A 62. feladatnak nincs nyomtatott megoldása a könyvben."
+          },
+          "straight": {
+            "title": "Egyenesen befelé: a nekifutás nem számít",
+            "setting": "Mint előbb, de a gyerek 3 m/s sebességgel pontosan a tengely felé fut.",
+            "reads": "OpenStax, 11.2: ha a lendület átmegy az origón, a perdület nulla, mert az erőkar nulla. Ehhez a 62. feladat körhintája és gyereke.",
+            "why": "Azt ellenőrzi, hogy a tengely felé futás semmit sem ad a forgáshoz: 0,366, mint a kapaszkodásnál. Megengedett: 10⁻⁹.",
+            "step": "A futás perdülete nulla. Marad a körhintáé, osztva ugyanazzal a tehetetlenségi nyomatékkal, mint a kapaszkodásnál."
+          },
+          "lost": {
+            "title": "Elveszett energia: 356 J",
+            "setting": "Mint az előző példában: másodpercenként 0,5 fordulat, a gyerek 3 m/s sebességgel egyenesen befelé fut.",
+            "reads": "OpenStax, College Physics, 10.6: egy korong nekiütközik egy szög körül forgó pálcának, és rátapad. A szögnél, itt a tengelynél ható erőnek nincs erőkarja, a perdület megmarad; a mozgási energia nem, mert az ütközés rugalmatlan.",
+            "why": "Az oldal képletét veti össze az előtte és utána külön kiszámolt energiákkal. Megengedett: 10⁻⁹.",
+            "step": "Előtte 959 J a forgásban és 99 J a futásban, utána 702 J, másodpercenként 0,366 fordulatnál."
+          },
+          "axle": {
+            "title": "A tengely lökése: 120 N·s",
+            "setting": "Az első példa fiúja: 50 kg, 4 m/s, álló körhinta.",
+            "reads": "OpenStax, College Physics, 10.6: egy korong nekiütközik egy szög körül forgó pálcának, és rátapad. A lendület megváltozhat, mert a szögnél, itt a tengelynél ható erőnek lehet összetevője az eredeti irányban. A 61. feladat megoldása: 0,80 rad/s.",
+            "why": "Azt ellenőrzi, mennyi megy a fiú lendületéből a tengelybe és a talajba. Megengedett: 10⁻⁹.",
+            "step": "Előtte a fiú lendülete 50-szer 4, azaz 200 N·s. Utána a peremmel halad, 0,8-szer 2 az 1,6 m/s, azaz 80 N·s. A korong közepe nyugszik, a többi a tengelybe ment."
+          }
+        }
+      },
+      "symbols": {
+        "roundabout_omega": "szögsebesség az ugrás után",
+        "roundabout_omega0": "szögsebesség az ugrás előtt",
+        "roundabout_f": "fordulat másodpercenként az ugrás után",
+        "roundabout_f0": "fordulat másodpercenként az ugrás előtt",
+        "roundabout_M": "a körhinta tömege",
+        "roundabout_I": "a körhinta tehetetlenségi nyomatéka",
+        "roundabout_m": "a gyerek tömege",
+        "roundabout_R": "sugár",
+        "roundabout_v": "a gyerek sebessége",
+        "roundabout_n": "fordulat percenként, a gyerek középen",
+        "roundabout_n0": "fordulat percenként, a gyerek a peremen",
+        "roundabout_Irest": "a körhinta tehetetlenségi nyomatéka a két maradó gyerekkel",
+        "roundabout_dE": "elveszett mozgási energia",
+        "roundabout_J": "lökés a tengelyen"
+      }
+    }
+  }
+}

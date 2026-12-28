@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "magnetpendulum": {
+      "at": {
+        "setup": "Una pallina di ferro è appesa a un lungo filo sopra tre magneti di uguale forza. La si sposta di lato e la si lascia andare. Oscilla, piega ora verso un magnete, ora verso un altro, rallenta e si ferma sopra uno dei tre.",
+        "again": "Lasciata ancora una volta, il più esattamente possibile dallo stesso punto, finisce spesso sopra un altro. Per questo qui si lasciano due palline insieme, quasi dallo stesso punto. Non si disturbano a vicenda."
+      },
+      "view_table": "Tre magneti A, B e C visti dall’alto e due palline con i loro percorsi",
+      "view_map": "Mappa delle partenze, ogni punto nel colore del magnete sopra cui finisce la pallina",
+      "view_share": "Quattro barre: quante partenze finiscono altrove se spostate di 10 mm, 1 mm, 0,1 mm e 0,01 mm",
+      "play": {
+        "title": "Lasciare due palline",
+        "hint": "«Lascia» libera le due palline. Scelga il punto con i cursori o toccando la mappa.",
+        "release": "Lascia",
+        "starts": {
+          "wild": "Partenza selvaggia",
+          "beside": "Accanto a un magnete",
+          "balance": "In bilico",
+          "far": "Da molto lontano"
+        },
+        "nudge": "Seconda pallina, a destra della prima",
+        "x_cm": "Partenza verso destra",
+        "x_cm_hint": "Dal centro; il magnete A è a destra",
+        "y_cm": "Partenza verso l’alto",
+        "y_cm_hint": "Dal centro, nell’immagine; il magnete C è in alto, B in basso",
+        "damping": "Attrito α",
+        "damping_hint": "Senza unità; 0,2 è il valore del lavoro che questa pagina segue",
+        "height_cm": "Altezza sopra i magneti",
+        "height_cm_hint": "Più in basso, i magneti afferrano con più forza",
+        "width": "Larghezza della mappa",
+        "caption_table": "Vista dall’alto, il filo viene verso di Lei. La prima pallina è piena e il suo percorso è continuo; la seconda è vuota e il suo percorso è tratteggiato. La croce è la partenza della prima. I percorsi sono disegnati finché le palline non sono catturate.",
+        "caption_map": "Ogni punto ha il colore del magnete sopra cui si ferma una pallina lasciata lì. L’anello è la Sua partenza. Una mappa più stretta ne mostra ingranditi i dintorni.",
+        "caption_share": "Di 400 partenze sparse in un quadrato di 40 cm: per così tante il magnete cambia se le si sposta verso sinistra o verso destra della lunghezza indicata. Calcolato per il Suo attrito e la Sua altezza; la Sua distanza è incorniciata.",
+        "caught": "Prima pallina catturata dopo",
+        "twin_caught": "Seconda pallina catturata dopo",
+        "parted": "Per la prima volta a più di 2 cm dopo",
+        "changes": "Cambi del magnete più vicino fino ad allora",
+        "rest": "Prima pallina ferma entro 1 mm dopo",
+        "settled": "Ferma entro 1/100 mm dopo",
+        "rest_place": "Il suo posto alla fine, dal centro",
+        "half": "Alla fine l’energia sopra il valore di riposo si dimezza in",
+        "status": {
+          "ready": "Due palline aspettano, la seconda {{nudge}} a destra della prima. Sopra quale magnete si fermeranno?",
+          "open": "Dopo {{time}} s non è deciso nulla: nessuna delle due palline è catturata.",
+          "one": "La prima pallina è catturata: non può più lasciare il magnete {{magnet}}. La seconda è ancora libera.",
+          "two": "La seconda pallina è catturata: non può più lasciare il magnete {{twin}}. La prima è ancora libera.",
+          "same": "Entrambe le palline sono catturate sopra il magnete {{magnet}}. I {{nudge}} tra loro alla partenza qui non hanno cambiato nulla.",
+          "other": "La prima pallina è catturata sopra il magnete {{magnet}}, la seconda sopra il magnete {{twin}}. Alla partenza le separavano {{nudge}}.",
+          "edge_both": "Entrambe le palline restano in bilico tra i magneti. In realtà basterebbe un soffio, e un magnete le porterebbe via.",
+          "edge_first": "La prima pallina resta in bilico tra i magneti; in realtà basterebbe un soffio, e un magnete la porterebbe via. La seconda è catturata sopra il magnete {{twin}}.",
+          "edge_second": "La seconda pallina resta in bilico tra i magneti; in realtà basterebbe un soffio, e un magnete la porterebbe via. La prima è catturata sopra il magnete {{magnet}}."
+        }
+      },
+      "model": {
+        "intro": "Tre cose agiscono sulla pallina: il peso la riporta al centro, ogni magnete la attira a sé e l’attrito la frena. Poiché il filo è lungo, si muove quasi in un piano. Nel calcolo non c’è caso: la stessa partenza dà sempre lo stesso percorso.",
+        "motion": "L’accelerazione della pallina ha tre parti: verso il centro, tanto più forte quanto più è lontana; contro il moto, tanto più forte quanto più è veloce; e verso ciascuno dei tre magneti. Un punto sopra una lettera indica il suo cambiamento nel tempo, due punti il cambiamento di quel cambiamento.",
+        "pulls": "Vicino a un magnete tutto è chiaro: vince quello. Più lontano la pallina passa per punti in cui due magneti tirano quasi con la stessa forza. Lì una differenza minuscola decide verso quale piega, e così la differenza cresce. Nella partenza selvaggia le due palline distano 1 mm. Dopo 2,0 s sono più di 2 cm, e finiscono sopra A e B. Con 0,1 mm tra loro finiscono entrambe sopra A.",
+        "energy": "L’energia della pallina: il suo moto, la sua altezza sul filo e l’attrazione dei tre magneti. L’attrito può solo farla diminuire.",
+        "caught": "Tra due magneti c’è un valico, come tra due valli. Quando l’energia non basta più per il valico, la pallina è catturata. Nella partenza selvaggia succede dopo 2,3 s; ferma entro 1 mm lo è solo dopo 10,0 s. Alla fine non sta esattamente sopra il magnete, ma 5 mm più vicino al centro, perché il peso e gli altri due la tirano lì.",
+        "uncertain": "Se la partenza è nota solo entro ε, per una parte f delle partenze resta aperto quale magnete vince. Se i confini tra i colori fossero linee lisce, θ varrebbe 1: dieci volte più precisione vorrebbe dire dieci volte meno dubbi.",
+        "smooth": "Qui la precisione aiuta meno: da 1 mm a 0,1 mm la parte scende solo dal 41,8 % all’11,5 %. Motter, Gruiz, Károlyi e Tél (2013), di cui questa pagina segue il modello, trovarono θ = 0,70 lungo una linea di partenze, e da 0,85 a 0,87 per differenze molto più fini. La mappa sembra un frattale, che mostra nuove pieghe a ogni ingrandimento. Secondo il loro lavoro alle scale più piccole non lo è: l’attrito toglie energia alla pallina, che non può piegare un numero qualsiasi di volte, e i confini si fanno sempre più radi quando si ingrandisce.",
+        "to_chaos": "Le piccole differenze crescono anche in un pendolo appeso a un pendolo, ma lì non si tratta del posto alla fine:",
+        "to_mandelbrot": "Un bordo che mostra qualcosa di nuovo a ogni ingrandimento:"
+      },
+      "symbols": {
+        "r": "posto della pallina, dal centro (in distanze tra magneti)",
+        "ri": "posto del magnete i (in distanze tra magneti)",
+        "D": "distanza della pallina dal magnete i (in distanze tra magneti)",
+        "omega": "pulsazione senza magneti (per unità di tempo)",
+        "alpha": "attrito (per unità di tempo)",
+        "d": "altezza della pallina sopra i magneti (in distanze tra magneti)",
+        "E": "energia della pallina (in unità del calcolo)",
+        "v": "velocità della pallina (distanze tra magneti per unità di tempo)",
+        "r_len": "distanza della pallina dal centro (in distanze tra magneti)",
+        "f": "parte delle partenze con esito aperto",
+        "eps": "imprecisione della partenza",
+        "theta": "quanto rende la precisione",
+        "tau": "unità di tempo del calcolo",
+        "L": "lunghezza del pendolo",
+        "g": "accelerazione di gravità",
+        "h": "durata di un passo (in unità di tempo)"
+      },
+      "computed": {
+        "units": "La pagina risolve le equazioni di Motter, Gruiz, Károlyi e Tél con i loro valori ω₀ = 0,5, α = 0,2 e d = 0,3. Lì non ci sono centimetri. Supponiamo che i magneti distino 10 cm e che il pendolo sia lungo 2 m. La pallina pende allora 3 cm sopra i magneti, e un magnete la tira di lato al massimo con 0,86 volte il suo peso.",
+        "time": "Un’unità di tempo del calcolo dura allora 0,226 s. Senza magneti il pendolo impiegherebbe 2,84 s per andare e tornare.",
+        "step": "Si calcola a piccoli passi, con il metodo di Runge e Kutta. Più è vicino il magnete più prossimo, più breve è il passo; i due numeri valgono nelle unità del calcolo.",
+        "rounding": "Anche il computer arrotonda, e nessun passo è del tutto esatto. Questo agisce come una spinta minuscola: con altri passi alcune palline che partono molto vicino a un confine finiscono sopra un altro magnete. Il colore di un singolo punto nelle zone selvagge non è quindi una prova.",
+        "left_out": "Sono tralasciati l’arco su cui la pallina sale quando si allontana, la forma dei magneti (qui sono punti), il loro effetto sul ferro stesso, le correnti parassite, le correnti d’aria e uno strappo della mano. In un pendolo vero si aggiunge tutto questo."
+      },
+      "sweet": {
+        "answer": "A volte. Vicino a un magnete l’esito è sicuro. In molti altri punti bisognerebbe conoscere la partenza molto più esattamente di quanto una mano possa centrarla. Nel modello l’esito è comunque fissato dalla partenza: incerto non è il pendolo, ma ciò che sappiamo della partenza.",
+        "price": "Mirare meglio aiuta meno di quanto si pensi. Spostando 400 partenze di 1 cm verso sinistra o verso destra, per il 79 % cambia il magnete. Con 1 mm è il 41,8 %, con 0,1 mm l’11,5 % e con 0,01 mm ancora il 2,5 %.",
+        "friction": "Con più attrito il pendolo diventa più prevedibile: con α = 0,4 e uno spostamento di 1 mm è il 9,5 %, con α = 0,15 invece il 59,3 %. Una pallina molto frenata è catturata prima di aver potuto piegare spesso."
+      }
+    },
+    "checks": {
+      "cases": {
+        "magnetpendulum": {
+          "settle": {
+            "title": "Ferma dopo 21,2 s",
+            "setting": "Partenza 10 cm a sinistra del centro e 40 cm sotto, attrito 0,2, altezza 3 cm.",
+            "reads": "Motter e altri, figura 4(a): da questa partenza la pallina impiega 94 unità di tempo finché posto e velocità sono esatti a un decimillesimo.",
+            "why": "Verifica tutto il percorso con un calcolo altrui. Il valore è letto dalla figura, perciò è ammesso l’1 %."
+          },
+          "band": {
+            "title": "La stessa partenza finisce sopra il magnete A",
+            "setting": "Partenza 10 cm a sinistra del centro e 40 cm sotto.",
+            "reads": "Motter e altri, figura 4(a): la striscia di colore sopra la curva ha lì il colore del primo magnete.",
+            "why": "Verifica che la pallina finisca sopra lo stesso magnete, benché parta da lontano e dall’altro lato."
+          },
+          "three": {
+            "title": "Tre posti, nessun quarto",
+            "setting": "60 partenze sparse nel quadrato di 40 cm.",
+            "reads": "Motter e altri: il pendolo ha tre punti di riposo stabili.",
+            "why": "Verifica che nessuna pallina resti appesa al centro. A un’altezza maggiore ci sarebbe lì un quarto posto."
+          },
+          "half": {
+            "title": "L’energia sopra il valore di riposo si dimezza in 0,782 s",
+            "setting": "La partenza selvaggia, da quando la pallina è ferma entro 1 mm.",
+            "reads": "Motter e altri: dopo molto tempo l’energia diminuisce con il tasso α. Qui si intende ciò che resta sopra l’energia della pallina ferma.",
+            "why": "Verifica l’attrito e l’unità di tempo."
+          },
+          "rest": {
+            "title": "Posto di riposo a 5,28 cm dal centro",
+            "setting": "La partenza selvaggia, altezza 3 cm.",
+            "reads": "Motter e altri: le forze sulla pallina.",
+            "why": "Verifica le forze senza il tempo: il percorso deve finire dove si annullano.",
+            "step": "Nel posto di riposo la forza è zero. Sulla retta che passa per il centro e un magnete gli altri due tirano con uguale forza, e resta un’equazione con un’incognita. La sua soluzione è 0,528 distanze tra magneti; il magnete stesso è a 0,577."
+          },
+          "balance": {
+            "title": "In bilico a 0,77 cm dal centro",
+            "setting": "Partenza 10 cm a sinistra del centro, alla stessa distanza dai magneti B e C.",
+            "reads": "Motter e altri: sugli assi di simmetria ci sono punti di riposo che non sono stabili.",
+            "why": "Verifica il valico in base al quale la pagina giudica se una pallina è catturata.",
+            "step": "La stessa equazione ha una seconda soluzione dall’altro lato del centro, x = −0,0770 distanze tra magneti. Lì B e C tirano con uguale forza, e A e il peso li compensano. Solo una pallina che parte esattamente sulla retta vi resta."
+          }
+        }
+      },
+      "symbols": {
+        "magnetpendulum_tau": "unità di tempo del calcolo",
+        "magnetpendulum_omega": "pulsazione senza magneti (per unità di tempo)",
+        "magnetpendulum_x": "posto sulla retta che passa per il magnete A (in distanze tra magneti)",
+        "magnetpendulum_a": "distanza di un magnete dal centro, 0,577 distanze tra magneti",
+        "magnetpendulum_d": "altezza sopra i magneti (in distanze tra magneti)",
+        "magnetpendulum_t": "tempo finché la pallina riposa",
+        "magnetpendulum_n": "numero del magnete, 1 per A",
+        "magnetpendulum_N": "numero dei posti dove finiscono le palline",
+        "magnetpendulum_half": "tempo in cui l’energia sopra il valore di riposo si dimezza",
+        "magnetpendulum_alpha": "attrito (per unità di tempo)"
+      }
+    }
+  }
+}

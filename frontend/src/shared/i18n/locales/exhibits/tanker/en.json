@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "tanker": {
+      "at": {
+        "lorry": "A tank lorry collects milk from the farms. The driver brakes and the lorry slows down. But the milk in the tank at first drives on, piles up at the front wall, runs back and comes again.",
+        "fill": "You decide how full the tank is and how hard the lorry brakes. Almost empty, there is little milk to slosh. Full to the brim, nothing sloshes at all. In between lies the filling that shifts the most."
+      },
+      "view_lorry": "A tank lorry from the side, its tank cut open: the milk, its centre of mass and an arrow for its push on the lorry",
+      "view_push": "How hard the milk pushes the lorry forward, over time",
+      "view_moved": "How much the braking shifts, by the filling of the tank",
+      "view_three": "Three tanks in the same braking, 10, 50 and 90 % full, with mass times way",
+      "scene": {
+        "lorry": "Lorry: {{speed}} km/h",
+        "front": "Milk pushes forward: {{push}} kN",
+        "back": "Milk pushes back: {{push}} kN",
+        "sum": "{{fill}} %: {{mass}} t times {{way}} m = {{moved}} t·m"
+      },
+      "chart": {
+        "milk": "the milk",
+        "solid": "a load just as heavy that cannot move",
+        "time": "time since the brake was touched (s)",
+        "push": "push forward (+) or back (−), in kN",
+        "own": "your tank",
+        "open": "the same tank without inner walls",
+        "fill": "filling (%)",
+        "moved": "mass times way of the centre of mass, in t·m",
+        "moved_caption": "This is how much even braking shifts once the milk has come to rest. The dot is your filling.",
+        "push_caption": "In the model the milk hardly pushes at first, then harder than a fixed load. The upright line is the moment in the picture."
+      },
+      "play": {
+        "title": "Brake",
+        "hint": "“Brake” brings the lorry to an even stop; the picture then runs on for 10 s. Any change puts it back to the start.",
+        "brake": "Brake",
+        "ways": {
+          "low": "Almost empty",
+          "half": "Half full",
+          "high": "Almost full",
+          "full": "Brim-full"
+        },
+        "caption": "The picture drives along with the lorry; the marks on the road are 2 m apart. The dot is the milk's centre of mass, the dashed line in the middle its place before the braking. Dotted: the surface with which the milk would come to rest while braking. Tank and milk are to scale.",
+        "fill": "Filling of the tank",
+        "fill_hint": "Share of its volume; at 100 % nothing can move",
+        "chambers": "Number of chambers",
+        "chambers_hint": "Closed walls divide the tank into pieces of equal length",
+        "brake_m_s2": "Braking",
+        "brake_m_s2_hint": "How many metres per second the lorry loses in every second",
+        "speed_km_h": "Speed",
+        "speed_km_h_hint": "How fast the lorry drives before it brakes",
+        "mass": "Milk in the tank",
+        "shift": "Braking moves its centre forward by",
+        "moved": "This shifts",
+        "solid": "A fixed load would push with",
+        "peak": "Greatest push of the milk",
+        "period": "Once there and back",
+        "status": {
+          "ready": "The lorry drives evenly, the milk lies level in the tank.",
+          "brake_front": "The lorry is braking. The milk pushes it forward with {{push}} kN; a fixed load would do so with {{solid}} kN.",
+          "stand_full": "The lorry stands, and so does the milk: in a full tank it has no room.",
+          "stand_front": "The lorry stands. The milk sloshes on and pushes it forward with {{push}} kN.",
+          "stand_back": "The lorry stands. The milk sloshes on and pushes it back with {{push}} kN."
+        }
+      },
+      "symbols": {
+        "alpha": "tilt of the surface from the level",
+        "a": "braking",
+        "g": "gravitational acceleration, 9.81",
+        "B": "what the braking shifts",
+        "m": "mass of the milk",
+        "x": "way of its centre of mass to the front",
+        "T": "time for once there and back",
+        "l": "length of the chamber",
+        "h": "mean depth: filled cross-section over the width of the surface",
+        "A": "filled cross-section at one place",
+        "Q": "milk that flows forward there in every second",
+        "t": "time",
+        "s": "place along the tank",
+        "I": "measure of the pressure: filled cross-section times the depth of its centre"
+      },
+      "model": {
+        "intro": "The brakes hold the lorry, not the milk. Only a wall can slow the milk, and for that it has to pile up higher at the front than at the rear. If the lorry goes on braking evenly, the milk comes to rest with a slanting surface.",
+        "tilt": "The harder the braking, the steeper the surface. At 3 m/s² it is 17°: over 7.55 m of tank that would be a difference of 2.3 m, more than the tank is high. The milk then reaches the roof at the front, and at the rear end the floor is bare.",
+        "moved": "What the braking shifts is the mass of the milk times the way of its centre of mass. It says how much extra load the milk brings from the rear wheels to the front ones in this way. 18.6 t·m act as if one carried 18.6 t forward by 1 m. On top of that comes what any braking moves to the front, even with a fixed load; this page does not reckon it.",
+        "swap": "Why does half full shift the most? Milk can only go forward if air goes back. With no milk there is nothing to shift; with no air there is no room. The round tank has the same shape above and below, so 10 % milk shifts exactly as much as 90 %, and the peak is in the middle.",
+        "push": "The push on the lorry is another matter. In this model it is almost nothing at the beginning, for the milk simply drives on. Then the wave arrives: after 1.3 s the half-full tank pushes with 67 kN, a fixed load with 37 kN. This push grows with the mass. At 90 % it is 138 kN, so it is not greatest at half full.",
+        "beat": "This is how long a low wave takes there and back. In the half-full tank it is 5.4 s, longer than the 4.6 s the lorry needs to stop from 50 km/h.",
+        "after": "So the milk still sloshes when the lorry already stands. In this model it pushes it forward with 27 kN shortly after the stop, and later back with up to 20 kN. The drivers' manual of the US state of Oregon warns that on ice the wave can shove a stopped truck out into an intersection.",
+        "chambers": "Walls help because they shorten the way. With four closed chambers the same braking shifts 1.4 instead of 18.6 t·m. Many tanks have baffles with holes instead, which only slow the flow; this page does not reckon them.",
+        "real": "Milk tanks of all tanks are often smooth inside: in the USA, says the same manual, sanitation rules forbid baffles because they are hard to clean. A report for the US Department of Transportation of 1985 names the collecting of milk from farms as the prime example of the danger, because the tanks are often driven partly filled.",
+        "to_coffee": "The same on a small scale, in time with one's steps:",
+        "to_seiche": "And on a large one, with the same formula for the beat:",
+        "to_craneload": "Another load that stays behind when its carrier sets off:"
+      },
+      "computed": {
+        "pieces": "The tank is 7.55 m long and 2.03 m high, as in a study of tank trucks. It is cut into 96 pieces. For each piece the computer reckons how much milk is in it and how fast it flows.",
+        "volume": "No milk is lost: where more flows in than out, it rises.",
+        "momentum": "The milk gets faster where the pressure falls towards the front, and everywhere through the braking: seen from the lorry, it is pulled forward.",
+        "roof": "Where the milk reaches the roof it can rise no further, only the pressure can. That is reckoned as if a very narrow slot stood above the tank in which it goes on rising. The push is the pressure on the front walls less that on the rear ones, averaged over 0.1 s.",
+        "tested": "Filled to 40, 60 and 80 % of its height, a low wave sloshes there and back 0.16, 0.21 and 0.27 times a second; the study gives 0.16, 0.21 and 0.26. With twice as many pieces, or with pressure running twice as fast where the section is full, the greatest push at the page's start changes by less than 10 %, the farthest way of the centre of mass by less than 1 %.",
+        "left_out": "Not in the model: splashes and the hard knock as the wave hits the wall, friction, domed tank ends, baffles with holes, sloshing sideways in bends, and what the push does to the stopping distance. Really the walls also hold the milk right beside them at once, so the push does not start so close to nothing. Milk counts as heavy as water; really it is a little heavier."
+      },
+      "sweet": {
+        "answer": "In sloshing, milk and air change places. The most is exchanged when there is as much of the one as of the other.",
+        "caption": "The same braking at 3 m/s², the milk come to rest. The dot is its centre of mass, dashed the middle of the tank.",
+        "mirror": "In the almost empty tank a little milk moves far forward, in the almost full one much milk hardly moves. Both shift the same, 6.8 t·m. Half full it is 18.6 t·m.",
+        "price": "Brim-full, nothing shifts, but that does not make the lorry easy to stop: the whole load pushes with 73 kN while braking, twice as hard as half of it would if it were fixed."
+      }
+    },
+    "checks": {
+      "cases": {
+        "tanker": {
+          "low": {
+            "title": "Filled 40 % high: 0.16 times a second",
+            "setting": "Filled to 40 % of the diameter, a single chamber.",
+            "reads": "Kandasamy and others: Abramson gives 0.16 Hz for a round tank with flat ends.",
+            "why": "Checks the beat with little milk. The source gives two decimals, hence a tolerance of 3 %."
+          },
+          "middle": {
+            "title": "Filled 60 % high: 0.21 times a second",
+            "setting": "Filled to 60 % of the diameter, a single chamber.",
+            "reads": "Kandasamy and others: Abramson gives 0.21 Hz for a round tank with flat ends.",
+            "why": "Checks the beat above the middle, where the surface gets narrower again. A tolerance of 3 %."
+          },
+          "high": {
+            "title": "Filled 80 % high: 0.26 times a second",
+            "setting": "Filled to 80 % of the diameter, a single chamber.",
+            "reads": "Kandasamy and others: Abramson gives 0.26 Hz for a round tank with flat ends.",
+            "why": "Checks the beat with deep milk. The formula for long waves gives a little too much, 0.27, hence a tolerance of 5 %."
+          },
+          "full": {
+            "title": "A full tank shifts nothing",
+            "setting": "Tank brim-full, braking at 3 m/s².",
+            "reads": "Wikipedia, on ships: if a tank is either empty or full, the centre of mass does not change.",
+            "why": "Checks the end of the curve. Nothing may be left."
+          },
+          "balance": {
+            "title": "The slanting milk pushes with m·a",
+            "setting": "Tank half full, braking at 3 m/s², the milk at rest.",
+            "reads": "Bar-Meir: in an accelerated tank the surface stands square to the joint direction of gravity and acceleration.",
+            "why": "Checks that tilt and filling fit together, by a number that does not come from the tilt.",
+            "step": "The milk slows down with the lorry, so the walls have to hold it with mass times braking: 12.2 t times 3 m/s². The check adds up the pressure on the front and on the rear wall in 20 000 strips and takes the difference. The surface is reckoned in 200 pieces, hence a tolerance of a ten-thousandth."
+          },
+          "swap": {
+            "title": "30 % milk shifts as much as 70 %",
+            "setting": "Tank 30 % full, braking at 3 m/s², the milk at rest.",
+            "reads": "Bar-Meir: in an accelerated tank the surface is a slanting plane.",
+            "why": "Checks the trick of the page: milk and air change places.",
+            "step": "Turn the tank with 30 % milk upside down and swap milk and air, and you have the tank with 70 %. What the milk shifts forward, the air shifts back, so mass times way has to be the same."
+          }
+        }
+      },
+      "symbols": {
+        "tanker_f": "sloshes a second, once there and back",
+        "tanker_g": "gravitational acceleration",
+        "tanker_h": "mean depth: filled cross-section over the width of the surface",
+        "tanker_l": "length of the chamber",
+        "tanker_B": "mass times way of the centre of mass",
+        "tanker_F": "push of the milk on the lorry",
+        "tanker_m": "mass of the milk",
+        "tanker_a": "braking",
+        "tanker_B30": "mass times way when 30 % full",
+        "tanker_B70": "mass times way when 70 % full"
+      }
+    }
+  }
+}

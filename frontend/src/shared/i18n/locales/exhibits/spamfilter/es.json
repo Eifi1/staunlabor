@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "spamfilter": {
+      "view_balance": "Una balanza con las palabras del correo y, debajo, todas las palabras con su peso y la suma",
+      "view_all": "Con qué frecuencia alcanzan cada suma el correo bueno y el spam, con el límite entre ambos",
+      "at": {
+        "balance": "En la balanza están las palabras de un correo. Cada una tiene un peso que el filtro ha aprendido de correos antiguos: las del spam están a la derecha, las del correo bueno a la izquierda. Si la balanza se inclina lo bastante a la derecha, el correo acaba en la carpeta de spam.",
+        "try": "Añada o quite palabras. Después envíe el mismo correo a un buzón de un banco. Allí, «cuenta» aparece en muchos correos buenos."
+      },
+      "words": {
+        "prize": "premio",
+        "free": "gratis",
+        "click": "clic",
+        "now": "ahora",
+        "account": "cuenta",
+        "invoice": "factura",
+        "regards": "saludos",
+        "photos": "fotos",
+        "meeting": "reunión",
+        "lunch": "almuerzo"
+      },
+      "view": {
+        "good": "correo bueno",
+        "spam": "spam",
+        "sum": "suma",
+        "limit": "límite {{limit}} %",
+        "chance": "Spam: {{chance}} %",
+        "spam_folder": "Carpeta de spam",
+        "inbox": "Entrada",
+        "caption": "Las barras llenas son de palabras de este correo. El número de al lado es la frecuencia de la palabra en el spam dividida por la del correo bueno; por debajo de 1 significa: menos a menudo. Si un lado pesa mucho más, la balanza llega a su tope, pero la suma sigue contando."
+      },
+      "all": {
+        "arrives": "llega",
+        "sorted_out": "apartado",
+        "axis": "suma de los pesos",
+        "caption": "Todos los correos que se dan en este modelo: arriba el spam, abajo el correo bueno; cuanto más alta la barra, más frecuentes. El punto es su correo. El correo bueno a la derecha de la línea discontinua se pierde, el spam a su izquierda pasa."
+      },
+      "play": {
+        "title": "Un correo en la balanza",
+        "hint": "¿Qué palabras convierten un correo de spam en uno sin sospecha? ¿Y qué cambia con otro buzón?",
+        "words": "Palabras del correo",
+        "mailbox": "Buzón",
+        "mailbox_private": "privado",
+        "mailbox_bank": "en el banco",
+        "learned": "El filtro ha aprendido de",
+        "learned_own": "este buzón",
+        "learned_other": "el otro",
+        "limit": "Apartar si el spam es más probable que",
+        "lost_tile": "correo bueno que se pierde",
+        "missed_tile": "spam que pasa",
+        "status": {
+          "nothing": "Ninguna palabra conocida: la balanza está en equilibrio y el correo llega.",
+          "spam": "Según estas palabras, el correo es spam con una probabilidad del {{chance}} %. Es más que el límite del {{limit}} %, así que se aparta.",
+          "good": "Según estas palabras, el correo es spam con una probabilidad del {{chance}} %. No es más que el límite del {{limit}} %, así que llega."
+        }
+      },
+      "sweet": {
+        "answer": "Por la mezcla de palabras. Ninguna palabra delata el spam con certeza, pero cada una desplaza un poco las probabilidades. El filtro ha leído correos antiguos y ha contado con qué frecuencia aparece una palabra en el spam y en el correo bueno. Después multiplica esas proporciones.",
+        "odds": "En el primer correo de la página, «clic», «ahora» y «cuenta» hablan a favor del spam y «saludos» en contra. En conjunto resulta de unos 19 a 1 a favor del spam, es decir, un 95,0 %.",
+        "own": "En el buzón del banco, las mismas cuatro palabras no son spam: un 66,3 % no alcanza para el límite del 90 %. Allí «cuenta» aparece en 65 de 100 correos buenos, en el privado solo en 6. Por eso un filtro debe aprender del correo que clasifica. Si el filtro privado clasifica el correo del banco, en este modelo pierde uno de cada 14 correos buenos; el propio, solo uno de cada 154.",
+        "limit": "Todo filtro se equivoca, y el límite decide de qué manera. En el buzón privado, con el 50 % se pierde casi el 20 % del correo bueno; con el 99 %, solo el 0,09 %. A cambio pasa entonces el 67,4 % del spam en vez del 7,6 %. Perder un correo bueno suele ser peor que recibir spam, por eso el límite está alto.",
+        "naive": "El filtro se llama ingenuo porque actúa como si las palabras no tuvieran nada que ver entre sí. Pero dos palabras que siempre van juntas no dicen más que una. Si cada una es diez veces más frecuente en el spam que en el correo bueno, lo correcto sería un 90,9 %. El filtro cuenta las dos y llega al 99,0 %. A menudo está, pues, demasiado seguro."
+      },
+      "model": {
+        "intro": "Primero el filtro aprende. Aquí ha leído 100 correos de cada clase y ha contado en cuántos aparece una palabra.",
+        "share": "La proporción de correos con esta palabra. El 1 y el 2 impiden que una palabra lo decida todo sola: «premio» no apareció en ningún correo bueno privado y sí en 40 de spam. Sin ellos, todo correo con esa palabra sería spam seguro; con ellos, la palabra pesa 41 a 1.",
+        "sum": "El peso de una palabra es el logaritmo de su proporción. Así la multiplicación se convierte en suma, como en una balanza. Una palabra igual de frecuente en ambas clases no pesa nada.",
+        "chance": "De la suma sale la probabilidad de spam. Con cero es del 50 %: de antemano, el filtro supone que hay tanto spam como correo bueno.",
+        "history": "Filtros así existían ya en 1996. Paul Graham describió el suyo en 2002: conocía unos 4000 correos de cada clase, dejaba pasar menos de 5 de cada 1000 correos de spam y no apartó ninguno bueno. Eso valía para su propio correo.",
+        "bayestest_link": "Cuánto vale una alarma cuando el spam es raro, se ve en:",
+        "perceptron_link": "También una neurona artificial puede aprender pesos:"
+      },
+      "computed": {
+        "counts": "Los recuentos son inventados, de modo que pudieran corresponder a un buzón privado y a uno de un banco. No se ha leído el correo de nadie. Lo que usted ajusta se queda en su navegador.",
+        "errors": "La frecuencia con que el filtro se equivoca no se ha probado, sino contado. Con diez palabras hay 1024 correos distintos. Para cada uno, la página calcula con qué frecuencia se da y si supera el límite. Aquí cada palabra aparece con independencia de las demás. El correo real no se atiene a eso, y los filtros reales conocen muchas más palabras.",
+        "left_out": "Se omite lo que significa que falte una palabra, cuántas veces aparece en un correo, quién lo envía y adónde llevan sus enlaces. Además, el spam cambia: quien lo envía puede mezclar palabras inofensivas.",
+        "table": {
+          "word": "Palabra",
+          "spam": "Spam",
+          "private": "Correo bueno, privado",
+          "bank": "Correo bueno, banco",
+          "caption": "En cuántos de cada 100 correos apareció la palabra. Números inventados."
+        }
+      },
+      "symbols": {
+        "share": "proporción de correos con esta palabra",
+        "n": "correos leídos en los que apareció",
+        "N": "correos leídos de esta clase, aquí 100",
+        "W": "suma de los pesos",
+        "pS": "proporción de correos de spam con la palabra i",
+        "pG": "proporción de correos buenos con la palabra i",
+        "P": "probabilidad de que el correo sea spam",
+        "e": "número de Euler, 2,718",
+        "i": "número de una palabra que está en el correo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spamfilter": {
+          "fifteen": {
+            "title": "Quince palabras dan un 90,27 %",
+            "setting": "Nada que ajustar: son las palabras de Paul Graham, no las de la página.",
+            "reads": "Todas las probabilidades multiplicadas, divididas entre lo mismo más el producto de sus contrarias.",
+            "why": "Comprueba la suma con un correo de spam real. En él se mezclan palabras buenas y malas, y el resultado queda justo por encima del 90 %."
+          },
+          "two": {
+            "title": "Dos palabras sospechosas: 99,97 %",
+            "setting": "Nada que ajustar: son las palabras de Paul Graham, no las de la página.",
+            "reads": "La misma fórmula con 0,97 y 0,99.",
+            "why": "Comprueba cómo se refuerzan dos indicios fuertes."
+          },
+          "unseen": {
+            "title": "Nunca en el correo bueno: 41 a 1",
+            "setting": "Solo «premio», buzón privado.",
+            "reads": "40 correos de spam y ninguno bueno, cada número aumentado en 1.",
+            "why": "Comprueba cuánto pesa una palabra que no apareció en ningún correo bueno.",
+            "step": "La fuente da la proporción como (s + 1)/(n + 2). Con 100 correos de cada clase, el 102 se cancela: 41/1 = 41."
+          },
+          "private": {
+            "title": "El primer correo, privado: 95,0 %",
+            "setting": "«clic», «ahora», «cuenta» y «saludos», buzón privado.",
+            "reads": "Cuatro proporciones multiplicadas y convertidas en probabilidad.",
+            "why": "Comprueba todo el cálculo con el primer correo.",
+            "step": "A mano: 51/13 · 56/26 · 36/7 · 31/71 = 18,97, y 18,97/19,97 = 95,0 %."
+          },
+          "bank": {
+            "title": "El mismo correo en el banco: 66,3 %",
+            "setting": "Las mismas cuatro palabras, buzón en el banco.",
+            "reads": "El mismo cálculo con los recuentos del banco.",
+            "why": "Comprueba que otro correo da otros pesos.",
+            "step": "A mano: 51/11 · 56/26 · 36/66 · 31/86 = 1,96, y 1,96/2,96 = 66,3 %."
+          },
+          "lost": {
+            "title": "Correo bueno perdido: 1,87 %",
+            "setting": "Buzón privado, límite 90 %.",
+            "reads": "Todos los correos cuya razón supera 9 a 1, con su frecuencia en el correo bueno.",
+            "why": "Comprueba el recuento de los 1024 correos.",
+            "step": "La fuente multiplica las proporciones de las palabras. Aquí se hace para los 1024 correos con fracciones en vez de logaritmos redondeados."
+          }
+        }
+      },
+      "symbols": {
+        "spamfilter_P": "probabilidad de que el correo sea spam",
+        "spamfilter_p": "probabilidad de spam de una sola palabra",
+        "spamfilter_F": "cuántas veces más aparece la palabra en el spam",
+        "spamfilter_pS": "proporción de correos de spam con la palabra",
+        "spamfilter_pG": "proporción de correos buenos con la palabra",
+        "spamfilter_R": "spam frente a correo bueno, como razón",
+        "spamfilter_nS": "correos de spam con la palabra, de 100",
+        "spamfilter_nG": "correos buenos con la palabra, de 100",
+        "spamfilter_L": "parte del correo bueno que se pierde",
+        "spamfilter_W": "suma de los pesos de un correo",
+        "spamfilter_q": "proporción de la palabra; si falta, el resto hasta 1"
+      }
+    }
+  }
+}

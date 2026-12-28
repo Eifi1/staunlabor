@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "carpet": {
+      "at": {
+        "nudge": "Un tapis roulé est posé sur le sol, long de 5 m et épais de 1 cm. Vous poussez légèrement le rouleau. Il se met à rouler, et le tapis reste à plat derrière lui.",
+        "look": "Observez la vitesse : le rouleau devient de plus en plus petit, et plus il est petit, plus il court vite. C’est un calcul, sans pertes ; vous pouvez ajouter une résistance."
+      },
+      "view_scene": "Le rouleau de tapis vu de près, à côté sa vitesse et ce qui est encore enroulé, dessous tout le sol et une barre : où se trouve l’énergie",
+      "view_speed": "La vitesse du rouleau selon la longueur déjà à plat",
+      "view_shares": "La part du tapis encore enroulée et la part de l’énergie qui est mouvement, selon la longueur déjà à plat",
+      "scene": {
+        "speed": "Vitesse",
+        "rolled": "Encore enroulé :",
+        "height": "Hauteur",
+        "motion": "Mouvement",
+        "lost": "Perte"
+      },
+      "chart": {
+        "speed": "vitesse du rouleau (m/s)",
+        "laid": "longueur déjà à plat (m)",
+        "rolled": "encore enroulé",
+        "motion": "énergie en mouvement",
+        "caption": "La vitesse du rouleau pendant qu’il court sur le sol. Le point est l’instant de l’image."
+      },
+      "play": {
+        "title": "Dérouler",
+        "hint": "« Pousser » lance le rouleau. Réglez la force de la poussée, le freinage du sol, la longueur et l’épaisseur du tapis ; ensuite, il est de nouveau enroulé.",
+        "nudge": "Pousser",
+        "caption": "En haut à gauche, le rouleau vu de près : l’image se déplace avec lui, et les bandes claires et foncées le montrent tourner. À droite, sa vitesse, en flèche comparée à la plus grande de ce parcours, et ce qu’il lui reste de tapis. Dessous, tout le sol ; le tapis à plat y est dessiné plus épais qu’il ne l’est. La barre montre où se trouve l’énergie du début : dans la hauteur du rouleau, dans son mouvement ou perdue dans la résistance.",
+        "tries": {
+          "free": "Sans résistance",
+          "braked": "Avec résistance",
+          "harder": "Poussée plus forte"
+        },
+        "nudge_m_s": "Vitesse après la poussée",
+        "nudge_m_s_hint": "c’est la vitesse à laquelle part le rouleau entier",
+        "resist": "Résistance au roulement",
+        "resist_hint": "force contre le mouvement, en part du poids du rouleau ; 0 signifie que rien ne freine",
+        "length_m": "Longueur du tapis",
+        "length_m_hint": "entièrement déroulé",
+        "thick_mm": "Épaisseur du tapis",
+        "thick_mm_hint": "un tapis plus épais donne un rouleau plus gros",
+        "radius": "Rayon du rouleau au début",
+        "layers": "Couches du centre au bord",
+        "half": "Vitesse à la moitié du rayon",
+        "end": "Vitesse où s’arrête le modèle",
+        "time": "Le rouleau court pendant",
+        "least": "Poussée minimale nécessaire",
+        "status": {
+          "ready": "Le tapis est enroulé : {{length}} m, et le rouleau a un rayon de {{r}} cm. Il attend la poussée.",
+          "stays": "Le rouleau ne bouge pas : la résistance est plus forte que son entraînement. Avec une poussée de {{least}} m/s, il va jusqu’au bout.",
+          "running": "{{laid}} m sont déjà à plat. Le rouleau a encore un rayon de {{r}} cm et court à {{v}} m/s.",
+          "stopped": "Après {{time}} s, le rouleau s’arrête, avec {{laid}} m à plat. Avec une poussée de {{least}} m/s, il irait jusqu’au bout.",
+          "done": "Après {{time}} s, presque tout est à plat. Le rayon du rouleau n’est plus que l’épaisseur du tapis ; à {{v}} m/s, le modèle s’arrête ici."
+        }
+      },
+      "model": {
+        "intro": "Dans le modèle, le rouleau est un cylindre plein qui roule sur le sol sans glisser. Ce qui est à plat ne bouge pas. La largeur et le poids du tapis s’éliminent.",
+        "radius": "Le rayon du rouleau : vu de côté, il a la même aire que le tapis déroulé.",
+        "rolling": "L’énergie de mouvement du rouleau : deux tiers sont dans l’avance, un tiers dans la rotation.",
+        "balance": "L’énergie sans résistance, pour chaque kilogramme du tapis entier. À gauche, le mouvement actuel ; à droite, le mouvement après la poussée et ce que la hauteur a donné. s est le rayon comparé à celui du début ; s² est la part qui roule encore.",
+        "speed": "En isolant la vitesse : la racine ne croît que jusqu’à une valeur fixe, mais elle est divisée par s, et s devient toujours plus petit.",
+        "numbers": "Le tapis de la page donne un rouleau de 12,6 cm de rayon. Lancé à 0,3 m/s, il court à 2,48 m/s quand le rayon a diminué de moitié. Il lui faut 3,8 s pour cela ; le dernier quart du tapis ne demande plus que 0,3 s.",
+        "end": "Si s allait jusqu’à zéro, la vitesse de cette formule deviendrait infinie. C’est impossible : à la fin, le rouleau n’est plus un cylindre. La page s’arrête donc quand le rayon est aussi petit que l’épaisseur du tapis, ici à 16,6 m/s. Ce chiffre aussi est celui du modèle, pas celui d’un vrai tapis.",
+        "resistance": "Un vrai tapis perd de l’énergie en route, par exemple parce qu’il se déforme. La page résume cela par une résistance au roulement, comme on l’utilise pour les roues.",
+        "force": "La résistance : une part fixe du poids du rouleau.",
+        "gains": "Au-dessous de ce rayon, la hauteur donne plus que la résistance ne prend. Un gros rouleau peut donc ralentir, un petit va toujours plus vite.",
+        "braked": "Avec une résistance de 0,05, cela vaut ici au-dessous de 9,5 cm de rayon. La poussée de 0,3 m/s ne mène pas jusque-là : après 4,7 s, le rouleau s’arrête, avec 0,7 m à plat. À partir de 0,41 m/s, il va jusqu’au bout. Avec 0,5 m/s, il y est après 9,3 s, encore à 6,5 m/s.",
+        "momentum": "La quantité de mouvement n’est pas conservée ici. Le sol retient le tapis à plat et, à travers lui, entraîne ou freine le rouleau."
+      },
+      "computed": {
+        "closed": "La vitesse s’écrit par une formule pour chaque rayon. Le temps est une somme le long du chemin, calculée en 240 morceaux.",
+        "way": "Le tapis à plat s’allonge aussi vite que court le rouleau.",
+        "time": "Sans résistance, le temps aussi s’écrit par une formule : s fois v croît régulièrement. Elle sert à vérifier la somme.",
+        "left_out": "Laissé de côté : la raideur du tapis et sa tendance à se réenrouler ; le glissement ; l’air ; un noyau creux ; le fait que le tapis à plat soulève le rouleau d’une demi-épaisseur et que le centre d’une spirale n’est pas exactement au milieu.",
+        "unmeasured": "Nous n’avons trouvé aucune mesure sur un vrai tapis. La résistance de 0,05 est donc supposée, et la question reste ouverte de savoir si une part fixe du poids convient bien aux tapis."
+      },
+      "sweet": {
+        "answer": "Parce que de moins en moins de tapis porte tout le mouvement. Au début, le milieu du rouleau est haut. En se déroulant, il descend, et la hauteur devient mouvement. Ce qui s’est posé à plat ne bouge plus et n’en garde rien. Sans pertes, toute l’énergie reste dans le rouleau, qui devient de plus en plus léger. Avec une résistance, une partie se perd en route.",
+        "caption": "Le tapis de la page, sans résistance : la part qui roule encore diminue régulièrement. La part de l’énergie qui est mouvement augmente.",
+        "half": "À la moitié du rayon, seul un quart du tapis roule encore, et 88 % de l’énergie est déjà du mouvement. Le partage fait le reste : la même énergie dans une masse quatre fois plus petite, c’est deux fois plus vite.",
+        "whip": "Dans un fouet aussi, le mouvement passe dans de moins en moins de masse :",
+        "chain": "Et autre chose qui continue tout seul après un petit départ :"
+      },
+      "symbols": {
+        "L": "longueur du tapis",
+        "R": "rayon du rouleau au début",
+        "s": "rayon actuel, divisé par le rayon du début",
+        "v": "vitesse du rouleau",
+        "v0": "vitesse juste après la poussée",
+        "g": "accélération de la pesanteur",
+        "m": "masse encore enroulée",
+        "C": "résistance au roulement, en part du poids",
+        "d": "épaisseur du tapis",
+        "E": "énergie de mouvement du rouleau",
+        "F": "force contre le mouvement",
+        "x": "longueur déjà à plat",
+        "t": "temps depuis la poussée"
+      }
+    },
+    "checks": {
+      "cases": {
+        "carpet": {
+          "half": {
+            "title": "À la moitié du rayon : 2,40 m/s",
+            "setting": "5 m de tapis, épais de 1 cm, à peine poussé, sans résistance, jusqu’à la moitié du rayon.",
+            "reads": "Un exercice d’examen connu : après une poussée minuscule, un tapis se déroule sans glisser. À la moitié du rayon, son axe avance à √(14gR/3).",
+            "why": "Vérifie la vitesse avec la solution de l’exercice."
+          },
+          "quarter": {
+            "title": "Moitié du rayon : un quart du tapis",
+            "setting": "Le même tapis à la moitié du rayon.",
+            "reads": "Dans la même discussion : quand le rayon diminue de moitié, la masse ne tombe pas à la moitié, mais au quart.",
+            "why": "Vérifie ce qui roule encore."
+          },
+          "radius": {
+            "title": "Rayon du rouleau : 12,6 cm",
+            "setting": "5 m de tapis, épais de 1 cm, entièrement enroulé.",
+            "reads": "The Math Doctors : déroulé, le tapis vu de côté est un rectangle, longueur fois épaisseur ; enroulé, il a la même aire.",
+            "why": "Vérifie la taille du rouleau."
+          },
+          "time": {
+            "title": "Temps jusqu’à la moitié du rayon : 4,86 s",
+            "setting": "5 m de tapis, épais de 1 cm, à peine poussé, sans résistance.",
+            "reads": "Le même exercice donne la vitesse ; Wikipédia : l’énergie d’un corps qui roule est celle de l’avance et celle de la rotation ensemble.",
+            "why": "Vérifie le temps, que la page additionne en 240 morceaux.",
+            "step": "De l’énergie on tire (s·v)² = 4/3·g·R·(1 − s³). Ainsi s·v croît régulièrement, de g·R/L par seconde. À la moitié du rayon, s·v vaut √(7/6·g·R), et le temps est L/(g·R) fois cette racine."
+          },
+          "nudge": {
+            "title": "Poussée nécessaire avec une résistance de 0,05 : 0,405 m/s",
+            "setting": "5 m de tapis, épais de 1 cm, résistance au roulement 0,05.",
+            "reads": "Wikipédia : la résistance au roulement est son coefficient fois la force normale.",
+            "why": "Vérifie la plus petite poussée qui mène le rouleau jusqu’au bout.",
+            "step": "Sur le chemin x, la résistance coûte C·g·(x − x²/2L) par kilogramme de tapis, et la hauteur donne g·R·(1 − (1 − x/L)^(3/2)). La résistance a le plus d’avance là où √(1 − x/L) = 3R/(2CL). C’est ce que la poussée doit apporter, sous forme de ¾·v₀²."
+          }
+        }
+      },
+      "symbols": {
+        "carpet_v": "vitesse du rouleau",
+        "carpet_g": "accélération de la pesanteur",
+        "carpet_R": "rayon du rouleau au début",
+        "carpet_L": "longueur du tapis",
+        "carpet_m": "masse encore enroulée",
+        "carpet_d": "épaisseur du tapis",
+        "carpet_t": "temps depuis la poussée",
+        "carpet_v0": "vitesse juste après la poussée",
+        "carpet_C": "résistance au roulement, en part du poids",
+        "carpet_x": "longueur déjà à plat",
+        "carpet_M": "masse du tapis entier"
+      }
+    }
+  }
+}

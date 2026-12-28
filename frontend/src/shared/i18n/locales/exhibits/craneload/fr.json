@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "craneload": {
+      "at": {
+        "crane": "Tout en haut, le chariot d’une grue roule sur son rail : c’est le petit wagon auquel pend le câble. En bas, au bout du câble, pend la charge. Quand le chariot démarre, la charge reste d’abord en arrière, puis part vers l’avant et continue à se balancer.",
+        "wait": "Maintenant le chariot démarre autrement : d’abord à la moitié de la vitesse seulement. Il attend que la charge se soit balancée une fois vers l’avant, puis ajoute l’autre moitié. Dans le modèle, la charge pend alors tout à fait immobile, bien que la grue roule ; sur les vraies grues, elle se balance encore un peu."
+      },
+      "view_scene": "Une grue vue de côté : en haut le chariot sur son rail, dessous la charge au bout du câble, chacun avec une flèche pour sa vitesse",
+      "view_swing": "De combien la charge est en avance ou en retard sur le chariot, au fil du temps",
+      "view_parts": "Le balancement de la première poussée, celui de la seconde, et les deux ensemble",
+      "view_wait": "Ce qui reste du balancement selon l’attente, pour deux et pour trois poussées",
+      "scene": {
+        "trolley": "Chariot : {{speed}} m/s",
+        "load": "Charge : {{speed}} m/s"
+      },
+      "chart": {
+        "now": "la charge avec vos poussées",
+        "one": "la charge après une seule poussée",
+        "ahead": "Charge devant (+) ou derrière (−) le chariot, en cm",
+        "time": "Temps (s)",
+        "caption": "De combien la charge est en avance ou en retard sur le chariot. En pointillé, les poussées ; le trait vertical plein est l’instant de l’image.",
+        "first": "la première poussée seule",
+        "second": "la seconde poussée seule",
+        "both": "les deux ensemble",
+        "axes": "Charge devant (+) ou derrière (−) (cm), temps (s)",
+        "two": "deux poussées",
+        "three": "trois poussées",
+        "left": "Ce qui reste du balancement, en %",
+        "wait": "Attente, en demi-oscillations"
+      },
+      "play": {
+        "title": "Démarrer",
+        "hint": "« Démarrer » met le chariot en marche. Avec « À la main », vous décidez vous-même quand vient la seconde poussée ; après 5 s elle vient toute seule. Tout changement remet la grue au début.",
+        "drive": "Démarrer",
+        "by_hand": "À la main",
+        "push_now": "Seconde poussée, maintenant",
+        "ways": {
+          "one": "D’une poussée",
+          "half": "Deux, à une demi-oscillation",
+          "three": "Trois poussées"
+        },
+        "caption": "L’image voyage avec le chariot ; le rail et le sol défilent. Les marques au sol sont à 1 m l’une de l’autre. Le câble et le balancement sont à l’échelle, le chariot et la charge dessinés plus grands. En tirets : là où pend le câble au repos.",
+        "pushes": "Nombre de poussées",
+        "pushes_hint": "Deux poussées donnent chacune la moitié de la vitesse ; trois, un quart, la moitié et un quart",
+        "wait_s": "Attente entre les poussées",
+        "wait_s_hint": "Ne compte qu’à partir de deux poussées",
+        "rope_m": "Longueur du câble",
+        "rope_m_hint": "Du chariot au milieu de la charge",
+        "speed_m_s": "Vitesse à la fin",
+        "speed_m_s_hint": "La vitesse du chariot après la dernière poussée",
+        "half_swing": "Une demi-oscillation dure",
+        "one_go": "Écart après une seule poussée",
+        "left": "Écart après toutes les poussées",
+        "share": "Part de celui d’une seule poussée",
+        "lean": "Inclinaison du câble alors",
+        "later": "Le chariot arrive plus tard de",
+        "status": {
+          "ready": "Le chariot et la charge sont à l’arrêt.",
+          "behind": "Poussée {{made}} sur {{all}} faite. Le chariot roule à {{speed}} m/s, la charge est {{cm}} cm derrière lui.",
+          "ahead": "Poussée {{made}} sur {{all}} faite. Le chariot roule à {{speed}} m/s, la charge est {{cm}} cm devant lui.",
+          "one": "Pleine vitesse en une poussée. La charge se balance de {{cm}} cm de chaque côté.",
+          "still": "Pleine vitesse, et la charge pend immobile : elle se balance de moins de 1 cm.",
+          "swings": "Pleine vitesse. La charge se balance de {{cm}} cm de chaque côté. Après une seule poussée, ce serait {{one}} cm."
+        }
+      },
+      "model": {
+        "intro": "La charge au bout du câble est un pendule dont le point d’attache roule. Quand la vitesse du chariot monte d’un coup, la charge est encore lente. Elle reste en arrière, et le câble incliné la tire vers l’avant : vue du chariot qui roule, elle se balance comme n’importe quel pendule.",
+        "half": "Pour une demi-oscillation, partir derrière le chariot et revenir dessous, un pendule met un temps qui ne dépend que du câble. Le poids de la charge ne joue aucun rôle dans ce modèle.",
+        "half_numbers": "Avec 5,5 m de câble, c’est 2,35 s ; avec 12 m, déjà 3,47 s. Un câble quatre fois plus long demande deux fois plus de temps.",
+        "push": "Après une poussée, la charge se balance autour de l’endroit sous le chariot. Le signe moins dit : d’abord vers l’arrière.",
+        "left": "Chaque poussée apporte son propre balancement, et ils s’additionnent. Après deux poussées égales, il reste cet écart. Si l’on attend exactement une demi-oscillation, il est nul.",
+        "caption": "Avec une attente d’une demi-oscillation (1,0), deux poussées et trois poussées donnent zéro. À côté, trois poussées restent plus longtemps proches de zéro. Le point est votre réglage, s’il a plus d’une poussée et attend au plus une oscillation entière.",
+        "exact": "Avec quelle précision faut-il viser ? Si l’attente est fausse de 10 %, deux poussées laissent 16 % du balancement. Il en reste moins de 5 % seulement si l’on vise à 3 % près.",
+        "three": "Avec trois poussées, un quart, la moitié et un quart, c’est plus facile : une erreur de 10 % ne laisse que 2 %, et jusqu’à 14 % d’erreur il reste moins de 5 %. En échange, le démarrage dure deux fois plus longtemps.",
+        "brake": "Freiner, c’est la même chose à l’envers. Pour la charge qui voyage tranquille, une poussée de frein est une poussée vers l’arrière, et deux demi-poussées, à une demi-oscillation d’écart, la laissent tranquille à l’arrêt aussi.",
+        "real": "Sur les vraies grues, il reste quelque chose. Des chercheurs d’Atlanta ont fait donner à une grue industrielle ses poussées selon cette idée : la charge s’est balancée de moins de 20 % de ce qu’elle faisait sans. Dans un essai plus tardif, douze personnes sans pratique ont conduit une charge entre des obstacles, au bout d’environ 5,5 m de câble. À la main, il leur a fallu 140 s en moyenne ; avec une commande qui coupait chaque ordre en deux poussées, 32 s.",
+        "to_resonance": "Des poussées en rythme peuvent aussi amplifier une oscillation :",
+        "to_damper": "Un poids qui freine lui-même une oscillation :",
+        "to_crane": "Pourquoi la grue ne tombe pas pendant ce temps :"
+      },
+      "computed": {
+        "pendulum": "La page calcule le pendule pour de petits balancements. Deux points sur q signifient : accélération. Une poussée est une accélération a si brève que la vitesse du chariot fait un saut.",
+        "sum": "Entre-temps, le chariot roule régulièrement et a est nulle. Il existe donc une formule toute prête pour chaque instant : les balancements de toutes les poussées déjà faites, additionnés.",
+        "arrows": "Ce qui reste à la fin est une somme de flèches. Chaque poussée est une flèche, aussi longue que sa part et tournée d’autant que l’oscillation a avancé depuis la première poussée. Deux demi-flèches de sens opposés s’annulent.",
+        "tested": "Pour vérifier, le pendule complet a été calculé pas à pas, sans la simplification. Avec deux poussées à une demi-oscillation d’écart, il reste alors moins de 1 % du balancement, même avec le câble le plus court et la vitesse la plus haute.",
+        "left_out": "Laissés de côté : le frottement et l’air (une vraie charge se calme d’elle-même avec le temps), le temps qu’il faut au moteur pour une poussée, la traction de la charge sur le chariot, le crochet comme second pendule sous le câble, la montée et la descente en route, et le vent."
+      },
+      "sweet": {
+        "answer": "En démarrant à la moitié de la vitesse et en attendant que la charge se soit balancée une fois vers l’avant et soit de nouveau sous le chariot. C’est à cet instant qu’il ajoute l’autre moitié.",
+        "speeds": "Regardez les deux flèches. Le chariot roule à 0,75 m/s, et la charge est d’abord trop lente. Puis elle passe sous le chariot à 1,5 m/s, car c’est là qu’un pendule est le plus rapide : elle est trop rapide d’autant qu’elle était trop lente au début. C’est exactement la vitesse du chariot après la seconde poussée. Les deux vont aussi vite, la charge pend juste sous le chariot, et plus rien ne la fait se balancer.",
+        "caption": "La seconde poussée (deuxième trait pointillé) produit le même balancement que la première, une demi-oscillation plus tard. Là où l’un va vers l’avant, l’autre va vers l’arrière.",
+        "price": "Le prix est un peu de temps : avec 5,5 m de câble, le chariot arrive 1,18 s plus tard que s’il avait démarré d’une seule poussée. Des grutiers expérimentés arrivent parfois aussi à la main à limiter le balancement, en appuyant plusieurs fois sur le bouton au bon moment."
+      },
+      "symbols": {
+        "q": "avance de la charge sur le chariot (moins : retard)",
+        "dv": "ce que la poussée ajoute à la vitesse du chariot",
+        "omega": "rythme du pendule, racine de g/L",
+        "t": "temps depuis la poussée",
+        "T": "durée d’une oscillation entière",
+        "L": "longueur du câble",
+        "g": "accélération de la pesanteur",
+        "tau": "attente entre les poussées",
+        "A": "écart de la charge de chaque côté après les deux poussées",
+        "v": "vitesse du chariot à la fin",
+        "a": "accélération du chariot",
+        "V": "ce qui reste du balancement d’une seule poussée, en part",
+        "CS": "les deux côtés de la flèche somme",
+        "Ai": "part de la poussée numéro i",
+        "ti": "instant de la poussée numéro i"
+      }
+    },
+    "checks": {
+      "cases": {
+        "craneload": {
+          "half": {
+            "title": "Une demi-oscillation : 2,35 s",
+            "setting": "Câble 5,5 m, une seule poussée.",
+            "reads": "Wikipédia : une petite oscillation dure 2π fois la racine de la longueur divisée par l’accélération de la pesanteur, la loi de Huygens.",
+            "why": "Vérifie le rythme sur le mouvement lui-même : on cherche l’instant où la charge est de nouveau sous le chariot."
+          },
+          "still": {
+            "title": "Deux moitiés s’annulent",
+            "setting": "Câble 5,5 m, deux poussées, une demi-oscillation entre elles.",
+            "reads": "Singh et Singhose : la seconde impulsion annule l’oscillation au plus tôt si elle vient une demi-période après la première. Wikipédia : deux demi-échelons, à une demi-période d’écart, s’annulent entièrement.",
+            "why": "Vérifie l’astuce de la page. Il ne doit rien rester."
+          },
+          "two": {
+            "title": "Deux poussées : marge de 0,06",
+            "setting": "Câble 5,5 m, deux poussées, une demi-oscillation entre elles.",
+            "reads": "Manning : il reste moins de 5 % du balancement si le rythme est faux d’au plus 3 %, une bande de 0,06.",
+            "why": "Vérifie à quelle vitesse le balancement revient quand le câble ne va pas avec l’attente. La source donne deux décimales, d’où une tolérance de 8,4 %."
+          },
+          "three": {
+            "title": "Trois poussées : marge de 0,29",
+            "setting": "Câble 5,5 m, trois poussées, une demi-oscillation entre chacune.",
+            "reads": "Manning : pour la suite qui pardonne mieux les erreurs, c’est 14,5 % de chaque côté, une bande de 0,29.",
+            "why": "Vérifie les parts un quart, la moitié, un quart. La source donne deux décimales, d’où une tolérance de 1,8 %."
+          },
+          "swing": {
+            "title": "Une seule poussée : 1,12 m d’écart",
+            "setting": "Câble 5,5 m, 1,5 m/s en une poussée.",
+            "reads": "Sorensen, Singhose et Dickerson calculent la grue comme un pendule, avec la distance horizontale entre la charge et son point d’attache.",
+            "why": "Vérifie la taille du balancement, sur laquelle reposent tous les autres chiffres de la page.",
+            "step": "Juste après la poussée, la charge est trop lente de v par rapport au chariot, et c’est sa plus grande vitesse dans le balancement. Cette vitesse est l’écart fois le rythme, et le rythme est la racine de g/L. L’écart est donc v fois la racine de L/g, 1,5 fois 0,7488. La page cherche la plus grande distance dans tout le trajet."
+          },
+          "later": {
+            "title": "Deux poussées coûtent 1,18 s",
+            "setting": "Câble 5,5 m, deux poussées, une demi-oscillation entre elles.",
+            "reads": "Manning : l’ordre s’allonge de la durée de la suite de poussées.",
+            "why": "Vérifie le chemin du chariot.",
+            "step": "Pendant l’attente, le chariot roule deux fois moins vite et perd la moitié du chemin. Pour la rattraper à pleine vitesse, il lui faut la moitié de l’attente : 2,352 s divisé par 2. La page compare les chemins après 10 s."
+          }
+        }
+      },
+      "symbols": {
+        "craneload_half": "une demi-oscillation",
+        "craneload_L": "longueur du câble",
+        "craneload_g": "accélération de la pesanteur",
+        "craneload_A": "écart de la charge de chaque côté après les poussées",
+        "craneload_I": "largeur de la bande autour du bon rythme où il reste moins de 5 %, en part",
+        "craneload_v": "vitesse du chariot à la fin",
+        "craneload_d": "retard du chariot"
+      }
+    }
+  }
+}

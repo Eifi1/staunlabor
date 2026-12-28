@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "polevault": {
+      "at": {
+        "vault": "Un perchiste prend son élan, plante la perche dans le butoir et saute. La perche plie, se redresse et le soulève ainsi par-dessus la barre.",
+        "see": "En couleur, ce qui compte : la perche, le trajet du centre de masse et, dessous, où se trouve l’énergie à chaque instant. Elle est donnée en mètres : la hauteur à laquelle elle soulèverait le sauteur.",
+        "act": "Faites-le sauter. Changez ensuite la vitesse, la prise ou la perche. Une perche qui ne convient pas à l’élan le renvoie en arrière ou l’amène trop bas à la barre."
+      },
+      "view_scene": "Le saut à la perche vu de côté",
+      "view_energy": "Où se trouve l’énergie, de l’élan au point le plus haut",
+      "view_speed": "Hauteur selon la vitesse d’élan",
+      "energy": {
+        "height": "hauteur",
+        "motion": "mouvement",
+        "pole": "dans la perche",
+        "takeoff": "impulsion",
+        "top": "point le plus haut",
+        "caption": "L’énergie comme hauteur, en mètres. En tirets : élan et propre hauteur ensemble. À l’impulsion, la pile tombe en dessous ; puis le sauteur la relève par son propre travail."
+      },
+      "speed": {
+        "height": "hauteur en m",
+        "run": "élan en m/s",
+        "bare": "élan + propre hauteur",
+        "study": "sauteur mesuré",
+        "record": "record (barre)",
+        "caption": "La courbe et la droite valent pour le centre de masse, le point pour la barre. La droite va aussi loin qu’un sauteur a été mesuré. La vitesse du record du monde est une indication sans source, antérieure au record."
+      },
+      "play": {
+        "title": "Prendre son élan et sauter",
+        "hint": "« Perche adaptée » cherche, pour cet élan et cette prise, la perche qui fait passer la barre la plus haute. S’il n’y en a pas, la perche reste telle quelle : une prise plus basse aide alors le plus souvent.",
+        "leap": "Sauter",
+        "choices": "Qui saute",
+        "club": "Sauteur mesuré",
+        "fast": "Vitesse du recordman",
+        "match": "Perche adaptée",
+        "caption": "À l’échelle, de côté ; la barre est vue par son bout. En tirets : le trajet du centre de masse ; en pâle : le sauteur auparavant. La perche plie comme la force l’exige ; bras et jambes sont une esquisse, comme la perche une fois lâchée.",
+        "run_m_s": "Vitesse d’élan",
+        "run_m_s_hint": "8,4 m/s font 30 km/h",
+        "grip_m": "Hauteur de prise",
+        "grip_m_hint": "du bas de la perche à la main supérieure",
+        "pole_pct": "Force à laquelle la perche cède",
+        "pole_pct_hint": "en pour cent du poids du corps, avec cette prise",
+        "swing_m": "Renversé",
+        "swing_m_hint": "de combien il élève son centre de masse par rapport à la main",
+        "swing_s": "Durée du renversé",
+        "swing_s_hint": "à partir de l’impulsion",
+        "bar_m": "Barre",
+        "bar_m_hint": "à 60 cm derrière le butoir",
+        "bare": "Élan et propre hauteur",
+        "lost": "Perte à l’impulsion",
+        "work": "Travail propre sur la perche",
+        "heat": "Chaleur dans la perche",
+        "left": "Mouvement tout en haut",
+        "peak": "Point le plus haut",
+        "status": {
+          "ready": "Prêt : {{speed}} m/s valent {{run}} m, avec sa propre hauteur {{bare}} m.",
+          "run": "Élan : ce mouvement le soulèverait de {{run}} m.",
+          "bend": "La perche plie et prend de l’énergie : {{pole}} m à présent. Centre de masse à {{y}} m.",
+          "unbend": "La perche se redresse et la rend : encore {{pole}} m. Centre de masse à {{y}} m.",
+          "fly": "Lâchée : il vole librement. Centre de masse à {{y}} m.",
+          "clears": "Franchi ! La barre était à {{bar}} m, cela aurait suffi pour {{clears}} m.",
+          "knocks": "Barre tombée : elle était à {{bar}} m, et cela ne suffit que pour {{clears}} m.",
+          "soft": "Trop bas : à la barre, il est encore suspendu à la perche pliée, ce qui ne suffit que pour {{clears}} m au lieu de {{bar}} m. Pour cet élan, la perche est trop souple ou le renversé trop lent.",
+          "back": "Il n’arrive pas au-delà de la barre et retombe devant, de {{peak}} m au plus. Une perche plus souple ou une prise plus basse aide le plus souvent."
+        }
+      },
+      "model": {
+        "intro": "Qui court a de l’énergie de mouvement. Changée tout entière en hauteur, elle le soulève de v²/2g, et tout le monde pareil, léger ou lourd. C’est pourquoi toute énergie peut être donnée ici comme une hauteur en mètres.",
+        "bare": "L’estimation nue : ce que vaut l’élan, plus la hauteur où se trouve déjà le centre de masse pendant la course.",
+        "losses": "Le vrai saut ne s’y tient pas. À l’impulsion et au planter, de l’énergie se perd dans le corps, la perche en garde un peu sous forme de chaleur, et tout en haut le sauteur doit encore avancer. En échange, il travaille lui-même.",
+        "account": "Le compte jusqu’au point le plus haut du centre de masse.",
+        "numbers": "Dans le saut de la page : 4,61 m d’élan et de propre hauteur, moins 0,87 m à l’impulsion, plus 1,35 m de travail propre, moins 0,13 m de chaleur, moins 0,07 m de mouvement : 4,88 m. Entre-temps, la perche en retient jusqu’à 1,65 m.",
+        "arms": "La perche ne crée pas d’énergie. Le travail propre vient de ce que le sauteur se renverse, tête en bas, pendant que la perche pousse contre sa main : il se hisse sur une force. S’il se laisse simplement pendre (renversé 0), il arrive à 3,39 m, 1,49 m de moins.",
+        "fit": "La perche doit convenir à l’élan. Dans le saut de la page, elle cède à 102 % du poids du corps, ce qui suffit pour une barre à 4,67 m. Avec 108 %, le sauteur n’arrive pas au-delà de la barre ; avec 95 %, il y est encore suspendu à la perche pliée. En réalité, la marge serait plus grande, car le sauteur s’adapte ; ici il fait toujours la même chose.",
+        "study": "L’exemple est un sauteur (1,80 m, 70 kg, record personnel 4,90 m) que Linthorne et Weetman ont filmé pendant 17 sauts. À 8,4 m/s, son centre de masse arrivait à 4,75 m d’après leur droite d’ajustement, la corde de sa perche mesurait au plus court environ 3,0 m, et il gagnait 1,40 m sur la perche. Le modèle : 4,88 m, 2,92 m et 1,22 m une fois la chaleur déduite. Tout en haut, il avançait encore à 2,7 m/s ; dans le modèle, c’est 1,2 m/s.",
+        "chosen": "La force de la perche, l’ampleur et la durée du renversé sont choisies pour convenir à peu près à ce sauteur. L’accord ne prouve donc pas le modèle. Que la barre soit 20 cm sous le centre de masse est une valeur typique tirée de la même étude."
+      },
+      "computed": {
+        "pole": "La perche est une tige élastique sans poids, articulée aux deux bouts. Elle ne cède qu’à partir de la force P_E, puis continue de pousser presque autant : raccourcie de 29 %, seulement 1,17 fois plus fort. K et E sont des nombres qui dépendent de la flexion (intégrales elliptiques complètes).",
+        "body": "Le sauteur est son centre de masse : la perche l’éloigne de sa pointe dans le butoir, le poids le tire. Quand il s’élève par rapport à sa main, il travaille contre la force de la perche.",
+        "steps": "Le calcul avance par pas d’un deux-centième de seconde. En se redressant, la perche pousse 8 % moins fort ; on a mesuré une perte d’environ 7 à 10 %. Quand elle est de nouveau droite, le sauteur lâche.",
+        "takeoff": "Jusqu’à 8,4 m/s, la vitesse après l’impulsion suit la courbe d’ajustement de l’étude : de 8,4 il reste 7,05 m/s, dont 2,5 m/s vers le haut. Au-delà, nous continuons avec la même part, 84 %. C’est notre hypothèse.",
+        "left_out": "Sont laissés de côté : le poids de la perche, la main inférieure, qui la plie aussi, la rotation du corps, l’air, et le fait qu’une perche peut casser."
+      },
+      "sweet": {
+        "answer": "À peu près aussi haut que vaut l’élan, plus sa propre hauteur. À 8,4 m/s, cela fait 4,61 m pour le centre de masse ; le sauteur mesuré arrivait à 4,75 m. Ce que coûte l’impulsion, il le regagne à peu près par son propre travail. Courir plus vite paie, mais pas en entier : par m/s de plus, l’élan y vaudrait 0,86 m de plus, et l’on a mesuré 0,54 m.",
+        "record": "Le record du monde d’Armand Duplantis est à 6,31 m depuis le 12 mars 2026. En 2024, le physicien Jacques Treiner indiquait pour lui 10,3 m/s, sans source. Élan et propre hauteur donneraient alors 6,42 m. Dans le modèle, cette vitesse, avec une prise à 4,80 m et une perche de 140 %, suffit pour 6,22 m. C’est proche, mais ce n’est pas une mesure : ce que coûte une impulsion aussi rapide est supposé ici.",
+        "bend": "Et pourquoi plie-t-elle ? Pas pour servir de catapulte : la perche ne rend que ce que le sauteur y met. Mais une perche tout à fait rigide avalerait au planter la part du mouvement dirigée le long d’elle, selon une formule de Linthorne encore 0,94 m ici. Celle qui plie la prend et la rend.",
+        "highjump": "Sans perche, et pourquoi l’on passe la barre sur le dos :",
+        "bow": "Un arc aussi stocke du travail et le rend :",
+        "longjump": "L’élan devient longueur :"
+      },
+      "symbols": {
+        "H0": "estimation du point le plus haut",
+        "v": "vitesse d’élan",
+        "g": "accélération de la chute libre, 9,81 m/s²",
+        "h0": "hauteur du centre de masse pendant la course, 1,01 m",
+        "H": "point le plus haut du centre de masse",
+        "A": "perte à l’impulsion, comme hauteur",
+        "W": "travail propre sur la perche, comme hauteur",
+        "Q": "chaleur dans la perche, comme hauteur",
+        "R": "mouvement au point le plus haut, comme hauteur",
+        "P": "force de la perche le long de sa corde",
+        "PE": "force à laquelle la perche cède",
+        "K": "intégrale elliptique complète de première espèce",
+        "E": "intégrale elliptique complète de deuxième espèce",
+        "s": "corde : distance de la pointe à la main supérieure",
+        "L": "hauteur de prise, la longueur de la perche droite",
+        "m": "masse du sauteur",
+        "a": "accélération du centre de masse",
+        "e": "direction de la pointe de la perche à la main, de longueur 1",
+        "ey": "sa part vers le haut",
+        "gvec": "accélération de la chute libre, vers le bas",
+        "ldot": "vitesse à laquelle le centre de masse monte par rapport à la main",
+        "t": "temps"
+      }
+    },
+    "checks": {
+      "cases": {
+        "polevault": {
+          "run": {
+            "title": "L’élan seul : 5,10 m",
+            "setting": "10 m/s, sinon le saut de la page.",
+            "reads": "Treiner : de ½Mv² = MgH vient H = v²/(2g), donc 5,10 m à 10 m/s.",
+            "why": "Vérifie ce que vaut l’élan. La source arrondit au centimètre. Admis : 0,1 %."
+          },
+          "takeoff": {
+            "title": "Après l’impulsion : 3,77 m",
+            "setting": "Le saut de la page, 8,4 m/s.",
+            "reads": "Linthorne et Weetman : énergie après l’impulsion = 0,379·v + 0,59.",
+            "why": "Vérifie la perte à l’impulsion. La page part de la vitesse mesurée ; l’étude a une droite à part pour l’énergie. Admis : 2 %."
+          },
+          "chord": {
+            "title": "La perche pliée : 3,0 m",
+            "setting": "Le saut de la page, au moment où la perche plie le plus.",
+            "reads": "Linthorne et Weetman : la corde restait à environ 3,0 m.",
+            "why": "Vérifie de combien la perche plie. Sa force est choisie pour convenir. Admis : 3 %."
+          },
+          "arms": {
+            "title": "Gagné sur la perche : 1,40 m",
+            "setting": "Le saut de la page, de l’impulsion au point le plus haut.",
+            "reads": "Linthorne et Weetman : gain sur la perche = 0,200·v − 0,28.",
+            "why": "Vérifie le travail propre sans la chaleur de la perche. Le renversé est choisi. Admis : 15 % ; les points de l’étude se dispersent de 0,12 m."
+          },
+          "peak": {
+            "title": "Le point le plus haut : 4,75 m",
+            "setting": "Le saut de la page, 8,4 m/s.",
+            "reads": "Linthorne et Weetman : point le plus haut = 0,540·v + 0,21.",
+            "why": "Vérifie le saut entier. Perche et renversé sont choisis pour convenir, ce n’est donc pas une preuve. Admis : 5 %."
+          },
+          "bent": {
+            "title": "La force de la perche pliée : 1,17 fois",
+            "setting": "Une perche dont la corde est plus courte qu’elle de 29 %.",
+            "reads": "Holmes : la forme d’une tige pliée, avec le module k = sin(α/2) et l’intégrale K(k). Linthorne et Weetman : raccourcie de 29 %.",
+            "why": "Vérifie la poussée de la perche pliée, comparée à la force à laquelle elle cède. Admis : 10⁻⁹.",
+            "step": "La forme de la tige donne la corde, 2E/K − 1 de la longueur. On cherche le k pour lequel cela fait 0,71, K et E étant des sommes de mille bandes. La force est alors (2K/π)² fois plus grande."
+          }
+        }
+      },
+      "symbols": {
+        "polevault_H": "hauteur",
+        "polevault_v": "vitesse d’élan",
+        "polevault_g": "accélération de la chute libre",
+        "polevault_m": "pente de la droite de l’étude",
+        "polevault_c": "ordonnée à l’origine de cette droite",
+        "polevault_E2": "énergie après l’impulsion, comme hauteur",
+        "polevault_s": "corde de la perche",
+        "polevault_sigma": "corde divisée par la longueur",
+        "polevault_L": "hauteur de prise",
+        "polevault_W": "travail propre, comme hauteur",
+        "polevault_Q": "chaleur dans la perche, comme hauteur",
+        "polevault_P": "force de la perche",
+        "polevault_PE": "force à laquelle elle cède",
+        "polevault_K": "intégrale elliptique complète de première espèce",
+        "polevault_k": "module, une mesure de la flexion"
+      }
+    }
+  }
+}

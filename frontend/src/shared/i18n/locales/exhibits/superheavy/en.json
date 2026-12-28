@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "superheavy": {
+      "view_search": "A beam hits a foil, magnets steer new nuclei into a detector; below, the days with a mark for every atom seen",
+      "view_chain": "How long each nucleus in the last atom’s decay chain lived, beside its half-life",
+      "view_island": "The known nuclei from element 110 on by protons and neutrons, coloured by half-life, and the expected island at 184 neutrons",
+      "at": {
+        "lab": "Superheavy elements have never been found in nature. They are made one at a time: for weeks a beam of light nuclei hits a thin foil of heavy ones. Nearly all fly through. Very rarely two nuclei fuse into a new one.",
+        "page": "In the drawing the beam’s ions, atoms that lack electrons, travel through the foil on the left. The magnets steer a new nucleus away from the beam into the detector. Each mark below is an atom seen. Choose an element and let the days go by. What happens at 119?"
+      },
+      "lab": {
+        "beam": "beam",
+        "target": "foil",
+        "magnets": "magnets",
+        "detector": "detector",
+        "seen": "atoms seen",
+        "days": "days of beam",
+        "caption": "On the left stands what flies, next to it what the foil is made of. The dashed line is the way of a new nucleus. The rest of the beam ends at a block."
+      },
+      "chain": {
+        "lived": "how long it lived",
+        "half_life": "half-life",
+        "axis": "time, in powers of ten",
+        "empty": "no atom seen yet",
+        "unknown": "no one has ever seen 119",
+        "caption": "The atom seen last decays from top to bottom. Two dots mean that this nucleus split. What leaves the scale stands at its edge."
+      },
+      "island": {
+        "axis": "neutrons in the nucleus",
+        "expected": "where the island of stability is expected",
+        "caption": "Each box is a confirmed nucleus; the stronger the colour, the longer the half-life. To the right it often gets longer, but not smoothly."
+      },
+      "play": {
+        "title": "The search",
+        "hint": "Let the days go by, or draw a new search.",
+        "again": "New search",
+        "element": "Element sought",
+        "element_moscovium": "115 Mc",
+        "element_oganesson": "118 Og",
+        "element_nihonium": "113 Nh",
+        "element_unknown": "119 ?",
+        "beam": "Ions in the beam",
+        "beam_hint": "In Dubna it was typically about 7.5 in 2005; the newest machine there reaches up to 62.",
+        "days": "Days of beam",
+        "days_hint": "Three atoms of nihonium took 553 days in Japan.",
+        "ions_tile": "Ions for one atom seen",
+        "ions_least": "Ions for one atom, limit of the search",
+        "wait_tile": "Average wait",
+        "wait_least": "Wait, limit of the search",
+        "half_life_tile": "Half-life of the new nucleus",
+        "status": {
+          "seen": "Days of beam: {{days}}. Atoms seen: {{seen}}, expected on average: {{expected}}. The last new nucleus lived {{life}}.",
+          "none": "Days of beam: {{days}}. No atom yet. In this model {{share}}% of such searches stay empty this long.",
+          "hardly": "Days of beam: {{days}}. No atom yet. In this model less than 0.1% of such searches stay empty this long.",
+          "unknown": "Days of beam: {{days}}. No atom of 119. How rarely it forms, no one knows. If it lay just at the limit of the search in Darmstadt, {{expected}} atoms would be expected on average."
+        }
+      },
+      "sweet": {
+        "answer": "So far at element 118, oganesson. Whether it really ends there, no one knows. For now patience sets the end: the heaviest nuclei form extremely rarely, and they decay almost at once.",
+        "rare": "For 119 the proven beam of calcium is no help, because the foil would have to be einsteinium, and there is too little of it. So heavier nuclei such as titanium are fired, and then fusion succeeds even more rarely. In Darmstadt such an experiment ran for about four months in 2012 without a single atom. On average it would have shown one if the cross-section were 0.065 picobarns. So it is probably smaller, or luck was against them. Japan has been searching since 2018, with vanadium on curium, and Dubna since 2026.",
+        "neutrons": "But protons alone do not decide. Copernicium with 165 neutrons has a half-life of 0.61 ms. With 173 neutrons it is 28 s, about 46,000 times as long.",
+        "island": "At 184 neutrons experts expect a full shell, and near it nuclei that last longer: the island of stability. Many reckon with minutes or days, but it is not certain. The known nuclei have at most 177 neutrons, seven too few, and today’s beams and foils do not bring enough along. So the end of the table is open."
+      },
+      "model": {
+        "intro": "Each nucleus of the foil acts like a tiny target. Its area is called the cross-section. It says how often an ion flying past makes the nucleus that is sought.",
+        "rate": "This is how many atoms are seen in a second on average, and how long the average wait for one is. Some of the new nuclei are lost on the way to the detector.",
+        "barn": "Oganesson has a cross-section of 0.5 picobarns, which is 5 · 10⁻³⁷ cm². To see one atom, about 7 · 10¹⁸ ions have to fly on average. At 4 · 10¹² a second that takes 20 days. Moscovium’s cross-section is about 780 times nihonium’s.",
+        "none": "This is how likely it is to have seen no atom at all after the time t. If you wait as long as it takes on average, you come away with nothing in 37% of cases. And having waited long brings you no closer to the next atom.",
+        "decay": "Decay is chance too. After one half-life, half of such nuclei are left on average; a single one may decay much sooner or later. Mostly it throws out two protons and two neutrons, an alpha particle, and is then a lighter element. Some split instead. This chain tells what stood at its beginning.",
+        "errors": "The cross-sections rest on a few atoms. By the paper itself, oganesson’s could also be 0.2 or 2.1 picobarns. So any wait here may be wrong several times over.",
+        "periodic_link": "How the table comes by its rows:",
+        "magicnuclei_link": "Why certain numbers of neutrons make a nucleus firmer:",
+        "decay_link": "The half-life, with dice:",
+        "decaychain_link": "A long decay chain from nature:"
+      },
+      "computed": {
+        "intro": "The page first counts the nuclei of the foil. Then it draws every wait and every lifetime by lot, one by one.",
+        "target": "This is how many nuclei lie on a square centimetre. For oganesson’s foil it is 8.2 · 10¹⁷.",
+        "draws": "This turns a random number into the time until the next atom, and another into the lifetime of a nucleus. The first search has the number 2006 and was picked because it shows how unevenly atoms arrive: three in three days, then none for 58 days.",
+        "sources": "Foils, cross-sections and losses come from the laboratories’ papers: moscovium and oganesson from Dubna, nihonium from Japan, the search for 119 from Darmstadt. For nihonium no figure for the losses was found. They are chosen so that the ions of those 553 days give the three atoms seen. For 119 no cross-section has been measured. The value used is the one at which that search would have shown one atom on average.",
+        "left_out": "The yield depends strongly on the beam’s energy; here it is always a favourable one. Pauses, wear of the foil, false alarms and rare side branches of the decay are left out too."
+      },
+      "symbols": {
+        "R": "atoms seen in a second, on average",
+        "j": "ions in a second",
+        "n": "nuclei of the foil on a square centimetre",
+        "sigma": "cross-section",
+        "epsilon": "share of the new nuclei that reaches the detector",
+        "tau": "average wait for one atom",
+        "P0": "chance of having seen no atom yet",
+        "e": "Euler’s number, 2.718",
+        "t": "time with beam",
+        "d": "mass of the foil on a square centimetre",
+        "NA": "Avogadro’s number, particles in a mole",
+        "M": "mass of a mole of the foil",
+        "gap": "time until the next atom",
+        "u": "random number between 0 and 1",
+        "life": "lifetime of a nucleus",
+        "T": "half-life"
+      }
+    },
+    "checks": {
+      "cases": {
+        "superheavy": {
+          "oganesson": {
+            "title": "Oganesson in 2005: two atoms",
+            "setting": "Oganesson, 4 · 10¹² ions a second, 46 days, together the paper’s 1.6 · 10¹⁹ ions.",
+            "reads": "Ions times nuclei on the area times cross-section times share at the detector.",
+            "why": "Checks the reckoning on a real search: 2.3 atoms on average, 2 were seen. The cross-section does come from the same search, though."
+          },
+          "moscovium": {
+            "title": "Moscovium in Dubna: sixteen atoms",
+            "setting": "Moscovium, 2.5 · 10¹² ions a second, 10 days, together about the paper’s 2.2 · 10¹⁸ ions.",
+            "reads": "Ions times nuclei on the area times cross-section times share at the detector.",
+            "why": "Checks the same reckoning on a much larger cross-section. The page expects 21 atoms, 16 were seen: it does not count the losses in the detector itself, and chance alone makes about 4."
+          },
+          "limit": {
+            "title": "Element 119: the limit of the search",
+            "setting": "Element 119, 4 · 10¹² ions a second, 104 days, together the paper’s 3.6 · 10¹⁹ ions.",
+            "reads": "Ions times nuclei on the area times cross-section times share at the detector.",
+            "why": "Checks whether the page arrives at a single atom for 0.065 picobarns, as the paper states. It arrives at 1.15, since it does not count the losses in the detector."
+          },
+          "wait": {
+            "title": "Twenty days for one atom of oganesson",
+            "setting": "Oganesson, 4 · 10¹² ions a second.",
+            "reads": "One over the atoms seen in a second.",
+            "why": "Checks the wait from which all the marks are drawn.",
+            "step": "0.34 mg of californium on a square centimetre are 8.2 · 10¹⁷ nuclei. Times 0.5 picobarns and times 35% gives one atom for 6.9 · 10¹⁸ ions, and at 4 · 10¹² a second they take 20.1 days."
+          },
+          "none": {
+            "title": "In 10% of cases: nothing",
+            "setting": "Oganesson, 4 · 10¹² ions a second, 46 days.",
+            "reads": "The chance of no atom when K are expected on average.",
+            "why": "Checks how easily a whole search can come away empty although everything is right.",
+            "step": "The source gives the chance of exactly k events. For k = 0 only e to the power of minus K is left. On average 2.3 atoms are expected, so the search stays empty in 10% of cases."
+          }
+        }
+      },
+      "symbols": {
+        "superheavy_K": "atoms to be seen on average",
+        "superheavy_D": "ions in all",
+        "superheavy_n": "nuclei of the foil on a square centimetre",
+        "superheavy_sigma": "cross-section",
+        "superheavy_epsilon": "share of the new nuclei that reaches the detector",
+        "superheavy_d": "mass of the foil on a square centimetre",
+        "superheavy_m": "mass of one nucleus of the foil",
+        "superheavy_tau": "average wait for one atom",
+        "superheavy_j": "ions in a second",
+        "superheavy_P0": "chance of seeing no atom"
+      }
+    }
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "writingdoll": {
+      "at": {
+        "doll": "Egy kis írópultnál 70 cm magas baba ül, és lúdtollal ír. Pierre Jaquet-Droz, fia, Henri-Louis és Jean-Frédéric Leschot építette két társával együtt 1768 és 1774 között. Neuchâtelben ma is ír.",
+        "discs": "Benne hullámos szélű tárcsák forognak. A peremen egy csúcs nyugszik, amely vele együtt emelkedik és süllyed, és ezt emelőkarok adják tovább a kéznek. Három tárcsa elég: egy a balra-jobbra, egy a fel-le mozgáshoz, egy pedig felemeli a tollat a papírról.",
+        "page": "Itt ilyen tárcsákat vághat egy szóhoz, a saját nevéhez is, a saját kézírásával. Amit ír, ezen az oldalon marad: semmit sem tárolunk és nem küldünk el."
+      },
+      "view_scene": "Az író baba; alatta a három tárcsa a csúcsaival",
+      "view_board": "Üres lap a saját íráshoz",
+      "view_chart": "Mennyit emelkedik a három csúcs a szó elejétől a végéig",
+      "view_trick": "Ugyanaz a szó 1, 8 és 40 írásdarabot hordozó tárcsákkal",
+      "discs": {
+        "across": "balra és jobbra",
+        "up": "fel és le",
+        "lift": "toll emelése"
+      },
+      "play": {
+        "title": "Hagyja írni",
+        "hint": "A tárcsák forognak, a kéz ír. Zsúfoljon össze több „írásdarabot egy tárcsán”, és nézze meg, mi lesz a szóból. A „Saját írás” gombbal a saját nevéhez vághat tárcsákat.",
+        "caption": "Halványan a szó, amilyennek lennie kell; színesen, amit a toll ír. Alatta a három tárcsa, amelyek valójában egymás fölött, egy tengelyen ülnek, mindegyik a maga kerek csúcsával; a tárcsán lévő vonal a szó kezdetét mutatja. A csúcsoktól a kézhez vezető karok nincsenek lerajzolva.",
+        "word": "Szó",
+        "shape_hi": "hi",
+        "shape_a": "a",
+        "shape_w": "W",
+        "shape_own": "Az Öné",
+        "draw": "Saját írás",
+        "cut": "Tárcsák vágása",
+        "wipe": "Lap törlése",
+        "cancel": "Lap elrakása",
+        "write_here": "Írjon ide, vonásról vonásra",
+        "pieces": "Írásdarabok egy tárcsán",
+        "pieces_hint": "mind olyan hosszú, mint ez, egymás után egy fordulaton",
+        "base_mm": "A tárcsák legkisebb sugara",
+        "base_hint": "a tengelytől a legmélyebben álló csúcs közepéig",
+        "tip_mm": "A csúcs lekerekítése",
+        "tip_hint": "a sugara; a peremet ugyanilyen kerek reszelő vágja",
+        "furthest": "A toll legnagyobb eltérése",
+        "dragged": "Levegőbeli út, ahol mégis ír",
+        "steepest": "A csúcsok legmeredekebb útja",
+        "room": "Perem írásdarabonként",
+        "largest": "Legnagyobb sugár",
+        "way": "A toll útja",
+        "status": {
+          "true": "A kéz úgy írja a szót, ahogy kell, 0,1 mm-nél kisebb eltéréssel.",
+          "rounded": "A szűk fordulatok elvesznek: a toll akár {{far}} mm-rel is mellé ír.",
+          "drags": "A toll akár {{far}} mm-rel is mellé ír, és a levegőbeli út mintegy {{share}} %-án a papíron marad.",
+          "never": "A toll már nem emelkedik el a papírról, és akár {{far}} mm-rel is mellé ír.",
+          "draw": "Írjon a lapra, ahány vonást csak akar. A „Tárcsák vágása” három tárcsát készít belőlük."
+        }
+      },
+      "chart": {
+        "caption": "Mennyit emelkedik az egyes csúcs a legmélyebb helye fölé: halványan, ami a kéznek kell; színesen, amit a kerek csúcs csinál belőle. Jobbra a kézhez szükséges legnagyobb emelkedés; a függőleges vonal a fenti kép pillanata.",
+        "axis": "a toll útja, az elejétől a végéig"
+      },
+      "trick": {
+        "caption": "Háromszor ugyanaz a szó, olyan tárcsákkal írva, amelyeken n = 1, 8 és 40 írásdarab osztozik; halványan, amilyennek lennie kell. Legkisebb sugár 30 mm, csúcs 1 mm."
+      },
+      "model": {
+        "intro": "A modell a kéz útját két irányra bontja, és mindegyik saját tárcsát kap. A kéz mindenütt egyforma gyorsan megy, a levegőben is, a végén pedig vissza a kezdethez. A „hi” szónál ez összesen 161 mm.",
+        "rim": "A perem maga az írás: ahol a kéznek jobbrább kell lennie, ott a csúcs közepe távolabb áll a tengelytől. Egy kar a kéz útját a csúcsénak háromszorosára nagyítja. A fel-le mozgásra ugyanez érvényes a magassággal.",
+        "turn": "Ennyit fordult a tárcsa, amikor az írásdarab u része elkészült. Ha n írásdarab osztozik a tárcsán, mindegyiknek csak a fordulat n-ed része jut.",
+        "lift": "A harmadik tárcsának magas és mély szakaszai vannak. A magasakon a csúcsa 4 mm-rel kijjebb áll, és a toll a levegőben van. Ha a csúcs 1 mm-nél kevesebbet emelkedik, a toll hozzáér a papírhoz.",
+        "steep": "Milyen meredeken kell a csúcsnak kapaszkodnia a körbeúthoz képest. Kétszer annyi írásdarab a tárcsán ugyanazt az emelkedést jelenti feleannyi peremen: a tangens megkétszereződik. Nagyobb tárcsán kisebb.",
+        "round": "A csúcs kerek, és a peremet ugyanilyen kerek reszelő vágta; ezzel a csúccsal pontosabban nem lehet. Egy völgybe a reszelő belefér. A kifelé álló hegyet viszont felfelé és lefelé menet is megreszeli, és a legteteje eltűnik.",
+        "loss": "Nagyjából ennyi hiányzik a kéznek egy két egyformán meredek oldalú hegynél, például a W középső csúcsánál. Szelíd oldalaknál szinte semmi, meredekeknél gyorsan nő.",
+        "numbers": "Egyedül egy 30 mm legkisebb sugarú tárcsán a „hi” szónak 188 mm pereme van, ott mérve. A legmeredekebb emelkedés 34°, és 1 mm-es csúccsal a toll sehol sem tér el 0,1 mm-t. Nyolc írásdarabnál mindegyiknek 24 mm perem jut, 80° a legmeredekebb hely, és az eltérés akár 3,5 mm. Negyvennél 4,7 mm perem marad, és a toll akár 19 mm-rel is mellé ír.",
+        "history": "A Wikipédia szerint a neuchâteli babának minden betűhöz van ilyen rendszere, és legfeljebb 40 betűs szövegeket ír. Hogy melyik következik, azt egy átszerelhető kerék dönti el: egy másik mondathoz nem kellenek új tárcsák. Ezért tartják a számítógép távoli ősének. A tárcsái méretét az olvasott forrásokban nem találtuk; az ittenieket mi választottuk."
+      },
+      "computed": {
+        "places": "Az oldal az egész utat 600 egyenlő távolságú helyen számolja ki. Időlépés nincs: előbb minden peremet kivág, aztán minden helyen ráteszi a csúcsot. A saját írásával ugyanígy történik.",
+        "cut": "A perem: minden irányban annyi marad, amennyit a kerek reszelő az egész útján meghagy, ezért a legkisebb k. A φ azokon a helyeken fut végig, ahonnan a reszelő még eléri ezt az irányt.",
+        "rest": "A csúcs: a perem azon pontján nyugszik, amely a legkijjebb tolja, ezért a legnagyobb r′. Ahol r′ kisebb a korábbi r-nél, ott a kéznek hiányzik egy darab.",
+        "left_out": "Kimaradt: a holtjáték, a súrlódás és a kopás; ami a csúcsokat a peremre nyomja; hogy egy kar íven leng. Azt sem számoljuk, hogy a baba hol erősebben, hol gyengébben nyomja, bemártja és lerázza a tollat, sem azt, hogyan választ betűt a kerék."
+      },
+      "sweet": {
+        "answer": "A baba nem tud írni, hanem leolvas. Az író kéz mozgása a tárcsái peremében van; a csúcsok végigtapogatják, és a kéz megismétli a mozgást, mindig ugyanúgy.",
+        "room": "Az ilyen perem memória, és egyszer megtelik. Ha több írás zsúfolódik ugyanarra a tárcsára, a hegyek meredekebbek lesznek, és a kerek csúcs már nem adja vissza őket. A „hi” szónál és a mi méreteinkkel nyolc írásdarabnál a toll már akár 3,5 mm-rel is mellé ír, 15-től pedig nem emelkedik el a papírról.",
+        "letters": "Segít a nagyobb tárcsa vagy a finomabb csúcs: 60 mm sugárral és 0,2 mm-es csúccsal negyven írásdarabnál még 2,4 mm. Vagy minden betű saját tárcsákat kap, mint a neuchâteli babánál. Hogy az építői ezért tették-e, nem tudjuk.",
+        "epicycles": "Körökön ülő körök is megőrizhetnek egy vonalat:",
+        "robotarm": "A robotkarnak nincsenek tárcsái. Kiszámítja, hogyan kell állniuk az ízületeinek:"
+      },
+      "symbols": {
+        "r": "a csúcs közepének távolsága a tengelytől",
+        "r0": "legkisebb sugár: ez a távolság a legmélyebb helyen",
+        "x": "mennyire van a kéz a szó bal szélétől jobbra",
+        "L": "kar: hányszor nagyobb a kéz útja, itt 3",
+        "theta": "a tárcsa elfordulási szöge",
+        "n": "írásdarabok egy tárcsán",
+        "u": "az írásdarab hányada, 0-tól 1-ig",
+        "alpha": "a csúcs emelkedése a körbeúthoz képest",
+        "delta": "ami a kéznek a hegynél hiányzik",
+        "rho": "a kerek csúcs és a reszelő sugara",
+        "k": "a perem távolsága a tengelytől",
+        "phi": "szög egy szomszédos helyig",
+        "felt": "ahol a csúcs közepe valójában áll, a tengelytől mérve"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "writingdoll_r": "a csúcs közepének távolsága a tengelytől",
+        "writingdoll_r0": "legkisebb sugár: ez a távolság a legmélyebb helyen",
+        "writingdoll_L": "kar: hányszor nagyobb a kéz útja, itt 3",
+        "writingdoll_n": "írásdarabok egy tárcsán",
+        "writingdoll_alpha": "a csúcs emelkedése a körbeúthoz képest",
+        "writingdoll_delta": "ami a kéznek a hegynél hiányzik",
+        "writingdoll_rho": "a kerek csúcs és a reszelő sugara",
+        "writingdoll_b": "a szó szélessége",
+        "writingdoll_h": "a csúcs emelkedése ezen a szakaszon",
+        "writingdoll_u": "az írásdarab hányada, amelyet ez a szakasz elfoglal",
+        "writingdoll_a": "perem írásdarabonként, a legkisebb sugárnál mérve"
+      },
+      "cases": {
+        "writingdoll": {
+          "largest": {
+            "title": "A perem a W végénél áll legkijjebb: 40,7 mm",
+            "setting": "Egy 32 mm széles W, egyedül 30 mm legkisebb sugarú tárcsákon.",
+            "reads": "Legkisebb sugár plusz a csúcs emelkedése. A kar háromszoroz, a csúcs tehát a szélesség harmadával emelkedik.",
+            "why": "Azt a szabályt ellenőrzi a legkülső helyen, amely szerint minden perem készül."
+          },
+          "steepest": {
+            "title": "A legmeredekebb emelkedés: 14,9°",
+            "setting": "A W egyedül a tárcsán, legkisebb sugár 30 mm.",
+            "reads": "Az emelkedés osztva azzal a peremszakasszal, amelyen történik.",
+            "why": "Itt nem a betű a legmeredekebb, hanem a harmadik tárcsa, amely a tollat emeli.",
+            "step": "A W négy 17 mm-es vonásból és 32 mm visszaútból áll, összesen 100 mm. A visszaút első negyedében, az egész 8 %-ában a tárcsa 4 mm-t emel: tan α = 4/30 osztva 2π · 0,08-cal, ez 0,265."
+          },
+          "crowded": {
+            "title": "Nyolc W a tárcsán: 64,8°",
+            "setting": "Ugyanaz a W, de nyolc írásdarab egy tárcsán.",
+            "reads": "Az emelkedés osztva azzal a peremszakasszal, amelyen történik.",
+            "why": "Nyolcszor kevesebb perem nyolcszor nagyobb tangenst jelent, nem nyolcszor nagyobb szöget.",
+            "step": "A korábbi tangens nyolcszorosa: 0,265 · 8 = 2,12, ez 64,8°."
+          },
+          "corner": {
+            "title": "Ami a W középső csúcsánál hiányzik: 0,47 mm",
+            "setting": "Nyolc W 60 mm legkisebb sugarú tárcsákon, 1 mm-es csúcs.",
+            "reads": "Két egyformán meredek oldal közötti kör nem ér el a csúcsukig.",
+            "why": "A kézi számítás egyenesnek veszi az oldalakat. A tárcsán görbültek, ezért 3 % eltérés megengedett.",
+            "step": "Mindkét oldal 5 mm-t emelkedik az írásdarab 17 %-án, 65 mm-re a tengelytől: tan α = 0,576. A kör ρ · (1/cos α − 1) = 0,154 mm-rel a csúcs alatt marad, a kar ebből 0,46 mm-t csinál."
+          },
+          "room": {
+            "title": "Negyven betű egy tárcsán: egyenként 4,7 mm perem",
+            "setting": "Negyven W 30 mm legkisebb sugarú tárcsákon.",
+            "reads": "A legkisebb sugárnál mért kerület, elosztva mindegyik között.",
+            "why": "Legfeljebb ennyi betűt ír a baba. Egyetlen tárcsán mindegyiknek kevesebb mint fél centiméter jutna.",
+            "step": "2π · 30 mm az 188,5 mm; 40-nel osztva 4,71 mm. A sugarat mi választottuk, a 40 a Wikipédiából való."
+          }
+        }
+      }
+    }
+  }
+}

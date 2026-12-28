@@ -16,6 +16,7 @@ import antenna from "@/features/experiments/simulate/cases/antenna.json";
 import antibody from "@/features/experiments/simulate/cases/antibody.json";
 import antikythera from "@/features/experiments/simulate/cases/antikythera.json";
 import ants from "@/features/experiments/simulate/cases/ants.json";
+import applause from "@/features/experiments/simulate/cases/applause.json";
 import arch from "@/features/experiments/simulate/cases/arch.json";
 import archimedes from "@/features/experiments/simulate/cases/archimedes.json";
 import arcs from "@/features/experiments/simulate/cases/arcs.json";
@@ -23,12 +24,14 @@ import areas from "@/features/experiments/simulate/cases/areas.json";
 import ashcloud from "@/features/experiments/simulate/cases/ashcloud.json";
 import asteroid from "@/features/experiments/simulate/cases/asteroid.json";
 import atomclock from "@/features/experiments/simulate/cases/atomclock.json";
+import atomhop from "@/features/experiments/simulate/cases/atomhop.json";
 import atommilk from "@/features/experiments/simulate/cases/atommilk.json";
 import attentionblink from "@/features/experiments/simulate/cases/attentionblink.json";
 import aurora from "@/features/experiments/simulate/cases/aurora.json";
 import autopilot from "@/features/experiments/simulate/cases/autopilot.json";
 import avalanche from "@/features/experiments/simulate/cases/avalanche.json";
 import babble from "@/features/experiments/simulate/cases/babble.json";
+import backspinhoop from "@/features/experiments/simulate/cases/backspinhoop.json";
 import bakingpowder from "@/features/experiments/simulate/cases/bakingpowder.json";
 import ballbearing from "@/features/experiments/simulate/cases/ballbearing.json";
 import ballistic from "@/features/experiments/simulate/cases/ballistic.json";
@@ -42,6 +45,7 @@ import barberpole from "@/features/experiments/simulate/cases/barberpole.json";
 import barcode from "@/features/experiments/simulate/cases/barcode.json";
 import baseisolation from "@/features/experiments/simulate/cases/baseisolation.json";
 import bat from "@/features/experiments/simulate/cases/bat.json";
+import baton from "@/features/experiments/simulate/cases/baton.json";
 import batterycar from "@/features/experiments/simulate/cases/batterycar.json";
 import bayestest from "@/features/experiments/simulate/cases/bayestest.json";
 import beam from "@/features/experiments/simulate/cases/beam.json";
@@ -67,6 +71,7 @@ import blindspot from "@/features/experiments/simulate/cases/blindspot.json";
 import blinkers from "@/features/experiments/simulate/cases/blinkers.json";
 import blockchain from "@/features/experiments/simulate/cases/blockchain.json";
 import blocks from "@/features/experiments/simulate/cases/blocks.json";
+import blocktower from "@/features/experiments/simulate/cases/blocktower.json";
 import bloodflow from "@/features/experiments/simulate/cases/bloodflow.json";
 import boatlift from "@/features/experiments/simulate/cases/boatlift.json";
 import boatwalk from "@/features/experiments/simulate/cases/boatwalk.json";
@@ -88,14 +93,17 @@ import breath from "@/features/experiments/simulate/cases/breath.json";
 import bridges from "@/features/experiments/simulate/cases/bridges.json";
 import brownian from "@/features/experiments/simulate/cases/brownian.json";
 import browning from "@/features/experiments/simulate/cases/browning.json";
+import bubblecolours from "@/features/experiments/simulate/cases/bubblecolours.json";
 import bubbleraft from "@/features/experiments/simulate/cases/bubbleraft.json";
 import bubbles from "@/features/experiments/simulate/cases/bubbles.json";
 import bucket from "@/features/experiments/simulate/cases/bucket.json";
 import buckling from "@/features/experiments/simulate/cases/buckling.json";
+import buckywave from "@/features/experiments/simulate/cases/buckywave.json";
 import buffer from "@/features/experiments/simulate/cases/buffer.json";
 import bungee from "@/features/experiments/simulate/cases/bungee.json";
 import buswait from "@/features/experiments/simulate/cases/buswait.json";
 import butterflyeffect from "@/features/experiments/simulate/cases/butterflyeffect.json";
+import buttress from "@/features/experiments/simulate/cases/buttress.json";
 import cabbage from "@/features/experiments/simulate/cases/cabbage.json";
 import cableecho from "@/features/experiments/simulate/cases/cableecho.json";
 import cablereel from "@/features/experiments/simulate/cases/cablereel.json";
@@ -112,6 +120,7 @@ import carballoon from "@/features/experiments/simulate/cases/carballoon.json";
 import carbon from "@/features/experiments/simulate/cases/carbon.json";
 import carbondioxide from "@/features/experiments/simulate/cases/carbondioxide.json";
 import cardhouse from "@/features/experiments/simulate/cases/cardhouse.json";
+import carpet from "@/features/experiments/simulate/cases/carpet.json";
 import cartpole from "@/features/experiments/simulate/cases/cartpole.json";
 import cat from "@/features/experiments/simulate/cases/cat.json";
 import catalyst from "@/features/experiments/simulate/cases/catalyst.json";
@@ -123,6 +132,7 @@ import cellsize from "@/features/experiments/simulate/cases/cellsize.json";
 import centrifuge from "@/features/experiments/simulate/cases/centrifuge.json";
 import cepheid from "@/features/experiments/simulate/cases/cepheid.json";
 import chain from "@/features/experiments/simulate/cases/chain.json";
+import chairoplane from "@/features/experiments/simulate/cases/chairoplane.json";
 import chalksqueak from "@/features/experiments/simulate/cases/chalksqueak.json";
 import chandler from "@/features/experiments/simulate/cases/chandler.json";
 import changeblind from "@/features/experiments/simulate/cases/changeblind.json";
@@ -159,6 +169,7 @@ import coffeering from "@/features/experiments/simulate/cases/coffeering.json";
 import coffeespill from "@/features/experiments/simulate/cases/coffeespill.json";
 import coil from "@/features/experiments/simulate/cases/coil.json";
 import coins from "@/features/experiments/simulate/cases/coins.json";
+import collider from "@/features/experiments/simulate/cases/collider.json";
 import colour from "@/features/experiments/simulate/cases/colour.json";
 import colourblind from "@/features/experiments/simulate/cases/colourblind.json";
 import comet from "@/features/experiments/simulate/cases/comet.json";
@@ -174,10 +185,12 @@ import conics from "@/features/experiments/simulate/cases/conics.json";
 import consonance from "@/features/experiments/simulate/cases/consonance.json";
 import constants from "@/features/experiments/simulate/cases/constants.json";
 import contact from "@/features/experiments/simulate/cases/contact.json";
+import contrail from "@/features/experiments/simulate/cases/contrail.json";
 import contrastchart from "@/features/experiments/simulate/cases/contrastchart.json";
 import convection from "@/features/experiments/simulate/cases/convection.json";
 import conveyor from "@/features/experiments/simulate/cases/conveyor.json";
 import conway from "@/features/experiments/simulate/cases/conway.json";
+import coolingfins from "@/features/experiments/simulate/cases/coolingfins.json";
 import coolingtower from "@/features/experiments/simulate/cases/coolingtower.json";
 import coolroof from "@/features/experiments/simulate/cases/coolroof.json";
 import copier from "@/features/experiments/simulate/cases/copier.json";
@@ -192,6 +205,7 @@ import countersteer from "@/features/experiments/simulate/cases/countersteer.jso
 import coupled from "@/features/experiments/simulate/cases/coupled.json";
 import cradle from "@/features/experiments/simulate/cases/cradle.json";
 import crane from "@/features/experiments/simulate/cases/crane.json";
+import craneload from "@/features/experiments/simulate/cases/craneload.json";
 import crater from "@/features/experiments/simulate/cases/crater.json";
 import creakingdoor from "@/features/experiments/simulate/cases/creakingdoor.json";
 import cricket from "@/features/experiments/simulate/cases/cricket.json";
@@ -216,6 +230,7 @@ import darkmatter from "@/features/experiments/simulate/cases/darkmatter.json";
 import darkroom from "@/features/experiments/simulate/cases/darkroom.json";
 import databump from "@/features/experiments/simulate/cases/databump.json";
 import daylength from "@/features/experiments/simulate/cases/daylength.json";
+import deadball from "@/features/experiments/simulate/cases/deadball.json";
 import deathspiral from "@/features/experiments/simulate/cases/deathspiral.json";
 import decaf from "@/features/experiments/simulate/cases/decaf.json";
 import decay from "@/features/experiments/simulate/cases/decay.json";
@@ -225,9 +240,11 @@ import defib from "@/features/experiments/simulate/cases/defib.json";
 import depth from "@/features/experiments/simulate/cases/depth.json";
 import descent from "@/features/experiments/simulate/cases/descent.json";
 import despin from "@/features/experiments/simulate/cases/despin.json";
+import diabolo from "@/features/experiments/simulate/cases/diabolo.json";
 import diamond from "@/features/experiments/simulate/cases/diamond.json";
 import diaper from "@/features/experiments/simulate/cases/diaper.json";
 import dice from "@/features/experiments/simulate/cases/dice.json";
+import didgeridoo from "@/features/experiments/simulate/cases/didgeridoo.json";
 import differential from "@/features/experiments/simulate/cases/differential.json";
 import dilemma from "@/features/experiments/simulate/cases/dilemma.json";
 import dimmer from "@/features/experiments/simulate/cases/dimmer.json";
@@ -257,6 +274,7 @@ import dram from "@/features/experiments/simulate/cases/dram.json";
 import drawers from "@/features/experiments/simulate/cases/drawers.json";
 import drift from "@/features/experiments/simulate/cases/drift.json";
 import driftillusion from "@/features/experiments/simulate/cases/driftillusion.json";
+import dropjet from "@/features/experiments/simulate/cases/dropjet.json";
 import drum from "@/features/experiments/simulate/cases/drum.json";
 import dryice from "@/features/experiments/simulate/cases/dryice.json";
 import dtmf from "@/features/experiments/simulate/cases/dtmf.json";
@@ -278,6 +296,7 @@ import egg from "@/features/experiments/simulate/cases/egg.json";
 import eggcatch from "@/features/experiments/simulate/cases/eggcatch.json";
 import eggspin from "@/features/experiments/simulate/cases/eggspin.json";
 import eggwhite from "@/features/experiments/simulate/cases/eggwhite.json";
+import eightrules from "@/features/experiments/simulate/cases/eightrules.json";
 import einsteindehaas from "@/features/experiments/simulate/cases/einsteindehaas.json";
 import electriceel from "@/features/experiments/simulate/cases/electriceel.json";
 import electricfence from "@/features/experiments/simulate/cases/electricfence.json";
@@ -289,6 +308,7 @@ import elephant from "@/features/experiments/simulate/cases/elephant.json";
 import elephant_points from "@/features/experiments/simulate/cases/elephant_points.json";
 import elephantcall from "@/features/experiments/simulate/cases/elephantcall.json";
 import elnino from "@/features/experiments/simulate/cases/elnino.json";
+import emptyforce from "@/features/experiments/simulate/cases/emptyforce.json";
 import engine from "@/features/experiments/simulate/cases/engine.json";
 import entangled from "@/features/experiments/simulate/cases/entangled.json";
 import entropy from "@/features/experiments/simulate/cases/entropy.json";
@@ -300,16 +320,21 @@ import eratosthenes from "@/features/experiments/simulate/cases/eratosthenes.jso
 import escalator from "@/features/experiments/simulate/cases/escalator.json";
 import escapement from "@/features/experiments/simulate/cases/escapement.json";
 import eulersolid from "@/features/experiments/simulate/cases/eulersolid.json";
+import exitcrowd from "@/features/experiments/simulate/cases/exitcrowd.json";
 import expandingspace from "@/features/experiments/simulate/cases/expandingspace.json";
 import explorer from "@/features/experiments/simulate/cases/explorer.json";
 import eye from "@/features/experiments/simulate/cases/eye.json";
 import eyesteps from "@/features/experiments/simulate/cases/eyesteps.json";
 import faintsmell from "@/features/experiments/simulate/cases/faintsmell.json";
+import fallingapple from "@/features/experiments/simulate/cases/fallingapple.json";
+import fallinglight from "@/features/experiments/simulate/cases/fallinglight.json";
 import falseclimb from "@/features/experiments/simulate/cases/falseclimb.json";
 import fanboat from "@/features/experiments/simulate/cases/fanboat.json";
 import faraday from "@/features/experiments/simulate/cases/faraday.json";
+import faradaywaves from "@/features/experiments/simulate/cases/faradaywaves.json";
 import fastestslide from "@/features/experiments/simulate/cases/fastestslide.json";
 import feel from "@/features/experiments/simulate/cases/feel.json";
+import fermisea from "@/features/experiments/simulate/cases/fermisea.json";
 import ferrofluid from "@/features/experiments/simulate/cases/ferrofluid.json";
 import film from "@/features/experiments/simulate/cases/film.json";
 import findred from "@/features/experiments/simulate/cases/findred.json";
@@ -318,9 +343,11 @@ import fingerprint from "@/features/experiments/simulate/cases/fingerprint.json"
 import fireflame from "@/features/experiments/simulate/cases/fireflame.json";
 import firefly from "@/features/experiments/simulate/cases/firefly.json";
 import firehose from "@/features/experiments/simulate/cases/firehose.json";
+import firewalk from "@/features/experiments/simulate/cases/firewalk.json";
 import fireworks from "@/features/experiments/simulate/cases/fireworks.json";
 import firstgirl from "@/features/experiments/simulate/cases/firstgirl.json";
 import firstnumber from "@/features/experiments/simulate/cases/firstnumber.json";
+import fishbladder from "@/features/experiments/simulate/cases/fishbladder.json";
 import flag from "@/features/experiments/simulate/cases/flag.json";
 import flamecolour from "@/features/experiments/simulate/cases/flamecolour.json";
 import flamefridge from "@/features/experiments/simulate/cases/flamefridge.json";
@@ -357,6 +384,8 @@ import fovea from "@/features/experiments/simulate/cases/fovea.json";
 import fpu from "@/features/experiments/simulate/cases/fpu.json";
 import franckhertz from "@/features/experiments/simulate/cases/franckhertz.json";
 import freekick from "@/features/experiments/simulate/cases/freekick.json";
+import freereturn from "@/features/experiments/simulate/cases/freereturn.json";
+import freethrow from "@/features/experiments/simulate/cases/freethrow.json";
 import frets from "@/features/experiments/simulate/cases/frets.json";
 import fridgeopen from "@/features/experiments/simulate/cases/fridgeopen.json";
 import friendsfriends from "@/features/experiments/simulate/cases/friendsfriends.json";
@@ -378,11 +407,15 @@ import gecko from "@/features/experiments/simulate/cases/gecko.json";
 import geiger from "@/features/experiments/simulate/cases/geiger.json";
 import geostation from "@/features/experiments/simulate/cases/geostation.json";
 import geyser from "@/features/experiments/simulate/cases/geyser.json";
+import giantatom from "@/features/experiments/simulate/cases/giantatom.json";
+import giantswing from "@/features/experiments/simulate/cases/giantswing.json";
 import girder from "@/features/experiments/simulate/cases/girder.json";
 import glacier from "@/features/experiments/simulate/cases/glacier.json";
 import glancecount from "@/features/experiments/simulate/cases/glancecount.json";
 import glass from "@/features/experiments/simulate/cases/glass.json";
 import glassbreak from "@/features/experiments/simulate/cases/glassbreak.json";
+import glassmaking from "@/features/experiments/simulate/cases/glassmaking.json";
+import glasstear from "@/features/experiments/simulate/cases/glasstear.json";
 import glory from "@/features/experiments/simulate/cases/glory.json";
 import glow from "@/features/experiments/simulate/cases/glow.json";
 import glowstick from "@/features/experiments/simulate/cases/glowstick.json";
@@ -398,11 +431,13 @@ import gomboc from "@/features/experiments/simulate/cases/gomboc.json";
 import gong from "@/features/experiments/simulate/cases/gong.json";
 import governor from "@/features/experiments/simulate/cases/governor.json";
 import gps from "@/features/experiments/simulate/cases/gps.json";
+import graphene from "@/features/experiments/simulate/cases/graphene.json";
 import graphite from "@/features/experiments/simulate/cases/graphite.json";
 import gravitypendulum from "@/features/experiments/simulate/cases/gravitypendulum.json";
 import gravitytunnel from "@/features/experiments/simulate/cases/gravitytunnel.json";
 import greenflash from "@/features/experiments/simulate/cases/greenflash.json";
 import greenhouse from "@/features/experiments/simulate/cases/greenhouse.json";
+import greystrip from "@/features/experiments/simulate/cases/greystrip.json";
 import groupwave from "@/features/experiments/simulate/cases/groupwave.json";
 import grover from "@/features/experiments/simulate/cases/grover.json";
 import guess from "@/features/experiments/simulate/cases/guess.json";
@@ -412,6 +447,7 @@ import gyrocompass from "@/features/experiments/simulate/cases/gyrocompass.json"
 import gyroscope from "@/features/experiments/simulate/cases/gyroscope.json";
 import hailstone from "@/features/experiments/simulate/cases/hailstone.json";
 import haircurl from "@/features/experiments/simulate/cases/haircurl.json";
+import hairraiser from "@/features/experiments/simulate/cases/hairraiser.json";
 import halfmoon from "@/features/experiments/simulate/cases/halfmoon.json";
 import hall from "@/features/experiments/simulate/cases/hall.json";
 import halo from "@/features/experiments/simulate/cases/halo.json";
@@ -443,6 +479,7 @@ import hermann from "@/features/experiments/simulate/cases/hermann.json";
 import hibernate from "@/features/experiments/simulate/cases/hibernate.json";
 import hiddenplanet from "@/features/experiments/simulate/cases/hiddenplanet.json";
 import highjump from "@/features/experiments/simulate/cases/highjump.json";
+import hollowwire from "@/features/experiments/simulate/cases/hollowwire.json";
 import hologram from "@/features/experiments/simulate/cases/hologram.json";
 import homopolar from "@/features/experiments/simulate/cases/homopolar.json";
 import honeycoil from "@/features/experiments/simulate/cases/honeycoil.json";
@@ -492,6 +529,7 @@ import jetengine from "@/features/experiments/simulate/cases/jetengine.json";
 import jetlag from "@/features/experiments/simulate/cases/jetlag.json";
 import juggling from "@/features/experiments/simulate/cases/juggling.json";
 import jump from "@/features/experiments/simulate/cases/jump.json";
+import jumpoff from "@/features/experiments/simulate/cases/jumpoff.json";
 import kaleidoscope from "@/features/experiments/simulate/cases/kaleidoscope.json";
 import kapitza from "@/features/experiments/simulate/cases/kapitza.json";
 import karate from "@/features/experiments/simulate/cases/karate.json";
@@ -517,8 +555,10 @@ import laser from "@/features/experiments/simulate/cases/laser.json";
 import lasercooling from "@/features/experiments/simulate/cases/lasercooling.json";
 import lasso from "@/features/experiments/simulate/cases/lasso.json";
 import launcher from "@/features/experiments/simulate/cases/launcher.json";
+import lavalamp from "@/features/experiments/simulate/cases/lavalamp.json";
 import layerprint from "@/features/experiments/simulate/cases/layerprint.json";
 import leaf from "@/features/experiments/simulate/cases/leaf.json";
+import leaningcoin from "@/features/experiments/simulate/cases/leaningcoin.json";
 import leanoff from "@/features/experiments/simulate/cases/leanoff.json";
 import leapyear from "@/features/experiments/simulate/cases/leapyear.json";
 import lechatelier from "@/features/experiments/simulate/cases/lechatelier.json";
@@ -528,10 +568,13 @@ import lensing from "@/features/experiments/simulate/cases/lensing.json";
 import leonardo from "@/features/experiments/simulate/cases/leonardo.json";
 import levitation from "@/features/experiments/simulate/cases/levitation.json";
 import libration from "@/features/experiments/simulate/cases/libration.json";
+import lidar from "@/features/experiments/simulate/cases/lidar.json";
+import liftsafety from "@/features/experiments/simulate/cases/liftsafety.json";
 import liftweight from "@/features/experiments/simulate/cases/liftweight.json";
 import lightningrod from "@/features/experiments/simulate/cases/lightningrod.json";
 import lights from "@/features/experiments/simulate/cases/lights.json";
 import lightsail from "@/features/experiments/simulate/cases/lightsail.json";
+import lightstring from "@/features/experiments/simulate/cases/lightstring.json";
 import limescale from "@/features/experiments/simulate/cases/limescale.json";
 import linkage from "@/features/experiments/simulate/cases/linkage.json";
 import lithium from "@/features/experiments/simulate/cases/lithium.json";
@@ -541,6 +584,7 @@ import longjump from "@/features/experiments/simulate/cases/longjump.json";
 import longrail from "@/features/experiments/simulate/cases/longrail.json";
 import lookback from "@/features/experiments/simulate/cases/lookback.json";
 import loop from "@/features/experiments/simulate/cases/loop.json";
+import loopingpendulum from "@/features/experiments/simulate/cases/loopingpendulum.json";
 import lottery from "@/features/experiments/simulate/cases/lottery.json";
 import lotus from "@/features/experiments/simulate/cases/lotus.json";
 import loudspeaker from "@/features/experiments/simulate/cases/loudspeaker.json";
@@ -551,7 +595,9 @@ import machbands from "@/features/experiments/simulate/cases/machbands.json";
 import magdeburg from "@/features/experiments/simulate/cases/magdeburg.json";
 import magiceye from "@/features/experiments/simulate/cases/magiceye.json";
 import magicmug from "@/features/experiments/simulate/cases/magicmug.json";
+import magicnuclei from "@/features/experiments/simulate/cases/magicnuclei.json";
 import maglev from "@/features/experiments/simulate/cases/maglev.json";
+import magnetpendulum from "@/features/experiments/simulate/cases/magnetpendulum.json";
 import mains from "@/features/experiments/simulate/cases/mains.json";
 import mandelbrot from "@/features/experiments/simulate/cases/mandelbrot.json";
 import mapleseed from "@/features/experiments/simulate/cases/mapleseed.json";
@@ -577,6 +623,7 @@ import meteor from "@/features/experiments/simulate/cases/meteor.json";
 import metronomes from "@/features/experiments/simulate/cases/metronomes.json";
 import metronomes_hand from "@/features/experiments/simulate/cases/metronomes_hand.json";
 import microphone from "@/features/experiments/simulate/cases/microphone.json";
+import microscopelimit from "@/features/experiments/simulate/cases/microscopelimit.json";
 import microwave from "@/features/experiments/simulate/cases/microwave.json";
 import migrationbird from "@/features/experiments/simulate/cases/migrationbird.json";
 import mill from "@/features/experiments/simulate/cases/mill.json";
@@ -593,6 +640,7 @@ import moire from "@/features/experiments/simulate/cases/moire.json";
 import molecules from "@/features/experiments/simulate/cases/molecules.json";
 import moon from "@/features/experiments/simulate/cases/moon.json";
 import moonbrake from "@/features/experiments/simulate/cases/moonbrake.json";
+import moonface from "@/features/experiments/simulate/cases/moonface.json";
 import moonillusion from "@/features/experiments/simulate/cases/moonillusion.json";
 import moonlanding from "@/features/experiments/simulate/cases/moonlanding.json";
 import moonmirror from "@/features/experiments/simulate/cases/moonmirror.json";
@@ -600,6 +648,7 @@ import moonresonance from "@/features/experiments/simulate/cases/moonresonance.j
 import moseley from "@/features/experiments/simulate/cases/moseley.json";
 import moth from "@/features/experiments/simulate/cases/moth.json";
 import motionsilence from "@/features/experiments/simulate/cases/motionsilence.json";
+import motojump from "@/features/experiments/simulate/cases/motojump.json";
 import mountain from "@/features/experiments/simulate/cases/mountain.json";
 import mousefall from "@/features/experiments/simulate/cases/mousefall.json";
 import mozart from "@/features/experiments/simulate/cases/mozart.json";
@@ -612,24 +661,31 @@ import needle from "@/features/experiments/simulate/cases/needle.json";
 import neptune from "@/features/experiments/simulate/cases/neptune.json";
 import nerve from "@/features/experiments/simulate/cases/nerve.json";
 import neutrino from "@/features/experiments/simulate/cases/neutrino.json";
+import neutronbrake from "@/features/experiments/simulate/cases/neutronbrake.json";
 import neutronstar from "@/features/experiments/simulate/cases/neutronstar.json";
 import nightdark from "@/features/experiments/simulate/cases/nightdark.json";
 import nightsound from "@/features/experiments/simulate/cases/nightsound.json";
 import nim from "@/features/experiments/simulate/cases/nim.json";
 import noglare from "@/features/experiments/simulate/cases/noglare.json";
 import noisewall from "@/features/experiments/simulate/cases/noisewall.json";
+import nuclearbattery from "@/features/experiments/simulate/cases/nuclearbattery.json";
 import numberlock from "@/features/experiments/simulate/cases/numberlock.json";
+import numbersound from "@/features/experiments/simulate/cases/numbersound.json";
+import nylonrope from "@/features/experiments/simulate/cases/nylonrope.json";
 import oberth from "@/features/experiments/simulate/cases/oberth.json";
 import oceanacid from "@/features/experiments/simulate/cases/oceanacid.json";
 import oceancurrent from "@/features/experiments/simulate/cases/oceancurrent.json";
 import oilfilm from "@/features/experiments/simulate/cases/oilfilm.json";
 import oilwave from "@/features/experiments/simulate/cases/oilwave.json";
 import oklo from "@/features/experiments/simulate/cases/oklo.json";
+import ollie from "@/features/experiments/simulate/cases/ollie.json";
 import oloid from "@/features/experiments/simulate/cases/oloid.json";
+import oneminute from "@/features/experiments/simulate/cases/oneminute.json";
 import orbit from "@/features/experiments/simulate/cases/orbit.json";
 import orbitals from "@/features/experiments/simulate/cases/orbitals.json";
 import origami from "@/features/experiments/simulate/cases/origami.json";
 import osmosis from "@/features/experiments/simulate/cases/osmosis.json";
+import outfielder from "@/features/experiments/simulate/cases/outfielder.json";
 import overhang from "@/features/experiments/simulate/cases/overhang.json";
 import overshootdot from "@/features/experiments/simulate/cases/overshootdot.json";
 import overtonesing from "@/features/experiments/simulate/cases/overtonesing.json";
@@ -640,6 +696,8 @@ import packets from "@/features/experiments/simulate/cases/packets.json";
 import packing from "@/features/experiments/simulate/cases/packing.json";
 import padlock from "@/features/experiments/simulate/cases/padlock.json";
 import pagerank from "@/features/experiments/simulate/cases/pagerank.json";
+import pairmaking from "@/features/experiments/simulate/cases/pairmaking.json";
+import papersize from "@/features/experiments/simulate/cases/papersize.json";
 import papertowel from "@/features/experiments/simulate/cases/papertowel.json";
 import parabola_spins from "@/features/experiments/simulate/cases/parabola_spins.json";
 import parabola_surfaces from "@/features/experiments/simulate/cases/parabola_surfaces.json";
@@ -647,6 +705,7 @@ import parachute from "@/features/experiments/simulate/cases/parachute.json";
 import parallax from "@/features/experiments/simulate/cases/parallax.json";
 import parking from "@/features/experiments/simulate/cases/parking.json";
 import parrondo from "@/features/experiments/simulate/cases/parrondo.json";
+import patina from "@/features/experiments/simulate/cases/patina.json";
 import peas from "@/features/experiments/simulate/cases/peas.json";
 import pedal from "@/features/experiments/simulate/cases/pedal.json";
 import peg from "@/features/experiments/simulate/cases/peg.json";
@@ -688,12 +747,15 @@ import pluck from "@/features/experiments/simulate/cases/pluck.json";
 import pluckpoint from "@/features/experiments/simulate/cases/pluckpoint.json";
 import plumbline from "@/features/experiments/simulate/cases/plumbline.json";
 import pointwalker from "@/features/experiments/simulate/cases/pointwalker.json";
+import poissonrain from "@/features/experiments/simulate/cases/poissonrain.json";
 import polarizer from "@/features/experiments/simulate/cases/polarizer.json";
 import polarwater from "@/features/experiments/simulate/cases/polarwater.json";
+import polevault from "@/features/experiments/simulate/cases/polevault.json";
 import polling from "@/features/experiments/simulate/cases/polling.json";
 import polymer from "@/features/experiments/simulate/cases/polymer.json";
 import popcorn from "@/features/experiments/simulate/cases/popcorn.json";
 import positron from "@/features/experiments/simulate/cases/positron.json";
+import potlid from "@/features/experiments/simulate/cases/potlid.json";
 import powerline from "@/features/experiments/simulate/cases/powerline.json";
 import precedence from "@/features/experiments/simulate/cases/precedence.json";
 import precession from "@/features/experiments/simulate/cases/precession.json";
@@ -701,6 +763,8 @@ import predator from "@/features/experiments/simulate/cases/predator.json";
 import press from "@/features/experiments/simulate/cases/press.json";
 import pressurecooker from "@/features/experiments/simulate/cases/pressurecooker.json";
 import primes from "@/features/experiments/simulate/cases/primes.json";
+import propeller from "@/features/experiments/simulate/cases/propeller.json";
+import protonmass from "@/features/experiments/simulate/cases/protonmass.json";
 import pulfrich from "@/features/experiments/simulate/cases/pulfrich.json";
 import pulleys from "@/features/experiments/simulate/cases/pulleys.json";
 import pulsar from "@/features/experiments/simulate/cases/pulsar.json";
@@ -725,6 +789,7 @@ import raindrop from "@/features/experiments/simulate/cases/raindrop.json";
 import rainwindow from "@/features/experiments/simulate/cases/rainwindow.json";
 import ram from "@/features/experiments/simulate/cases/ram.json";
 import ramp from "@/features/experiments/simulate/cases/ramp.json";
+import randomparking from "@/features/experiments/simulate/cases/randomparking.json";
 import randomplayer from "@/features/experiments/simulate/cases/randomplayer.json";
 import rattleback from "@/features/experiments/simulate/cases/rattleback.json";
 import rcd from "@/features/experiments/simulate/cases/rcd.json";
@@ -747,7 +812,9 @@ import rfid from "@/features/experiments/simulate/cases/rfid.json";
 import rightangle from "@/features/experiments/simulate/cases/rightangle.json";
 import rijke from "@/features/experiments/simulate/cases/rijke.json";
 import ring from "@/features/experiments/simulate/cases/ring.json";
+import ringingearth from "@/features/experiments/simulate/cases/ringingearth.json";
 import rings from "@/features/experiments/simulate/cases/rings.json";
+import risingland from "@/features/experiments/simulate/cases/risingland.json";
 import riverstones from "@/features/experiments/simulate/cases/riverstones.json";
 import robotarm from "@/features/experiments/simulate/cases/robotarm.json";
 import roche from "@/features/experiments/simulate/cases/roche.json";
@@ -755,12 +822,15 @@ import rocket from "@/features/experiments/simulate/cases/rocket.json";
 import rollers from "@/features/experiments/simulate/cases/rollers.json";
 import rolling from "@/features/experiments/simulate/cases/rolling.json";
 import rollingshutter from "@/features/experiments/simulate/cases/rollingshutter.json";
+import rollingtyre from "@/features/experiments/simulate/cases/rollingtyre.json";
 import romer from "@/features/experiments/simulate/cases/romer.json";
 import room from "@/features/experiments/simulate/cases/room.json";
 import ropewalk from "@/features/experiments/simulate/cases/ropewalk.json";
 import ropewave from "@/features/experiments/simulate/cases/ropewave.json";
 import rotor from "@/features/experiments/simulate/cases/rotor.json";
+import roundabout from "@/features/experiments/simulate/cases/roundabout.json";
 import routefinder from "@/features/experiments/simulate/cases/routefinder.json";
+import rowingboat from "@/features/experiments/simulate/cases/rowingboat.json";
 import rubber from "@/features/experiments/simulate/cases/rubber.json";
 import rubblepile from "@/features/experiments/simulate/cases/rubblepile.json";
 import rubens from "@/features/experiments/simulate/cases/rubens.json";
@@ -779,9 +849,11 @@ import sampling from "@/features/experiments/simulate/cases/sampling.json";
 import sandpile from "@/features/experiments/simulate/cases/sandpile.json";
 import saturnrings from "@/features/experiments/simulate/cases/saturnrings.json";
 import sauerkraut from "@/features/experiments/simulate/cases/sauerkraut.json";
+import sauna from "@/features/experiments/simulate/cases/sauna.json";
 import scale from "@/features/experiments/simulate/cases/scale.json";
 import scaling from "@/features/experiments/simulate/cases/scaling.json";
 import screwthread from "@/features/experiments/simulate/cases/screwthread.json";
+import seasalt from "@/features/experiments/simulate/cases/seasalt.json";
 import seasons from "@/features/experiments/simulate/cases/seasons.json";
 import seats from "@/features/experiments/simulate/cases/seats.json";
 import seawater from "@/features/experiments/simulate/cases/seawater.json";
@@ -793,6 +865,7 @@ import sevendigits from "@/features/experiments/simulate/cases/sevendigits.json"
 import sewing from "@/features/experiments/simulate/cases/sewing.json";
 import sextant from "@/features/experiments/simulate/cases/sextant.json";
 import shadows from "@/features/experiments/simulate/cases/shadows.json";
+import shakerfeed from "@/features/experiments/simulate/cases/shakerfeed.json";
 import shares from "@/features/experiments/simulate/cases/shares.json";
 import shepard from "@/features/experiments/simulate/cases/shepard.json";
 import shielding from "@/features/experiments/simulate/cases/shielding.json";
@@ -800,9 +873,12 @@ import ship from "@/features/experiments/simulate/cases/ship.json";
 import shipgyro from "@/features/experiments/simulate/cases/shipgyro.json";
 import shipwake from "@/features/experiments/simulate/cases/shipwake.json";
 import shockabsorber from "@/features/experiments/simulate/cases/shockabsorber.json";
+import shortestnet from "@/features/experiments/simulate/cases/shortestnet.json";
 import shower from "@/features/experiments/simulate/cases/shower.json";
 import shrew from "@/features/experiments/simulate/cases/shrew.json";
+import shunting from "@/features/experiments/simulate/cases/shunting.json";
 import silence from "@/features/experiments/simulate/cases/silence.json";
+import silentchain from "@/features/experiments/simulate/cases/silentchain.json";
 import silo from "@/features/experiments/simulate/cases/silo.json";
 import silver from "@/features/experiments/simulate/cases/silver.json";
 import simpson from "@/features/experiments/simulate/cases/simpson.json";
@@ -812,10 +888,13 @@ import sinking from "@/features/experiments/simulate/cases/sinking.json";
 import siphon from "@/features/experiments/simulate/cases/siphon.json";
 import siren from "@/features/experiments/simulate/cases/siren.json";
 import sizeweight from "@/features/experiments/simulate/cases/sizeweight.json";
+import skijump from "@/features/experiments/simulate/cases/skijump.json";
 import sky from "@/features/experiments/simulate/cases/sky.json";
 import sleep from "@/features/experiments/simulate/cases/sleep.json";
 import slingshot from "@/features/experiments/simulate/cases/slingshot.json";
 import slinky from "@/features/experiments/simulate/cases/slinky.json";
+import slipperyice from "@/features/experiments/simulate/cases/slipperyice.json";
+import slipstream from "@/features/experiments/simulate/cases/slipstream.json";
 import slits from "@/features/experiments/simulate/cases/slits.json";
 import slot from "@/features/experiments/simulate/cases/slot.json";
 import smallvillages from "@/features/experiments/simulate/cases/smallvillages.json";
@@ -845,17 +924,22 @@ import soundlift from "@/features/experiments/simulate/cases/soundlift.json";
 import souprace from "@/features/experiments/simulate/cases/souprace.json";
 import spaceelevator from "@/features/experiments/simulate/cases/spaceelevator.json";
 import spacefill from "@/features/experiments/simulate/cases/spacefill.json";
+import spacegyros from "@/features/experiments/simulate/cases/spacegyros.json";
 import spacejunk from "@/features/experiments/simulate/cases/spacejunk.json";
 import spacethrow from "@/features/experiments/simulate/cases/spacethrow.json";
+import spamfilter from "@/features/experiments/simulate/cases/spamfilter.json";
 import spar from "@/features/experiments/simulate/cases/spar.json";
 import spark from "@/features/experiments/simulate/cases/spark.json";
 import speedyvoice from "@/features/experiments/simulate/cases/speedyvoice.json";
 import sphere from "@/features/experiments/simulate/cases/sphere.json";
+import spidersilk from "@/features/experiments/simulate/cases/spidersilk.json";
 import spin from "@/features/experiments/simulate/cases/spin.json";
 import spindryer from "@/features/experiments/simulate/cases/spindryer.json";
 import spinhabitat from "@/features/experiments/simulate/cases/spinhabitat.json";
 import spinlaunch from "@/features/experiments/simulate/cases/spinlaunch.json";
 import spinner from "@/features/experiments/simulate/cases/spinner.json";
+import spinningplate from "@/features/experiments/simulate/cases/spinningplate.json";
+import spinup from "@/features/experiments/simulate/cases/spinup.json";
 import spiralpass from "@/features/experiments/simulate/cases/spiralpass.json";
 import splittune from "@/features/experiments/simulate/cases/splittune.json";
 import spraycan from "@/features/experiments/simulate/cases/spraycan.json";
@@ -863,11 +947,14 @@ import spring from "@/features/experiments/simulate/cases/spring.json";
 import sprinkler from "@/features/experiments/simulate/cases/sprinkler.json";
 import squid from "@/features/experiments/simulate/cases/squid.json";
 import stack from "@/features/experiments/simulate/cases/stack.json";
+import stackedballs from "@/features/experiments/simulate/cases/stackedballs.json";
 import stadiumwave from "@/features/experiments/simulate/cases/stadiumwave.json";
 import staging from "@/features/experiments/simulate/cases/staging.json";
 import staircaseswitch from "@/features/experiments/simulate/cases/staircaseswitch.json";
 import stairclimb from "@/features/experiments/simulate/cases/stairclimb.json";
 import stairs from "@/features/experiments/simulate/cases/stairs.json";
+import stallcurrent from "@/features/experiments/simulate/cases/stallcurrent.json";
+import standbypower from "@/features/experiments/simulate/cases/standbypower.json";
 import standup from "@/features/experiments/simulate/cases/standup.json";
 import starcolour from "@/features/experiments/simulate/cases/starcolour.json";
 import starcover from "@/features/experiments/simulate/cases/starcover.json";
@@ -907,15 +994,18 @@ import supercapacitor from "@/features/experiments/simulate/cases/supercapacitor
 import superconductor from "@/features/experiments/simulate/cases/superconductor.json";
 import supercooling from "@/features/experiments/simulate/cases/supercooling.json";
 import superglue from "@/features/experiments/simulate/cases/superglue.json";
+import superheavy from "@/features/experiments/simulate/cases/superheavy.json";
 import surface from "@/features/experiments/simulate/cases/surface.json";
 import surfer from "@/features/experiments/simulate/cases/surfer.json";
 import suspension from "@/features/experiments/simulate/cases/suspension.json";
 import sweetspot from "@/features/experiments/simulate/cases/sweetspot.json";
 import swell from "@/features/experiments/simulate/cases/swell.json";
 import swing from "@/features/experiments/simulate/cases/swing.json";
+import swingingmasses from "@/features/experiments/simulate/cases/swingingmasses.json";
 import swivel from "@/features/experiments/simulate/cases/swivel.json";
 import table from "@/features/experiments/simulate/cases/table.json";
 import tablecloth from "@/features/experiments/simulate/cases/tablecloth.json";
+import tanker from "@/features/experiments/simulate/cases/tanker.json";
 import tapbeads from "@/features/experiments/simulate/cases/tapbeads.json";
 import tapping from "@/features/experiments/simulate/cases/tapping.json";
 import taxinumbers from "@/features/experiments/simulate/cases/taxinumbers.json";
@@ -949,6 +1039,7 @@ import timbre from "@/features/experiments/simulate/cases/timbre.json";
 import timing from "@/features/experiments/simulate/cases/timing.json";
 import timpani from "@/features/experiments/simulate/cases/timpani.json";
 import tippe from "@/features/experiments/simulate/cases/tippe.json";
+import tiredbattery from "@/features/experiments/simulate/cases/tiredbattery.json";
 import titration from "@/features/experiments/simulate/cases/titration.json";
 import toast from "@/features/experiments/simulate/cases/toast.json";
 import tonethroughnoise from "@/features/experiments/simulate/cases/tonethroughnoise.json";
@@ -966,12 +1057,14 @@ import trebuchet from "@/features/experiments/simulate/cases/trebuchet.json";
 import tree from "@/features/experiments/simulate/cases/tree.json";
 import treewind from "@/features/experiments/simulate/cases/treewind.json";
 import triangles from "@/features/experiments/simulate/cases/triangles.json";
+import trickroping from "@/features/experiments/simulate/cases/trickroping.json";
 import troxler from "@/features/experiments/simulate/cases/troxler.json";
 import trumpet from "@/features/experiments/simulate/cases/trumpet.json";
 import truss from "@/features/experiments/simulate/cases/truss.json";
 import tsunami from "@/features/experiments/simulate/cases/tsunami.json";
 import tubelight from "@/features/experiments/simulate/cases/tubelight.json";
 import tugofwar from "@/features/experiments/simulate/cases/tugofwar.json";
+import tumbledryer from "@/features/experiments/simulate/cases/tumbledryer.json";
 import tuningfork from "@/features/experiments/simulate/cases/tuningfork.json";
 import tunnel from "@/features/experiments/simulate/cases/tunnel.json";
 import turing from "@/features/experiments/simulate/cases/turing.json";
@@ -1017,6 +1110,7 @@ import waterwheel from "@/features/experiments/simulate/cases/waterwheel.json";
 import wave from "@/features/experiments/simulate/cases/wave.json";
 import wavepower from "@/features/experiments/simulate/cases/wavepower.json";
 import weber from "@/features/experiments/simulate/cases/weber.json";
+import wedge from "@/features/experiments/simulate/cases/wedge.json";
 import weighearth from "@/features/experiments/simulate/cases/weighearth.json";
 import weighinorbit from "@/features/experiments/simulate/cases/weighinorbit.json";
 import weighsun from "@/features/experiments/simulate/cases/weighsun.json";
@@ -1026,6 +1120,7 @@ import well from "@/features/experiments/simulate/cases/well.json";
 import wellwater from "@/features/experiments/simulate/cases/wellwater.json";
 import wetbulb from "@/features/experiments/simulate/cases/wetbulb.json";
 import whalesong from "@/features/experiments/simulate/cases/whalesong.json";
+import wheelbarrow from "@/features/experiments/simulate/cases/wheelbarrow.json";
 import wheelie from "@/features/experiments/simulate/cases/wheelie.json";
 import wheels from "@/features/experiments/simulate/cases/wheels.json";
 import whichthread from "@/features/experiments/simulate/cases/whichthread.json";
@@ -1040,13 +1135,18 @@ import windowglass from "@/features/experiments/simulate/cases/windowglass.json"
 import windturbine from "@/features/experiments/simulate/cases/windturbine.json";
 import wineglass from "@/features/experiments/simulate/cases/wineglass.json";
 import wing from "@/features/experiments/simulate/cases/wing.json";
+import winterrange from "@/features/experiments/simulate/cases/winterrange.json";
 import wire from "@/features/experiments/simulate/cases/wire.json";
 import wirelesscharge from "@/features/experiments/simulate/cases/wirelesscharge.json";
 import wobble from "@/features/experiments/simulate/cases/wobble.json";
+import woodpecker from "@/features/experiments/simulate/cases/woodpecker.json";
 import wordlist from "@/features/experiments/simulate/cases/wordlist.json";
 import wordvectors from "@/features/experiments/simulate/cases/wordvectors.json";
 import worldmap from "@/features/experiments/simulate/cases/worldmap.json";
+import writingdoll from "@/features/experiments/simulate/cases/writingdoll.json";
+import wrongpresent from "@/features/experiments/simulate/cases/wrongpresent.json";
 import xraytube from "@/features/experiments/simulate/cases/xraytube.json";
+import xrayvision from "@/features/experiments/simulate/cases/xrayvision.json";
 import xylophone from "@/features/experiments/simulate/cases/xylophone.json";
 import yeast from "@/features/experiments/simulate/cases/yeast.json";
 import yoyo from "@/features/experiments/simulate/cases/yoyo.json";
@@ -1074,6 +1174,7 @@ export const cases = {
   antibody,
   antikythera,
   ants,
+  applause,
   arch,
   archimedes,
   arcs,
@@ -1081,12 +1182,14 @@ export const cases = {
   ashcloud,
   asteroid,
   atomclock,
+  atomhop,
   atommilk,
   attentionblink,
   aurora,
   autopilot,
   avalanche,
   babble,
+  backspinhoop,
   bakingpowder,
   ballbearing,
   ballistic,
@@ -1100,6 +1203,7 @@ export const cases = {
   barcode,
   baseisolation,
   bat,
+  baton,
   batterycar,
   bayestest,
   beam,
@@ -1125,6 +1229,7 @@ export const cases = {
   blinkers,
   blockchain,
   blocks,
+  blocktower,
   bloodflow,
   boatlift,
   boatwalk,
@@ -1146,14 +1251,17 @@ export const cases = {
   bridges,
   brownian,
   browning,
+  bubblecolours,
   bubbleraft,
   bubbles,
   bucket,
   buckling,
+  buckywave,
   buffer,
   bungee,
   buswait,
   butterflyeffect,
+  buttress,
   cabbage,
   cableecho,
   cablereel,
@@ -1170,6 +1278,7 @@ export const cases = {
   carbon,
   carbondioxide,
   cardhouse,
+  carpet,
   cartpole,
   cat,
   catalyst,
@@ -1181,6 +1290,7 @@ export const cases = {
   centrifuge,
   cepheid,
   chain,
+  chairoplane,
   chalksqueak,
   chandler,
   changeblind,
@@ -1217,6 +1327,7 @@ export const cases = {
   coffeespill,
   coil,
   coins,
+  collider,
   colour,
   colourblind,
   comet,
@@ -1232,10 +1343,12 @@ export const cases = {
   consonance,
   constants,
   contact,
+  contrail,
   contrastchart,
   convection,
   conveyor,
   conway,
+  coolingfins,
   coolingtower,
   coolroof,
   copier,
@@ -1250,6 +1363,7 @@ export const cases = {
   coupled,
   cradle,
   crane,
+  craneload,
   crater,
   creakingdoor,
   cricket,
@@ -1274,6 +1388,7 @@ export const cases = {
   darkroom,
   databump,
   daylength,
+  deadball,
   deathspiral,
   decaf,
   decay,
@@ -1283,9 +1398,11 @@ export const cases = {
   depth,
   descent,
   despin,
+  diabolo,
   diamond,
   diaper,
   dice,
+  didgeridoo,
   differential,
   dilemma,
   dimmer,
@@ -1315,6 +1432,7 @@ export const cases = {
   drawers,
   drift,
   driftillusion,
+  dropjet,
   drum,
   dryice,
   dtmf,
@@ -1336,6 +1454,7 @@ export const cases = {
   eggcatch,
   eggspin,
   eggwhite,
+  eightrules,
   einsteindehaas,
   electriceel,
   electricfence,
@@ -1347,6 +1466,7 @@ export const cases = {
   elephant_points,
   elephantcall,
   elnino,
+  emptyforce,
   engine,
   entangled,
   entropy,
@@ -1358,16 +1478,21 @@ export const cases = {
   escalator,
   escapement,
   eulersolid,
+  exitcrowd,
   expandingspace,
   explorer,
   eye,
   eyesteps,
   faintsmell,
+  fallingapple,
+  fallinglight,
   falseclimb,
   fanboat,
   faraday,
+  faradaywaves,
   fastestslide,
   feel,
+  fermisea,
   ferrofluid,
   film,
   findred,
@@ -1376,9 +1501,11 @@ export const cases = {
   fireflame,
   firefly,
   firehose,
+  firewalk,
   fireworks,
   firstgirl,
   firstnumber,
+  fishbladder,
   flag,
   flamecolour,
   flamefridge,
@@ -1415,6 +1542,8 @@ export const cases = {
   fpu,
   franckhertz,
   freekick,
+  freereturn,
+  freethrow,
   frets,
   fridgeopen,
   friendsfriends,
@@ -1436,11 +1565,15 @@ export const cases = {
   geiger,
   geostation,
   geyser,
+  giantatom,
+  giantswing,
   girder,
   glacier,
   glancecount,
   glass,
   glassbreak,
+  glassmaking,
+  glasstear,
   glory,
   glow,
   glowstick,
@@ -1456,11 +1589,13 @@ export const cases = {
   gong,
   governor,
   gps,
+  graphene,
   graphite,
   gravitypendulum,
   gravitytunnel,
   greenflash,
   greenhouse,
+  greystrip,
   groupwave,
   grover,
   guess,
@@ -1470,6 +1605,7 @@ export const cases = {
   gyroscope,
   hailstone,
   haircurl,
+  hairraiser,
   halfmoon,
   hall,
   halo,
@@ -1501,6 +1637,7 @@ export const cases = {
   hibernate,
   hiddenplanet,
   highjump,
+  hollowwire,
   hologram,
   homopolar,
   honeycoil,
@@ -1550,6 +1687,7 @@ export const cases = {
   jetlag,
   juggling,
   jump,
+  jumpoff,
   kaleidoscope,
   kapitza,
   karate,
@@ -1575,8 +1713,10 @@ export const cases = {
   lasercooling,
   lasso,
   launcher,
+  lavalamp,
   layerprint,
   leaf,
+  leaningcoin,
   leanoff,
   leapyear,
   lechatelier,
@@ -1586,10 +1726,13 @@ export const cases = {
   leonardo,
   levitation,
   libration,
+  lidar,
+  liftsafety,
   liftweight,
   lightningrod,
   lights,
   lightsail,
+  lightstring,
   limescale,
   linkage,
   lithium,
@@ -1599,6 +1742,7 @@ export const cases = {
   longrail,
   lookback,
   loop,
+  loopingpendulum,
   lottery,
   lotus,
   loudspeaker,
@@ -1609,7 +1753,9 @@ export const cases = {
   magdeburg,
   magiceye,
   magicmug,
+  magicnuclei,
   maglev,
+  magnetpendulum,
   mains,
   mandelbrot,
   mapleseed,
@@ -1635,6 +1781,7 @@ export const cases = {
   metronomes,
   metronomes_hand,
   microphone,
+  microscopelimit,
   microwave,
   migrationbird,
   mill,
@@ -1651,6 +1798,7 @@ export const cases = {
   molecules,
   moon,
   moonbrake,
+  moonface,
   moonillusion,
   moonlanding,
   moonmirror,
@@ -1658,6 +1806,7 @@ export const cases = {
   moseley,
   moth,
   motionsilence,
+  motojump,
   mountain,
   mousefall,
   mozart,
@@ -1670,24 +1819,31 @@ export const cases = {
   neptune,
   nerve,
   neutrino,
+  neutronbrake,
   neutronstar,
   nightdark,
   nightsound,
   nim,
   noglare,
   noisewall,
+  nuclearbattery,
   numberlock,
+  numbersound,
+  nylonrope,
   oberth,
   oceanacid,
   oceancurrent,
   oilfilm,
   oilwave,
   oklo,
+  ollie,
   oloid,
+  oneminute,
   orbit,
   orbitals,
   origami,
   osmosis,
+  outfielder,
   overhang,
   overshootdot,
   overtonesing,
@@ -1698,6 +1854,8 @@ export const cases = {
   packing,
   padlock,
   pagerank,
+  pairmaking,
+  papersize,
   papertowel,
   parabola_spins,
   parabola_surfaces,
@@ -1705,6 +1863,7 @@ export const cases = {
   parallax,
   parking,
   parrondo,
+  patina,
   peas,
   pedal,
   peg,
@@ -1746,12 +1905,15 @@ export const cases = {
   pluckpoint,
   plumbline,
   pointwalker,
+  poissonrain,
   polarizer,
   polarwater,
+  polevault,
   polling,
   polymer,
   popcorn,
   positron,
+  potlid,
   powerline,
   precedence,
   precession,
@@ -1759,6 +1921,8 @@ export const cases = {
   press,
   pressurecooker,
   primes,
+  propeller,
+  protonmass,
   pulfrich,
   pulleys,
   pulsar,
@@ -1783,6 +1947,7 @@ export const cases = {
   rainwindow,
   ram,
   ramp,
+  randomparking,
   randomplayer,
   rattleback,
   rcd,
@@ -1805,7 +1970,9 @@ export const cases = {
   rightangle,
   rijke,
   ring,
+  ringingearth,
   rings,
+  risingland,
   riverstones,
   robotarm,
   roche,
@@ -1813,12 +1980,15 @@ export const cases = {
   rollers,
   rolling,
   rollingshutter,
+  rollingtyre,
   romer,
   room,
   ropewalk,
   ropewave,
   rotor,
+  roundabout,
   routefinder,
+  rowingboat,
   rubber,
   rubblepile,
   rubens,
@@ -1837,9 +2007,11 @@ export const cases = {
   sandpile,
   saturnrings,
   sauerkraut,
+  sauna,
   scale,
   scaling,
   screwthread,
+  seasalt,
   seasons,
   seats,
   seawater,
@@ -1851,6 +2023,7 @@ export const cases = {
   sewing,
   sextant,
   shadows,
+  shakerfeed,
   shares,
   shepard,
   shielding,
@@ -1858,9 +2031,12 @@ export const cases = {
   shipgyro,
   shipwake,
   shockabsorber,
+  shortestnet,
   shower,
   shrew,
+  shunting,
   silence,
+  silentchain,
   silo,
   silver,
   simpson,
@@ -1870,10 +2046,13 @@ export const cases = {
   siphon,
   siren,
   sizeweight,
+  skijump,
   sky,
   sleep,
   slingshot,
   slinky,
+  slipperyice,
+  slipstream,
   slits,
   slot,
   smallvillages,
@@ -1903,17 +2082,22 @@ export const cases = {
   souprace,
   spaceelevator,
   spacefill,
+  spacegyros,
   spacejunk,
   spacethrow,
+  spamfilter,
   spar,
   spark,
   speedyvoice,
   sphere,
+  spidersilk,
   spin,
   spindryer,
   spinhabitat,
   spinlaunch,
   spinner,
+  spinningplate,
+  spinup,
   spiralpass,
   splittune,
   spraycan,
@@ -1921,11 +2105,14 @@ export const cases = {
   sprinkler,
   squid,
   stack,
+  stackedballs,
   stadiumwave,
   staging,
   staircaseswitch,
   stairclimb,
   stairs,
+  stallcurrent,
+  standbypower,
   standup,
   starcolour,
   starcover,
@@ -1965,15 +2152,18 @@ export const cases = {
   superconductor,
   supercooling,
   superglue,
+  superheavy,
   surface,
   surfer,
   suspension,
   sweetspot,
   swell,
   swing,
+  swingingmasses,
   swivel,
   table,
   tablecloth,
+  tanker,
   tapbeads,
   tapping,
   taxinumbers,
@@ -2007,6 +2197,7 @@ export const cases = {
   timing,
   timpani,
   tippe,
+  tiredbattery,
   titration,
   toast,
   tonethroughnoise,
@@ -2024,12 +2215,14 @@ export const cases = {
   tree,
   treewind,
   triangles,
+  trickroping,
   troxler,
   trumpet,
   truss,
   tsunami,
   tubelight,
   tugofwar,
+  tumbledryer,
   tuningfork,
   tunnel,
   turing,
@@ -2075,6 +2268,7 @@ export const cases = {
   wave,
   wavepower,
   weber,
+  wedge,
   weighearth,
   weighinorbit,
   weighsun,
@@ -2084,6 +2278,7 @@ export const cases = {
   wellwater,
   wetbulb,
   whalesong,
+  wheelbarrow,
   wheelie,
   wheels,
   whichthread,
@@ -2098,13 +2293,18 @@ export const cases = {
   windturbine,
   wineglass,
   wing,
+  winterrange,
   wire,
   wirelesscharge,
   wobble,
+  woodpecker,
   wordlist,
   wordvectors,
   worldmap,
+  writingdoll,
+  wrongpresent,
   xraytube,
+  xrayvision,
   xylophone,
   yeast,
   yoyo,

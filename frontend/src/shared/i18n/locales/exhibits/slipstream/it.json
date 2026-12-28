@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "slipstream": {
+      "at": {
+        "line": "In una cronometro a squadre le biciclette corrono in fila, con la ruota anteriore a soli 15 cm circa da quella posteriore di chi precede. Chi sta davanti deve spostare l’aria. Gli altri viaggiano in un’aria che si muove già un po’ con loro.",
+        "watch": "Dopo un po’ il primo si sposta, si lascia sfilare e si accoda. Così ognuno passa davanti una volta e poi può riprendersi."
+      },
+      "view_line": "Ciclisti in fila visti di lato, sopra ogni posto una barra per la sua resistenza dell’aria",
+      "view_gap": "La resistenza dell’aria al primo, secondo e ultimo posto secondo la distanza",
+      "view_group": "La velocità di un gruppo che si dà il cambio, secondo il numero di ciclisti",
+      "scene": {
+        "drag": "Resistenza dell’aria; a tratti: chi va da solo, 100 %"
+      },
+      "chart": {
+        "place": "Posto {{n}}",
+        "gap_axes": "Resistenza dell’aria secondo la distanza tra le ruote",
+        "group_axes": "Velocità (km/h) secondo il numero di ciclisti",
+        "caption": "Chi va da solo ha il 100 %. I punti vengono da un calcolo del flusso, le linee tra di essi sono di questa pagina. La linea verticale è la distanza scelta; l’asse in basso è compresso, da 5 cm a 5 m."
+      },
+      "play": {
+        "title": "Andare in fila",
+        "hint": "Confronti le barre: chi fatica di meno? Poi aumenti la distanza o aggiunga altri ciclisti.",
+        "caption": "La fila va verso sinistra. Distanze e biciclette sono nella stessa scala. Le barre appartengono ai posti, non ai ciclisti: quello di colore diverso passa una volta per ogni posto. La zona chiara accenna soltanto alla scia. I cambi qui sono molto più rapidi che in gara, e il suolo scorre dieci volte troppo piano.",
+        "starts": {
+          "pair": "In due",
+          "four": "In quattro",
+          "nine": "In nove",
+          "wide": "A 5 m"
+        },
+        "riders": "Ciclisti",
+        "riders_hint": "Quanti vanno in una fila",
+        "gap_m": "Distanza tra le ruote",
+        "gap_m_hint": "Dalla ruota posteriore alla successiva anteriore. 15 cm si vedono in gara; più vicino, dicono i ricercatori, è pericoloso",
+        "speed_km_h": "Velocità",
+        "speed_km_h_hint": "Le quote della resistenza dell’aria qui restano uguali; quella degli pneumatici cambia",
+        "alone_w": "Potenza, da solo",
+        "first_w": "Potenza al posto 1",
+        "second_w": "Potenza al posto 2",
+        "last_w": "Potenza all’ultimo posto",
+        "easiest": "Posto con la minore resistenza",
+        "air_pct": "Posto 2: come se l’aria arrivasse solo al",
+        "turns": "Se tutti si danno il cambio davanti",
+        "mean_pct": "Resistenza media dell’aria",
+        "mean_w": "Potenza media",
+        "group_km_h": "Velocità con la potenza di «da solo»",
+        "status": {
+          "pair": "Il posto 2 risparmia il {{second}} % della potenza che servirebbe da soli.",
+          "line": "Il posto 2 risparmia il {{second}} % della potenza che servirebbe da soli, il posto {{place}} il {{last}} %.",
+          "turns": "Se tutti stanno davanti per lo stesso tempo, con la potenza che da soli dà {{alone}} km/h vanno a {{group}} km/h."
+        }
+      },
+      "sweet": {
+        "answer": "Un buon terzo della resistenza dell’aria, e un po’ meno della potenza. A 15 cm di distanza, il secondo di quattro ha ancora, nel calcolo, il 62 % della resistenza dell’aria che avrebbe da solo. A 40 km/h gli servono 170 W invece di 247 W, cioè il 31 % in meno. Al quarto bastano 139 W, il 44 % in meno. In scia gli pneumatici non rotolano meglio; per questo si risparmia meno potenza che resistenza dell’aria.",
+        "behind": "Dietro una bicicletta l’aria si muove in parte con essa. Il secondo ha tanta resistenza come se l’aria gli arrivasse solo al 79 % della velocità di marcia. Questo riparo arriva lontano: anche a 5 m al secondo resta solo il 71 %. E perfino il primo ci guadagna qualcosa, il 2,4 %: altrimenti alle sue spalle una depressione lo tira indietro, e chi segue la riempie in parte.",
+        "turns": "Davanti è dunque il posto più caro, e per questo ci si dà il cambio. Chi passa lo stesso tempo a ogni posto ha in media, in quattro, il 64 % della resistenza dell’aria. Con i 247 W che da soli danno 40 km/h, i quattro nel modello vanno a 45,9 km/h.",
+        "caption": "La velocità di un gruppo se ognuno dà in media la potenza di un ciclista solo a 40 km/h. Distanza 15 cm.",
+        "speed": "In nove la resistenza dell’aria quasi si dimezza, al 51 %. Il gruppo però non va veloce il doppio: va a 49,2 km/h, il 23 % in più. La potenza contro l’aria cresce infatti con il cubo della velocità."
+      },
+      "model": {
+        "intro": "L’aria preme sul ciclista davanti e lo risucchia dietro. In scia entrambe le cose sono più deboli: l’aria arriva più piano e dietro manca meno pressione. Quanto resta lo dice la quota s; da soli vale 1.",
+        "drag": "La resistenza dell’aria cresce con il quadrato della velocità. La scia la riduce di una quota fissa; che questa sia uguale a ogni velocità è un’ipotesi della pagina.",
+        "front": "Non è sempre l’ultimo ad avere la s più piccola. Fino a cinque ciclisti sì, alle distanze calcolate, perché il riparo si allarga e si alza fin verso il quinto. In file più lunghe fatica meno per lo più il penultimo o quello prima: all’ultimo manca qualcuno dietro che riempia la depressione.",
+        "power": "La potenza è forza per velocità. Alla resistenza dell’aria si aggiunge quella di rotolamento degli pneumatici. Dipende dal peso e in scia non cambia.",
+        "power_numbers": "Da soli a 40 km/h, nel modello 44 W su 247 W vanno negli pneumatici, il 18 %. A 20 km/h è il 46 %. Perciò la scia conviene soprattutto quando si va veloci: il secondo di quattro risparmia il 21 % della potenza a 20 km/h e il 35 % a 60 km/h.",
+        "measured": "Coincide con ciclisti veri? Per il secondo all’incirca, più indietro meno. Su strada, a 40 km/h dietro un altro, i ciclisti ebbero bisogno del 27 % di ossigeno in meno (± 7 %); nel modello è il 29 % di potenza in meno, che non è proprio la stessa cosa. Dietro due o quattro altri, però, non risparmiavano di più, mentre nel modello sì. In coda a un gruppo di otto era invece il 39 % (± 6 %), nel modello in coda a una fila di otto il 48 %. In pista il secondo dava a 60 km/h il 70,8 % della potenza del primo, nel modello è il 67 %; il quarto il 64,0 %, nel modello il 52 %. La pagina mostra dunque piuttosto ciò che è possibile andando regolari in linea esatta.",
+        "peloton": "Un gruppo compatto, in cui molti vanno affiancati e sfalsati, risparmia ancora di più: per 121 ciclisti lo stesso gruppo di ricerca ha calcolato in media dal 21 al 22 % della resistenza dell’aria di uno solo.",
+        "to_vformation": "Le oche non volano una dietro l’altra ma in diagonale, e risparmiano in un altro modo:",
+        "to_pedal": "Per quanto tempo le gambe danno una certa potenza:"
+      },
+      "computed": {
+        "table": "Questa pagina non calcola da sé la resistenza dell’aria. Nel 2018 Blocken, Toparlar, van Druenen e Andrianne hanno calcolato il flusso attorno a due fino a nove ciclisti, per cinque distanze da 5 cm a 5 m e a 54 km/h. Fra queste la pagina traccia linee rette sul logaritmo della distanza. In galleria del vento il modello di un ciclista solo, riportato a grandezza naturale, aveva 33,43 N di resistenza; calcolati erano 33,60 N. Con quattro il calcolo si scostava di più: in galleria il secondo aveva circa 19 N, letti sul diagramma, invece dei 21 N calcolati.",
+        "group": "Chi passa lo stesso tempo a ogni posto ha in media la media di tutte le quote. Si cerca la velocità alla quale questa potenza media è pari a quella di un ciclista solo alla velocità scelta.",
+        "solved": "La pagina la trova dimezzando: prova il punto di mezzo tra troppo lento e troppo veloce, sessanta volte di seguito.",
+        "left_out": "Tralasciati: il vento laterale (allora si va in diagonale); le salite; ciò che perde la catena; ciclisti di taglia diversa; l’arretrare accanto alla fila; e che nessuno tiene la distanza esatta. Anche nel calcolo dei ricercatori le gambe non si muovevano. Sono ipotesi gli 8 kg della bicicletta e la resistenza di rotolamento; il ciclista pesa 72 kg, come quello misurato per il modello."
+      },
+      "symbols": {
+        "v": "velocità dei ciclisti",
+        "n": "numero di ciclisti",
+        "mean": "quota media su tutti i posti",
+        "P0": "potenza andando da soli",
+        "R": "resistenza di rotolamento degli pneumatici",
+        "F": "resistenza dell’aria",
+        "s": "quota della resistenza dell’aria che resta in scia",
+        "k": "resistenza dell’aria di un ciclista solo divisa per il quadrato della velocità",
+        "rho": "densità dell’aria, 1,225 a 15 °C",
+        "cwA": "area di resistenza di ciclista e bicicletta, 0,2426",
+        "P": "potenza alle ruote",
+        "Cr": "coefficiente di rotolamento, 0,005",
+        "m": "massa di ciclista e bicicletta, 80",
+        "g": "accelerazione di gravità",
+        "sn": "quota all’ultimo posto"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "slipstream_v": "velocità dei ciclisti",
+        "slipstream_n": "numero di ciclisti",
+        "slipstream_mean": "quota media su tutti i posti",
+        "slipstream_P0": "potenza andando da soli",
+        "slipstream_R": "resistenza di rotolamento degli pneumatici",
+        "slipstream_si": "quota della resistenza dell’aria al posto i",
+        "slipstream_e": "risparmio di potenza al secondo posto",
+        "slipstream_q": "potenza del secondo rispetto al primo",
+        "slipstream_t": "potenza media nel gruppo rispetto a da soli",
+        "slipstream_P1": "potenza al posto 1",
+        "slipstream_P2": "potenza al posto 2",
+        "slipstream_Pi": "potenza al posto i",
+        "slipstream_a": "resistenza media dell’aria divisa per il quadrato della velocità"
+      },
+      "cases": {
+        "slipstream": {
+          "nine": {
+            "title": "Nove in fila: in media il 51 %",
+            "setting": "9 ciclisti, distanza 15 cm.",
+            "reads": "Blocken e altri: la resistenza media della fila scende a circa il 51 % con nove ciclisti.",
+            "why": "Verifica che la pagina abbia ripreso e mediato bene i valori dei singoli ciclisti."
+          },
+          "wide": {
+            "title": "A 5 m: ancora il 71 %",
+            "setting": "5 ciclisti, distanza 5 m.",
+            "reads": "Blocken e altri: a 5 m la media di cinque ciclisti è solo del 71 %.",
+            "why": "Verifica l’altro estremo del cursore della distanza."
+          },
+          "oxygen": {
+            "title": "Misurato su strada: il 27 % di ossigeno in meno",
+            "setting": "2 ciclisti, distanza 15 cm, 40 km/h.",
+            "reads": "McCole e altri: dietro un ciclista a 40 km/h il consumo di ossigeno calava del 27 % (± 7 %).",
+            "why": "Verifica il risparmio del secondo su persone. Si confronta potenza con ossigeno, perciò è ammesso quanto varia la misura."
+          },
+          "track": {
+            "title": "Misurato in pista: il 70,8 % per il secondo",
+            "setting": "4 ciclisti, distanza 15 cm, 60 km/h.",
+            "reads": "Broker, Kyle e Burke: 607 W davanti, 430 W al posto 2, cioè il 70,8 %.",
+            "why": "Verifica la potenza al posto 2 con una squadra d’inseguimento. Il riassunto non dice a che distanza andavano, perciò è ammesso l’8 %."
+          },
+          "team": {
+            "title": "In quattro: circa il 75 % della potenza",
+            "setting": "4 ciclisti, distanza 15 cm, 60 km/h.",
+            "reads": "Broker, Kyle e Burke: un membro della squadra ha bisogno di circa il 75 % dell’energia di un ciclista solo alla stessa velocità.",
+            "why": "Verifica i cambi. Il modello arriva al 67 %, perché concede al terzo e al quarto più di quanto misurato in pista; è ammesso il 12 %."
+          },
+          "speed": {
+            "title": "Quattro con la potenza di 40 km/h: 45,9 km/h",
+            "setting": "4 ciclisti, distanza 15 cm, 40 km/h.",
+            "reads": "Blocken e altri: da soli sono 33,43 N in galleria del vento; le quote dei quattro sono nella loro figura 10.",
+            "why": "Verifica che il dimezzamento trovi la velocità giusta.",
+            "step": "La media delle quattro quote, 97,6, 61,8, 50,2 e 46,6 %, è 64,05 %. Così a·v³ + R·v = P₀ è una cubica senza termine quadratico. La formula di Cardano la risolve esattamente, senza tentativi; per 3,6 dà km/h."
+          }
+        }
+      }
+    }
+  }
+}

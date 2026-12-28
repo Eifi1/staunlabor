@@ -1,0 +1,140 @@
+{
+  "experiments": {
+    "standbypower": {
+      "at": {
+        "light": "El televisor está apagado, pero una lucecita brilla: espera el mando a distancia, y para eso necesita electricidad. Es poca, alrededor de un vatio en algunos aparatos. Solo que nunca para.",
+        "set": "Cada punto rojo es un aparato que espera así. Elija cuántos hay y haga avanzar el día del año: se llenan tres barras, la de los aparatos, la del hervidor y la de la ducha."
+      },
+      "view_year": "Tres barras que se llenan a lo largo de un año: modo de espera, hervidor y ducha",
+      "view_chart": "Potencia y tiempo de uso al día del modo de espera, el hervidor y la ducha, con líneas de igual energía",
+      "scene": {
+        "day": "Día {{day}} de 365",
+        "standby": "En espera, {{devices}} × {{power}} W",
+        "kettle": "Hervir, {{litres}} L al día",
+        "shower": "Ducha, {{minutes}} min al día"
+      },
+      "chart": {
+        "up": "Potencia",
+        "along": "Tiempo al día",
+        "energy": "kWh al año",
+        "minutes": "{{value}} min",
+        "hours": "{{value}} h",
+        "standby": "En espera",
+        "kettle": "Hervidor",
+        "shower": "Ducha"
+      },
+      "play": {
+        "title": "Un año en espera",
+        "hint": "Mueva el día del año hacia delante y hacia atrás. Cambie después cuántos aparatos esperan y cuánto consume cada uno.",
+        "caption": "Cada punto rojo es un aparato en espera. Color intenso: lo gastado hasta ese día. Color pálido: lo que falta hasta fin de año. Las tres barras tienen la misma escala. En la ducha se trata de calor, no necesariamente de electricidad.",
+        "days": "Día del año",
+        "devices": "Aparatos en espera",
+        "devices_hint": "Para California, unos investigadores estimaron en 2006 una media de unos 44 aparatos por hogar que consumen electricidad incluso cuando no hacen nada.",
+        "power": "Potencia por aparato",
+        "power_hint": "En la UE, muchos aparatos nuevos domésticos y de oficina pueden consumir en espera 0,5 W como máximo, y 0,8 W con una pantalla de información. Una enciclopedia da 4 W para una grabadora de vídeo.",
+        "off": "Desenchufados, horas al día",
+        "kettle": "Agua hervida, al día",
+        "kettle_hint": "Calentada de 20 a 100 °C. No se cuenta lo que absorbe el propio hervidor.",
+        "shower": "Ducha, al día",
+        "shower_hint": "45 litros en cuatro minutos, calentados de 10 a 37 °C.",
+        "single": "Solo un vatio",
+        "unplug": "Desenchufar 8 h",
+        "together": "En espera, en total",
+        "home": "Parte del consumo de un hogar típico",
+        "seconds": "Ducha diaria que permitiría",
+        "status": {
+          "some": "En espera hasta el día {{day}}: {{standby}}. Con la electricidad de un día se podría llevar a ebullición esta cantidad de agua: {{water}}.",
+          "none": "Nada espera: el modo de espera no gasta electricidad hasta el día {{day}}."
+        }
+      },
+      "model": {
+        "intro": "Los vatios dicen con qué rapidez se gasta la energía, no cuánta. Para eso hace falta el tiempo.",
+        "energy": "La energía es la potencia por el tiempo. Una potencia pequeña que nunca para puede sumar tanto como una grande que funciona poco rato.",
+        "unit": "En la factura de la luz, la energía figura en kilovatios hora: un kilovatio durante una hora, es decir, 3,6 millones de julios. Un año tiene 8760 horas. Por eso un vatio da en un año 8760 vatios hora, o sea 8,76 kWh.",
+        "water": "Este es el calor que hace falta para calentar agua. Para un litro de 20 a 100 °C son 0,093 kWh; para una ducha de cuatro minutos, 1,4 kWh.",
+        "homes": "En los hogares reales varía mucho. Para California, unos investigadores estimaron en 2006 unos 44 aparatos y 112 W por hogar, cerca de 980 kWh al año o el 13 % de la electricidad. Ahí se cuentan también aparatos que hacen algo más que esperar. El cantón suizo de Argovia da un 10 % para un hogar medio y cita a la Agencia Suiza para la Eficiencia Energética.",
+        "limits": "Desde el 9 de mayo de 2025 se aplica en la UE un nuevo reglamento a muchos aparatos domésticos y de oficina. Los aparatos nuevos pueden consumir en espera 0,5 W como máximo, y 0,8 W con una pantalla de información. Si esperan una señal de una red, son 2 W para la mayoría. Los televisores y otras pantallas tienen un reglamento propio."
+      },
+      "computed": {
+        "intro": "Se calcula un solo día, y todos los días son iguales. Después se multiplica por el número de días.",
+        "standby": "Los aparatos consumen su potencia todo el día, salvo en las horas en que están desenchufados.",
+        "shower": "Esta es el agua que corre en una ducha. En un estudio de la ETH de Zúrich fueron de media 45 litros en cuatro minutos, a entre 36 y 38 °C. La página supone que el agua entra en casa a 10 °C y se calienta hasta 37 °C.",
+        "left_out": "Se deja fuera lo que absorbe el propio hervidor y lo que pierde el calentador de agua. En la ducha se cuenta el calor, no la electricidad: una bomba de calor toma una parte del entorno, y algunas casas calientan el agua sin nada de electricidad. Los aparatos reales tampoco consumen siempre lo mismo en espera. Lo que consumen acaba siendo calor en la vivienda."
+      },
+      "sweet": {
+        "answer": "Un solo vatio que nunca para da 8,76 kWh en un año. Diez aparatos así llegan a 87,6 kWh. Es el 4 % de los 2190 kWh que la Oficina Federal de Energía suiza da para un hogar típico de dos personas en un piso, sin calefacción eléctrica ni agua caliente eléctrica. Es 2,6 veces lo que cuesta hervir un litro de agua cada día, y alrededor de una sexta parte del calor de una ducha diaria de cuatro minutos.",
+        "caption": "Los dos ejes crecen de diez en diez veces. A lo largo de una línea discontinua la energía es la misma: sígala hacia la derecha y leerá los kilovatios hora al año. Los puntos son sus ajustes; lo que no funciona no aparece.",
+        "time": "Un hervidor de 2000 W funciona solo 2,8 minutos para un litro. El aparato que espera consume un solo vatio, pero durante los 1440 minutos del día. Por eso los dos acaban cerca: ese vatio gasta algo más de una cuarta parte de lo que gasta el litro diario.",
+        "cup": "Esta es el agua que un solo vatio podría llevar a ebullición cada día: 0,26 litros, una taza grande.",
+        "both": "Que el modo de espera sea mucho depende, pues, de cuántos aparatos esperan y de con qué se compara. Verena Tiefenbeck, autora del estudio sobre la ducha, dice que para ahorrar energía el agua caliente tiene mucha más importancia que el modo de espera.",
+        "links": "Cuánto esfuerzo hay en un vatio, cuánta luz, y cómo calentar con poca electricidad:"
+      },
+      "symbols": {
+        "E": "la energía gastada; 3,6 millones de julios son un kilovatio hora",
+        "P": "la potencia de un aparato",
+        "t": "el tiempo que funciona",
+        "Q": "el calor que absorbe el agua",
+        "m": "la masa del agua; un litro pesa alrededor de un kilogramo",
+        "c": "el calor que necesita un kilogramo de agua por cada grado, 4184",
+        "dT": "cuánto se calienta el agua",
+        "n": "el número de aparatos",
+        "td": "la duración de un día, 86 400 segundos",
+        "tu": "el tiempo al día en que los aparatos están desenchufados",
+        "d": "el número de días",
+        "flow": "el agua que sale de la ducha cada segundo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "standbypower": {
+          "watt": {
+            "title": "Un vatio durante un año: 8,76 kWh",
+            "setting": "Un aparato de 1 W, nunca desenchufado, 365 días.",
+            "reads": "La energía del modo de espera.",
+            "why": "Comprueba la conversión de vatios a kilovatios hora al año. Los investigadores de California usan el mismo número."
+          },
+          "recorder": {
+            "title": "Una grabadora de vídeo en espera: 35 kWh",
+            "setting": "Un aparato de 4 W, nunca desenchufado, 365 días.",
+            "reads": "La energía del modo de espera.",
+            "why": "Compara con el ejemplo de una enciclopedia de la energía. Esta redondea; la página da 35,04."
+          },
+          "california": {
+            "title": "Un hogar en California: 982 kWh",
+            "setting": "44 aparatos con 112 W en total, 2,55 W de media, 365 días.",
+            "reads": "La energía del modo de espera.",
+            "why": "Comprueba la suma de muchos aparatos. La página llega a 981 porque los 112 W están redondeados."
+          },
+          "litre": {
+            "title": "Un litro en el hervidor: 0,1 kWh",
+            "setting": "Un litro de agua en un día.",
+            "reads": "La energía del hervidor.",
+            "why": "Comprueba el calor del agua. La fuente dice «alrededor de»; la página da 0,093, sin lo que absorbe el propio hervidor."
+          },
+          "shower": {
+            "title": "Diez litros menos en la ducha: 0,35 kWh",
+            "setting": "Una ducha de cuatro minutos con 45 litros, comparada con 35 litros.",
+            "reads": "La diferencia entre las dos duchas.",
+            "why": "Compara con el estudio de la ETH de Zúrich. La página da 0,31. La fuente no dice a qué temperatura entraba el agua en casa; la página supone 10 °C."
+          },
+          "cup": {
+            "title": "Lo que hierve un vatio en un día: 0,26 litros",
+            "setting": "Un aparato de 1 W, nunca desenchufado.",
+            "reads": "El agua que se podría llevar a ebullición con la electricidad de un día.",
+            "why": "Comprueba la comparación que la página da junto al dibujo.",
+            "step": "En 86 400 segundos, un vatio da 86 400 J. Un kilogramo de agua de 20 a 100 °C necesita 4184 · 80 = 334 720 J. 86 400 / 334 720 = 0,258 kg, es decir, 0,26 litros."
+          }
+        }
+      },
+      "symbols": {
+        "standbypower_E": "la energía gastada; 3,6 millones de julios son un kilovatio hora",
+        "standbypower_n": "el número de aparatos",
+        "standbypower_P": "la potencia de un aparato",
+        "standbypower_t": "el tiempo que funciona",
+        "standbypower_m": "la masa del agua; un litro pesa alrededor de un kilogramo",
+        "standbypower_c": "el calor que necesita un kilogramo de agua por cada grado, 4184",
+        "standbypower_dT": "cuánto se calienta el agua"
+      }
+    }
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "stallcurrent": {
+      "at": {
+        "motor": "Egy kis villanymotor egy dobot forgat. 12 V-ról jár, a dob pedig 10 mN·m forgatónyomatékkal húzza a tengelyét. Két pofa megfoghatja a dobot anélkül, hogy bárki lekapcsolná az áramot.",
+        "page": "Fogja le a tengelyt, és figyeljen három dologra: a vezeték fölé írt áramra, a sávra, amely megmutatja, mi lesz a 12 V-ból, és a motor tekercsére, amely színt vált. Az óra olyan gyorsan jár, mint a valóságban."
+      },
+      "view_motor": "Egy áramforrásra kötött motor dobbal és két pofával; alatta, hogyan oszlik meg a feszültség, és milyen meleg a tekercs",
+      "view_chart": "Diagram: az áram egyenes mentén csökken, ahogy a motor gyorsul; álló motornál a legnagyobb",
+      "view_warm": "Diagram: a tekercs hőmérséklete az első tíz másodpercben; 12 V-on lefogva 100 °C-ig emelkedik, forogva alig",
+      "rpm": "ford./perc",
+      "scene": {
+        "winding": "tekercs {{n}} °C",
+        "back": "a motor ellenfeszültsége: {{n}} V",
+        "rest": "a maradék, ez hajtja az áramot: {{n}} V"
+      },
+      "chart": {
+        "current": "áram amperben, a fordulatszám szerint",
+        "lasting": "tartósan elviselhető: {{n}} A",
+        "axis_speed": "fordulat percenként"
+      },
+      "warm": {
+        "held": "lefogva, 12 V-on",
+        "half": "lefogva, 6 V-on",
+        "turning": "forogva, 12 V-on, terhelés 10 mN·m",
+        "axis": "idő másodpercben",
+        "caption": "A tekercs hőmérséklete °C-ban, hideg motortól indulva. A folytonos vonal 100 °C-nál ér véget, ott áll meg a számítás."
+      },
+      "play": {
+        "title": "Lefogni és elengedni",
+        "hint": "Fogja le a forgó motort, és számolja a másodperceket. Legközelebb engedje el időben, vagy fogja le kisebb feszültségen.",
+        "shaft": "A tengely",
+        "shafts": {
+          "free": "szabad",
+          "held": "lefogva"
+        },
+        "volts": "A forrás feszültsége",
+        "load_mnm": "Terhelés a tengelyen",
+        "load_hint": "Körülbelül {{n}} mN·m-nél a motor most magától megállna.",
+        "caption": "Balra az áramforrás, középen a felvágott motor a tekercsével, jobbra a dob, amely itt százszor lassabban forog, mint a valóságban. Minél több áram folyik, annál gyorsabban futnak a vonalkák a vezetékeken. A legalsó sáv azt mutatja, milyen meleg a tekercs, a megengedett legnagyobb hőmérsékletig, 100 °C-ig.",
+        "chart_caption": "Minél lassabban forog a motor, annál több áram folyik; a bal szélen áll. A pont a motor most. Ha a szaggatott vonal fölött marad, a tekercs idővel 100 °C-nál forróbb lesz.",
+        "not_soon": "az első percben nem",
+        "too_hot": "100 °C fölött",
+        "tiles": {
+          "in": "Felvett teljesítmény",
+          "heat": "Ebből hő a tekercsben",
+          "out": "Ebből a terhelésre",
+          "efficiency": "Hatásfok",
+          "limit": "Hidegtől 100 °C-ig",
+          "settled": "A tekercs hosszú idő után"
+        },
+        "status": {
+          "turning": "A motor forog. Ellenfeszültsége {{volts}} V-ból {{back}} V-ot kiolt, és {{current}} A folyik. A tekercs {{temp}} °C-os.",
+          "over": "A motor forog, és {{current}} A folyik. Ez több, mint amennyit a tekercs tartósan elvisel ({{lasting}} A). Most {{temp}} °C-os, és idővel {{limit}} °C-nál forróbb lenne.",
+          "held": "A tengely áll, nincs ellenfeszültség. Mind a {{volts}} V az áramot hajtja: {{current}} A. Ebből {{heat}} W hő lesz, és a tekercs {{temp}} °C-os.",
+          "cool": "A tengely áll, és mind a {{volts}} V az áramot hajtja: {{current}} A. Ebből {{heat}} W hő lesz. A tekercs {{temp}} °C-os; ilyen kis feszültségen {{limit}} °C alatt maradna.",
+          "heavy": "Túl nagy a terhelés: a motor áll, pedig senki sem fogja. Mind a {{volts}} V az áramot hajtja, {{current}} A folyik, és ebből {{heat}} W hő lesz. A tekercs {{temp}} °C-os.",
+          "limit": "{{time}} s-mal a hideg indulás után a tekercs {{limit}} °C-os, az adatlap ennél többet nem enged. Az oldal itt megáll; elölről kezdve a motor újra hideg."
+        }
+      },
+      "model": {
+        "intro": "A motorban vezetékek mozognak egy mágnes terében. Ettől feszültség keletkezik bennük, éppen úgy, mint egy dinamóban. Az áramforrás ellen hat, és a fordulatszámmal nő; ezért ellenfeszültség a neve. Csak az hajtja az áramot, ami a forrás feszültségéből megmarad:",
+        "current": "Az áram a megmaradt feszültség osztva az ellenállással. Percenként 4494 fordulatnál ez a motor 11,0 V ellenfeszültséget ad. A 12 V-ból 1,0 V marad, és 0,45 A folyik.",
+        "held": "Ha a tengely áll, nincs ellenfeszültség. Ekkor mind a 12 V az áramot hajtja át a kicsi, 2,18 Ω-os ellenálláson, és 5,5 A folyik, tizenkétszer annyi, mint 10 mN·m terhelésnél.",
+        "heat": "Az áram melegíti a vezetéket, amelyen átfolyik. A hő az áram négyzetével nő: itt tizenkétszer akkora áram körülbelül 147-szer annyi hőt ad.",
+        "square": "Amíg a motor forog, a tekercsben 0,45 W válik hővé, és 4,7 W jut a terhelésre. Ha áll, semmit sem mozgat, és mind a 66 W hővé válik.",
+        "away": "Ennek a hőnek a tekercsből a házba kell jutnia, és ez lassú: a tekercs még 100 °C-on is csak 24 W-ot ad tovább, miközben 51 W érkezik. Eleinte másodpercenként 17 °C-ot melegszik, és a modellben 6,7 s alatt eléri a 100 °C-ot. Forogva hosszú idő után is csak 33 °C-os lenne.",
+        "insulation": "Ezért ég le a megszorult motor: a tekercs vezetékei el vannak szigetelve egymástól, és a túl forró szigetelés nagyon gyorsan öregszik. Ennek a motornak az adatlapja 100 °C-ot ad meg legnagyobb hőmérsékletként; az oldal ott megáll. Hogy azon túl mi történik, azt nem számoltuk ki.",
+        "link_dynamo": "Ugyanez a feszültség, ezúttal szándékosan:"
+      },
+      "computed": {
+        "motor": "A motor katalógusból való: a maxon 12 V-os RE 25-ös motorja, 130 g tömegű, a 2005-ös adatlap szerint. Hogy mennyi áram kell neki, azt a terhelése szabja meg:",
+        "load": "A forgatónyomaték az árammal nő. A terheléshez hozzáadódik a motor saját súrlódása, amelyhez egymagában 0,026 A kell. A motor éppen olyan gyorsan forog, hogy ez az áram folyjon. Ha ehhez a teljes feszültség sem elég, megáll.",
+        "copper": "A meleg réz rosszabbul vezet. 100 °C-on a tekercs ellenállása 29 %-kal nagyobb, mint 25 °C-on. Ezért az álló motor árama 5,5 A-ről 4,3 A-re csökken, és 128 mN·m helyett már 99 mN·m terhelés is megállítja.",
+        "warms": "Két hőtároló, a tekercs és a ház: az áram hője először a házba, majd a 25 °C-os levegőbe jut. A számítás legfeljebb 0,05 s-os lépésekben halad.",
+        "sheet": "Az adatlapról való az ellenállás, az amperenkénti forgatónyomaték, a terhelés nélküli áram és a hőre vonatkozó számok. Ezekből a modell kiszámítja a tekercs által tartósan elviselt áramot, 1,25 A-t, és a legjobb hatásfokot, 87 %-ot. Mindkettő az adatlapon is szerepel; a példák összevetik őket.",
+        "assumed": "Az adatlap nem mondja meg, mennyi hőt tárol a ház. Feltettük, hogy 130 g vas. Az első másodpercekben ez keveset számít: mire a 12 V-on lefogott tekercs 100 °C-os, a ház 2 °C-ot sem melegszik.",
+        "left_out": "Nem számoltuk ki a motor rövid felfutását, a mágneseket, amelyek melegen kissé gyengülnek, és a tekercs másoknál forróbb pontjait. A teljes ellenállást réznek vettük, bár egy része az áramot a tekercsre vezető kefékben van.",
+        "mains": "A váltakozó áramú hálózatról járó motorok gyakran másképp épülnek fel, ezeket itt nem számoltuk ki. Állva ők is sok áramot vesznek fel. Ezért halványulhat el egy pillanatra a fény, amikor egy nagy motor elindul.",
+        "link_homopolar": "Honnan jön az erő egy motorban:"
+      },
+      "sweet": {
+        "trick": "A motor maga szabályozza az áramát. Ha jobban terheljük, kissé lassabban forog. Ettől csökken az ellenfeszültsége, és az áram éppen annyira nő, amennyit a terhelés kíván. Ez a fék csak addig működik, amíg a motor forog. Ha lefogjuk, megszűnik.",
+        "voltage": "Fele feszültségen az álló motoron fele áram folyik, és negyedannyi hő keletkezik: tíz másodperc után még csak 52 °C-os. 3,5 V-on ez a motor a modellben akár állva is maradhatna anélkül, hogy valaha elérné a 100 °C-ot.",
+        "start": "Bekapcsoláskor is áll egy pillanatig a motor, és a teljes áramot felveszi. Mivel ez a kis motor nagyon gyorsan felpörög, közben alig melegszik.",
+        "best": "Kis terhelésnél használja ki legjobban az áramot. 8 mN·m-nél a modellben a teljesítmény 87 %-a mozgássá válik; ez körülbelül a hideg motort megállító terhelés tizenhatoda.",
+        "link_fuse": "Ami a vezetékeket védi a túl nagy áramtól:"
+      },
+      "symbols": {
+        "I": "A tekercs árama",
+        "U": "A forrás feszültsége",
+        "k": "Ellenfeszültség szögsebességenként, 0,0234",
+        "omega": "Szögsebesség, 2π szorozva a másodpercenkénti fordulattal",
+        "R": "A tekercs ellenállása",
+        "P": "Hő másodpercenként",
+        "M": "A terhelés forgatónyomatéka",
+        "Mf": "A motor súrlódásának forgatónyomatéka",
+        "kt": "Forgatónyomaték amperenként, a fenti szám, 0,0234",
+        "R25": "Ellenállás 25 °C-on, 2,18 Ω",
+        "alpha": "Az ellenállás növekedése fokonként, 0,00385",
+        "T": "A tekercs hőmérséklete",
+        "TG": "A ház hőmérséklete",
+        "t": "Idő",
+        "C": "A tekercset egy fokkal melegítő hő, 3,87",
+        "CG": "Ugyanez a házra, 58,4 (feltevés)",
+        "r": "Hőellenállás a tekercs és a ház között, 3,1",
+        "rG": "Hőellenállás a ház és a levegő között, 14"
+      }
+    },
+    "checks": {
+      "cases": {
+        "stallcurrent": {
+          "stall": {
+            "title": "Az álló motor árama: 5,5 A",
+            "setting": "12 V, a tengely lefogva, a motor hideg.",
+            "reads": "Az áram a vezeték fölött.",
+            "why": "Azt ellenőrzi, hogy ellenfeszültség nélkül csak az ellenállás korlátozza az áramot. Az adatlap 5500 mA-t ad meg."
+          },
+          "idle": {
+            "title": "Fordulatszám terhelés nélkül: percenként 4860",
+            "setting": "12 V, a tengely szabad, nincs terhelés.",
+            "reads": "A fordulatszám a dob mellett.",
+            "why": "Azt ellenőrzi, hogy a motor addig gyorsul-e, amíg ellenfeszültsége majdnem kioltja a forrást. A k értéke kerekített, ezért fél százalék eltérés megengedett."
+          },
+          "best": {
+            "title": "A legjobb hatásfok: 87 %",
+            "setting": "12 V, terhelés 8,25 mN·m, a motor hideg.",
+            "reads": "A hatásfok.",
+            "why": "Azt ellenőrzi, hogyan oszlik meg a teljesítmény mozgásra, súrlódásra és hőre. Az adatlap egész százalékra kerekít."
+          },
+          "lasting": {
+            "title": "A tekercs által tartósan elviselt áram: 1,25 A",
+            "setting": "12 V, terhelés 28,6 mN·m: ekkor szinte pontosan ez az áram folyik.",
+            "reads": "A diagram szaggatott vonala.",
+            "why": "Azt ellenőrzi, milyen áramnál lesz a tekercs hosszú idő után éppen 100 °C-os. Az adatlap 1250 mA-t ad meg."
+          },
+          "joule": {
+            "title": "Hő az álló motorban: 66 W",
+            "setting": "12 V, a tengely lefogva, a motor hideg.",
+            "reads": "A hő a tekercsben.",
+            "why": "Joule törvényét ellenőrzi a teljes feszültségen."
+          },
+          "time": {
+            "title": "Hidegtől 100 °C-ig: 6,7 s",
+            "setting": "12 V, a tengely lefogva, amíg az oldal meg nem áll.",
+            "reads": "Az idő, amely után a tekercs 100 °C-os.",
+            "why": "A lépésenkénti számítást egy másik, egyszerűbb módszerrel ellenőrzi. Ezt az időt nem mérték meg.",
+            "step": "Minden tízezred másodpercben: bejövő hő, 144 / R(T); kimenő hő, a házhoz mért különbség osztva 3,1 K/W-tal. A maradék 3,87 J/K-nel osztva melegíti a tekercset. 67 025 ilyen lépés után 100 °C-os."
+          }
+        }
+      },
+      "symbols": {
+        "stallcurrent_U": "A forrás feszültsége",
+        "stallcurrent_k": "Ellenfeszültség szögsebességenként, 0,0234",
+        "stallcurrent_I": "A tekercs árama",
+        "stallcurrent_P": "Hő másodpercenként",
+        "stallcurrent_T": "A tekercs hőmérséklete",
+        "stallcurrent_TG": "A ház hőmérséklete",
+        "stallcurrent_t": "Idő",
+        "stallcurrent_C": "A tekercset egy fokkal melegítő hő, 3,87",
+        "stallcurrent_CG": "Ugyanez a házra, 58,4 (feltevés)",
+        "stallcurrent_r": "Hőellenállás a tekercs és a ház között, 3,1",
+        "stallcurrent_rG": "Hőellenállás a ház és a levegő között, 14",
+        "stallcurrent_R": "Ellenállás 25 °C-on, 2,18 Ω",
+        "stallcurrent_RT": "A tekercs ellenállása T hőmérsékleten",
+        "stallcurrent_I0": "Áram terhelés nélkül, 0,026 A",
+        "stallcurrent_IA": "Az álló motor árama",
+        "stallcurrent_n0": "Fordulatszám terhelés nélkül",
+        "stallcurrent_eta": "A legjobb hatásfok",
+        "stallcurrent_Tm": "A tekercs legnagyobb hőmérséklete, 100 °C",
+        "stallcurrent_TU": "A levegő hőmérséklete, 25 °C",
+        "stallcurrent_Rm": "A tekercs ellenállása 100 °C-on, 2,81 Ω"
+      }
+    }
+  }
+}

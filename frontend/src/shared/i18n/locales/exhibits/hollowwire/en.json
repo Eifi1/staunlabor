@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "hollowwire": {
+      "at": {
+        "bar": "Alternating current flows through a thick copper bar. It keeps turning round, fifty times a second to and fro in the mains. Beside it lies the same bar, but with its middle drilled out.",
+        "page": "You decide how wide the hole is and how fast the current changes. Below you read how much metal is left and how large the hollow bar’s resistance is, compared with the solid one’s."
+      },
+      "view_bars": "Two cross-sections: the solid bar on the left, the hollow one on the right, coloured by the current at each moment",
+      "view_chart": "Chart: the hollow bar’s resistance compared with the solid one’s against the width of the hole, once at your frequency and once with direct current",
+      "scene": {
+        "solid": "Solid bar",
+        "hollow": "Hollow bar",
+        "resistance": "Resistance {{value}}",
+        "metal": "Metal {{value}}"
+      },
+      "chart": {
+        "now": "At your frequency",
+        "steady": "With direct current",
+        "axis": "Hole, in % of the diameter"
+      },
+      "play": {
+        "title": "Solid or hollow",
+        "hint": "Drill out the bar and watch its resistance. Then change the frequency.",
+        "presets": {
+          "mains": "Mains, 50 Hz",
+          "hob": "Induction hob, 25 kHz",
+          "radio": "Radio, 1 MHz"
+        },
+        "hole_pct": "Hole, share of the diameter",
+        "frequency_hz": "Frequency",
+        "frequency_hz_hint": "How often a second the current flows to and fro. At 1 Hz it behaves here almost like direct current.",
+        "diameter_mm": "Thickness of the bar",
+        "metals": {
+          "copper": "Copper",
+          "aluminium": "Aluminium"
+        },
+        "caption": "The current in the cross-section, one colour there, the other back; the stronger the colour, the denser, each bar measured by its own strongest current at the edge. One cycle always takes 4 seconds here. The dashed line lies one skin depth below the surface. Both bars are always drawn the same size.",
+        "chart_caption": "The hollow bar’s resistance; 100 % is the solid bar at the same frequency. The dot is your bar; a triangle at the top edge means higher than the chart goes.",
+        "status": {
+          "solid_even": "No hole yet. In the middle the current flows almost as densely as at the edge, at {{middle}} % of the density there. Here all the metal is needed.",
+          "solid_less": "No hole yet. In the middle the current density is only {{middle}} % of that at the edge. Drill the middle out.",
+          "solid_empty": "No hole yet. In the middle the current density is less than 1 % of that at the edge. Drill the middle out.",
+          "same": "The hole takes away {{saved}} % of the metal, and the resistance changes by less than half a per cent.",
+          "falls": "The hole takes away {{saved}} % of the metal, and the resistance even falls, by {{change}} %.",
+          "cheap": "The hole takes away {{saved}} % of the metal, and the resistance rises by {{change}} %. With direct current it would be {{steady}} %.",
+          "dear": "The hole takes away {{saved}} % of the metal, and the resistance rises by {{change}} %, with direct current by {{steady}} %. The current needed that metal."
+        },
+        "tiles": {
+          "skin": "Skin depth",
+          "wall": "Wall of the hollow bar",
+          "middle": "Current density in the middle of the solid bar, compared with the edge",
+          "times": "Solid bar: resistance against direct current"
+        }
+      },
+      "model": {
+        "intro": "A current has a magnetic field, around the conductor and inside it. When the current changes, the field changes, and that creates a voltage in the metal which holds the current back. It is largest in the middle, so the current moves outwards. How deep it still reaches is given by the skin depth.",
+        "skin": "The skin depth: in a thick bar the current density has fallen to a little over a third at this depth below the surface.",
+        "sizes": "In copper that is 9.2 mm at 50 Hz, 0.41 mm at 25 kHz and 0.065 mm at 1 MHz. Four times as fast means half as deep.",
+        "layer": "A bar much thicker than the skin depth has about the resistance that a tube with a wall one skin depth thick would have with direct current. At 5 cm and 25 kHz this holds in the model to within 1 %.",
+        "strands": "A tube is hard to bend. Coils therefore use many thin wires, each insulated on its own and braided so that each lies now outside, now inside: litz wire. A single wire of 0.1 mm is filled with current to its middle at 25 kHz. In the bundle the wires disturb each other, and they do not conduct as well as they would singly. The model reckons only the bar."
+      },
+      "computed": {
+        "intro": "The reckoning is done in skin depths: x is the distance from the axis divided by the skin depth. Then neither the metal nor the frequency is left in the equations. The current density is a complex number; its second part tells how far the current lags there.",
+        "system": "Going outwards, the current density grows the faster, the more current flows further in: Q stands for that current. At the axis, or at the edge of the hole, Q is naught.",
+        "steps": "From there the reckoning goes to the surface in steps of at most a fortieth of a skin depth, by Runge and Kutta’s method. Deeper than 30 skin depths the metal counts as empty.",
+        "ratio": "The resistance, compared with the solid bar with direct current. What counts is the part of the voltage in step with the whole current; the other part makes no heat.",
+        "compared": "The numbers agree with printed tables, but those are computed too. We have not compared a measurement. Wikipedia quotes a handbook that gives a copper conductor of 10 cm² at 60 Hz a resistance 23 % higher than with direct current. The model comes to 32 % at 20 °C and to 23 % at 75 °C, since warm copper conducts worse. We do not know for which temperature and which build of conductor the handbook holds.",
+        "left_out": "Left out: the conductor in which the current flows back, and any others nearby, for they push the current to one side; the bar’s warming; magnetic metals such as iron, in which the skin is much thinner."
+      },
+      "sweet": {
+        "answer": "The alternating current holds itself back, most of all in the middle. In a copper bar 5 cm thick, the current density in the middle at 50 Hz is still 32 % of that at the edge. At 25 kHz the middle stays empty in the model, and the solid bar has 31 times the resistance it has with direct current. A tube with a wall of 2.5 mm, 19 % of the metal, then conducts just as well.",
+        "lag": "What still flows in the middle at 50 Hz comes too late: a quarter of a cycle after the whole current. When that is strongest, almost nothing flows in the middle. The middle warms the metal and yet adds hardly anything to the current. In the model it even goes better without it: a hole of 2 cm takes away 16 % of the copper, and the resistance falls by 4 %. It is lowest with a wall of about 15 mm, a little over one and a half skin depths. With a much thinner wall it rises steeply.",
+        "used": "That is why switchyards use tubes instead of solid bars for very large currents. In the cable at home it is not worth it: in a copper wire of 1.4 mm the current at 50 Hz is as dense in the middle as at the edge.",
+        "link_line": "Overhead lines often have a steel core. It bears the cable’s weight; almost all the current is carried by the aluminium, which conducts much better. How much is lost on the way:",
+        "link_hob": "In an induction hob the current heats in the thin skin of the pan’s base:",
+        "link_cellar": "By the same law summer and winter enter the ground, weaker and later the deeper:"
+      },
+      "symbols": {
+        "delta": "skin depth",
+        "rho": "resistivity of the metal",
+        "f": "frequency of the current",
+        "mu": "magnetic constant",
+        "D": "diameter of the bar",
+        "R": "resistance with alternating current",
+        "i": "imaginary unit, a quarter of a cycle ahead",
+        "l": "length of the bar",
+        "J": "current density, complex",
+        "Q": "measure of the current that flows further in, complex",
+        "x": "distance from the axis, in skin depths",
+        "x0": "where the metal begins: at the axis or at the edge of the hole",
+        "X": "radius of the bar, in skin depths",
+        "R0": "resistance of the solid bar with direct current"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "hollowwire_delta": "skin depth",
+        "hollowwire_rho": "resistivity of the metal",
+        "hollowwire_f": "frequency of the current",
+        "hollowwire_mu": "magnetic constant",
+        "hollowwire_D": "diameter of the bar",
+        "hollowwire_R": "resistance with alternating current",
+        "hollowwire_i": "imaginary unit, a quarter of a cycle ahead",
+        "hollowwire_R0": "resistance of the same conductor with direct current",
+        "hollowwire_g": "the table’s value at x",
+        "hollowwire_x": "the table’s argument, here 4.2",
+        "hollowwire_z": "complex radius of the bar, in skin depths",
+        "hollowwire_J01": "Bessel functions of order zero and one",
+        "hollowwire_beta": "wall thickness, in skin depths",
+        "hollowwire_tau": "wall thickness of the tube",
+        "hollowwire_Rinf": "resistance with a very thick wall",
+        "hollowwire_RV": "resistance of the solid bar",
+        "hollowwire_h": "diameter of the hole over that of the bar"
+      },
+      "cases": {
+        "hollowwire": {
+          "depth": {
+            "title": "The skin at 1 MHz: 65.2 µm",
+            "setting": "Copper bar, 10 mm thick, 1 MHz, solid.",
+            "reads": "The skin depth in copper.",
+            "why": "Checks the skin depth against a table."
+          },
+          "solid": {
+            "title": "The solid bar at 60 Hz: 1.752 times",
+            "setting": "Copper bar, 50 mm thick, 60 Hz, solid.",
+            "reads": "How much larger the resistance is with alternating than with direct current.",
+            "why": "Checks the solid bar’s resistance against a table of the American Bureau of Standards of 1924. The argument is 4.198 here, the table has 4.2."
+          },
+          "bessel": {
+            "title": "The same bar at 50 Hz: 1.615 times",
+            "setting": "Copper bar, 50 mm thick, 50 Hz, solid.",
+            "reads": "How much larger the resistance is with alternating than with direct current.",
+            "why": "Checks the step-by-step reckoning against the closed formula with Bessel functions, summed here by hand as a series."
+          },
+          "thin_tube": {
+            "title": "A thin tube: 1.898 times",
+            "setting": "Copper bar, 60 mm thick, 7565 Hz, hole 95 % of the diameter.",
+            "reads": "How much larger the resistance is with alternating than with direct current.",
+            "why": "Checks the tube against the table for a flat wall two skin depths thick. The model comes to 1.875, since its tube is round; 2 % are allowed."
+          },
+          "best_wall": {
+            "title": "The best wall: 0.917 times the solid bar",
+            "setting": "Copper bar, 60 mm thick, 4667 Hz, hole 95 % of the diameter.",
+            "reads": "The tube’s resistance over the solid bar’s.",
+            "why": "Checks that a tube can conduct better than the solid bar. The model comes to 0.919, since its tube is round; half a per cent is allowed.",
+            "step": "The flat wall’s formula divided by the wall’s thickness gives the resistance against that of a very thick wall. It is smallest at π/2 skin depths: sinh π over (cosh π + 1) gives 0.917. The table shows the same: 1.468 at 1.6, divided by 1.6."
+          },
+          "slow": {
+            "title": "A slow current: 1.333 times",
+            "setting": "Copper bar, 10 mm thick, 1 Hz, hole 50 % of the diameter.",
+            "reads": "The hollow bar’s resistance over the solid one’s.",
+            "why": "Checks that with a slow current only the metal that is left counts.",
+            "step": "At 1 Hz the skin depth is 65 mm, far more than the bar is thick. A hole half as wide takes away a quarter of the area, three quarters remain: 1 over 0.75 gives 1.333."
+          }
+        }
+      }
+    }
+  }
+}

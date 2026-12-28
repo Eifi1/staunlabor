@@ -1,0 +1,128 @@
+{
+  "experiments": {
+    "wrongpresent": {
+      "at": {
+        "hat": "Doce invitados quieren hacerse regalos. Cada uno escribe su nombre en un papel, todos los papeles van a un sombrero y cada uno saca uno: la persona nombrada recibirá su regalo. El problema es que alguien se saque a sí mismo. Entonces el sorteo ha fallado y todos empiezan de nuevo.",
+        "try": "Invite a más gente y adivine primero: ¿saldrá bien el sorteo más a menudo o menos? Después sortee cien veces."
+      },
+      "view_draw": "Los invitados con los papeles que han sacado; destaca quien ha sacado su propio nombre",
+      "view_chart": "Gráfico: probabilidad de que tantos invitados saquen su propio nombre",
+      "view_guests": "Gráfico: probabilidad de que nadie saque su propio nombre, con dos a doce invitados",
+      "chart": {
+        "axis": "Tantos invitados sacan su propio nombre",
+        "chance": "probabilidad calculada",
+        "played": "sus sorteos",
+        "caption": "A la izquierda del todo, los sorteos que salen bien: nadie saca su propio nombre. Los rombos aparecen en cuanto usted vuelve a sortear."
+      },
+      "guests": {
+        "axis": "número de invitados",
+        "caption": "La probabilidad de que nadie saque su propio nombre. Oscila y con seis invitados ya casi se ha estabilizado. El eje empieza en el 30 %, no en cero."
+      },
+      "play": {
+        "title": "Un sorteo",
+        "hint": "Haga que los invitados saquen uno tras otro, vuelva a sortear o sortee cien veces de golpe.",
+        "caption_numbers": "Cada círculo es un invitado con su número; debajo, el papel que ha sacado. Con marco: invitado y papel tienen el mismo número.",
+        "caption_dots": "Cada punto es un invitado. Gris: aún no ha sacado papel. Grande y con borde: ha sacado su propio nombre.",
+        "guests": "Invitados",
+        "guests_hint": "De 2 a 10.000, con tantos papeles como invitados. Otro número borra los sorteos contados.",
+        "again": "Volver a sortear",
+        "series": "{{rounds}} sorteos",
+        "tally": "Sorteos que salieron bien: {{worked}} de {{made}}. Nombres propios por sorteo, de media: {{average}}.",
+        "nobody_tile": "Probabilidad de que nadie se saque a sí mismo",
+        "each_tile": "Probabilidad de un invitado de sacarse a sí mismo",
+        "average_tile": "Nombres propios por sorteo, de media",
+        "draws_tile": "Sorteos hasta que sale bien, de media",
+        "status": {
+          "running": "Han sacado papel {{drawn}} de {{guests}} invitados. Nombres propios hasta ahora: {{own}}.",
+          "nobody": "Ha salido bien: de {{guests}} invitados, nadie ha sacado su propio nombre.",
+          "one": "Ha fallado: de {{guests}} invitados, uno ha sacado su propio nombre, el n.º {{who}}.",
+          "several": "Ha fallado: de {{guests}} invitados, {{own}} han sacado su propio nombre."
+        }
+      },
+      "model": {
+        "intro": "El cálculo supone papeles bien mezclados: cualquier reparto posible de los nombres es igual de probable. Se saca hasta vaciar el sombrero y nadie devuelve ningún papel.",
+        "sum": "La probabilidad de un sorteo que sale bien, paso a paso. Al 100 % se le restan las probabilidades de todos los invitados de sacarse a sí mismos: juntas, otro 100 %. Así se restan dos veces los sorteos con dos nombres propios, y vuelve un 50 %. Para tres nombres propios eso es otra vez demasiado: se va un 16,7 %, luego se añade un 4,2 %, y así sucesivamente. Cada invitado más añade un paso, pero los pasos pronto son diminutos.",
+        "limit": "A este valor se acerca la probabilidad. Entre diez y diez mil invitados cambia menos de una cienmilésima de punto porcentual.",
+        "law": "Así de probable es que exactamente k invitados saquen su propio nombre cuando son muchos. Es la ley que siguen los sucesos raros cuando de media ocurre uno: la distribución de Poisson.",
+        "until": "Tantas veces hay que sortear, de media, hasta que nadie se saca a sí mismo. Tras diez intentos, la probabilidad de que al menos uno haya salido bien es del 99 %.",
+        "circle": "También se puede sin repetir: se colocan los papeles mezclados en círculo y cada uno regala al siguiente. Así nadie se toca nunca a sí mismo. A cambio, ya no aparecen todos los repartos: por ejemplo, ninguno en el que dos personas se regalen mutuamente (salvo con solo dos invitados).",
+        "history": "La pregunta es antigua. Pierre Rémond de Montmort la planteó en 1708 en un libro sobre juegos de azar y la resolvió en 1713, más o menos a la vez que Nicolaus Bernoulli. A menudo se cuenta con sombreros que el guardarropa devuelve al azar.",
+        "more": "El mismo número 1/e, otro juego de azar para muchos y la misma distribución en un año de accidentes:"
+      },
+      "computed": {
+        "draw": "Para cada sorteo, el navegador mezcla los papeles con un generador de azar y compara invitado por invitado. Los rombos del gráfico son esos sorteos. Las barras y las casillas, en cambio, salen de un cálculo sobre todos los repartos posibles.",
+        "exact": "La probabilidad exacta de k nombres propios: k invitados se tocan a sí mismos y entre los otros n − k, nadie. Con muchos invitados bastan los primeros 26 términos de la suma; los siguientes ya no cambian el número en el ordenador.",
+        "left_out": "Se deja fuera lo que pasa en las fiestas de verdad: quien se saca a sí mismo devuelve el papel y saca otro, las parejas no deben regalarse entre sí, los papeles se pegan. Todo eso cambia las probabilidades."
+      },
+      "sweet": {
+        "balance": "Con diez mil invitados seguro que le toca a alguien, se diría: ¡tantos pueden sacarse a sí mismos! Pero con cada invitado hay también un papel más en el sombrero. Con diez invitados, cada uno se saca a sí mismo con probabilidad 1/10; con diez mil, solo con 1/10.000.",
+        "average": "Más invitados por una probabilidad menor: ambas cosas se compensan exactamente. En la media de muchos sorteos, siempre uno se saca a sí mismo, participen los que participen.",
+        "spread": "Uno de media no significa uno cada vez. Con doce invitados, en el 36,8 % de los sorteos no le toca a nadie, en otro 36,8 % exactamente a uno y en el 26,4 % restante a varios. También estas proporciones se mantienen casi iguales si vienen más invitados.",
+        "answer": "Entonces, ¿qué probabilidad hay de que nadie saque su propio nombre? Ocurre en el 36,8 % de los sorteos, algo más de un tercio, y a partir de seis invitados vale para cualquier número. Solo varía en grupos muy pequeños: con dos invitados es el 50 %, con tres el 33,3 %."
+      },
+      "symbols": {
+        "p0": "probabilidad de que nadie saque su propio nombre",
+        "n": "número de invitados y de papeles",
+        "e": "número de Euler, 2,718",
+        "W": "número de sorteos hasta el primero que sale bien, de media",
+        "A": "número de invitados que se sacan a sí mismos, de media",
+        "i": "número del paso, contado desde cero",
+        "pk": "probabilidad de que exactamente k invitados saquen su propio nombre",
+        "k": "número de invitados que sacan su propio nombre"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "wrongpresent_p0": "probabilidad de que nadie saque su propio nombre",
+        "wrongpresent_n": "número de invitados y de papeles",
+        "wrongpresent_e": "número de Euler, 2,718",
+        "wrongpresent_W": "número de sorteos hasta el primero que sale bien, de media",
+        "wrongpresent_A": "número de invitados que se sacan a sí mismos, de media",
+        "wrongpresent_D": "número de repartos en los que nadie tiene su propio nombre",
+        "wrongpresent_p2": "probabilidad de que exactamente dos saquen su propio nombre",
+        "wrongpresent_D2": "número de repartos en los que exactamente dos tienen su propio nombre"
+      },
+      "cases": {
+        "wrongpresent": {
+          "four": {
+            "title": "Cuatro invitados, contados a mano",
+            "setting": "4 invitados.",
+            "reads": "Wikipedia, «Derangement»: de 24 repartos, en 9 nadie se queda con lo suyo; es el 37,50 %.",
+            "why": "Comprueba la probabilidad con un grupo que se puede escribir entero en una hoja de papel."
+          },
+          "ten": {
+            "title": "Diez invitados",
+            "setting": "10 invitados.",
+            "reads": "Wikipedia, «Derangement»: 1.334.961 repartos que salen bien, de 10! = 3.628.800 en total. Es el 36,79 %.",
+            "why": "Comprueba el menor de los dos números del título con una tabla publicada."
+          },
+          "two": {
+            "title": "Siete regalos, dos en su sitio",
+            "setting": "7 invitados.",
+            "reads": "Wikipedia, «Rencontres numbers»: 924 repartos, de 7! = 5040. Es el 18,33 %, la barra del 2.",
+            "why": "Comprueba una barra del gráfico distinta de la primera."
+          },
+          "crowd": {
+            "title": "Diez mil invitados",
+            "setting": "10.000 invitados.",
+            "reads": "Wikipedia, «Rencontres numbers»: con muchísimos, la probabilidad se acerca a 1/e; es el 36,79 %.",
+            "why": "Comprueba que con diez mil invitados no es más difícil que con diez."
+          },
+          "average": {
+            "title": "Uno de media",
+            "setting": "100 invitados.",
+            "reads": "Wikipedia, «Rencontres numbers»: de media, exactamente 1 queda en su propio lugar, sean cuantos sean.",
+            "why": "Comprueba si las barras dan juntas esta media. La página la calcula con las probabilidades, no con el atajo n · 1/n."
+          },
+          "until": {
+            "title": "Sorteos hasta que sale bien",
+            "setting": "4 invitados.",
+            "reads": "De Wikipedia, «Derangement» y «Geometric distribution»: 24/9 sorteos de media, es decir, 2,67.",
+            "why": "Comprueba cuánta paciencia necesita un grupo pequeño.",
+            "step": "Un sorteo entre cuatro invitados sale bien con probabilidad 9/24. Los sorteos no saben nada unos de otros, así que de media hace falta uno dividido por esa probabilidad: 24/9."
+          }
+        }
+      }
+    }
+  }
+}

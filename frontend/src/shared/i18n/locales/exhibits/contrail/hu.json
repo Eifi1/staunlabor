@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "contrail": {
+      "at": {
+        "sky": "Az egyik repülőgép fehér csíkot húz az égre, a következő ugyanabban a magasságban semmit. A csík jég. Először az elégett üzemanyagból származó vízből keletkezik, amely a hajtómű mögött megfagy.",
+        "page": "Itt két gép repül egymás mellett, az A és a B gép. A B gép az üzemanyaga hőjének nagyobb részét alakítja tolóerővé. Ön választja meg a magasságot, a levegő nedvességét és melegét, és látja, melyik húz csíkot, hol kezdődik, és meddig tart."
+      },
+      "view_sky": "Két repülőgép alulról nézve a kék ég előtt, egymás mellett jobbra haladva; mögöttük a csík, amelyet ebben a levegőben húznak, vagy semmi",
+      "view_humidity": "Diagram: a nedvesség a két gép égésgázában a hajtómű óta eltelt idő szerint; nő, a másodperc törtrésze után tetőzik, majd a levegő nedvességére csökken",
+      "view_mixing": "Diagram: gőznyomás a hőmérséklet szerint; a két gép egyenes keveredési vonala a hideg levegőig fut le, a B gépé meredekebb, és hamarabb éri el a telítési görbét, mint az A gépé",
+      "play": {
+        "title": "Két gép egymás mellett",
+        "hint": "Változtassa a magasságot kis lépésekben: egy keskeny sávban a kettő közül csak az egyik húz csíkot. Utána tegye nedvesebbé a levegőt.",
+        "height_km": "Magasság",
+        "humidity_pct": "A levegő nedvessége",
+        "humidity_pct_hint": "Folyékony vízhez mérve, mint az időjárás-jelentésben. Ilyen hideg levegő ritkán lesz ennyire nedves: többnyire előbb maguktól jégfelhők képződnek.",
+        "warmer_k": "Melegebb a szokásosnál",
+        "warmer_k_hint": "A 0 a szabványos légkör: a tenger szintjén 15 °C, és kilométerenként 6,5 °C-kal hidegebb, 11 km-ig.",
+        "a_pct": "Az A gép hatásfoka",
+        "a_pct_hint": "Az üzemanyag hőjének az a része, amely a gépet előre hajtja. Utazómagasságban az 1950-es években közel 20 %, 1992-ben átlagosan 30 % körül volt.",
+        "b_pct": "A B gép hatásfoka",
+        "seconds": "Idő",
+        "caption": "Alulról nézve; mindkettő azonos magasságban repül, 240 m/s sebességgel. A csíkok hossza méretarányos, a szélességük és a gépek nem.",
+        "chart_caption": "Az égésgáz nedvessége a víz feletti telítés %-ában. Ahol 100 % fölé jut, cseppek keletkeznek és megfagynak. Ahol utána a pontozott görbe alá süllyed, a csík eltűnik.",
+        "status": {
+          "none": "Magasság: {{height}} km. Egyik gép sem húz csíkot. Az A gép gáza legfeljebb {{peak_a}} % nedvességig jut, a B gépé {{peak_b}} %-ig. Több mint 100 % kell hozzá.",
+          "only_a_fades": "Csak az A gép húz csíkot. A gép mögött {{gap_a}} m-rel kezdődik, és ennyi idő után eltűnik: {{gone_a}}. A B gép gáza legfeljebb {{peak_b}} % nedvességig jut.",
+          "only_a_stays": "Csak az A gép húz csíkot. A gép mögött {{gap_a}} m-rel kezdődik, és megmarad: a levegő jég felett telített. A B gép gáza legfeljebb {{peak_b}} % nedvességig jut.",
+          "only_b_fades": "Csak a B gép húz csíkot. A gép mögött {{gap_b}} m-rel kezdődik, és ennyi idő után eltűnik: {{gone_b}}. Az A gép gáza legfeljebb {{peak_a}} % nedvességig jut.",
+          "only_b_stays": "Csak a B gép húz csíkot. A gép mögött {{gap_b}} m-rel kezdődik, és megmarad: a levegő jég felett telített. Az A gép gáza legfeljebb {{peak_a}} % nedvességig jut.",
+          "both_fades": "Mindkettő csíkot húz, az A gép mögött {{gap_a}} m-rel, a B gép mögött {{gap_b}} m-rel. A levegő jég felett nem telített, a csíkok eltűnnek. Az A gépé: {{gone_a}}, a B gépé: {{gone_b}}.",
+          "both_stays": "Mindkettő csíkot húz, az A gép mögött {{gap_a}} m-rel, a B gép mögött {{gap_b}} m-rel. Mindkét csík megmarad: a levegő jég felett telített."
+        },
+        "tiles": {
+          "air": "Levegő ebben a magasságban",
+          "ice": "Nedvessége jég felett",
+          "limit_a": "A: csík, ha hidegebb, mint",
+          "limit_b": "B: csík, ha hidegebb, mint",
+          "from_a": "A: legkisebb magasság csíkkal",
+          "from_b": "B: legkisebb magasság csíkkal"
+        },
+        "status_more": {
+          "beyond": "több mint {{time}}",
+          "beyond_note": "A hígulás mérése nem tart tovább.",
+          "thin_note": "Ahol nincs csík, ott már túl ritka a levegő; lejjebb lenne."
+        }
+      },
+      "scene": {
+        "jet": "{{which}}: hatásfok {{n}} %"
+      },
+      "chart": {
+        "axis_time": "másodperc a hajtómű mögött",
+        "axis_air": "a keverék hőmérséklete °C-ban",
+        "water": "víz felett telített",
+        "ice": "jég felett telített"
+      },
+      "model": {
+        "intro": "A kerozin hidrogént tartalmaz. Égéskor ez a levegő oxigénjével egyesül, és 1 kg üzemanyagból 1,22 kg víz lesz, forró gőzként. A hajtómű mögött a gáz hideg levegővel keveredik, és ugyanolyan arányban veszít hőt és gőzt.",
+        "mixing": "Minden fokhoz, amellyel a keverék még melegebb a levegőnél, ugyanannyi többletgőz tartozik. A diagramon ez egy egyenes.",
+        "slope": "Ennyire meredek az egyenes: meredek, ha sok a víz, nagy a légnyomás, és kevés a hő a gázban.",
+        "efficiency": "Ebben különbözik a két gép. Ami a gépet előre hajtja, az hőként hiányzik a gázból; a víz ugyanannyi. Az elején G értéke az A gépnél 1,58 Pa/K, a B gépnél 1,76 Pa/K.",
+        "curve": "A hideg levegő sokkal kevesebb gőzt tud befogadni, mint a meleg, és ez a határ egy görbe. Az egyenes útközben átlépheti, noha sem a forró gáz, sem a hideg levegő nem telített. Ekkor cseppek keletkeznek, mint a lehelettől egy téli napon.",
+        "touch": "A legmelegebb levegőben, amelyben ez még éppen elég, az egyenes egy pontban érinti a görbét. Ez Schmidt és Appleman kritériuma.",
+        "limit": "Az elején a levegő −49,7 °C-os. Az A gépnek −50,2 °C vagy kevesebb kellene, a B gépnek −49,1 °C is elég.",
+        "ice": "A cseppek hamar megfagynak. Jég felett a levegő hamarabb telített, mint víz felett: itt 61 % nedvességnél. Ha szárazabb, a jég újra elpárolog. Ha nedvesebb, a csík megmarad, és jege a környező levegő vízgőzéből növekszik."
+      },
+      "computed": {
+        "intro": "Azt, hogy a gáz milyen gyorsan hígul, több mint 70 gázcsóván való áthaladáskor mérték: egy másodperc után 1 kg üzemanyag gáza 7000 kg levegővel keveredett el, tíz után 44 000 kg-mal.",
+        "thinning": "Ennyivel melegebb a keverék a levegőnél t idő után. Egy másodperc után az A gépnél ez még 4,7 °C.",
+        "crossings": "Azt, hogy az egyenes hol metszi a két telítési görbét, egy szakasz ismételt felezése adja meg. A görbék Sonntag képleteit követik. Ilyen hideg folyékony vízre ezek bizonytalanok: −60 °C-on a használatos képletek egy régebbi, összehasonlításul vett képlethez, Goff és Gratch képletéhez képest legfeljebb 6 %-kal kisebb és 3 %-kal nagyobb értéket adnak.",
+        "measured": "Schumann, Busen és Plohr két négyhajtóműves gépet repültetett szárny szárny mellett, 23 és 31 %-os hatásfokkal. 80 m magasságkülönbségen át csak a takarékosabb húzott csíkot. A levegő ott kilométerenként 12 °C-kal lett hidegebb; a szabványos légkörre 200 m-t adnak meg. A modell szerint ez körülbelül 100 m és 212 m.",
+        "left_out": "Nincs benne az az idő, amely a cseppek és a jég növekedéséhez és elpárolgásához kell, az örvények süllyedése, a fagyáskor felszabaduló hő, és az sem, hogy a gázcsóva középen nedvesebb, mint a szélén. A csík kezdete és vége ezért becslés, a vége inkább túl korai: száraz levegőben másodpercektől percekig tartó csíkokat figyelnek meg, egy és több tíz kilométer között a gép mögött."
+      },
+      "sweet": {
+        "answer": "A repülőgép akkor húz csíkot, ha a levegő elég hideg, és a takarékosabb húz előbb. Az üzemanyag hőjéből a B gép gázában 69 %, az A gépében 77 % marad, ugyanannyi víz mellett. Ezért a B gép egyenese meredekebb, és átlépi azt a határt, amely alatt az A gépé még megmarad.",
+        "caption": "Gőznyomás Pa-ban. A gáz a saját egyenesén jobbról fentről fut le a pontig, a levegőig ebben a magasságban. A görbe felett cseppek keletkeznek.",
+        "height": "Feljebb hidegebb van, ezért a csík csak bizonyos magasságtól jelenik meg: az elején a B gépnél 9,84 km-től, az A gépnél 10,05 km-től. Még feljebb újra megszűnik. 11 km-től a levegő már nem hidegebb, csak ritkább, és az egyenes laposabb lesz: egészen száraz szabványos levegőben a sáv 30 %-os hatásfoknál 10,2 és 13,8 km között van.",
+        "frugal": "A takarékosabb hajtóművek tehát gyakrabban húznak csíkot. Ha a hatásfok 30-ról 50 %-ra nő, a modellben 670 m-rel lejjebb kezdik.",
+        "weather": "A csík a levegőről is elárul valamit: ha gyorsan eltűnik, a levegő száraz. Ha megmarad, jég felett telített. Az utasszállítók repülési idejük mintegy 15 %-át ilyen levegőben töltik.",
+        "link_mirror": "Ugyanez a határ egy hideg üvegen:",
+        "link_engine": "Hogyan lesz a hajtómű hőjéből tolóerő:"
+      },
+      "symbols": {
+        "e": "Gőznyomás a keverékben",
+        "eL": "Gőznyomás a levegőben",
+        "G": "Minden fokkal érkező gőznyomás",
+        "T": "A keverék hőmérséklete",
+        "TL": "A levegő hőmérséklete",
+        "E": "Víz egy kilogramm üzemanyagból, 1,223",
+        "p": "Légnyomás",
+        "cp": "Hő, amely 1 kg levegőt 1 °C-kal melegít, 1004",
+        "eps": "Egy vízmolekula tömege a levegő átlagához képest, 0,622",
+        "Q": "Hő egy kilogramm üzemanyagból, 43,2 millió",
+        "eta": "Hatásfok: a hőnek a gépet előre hajtó része",
+        "eW": "Gőznyomás, amelynél a levegő víz felett telített",
+        "TB": "Hőmérséklet, ahol az egyenes érinti a görbét",
+        "N": "Egy kilogramm üzemanyag gázával elkeveredett levegő",
+        "t": "A hajtómű óta eltelt idő"
+      }
+    },
+    "checks": {
+      "cases": {
+        "contrail": {
+          "low_wet": {
+            "title": "Csíkok telített levegőben: 8,2 km-től",
+            "setting": "Szabványos légkör, 100 % nedvesség, az A gép hatásfoka 30 %.",
+            "reads": "A magasság, amelytől az A gép csíkot húz.",
+            "why": "A határt ellenőrzi a legnedvesebb levegőben. A forrás 8,2 km-t ad, a modell 8,24 km-t, 1 % megengedett."
+          },
+          "low_dry": {
+            "title": "Csíkok egészen száraz levegőben: 10,2 km-től",
+            "setting": "Szabványos légkör, 0 % nedvesség, az A gép hatásfoka 30 %.",
+            "reads": "A magasság, amelytől az A gép csíkot húz.",
+            "why": "Ugyanezt a határt ellenőrzi a másik végén. A modell 10,19 km-t ad, 0,5 % megengedett."
+          },
+          "apart": {
+            "title": "23 és 31 % hatásfok: 200 m",
+            "setting": "Szabványos légkör, 40 % nedvesség.",
+            "reads": "Mennyivel lejjebb kezdi a B gép, mint az A gép.",
+            "why": "A hatásfok szerepét ellenőrzi. A forrás értéke kerekített, és nem ad meg nedvességet. A modell 212 m-t ad, 8 % megengedett."
+          },
+          "future": {
+            "title": "30 és 50 % hatásfok: 700 m",
+            "setting": "Szabványos légkör, 40 % nedvesség.",
+            "reads": "Mennyivel lejjebb kezdi a B gép, mint az A gép.",
+            "why": "A hatásfok nagy lépését ellenőrzi. A forrás szerint „körülbelül 700 m”, a modell 670 m-t ad, 8 % megengedett."
+          },
+          "slope": {
+            "title": "Az egyenes 11 km-en: 1,477 Pa/K",
+            "setting": "11 km magasság, az A gép hatásfoka 30 %.",
+            "reads": "Milyen meredek az A gép egyenese. Ettől függ, milyen hidegnek kell lennie.",
+            "why": "A meredekséget ellenőrzi kézi számítással, a táblázat légnyomásával.",
+            "step": "1,223 · 22 632 · 1004 / (0,622 · 43 200 000 · 0,7) = 1,477."
+          },
+          "gone": {
+            "title": "Száraz levegőben 4,1 s után eltűnik",
+            "setting": "11 km magasság, −56,5 °C, 0 % nedvesség, az A gép hatásfoka 30 %.",
+            "reads": "Mikor tűnt el az A gép csíkja.",
+            "why": "A csík végét ellenőrzi egy másik képlettel a jég feletti gőznyomásra, Murphy és Koop képletével. 1 % megengedett.",
+            "step": "Ha a levegőben nincs gőz, a csík ott ér véget, ahol G · ΔT egyenlő a jég feletti gőznyomással. Ez a ΔT próbálgatással, az idő a mért hígulásból: 4,07 s."
+          }
+        }
+      },
+      "symbols": {
+        "contrail_z": "Magasság",
+        "contrail_TG": "A legmelegebb levegő, amelyben csík keletkezik",
+        "contrail_U": "A levegő nedvessége víz felett",
+        "contrail_dz": "Ennyivel lejjebb kezdi a takarékosabb",
+        "contrail_etas": "A két gép hatásfoka",
+        "contrail_eE": "Gőznyomás, amelynél a levegő jég felett telített",
+        "contrail_dT": "Mennyivel melegebb még a keverék a levegőnél",
+        "contrail_G": "Minden fokkal érkező gőznyomás",
+        "contrail_TL": "A levegő hőmérséklete",
+        "contrail_Q": "Hő egy kilogramm üzemanyagból, 43,2 millió",
+        "contrail_cp": "Hő, amely 1 kg levegőt 1 °C-kal melegít, 1004",
+        "contrail_eta": "Hatásfok: a hőnek a gépet előre hajtó része",
+        "contrail_E": "Víz egy kilogramm üzemanyagból, 1,223",
+        "contrail_p": "Légnyomás",
+        "contrail_eps": "Egy vízmolekula tömege a levegő átlagához képest, 0,622",
+        "contrail_t": "A hajtómű óta eltelt idő"
+      }
+    }
+  }
+}

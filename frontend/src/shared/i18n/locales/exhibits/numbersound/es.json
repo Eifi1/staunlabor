@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "numbersound": {
+      "at": {
+        "plug": "En 1987 salió a la venta un conector que hacía sonar un PC a través del puerto de la impresora. Dentro había poco más que unas cuantas resistencias, dispuestas como una escalera. Pronto muchos se lo soldaron ellos mismos.",
+        "page": "Aquí hay una escalera así. Ocho interruptores fijan un número, cada uno a 5 V o a 0 V. El número se convierte en una tensión, y la tensión empuja la membrana de un altavoz. Si los números se suceden bastante rápido, forman un tono."
+      },
+      "view_ladder": "La escalera de resistencias con un interruptor por cada cifra binaria; a la izquierda, el altavoz",
+      "view_tone": "La tensión de salida a lo largo del tiempo: el tono en escalones y el tono liso",
+      "view_worth": "El interruptor más alto de cuatro junto a los otros tres: 8 frente a 4 + 2 + 1",
+      "scene": {
+        "number": "Número {{number}}"
+      },
+      "chart": {
+        "axis_volts": "tensión (V)",
+        "axis_time": "{{numbers}} números en {{ms}} ms",
+        "caption": "Un tono de 440 Hz tal como sale de la escalera: cada tensión se mantiene hasta que llega el número siguiente. A trazos, el tono liso. El punto es el número de los interruptores; un número puesto a mano es una línea horizontal."
+      },
+      "trick": {
+        "alone": "El más alto de cuatro interruptores",
+        "others": "Los otros tres juntos",
+        "caption": "Cuatro interruptores: el más alto vale 8; los otros tres juntos, 7. Falta exactamente un escalón."
+      },
+      "play": {
+        "title": "Poner un número en la escalera",
+        "hint": "Ponga un número con los interruptores o deje pasar con ▶ los números de un tono, muy ralentizados. Con el sonido activado lo oye a velocidad normal.",
+        "caption": "A la izquierda el altavoz; al lado, la escalera. Cada interruptor toca a la izquierda la tensión de un 1 o a la derecha 0 V. Debajo están su cifra y lo que vale. El movimiento de la membrana solo está insinuado.",
+        "switches": "Interruptores",
+        "switch": "Interruptor {{worth}}",
+        "sound_hint": "«Liso» es el tono puro de 440 Hz; «Escalones», el mismo tono desde su escalera; «Melodía», un canon desde su escalera.",
+        "sounds": {
+          "smooth": "Liso",
+          "steps": "Escalones",
+          "tune": "Melodía"
+        },
+        "number": "Número",
+        "number_hint": "Lo que suman los interruptores.",
+        "bits": "Cifras binarias",
+        "bits_hint": "Los interruptores que tiene la escalera. Cada uno más duplica el número de escalones.",
+        "off": "Error de la resistencia más alta",
+        "off_hint": "Cuánto se aparta de 2R la resistencia del interruptor más alto, el primero por la izquierda. Todas las demás son exactas.",
+        "reference": "Tensión de un 1",
+        "reference_hint": "La que recibe el interruptor cuando su cifra es 1.",
+        "voltage": "En la salida",
+        "levels": "Valores posibles",
+        "step": "Un escalón, resistencias exactas",
+        "jump": "Paso a la cifra más alta",
+        "lead": "Tono sobre el resto",
+        "status": {
+          "output": "Número {{number}}, en binario {{binary}}: {{volts}} V en la salida.",
+          "even": "Un escalón son {{step}} mV.",
+          "rises": "De {{below}} a {{half}} la tensión sube {{jump}} mV en vez de {{step}} mV.",
+          "falls": "De {{below}} a {{half}} la tensión baja {{jump}} mV en vez de subir {{step}} mV."
+        }
+      },
+      "model": {
+        "intro": "Un número en el ordenador es una fila de ceros y unos. Cada una de esas cifras es aquí un interruptor: para un 1 conecta 5 V; para un 0, solo 0 V. Las resistencias dan a cada cifra el peso que tiene en el número.",
+        "voltage": "La tensión de salida crece en proporción al número D. Un escalón es la tensión U de un 1 dividida por la cantidad de valores posibles. D suma los interruptores que están en 1, cada uno con su potencia de dos.",
+        "numbers": "El número 200 es 128 + 64 + 8, en binario 11001000. La salida está entonces a 3,906 V. Con ocho cifras hay 256 valores, cada uno 19,5 mV por encima del anterior.",
+        "rounding": "Un tono es una vibración. Para un tono de 440 Hz la página toma 11 025 veces por segundo la altura de la vibración y anota el escalón en que cae el valor. Lo que es más fino que un escalón se pierde. Ese error de redondeo se oye como un soplido o un zumbido.",
+        "rule": "Una aproximación para un tono que aprovecha todos los escalones: cada cifra más lo eleva unos 6 dB más sobre su error de redondeo.",
+        "decibels": "Calculado, son 49,8 dB con ocho cifras, 25,6 dB con cuatro y 6,3 dB con una sola. Con una cifra la tensión solo salta entre dos valores.",
+        "crossing": "Esto es lo que cambia la tensión cuando la cifra más alta releva a todas las demás; con ocho cifras, de 127 a 128. Por debajo de cero significa que baja. ε es el error de la resistencia más alta, 0,01 para un uno por ciento de más.",
+        "off": "En el modelo, si la resistencia más alta es un 1 % demasiado grande, la tensión baja 5,2 mV de 127 a 128 en vez de subir 19,5 mV. El límite está justo por debajo del 0,8 %. Con un 5 % de más el tono queda solo 36,3 dB sobre el resto, menos que con seis cifras y resistencias exactas (37,7 dB).",
+        "covox": "El conector de 1987 se llamaba Covox Speech Thing. Su patente menciona ocho resistencias de 200 y siete de 100 kΩ, más un condensador que suaviza los escalones, y sostiene que no hacen falta resistencias de precisión. Su escalera termina de forma algo distinta a la que se calcula aquí. En este modelo los escalones conservan su orden solo mientras la más alta no sea demasiado grande. Hoy estos convertidores están casi siempre en un chip, y muchos se construyen de otro modo."
+      },
+      "computed": {
+        "folded": "La página no usa la fórmula de arriba, para que en la escalera pueda haber también una resistencia errónea. Empieza por el extremo lejano: todo lo que hay detrás de un nudo se puede sustituir por una sola tensión v tras una sola resistencia r; es el teorema de Thévenin. Luego se añade el interruptor siguiente, y así hasta la salida.",
+        "fold": "Un paso: a v y r se une el interruptor con su resistencia s, y después la R hasta el nudo siguiente. Tras el interruptor más alto ya no hay esa R.",
+        "tone": "Para los decibelios la página toma 2205 números, exactamente 88 ciclos; después todo se repite. Extrae de las tensiones el tono puro y compara su potencia con la de todo lo que queda. La parte constante de la tensión no cuenta.",
+        "sound": "Para la escucha la página mantiene cada tensión hasta que llega el número siguiente, como la escalera. Ese mantenimiento añade un tono secundario a 10 585 Hz, aunque todos los escalones sean exactos. Un filtro lo atenúa, como tras un convertidor real; los decibelios de la página no lo incluyen. La melodía es el comienzo de «Frère Jacques».",
+        "left_out": "Se omite: los breves picos de tensión al conmutar, la resistencia de los propios interruptores, los errores de las demás resistencias, el amplificador y el altavoz. En el modelo el amplificador no toma corriente de la escalera."
+      },
+      "sweet": {
+        "answer": "Un número se convierte en una tensión, la tensión mueve una membrana, y muchos números en rápida sucesión son un tono. El truco está en el primer paso: cada cifra debe aportar la mitad que la de su izquierda. Bastan dos clases de resistencias, porque vista desde cualquier nudo el resto de la escalera tiene la misma resistencia 2R, por muchos peldaños que sigan.",
+        "same": "Dos resistencias iguales de 2R en paralelo, la del interruptor y todo el resto detrás, actúan como una R. Con la R hasta el nudo siguiente vuelven a ser 2R.",
+        "halves": "Por eso la aportación de un interruptor se reduce a la mitad en cada nudo más de camino a la salida. Con 5 V el más alto aporta 2,5 V; el siguiente, 1,25 V; el tercero, 0,625 V.",
+        "worth": "El interruptor más alto debe aportar exactamente un escalón más que todos los demás juntos. Con ocho cifras son 128 frente a 127, menos de un uno por ciento de diferencia. Así de exacta debe ser la resistencia más alta; en la más baja un 1 % casi no se nota.",
+        "links": "Con qué frecuencia hay que medir, cómo la corriente se vuelve sonido y cómo suman los interruptores:"
+      },
+      "symbols": {
+        "V": "tensión en la salida",
+        "U": "tensión de un 1",
+        "n": "número de cifras binarias",
+        "D": "el número puesto",
+        "b": "cifra k: 0 o 1",
+        "k": "posición de la cifra; la más baja es 0",
+        "L": "distancia del tono a su error de redondeo",
+        "jump": "paso de la tensión a la cifra más alta",
+        "off": "error de la resistencia más alta, como fracción",
+        "v": "tensión equivalente antes y después del paso",
+        "r": "resistencia equivalente antes y después del paso",
+        "s": "resistencia del interruptor, 2R",
+        "b1": "cifra de este interruptor: 0 o 1",
+        "R": "la menor de las dos resistencias"
+      }
+    },
+    "checks": {
+      "cases": {
+        "numbersound": {
+          "highest": {
+            "title": "Lo máximo con cinco cifras: 3,197 V",
+            "setting": "Cinco cifras, todas en 1, es decir, el número 31; un 1 tiene 3,3 V.",
+            "reads": "Wikipedia: con cinco cifras y 3,3 V la tensión está entre 0 y 3,3 · 31/32 = 3,196875 V.",
+            "why": "Comprueba toda la escalera con cada interruptor en 1. La página calcula nudo por nudo, no con la fórmula. Se admite 10⁻⁹."
+          },
+          "step": {
+            "title": "Un escalón: 0,103 V",
+            "setting": "Cinco cifras, solo la más baja en 1; un 1 tiene 3,3 V.",
+            "reads": "Wikipedia: el escalón con cinco cifras y 3,3 V es 3,3 · 1/32 = 0,103125 V.",
+            "why": "Comprueba el interruptor del extremo lejano, cuya aportación se reduce a la mitad en cada nudo. Se admite 10⁻⁹."
+          },
+          "rule": {
+            "title": "Ocho cifras: 49,8 dB frente a 49,9",
+            "setting": "Ocho cifras, todas las resistencias exactas, como al principio.",
+            "reads": "Wikipedia: para un tono sinusoidal a plena amplitud el error de redondeo queda unos 1,761 + 6,02 · Q dB más abajo, con Q cifras. Para 8 son 49,92 dB.",
+            "why": "Comprueba la distancia del tono al resto frente a la aproximación. Se admite un 0,4 %: esta supone el error repartido por igual en el escalón; la página suma los errores reales."
+          },
+          "per_digit": {
+            "title": "Una cifra más: 6,05 dB frente a 6,02",
+            "setting": "Siete cifras y luego ocho; se ponen siete.",
+            "reads": "Wikipedia: una cifra más cambia la relación de potencias por un factor 4, es decir, 10 · log₁₀ 4, unos 6 dB.",
+            "why": "Comprueba la ganancia de la séptima cifra a la octava. Se admite un 1 %, pues la fuente dice aproximadamente."
+          },
+          "one_digit": {
+            "title": "Una sola cifra: 6,31 dB",
+            "setting": "Un solo interruptor, en 1.",
+            "reads": "Wikipedia: en una onda cuadrada todos los armónicos juntos tienen √(π²/8 − 1) veces el fundamental, un 48,3 %. Se compara la potencia de un tono sinusoidal con la de todo lo que queda.",
+            "why": "Comprueba cómo separa la página el tono del resto, con una onda cuyo resto se conoce. Se admite 10⁻⁵, pues toma 2205 números y no todos los instantes.",
+            "step": "Con una cifra solo hay dos tensiones y el tono se vuelve una onda cuadrada. La relación de potencias es el cuadrado de 1/0,483, es decir, 1/(π²/8 − 1); diez veces su logaritmo decimal son 6,31 dB."
+          },
+          "crossing": {
+            "title": "Un uno por ciento de más: 128 queda bajo 127",
+            "setting": "Ocho cifras, 5 V, la resistencia más alta un 1 % demasiado grande, el número 128.",
+            "reads": "Wikipedia: pequeños errores en las resistencias de las cifras más altas pueden tapar por completo la aportación de las más bajas. Entonces la tensión puede bajar en vez de subir en los grandes pasos, como de 01111 a 10000.",
+            "why": "Comprueba el paso de 127 a 128 con una resistencia errónea: −5,247 mV. Se admite 10⁻⁹.",
+            "step": "Sin el interruptor más alto, el resto de la escalera es una tensión tras 2R: cero con 128 y 127/128 de 5 V con 127. El más alto se une a través de 2,02R, con 5 V en 128 y cero en 127. Los dos divisores dan 5 · 2/4,02 y 5 · 127/128 · 2,02/4,02 V."
+          }
+        }
+      },
+      "symbols": {
+        "numbersound_U": "tensión de un 1",
+        "numbersound_n": "número de cifras binarias",
+        "numbersound_V": "tensión en la salida",
+        "numbersound_D": "el número puesto",
+        "numbersound_L": "distancia del tono al resto",
+        "numbersound_dV": "un escalón de la tensión",
+        "numbersound_Ln": "distancia del tono al resto con n cifras",
+        "numbersound_jump": "paso de la tensión de 127 a 128"
+      }
+    }
+  }
+}

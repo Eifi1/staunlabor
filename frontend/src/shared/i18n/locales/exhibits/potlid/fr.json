@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "potlid": {
+      "at": {
+        "kitchen": "Deux casseroles égales, avec autant d’eau, sont posées sur deux plaques égales. L’une a un couvercle. Les deux plaques chauffent l’eau puis la gardent chaude, comme pour une cuisson à petit feu, juste sous l’ébullition.",
+        "page": "Sous chaque casserole, on lit la chaleur que la plaque donne en ce moment, celle qu’elle a donnée jusqu’ici et l’eau qui s’est évaporée. Une horloge tourne pendant quatre-vingt-dix minutes."
+      },
+      "view_pots": "Deux casseroles égales en coupe sur des plaques rougeoyantes, celle de gauche ouverte avec de la vapeur qui monte, celle de droite avec un couvercle",
+      "view_hob": "Graphique : chaleur de chaque plaque pendant quatre-vingt-dix minutes ; les deux chauffent autant, puis la casserole ouverte demande bien plus que l’autre",
+      "view_keep": "Graphique : chaleur nécessaire de 40 à 98 °C ; sans couvercle, elle monte de plus en plus vite, presque uniquement à cause de la vapeur ; avec couvercle, elle reste faible",
+      "play": {
+        "title": "Deux casseroles, un couvercle",
+        "hint": "Laissez passer le temps et observez ce que donnent encore les plaques quand l’eau est assez chaude. Choisissez ensuite une température plus basse.",
+        "minutes": "Temps",
+        "hold_c": "Garder l’eau à",
+        "hold_c_hint": "Jusqu’à 98 °C : dès que l’eau bout à gros bouillons, ce calcul ne vaut plus.",
+        "heat_w": "Puissance maximale de la plaque",
+        "heat_w_hint": "C’est ce qui arrive dans la casserole. La cuisinière consomme plus d’électricité.",
+        "diameter_cm": "Diamètre des casseroles",
+        "height_cm": "Hauteur des casseroles",
+        "fill_pct": "Remplissage",
+        "caption": "En haut, la température de l’eau ; en bas, en gras, la chaleur que la plaque donne maintenant. Les casseroles et le niveau d’eau sont à l’échelle. La vapeur et le rougeoiement indiquent seulement si c’est beaucoup ou peu.",
+        "chart_caption": "Chaleur de la plaque en W. L’aire sous chaque ligne est toute la chaleur que la casserole a reçue. Le trait vertical est l’horloge.",
+        "status": {
+          "start": "Les deux casseroles contiennent autant d’eau à 20 °C. Combien de chaleur en moins faut-il avec le couvercle pour rester à {{hold}} °C ?",
+          "heating": "Après {{time}} min : sans couvercle {{open}} °C, avec couvercle {{covered}} °C. Les deux plaques donnent encore tout.",
+          "lid": "Après {{time}} min : sans couvercle {{open}} °C, avec couvercle {{covered}} °C. Sous la casserole couverte, {{keeps}} W suffisent maintenant ; l’autre plaque donne encore tout.",
+          "both": "Après {{time}} min : les deux casseroles restent à {{hold}} °C. Avec couvercle, il faut {{keeps}} W, sans couvercle {{needs}} W, soit {{times}} fois plus.",
+          "weak": "Après {{time}} min : sans couvercle {{open}} °C, avec couvercle {{covered}} °C. La casserole ouverte n’atteint jamais {{hold}} °C : elle y perdrait {{needs}} W, plus que ce que donne la plaque."
+        },
+        "tiles": {
+          "vapour": "Ouverte : avec la vapeur",
+          "surface": "Ouverte : par la surface de l’eau",
+          "lid": "Couverte : par le couvercle",
+          "wall": "Les deux : par la paroi",
+          "litres": "Eau par casserole",
+          "saved": "Économisé jusqu’ici"
+        }
+      },
+      "scene": {
+        "open": "sans couvercle",
+        "covered": "avec couvercle",
+        "used": "{{n}} Wh jusqu’ici",
+        "lost": "{{n}} g évaporés"
+      },
+      "chart": {
+        "axis_time": "temps en minutes",
+        "axis_water": "température de l’eau en °C",
+        "vapour": "dont avec la vapeur"
+      },
+      "model": {
+        "intro": "Une casserole qui garde sa température perd à chaque seconde autant de chaleur que la plaque lui en donne. La chaleur nécessaire pour la garder chaude est donc simplement la somme des pertes.",
+        "balance": "La chaleur quitte la casserole de trois façons : avec la vapeur, par le haut vers l’air et par rayonnement, et par la paroi.",
+        "shares": "Dans la casserole du début, à 90 °C et sans couvercle, ce sont 308 W avec la vapeur, 39 W par la surface de l’eau et 38 W par la paroi. Chaque kilogramme d’eau qui s’évapore emporte 2,28 MJ, et en une heure la casserole ouverte en perd presque un demi.",
+        "vapour": "L’eau s’évapore d’autant plus vite que l’air juste au-dessus de la surface contient plus de vapeur que l’air de la pièce.",
+        "steep": "Cette quantité monte très vite avec la température : la pression de vapeur est de 7,4 kPa à 40 °C et de 70 kPa à 90 °C. L’air chaud et humide est en outre plus léger et monte plus vite. À 90 °C, la vapeur emporte donc 16 fois plus de chaleur qu’à 40 °C.",
+        "lid": "Le couvercle retient la vapeur. Elle s’y condense, lui cède sa chaleur et retombe en gouttes. On ne perd presque plus que ce que le couvercle chaud et la paroi cèdent à la pièce. Avec le peu de vapeur qui s’échappe quand même, cela fait 59 W.",
+        "heating": "Pendant le chauffage, le couvercle aide peu. L’eau est longtemps trop froide pour beaucoup s’évaporer, et la plaque donne bien plus que ce qui se perd : 11,3 au lieu de 12,3 minutes."
+      },
+      "computed": {
+        "intro": "Les pertes ne dépendent que de la température de l’eau et de la forme de la casserole. Pour l’évaporation, il existe une formule que Bower et Saylor ont mesurée sur des bacs d’eau tiède dans l’air calme :",
+        "sherwood": "C’est la vitesse à laquelle l’air qui monte emporte la vapeur. Les mesures portaient sur de l’eau à 43 °C environ au plus ; ici, la formule est prolongée jusqu’à 98 °C.",
+        "rayleigh": "Le nombre de Rayleigh dit ce que vaut la poussée de l’air chaud et humide face à sa viscosité.",
+        "others": "Le même air emporte aussi de la chaleur ; la même formule sert pour cela, et aussi au-dessus du couvercle, là sans vapeur. À la paroi, c’est la formule de Churchill et Chu pour une plaque verticale. L’eau rayonne avec une émissivité de 0,95, l’acier poli avec 0,075.",
+        "warming": "Ce que la plaque donne en plus des pertes chauffe l’eau. Le calcul avance par pas de 30 s. Quand l’eau est assez chaude, la plaque ne donne plus que les pertes.",
+        "measured": "Olamide Opadokun l’a mesuré en 2019 à l’Iowa State University. Pour une casserole de 28 cm à 90 °C, sa cuisinière demandait 865 W sans couvercle et 217 W avec, son plus bas niveau : quatre fois plus. Avec le rendement de 83 % qu’elle suppose, 718 et 180 W arrivaient dans la casserole. Le modèle donne 773 et 141 W, soit 5,5 fois plus. Les mesures plus anciennes qu’elle cite vont de 2 à 6,75 fois.",
+        "assumed": "On suppose une pièce à 20 °C et 50 % d’humidité, de l’eau à 20 °C, un couvercle aussi chaud que l’eau et qu’il laisse échapper un centième de la vapeur. Dans les essais d’Opadokun, c’était en moyenne environ un centième ou moins.",
+        "left_out": "Non calculés : l’ébullition, un couvercle entrouvert, les courants d’air et la hotte, les aliments et le sel dans l’eau, la chaleur que prend la casserole elle-même et ce que la cuisinière perd à côté. Non plus : que, près de l’ébullition, la vapeur s’entraîne elle-même, ce qui augmenterait nettement la perte ; que la surface est un peu plus froide que l’eau et que le bord de la casserole l’abrite, ce qui la réduit. Les valeurs à 98 °C sont donc les plus incertaines."
+      },
+      "sweet": {
+        "answer": "Dans le modèle, le couvercle économise, à 90 °C, 85 % de la chaleur qui garde chaude la casserole du début : 59 au lieu de 386 W. Olamide Opadokun a mesuré 75 % sur une casserole plus grande ; des mesures plus anciennes qu’elle cite donnaient 85 % à 90 °C. Comme il faut aussi la chauffer, c’est la moitié en tout après une heure : 283 au lieu de 563 Wh. Plus l’eau est chaude, plus il rapporte dans le modèle : à 40 °C, la casserole ouverte demande 3 fois plus, à 98 °C 7,7 fois.",
+        "caption": "Chaleur en W qu’il faut à votre casserole pour rester à chaque température. L’aire est la part de la vapeur pour la casserole ouverte, le trait vertical votre température.",
+        "boil": "Mais le couvercle n’économise que si l’on baisse la plaque. Quand l’eau bout à gros bouillons, tout ce que la plaque donne en trop part en vapeur, avec ou sans couvercle. Dans une série de mesures de 1979, il ne changeait presque plus rien à 100 °C.",
+        "quick": "Il n’accélère guère le chauffage non plus : dans les essais d’Opadokun, la durée diminuait de 3,6 à 11,7 %, dans le modèle de 8 %.",
+        "link_pressure": "Ce qui se passe quand le couvercle enferme toute la vapeur, on le voit dans",
+        "link_tower": "Là où l’évaporation est voulue, parce qu’elle refroidit :"
+      },
+      "symbols": {
+        "P": "Chaleur que la plaque donne à la casserole par seconde",
+        "PhiV": "Perte avec la vapeur",
+        "PhiO": "Perte par le haut : surface de l’eau ou couvercle",
+        "PhiW": "Perte par la paroi",
+        "L": "Chaleur qu’emporte un kilogramme d’eau qui s’évapore",
+        "A": "Surface de l’eau",
+        "beta": "Vitesse à laquelle la vapeur est emportée",
+        "rhoS": "Vapeur dans l’air juste au-dessus de l’eau",
+        "rhoR": "Vapeur dans l’air de la pièce",
+        "D": "Coefficient de diffusion de la vapeur dans l’air",
+        "d": "Diamètre de la casserole",
+        "Sc": "Nombre de Schmidt, 0,60",
+        "Ra": "Nombre de Rayleigh",
+        "g": "Accélération de la pesanteur",
+        "dRho": "Différence de densité entre l’air de la pièce et l’air humide près de l’eau",
+        "rho": "Densité moyenne des deux",
+        "nu": "Viscosité cinématique de l’air",
+        "a": "Diffusivité thermique de l’air",
+        "m": "Masse de l’eau",
+        "c": "Chaleur par kilogramme d’eau et par degré, 4184",
+        "T": "Température de l’eau",
+        "t": "Temps",
+        "Phi": "Toutes les pertes à cette température"
+      }
+    },
+    "checks": {
+      "cases": {
+        "potlid": {
+          "heat_open": {
+            "title": "2,8 litres sans couvercle : 1189 s jusqu’à 90 °C",
+            "setting": "Casserole de 20 cm, 2,79 litres, 800 W dans la casserole.",
+            "reads": "Le temps qu’il faut à la casserole ouverte pour atteindre 90 °C.",
+            "why": "Vérifie le chauffage avec une mesure. La cuisinière consommait 966 W ; 83 % font 802 W. Le modèle met 1228 s ; 4 % sont admis."
+          },
+          "heat_lid": {
+            "title": "2,8 litres avec couvercle : 1050 s jusqu’à 90 °C",
+            "setting": "La même casserole avec couvercle, 800 W dans la casserole.",
+            "reads": "Le temps qu’il faut à la casserole couverte pour atteindre 90 °C.",
+            "why": "Vérifie que le couvercle gagne autant de temps que mesuré. Le modèle met 1056 s ; 3 % sont admis."
+          },
+          "keep_open": {
+            "title": "Rester à 90 °C sans couvercle : 718 W",
+            "setting": "Casserole de 28 cm, à moitié pleine, 90 °C, après 83 minutes.",
+            "reads": "La chaleur qu’il faut maintenant à la casserole ouverte.",
+            "why": "Vérifie la somme des pertes. La cuisinière n’a que peu de niveaux et son rendement est supposé ; 10 % sont donc admis.",
+            "step": "La cuisinière consommait 865 W. 0,83 · 865 W = 718 W."
+          },
+          "keep_lid": {
+            "title": "Rester à 90 °C avec couvercle : 180 W",
+            "setting": "La même casserole avec couvercle.",
+            "reads": "La chaleur qu’il faut maintenant à la casserole couverte.",
+            "why": "Vérifie les pertes sans vapeur. La cuisinière était à son plus bas niveau et l’eau chauffait encore de 1 °C au plus ; il fallait donc plutôt moins. 25 % sont admis.",
+            "step": "La cuisinière consommait 217 W. 0,83 · 217 W = 180 W."
+          },
+          "lost": {
+            "title": "Eau évaporée : 897 g",
+            "setting": "Casserole de 28 cm, à moitié pleine, chauffage puis 45 minutes à 90 °C.",
+            "reads": "L’eau que la casserole ouverte a perdue.",
+            "why": "Vérifie l’évaporation. Le travail ne dit pas si la perte pendant le chauffage compte ; ici, elle compte. Sans elle, le modèle serait 21 % trop bas. 5 % sont admis."
+          },
+          "vapour": {
+            "title": "La vapeur à 90 °C : 311 W",
+            "setting": "Casserole de 20 cm, eau à 90 °C.",
+            "reads": "La perte avec la vapeur.",
+            "why": "Vérifie la formule de l’évaporation avec des valeurs de tables au lieu d’équations. 2 % sont admis.",
+            "step": "Table : 0,4235 kg/m³ de vapeur à 90 °C, 0,0087 dans la pièce. Ra = 7,8 · 10⁷, β = 0,0105 m/s, surface 0,0314 m², 2,283 MJ/kg."
+          }
+        }
+      },
+      "symbols": {
+        "potlid_P": "Chaleur que la plaque donne à la casserole par seconde",
+        "potlid_PhiV": "Perte avec la vapeur",
+        "potlid_L": "Chaleur qu’emporte un kilogramme d’eau qui s’évapore",
+        "potlid_m": "Masse de l’eau",
+        "potlid_c": "Chaleur par kilogramme d’eau et par degré, 4184",
+        "potlid_T": "Température de l’eau",
+        "potlid_t": "Temps",
+        "potlid_Phi": "Toutes les pertes à cette température",
+        "potlid_PhiO": "Perte par le haut : surface de l’eau ou couvercle",
+        "potlid_PhiW": "Perte par la paroi",
+        "potlid_mV": "Eau évaporée",
+        "potlid_A": "Surface de l’eau",
+        "potlid_beta": "Vitesse à laquelle la vapeur est emportée",
+        "potlid_rhoS": "Vapeur dans l’air juste au-dessus de l’eau",
+        "potlid_rhoR": "Vapeur dans l’air de la pièce"
+      }
+    }
+  }
+}

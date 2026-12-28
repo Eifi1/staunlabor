@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "liftsafety": {
+      "at": {
+        "rope": "Une cabine d’ascenseur pend dans une gaine ouverte. Vous coupez le câble et la cabine tombe. En haut, une petite roue tourne avec elle, le limiteur de vitesse. Si elle va trop vite, elle bloque son propre câble fin.",
+        "wedge": "Au câble fin sont accrochés deux coins, à côté des rails. Ils restent en arrière pendant que la cabine continue de tomber, et se coincent entre la cabine et le rail. La grande image en montre un de près. Rendez-le plus raide jusqu’à ce qu’il ne tienne plus.",
+        "real": "Un vrai ascenseur pend à plusieurs câbles ; selon Wikipédia, chacun porte à lui seul la pleine charge et un quart de plus. Ici, tous cassent d’un coup, et le contrepoids ne compte plus non plus."
+      },
+      "view_scene": "Gaine d’ascenseur ouverte avec la cabine à son câble ou en chute ; à côté, de près, un coin entre rail et cabine",
+      "view_chart": "Vitesse de la cabine selon la hauteur de chute",
+      "view_trick": "Combien un coin presse plus fort qu’il n’est retenu, selon son angle",
+      "chart": {
+        "up": "vitesse (m/s)",
+        "across": "hauteur de chute (cm)",
+        "caption": "Toute la chute, le point est la cabine. Dans la bande colorée doit s’arrêter, selon la règle californienne, une cabine en pleine charge ; elle ne vaut pas pour une cabine plus légère."
+      },
+      "trick": {
+        "up": "presse tant de fois plus fort qu’il n’est retenu",
+        "across": "angle du coin",
+        "holds": "se tient tout seul",
+        "caption": "Pour un frottement de 0,2. À droite de la limite, le coin ne presse que tant que le câble du limiteur le retient ; plus il est près de la limite, plus il presse. À gauche, il n’a plus besoin du câble."
+      },
+      "play": {
+        "title": "Couper le câble",
+        "hint": "« Couper » fait tomber la cabine, au ralenti. Rendez ensuite le coin plus raide ou le frottement plus faible, et coupez encore une fois.",
+        "cut": "Couper",
+        "caption": "À gauche la gaine, à l’échelle en hauteur ; en tirets, le plancher de la cabine au début. À droite, de près, un coin (en couleur) entre rail et cabine : son angle est vrai, les traits du rail défilent plus lentement qu’en réalité. À droite du rail, le patin d’en face.",
+        "places": {
+          "start": "Comme au début",
+          "steep": "Coin raide",
+          "oily": "Rail huileux",
+          "empty": "Cabine vide"
+        },
+        "angle_deg": "Angle du coin",
+        "angle_deg_hint": "plus il est petit, plus le coin est mince",
+        "mu": "Frottement sur le rail",
+        "mu_hint": "coefficient de frottement ; sur un banc d’essai, on a mesuré 0,198 pour un matériau de frein",
+        "spring_kn": "Force du ressort",
+        "spring_kn_hint": "le plus fort qu’il presse un coin contre le rail",
+        "load_kg": "Charge",
+        "load_kg_hint": "personnes et bagages ; la cabine vide pèse 1000 kg",
+        "trip_m_s": "Le limiteur agit à",
+        "trip_m_s_hint": "en Californie, au plus 1,42 m/s pour un ascenseur qui roule à 1 m/s",
+        "grip": "Le coin se tient seul jusqu’à",
+        "press": "Force par coin",
+        "brake": "Force de freinage",
+        "weight": "Poids de la cabine",
+        "felt": "Poussée du sol, fois votre poids",
+        "drop": "Chute jusqu’à l’action du limiteur",
+        "slide": "Trajet depuis la prise",
+        "least": "Règle, au moins",
+        "most": "Règle, au plus",
+        "status": {
+          "ready": "Le câble tient. S’il casse, le limiteur agit après {{drop}} cm de chute.",
+          "falling": "{{cm}} cm, {{v}} m/s : la cabine tombe librement.",
+          "tripped": "{{cm}} cm, {{v}} m/s : le limiteur a bloqué son câble. Les coins restent en arrière et s’approchent du rail.",
+          "biting": "{{cm}} cm, {{v}} m/s : les coins touchent le rail et tendent le ressort.",
+          "braking": "{{cm}} cm, {{v}} m/s : le frein serre à fond. Le plancher pousse avec {{felt}} fois le poids.",
+          "failing": "{{cm}} cm, {{v}} m/s : les coins frottent, mais pas assez fort.",
+          "stopped": "Après {{cm}} cm et {{s}} s, la cabine est arrêtée. Le coin se tient tout seul.",
+          "stopped_helped": "Après {{cm}} cm et {{s}} s, la cabine est arrêtée. Seul, le coin ne tiendrait pas, il est trop raide : le câble du limiteur le retient.",
+          "bottom_slip": "En bas, sur l’amortisseur, à {{v}} m/s. Le coin est trop raide pour ce frottement : la pente le repousse, et il presse trop peu.",
+          "bottom_weak": "En bas, sur l’amortisseur, à {{v}} m/s. Les coins pressent autant que le ressort le permet, et ici cela ne suffit pas."
+        }
+      },
+      "model": {
+        "intro": "Dans le modèle, tous les câbles cassent au même instant et la cabine, d’abord au repos, tombe librement. Le limiteur agit dès qu’elle va trop vite. Il ne s’occupe pas du câble, seulement de la vitesse.",
+        "drop": "Voilà de combien la cabine est tombée quand elle atteint la vitesse v. À 1,42 m/s, c’est 10,3 cm.",
+        "wedge": "Le limiteur retient alors son câble, et avec lui les coins. La cabine tombe le long d’eux et sa pente les pousse contre le rail. Là, deux forces agissent sur le coin : le frottement du rail l’entraîne plus loin, la pente le repousse. Toutes deux croissent avec la pression. Ce n’est donc pas la force qui décide, mais l’angle.",
+        "bind": "Si le coin est assez mince, le frottement l’emporte : il s’enfonce tout seul et reste en place. Avec un coefficient de 0,2, cela vaut jusqu’à 11,3°.",
+        "steep": "S’il est plus raide, il ne presse qu’autant que le câble du limiteur peut le retenir. À 15°, une traction de 250 N donne une force de 3,7 kN, environ un dixième de celle du ressort.",
+        "spring": "Un coin qui s’enfonce tout seul presserait de plus en plus fort et arrêterait la cabine d’un coup sec. Il s’appuie donc sur un ressort : celui-ci limite la pression, et les coins glissent le long du rail jusqu’à l’arrêt.",
+        "brake": "Quatre faces frottent : les deux coins et les deux patins d’en face.",
+        "slowing": "Voilà la vitesse que la cabine perd chaque seconde. Si la force de freinage est plus petite que le poids, elle accélère malgré le frein.",
+        "numbers": "Avec les valeurs du début : après 12,7 cm, les coins touchent le rail, après 36,6 cm et 0,45 s, la cabine est arrêtée. Contre son poids de 17,7 kN agit une force de freinage de 28 kN ; le plancher pousse avec 1,6 fois le poids. Le même frein est plus dur pour une cabine vide : là, c’est 2,9 fois.",
+        "rule": "Dès le contact, la cabine glisse sur 23,9 cm. La règle californienne exige, pour cette vitesse et en pleine charge, entre 10,3 et 55,0 cm. Plus court serait trop dur : le trajet le plus court correspond à un freinage égal à l’accélération de la chute libre.",
+        "otis": "Elisha Otis présenta son ascenseur de sécurité à New York en 1854. Dans son brevet de 1861, des ressorts poussent deux cliquets dans des crémaillères dès que le câble ne tire plus. Cela répond au câble cassé, non à la vitesse, et retient sur une dent, sans glisser."
+      },
+      "computed": {
+        "closed": "Aucun pas de temps : la chute a trois morceaux, et pour chacun la position est connue sous forme close. D’abord la chute libre, puis l’entrée des coins, enfin un freinage régulier.",
+        "going_in": "Pendant que le coin tend le ressort, la force de freinage croît régulièrement avec le trajet. C’est l’équation d’une oscillation ; seul son début sert ici.",
+        "chosen": "Sont choisis, non mesurés : 3 mm d’air entre coin et rail, 2 mm de course du ressort, une traction de 250 N du câble du limiteur sur chaque coin et la force du ressort. La cabine est celle de la page sur le contrepoids : 1000 kg à vide, 800 kg de charge. La gaine s’arrête après 3 m.",
+        "left_out": "Laissés de côté : les câbles qui tiennent encore et le contrepoids ; le frottement qui change avec la vitesse, la chaleur et l’huile, et qui demande plus de force pour décoller que pour glisser ; les rouleaux derrière le coin, qui frottent un peu eux aussi et abaissent l’angle limite ; ce que l’amortisseur du bas retient encore."
+      },
+      "sweet": {
+        "answer": "Si tous les câbles cassent, la cabine de cette page tombe de 10,3 cm avant que le limiteur n’agisse, et s’arrête après 36,6 cm. Elle est retenue par deux coins que sa propre chute entraîne entre cabine et rail.",
+        "why": "L’astuce, c’est le petit angle. Plus le coin presse, plus le frottement l’entraîne, et plus il presse. Personne ne doit le pousser, ni moteur ni courant. Le câble fin du limiteur ne fait que l’amener au rail.",
+        "limit": "Pourquoi pas encore plus mince ? Un coin de 3° ne touche le rail que 5,7 cm après l’action du limiteur, un coin de 7° après 2,4 cm déjà. Mais plus raide, c’est délicat : si le frottement tombe à 0,1, la limite est à 5,7°, et le coin de 7° ne se tient plus tout seul.",
+        "governor": "Comment un régulateur sent la vitesse, son ancêtre sur la machine à vapeur le montre :",
+        "liftweight": "Le même ascenseur, tant que les câbles tiennent :",
+        "climbingrope": "Ici aussi, quelque chose qui cède retient une chute :"
+      },
+      "symbols": {
+        "alpha": "angle du coin",
+        "mu": "coefficient de frottement entre coin et rail",
+        "N": "force avec laquelle un coin presse le rail",
+        "Z": "traction du câble du limiteur sur un coin",
+        "F": "force de freinage, ressort entièrement tendu",
+        "a": "décélération de la cabine",
+        "m": "masse de la cabine avec sa charge",
+        "g": "accélération de la pesanteur, 9,81 m/s²",
+        "h": "chute jusqu’à l’action du limiteur",
+        "v": "vitesse à laquelle le limiteur agit",
+        "x": "trajet de la cabine depuis le contact",
+        "s": "trajet sur lequel le coin tend le ressort"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "liftsafety_v": "vitesse à laquelle le limiteur agit",
+        "liftsafety_g": "accélération de la pesanteur, 9,81 m/s²",
+        "liftsafety_mu": "coefficient de frottement entre coin et rail",
+        "liftsafety_N": "force avec laquelle un coin presse le rail",
+        "liftsafety_h": "chute jusqu’à l’action du limiteur",
+        "liftsafety_Z": "traction du câble du limiteur sur un coin",
+        "liftsafety_alpha": "angle du coin",
+        "liftsafety_m": "masse de la cabine avec sa charge",
+        "liftsafety_F": "force de freinage, ressort entièrement tendu",
+        "liftsafety_s": "trajet sur lequel le coin tend le ressort",
+        "liftsafety_alpha0": "plus grand angle auquel le coin se tient seul",
+        "liftsafety_V": "vitesse d’action du limiteur en pieds par minute",
+        "liftsafety_S": "distance d’arrêt maximale permise, en pieds",
+        "liftsafety_S1": "distance d’arrêt minimale permise, en pieds",
+        "liftsafety_H": "trajet entier de la rupture à l’arrêt",
+        "liftsafety_r": "trajet à pleine force de freinage"
+      },
+      "cases": {
+        "liftsafety": {
+          "drop": {
+            "title": "La chute jusqu’à l’action du limiteur : 10,3 cm",
+            "setting": "Les valeurs du début : le limiteur agit à 1,42 m/s.",
+            "reads": "OpenStax : en chute libre, le carré de la vitesse croît de 2g fois le trajet. Règle californienne : pour un ascenseur de 200 pieds par minute, le limiteur agit au plus tard à 280.",
+            "why": "Vérifie la première partie de la chute. Écart permis : 10⁻⁹."
+          },
+          "bind": {
+            "title": "Jusqu’à 11,3°, le coin se tient seul",
+            "setting": "Le coefficient de frottement du début, 0,2.",
+            "reads": "Wikipédia : un coin se bloque quand son angle est plus petit que l’arc tangente du coefficient de frottement. Un brevet de frein d’ascenseur décrit comment le frottement entraîne le coin.",
+            "why": "Vérifie l’angle limite. Écart permis : 10⁻⁹."
+          },
+          "steep": {
+            "title": "Le coin raide ne presse qu’avec 3,7 kN",
+            "setting": "Un coin de 15° avec un coefficient de 0,2 ; le câble du limiteur le tire avec 0,25 kN.",
+            "reads": "Wikipédia : un coin ne se bloque qu’en dessous de l’arc tangente du coefficient de frottement ; 15° est au-dessus.",
+            "why": "Vérifie ce qui reste de la pression quand le coin ne se tient pas seul. Écart permis : 10⁻⁹.",
+            "step": "Le long du rail, trois forces s’équilibrent sur le coin : la traction Z et le frottement μN vers l’intérieur, la pente avec N·tan α vers l’extérieur. Donc N·tan α = μN + Z, et N = 0,25/(tan 15° − 0,2) = 3,68 kN."
+          },
+          "longest": {
+            "title": "La distance d’arrêt maximale permise : 1,72 m",
+            "setting": "Le limiteur agit à 3,175 m/s, soit 625 pieds par minute.",
+            "reads": "Tableau de la règle californienne : au plus 5 pieds 8 pouces, soit 1,727 m. Elle donne aussi la formule.",
+            "why": "Vérifie la limite supérieure du graphique avec le tableau imprimé. Il est arrondi au pouce ; écart permis : 2 %."
+          },
+          "shortest": {
+            "title": "La distance d’arrêt minimale permise : 0,51 m",
+            "setting": "Le limiteur agit à 3,175 m/s, soit 625 pieds par minute.",
+            "reads": "Le même tableau : au moins 1 pied 8 pouces, soit 0,508 m.",
+            "why": "Vérifie la limite inférieure du graphique. Le tableau est arrondi au pouce ; écart permis : 2 %."
+          },
+          "energy": {
+            "title": "Le trajet entier d’après l’énergie : 36,6 cm",
+            "setting": "Les valeurs du début : 1800 kg, un coin de 7°, 28 kN de freinage.",
+            "reads": "Règle californienne : une fois le frein serré à fond, sa force reste à peu près constante. OpenStax : la chute libre qui précède.",
+            "why": "Vérifie les trois morceaux de la chute ensemble, sans se servir du temps. Écart permis : 10⁻⁹.",
+            "step": "Ce que la pesanteur fournit sur tout le trajet H, le frein le dissipe : pendant que le ressort se tend, la moitié de la force agit en moyenne, ensuite la totalité. Jusqu’au ressort tendu, il y a 14,35 cm ; à pleine force suivent 22,28 cm, en tout 36,63 cm."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "experiments": {
+    "chairoplane": {
+      "view_scene": "The swing ride seen from a little above: a child and a grown-up opposite one another, their chains leaning equally",
+      "view_forces": "Weight and inward pull for both riders: two dots on the same ray",
+      "view_chart": "The lean of the chains over the turns a minute",
+      "at": {
+        "ride": "At the funfair, seats hang on long chains from a ring. As soon as it turns they swing outwards, and the faster it turns, the farther.",
+        "riders": "A child rides on one seat, a grown-up on the one opposite. Guess first: who flies farther out?"
+      },
+      "play": {
+        "title": "Turn it, rehang it, change the weight",
+        "hint": "Let the ride turn and make one of the two riders heavier. Then change what does count: the rate and where the chains are hooked on.",
+        "caption": "To scale, seen from a little above, with eight seats. The child and the grown-up are in colour, the empty seats grey. Dashed: the chains drawn on upwards until they meet on the axis or leave the picture.",
+        "turns_min": "Turns a minute",
+        "turns_min_hint": "How often the ring comes round in a minute. What you see is always the settled state.",
+        "arm_m": "Hooks from the axis",
+        "arm_m_hint": "How far from the axis the chains are hooked on. At 0 they all hang from the same point.",
+        "chain_m": "Length of the chains",
+        "chain_m_hint": "From the hook to the seat.",
+        "child_kg": "Child with seat",
+        "child_kg_hint": "The mass that hangs on the chain on this side.",
+        "adult_kg": "Grown-up with seat",
+        "adult_kg_hint": "The mass that hangs on the chain on the other side.",
+        "angle": "Lean of the chains",
+        "turn": "Time for one turn",
+        "speed": "Speed of the seats",
+        "felt": "Weight felt",
+        "child_pull": "Chain’s pull, child",
+        "adult_pull": "Chain’s pull, grown-up",
+        "status": {
+          "still": "The ride stands still: both hang straight down.",
+          "straight": "At this rate both hang practically straight down.",
+          "lean": "Both chains lean by {{angle}}°: the child’s with {{child}} kg just as the grown-up’s with {{adult}} kg."
+        }
+      },
+      "scene": {
+        "child": "Child",
+        "adult": "Grown-up"
+      },
+      "forces": {
+        "weight": "Weight in N",
+        "inward": "Inward pull of the chain in N",
+        "caption": "The larger dot is the heavier rider’s. Both dots lie on the same ray, and the chain leans as the ray does. More weight moves the dot outwards along the ray and does not turn it."
+      },
+      "chart": {
+        "lean": "Lean of the chains",
+        "turns": "Turns a minute",
+        "caption": "The ride the page starts with. There is only one curve, since the mass does not appear in the reckoning."
+      },
+      "sweet": {
+        "trick": "No. A heavier rider pulls down harder, which would make the chain steeper. But a heavier rider also needs that much more pull inwards to stay on the circle, which would make it flatter. Both grow with the mass in exactly the same way and cancel.",
+        "numbers": "At 11 turns a minute both chains lean by 51.5° in the model. The child of 30 kg weighs 294 N and needs 370 N inwards, the grown-up of 90 kg weighs 883 N and needs 1111 N. The ratio is 1.26 both times. Where the chains are hooked on does count: 1 m nearer to the axis it is only 47.5°.",
+        "seen": "Two researchers from Gothenburg had groups at an amusement park guess before the start. Most picked the most heavily loaded seats, and then saw that all seats at the same distance from the axis hang at the same angle."
+      },
+      "model": {
+        "intro": "Each rider with the seat is one point here, on a chain that weighs nothing. Only two forces act on it: its weight and the pull of the chain. The point runs on a level circle, and for that something must keep pulling it inwards.",
+        "forces": "The chain’s pull has two parts. The upright one carries the weight, the level one keeps the rider on the circle. The mass stands on both right-hand sides.",
+        "angle": "The second equation divided by the first: the mass cancels. What is left is the speed, the circle and gravity.",
+        "to_bankedcurve": "A road needs the same tilt for a car to take the bend without friction sideways:",
+        "turn_intro": "As the seat flies out, its circle grows. So exactly one time for a turn belongs to each lean.",
+        "turn": "The circle is made up of the stretch to the hook and what the leaning chain adds. Speed and circle give the time for one turn.",
+        "turn_numbers": "On the ride the page starts with, a lean of 28.7° goes with 7.5 s for a turn, 51.5° with 5.5 s and 65.5° with 4.3 s.",
+        "meet_intro": "Drawn on upwards, the leaning chains meet on the axis. This point does not ask for the weight either.",
+        "meet": "How high the meeting point lies above the seats is set by the turning alone, neither by the chain nor by where it is hooked on.",
+        "meet_numbers": "At 11 turns a minute it lies 7.4 m above the seats, at 8 it is 14.0 m. Turned twice as fast, it comes down to a quarter of the height.",
+        "to_governor": "Two balls that swing out in the same way and so control a steam engine:",
+        "left_out": "What is left out is above all the air. Wind disturbs empty seats more than taken ones, so they can visibly swing differently. Also missing are the weight of the chains, the settling after the start, the tilted roof of many rides, which carries the seats up and down, and that a tall person’s centre of mass lies somewhat higher above the seat."
+      },
+      "computed": {
+        "intro": "The turning is given, the lean is sought. It stands on both sides, since the circle itself depends on it; there is no short formula for it.",
+        "root": "On the left stands what still drives the seat outwards, less what draws it back. At the lean we are looking for the difference is naught.",
+        "solved": "For this the browser halves the range between upright and level 60 times and each time keeps the half in which the sign changes. The two masses come in only afterwards, with the forces."
+      },
+      "symbols": {
+        "S": "pull of the chain",
+        "theta": "lean of the chain from the upright",
+        "m": "mass of the rider with the seat",
+        "g": "acceleration of gravity",
+        "v": "speed of the seat",
+        "r": "radius of the circle the seat runs on",
+        "T": "time for one turn",
+        "R": "distance of the hook from the axis",
+        "L": "length of the chain",
+        "h": "height of the meeting point above the seats",
+        "omega": "angular velocity"
+      }
+    },
+    "checks": {
+      "cases": {
+        "chairoplane": {
+          "pendulum": {
+            "title": "All from one point: 45°",
+            "setting": "8 m of chain, hooked on at the axis itself, 12.57 turns a minute.",
+            "reads": "Wikipedia, “Conical pendulum”: the time for one revolution is 2π times the root of L·cos θ over g.",
+            "why": "Checks the lean against the plain conical pendulum. From 45° follows a time of 4.77 s; with it the page has to find 45° again. Allowed is 10⁻⁹."
+          },
+          "copenhagen": {
+            "title": "Himmelskibet in Copenhagen: 53°",
+            "setting": "Hooks 7 m from the axis, 8 m of chain, one turn in 6.3 s.",
+            "reads": "Pendrill, table 1: diameter at rest 14 m, chain 8 m, measured load 1.67; from that 53° and 6.3 s.",
+            "why": "Checks the lean on a real ride. The author worked out angle and time from the measured load. Allowed is 2 %, since the table is rounded."
+          },
+          "gothenburg": {
+            "title": "Slänggungan in Gothenburg: 50°",
+            "setting": "Hooks 5 m from the axis, 5.5 m of chain, one turn in 5.6 s.",
+            "reads": "Pendrill, table 1: diameter at rest 10 m, chain 5.5 m, measured load 1.54; from that 50° and 5.6 s.",
+            "why": "Checks the same on a smaller ride. Allowed is 2 %, since the table is rounded."
+          },
+          "timed": {
+            "title": "Timed by hand: 1.54 times the weight",
+            "setting": "The measures of the ride in Gothenburg, with 5.5 s timed from the ground. On which ride of this type, the paper does not say.",
+            "reads": "Pendrill: from the ground, 5.5 s were measured for a turn; the accelerometer worn by the rider showed 1.54 on average.",
+            "why": "Checks the weight felt on two separate measurements. The page comes to 1.59, 3 % more. Allowed is 4 %."
+          },
+          "turn": {
+            "title": "One turn in 6.19 s: 30°",
+            "setting": "Hooks 3 m from the axis, 5 m of chain.",
+            "reads": "Pendrill, equation 2: the time for one turn is 2π times the root of the circle’s radius over g·tan θ.",
+            "why": "Checks that the page finds its way back from the time to the lean. Allowed is 10⁻⁹.",
+            "step": "At 30° the chain adds 2.5 m, the circle has a radius of 5.5 m, and tan 30° is 1 over √3. That gives 6.19 s."
+          },
+          "riders": {
+            "title": "Five times as heavy: five times the pull",
+            "setting": "The page’s ride, 20 kg against 100 kg.",
+            "reads": "Bagge and Pendrill: all swings at the same radius hang at the same angle, independent of the load. Wikipedia: the upright part of the pull carries the weight.",
+            "why": "Checks that only the pull changes with the mass. Allowed is 10⁻⁹.",
+            "step": "At the same lean the pull is the weight divided by the same cosine. So the ratio is that of the masses, 100 over 20."
+          }
+        }
+      },
+      "symbols": {
+        "chairoplane_theta": "lean of the chain from the upright",
+        "chairoplane_T": "time for one turn",
+        "chairoplane_R": "distance of the hook from the axis",
+        "chairoplane_L": "length of the chain",
+        "chairoplane_g": "acceleration of gravity",
+        "chairoplane_n": "weight felt, as a multiple of the real one",
+        "chairoplane_S": "pull of the chain for the lighter and the heavier rider",
+        "chairoplane_m": "mass of the lighter and the heavier rider with the seat"
+      }
+    }
+  }
+}

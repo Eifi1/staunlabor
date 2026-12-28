@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "stallcurrent": {
+      "at": {
+        "motor": "Un petit moteur électrique fait tourner un tambour. Il est alimenté en 12 V, et le tambour tire sur son arbre avec un couple de 10 mN·m. Deux mâchoires peuvent le retenir sans que personne coupe le courant.",
+        "page": "Retenez l’arbre et observez trois choses : le courant inscrit au-dessus du fil, la barre qui montre ce que deviennent les 12 V, et le bobinage du moteur, qui change de couleur. L’horloge avance aussi vite qu’en réalité."
+      },
+      "view_motor": "Un moteur relié à une source, avec un tambour et deux mâchoires ; dessous, le partage de la tension et la température du bobinage",
+      "view_chart": "Diagramme : le courant baisse en ligne droite quand le moteur tourne plus vite ; il est maximal à l’arrêt",
+      "view_warm": "Diagramme : température du bobinage pendant les dix premières secondes ; retenu sous 12 V, il monte à 100 °C, en rotation presque pas",
+      "rpm": "tr/min",
+      "scene": {
+        "winding": "bobinage {{n}} °C",
+        "back": "contre-tension du moteur : {{n}} V",
+        "rest": "le reste, il pousse le courant : {{n}} V"
+      },
+      "chart": {
+        "current": "courant en ampères, selon la vitesse",
+        "lasting": "supportable en continu : {{n}} A",
+        "axis_speed": "tours par minute"
+      },
+      "warm": {
+        "held": "retenu, sous 12 V",
+        "half": "retenu, sous 6 V",
+        "turning": "en rotation, sous 12 V, charge 10 mN·m",
+        "axis": "temps en secondes",
+        "caption": "Température du bobinage en °C, à partir du moteur froid. La ligne continue s’arrête à 100 °C, là où le calcul prend fin."
+      },
+      "play": {
+        "title": "Retenir et relâcher",
+        "hint": "Retenez le moteur qui tourne et comptez les secondes. La fois suivante, relâchez-le à temps, ou retenez-le sous une tension plus faible.",
+        "shaft": "L’arbre",
+        "shafts": {
+          "free": "libre",
+          "held": "retenu"
+        },
+        "volts": "Tension de la source",
+        "load_mnm": "Charge sur l’arbre",
+        "load_hint": "À environ {{n}} mN·m, le moteur s’arrêterait maintenant de lui-même.",
+        "caption": "À gauche la source, au milieu le moteur ouvert avec son bobinage, à droite le tambour, qui tourne ici cent fois plus lentement qu’en réalité. Plus il passe de courant, plus les tirets filent vite sur les fils. La barre du bas montre la température du bobinage, jusqu’au maximum permis de 100 °C.",
+        "chart_caption": "Plus le moteur tourne lentement, plus il passe de courant ; tout à gauche, il est à l’arrêt. Le point est le moteur en ce moment. S’il reste au-dessus de la ligne tiretée, le bobinage finit par dépasser 100 °C.",
+        "not_soon": "pas dans la première minute",
+        "too_hot": "plus de 100 °C",
+        "tiles": {
+          "in": "Puissance absorbée",
+          "heat": "Dont chaleur dans le bobinage",
+          "out": "Dont pour la charge",
+          "efficiency": "Rendement",
+          "limit": "Du froid à 100 °C",
+          "settled": "Bobinage après un long moment"
+        },
+        "status": {
+          "turning": "Le moteur tourne. Sa contre-tension annule {{back}} des {{volts}} V, et il passe {{current}} A. Le bobinage est à {{temp}} °C.",
+          "over": "Le moteur tourne et il passe {{current}} A. C’est plus que ce que le bobinage supporte en continu ({{lasting}} A). Il est à {{temp}} °C et finirait par dépasser {{limit}} °C.",
+          "held": "L’arbre est à l’arrêt, il n’y a plus de contre-tension. Les {{volts}} V entiers poussent le courant : {{current}} A. Cela fait {{heat}} W de chaleur, et le bobinage est à {{temp}} °C.",
+          "cool": "L’arbre est à l’arrêt, et les {{volts}} V entiers poussent le courant : {{current}} A. Cela fait {{heat}} W de chaleur. Le bobinage est à {{temp}} °C ; sous une tension si faible, il resterait au-dessous de {{limit}} °C.",
+          "heavy": "La charge est trop forte : le moteur est à l’arrêt sans que personne le retienne. Les {{volts}} V entiers poussent le courant, {{current}} A, et cela fait {{heat}} W de chaleur. Le bobinage est à {{temp}} °C.",
+          "limit": "{{time}} s après le départ à froid, le bobinage est à {{limit}} °C, le maximum permis par la fiche technique. La page s’arrête ici ; au nouveau départ, le moteur est de nouveau froid."
+        }
+      },
+      "model": {
+        "intro": "Dans un moteur, des fils se déplacent dans le champ d’un aimant. Il y naît une tension, exactement comme dans une dynamo. Elle s’oppose à la source et croît avec la vitesse ; c’est la contre-tension, ou force contre-électromotrice. Seul ce qui reste de la tension de la source pousse le courant :",
+        "current": "Le courant est la tension restante divisée par la résistance. À 4494 tours par minute, ce moteur produit 11,0 V de contre-tension. Des 12 V, il reste 1,0 V, et il passe 0,45 A.",
+        "held": "Si l’arbre est à l’arrêt, il n’y a pas de contre-tension. Les 12 V entiers poussent alors le courant à travers la petite résistance de 2,18 Ω, et il passe 5,5 A, douze fois plus qu’avec la charge de 10 mN·m.",
+        "heat": "Le courant chauffe le fil qu’il traverse. La chaleur croît avec le carré du courant : ici, douze fois plus de courant donne environ 147 fois plus de chaleur.",
+        "square": "Quand le moteur tourne, 0,45 W deviennent de la chaleur dans le bobinage et 4,7 W vont à la charge. À l’arrêt, il ne déplace plus rien, et les 66 W entiers deviennent de la chaleur.",
+        "away": "Cette chaleur doit passer du bobinage au carter, et c’est lent : même à 100 °C, le bobinage ne cède que 24 W alors qu’il en reçoit 51 W. Au début, il gagne 17 °C chaque seconde, et après 6,7 s il est à 100 °C dans le modèle. En rotation, il n’atteindrait que 33 °C, même après un long moment.",
+        "insulation": "Voilà pourquoi un moteur bloqué grille : les fils du bobinage sont isolés les uns des autres, et un isolant trop chaud vieillit très vite. Pour ce moteur, la fiche technique indique 100 °C comme température maximale ; la page s’arrête là. Ce qui se passe au-delà n’est pas calculé.",
+        "link_dynamo": "La même tension, cette fois voulue :"
+      },
+      "computed": {
+        "motor": "Le moteur vient d’un catalogue : un RE 25 de maxon pour 12 V, de 130 g, d’après sa fiche technique de 2005. C’est la charge qui fixe le courant dont il a besoin :",
+        "load": "Le couple croît avec le courant. À la charge s’ajoute le frottement du moteur lui-même, qui demande à lui seul 0,026 A. Il tourne juste à la vitesse où ce courant passe. Si même toute la tension n’y suffit pas, il s’arrête.",
+        "copper": "Le cuivre chaud conduit moins bien. À 100 °C, le bobinage a 29 % de résistance de plus qu’à 25 °C. Le courant du moteur à l’arrêt baisse donc de 5,5 à 4,3 A, et une charge de 99 mN·m suffit à l’arrêter au lieu de 128 mN·m.",
+        "warms": "Deux réservoirs de chaleur, le bobinage et le carter : la chaleur du courant passe d’abord dans le carter, puis dans l’air à 25 °C. Le calcul avance par pas d’au plus 0,05 s.",
+        "sheet": "De la fiche technique viennent la résistance, le couple par ampère, le courant à vide et les chiffres de la chaleur. Le modèle en tire le courant que le bobinage supporte en continu, 1,25 A, et le meilleur rendement, 87 %. Tous deux figurent aussi dans la fiche ; les exemples les comparent.",
+        "assumed": "La fiche technique ne dit pas combien de chaleur le carter emmagasine. On suppose 130 g de fer. Cela compte peu dans les premières secondes : quand le bobinage retenu sous 12 V atteint 100 °C, le carter a gagné moins de 2 °C.",
+        "left_out": "Ne sont pas calculés : la brève mise en route du moteur, les aimants, qui faiblissent un peu à chaud, et les points du bobinage plus chauds que d’autres. Toute la résistance est traitée comme du cuivre, bien qu’une partie se trouve dans les balais qui amènent le courant au bobinage.",
+        "mains": "Les moteurs branchés sur le réseau alternatif sont souvent construits autrement et ne sont pas calculés ici. Eux aussi absorbent beaucoup de courant tant qu’ils sont à l’arrêt. C’est pourquoi la lumière peut baisser un instant quand un gros moteur démarre.",
+        "link_homopolar": "D’où vient la force d’un moteur :"
+      },
+      "sweet": {
+        "trick": "Un moteur règle lui-même son courant. Si on le charge davantage, il tourne un peu moins vite. Sa contre-tension baisse, et le courant augmente juste autant que la charge l’exige. Ce frein n’agit que tant qu’il tourne. Si on le retient, le frein disparaît.",
+        "voltage": "Sous la moitié de la tension, il passe dans le moteur à l’arrêt la moitié du courant, et il naît un quart de la chaleur : après dix secondes, il n’est qu’à 52 °C. Sous 3,5 V, ce moteur pourrait même, dans le modèle, rester bloqué sans jamais atteindre 100 °C.",
+        "start": "À la mise en marche aussi, un moteur est immobile un instant et absorbe tout le courant. Comme ce petit moteur accélère très vite, il ne chauffe guère.",
+        "best": "C’est sous une petite charge qu’il utilise le mieux le courant. À 8 mN·m, dans le modèle, 87 % de la puissance devient du mouvement ; c’est environ un seizième de la charge qui arrête le moteur froid.",
+        "link_fuse": "Ce qui protège les câbles d’un courant trop fort :"
+      },
+      "symbols": {
+        "I": "Courant dans le bobinage",
+        "U": "Tension de la source",
+        "k": "Contre-tension par vitesse angulaire, 0,0234",
+        "omega": "Vitesse angulaire, 2π fois les tours par seconde",
+        "R": "Résistance du bobinage",
+        "P": "Chaleur par seconde",
+        "M": "Couple de la charge",
+        "Mf": "Couple du frottement dans le moteur",
+        "kt": "Couple par ampère, le même nombre que plus haut, 0,0234",
+        "R25": "Résistance à 25 °C, 2,18 Ω",
+        "alpha": "Hausse de la résistance par degré, 0,00385",
+        "T": "Température du bobinage",
+        "TG": "Température du carter",
+        "t": "Temps",
+        "C": "Chaleur qui échauffe le bobinage d’un degré, 3,87",
+        "CG": "De même pour le carter, 58,4 (supposé)",
+        "r": "Résistance thermique du bobinage au carter, 3,1",
+        "rG": "Résistance thermique du carter à l’air, 14"
+      }
+    },
+    "checks": {
+      "cases": {
+        "stallcurrent": {
+          "stall": {
+            "title": "Courant du moteur à l’arrêt : 5,5 A",
+            "setting": "12 V, l’arbre retenu, le moteur froid.",
+            "reads": "Le courant au-dessus du fil.",
+            "why": "Vérifie que, sans contre-tension, seule la résistance limite le courant. La fiche technique indique 5500 mA."
+          },
+          "idle": {
+            "title": "Vitesse à vide : 4860 par minute",
+            "setting": "12 V, l’arbre libre, sans charge.",
+            "reads": "La vitesse à côté du tambour.",
+            "why": "Vérifie que le moteur accélère jusqu’à ce que sa contre-tension annule presque la source. La valeur de k est arrondie ; un demi pour cent d’écart est donc admis."
+          },
+          "best": {
+            "title": "Meilleur rendement : 87 %",
+            "setting": "12 V, charge 8,25 mN·m, le moteur froid.",
+            "reads": "Le rendement.",
+            "why": "Vérifie comment la puissance se partage entre mouvement, frottement et chaleur. La fiche technique arrondit au pour cent entier."
+          },
+          "lasting": {
+            "title": "Courant que le bobinage supporte en continu : 1,25 A",
+            "setting": "12 V, charge 28,6 mN·m : il passe alors presque exactement ce courant.",
+            "reads": "La ligne tiretée du diagramme.",
+            "why": "Vérifie pour quel courant le bobinage est juste à 100 °C après un long moment. La fiche technique indique 1250 mA."
+          },
+          "joule": {
+            "title": "Chaleur dans le moteur à l’arrêt : 66 W",
+            "setting": "12 V, l’arbre retenu, le moteur froid.",
+            "reads": "La chaleur dans le bobinage.",
+            "why": "Vérifie la loi de Joule sous toute la tension."
+          },
+          "time": {
+            "title": "Du froid à 100 °C : 6,7 s",
+            "setting": "12 V, l’arbre retenu jusqu’à ce que la page s’arrête.",
+            "reads": "Le temps après lequel le bobinage est à 100 °C.",
+            "why": "Vérifie le calcul pas à pas par une seconde méthode, plus simple. Ce temps n’a pas été mesuré.",
+            "step": "À chaque dix-millième de seconde : chaleur reçue, 144 / R(T) ; chaleur cédée, l’écart avec le carter divisé par 3,1 K/W. Ce qui reste, divisé par 3,87 J/K, échauffe le bobinage. Après 67 025 de ces pas, il est à 100 °C."
+          }
+        }
+      },
+      "symbols": {
+        "stallcurrent_U": "Tension de la source",
+        "stallcurrent_k": "Contre-tension par vitesse angulaire, 0,0234",
+        "stallcurrent_I": "Courant dans le bobinage",
+        "stallcurrent_P": "Chaleur par seconde",
+        "stallcurrent_T": "Température du bobinage",
+        "stallcurrent_TG": "Température du carter",
+        "stallcurrent_t": "Temps",
+        "stallcurrent_C": "Chaleur qui échauffe le bobinage d’un degré, 3,87",
+        "stallcurrent_CG": "De même pour le carter, 58,4 (supposé)",
+        "stallcurrent_r": "Résistance thermique du bobinage au carter, 3,1",
+        "stallcurrent_rG": "Résistance thermique du carter à l’air, 14",
+        "stallcurrent_R": "Résistance à 25 °C, 2,18 Ω",
+        "stallcurrent_RT": "Résistance du bobinage à la température T",
+        "stallcurrent_I0": "Courant à vide, 0,026 A",
+        "stallcurrent_IA": "Courant du moteur à l’arrêt",
+        "stallcurrent_n0": "Vitesse à vide",
+        "stallcurrent_eta": "Meilleur rendement",
+        "stallcurrent_Tm": "Température maximale du bobinage, 100 °C",
+        "stallcurrent_TU": "Température de l’air, 25 °C",
+        "stallcurrent_Rm": "Résistance du bobinage à 100 °C, 2,81 Ω"
+      }
+    }
+  }
+}

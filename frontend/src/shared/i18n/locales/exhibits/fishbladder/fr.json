@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "fishbladder": {
+      "at": {
+        "fish": "Une morue de 2 kg se tient à 30 m de profondeur dans la mer. Sa chair est plus dense que l’eau ; pour ne pas couler, elle porte dans le ventre une vessie de 99 ml de gaz, la vessie natatoire. Celle-ci n’a pas d’issue.",
+        "page": "Vous tirez le poisson vers le haut ou vers le bas. Plus haut, l’eau presse moins : la vessie grossit et le tire encore plus haut ; plus bas, c’est l’inverse. Puis vous laissez passer les heures pendant lesquelles il élimine du gaz ou en remet."
+      },
+      "view_scene": "À gauche, l’eau avec le poisson à sa profondeur et la profondeur où son gaz l’équilibre ; à droite, le poisson en grand avec sa vessie et la flèche qui le tire vers le haut ou vers le bas",
+      "view_size": "La taille de la vessie selon la profondeur, le poisson étant un point",
+      "view_two": "La taille de la vessie selon la profondeur pour deux poissons, en équilibre à 10 m et à 60 m",
+      "scene": {
+        "balance": "équilibre à",
+        "sizes": "vessie {{now}} ml, juste {{right}} ml"
+      },
+      "chart": {
+        "depth": "Profondeur (m)",
+        "size": "Taille de la vessie (% de la juste)"
+      },
+      "play": {
+        "title": "Remonter le poisson",
+        "hint": "Tirez le poisson à une autre profondeur, puis laissez passer le temps : une seconde vaut 2 heures. Pendant ce temps, le poisson adapte son gaz à la profondeur où il se trouve.",
+        "up": "Vite à 10 m",
+        "down": "Vite à 30 m",
+        "caption": "À gauche la mer : le poisson à sa profondeur et, en tirets, celle à laquelle son gaz convient juste. Dans la bande qui l’entoure, il nage sans effort de plus ; dans la zone du dessus, une perche ne nagerait plus librement. À droite sa vessie ; en tirets la taille juste, et la flèche montre avec quel poids il est tiré vers le haut ou vers le bas. La vessie est dessinée au plus à quatre fois la taille juste.",
+        "chart_caption": "La courbe montre la place que prend le même gaz à chaque profondeur ; le point est le poisson. La droite pleine est la taille juste, celle en tirets, la taille avec laquelle une perche nage encore librement. Au-delà de 300 %, le point reste au bord supérieur.",
+        "depth": "Profondeur du poisson",
+        "depth_hint": "Vous le tenez là ; le gaz reste dans la vessie",
+        "balance": "Gaz juste pour la profondeur",
+        "balance_hint": "C’est la quantité de gaz dans la vessie : à cette profondeur, le poisson flotte. Elle change tant que le temps passe",
+        "status": {
+          "balanced": "En équilibre à {{depth}} m : la vessie a exactement la bonne taille, {{right}} ml. Le poisson flotte.",
+          "easy": "La vessie a {{percent}} % de la taille juste. Dans ce modèle, le poisson le compense en nageant, sans effort de plus.",
+          "light": "La vessie a {{percent}} % de la taille juste et tire vers le haut avec le poids de {{lift}} g. Avec cela, une perche nage encore librement. Si le poisson reste ici, le gaz conviendra dans {{hours}} h.",
+          "stranded": "La vessie a {{percent}} % de la taille juste et tire vers le haut avec le poids de {{lift}} g : plus qu’une perche n’en compense en nageant librement. Plus la vessie est grande, plus le poisson a de peine à redescendre par ses propres forces. Tenu ici, son gaz conviendra dans {{hours}} h.",
+          "heavy": "La vessie n’a que {{percent}} % de la taille juste : le poisson est trop lourd du poids de {{lift}} g et coule s’il ne nage pas pour l’éviter. Il lui faut {{hours}} h pour remettre ici assez de gaz."
+        },
+        "tiles": {
+          "pressure": "Pression de l’eau et de l’air",
+          "size": "Vessie, de la taille juste",
+          "push": "Traction vers le haut",
+          "hours": "Jusqu’à ce que le gaz convienne ici",
+          "slow": "Remontée où le gaz convient toujours",
+          "no_rise": "seulement pour un poisson qui a trop de gaz",
+          "clock": "Écoulé"
+        }
+      },
+      "sweet": {
+        "answer": "Avec une vessie pleine de gaz qui le porte exactement, mais à une seule profondeur. À côté, les nageoires aident. S’il change de profondeur, le poisson ajuste la quantité de gaz, et cela prend des heures.",
+        "away": "Cet équilibre ne se maintient pas tout seul. Si le poisson monte un peu, l’eau presse moins, la vessie grossit et le tire encore plus haut. S’il descend, elle rétrécit et il s’alourdit. Il doit toujours un peu lutter contre cela.",
+        "caption": "Deux poissons, en équilibre à 10 m et à 60 m. Chaque courbe ne coupe qu’une fois la taille juste, la droite pleine. En tirets : jusqu’à cette taille, une perche nage librement.",
+        "shallow": "C’est près de la surface que c’est le plus délicat, car la pression y change le plus vite en proportion. À la mesure de la perche, un poisson en équilibre à 10 m ne pourrait encore nager librement que 3,2 m plus haut, un autre à 60 m, 11,2 m.",
+        "asymmetry": "Se débarrasser du gaz va bien plus vite qu’en remettre. Dans le modèle, le poisson que vous tirez de 30 m à 10 m et tenez là est en équilibre après 6,3 h. S’il retourne ensuite à 30 m, il lui faut 41 h là-bas.",
+        "rockfish": "Le service américain des pêches, la NOAA, le décrit chez des sébastes remontés des profondeurs : la flottabilité excessive rend difficile à beaucoup d’espèces de replonger par leurs propres forces, et ils restent souvent à flotter à la surface.",
+        "diver": "La même chose avec un petit tube de verre et la pression de la main :"
+      },
+      "model": {
+        "intro": "Le poisson du modèle est une morue de 2 kg. Pour flotter, il doit déplacer autant d’eau qu’il pèse lui-même.",
+        "right": "La taille juste de la vessie : le volume de l’eau déplacée moins celui de la chair. La profondeur n’y figure pas.",
+        "numbers": "Avec 1026 kg/m³ pour l’eau de mer et 1081 kg/m³ pour la chair, cela donne 99 ml, soit 5,1 % du volume du poisson entier.",
+        "pressure": "La pression en profondeur : une atmosphère d’air et une de plus tous les 10 m d’eau.",
+        "boyle": "La loi de Boyle : à pression moitié moindre, la même quantité de gaz prend deux fois plus de place. De 30 m à 10 m, la pression passe de 4 à 2 atmosphères, et 99 ml deviennent 198 ml.",
+        "push": "Ce que la vessie a de trop porte autant que pèse l’eau déplacée en plus. À 198 ml, cela fait 1,0 N, le poids de 102 g.",
+        "gas": "Le gaz arrive et repart par le sang. En un endroit de la paroi, l’ovale, le sang emporte du gaz ; en un autre, la glande à gaz, il en apporte. Les formules viennent d’un modèle de Strand, Jørgensen et Huse (2005) et donnent le maximum dont le poisson est capable, en volume à la pression de la surface.",
+        "taken": "Voici ce qui part : du gaz dissous dans le sang, d’autant plus que le poisson est profond, un peu lié au pigment du sang, et la fuite de la paroi.",
+        "brought": "Voici ce qui arrive : autant à chaque profondeur, moins la fuite.",
+        "rates": "À 10 m, le poisson peut éliminer 0,52 ml par minute, mais à 30 m il ne peut remettre que 0,08 ml par minute. À la surface, l’élimination est lente aussi, car presque rien ne se dissout dans le sang : remonté de 30 m, il lui faudrait 50 h.",
+        "fins": "Ce que retiennent les nageoires est emprunté à d’autres travaux. Sans effort de plus, la morue du modèle de 2005 compense une vessie de 89 à 106 % de la taille juste. La limite au-dessus vient de perches (1952) : elles ne nagent librement que jusqu’où la pression a baissé de 16 % ; les excursions au-delà vont à 33 % au plus. Pour de grandes morues, le travail de 2005 indique davantage : en nageant librement, elles compensent de leurs nageoires pectorales 70 à 90 % de la poussée de la vessie.",
+        "nature": "En mer du Nord, on a suivi des morues munies d’émetteurs. Un tiers descendait régulièrement, de 0,3 à 0,8 m par heure, ce qui s’accorde avec le remplissage ; dans le modèle, c’est 0,48 m à 30 m. La plupart n’étaient sans doute en équilibre qu’en haut de leur domaine et trop lourdes plus bas. Lors de remontées rapides, la pression a chuté de 30 à 70 % ; dans deux cas, cela aurait fait éclater une vessie pleine."
+      },
+      "computed": {
+        "one_depth": "Tant que le poisson reste à une profondeur, il part ou il arrive chaque minute autant de gaz. Le temps est donc une simple division ; la page calcule sans pas de temps.",
+        "time": "Les minutes jusqu’à ce que le gaz convienne : ce qu’il y a en trop ou en moins, divisé par ce qui part ou arrive en une minute.",
+        "either": "ce qui part ou arrive en une minute",
+        "slow": "Une remontée où la vessie convient toujours : la pression ne peut baisser que comme le gaz s’en va. C’est une équation linéaire du premier ordre, résolue exactement. De 30 m à 10 m, cela fait 3,8 h dans le modèle.",
+        "blood": "Le modèle de 2005 ne donne pas en chiffre le sang que pompe le cœur d’une morue de 2 kg. On suppose 26,6 ml par minute : ainsi le poisson peut, comme là-bas, remettre du gaz jusqu’à 533 m de profondeur. Toutes les durées dépendent de cette hypothèse.",
+        "left_out": "Laissés de côté : la paroi de la vessie et le ventre, qui résistent à l’étirement et peuvent se déchirer. En réalité, la vessie grossit donc moins qu’indiqué ici, ou elle éclate. Dans le modèle, la paroi fuit toujours comme à la taille juste. Le poisson ne nage pas non plus de lui-même : c’est vous qui fixez sa profondeur. Des poissons comme la carpe ont un conduit de la vessie à l’intestin et peuvent rejeter du gaz."
+      },
+      "symbols": {
+        "Vn": "taille juste de la vessie",
+        "V": "taille de la vessie",
+        "M": "masse du poisson",
+        "rw": "masse volumique de l’eau de mer",
+        "rf": "masse volumique de la chair",
+        "P": "pression à la profondeur du poisson",
+        "P0": "pression à laquelle le gaz convient juste",
+        "z": "profondeur",
+        "taken": "gaz qui part",
+        "brought": "gaz qui arrive",
+        "t": "temps",
+        "B": "force vers le haut",
+        "g": "pesanteur, 9,81",
+        "Q": "sang pompé par le cœur, 26,6",
+        "k": "part du sang passant par l’ovale, 0,25",
+        "r": "part du sang allant à la glande à gaz, 0,10",
+        "s": "oxygène qui se dissout dans le sang, 0,04",
+        "c": "oxygène dans le sang, 0,10 de son volume",
+        "h": "places libres sur le pigment du sang, 0,15",
+        "delta": "part de l’oxygène dans le gaz, 0,63",
+        "e": "rendement de la glande à gaz, 0,20",
+        "G": "fuite de la paroi, 0,0016"
+      }
+    },
+    "checks": {
+      "cases": {
+        "fishbladder": {
+          "right": {
+            "title": "La taille juste : 99,2 ml",
+            "setting": "Une morue de 2 kg, en équilibre à 30 m.",
+            "reads": "Strand, Jørgensen et Huse : un poisson flotte quand l’eau qu’il déplace a la même masse que lui ; ils prennent 1081 kg/m³ pour la chair de la morue et 1026 kg/m³ pour l’eau.",
+            "why": "Vérifie la taille de la vessie qui porte le poisson."
+          },
+          "doubled": {
+            "title": "De 30 m à 10 m : 198 ml",
+            "setting": "Le même poisson, tiré vite à 10 m : de 4 à 2 atmosphères.",
+            "reads": "Wikipédia : à température constante, le produit de la pression et du volume d’un gaz enfermé est constant.",
+            "why": "Vérifie la vessie gonflée avec la loi de Boyle."
+          },
+          "easy": {
+            "title": "Sans effort de plus jusqu’à 114 m",
+            "setting": "Une morue en équilibre à 100 m.",
+            "reads": "Strand, Jørgensen et Huse : sans plus d’énergie, la morue de 2 kg se contente de 89 à 106 % de la taille juste ; adaptée à 100 m, cela veut dire entre 93 et 114 m.",
+            "why": "Vérifie le bord inférieur de la bande avec les mètres entiers de l’article."
+          },
+          "sinking": {
+            "title": "Lentement plus bas : 0,3 à 0,8 m par heure",
+            "setting": "Du gaz pour 20 m, le poisson à 30 m : il en remet.",
+            "reads": "Arnold et Greer Walker ont suivi des morues dans le sud de la mer du Nord : un tiers descendait régulièrement, de 0,3 à 0,8 m par heure, ce qui s’accorde avec un équilibre où le gaz est remis sans cesse.",
+            "why": "Vérifie le remplissage avec des poissons en mer ; on compare au milieu, tout l’intervalle est admis."
+          },
+          "perch": {
+            "title": "Jusqu’où une perche nagerait librement : 23,6 m",
+            "setting": "Un poisson en équilibre à 30 m, donc à 4 atmosphères.",
+            "reads": "Harden Jones : au-dessus de leur plan d’équilibre, les perches ne nagent librement que dans une zone étroite qui correspond à 16 % de pression en moins ; les excursions au-delà vont à 33 % au plus.",
+            "why": "Vérifie la limite supérieure de la zone où les perches nagent librement.",
+            "step": "16 % de moins que 4 atmosphères font 3,36. Une est l’air, 2,36 sont de l’eau : 23,6 m."
+          },
+          "hours": {
+            "title": "Jusqu’à ce que le gaz convienne à 10 m : 6,31 h",
+            "setting": "Du gaz pour 30 m, le poisson est tenu à 10 m.",
+            "reads": "Strand, Jørgensen et Huse : la différence de pression entre la vessie et le sang fixe combien de gaz se dissout ; le pigment du sang prend aussi de l’oxygène. Une morue de 2 kg peut remettre du gaz jusqu’à environ 533 m.",
+            "why": "Vérifie les heures dont le poisson a besoin pour s’adapter.",
+            "step": "Il y a en trop du gaz pour 2 atmosphères, 198 ml. Un quart des 26,6 ml de sang par minute passe par l’ovale ; avec une atmosphère de différence, il emporte 0,04/0,63 et 0,10 · 0,15 de son volume en gaz, soit 0,52 ml par minute avec la fuite. Cela fait 379 min."
+          }
+        }
+      },
+      "symbols": {
+        "fishbladder_Vn": "taille juste de la vessie",
+        "fishbladder_V": "taille de la vessie",
+        "fishbladder_M": "masse du poisson",
+        "fishbladder_rw": "masse volumique de l’eau de mer",
+        "fishbladder_rf": "masse volumique de la chair",
+        "fishbladder_P": "pression à la profondeur du poisson",
+        "fishbladder_P0": "pression à laquelle le gaz convient juste",
+        "fishbladder_z": "profondeur",
+        "fishbladder_taken": "gaz qui part",
+        "fishbladder_brought": "gaz qui arrive",
+        "fishbladder_t": "temps",
+        "fishbladder_v": "vitesse à laquelle le poisson descend en équilibre"
+      }
+    }
+  }
+}

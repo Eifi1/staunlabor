@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "outfielder": {
+      "at": {
+        "ball": "Une balle vole haut vers un coureur placé à 45 m. Retombera-t-elle devant lui, sur lui ou derrière lui ? Pendant la première demi-seconde, les trois vols se ressemblent presque.",
+        "rule": "Faites lancer la balle et regardez. Le coureur ne connaît ni la vitesse de la balle ni l’endroit où elle retombe. Il ne surveille qu’une chose : à quelle allure la balle monte devant ses yeux. Il garde cette allure constante en courant vers l’avant ou vers l’arrière.",
+        "others": "Donnez ensuite la même balle aux autres : à celui qui garde l’angle du regard, à celui qui calcule la trajectoire sans air et à celui qui reste sur place."
+      },
+      "view_scene": "La balle et le coureur vus de côté",
+      "view_image": "À quelle hauteur le coureur voit la balle, au fil du temps",
+      "view_trick": "Ce que voient trois spectateurs immobiles",
+      "play": {
+        "title": "Lancer et laisser courir",
+        "hint": "Le coureur regarde d’abord, puis il part. Tout changement ramène la balle au lanceur.",
+        "throw": "Lancer",
+        "caption": "Vu de côté, à l’échelle : le lanceur à gauche, le coureur à droite. Les points montrent la balle tous les quarts de seconde, les lignes fines le regard du coureur toutes les demi-secondes. Le trait au sol est son point de départ, la croix l’endroit où la balle arrive à hauteur des yeux. Nombres au sol : mètres depuis le lanceur.",
+        "which": "Quelle balle",
+        "balls": {
+          "short": "Balle courte",
+          "right": "Droit sur lui",
+          "over": "Balle longue"
+        },
+        "act": "Sur quoi le coureur se règle",
+        "runners": {
+          "rule": "Faire monter régulièrement",
+          "angle": "Garder l’angle",
+          "parabola": "Calculer sans air",
+          "stand": "Rester sur place"
+        },
+        "speed_m_s": "Vitesse de la balle",
+        "speed_m_s_hint": "au lancer",
+        "angle_deg": "Inclinaison du lancer",
+        "angle_deg_hint": "angle au-dessus du sol",
+        "drag_per_m": "Freinage de l’air",
+        "drag_per_m_hint": "0 : pas d’air ; 0,007 : une balle de cricket",
+        "top_m_s": "Le coureur atteint au plus",
+        "top_m_s_hint": "vers l’avant comme vers l’arrière",
+        "wait_s": "Il regarde d’abord pendant",
+        "wait_s_hint": "avant de partir",
+        "land": "La balle retombe à",
+        "vacuum": "Sans air, ce serait",
+        "most": "Course la plus rapide",
+        "rate_start": "L’image monte au départ de",
+        "rate_end": "L’image monte juste avant la fin de",
+        "status": {
+          "ready": "La balle est encore chez le lanceur. Le coureur se tient à 45 m.",
+          "look": "{{t}} s : le coureur ne fait que regarder.",
+          "forward": "{{t}} s : il court vers l’avant à {{v}} m/s.",
+          "back": "{{t}} s : il court vers l’arrière à {{v}} m/s.",
+          "still": "{{t}} s : il ne bouge pas.",
+          "caught_forward": "Attrapée après {{t}} s. Il court encore vers l’avant à {{v}} m/s.",
+          "caught_back": "Attrapée après {{t}} s. Il court encore vers l’arrière à {{v}} m/s.",
+          "caught_still": "Attrapée après {{t}} s, sur place.",
+          "front": "Manquée : après {{t}} s, la balle retombe {{miss}} m devant lui.",
+          "behind": "Manquée : après {{t}} s, la balle retombe {{miss}} m derrière lui."
+        }
+      },
+      "image": {
+        "axis": "Image de la balle, cm au-dessus de l’horizon",
+        "seconds": "secondes",
+        "runner": "ce que voit le coureur",
+        "standing": "ce qu’il verrait sans bouger",
+        "caption": "Mesurée sur une vitre imaginaire à 1 m des yeux. Une ligne droite signifie que l’image monte régulièrement. Une ligne qui sort par le haut ou s’interrompt : la balle est au-dessus de la tête ou derrière."
+      },
+      "trick": {
+        "short": "retombe devant lui",
+        "right": "arrive sur lui",
+        "over": "retombe derrière lui",
+        "caption": "Trois balles, à 22,3, 24,0 et 25,7 m/s, vues par quelqu’un qui ne bouge pas. Si l’image ralentit et redescend, il doit avancer ; si elle accélère nettement, reculer. Avec l’air, elle accélère un peu même pour la balle du milieu, qui vient jusqu’à lui."
+      },
+      "model": {
+        "intro": "Imaginez une vitre à 1 m des yeux du coureur. L’image de la balle y monte à partir de l’horizon. Sa hauteur dépend de celle de la balle et de son éloignement.",
+        "image": "La hauteur de l’image sur la vitre, en mètres : la hauteur de la balle au-dessus des yeux, divisée par sa distance au sol. C’est la tangente de l’angle du regard.",
+        "chapman": "Seville Chapman l’a montré en 1968 : si la balle vole sans air, son image monte régulièrement exactement là où elle retombera. Hauteur et distance s’annulent au même instant, quand la balle retombe ; en divisant l’une par l’autre, il reste une valeur qui croît régulièrement avec le temps.",
+        "rule": "On en tire une règle pour tous les autres endroits : courir de sorte que l’image n’accélère ni ne ralentisse.",
+        "why": "Pourquoi cela mène à la balle : l’image reste alors jusqu’au bout quelque part entre l’horizon et la verticale au-dessus de la tête. Quand la balle descend à hauteur des yeux, la distance doit donc elle aussi tomber à zéro. Si la balle retombait avant, l’image serait à l’horizon ; si elle passait par-dessus, elle monterait sans fin.",
+        "numbers": "La balle courte de cette page vole 3,0 s et retombe à 40,1 m du lanceur, 4,9 m devant le point de départ. Quand il part, l’image monte de 33 cm par seconde, et cela reste ainsi. Dans ce modèle, le coureur y est au centimètre près et court encore à 2,6 m/s. Il n’a jamais su où la balle retomberait.",
+        "air": "Il n’a rien à savoir de l’air. Qui calcule la trajectoire sans air une demi-seconde après le lancer prend la balle courte pour une balle qui vient droit sur lui, bouge à peine et la manque de 4,9 m. Avec la balle moyenne, il court 6,6 m trop loin en arrière. Mettez le freinage de l’air à 0, et il a raison.",
+        "studies": "Peter McLeod et Zoltan Dienes ont filmé des attrapeurs expérimentés (étude de 1996). Ils couraient de sorte que l’image montait presque régulièrement, et bougeaient encore le plus souvent en attrapant la balle, au lieu de l’attendre sur place. En 2009, une équipe autour de Philip Fink a fait changer des balles de trajectoire en plein vol dans un monde virtuel : ceux qui ont eu la balle avaient adapté leur course. Cela parle contre un calcul fait d’avance à partir du lancer."
+      },
+      "computed": {
+        "ball": "La balle est calculée par pas de 1/240 de seconde, avec la pesanteur et l’air. L’air freine avec le carré de la vitesse.",
+        "drag": "L’accélération de la balle : la pesanteur vers le bas et le freinage de l’air contre le sens du vol. Pour une balle de cricket, k vaut 0,007 par mètre.",
+        "wanted": "Voici comment le coureur doit accélérer pour que l’allure de l’image ne change pas. On l’obtient en dérivant y/r deux fois par rapport au temps et en égalant à zéro.",
+        "legs": "Ses jambes ne donnent pas plus de 4 m/s², et jamais plus que la vitesse réglée. Nous avons choisi les deux, rien n’est mesuré. Si cela ne suffit pas, il garde ensuite l’allure de l’image qu’il voit à ce moment-là. Attrapée signifie : la balle retombe à 1 m au plus de ses yeux.",
+        "left_out": "Laissé de côté : le chemin latéral ; ici la balle vient droit sur le coureur. Comment on choisit alors son chemin est moins clair. Le coureur du modèle voit en outre sans erreur ni retard ; un œil réel ne distingue que grossièrement si quelque chose accélère. Manquent aussi l’effet, le vent et le dernier geste de la main."
+      },
+      "sweet": {
+        "answer": "On ne le sait pas, et on n’a pas besoin de le savoir. On court de sorte que la balle monte régulièrement devant les yeux. Qui s’y tient et court assez vite rencontre la balle au moment même où elle retombe.",
+        "see": "Même immobile, on lit la direction dans l’image : si elle ralentit, la balle retombe devant vous ; si elle accélère nettement, derrière vous. Avec l’air, elle accélère un peu même quand la balle vient droit sur vous : avec la balle du milieu de cette page, de 38 à 46 cm par seconde.",
+        "angle": "On dit souvent que la règle est de garder l’angle du regard. Gardé dès le début, il envoie d’abord dans le mauvais sens : avec la balle courte, dans ce modèle, 7,0 m en arrière, alors qu’elle retombe devant. L’angle doit pouvoir grandir, mais de plus en plus lentement.",
+        "rulerdrop": "Le temps qu’il faut à la main pour répondre à l’œil se mesure ici :",
+        "golfball": "Et pourquoi l’air freine tant une balle :"
+      },
+      "symbols": {
+        "alpha": "angle du regard vers la balle au-dessus de l’horizon",
+        "y": "hauteur de la balle au-dessus des yeux",
+        "r": "distance de la balle devant le coureur, au sol",
+        "t": "temps depuis le lancer",
+        "g": "accélération de la pesanteur, 9,81 m/s²",
+        "vx": "vitesse de la balle le long du sol",
+        "a": "accélération de la balle",
+        "k": "freinage de l’air",
+        "v": "vitesse de la balle (vecteur)",
+        "u": "accélération du coureur, positive en s’éloignant du lanceur",
+        "ax": "accélération de la balle le long du sol",
+        "ay": "accélération de la balle vers le haut",
+        "vy": "vitesse de la balle vers le haut",
+        "rdot": "allure à laquelle la distance grandit"
+      }
+    },
+    "checks": {
+      "cases": {
+        "outfielder": {
+          "front": {
+            "title": "La balle courte : 40 m",
+            "setting": "22,3 m/s, 45°, l’air comme pour une balle de cricket.",
+            "reads": "McLeod et Dienes : cette balle retombe 5 m devant un attrapeur placé à 45 m.",
+            "why": "Vérifie le vol et le freinage de l’air. La source donne des mètres entiers ; un demi est permis."
+          },
+          "behind": {
+            "title": "La balle longue : 50 m",
+            "setting": "25,7 m/s, 45°, le même air.",
+            "reads": "McLeod et Dienes : cette balle retombe 5 m derrière l’attrapeur.",
+            "why": "Vérifie que le vol s’allonge comme il faut avec la vitesse. Un demi-mètre est permis."
+          },
+          "steep": {
+            "title": "La balle raide : 36 m",
+            "setting": "24 m/s, 64°, le même air.",
+            "reads": "McLeod et Dienes : dans la deuxième expérience, cette balle a volé 36 m.",
+            "why": "Compare à un vol réel. Le calcul donne 34,9 m, 3 % de moins ; à quel point l’air freinait cette balle-là n’y est pas dit. Permis : 4 %."
+          },
+          "no_air": {
+            "title": "La même sans air : 46 m",
+            "setting": "24 m/s, 64°, pas d’air.",
+            "reads": "McLeod et Dienes : sur une parabole, cela aurait fait environ 46 m.",
+            "why": "Vérifie le vol sans le freinage. Un demi-mètre est permis."
+          },
+          "even": {
+            "title": "L’image monte régulièrement : 33 cm par seconde",
+            "setting": "21,0 m/s, 45°, pas d’air ; la balle retombe exactement sur le coureur, qui ne bouge pas.",
+            "reads": "Chapman, d’après McLeod et Dienes : l’image n’accélère ni ne ralentit exactement quand l’attrapeur se tient là où la balle retombera.",
+            "why": "Vérifie juste avant la prise que l’image monte encore aussi vite qu’au début. Permis : 10⁻⁹.",
+            "step": "La balle reste en l’air pendant T. Sa hauteur est g·t·(T − t)/2, sa distance au point de chute v·cos α·(T − t). En divisant, T − t s’élimine et il reste g·t/(2·v·cos α)."
+          },
+          "meets": {
+            "title": "La règle mène à la balle : 0 m d’écart",
+            "setting": "La balle longue, le coureur selon la règle.",
+            "reads": "McLeod et Dienes : qui court ainsi passe par l’endroit au moment où la balle y arrive, quel que soit le freinage de l’air.",
+            "why": "Vérifie à quelle distance de la balle se trouve le coureur quand elle retombe. Permis : 1 cm."
+          }
+        }
+      },
+      "symbols": {
+        "outfielder_x": "endroit où la balle retombe",
+        "outfielder_a": "accélération de la balle",
+        "outfielder_v": "vitesse de la balle",
+        "outfielder_alpha": "inclinaison du lancer",
+        "outfielder_g": "accélération de la pesanteur",
+        "outfielder_k": "freinage de l’air",
+        "outfielder_beta": "angle du regard vers la balle",
+        "outfielder_t": "temps"
+      }
+    }
+  }
+}

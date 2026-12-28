@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "xrayvision": {
+      "at": {
+        "film": "Röntgenstrahlen kommen von oben, gehen durch ein Stück Körper und treffen darunter auf einen Film. Jeder Strahl, der ankommt, macht den Film dunkler. Sie sehen den Film von oben: schwarz ist die Luft am Rand, dunkelgrau das Fleisch, heller sind die Knochen.",
+        "bones": "Links steckt ein Knochen im Fleisch, 1 cm dick. Rechts steckt derselbe Knochen, nur ist jedes Gramm Kalzium durch ein Gramm Sauerstoff ersetzt. Einen solchen Knochen gibt es nicht. Er zeigt, was das Kalzium ausmacht.",
+        "you": "Sie stellen ein, wie viel Energie jeder Strahl hat, wie dick der Körperteil ist und wie viele Strahlen auf einen Bildpunkt geschickt werden. Nichts läuft von selbst: Jede Einstellung gibt ein neues Bild."
+      },
+      "view_film": "Der Film von oben: dunkles Fleisch mit zwei helleren Knochen, links mit und rechts ohne Kalzium, körnig aus gezählten Strahlen",
+      "view_atoms": "Balken für Kalzium, Phosphor, Sauerstoff und die übrigen Elemente im Knochen: ihr Anteil am Gewicht und an den aufgehaltenen Strahlen",
+      "view_trick": "Wie viele Strahlen hinter dem Knochen fehlen, mit und ohne Kalzium, je nach ihrer Energie. Die beiden Kurven nähern sich bei harten Strahlen",
+      "percent": "{{share}} %",
+      "film": {
+        "bone": "Knochen",
+        "swapped": "ohne Kalzium",
+        "fewer": "{{share}} % weniger",
+        "caption": "Jedes Kästchen ist ein Bildpunkt, je mehr Strahlen er zählt, desto dunkler. Der Film ist so belichtet, dass das Fleisch immer gleich dunkel ist, solange dort im Mittel mindestens ein Strahl pro Bildpunkt ankommt. Unter dem Bild steht, wie viel weniger im Mittel ankommt als neben den Knochen."
+      },
+      "atoms": {
+        "weight": "Anteil am Gewicht des Knochens",
+        "stopped": "Anteil an den Strahlen, die er aufhält",
+        "Ca": "Kalzium",
+        "P": "Phosphor",
+        "O": "Sauerstoff",
+        "rest": "Übrige",
+        "caption": "Welche Atome des linken Knochens die Strahlen aufhalten, bei der eingestellten Energie. Übrige sind vor allem Kohlenstoff, Stickstoff und Wasserstoff."
+      },
+      "play": {
+        "title": "Durchleuchten Sie einen Knochen",
+        "hint": "Stellen Sie die Energie von 40 auf 100 keV. Welcher der beiden Knochen verblasst stärker?",
+        "best": "Deutlichste Energie",
+        "again": "Neu belichten",
+        "energy": "Energie eines Strahls",
+        "energy_hint": "Alle Strahlen haben hier dieselbe Energie. Weiche Strahlen haben wenig davon, harte viel.",
+        "limb": "Dicke des Körperteils",
+        "limb_hint": "Mit dem Knochen darin, der immer 1 cm dick ist. Markiert sind 5 und 20 cm.",
+        "rays": "Strahlen pro Bildpunkt",
+        "rays_hint": "So viele werden im Mittel auf jeden Bildpunkt geschickt. Bei viermal so vielen ist das Korn im Verhältnis halb so stark. Auch den Körper treffen dann viermal so viele.",
+        "status": {
+          "missing": "Hinter dem Knochen kommen im Mittel {{bone}} % weniger Strahlen an als daneben, hinter dem ohne Kalzium {{swapped}} % weniger.",
+          "clear": "Zwischen einem Bildpunkt hinter dem Knochen und einem daneben ist der Unterschied {{times}}-mal so gross wie das Korn, das Zufallsrauschen.",
+          "grainy": "Zwischen einem Bildpunkt hinter dem Knochen und einem daneben ist der Unterschied kleiner als das Korn, das Zufallsrauschen. Erst viele Bildpunkte zusammen zeigen ihn.",
+          "empty": "Neben den Knochen kommt im Mittel weniger als ein Strahl pro Bildpunkt an. Im Körper zeigt der Film nur verstreute Punkte oder gar nichts."
+        },
+        "tiles": {
+          "atoms": "Kalziumatom gegen Sauerstoffatom, verschluckte Strahlen",
+          "power": "Hochzahl n der Protonenzahl",
+          "bone_stops": "1 cm Knochen hält auf",
+          "flesh_stops": "1 cm Fleisch hält auf",
+          "bone_swallowed": "Davon verschluckt, im Knochen",
+          "flesh_swallowed": "Davon verschluckt, im Fleisch",
+          "beside": "Strahlen pro Bildpunkt neben den Knochen",
+          "behind": "Strahlen pro Bildpunkt hinter dem Knochen",
+          "behind_swapped": "Strahlen pro Bildpunkt hinter dem ohne Kalzium",
+          "clarity": "Unterschied gegen das Korn, Knochen",
+          "clarity_swapped": "Unterschied gegen das Korn, ohne Kalzium",
+          "best": "Deutlichste Energie bei dieser Dicke"
+        }
+      },
+      "model": {
+        "intro": "Ein Röntgenstrahl geht zwischen den Atomen hindurch, bis eines ihn aus der Bahn nimmt. Das geschieht auf zwei Arten: Das Atom verschluckt ihn und gibt seine Energie einem Elektron, oder es lenkt ihn ab. In diesem Modell fehlen beide auf dem Film.",
+        "power": "Wie leicht ein Atom einen Strahl verschluckt, hängt steil von der Zahl seiner Protonen ab und fällt mit der dritten Potenz der Energie. Das ist eine grobe Näherung: n liegt zwischen 4 und 5.",
+        "power_numbers": "Kalzium hat 20 Protonen und ebenso viele Elektronen, Sauerstoff 8. Nach den Tabellen des amerikanischen Instituts NIST verschluckt ein Kalziumatom bei 30 keV 57-mal so viele Strahlen wie ein Sauerstoffatom. Das entspricht n = 4.4. Beim Ablenken ist es nur das 4.1-Fache.",
+        "mixture": "Ein Stoff hält auf, was seine Atome zusammen aufhalten: jedes Element nach seinem Anteil am Gewicht, und alles mal die Dichte.",
+        "mixture_numbers": "Kalzium macht 22.5 % vom Gewicht des Knochens aus. Bei 40 keV gehen aber 62 % der Strahlen, die der Knochen aufhält, auf sein Konto. Dazu ist Knochen dichter: Ein Kubikzentimeter wiegt 1.92 g, bei Fleisch sind es 1.06 g.",
+        "through": "Auf jedem Stück Weg verschwindet derselbe Anteil. Neben dem Knochen liegt nur Fleisch im Weg, sonst ist ein Zentimeter davon Knochen.",
+        "missing": "Was hinter dem Knochen fehlt, hängt nur vom Knochen und von der Energie ab. Wie dick der Körperteil ist, kürzt sich heraus.",
+        "missing_numbers": "Bei 40 keV fehlen 63 %. Steckte im Knochen statt Kalzium gleich viel Sauerstoff, wären es 27 %. Dieser Rest kommt von der Dichte und vom Phosphor.",
+        "grain": "Die Strahlen treffen zufällig ein. Kommen im Mittel N an, so schwankt die Zahl um etwa die Wurzel daraus. Beim Unterschied zweier Bildpunkte schwanken beide.",
+        "grain_numbers": "Zu Beginn kommen von 300 Strahlen im Mittel 72 neben den Knochen an und 27 hinter dem linken. Der Unterschied ist 4.6-mal so gross wie seine Schwankung, beim Knochen ohne Kalzium nur 1.7-mal.",
+        "real": "In Wirklichkeit ist das Bild flauer: Viele abgelenkte Strahlen treffen den Film trotzdem, an der falschen Stelle. Und ein wirklicher Knochen ist innen oft hohl oder schwammig. Er hält weniger auf als ein gleich dicker, der ganz fest ist."
+      },
+      "computed": {
+        "system": "Nichts läuft hier in der Zeit ab. Hinter der Rechnung steht eine Differentialgleichung erster Ordnung: Auf jedem Stück Weg verschwindet derselbe Anteil. Ihre Lösung ist eine Exponentialfunktion. Für elf Elemente steht in der Datenbank XCOM von NIST, wie viel ein Gramm verschluckt und wie viel es ablenkt.",
+        "between": "Zwischen zwei Energien der Tabelle liest die Seite auf einer Geraden ab, beide Skalen logarithmisch. Für das Ablenken gilt dasselbe.",
+        "film": "Für jeden Bildpunkt wird ausgelost, wie viele Strahlen er zählt, mit den Wahrscheinlichkeiten von Poisson. Das Symbol mit den gekreuzten Pfeilen lost ein neues Bild aus.",
+        "left_out": "Weggelassen sind das Gemisch von Energien, das eine Röhre liefert, die abgelenkten Strahlen, die den Film trotzdem treffen, der Bau eines wirklichen Knochens und die Eigenheiten eines wirklichen Films. Eine Dosis wird nicht berechnet. Die deutlichste Energie ist darum kein Rat für eine Aufnahme."
+      },
+      "sweet": {
+        "answer": "Knochen hält aus zwei Gründen mehr auf als Fleisch. In jedem Kubikzentimeter steckt mehr Stoff. Und ein guter Teil davon ist Kalzium, das weiche Strahlen viel stärker verschluckt als die leichten Atome im Fleisch.",
+        "hard": "Bei 30 keV fehlen hinter dem Knochen 88 % der Strahlen, ohne Kalzium 43 %. Bei 100 keV sind es 16 und 12 %. Harte Strahlen werden meist nur noch abgelenkt, und dafür zählt vor allem, wie viel Stoff im Weg steht. Bei 150 keV hält ein Gramm Fleisch sogar eine Spur mehr auf als ein Gramm Knochen.",
+        "between": "Warum also nicht ganz weiche Strahlen? Weil dann auch durch das Fleisch fast nichts mehr kommt. In diesem Modell hebt sich der Knochen bei 5 cm Dicke mit 32 keV am deutlichsten vom Korn ab, bei 20 cm mit 45 keV. Verglichen sind immer gleich viele Strahlen auf den Körper.",
+        "xraytube": "Woher die Strahlen kommen und welche Energien eine Röhre mischt:",
+        "shielding": "Was andere Strahlung aufhält:",
+        "poissonrain": "Warum der Zufall nicht gleichmässig verteilt:"
+      },
+      "trick": {
+        "bone": "hinter dem Knochen",
+        "swapped": "hinter dem Knochen ohne Kalzium",
+        "axis": "Energie eines Strahls, keV",
+        "caption": "Wie viel weniger Strahlen ankommen als neben dem Knochen. Die Fläche dazwischen ist, was Kalzium mehr ausmacht als gleich viel Sauerstoff."
+      },
+      "symbols": {
+        "sigma": "wie leicht ein Atom einen Strahl verschluckt, als Fläche, die es ihm entgegenstellt",
+        "Z": "Zahl der Protonen im Atomkern",
+        "n": "Hochzahl, zwischen 4 und 5",
+        "E": "Energie eines Strahls",
+        "mu": "wie schnell der Stoff die Strahlen aufhält",
+        "rho": "Dichte",
+        "w": "Anteil des Elements i am Gewicht",
+        "a": "was ein Gramm davon verschluckt",
+        "s": "was ein Gramm davon ablenkt",
+        "N": "Strahlen pro Bildpunkt neben dem Knochen, im Mittel",
+        "NK": "Strahlen pro Bildpunkt hinter dem Knochen, im Mittel",
+        "N0": "Strahlen, die auf einen Bildpunkt geschickt werden",
+        "mus": "wie schnell Fleisch und Knochen die Strahlen aufhalten",
+        "D": "Dicke des Körperteils mit dem Knochen",
+        "d": "Dicke des Knochens, 1 cm",
+        "C": "Anteil, der hinter dem Knochen fehlt",
+        "k": "wievielmal so gross der Unterschied ist wie sein Zufallsrauschen",
+        "between": "was ein Gramm eines Elements verschluckt, bei der Energie dazwischen",
+        "rows": "dasselbe bei den beiden benachbarten Energien der Tabelle",
+        "energies": "diese beiden Energien",
+        "q": "Steigung zwischen den beiden"
+      }
+    },
+    "checks": {
+      "cases": {
+        "xrayvision": {
+          "bone": {
+            "title": "1 cm Knochen bei 60 keV: 45.4 % aufgehalten",
+            "setting": "Strahlen von 60 keV, die Dicke und die Zahl der Strahlen vom Anfang.",
+            "reads": "NIST: Knochen schwächt Strahlen von 60 keV mit 0.3148 cm² pro Gramm, seine Dichte ist 1.92 g/cm³. Ein schmales Strahlenbündel nimmt exponentiell ab.",
+            "why": "Prüft den Knochen, den die Seite aus neun Elementen zusammenzählt, gegen die Tabelle für den ganzen Knochen. Erlaubt ist ein Tausendstel, so genau sind die Tabellen gerundet."
+          },
+          "power": {
+            "title": "Wie steil es mit der Protonenzahl geht: n = 4.4",
+            "setting": "Strahlen von 30 keV.",
+            "reads": "Wikipedia: n ist eine Zahl, die zwischen 4 und 5 liegt.",
+            "why": "Prüft die Hochzahl zwischen Sauerstoff und Kalzium gegen die Mitte dieses Bereichs, 4.5. Erlaubt ist seine halbe Breite, also 0.5."
+          },
+          "crossing": {
+            "title": "Fleisch bei 26 keV: halb verschluckt, halb abgelenkt",
+            "setting": "Strahlen von 26 keV.",
+            "reads": "Wikipedia: In weichem Gewebe überwiegt das Verschlucken bis etwa 26 keV, darüber die Compton-Streuung, ein Ablenken mit Energieverlust.",
+            "why": "Prüft, dass sich beide dort die Waage halten: ein Anteil von einer Hälfte. Erlaubt sind 3 %, etwa ein halbes keV mehr oder weniger. Die Seite zählt auch das Ablenken ohne Energieverlust mit; gegen die Compton-Streuung allein läge die Waage zwischen 28 und 29 keV."
+          },
+          "missing": {
+            "title": "Hinter dem Knochen bei 30 keV: 88.4 % weniger",
+            "setting": "Strahlen von 30 keV.",
+            "reads": "NIST: 1.331 cm² pro Gramm für Knochen und 0.379 für weiches Gewebe, mit den Dichten 1.92 und 1.06 g/cm³.",
+            "why": "Prüft, wie viel hinter dem Knochen fehlt. Erlaubt ist ein Tausendstel, so genau sind die Tabellen gerundet.",
+            "step": "Beide Wege gehen durch gleich viel Fleisch, bis auf den einen Zentimeter. Dort stehen 1.331 · 1.92 gegen 0.379 · 1.06. Der Unterschied kommt in die Exponentialfunktion."
+          },
+          "swapped": {
+            "title": "Der Knochen ohne Kalzium bei 40 keV: 26.9 % weniger",
+            "setting": "Strahlen von 40 keV.",
+            "reads": "NIST: Bei 40 keV schwächt Knochen mit 0.6655 cm² pro Gramm, Kalzium mit 1.830, Sauerstoff mit 0.2585, weiches Gewebe mit 0.2688. Kalzium macht 22.5 % vom Gewicht des Knochens aus.",
+            "why": "Prüft den rechten Knochen, den es nicht gibt. Erlaubt sind zwei Tausendstel, weil sich beim Abziehen die Rundung der Tabellen stärker auswirkt.",
+            "step": "Vom ganzen Knochen wird sein Kalzium abgezogen und gleich viel Sauerstoff dazugezählt: 0.6655 − 0.225 · (1.830 − 0.2585) = 0.3119. Damit geht es weiter wie beim Knochen."
+          },
+          "grain": {
+            "title": "Der Knochen gegen das Korn: 4.57-mal so gross",
+            "setting": "Der Anfang der Seite: 40 keV, 5 cm, 300 Strahlen pro Bildpunkt.",
+            "reads": "Wikipedia: Die Streuung einer zufälligen Zahl ist die Wurzel aus ihrem Mittel. Das Verhältnis von Kontrast zu Rauschen ist der Unterschied zweier Signale geteilt durch das Rauschen.",
+            "why": "Prüft, wie deutlich ein einzelner Bildpunkt den Knochen zeigt. Erlaubt ist ein Tausendstel, so genau sind die Tabellen gerundet.",
+            "step": "Neben dem Knochen kommen 72.2 Strahlen an, dahinter 26.7. Beide Zahlen schwanken unabhängig, darum zählen sich die Quadrate der Streuungen zusammen: 45.4 geteilt durch die Wurzel aus 98.9."
+          }
+        }
+      },
+      "symbols": {
+        "xrayvision_P": "Anteil der Strahlen, den 1 cm Knochen aufhält",
+        "xrayvision_mK": "was ein Gramm Knochen aufhält",
+        "xrayvision_rhoK": "Dichte des Knochens",
+        "xrayvision_d": "Dicke des Knochens, 1 cm",
+        "xrayvision_n": "Hochzahl der Protonenzahl",
+        "xrayvision_sigmaCa": "wie leicht ein Kalziumatom einen Strahl verschluckt",
+        "xrayvision_sigmaO": "dasselbe für ein Sauerstoffatom",
+        "xrayvision_a": "was ein Gramm Fleisch verschluckt",
+        "xrayvision_s": "was ein Gramm Fleisch ablenkt",
+        "xrayvision_C": "Anteil, der hinter dem Knochen fehlt",
+        "xrayvision_mF": "was ein Gramm Fleisch aufhält",
+        "xrayvision_rhoF": "Dichte des Fleischs",
+        "xrayvision_Cs": "Anteil, der hinter dem Knochen ohne Kalzium fehlt",
+        "xrayvision_ms": "was ein Gramm Knochen ohne Kalzium aufhält",
+        "xrayvision_w": "Anteil des Kalziums am Gewicht des Knochens",
+        "xrayvision_mCaO": "was ein Gramm Kalzium und ein Gramm Sauerstoff aufhalten",
+        "xrayvision_k": "wievielmal so gross der Unterschied ist wie sein Zufallsrauschen",
+        "xrayvision_N": "Strahlen pro Bildpunkt neben dem Knochen",
+        "xrayvision_NK": "Strahlen pro Bildpunkt hinter dem Knochen"
+      }
+    }
+  }
+}

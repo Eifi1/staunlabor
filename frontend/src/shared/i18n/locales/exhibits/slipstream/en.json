@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "slipstream": {
+      "at": {
+        "line": "In a team time trial the racing bicycles ride in a line, the front wheel only about 15 cm behind the back wheel ahead. The rider in front has to push the air aside. The others ride in air that is already moving along with them to some extent.",
+        "watch": "After a while the first rider swings out, drops back and joins on at the end. So everyone has a turn at the front and can recover afterwards."
+      },
+      "view_line": "Cyclists in a line from the side, over each place a bar for its air drag",
+      "view_gap": "The air drag at the first, second and last place over the gap",
+      "view_group": "The speed of a group that takes turns at the front, over the number of riders",
+      "scene": {
+        "drag": "Air drag; dashed: a lone rider, 100 %"
+      },
+      "chart": {
+        "place": "Place {{n}}",
+        "gap_axes": "Air drag over the gap between the wheels",
+        "group_axes": "Speed (km/h) over the number of riders",
+        "caption": "A lone rider has 100 %. The dots come from a flow computation, the lines between them are this page’s. The upright line is the gap you have set; the axis below is compressed, from 5 cm to 5 m."
+      },
+      "play": {
+        "title": "Riding in line",
+        "hint": "Compare the bars: who has it easiest? Then widen the gap, or add more riders.",
+        "caption": "The line rides to the left. Gaps and bicycles are to the same scale. The bars belong to the places, not to the riders: the rider in the other colour comes through every place once. The pale area only hints at the slipstream. The changes come much faster here than in a race, and the ground goes by ten times too slowly.",
+        "starts": {
+          "pair": "Two riders",
+          "four": "Four riders",
+          "nine": "Nine riders",
+          "wide": "5 m apart"
+        },
+        "riders": "Riders",
+        "riders_hint": "So many ride in one line",
+        "gap_m": "Gap between the wheels",
+        "gap_m_hint": "From one back wheel to the next front wheel. 15 cm occurs in races; the researchers call closer than that dangerous",
+        "speed_km_h": "Speed",
+        "speed_km_h_hint": "The shares of the air drag stay the same here; the tyres’ share changes",
+        "alone_w": "Power, alone",
+        "first_w": "Power at place 1",
+        "second_w": "Power at place 2",
+        "last_w": "Power at the last place",
+        "easiest": "Place with the least drag",
+        "air_pct": "Place 2: as if the air came at only",
+        "turns": "If all take turns at the front",
+        "mean_pct": "Mean air drag",
+        "mean_w": "Mean power",
+        "group_km_h": "Speed at the power of “alone”",
+        "status": {
+          "pair": "Place 2 saves {{second}} % of the power one would need alone.",
+          "line": "Place 2 saves {{second}} % of the power one would need alone, place {{place}} saves {{last}} %.",
+          "turns": "If all spend equally long at the front, the power that gives {{alone}} km/h alone takes them to {{group}} km/h."
+        }
+      },
+      "sweet": {
+        "answer": "A good third of the air drag, and a little less of the power. With a gap of 15 cm the second of four still has, in the computation, 62 % of the air drag he would have alone. At 40 km/h he needs 170 W instead of 247 W, so 31 % less. The fourth makes do with 139 W, 44 % less. The tyres roll no more easily in a slipstream; that is why one saves less of the power than of the air drag.",
+        "behind": "Behind a bicycle the air moves along to some extent. The second has as much air drag as if the air came at him at only 79 % of the riding speed. This shelter reaches far: even with a gap of 5 m only 71 % is left for the second. And even the rider in front gains something, 2.4 %: otherwise a low pressure sucks at his back, and the next rider partly fills it.",
+        "turns": "So the front is the costliest place, and that is why riders take turns. Whoever spends equally long at each place has, among four, 64 % of the air drag on average. With the 247 W that give 40 km/h alone, the four ride at 45.9 km/h in the model.",
+        "caption": "How fast a group rides if each gives on average as much power as a lone rider at 40 km/h. Gap 15 cm.",
+        "speed": "Among nine the air drag is nearly halved, to 51 %. That does not make the group twice as fast: it rides at 49.2 km/h, 23 % faster. For the power against the air grows with the cube of the speed."
+      },
+      "model": {
+        "intro": "The air presses on the rider in front and sucks at him behind. In a slipstream both are weaker: the air arrives more slowly, and less pressure is missing behind him. How much is left is told by the share s; alone it is 1.",
+        "drag": "The air drag grows with the square of the speed. The slipstream makes it smaller by a fixed share; that this is the same at every speed is the page’s assumption.",
+        "front": "It is not always the last who has the smallest s. With up to five riders he has, at the computed gaps, for the shelter grows wider and higher down to about the fifth. In longer lines it is mostly the last but one, or the one before, who has it easiest: the last has nobody behind to fill the low pressure.",
+        "power": "Power is force times speed. To the air drag comes the rolling resistance of the tyres. It depends on the weight and stays the same in a slipstream.",
+        "power_numbers": "Alone at 40 km/h, 44 W of 247 W go into the tyres in the model, 18 %. At 20 km/h it is 46 %. That is why a slipstream pays above all when it goes fast: the second of four saves 21 % of the power at 20 km/h, and 35 % at 60 km/h.",
+        "measured": "Does that agree with real riders? For the second roughly, further back less so. On the road, riders at 40 km/h behind another needed 27 % less oxygen (± 7 %); in the model it is 29 % less power, which is not quite the same thing. But behind two or four others they saved no more, while in the model they do. At the back of a group of eight, however, it was 39 % (± 6 %), in the model at the end of a line of eight 48 %. On the track the second gave 70.8 % of the front rider’s power at 60 km/h, in the model it is 67 %; the fourth 64.0 %, in the model 52 %. So the page rather shows what is possible riding steadily in an exact line.",
+        "peloton": "A dense pack in which many ride side by side and staggered saves still more: for 121 riders the same research group computed 21 to 22 % of a lone rider’s air drag on average.",
+        "to_vformation": "Geese do not fly behind one another but staggered, and save in another way:",
+        "to_pedal": "How long the legs can give which power:"
+      },
+      "computed": {
+        "table": "This page does not work out the air drag itself. In 2018 Blocken, Toparlar, van Druenen and Andrianne computed the flow round two to nine riders, for five gaps from 5 cm to 5 m and at 54 km/h. In between, the page draws straight lines over the logarithm of the gap. In the wind tunnel the model of a lone rider, converted to full size, had a drag of 33.43 N; computed were 33.60 N. With four the computation was further off: in the tunnel the second had about 19 N, read off the diagram, instead of the computed 21 N.",
+        "group": "Whoever spends equally long at each place has on average the mean of all the shares. Wanted is the speed at which this mean power is as great as that of a lone rider at the speed set.",
+        "solved": "The page finds it by halving: it tries the middle between too slow and too fast, sixty times over.",
+        "left_out": "Left out: side wind (riders then stagger); hills; what the chain loses; riders of different sizes; dropping back beside the line; and that nobody holds the gap exactly. In the researchers’ computation, too, the legs did not move. Assumed are 8 kg for the bicycle and the rolling resistance; the rider weighs 72 kg, like the one who was measured for the model."
+      },
+      "symbols": {
+        "v": "riders’ speed",
+        "n": "number of riders",
+        "mean": "mean share over all places",
+        "P0": "power when riding alone",
+        "R": "rolling resistance of the tyres",
+        "F": "air drag",
+        "s": "share of the air drag that is left in the slipstream",
+        "k": "a lone rider’s air drag over the square of the speed",
+        "rho": "density of the air, 1.225 at 15 °C",
+        "cwA": "drag area of rider and bicycle, 0.2426",
+        "P": "power at the wheels",
+        "Cr": "rolling coefficient, 0.005",
+        "m": "mass of rider and bicycle, 80",
+        "g": "acceleration of free fall",
+        "sn": "share at the last place"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "slipstream_v": "riders’ speed",
+        "slipstream_n": "number of riders",
+        "slipstream_mean": "mean share over all places",
+        "slipstream_P0": "power when riding alone",
+        "slipstream_R": "rolling resistance of the tyres",
+        "slipstream_si": "share of the air drag at place i",
+        "slipstream_e": "saving of power at the second place",
+        "slipstream_q": "power of the second against the first",
+        "slipstream_t": "mean power in the group against alone",
+        "slipstream_P1": "power at place 1",
+        "slipstream_P2": "power at place 2",
+        "slipstream_Pi": "power at place i",
+        "slipstream_a": "mean air drag over the square of the speed"
+      },
+      "cases": {
+        "slipstream": {
+          "nine": {
+            "title": "Nine in a line: 51 % on average",
+            "setting": "9 riders, a gap of 15 cm.",
+            "reads": "Blocken and others: the mean drag of the line falls to about 51 % with nine riders.",
+            "why": "Checks that the page has taken over and averaged the single riders’ values correctly."
+          },
+          "wide": {
+            "title": "5 m apart: still 71 %",
+            "setting": "5 riders, a gap of 5 m.",
+            "reads": "Blocken and others: with a gap of 5 m the mean for five riders is only 71 %.",
+            "why": "Checks the other end of the gap’s slider."
+          },
+          "oxygen": {
+            "title": "Measured on the road: 27 % less oxygen",
+            "setting": "2 riders, a gap of 15 cm, 40 km/h.",
+            "reads": "McCole and others: behind one rider at 40 km/h the oxygen uptake fell by 27 % (± 7 %).",
+            "why": "Checks the second rider’s saving on people. Power is compared with oxygen, so as much is allowed as the measurement scatters."
+          },
+          "track": {
+            "title": "Measured on the track: 70.8 % for the second",
+            "setting": "4 riders, a gap of 15 cm, 60 km/h.",
+            "reads": "Broker, Kyle and Burke: 607 W in the lead, 430 W at place 2, that is 70.8 %.",
+            "why": "Checks the power at place 2 against a pursuit team. How close they rode is not in the abstract, so 8 % is allowed."
+          },
+          "team": {
+            "title": "Among four: about 75 % of the power",
+            "setting": "4 riders, a gap of 15 cm, 60 km/h.",
+            "reads": "Broker, Kyle and Burke: a team member needs about 75 % of the energy of a lone rider at the same speed.",
+            "why": "Checks taking turns. The model comes to 67 %, for it grants the third and the fourth more than was measured on the track; 12 % is allowed."
+          },
+          "speed": {
+            "title": "Four with the power for 40 km/h: 45.9 km/h",
+            "setting": "4 riders, a gap of 15 cm, 40 km/h.",
+            "reads": "Blocken and others: alone it is 33.43 N in the wind tunnel; the shares of the four are in their Figure 10.",
+            "why": "Checks that the halving finds the right speed.",
+            "step": "The mean of the four shares, 97.6, 61.8, 50.2 and 46.6 %, is 64.05 %. That makes a·v³ + R·v = P₀ a cubic without a square term. Cardano’s formula solves it exactly, without trying; times 3.6 gives km/h."
+          }
+        }
+      }
+    }
+  }
+}

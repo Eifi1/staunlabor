@@ -1,0 +1,191 @@
+{
+  "experiments": {
+    "sauna": {
+      "at": {
+        "room": "A finn szaunában 80–100 °C-os a levegő, és az emberek percekig ülnek benne. A 60 °C-os víz viszont néhány másodperc alatt leforrázza a bőrt.",
+        "page": "Itt ugyanannak a csupasz bőrnek négy foltja van egymás mellett: a szauna levegőjében, egy dézsa forró vízben, egy deszka alatt és egy acéllemez alatt; a deszka és a lemez olyan forró, mint a levegő. Egy óra kilenc percig jár, és minden folt alatt ott áll, milyen meleg ott a bőr, és mennyi hőt vett fel."
+      },
+      "view_skin": "Négy bőrfolt metszete, rajtuk levegő, víz, fa és acél; minél vörösebb, annál melegebb, és olyan mélyen, ameddig a hő eljutott",
+      "view_chart": "Diagram: a bőr hőmérséklete kilenc percen át; az acél, a víz és a fa azonnal felmelegíti, a levegő csak lassan",
+      "view_flow": "Oszlopok: mennyi hőt visz a levegő a bőrre egy merőkanál víz előtt és után; előtte az izzadság hűt, utána a gőz melegít",
+      "play": {
+        "title": "Négy bőrfolt",
+        "hint": "Indítsa el az időt, és hasonlítsa össze a levegőt a vízzel. Aztán öntsön egy merőkanálnyit a kályhára, és figyelje a negyedik percet.",
+        "ladles": "Merőkanál víz a kályhára (4 perc után)",
+        "seconds": "Idő",
+        "air_c": "Hőmérséklet a szaunában",
+        "air_hint": "Ennyi a deszkáé és az acéllemezé is.",
+        "humidity_pct": "Páratartalom",
+        "humidity_hint": "90 °C-on a 10 % már sok víz: ez a levegő csak 39,5 °C-nál hidegebb dolgok mellett telített.",
+        "water_c": "Hőmérséklet a dézsában",
+        "caption": "Félkövéren minden folt alatt: a bőr felszínének hőmérséklete; alatta az eddig felvett hő. A vörös addig ér, ameddig a hő eljutott (kék: lehűlt). Cseppek a bőrön: víz csapódik le a levegőből. Felfelé mutató nyilak: izzadság párolog.",
+        "chart_caption": "A bőr hőmérséklete °C-ban. A szaggatott vörös vonal 44 °C-nál van: innentől árt a hő a bőrnek, itt nagyjából hat óra után, feljebb jóval hamarabb. Az időtengely az elején széthúzott.",
+        "time_s": "{{n}} s",
+        "time_min": "{{n}} min",
+        "not_reached": "kilenc perc alatt nem",
+        "status": {
+          "start": "A bőr mindenütt {{skin}} °C-os. A négy folt közül melyik lesz először túl forró, és melyik utoljára?",
+          "wet": "Eltelt idő: {{time}}. A bőr a levegőn {{air}} °C-os, a dézsában {{water}} °C-os. A levegőn lévő bőrre víz csapódik le, és az is melegíti.",
+          "sweat": "Eltelt idő: {{time}}. A bőr a levegőn {{air}} °C-os, a dézsában {{water}} °C-os. A levegőn izzadság párolog, és fékezi a melegedést.",
+          "cools": "Eltelt idő: {{time}}. A bőr a levegőn {{air}} °C-os, a dézsában {{water}} °C-os. A levegőn éppen hűl: az izzadság több hőt visz el, mint amennyit a levegő hoz.",
+          "hot": "Eltelt idő: {{time}}. A bőr a levegőn {{air}} °C-os, a dézsában {{water}} °C-os. A levegőn már elérte vagy átlépte a {{harm}} °C-os jelet; a vér, amely az igazi bőrt hűti, a modellből hiányzik."
+        },
+        "tiles": {
+          "air": "Az elhaladó levegőtől",
+          "walls": "A falak sugárzása",
+          "water": "A víztől: harmat (+) vagy izzadság (−)",
+          "total": "Levegő, falak és víz együtt",
+          "dew": "A levegő harmatpontja",
+          "harm": "A bőr a levegőn eléri a 44 °C-ot"
+        }
+      },
+      "scene": {
+        "air": "Levegő",
+        "water": "Víz",
+        "wood": "Fa",
+        "steel": "Acél",
+        "scale": "1 cm a bőrben"
+      },
+      "chart": {
+        "air": "levegőn",
+        "water": "vízben",
+        "wood": "fa alatt",
+        "steel": "acél alatt",
+        "axis_x": "idő percben, az elején másodpercben"
+      },
+      "flow": {
+        "before": "az öntés előtt",
+        "after": "közvetlenül utána",
+        "air": "elhaladó levegő",
+        "walls": "a forró falak sugárzása",
+        "water": "víz: elpárolog (−) vagy lecsapódik (+)",
+        "caption": "Hő másodpercenként és négyzetméternyi bőrönként 90 °C-on, 10 % páratartalomnál, amikor négy perc után egy merőkanál víz kerül a kályhára. A hőmérő mindkétszer 90 °C-ot mutat."
+      },
+      "model": {
+        "intro": "Hogy a bőr túl forró lesz-e, azon múlik, mennyi hő áramlik bele másodpercenként, és milyen gyorsan viszi tovább a test. A forró levegő háromféleképpen hoz hőt: elhalad a bőr mellett, a falak sugároznak, és a vízgőze lecsapódhat a bőrre.",
+        "flow": "Ennyi hőt hoz a levegő négyzetméterenként: elhaladva, sugárzással és a vízzel. A harmadik rész negatív, amíg az izzadság párologni tud. Tíz másodperc után, 90 °C-on és 10 % páratartalomnál ez 236, 320 és 61 W/m².",
+        "sweat": "Az izzadság csak akkor párolog, ha a bőrnél nagyobb a gőznyomás, mint a levegőben. Kezdetben a 35 °C-os bőr hidegebb a levegő harmatpontjánál, 39,5 °C-nál: ilyenkor víz csapódik le rá, mint egy hideg palackra. Egy perc múlva a modellben már melegebb, és az izzadság hűteni kezd, legfeljebb 200 W/m²-rel.",
+        "water": "A víz sokkal jobban vezeti a hőt, mint a levegő, és jóval többet tárol belőle. A 60 °C-os dézsában már az első érintés valamivel 50 °C fölé viszi a bőrt, aztán folyamatosan újabb forró víz áramlik oda.",
+        "touch": "A fa és az acél ugyanilyen közvetlenül ér a bőrhöz. Azonnal kialakul egy közös hőmérséklet, és ez az anyagtól függ:",
+        "contact": "Minél jobban pótolja egy anyag a hőt, annál közelebb van a közös hőmérséklet az övéhez. 90 °C-on a fa alatt 51,7 °C, az acél alatt 83,6 °C.",
+        "bench": "Tehát a fa is túl forró volna, ha olyan meleg lenne, mint fent a levegő. Egy 2026-os vizsgálatban ülésmagasságban átlagosan csak 50,8 °C volt, 1,73 m-rel a padló fölött 69,0 °C. A fém pedig annyira felforrósodhat a szaunában, hogy megégeti az embert.",
+        "blood": "A modellből hiányzik a vér. A szaunában sok hőt visz a bőrből a test belsejébe. Ezért marad az igazi bőr 40–41 °C-os, míg a számított kilenc perc után 44,7 °C-os. Cserébe idővel az egész test melegszik; ezért ér véget minden szaunázás.",
+        "link_contact": "Hogy miért olyan más a fém és a fa érintése, azt megmutatja:"
+      },
+      "computed": {
+        "skin": "A bőr itt olyan vastag test, hogy a hő nem éri el a végét: kilenc perc alatt 19 mm mélyre jut. Ilyen testre ismert a hővezetési egyenlet megoldása:",
+        "integral": "Minden korábban beáramlott hő számít még, de annál kevésbé, minél több ideje volt a mélybe vándorolni.",
+        "steps": "Mivel a beáramlás maga is a bőr hőmérsékletétől függ, a számítás 120 lépésben halad, az első 0,04 s, az utolsó 9 s hosszú. Minden lépésben azt a hőmérsékletet keressük, amely a saját beáramlásához illik.",
+        "still": "Ennyi hőt hoz a nyugvó levegő egy egész testnek fokonkénti különbségre. A képletet 50 °C-ig terjedő mérésekhez igazították; itt 100 °C-ig folytatjuk. T a bőré.",
+        "ladle": "A gőznyomás a szaunában. Egy 0,2 kg-os merőkanálnyi víz 10 m³ levegőben 90 °C-on 3,4 kPa-lal emeli. Mindkét méret feltevés, és az is, hogy minden gőz bent marad, a levegő hőmérséklete pedig nem változik.",
+        "tub": "A dézsában a víz először úgy adja le a hőjét, mint egy szilárd test. Egy-két másodperc múlva a bőr menti áramlás hoz többet; erre Churchill és Chu függőleges lapra vonatkozó képlete érvényes, itt 18 cm magasra, mint egy kéz. Aki mozgatja a kezét, még több hőt kap.",
+        "measured": "Leppäluoto (1988) szerint a finn szauna 300–600 W/m² hőt visz a bőrre, az izzadság pedig mintegy 200 W/m²-t visz el. A modellben a levegő a kilenc perc átlagában 503 W/m²-t hoz; levonva, amit az izzadság elvisz, 406 W/m² marad.",
+        "blagden": "1775-ben Charles Blagden orvos egy felfűtött szobáról számolt be a Royal Societynek. Joseph Banks hét percig maradt benne; a hőmérő eleinte körülbelül 99 °C-ot mutatott. Az óraláncok olyan forrók voltak, hogy alig lehetett hozzájuk érni. Egy közönséges szobában ketten forró folyadékokat is kipróbáltak: a vizet 50,6 °C-ig bírták, a higanyt csak 47,2 °C-ig. A modellben a bőr mindkettőben majdnem egyformán melegszik fel, 44,6 és 44,8 °C-ra. Ez jól egyezik, talán részben véletlenül: az olajat és a borszeszt, amelyet forróbban is bírtak, nem számoltuk ki.",
+        "left_out": "Nem számoljuk: a vért, a bőr rétegeit, a meglengetett törülközőt, a kályha izzását, azt, hogy az izzadság csak lassan indul meg, és hogy a gőz el is távozik. Ennyi gőznél a vízre vonatkozó képlet csak közelítés. Égési sérülést nem számítunk ki, és innen nem olvasható le, meddig maradhat valaki a szaunában."
+      },
+      "sweet": {
+        "trick": "A hőmérő azt mondja meg, milyen forró valami, de azt nem, milyen gyorsan adja le a hőjét. Az első tíz másodpercben egy négyzetméternyi bőr a modellben 6,4 kJ-t vesz fel a 90 °C-os levegőből, és 63 kJ-t a 60 °C-os vízből. A levegőből jövő kevés hő egy részét az izzadság és a vér elviszi a bőrről, és a test csak lassan melegszik. A vízből jövő sok hőhöz ez nem elég.",
+        "ladle": "Ezért érződik hőhullámnak, ha egy merőkanál víz kerül a kályhára. A modellben a levegő nem lesz forróbb, de a harmatpontja 39,5-ről 46,8 °C-ra emelkedik, és a 42,8 °C-os bőr hirtelen ez alá kerül. Az imént az izzadság még 99 W/m²-t vitt el, most víz csapódik le, és 140 W/m²-t hoz. Összesen 60 %-kal több hő áramlik a bőrbe.",
+        "drops": "Ami a szaunában a bőrről csöpög, tehát nem csak izzadság. Két kísérletben, megjelölt vízzel, átlagosan körülbelül a fele és körülbelül a harmada a levegőből származott.",
+        "link_steam": "Hogy mennyi hő rejlik a gőzben, azt megmutatja:",
+        "link_fog": "Ugyanez a víz a levegőből, hideg üvegen:"
+      },
+      "symbols": {
+        "q": "Hő, amely másodpercenként egy négyzetméter bőrbe áramlik",
+        "h": "Az elhaladó levegő hője fokonkénti különbségre",
+        "TL": "A szauna levegőjének és falainak hőmérséklete",
+        "T": "A bőr felszínének hőmérséklete",
+        "F": "A bőr falak felé néző hányada, 0,71",
+        "eps": "A bőr emissziós tényezője, 0,98",
+        "sigma": "Stefan–Boltzmann-állandó",
+        "lewis": "Átváltás hőről vízre, 16,5",
+        "p": "Gőznyomás a szauna levegőjében",
+        "ps": "Gőznyomás a T hőmérsékletű nedves bőr fölött",
+        "TK": "Közös hőmérséklet az érintkezésnél",
+        "T0": "A bőr kezdetben, 35 °C",
+        "TB": "A fa vagy az acél hőmérséklete",
+        "eH": "A bőr hőbehatolási tényezője, 1000",
+        "eB": "A hozzáérő test hőbehatolási tényezője: fa 437, acél 7630",
+        "Tt": "A bőr hőmérséklete a t időpontban",
+        "qt": "A korábbi t′ időpontban másodpercenként beáramló hő",
+        "t": "A kezdet óta eltelt idő",
+        "tp": "Egy korábbi időpont",
+        "phi": "Relatív páratartalom, 10 % = 0,1",
+        "psL": "A legnagyobb gőznyomás ilyen hőmérsékletű levegőben",
+        "m": "A kályhán elpárolgó víz",
+        "RW": "A vízgőz gázállandója, 461,5",
+        "V": "A szauna levegője"
+      }
+    },
+    "checks": {
+      "cases": {
+        "sauna": {
+          "load": {
+            "title": "Finn szauna: 300–600 W/m²",
+            "setting": "90 °C, 10 % páratartalom, víz öntése nélkül, kilenc perc.",
+            "reads": "A levegőből, a sugárzásból és a lecsapódó vízből felvett hő, osztva 540 s-mal. Amit az izzadság elvisz, nincs levonva.",
+            "why": "Azt ellenőrzi, hoz-e a modell szaunája annyi hőt, amennyit Leppäluoto megad; az izzadság okozta veszteséget ő külön adja meg. A tartománya közepével, 450 W/m²-rel vetjük össze; az egész tartomány megengedett."
+          },
+          "dew": {
+            "title": "A szaunalevegő harmatpontja: 39 °C",
+            "setting": "90 °C és 10 % páratartalom.",
+            "reads": "A levegő harmatpontja.",
+            "why": "Azt ellenőrzi, milyen hőmérséklet alatt csapódik le víz a bőrre. A telített víz táblázata 7,014 kPa-t és 39,05 °C-ot ad; 2 % megengedett."
+          },
+          "steel": {
+            "title": "Bőr 90 °C-os acélon: 83,6 °C",
+            "setting": "90 °C-os acél 35 °C-os bőrön.",
+            "reads": "A bőr hőmérséklete az acél alatt.",
+            "why": "Két érintkező test közös hőmérsékletét ellenőrzi a bőr és az acél adataival."
+          },
+          "ladle": {
+            "title": "Egy merőkanál víz: 10,4 kPa gőznyomás",
+            "setting": "90 °C, 10 % páratartalom, egy merőkanál, kilenc perc.",
+            "reads": "A gőznyomás a szaunában; ez szabja meg a harmatpontot.",
+            "why": "Azt ellenőrzi, mennyi gőzt hoz egy merőkanál víz. A merőkanál és a helyiség mérete feltevés.",
+            "step": "Előtte 0,1 · 70,14 = 7,014 kPa. Hozzájön 0,2 · 461,5 · 363,15 / 10 = 3352 Pa. Összesen 10,37 kPa."
+          },
+          "course": {
+            "title": "Kilenc perc egy merőkanállal: 47 °C",
+            "setting": "90 °C, 10 % páratartalom, négy perc után egy merőkanál.",
+            "reads": "A levegőn lévő bőr hőmérséklete kilenc perc után.",
+            "why": "Az összes lépés számítását ellenőrzi egy második módszerrel. Ezt az értéket nem mérték; az igazi bőr hűvösebb marad.",
+            "step": "A bőrt 0,25 mm-es szeletekre osztjuk. 0,15 s-onként mindegyik hőt ad a szomszédainak, a legfelső pedig megkapja a levegőből jövőt."
+          },
+          "bearable": {
+            "title": "1775-ben még éppen elviselhető: víz és higany",
+            "setting": "50,6 °C-os víz, egy másodperc után.",
+            "reads": "A bőr hőmérséklete a vízben.",
+            "why": "Azt ellenőrzi, hogy a két legforróbb folyadék, amelyet Blagden és Banks még elviselt, egyformán melegíti-e fel a bőrt. 2 % megengedett.",
+            "step": "A 47,2 °C-os higany hőbehatolási tényezője √(8,30 · 13 546 · 139,5) = 3960. (1000 · 35 + 3960 · 47,22) / 4960 = 44,8 °C."
+          }
+        }
+      },
+      "symbols": {
+        "sauna_T0": "A bőr kezdetben, 35 °C",
+        "sauna_TK": "Közös hőmérséklet az érintkezésnél",
+        "sauna_eH": "A bőr hőbehatolási tényezője, 1000",
+        "sauna_eB": "A hozzáérő test hőbehatolási tényezője",
+        "sauna_TB": "Ennek a testnek a hőmérséklete",
+        "sauna_t": "A kezdet óta eltelt idő",
+        "sauna_phi": "Relatív páratartalom, 10 % = 0,1",
+        "sauna_qbar": "Átlagos hőbeáramlás",
+        "sauna_Q": "Felvett hő",
+        "sauna_Td": "Harmatpont",
+        "sauna_TL": "A szauna levegőjének hőmérséklete",
+        "sauna_ps": "A legnagyobb gőznyomás ezen a hőmérsékleten",
+        "sauna_p": "Gőznyomás a szaunában",
+        "sauna_psL": "A legnagyobb gőznyomás a szauna levegőjében",
+        "sauna_m": "Víz a merőkanálból, 0,2 kg",
+        "sauna_RW": "A vízgőz gázállandója, 461,5",
+        "sauna_TLK": "A szauna levegőjének abszolút hőmérséklete",
+        "sauna_V": "A szauna levegője, 10 m³",
+        "sauna_T": "Hőmérséklet a bőrben",
+        "sauna_z": "Mélység a felszín alatt",
+        "sauna_k": "A bőr hővezető képessége, 0,40",
+        "sauna_rhoc": "Hő köbméternyi bőrönként és fokonként, 2,5 millió",
+        "sauna_q": "A levegőből beáramló hő"
+      }
+    }
+  }
+}

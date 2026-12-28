@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "firewalk": {
+      "at": {
+        "beds": "Two beds are equally hot, 500 °C: on the left glowing charcoal, on the right a solid block of stainless steel. A bare foot hangs over each. Both feet come down at once and stay for half a second, as long as a brisk step lasts at most.",
+        "page": "The page shows this one step in slow motion and magnifies the few millimetres that matter. All of it is computed.",
+        "burns": "People burn their feet on embers too, some of them badly. The page explains why hot metal would be worse still. It is not a guide and does not say that embers are harmless."
+      },
+      "view_beds": "Two feet, one on glowing coals, one on a block just as hot; below each a cut through skin and bed in the colours of their temperature",
+      "view_profile": "Chart: temperature on both sides of the contact surface, for the embers and for the block",
+      "view_heat": "Chart: heat in the skin during the step; the block’s curve rises far more steeply than the embers’",
+      "play": {
+        "title": "One step in slow motion",
+        "hint": "Start the slow motion and watch the cuts below the feet. Then choose another block or another temperature.",
+        "caption": "At the top the feet come down. Below, the place where they touch is greatly magnified: above the white line the skin, below it the bed. The colours are temperatures. What moves is heat: it advances into the skin, and the bed cools from the line down.",
+        "profile_caption": "Temperature in °C on both sides of the contact surface (vertical line). The more steeply a line falls to the left of it, the worse the bed is at supplying heat.",
+        "block": "Block beside the embers",
+        "embers": "Embers",
+        "time": "Time since the foot came down",
+        "step_s": "Length of the step",
+        "step_s_hint": "According to the physicist David Willey, a brisk step takes half a second or less.",
+        "bed_c": "Temperature of both beds",
+        "bed_c_hint": "Up to 600 °C: aluminium melts at 660 °C.",
+        "wood_kg_m3": "Density of the wood before the fire",
+        "wood_kg_m3_hint": "450 kg/m³ is our assumption. Heavier wood makes denser embers.",
+        "blocks": {
+          "steel": "Steel",
+          "granite": "Granite",
+          "aluminium": "Aluminium"
+        },
+        "status": {
+          "start": "Both beds are at {{bed}} °C, and no foot touches them yet. How much heat does each give the skin in one step?",
+          "now": "After {{ms}} ms. Embers: {{ember}} J/cm². {{block}}: {{other}} J/cm². That is {{times}} times as much."
+        },
+        "tiles": {
+          "below": "{{name}}: skin 0.1 mm down",
+          "drawn": "{{name}}: heat comes from",
+          "same_s": "{{name}}: as much as the embers after",
+          "same_c": "{{name}}: same effect at"
+        }
+      },
+      "scene": {
+        "skin": "Skin",
+        "surface": "Surface of the skin",
+        "axis_depth": "Depth in mm: bed left, skin right",
+        "axis_time": "Time since the foot came down, in ms"
+      },
+      "model": {
+        "intro": "Where two bodies touch, a temperature between their own two sets in at once. It lies nearer to the body whose surface takes up or supplies heat more readily. How readily is its thermal effusivity e.",
+        "effusivity": "The effusivity is the square root of thermal conductivity, density and heat capacity multiplied.",
+        "poor": "The embers conduct heat 163 times worse than the steel, and charred wood is full of pores and so 53 times less dense. That a kilogram of embers holds more heat than a kilogram of steel does not make up for it. In W·s½/(m²·K) the embers have 127, skin 1000, the steel 7630.",
+        "touching": "The temperature at the contact surface is the mean of the two, weighted by the effusivities. It stays the same as long as both bodies are thick enough.",
+        "numbers": "For skin at 32 °C on beds at 500 °C that means 85 °C on the embers and 446 °C on the steel. The skin cools the surface of the embers. The steel heats the skin almost to its own temperature.",
+        "heat": "The heat that has gone into the skin by the time t grows with the square root of time: in four times the time it is twice as much.",
+        "share": "In half a second it is 4.2 J for each square centimetre on the embers and 33.0 J on the steel, 7.9 times as much. As long as both beds are equally hot, this ratio depends in the model neither on their temperature nor on the time. Granite gives 6.2 times as much as the embers, aluminium 8.5 times.",
+        "depth": "The embers give only from their outermost millimetre; what lies deeper hardly follows in this time. In the steel the heat comes from 2.7 mm deep, in the aluminium from 13 mm."
+      },
+      "computed": {
+        "intro": "Skin and bed count as so thick that one step changes nothing at their far side. Then the heat equation has a closed solution, and the page only puts in the time and the material.",
+        "profile": "The temperature in the skin at the depth x. In the bed the same holds with its own temperature and its own α.",
+        "reach": "Roughly how deep the change has come by the time t.",
+        "ember": "We found no measured values for a bed of embers. In its place stands charred wood at 500 °C as Eurocode 5 has it for wood in a fire: 0.090 W/(m·K), 1200 J/(kg·K) and 33 % of the dry wood’s density. That the wood weighs 450 kg/m³ is our assumption. With 300 kg/m³ the surface of the skin comes to 76 °C and the steel gives 9.4 times as much as the embers; with 900 kg/m³ it is 103 °C and 5.8 times. The properties stay the same at every temperature. With those the same table gives for 600 °C, embers at 500 °C would bring 102 instead of 85 °C.",
+        "others": "The values for steel, granite and aluminium come from Thermtest’s materials database, those for skin from a table by Lasance (Electronics Cooling, 2007). The skin starts at 32 °C.",
+        "left_out": "Left out are the ash on the embers and the gaps between them, which let only part of the sole touch; the thick horny layer of the sole, sweat and blood; that embers go on burning and can stick to the skin; and the steps before. Radiation is missing too. Where the skin only faces a black surface at 500 °C, half a second would bring 1.0 J to each square centimetre, about a quarter of what contact brings. The page does not work out whether anyone is burned.",
+        "tested": "The page’s tests compute the first 50 ms on the embers a second time, in layers of a hundredth of a millimetre, and find the same heat to within one per cent. David Willey of the University of Pittsburgh at Johnstown writes that skin conducts only about four times better than coarse charcoal; here it is 4.4 times."
+      },
+      "sweet": {
+        "answer": "Embers are hot, but they have little heat ready at their surface and are slow to supply more. That is why, in the model, they give the skin only an eighth of what steel just as hot gives in the same time. Put differently: after only 8 ms the steel has given as much as the embers in the whole half second. And steel at a mere 92 °C would warm the skin exactly as the embers at 500 °C do.",
+        "caption": "Heat in J on each square centimetre of skin during your step. The dotted line is what the embers give in the whole step. The dot shows when the block has given as much.",
+        "burns": "This is not harmless. In the model the skin on the embers is at 74 °C a tenth of a millimetre down after half a second. Injury begins at 44 °C according to a report by the American National Bureau of Standards (1981). How bad it gets depends on how far above that the skin comes, and for how long; at just 44 °C it takes hours. At one ceremony in Keelung, Taiwan, twelve people burned the soles of their feet. Eight of them had burns of at least second degree on more than one per cent of the body’s surface.",
+        "london": "Others came off better. In 1935 and 1937 a council of the University of London had firewalks examined, in 1935 on oak embers at about 430 °C. Three of the walkers were unhurt according to Willey, the others had small blisters at worst. The council put it down to the low thermal conductivity of the glowing wood and the short contact, not to faith or supernatural powers. That it went more mildly than in the model fits what the model leaves out: ash, gaps and horny skin.",
+        "link_contact": "The same reckoning at room temperature explains why metal feels cold:",
+        "link_sauna": "How little heat hot air gives the skin is shown by"
+      },
+      "symbols": {
+        "e": "thermal effusivity",
+        "k": "thermal conductivity",
+        "rho": "density",
+        "c": "specific heat capacity",
+        "Tm": "temperature at the contact surface",
+        "T1": "temperature of the bed",
+        "T2": "temperature of the skin before the step",
+        "e1": "effusivity of the bed",
+        "e2": "effusivity of the skin",
+        "Q": "heat gone into the skin per area",
+        "t": "time since the foot came down",
+        "T": "temperature at the depth x",
+        "erfc": "complementary error function: falls from 1 at the surface to 0 deep down",
+        "x": "depth below the surface",
+        "alpha": "thermal diffusivity",
+        "delta": "depth the change has reached"
+      }
+    },
+    "checks": {
+      "cases": {
+        "firewalk": {
+          "conducts": {
+            "title": "Skin against charcoal",
+            "setting": "The page’s skin and charred wood at 500 °C.",
+            "reads": "Skin or flesh conducts heat only about four times better than coarse charcoal.",
+            "why": "Checks the embers’ most important property against a source that has nothing to do with the table: 0.40 over 0.090 is 4.4. The source says “about”, so a deviation of 12 % is allowed."
+          },
+          "touching": {
+            "title": "The skin on the embers",
+            "setting": "Embers at 500 °C from wood of 450 kg/m³, skin at 32 °C.",
+            "reads": "Two thick bodies that touch meet at the mean of their temperatures, weighted by their effusivities.",
+            "why": "Checks the number under the left cut: 84.6 °C. Without the weights it would be 266 °C."
+          },
+          "drawn": {
+            "title": "The outermost millimetre",
+            "setting": "The same embers after 0.5 s.",
+            "reads": "The penetration depth is roughly 2√(α·t).",
+            "why": "Checks how deep the embers draw their heat from: 1.005 mm. Only because that is far less than the thickness of a coal may the model treat it as endlessly thick."
+          },
+          "heat": {
+            "title": "The heat of one step",
+            "setting": "Skin at 32 °C, 0.5 s on embers at 500 °C.",
+            "reads": "When the surface of a thick body is held at a fixed temperature, the mean heat flux into it up to the time t₁ is (2/√π)·k·(T₀ − Tᵢ)/√(α·t₁).",
+            "why": "Checks the heat in the skin: 41,974 J/m², or 4.2 J/cm². The page works it out from the embers, the source here from the skin; the two must agree.",
+            "step": "The contact holds the skin’s surface at Tₘ. With T₀ = Tₘ, and times the time, the mean flux becomes the heat Q = 2·e₂·(Tₘ − T₂)·√(t/π)."
+          },
+          "below": {
+            "title": "A tenth of a millimetre down",
+            "setting": "The same skin after 0.5 s, 0.1 mm below the surface.",
+            "reads": "In a thick body with a fixed surface temperature, T = Tᵢ + (T₀ − Tᵢ)·erfc(x/(2√(α·t))).",
+            "why": "Checks the temperature inside the skin, 74.2 °C, and with it the colours and lines of the drawings.",
+            "step": "T₀ is the temperature at the contact surface from the weighted formula, Tᵢ the skin’s 32 °C."
+          },
+          "steel": {
+            "title": "Steel against embers",
+            "setting": "Both at 500 °C, 0.5 s each.",
+            "reads": "The heat into the skin grows with how far the contact temperature lies above the skin’s.",
+            "why": "Checks the page’s answer: 7.87 times as much heat. Comparing the thermal conductivities alone would give 163.",
+            "step": "With the contact temperature put into Q, time and temperatures cancel. What remains is a ratio of the three effusivities."
+          }
+        }
+      },
+      "symbols": {
+        "firewalk_k1": "thermal conductivity of the embers",
+        "firewalk_k2": "thermal conductivity of skin",
+        "firewalk_Tm": "temperature at the contact surface",
+        "firewalk_T1": "temperature of the bed",
+        "firewalk_T2": "temperature of the skin before the step",
+        "firewalk_e1": "effusivity of the bed",
+        "firewalk_e2": "effusivity of the skin",
+        "firewalk_delta": "depth the change has reached",
+        "firewalk_alpha": "thermal diffusivity",
+        "firewalk_t": "time since the foot came down",
+        "firewalk_Q": "heat gone into the skin per area",
+        "firewalk_T": "temperature at the depth x",
+        "firewalk_erfc": "complementary error function: falls from 1 at the surface to 0 deep down",
+        "firewalk_x": "depth below the surface",
+        "firewalk_alpha2": "thermal diffusivity of skin",
+        "firewalk_QS": "heat from the steel",
+        "firewalk_QG": "heat from the embers",
+        "firewalk_eS": "effusivity of the steel",
+        "firewalk_eG": "effusivity of the embers"
+      }
+    }
+  }
+}

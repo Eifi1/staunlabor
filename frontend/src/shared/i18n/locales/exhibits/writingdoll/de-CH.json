@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "writingdoll": {
+      "at": {
+        "doll": "An einem kleinen Pult sitzt eine Puppe, 70 cm gross, und schreibt mit einer Gänsefeder. Pierre Jaquet-Droz, sein Sohn Henri-Louis und Jean-Frédéric Leschot bauten sie und zwei weitere zwischen 1768 und 1774. In Neuenburg schreibt sie noch heute.",
+        "discs": "In ihr drehen sich Scheiben mit gewelltem Rand. Auf dem Rand ruht eine Spitze, die sich mit ihm hebt und senkt, und Hebel geben das an die Hand weiter. Drei Scheiben genügen: eine für links und rechts, eine für auf und ab, und eine hebt die Schreibfeder vom Papier.",
+        "page": "Hier schneiden Sie solche Scheiben für ein Wort, auch für Ihren Namen in Ihrer eigenen Schrift. Was Sie schreiben, bleibt auf dieser Seite: Nichts wird gespeichert oder gesendet."
+      },
+      "view_scene": "Die Puppe schreibt; darunter die drei Scheiben mit ihren Spitzen",
+      "view_board": "Ein leeres Blatt zum Selberschreiben",
+      "view_chart": "Wie weit die drei Spitzen steigen, vom Anfang des Worts bis zum Ende",
+      "view_trick": "Dasselbe Wort, geschrieben von Scheiben mit 1, 8 und 40 Schriftzügen",
+      "discs": {
+        "across": "links und rechts",
+        "up": "auf und ab",
+        "lift": "Feder heben"
+      },
+      "play": {
+        "title": "Schreiben lassen",
+        "hint": "Die Scheiben drehen sich, und die Hand schreibt. Drängen Sie mehr «Schriftzüge auf einer Scheibe» zusammen und schauen Sie, was aus dem Wort wird. Mit «Selbst schreiben» schneiden Sie die Scheiben für Ihren Namen.",
+        "caption": "Blass das Wort, wie es gemeint ist, farbig, was die Feder schreibt. Darunter die drei Scheiben, die eigentlich übereinander auf einer Achse sitzen, jede mit ihrer runden Spitze; der Strich auf der Scheibe zeigt, wo das Wort beginnt. Die Hebel von den Spitzen zur Hand sind nicht gezeichnet.",
+        "word": "Wort",
+        "shape_hi": "hi",
+        "shape_a": "a",
+        "shape_w": "W",
+        "shape_own": "Ihres",
+        "draw": "Selbst schreiben",
+        "cut": "Scheiben schneiden",
+        "wipe": "Blatt leeren",
+        "cancel": "Blatt weglegen",
+        "write_here": "Hier schreiben, Strich für Strich",
+        "pieces": "Schriftzüge auf einer Scheibe",
+        "pieces_hint": "jeder so lang wie dieser, reihum auf einer Umdrehung",
+        "base_mm": "Kleinster Radius der Scheiben",
+        "base_hint": "von der Achse zur Mitte der Spitze, wenn sie am tiefsten steht",
+        "tip_mm": "Rundung der Spitze",
+        "tip_hint": "ihr Radius; eine gleich runde Feile schneidet den Rand",
+        "furthest": "Feder daneben, höchstens",
+        "dragged": "Luftweg, auf dem sie doch schreibt",
+        "steepest": "Steilster Anstieg der Spitzen",
+        "room": "Rand je Schriftzug",
+        "largest": "Grösster Radius",
+        "way": "Weg der Feder",
+        "status": {
+          "true": "Die Hand schreibt das Wort, wie es gemeint ist, auf weniger als 0.1 mm genau.",
+          "rounded": "Enge Wendungen gehen verloren: Die Feder schreibt bis zu {{far}} mm daneben.",
+          "drags": "Die Feder schreibt bis zu {{far}} mm daneben und bleibt auf rund {{share}} % des Wegs durch die Luft am Papier.",
+          "never": "Die Feder kommt nicht mehr vom Papier und schreibt bis zu {{far}} mm daneben.",
+          "draw": "Schreiben Sie auf das Blatt, so viele Striche, wie Sie wollen. «Scheiben schneiden» macht daraus drei Scheiben."
+        }
+      },
+      "chart": {
+        "caption": "Wie weit jede Spitze über ihre tiefste Stelle steigt: blass, wie es die Hand braucht, farbig, was die runde Spitze daraus macht. Rechts der grösste Anstieg, den die Hand braucht; der senkrechte Strich ist der Augenblick im Bild oben.",
+        "axis": "Weg der Feder, vom Anfang bis zum Ende"
+      },
+      "trick": {
+        "caption": "Dreimal dasselbe Wort, geschrieben von Scheiben, die sich n = 1, 8 und 40 Schriftzüge teilen; blass, wie es gemeint ist. Kleinster Radius 30 mm, Spitze 1 mm."
+      },
+      "model": {
+        "intro": "Das Modell zerlegt den Weg der Hand in zwei Richtungen, und jede bekommt ihre Scheibe. Die Hand geht überall gleich schnell, auch durch die Luft, und am Ende zurück zum Anfang. Beim Wort «hi» sind das zusammen 161 mm.",
+        "rim": "Der Rand ist die Schrift: Wo die Hand weiter rechts sein soll, steht die Mitte der Spitze weiter von der Achse ab. Ein Hebel macht den Weg der Hand dreimal so gross wie den der Spitze. Für auf und ab gilt dasselbe mit der Höhe.",
+        "turn": "So weit hat sich die Scheibe gedreht, wenn der Anteil u des Schriftzugs geschrieben ist. Teilen sich n Schriftzüge die Scheibe, bleibt jedem nur der n-te Teil einer Umdrehung.",
+        "lift": "Die dritte Scheibe hat hohe und tiefe Stücke. Auf den hohen steht ihre Spitze 4 mm weiter aussen, und die Feder ist in der Luft. Hebt sich die Spitze weniger als 1 mm, berührt die Feder das Papier.",
+        "steep": "Wie steil die Spitze klettern muss, verglichen mit dem Weg rundherum. Doppelt so viele Schriftzüge auf der Scheibe heisst: derselbe Anstieg auf halb so viel Rand, der Tangens verdoppelt sich. Eine grössere Scheibe macht ihn kleiner.",
+        "round": "Die Spitze ist rund, und eine gleich runde Feile hat den Rand geschnitten; genauer geht es mit dieser Spitze nicht. In ein Tal passt die Feile hinein. Eine Zacke nach aussen aber feilt sie auf dem Hinweg und auf dem Rückweg an, und ihr oberstes Stück fällt weg.",
+        "loss": "So viel fehlt der Hand ungefähr an einer Zacke mit zwei gleich steilen Flanken, etwa an der mittleren Spitze eines W. Bei sanften Flanken ist es fast nichts, bei steilen wächst es rasch.",
+        "numbers": "Allein auf einer Scheibe von 30 mm kleinstem Radius hat das Wort «hi», dort gemessen, 188 mm Rand. Der steilste Anstieg ist 34°, und die Feder weicht mit einer Spitze von 1 mm nirgends um 0.1 mm ab. Mit acht Schriftzügen sind es je 24 mm Rand, 80° und bis zu 3.5 mm daneben. Mit vierzig bleiben 4.7 mm Rand, und die Feder ist bis zu 19 mm daneben.",
+        "history": "Die Puppe in Neuenburg hat nach Wikipedia für jeden Buchstaben ein solches System und schreibt Texte von bis zu 40 Zeichen. Welches Zeichen an der Reihe ist, bestimmt ein Rad, das sich neu bestücken lässt: Für einen anderen Satz braucht es keine neuen Scheiben. Darum gilt sie als ferne Vorfahrin des Computers. Die Masse ihrer Scheiben haben wir in den gelesenen Quellen nicht gefunden; die hier sind unsere Wahl."
+      },
+      "computed": {
+        "places": "Die Seite rechnet den ganzen Weg an 600 gleich weit entfernten Stellen. Einen Zeitschritt gibt es nicht: Erst wird jeder Rand geschnitten, dann an jeder Stelle die Spitze daraufgesetzt. Genauso geht es mit Ihrer eigenen Schrift.",
+        "cut": "Der Rand: In jeder Richtung bleibt so viel stehen, wie die runde Feile auf ihrem ganzen Weg übrig lässt, darum das kleinste k. φ läuft über die Stellen, an denen die Feile diese Richtung noch erreicht.",
+        "rest": "Die Spitze: Sie ruht auf dem Punkt des Rands, der sie am weitesten hinausdrückt, darum das grösste r′. Wo r′ kleiner ist als das r von vorhin, fehlt der Hand ein Stück.",
+        "left_out": "Weggelassen: Spiel, Reibung und Abnutzung; was die Spitzen auf den Rand drückt; dass ein Hebel im Bogen schwenkt. Auch dass die Puppe verschieden stark aufdrückt, die Feder eintaucht und abschüttelt und wie das Rad einen Buchstaben auswählt, ist nicht gerechnet."
+      },
+      "sweet": {
+        "answer": "Die Puppe kann nicht schreiben, sie liest ab. Die Bewegung einer schreibenden Hand steckt im Rand ihrer Scheiben; die Spitzen tasten ihn ab, und die Hand macht die Bewegung nach, jedes Mal gleich.",
+        "room": "Ein solcher Rand ist ein Speicher, und er ist irgendwann voll. Drängt sich mehr Schrift auf derselben Scheibe, werden die Zacken steiler, und die runde Spitze gibt sie nicht mehr wieder. Beim Wort «hi» und unseren Massen schreibt die Feder mit acht Schriftzügen je Scheibe schon bis zu 3.5 mm daneben, und ab 15 kommt sie nicht mehr vom Papier.",
+        "letters": "Eine grössere Scheibe oder eine feinere Spitze hilft: Mit 60 mm Radius und einer Spitze von 0.2 mm sind es bei vierzig Schriftzügen noch 2.4 mm. Oder man gibt jedem Buchstaben eigene Scheiben, wie bei der Puppe in Neuenburg. Ob ihre Erbauer es aus diesem Grund taten, wissen wir nicht.",
+        "epicycles": "Auch Kreise, die auf Kreisen sitzen, können eine Linie bewahren:",
+        "robotarm": "Ein Roboterarm hat keine Scheiben. Er rechnet aus, wie seine Gelenke stehen müssen:"
+      },
+      "symbols": {
+        "r": "Abstand der Spitzenmitte von der Achse",
+        "r0": "kleinster Radius: dieser Abstand an der tiefsten Stelle",
+        "x": "wie weit rechts vom linken Rand des Worts die Hand ist",
+        "L": "Hebel: so viel Mal grösser ist der Weg der Hand, hier 3",
+        "theta": "Winkel, um den sich die Scheibe gedreht hat",
+        "n": "Schriftzüge auf einer Scheibe",
+        "u": "Anteil des Schriftzugs, 0 bis 1",
+        "alpha": "Anstieg der Spitze gegen den Weg rundherum",
+        "delta": "was der Hand an der Zacke fehlt",
+        "rho": "Radius der runden Spitze und der Feile",
+        "k": "Abstand des Rands von der Achse",
+        "phi": "Winkel bis zu einer Nachbarstelle",
+        "felt": "wo die Mitte der Spitze wirklich steht, von der Achse aus"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "writingdoll_r": "Abstand der Spitzenmitte von der Achse",
+        "writingdoll_r0": "kleinster Radius: dieser Abstand an der tiefsten Stelle",
+        "writingdoll_L": "Hebel: so viel Mal grösser ist der Weg der Hand, hier 3",
+        "writingdoll_n": "Schriftzüge auf einer Scheibe",
+        "writingdoll_alpha": "Anstieg der Spitze gegen den Weg rundherum",
+        "writingdoll_delta": "was der Hand an der Zacke fehlt",
+        "writingdoll_rho": "Radius der runden Spitze und der Feile",
+        "writingdoll_b": "Breite des Worts",
+        "writingdoll_h": "Anstieg der Spitze auf diesem Stück",
+        "writingdoll_u": "Anteil des Schriftzugs, den dieses Stück braucht",
+        "writingdoll_a": "Rand je Schriftzug, am kleinsten Radius gemessen"
+      },
+      "cases": {
+        "writingdoll": {
+          "largest": {
+            "title": "Der Rand steht am weitesten ab, wo das W aufhört: 40.7 mm",
+            "setting": "Ein W, 32 mm breit, allein auf Scheiben von 30 mm kleinstem Radius.",
+            "reads": "Kleinster Radius plus Anstieg der Spitze. Der Hebel verdreifacht, die Spitze steigt also um ein Drittel der Breite.",
+            "why": "Prüft die Regel, nach der jeder Rand entsteht, an seiner äussersten Stelle."
+          },
+          "steepest": {
+            "title": "Der steilste Anstieg: 14.9°",
+            "setting": "Das W allein auf der Scheibe, kleinster Radius 30 mm.",
+            "reads": "Anstieg durch das Stück Rand, auf dem er geschieht.",
+            "why": "Am steilsten ist hier nicht der Buchstabe, sondern die dritte Scheibe, die die Feder hebt.",
+            "step": "Das W hat vier Striche von 17 mm und 32 mm Rückweg, zusammen 100 mm. Im ersten Viertel des Rückwegs, 8 % des Ganzen, hebt die Scheibe um 4 mm: tan α = 4/30 geteilt durch 2π · 0.08, das ist 0.265."
+          },
+          "crowded": {
+            "title": "Acht W auf der Scheibe: 64.8°",
+            "setting": "Dasselbe W, aber acht Schriftzüge auf einer Scheibe.",
+            "reads": "Anstieg durch das Stück Rand, auf dem er geschieht.",
+            "why": "Achtmal weniger Rand heisst achtmal grösserer Tangens, nicht achtmal grösserer Winkel.",
+            "step": "Der Tangens von vorhin mal acht: 0.265 · 8 = 2.12, das sind 64.8°."
+          },
+          "corner": {
+            "title": "Was an der mittleren Zacke des W fehlt: 0.47 mm",
+            "setting": "Acht W auf Scheiben von 60 mm kleinstem Radius, Spitze 1 mm.",
+            "reads": "Ein Kreis zwischen zwei gleich steilen Flanken kommt nicht bis in ihre Spitze.",
+            "why": "Die Rechnung von Hand nimmt die Flanken als gerade. Auf der Scheibe sind sie gebogen, darum sind 3 % Abweichung erlaubt.",
+            "step": "Jede Flanke steigt um 5 mm auf 17 % des Schriftzugs, 65 mm von der Achse: tan α = 0.576. Der Kreis bleibt um ρ · (1/cos α − 1) = 0.154 mm unter der Spitze, der Hebel macht daraus 0.46 mm."
+          },
+          "room": {
+            "title": "Vierzig Buchstaben auf einer Scheibe: je 4.7 mm Rand",
+            "setting": "Vierzig W auf Scheiben von 30 mm kleinstem Radius.",
+            "reads": "Der Umfang am kleinsten Radius, unter allen geteilt.",
+            "why": "So viele Buchstaben schreibt die Puppe höchstens. Auf einer einzigen Scheibe hätte jeder weniger als einen halben Zentimeter.",
+            "step": "2π · 30 mm sind 188.5 mm; geteilt durch 40 gibt das 4.71 mm. Der Radius ist unsere Wahl, die 40 steht bei Wikipedia."
+          }
+        }
+      }
+    }
+  }
+}

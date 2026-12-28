@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "potlid": {
+      "at": {
+        "kitchen": "Two equal pots with the same amount of water stand on two equal hobs. One of them has a lid. Both hobs heat the water and then keep it warm, as for food left to cook just below the boil.",
+        "page": "Below each pot you read how much heat the hob is putting in just now, how much it has been so far, and how much water has evaporated. A clock runs for ninety minutes."
+      },
+      "view_pots": "Two equal pots in section on glowing hobs, the left one open with vapour rising, the right one with a lid",
+      "view_hob": "Chart: heat from each hob over ninety minutes; both heat equally hard, then the open pot needs far more than the covered one",
+      "view_keep": "Chart: heat needed from 40 to 98 °C; without a lid it climbs ever more steeply, almost all because of the vapour, with a lid it stays small",
+      "play": {
+        "title": "Two pots, one lid",
+        "hint": "Let the time run and watch what the hobs still give once the water is warm enough. Then set a lower temperature.",
+        "minutes": "Time",
+        "hold_c": "Keep the water at",
+        "hold_c_hint": "Up to 98 °C: once water boils briskly, this calculation no longer holds.",
+        "heat_w": "Most heat the hob gives",
+        "heat_w_hint": "This is what arrives in the pot. The cooker draws more electricity.",
+        "diameter_cm": "Width of the pots",
+        "height_cm": "Height of the pots",
+        "fill_pct": "Filling",
+        "caption": "At the top the water’s temperature, below in bold the heat the hob is giving now. Pots and water level are to scale. Vapour and glow only show whether it is much or little.",
+        "chart_caption": "Heat from the hob in W. The area under each line is all the heat the pot has received. The vertical line is the clock.",
+        "status": {
+          "start": "Both pots hold the same amount of water at 20 °C. How much less heat does the pot with the lid need to stay at {{hold}} °C?",
+          "heating": "After {{time}} min: without a lid {{open}} °C, with a lid {{covered}} °C. Both hobs are still giving all they have.",
+          "lid": "After {{time}} min: without a lid {{open}} °C, with a lid {{covered}} °C. Under the pot with the lid {{keeps}} W are now enough, the other hob is still giving all it has.",
+          "both": "After {{time}} min: both pots stay at {{hold}} °C. With a lid that takes {{keeps}} W, without one {{needs}} W, {{times}} times as much.",
+          "weak": "After {{time}} min: without a lid {{open}} °C, with a lid {{covered}} °C. The open pot never reaches {{hold}} °C: there it would lose {{needs}} W, more than the hob gives."
+        },
+        "tiles": {
+          "vapour": "Open: with the vapour",
+          "surface": "Open: from the water’s surface",
+          "lid": "Covered: through the lid",
+          "wall": "Both: through the wall",
+          "litres": "Water in each pot",
+          "saved": "Saved so far"
+        }
+      },
+      "scene": {
+        "open": "without a lid",
+        "covered": "with a lid",
+        "used": "{{n}} Wh so far",
+        "lost": "{{n}} g evaporated"
+      },
+      "chart": {
+        "axis_time": "time in minutes",
+        "axis_water": "temperature of the water in °C",
+        "vapour": "of which with the vapour"
+      },
+      "model": {
+        "intro": "A pot that stays at one temperature loses as much heat every second as the hob gives it. So the heat needed to keep it warm is simply the sum of its losses.",
+        "balance": "Heat leaves the pot in three ways: with the vapour, from the top to the air and as radiation, and through the wall.",
+        "shares": "In the pot you start with, at 90 °C and without a lid, that is 308 W with the vapour, 39 W from the water’s surface and 38 W through the wall. Every kilogram of water that evaporates takes 2.28 MJ with it, and in an hour the open pot loses almost half a kilogram.",
+        "vapour": "Water evaporates the faster, the more vapour the air right above the surface holds compared with the air in the room.",
+        "steep": "That amount climbs steeply with temperature: the vapour pressure is 7.4 kPa at 40 °C and 70 kPa at 90 °C. Moist, warm air is also lighter and rises faster. So at 90 °C the vapour carries off 16 times as much heat as at 40 °C.",
+        "lid": "The lid holds the vapour back. It condenses on the lid, gives up its heat there and drips back. Almost all that is still lost is what the warm lid and the wall give to the room. With the little vapour that does escape it is 59 W.",
+        "heating": "While heating up, the lid helps little. For a long time the water is too cool to evaporate much, and the hob gives far more than is lost: 11.3 instead of 12.3 minutes."
+      },
+      "computed": {
+        "intro": "The losses depend only on the water’s temperature and the shape of the pot. For evaporation there is a formula that Bower and Saylor measured on tanks of warm water in still air:",
+        "sherwood": "This is how fast the rising air carries the vapour away. It was measured on water of about 43 °C at the most; here the formula is carried on to 98 °C.",
+        "rayleigh": "The Rayleigh number says how strong the lift of the moist, warm air is against its viscosity.",
+        "others": "The same air also takes heat with it; the same formula serves for that, and above the lid too, there without vapour. At the wall Churchill and Chu’s formula for an upright plate holds. Water radiates with an emissivity of 0.95, polished steel with 0.075.",
+        "warming": "What the hob gives beyond the losses warms the water. It is worked out in steps of 30 s. Once the water is warm enough, the hob gives only what is lost.",
+        "measured": "Olamide Opadokun measured this in 2019 at Iowa State University. For a pot 28 cm wide at 90 °C her cooker needed 865 W without a lid and 217 W with one, its lowest level: four times as much. With the efficiency of 83 % that she assumes, 718 and 180 W of it arrived in the pot. The model gives 773 and 141 W, 5.5 times as much. Older measurements that she cites range from 2 to 6.75 times.",
+        "assumed": "Assumed are a room of 20 °C at 50 % humidity, water of 20 °C, a lid as warm as the water, and that it lets one hundredth of the vapour escape. In Opadokun’s experiments it was on average about one hundredth or less.",
+        "left_out": "Not included: boiling, a tilted lid, draughts and an extractor hood, food and salt in the water, the heat the pot itself takes up, and what the cooker loses besides. Nor are these: that near boiling the vapour carries itself along, which would raise the loss considerably; that the surface is a little cooler than the water and the rim shelters it, which lowers it. The values at 98 °C are therefore the least certain."
+      },
+      "sweet": {
+        "answer": "In the model the lid at 90 °C saves 85 % of the heat for keeping the first pot warm: 59 instead of 386 W. Olamide Opadokun measured 75 % on a larger pot; older measurements that she cites gave 85 % at 90 °C. As heating up takes heat too, after an hour it is half in all: 283 instead of 563 Wh. The hotter the water, the more it brings in the model: at 40 °C the open pot needs 3 times as much, at 98 °C 7.7 times.",
+        "caption": "Heat in W that your pot needs to stay warm at each temperature. The area is the vapour’s share for the open pot, the vertical line your temperature.",
+        "boil": "But the lid saves only if you turn the hob down. When water boils briskly, all that the hob gives too much leaves as steam, lid or no lid. In a series of measurements from 1979 it made almost no difference any more at 100 °C.",
+        "quick": "Nor does it speed up the heating much: in Opadokun’s experiments that became 3.6 to 11.7 % shorter, in the model 8 %.",
+        "link_pressure": "What happens when the lid shuts the steam in altogether is shown by",
+        "link_tower": "Where evaporation is welcome, because it cools:"
+      },
+      "symbols": {
+        "P": "Heat the hob puts into the pot each second",
+        "PhiV": "Loss with the vapour",
+        "PhiO": "Loss from the top: water’s surface or lid",
+        "PhiW": "Loss through the wall",
+        "L": "Heat a kilogram of evaporating water takes with it",
+        "A": "Surface of the water",
+        "beta": "Speed at which the vapour is carried away",
+        "rhoS": "Vapour in the air right above the water",
+        "rhoR": "Vapour in the room’s air",
+        "D": "Diffusion coefficient of vapour in air",
+        "d": "Width of the pot",
+        "Sc": "Schmidt number, 0.60",
+        "Ra": "Rayleigh number",
+        "g": "Acceleration of free fall",
+        "dRho": "Difference in density between the room’s air and the moist air at the water",
+        "rho": "Mean density of the two",
+        "nu": "Kinematic viscosity of air",
+        "a": "Thermal diffusivity of air",
+        "m": "Mass of the water",
+        "c": "Heat per kilogram of water and degree, 4184",
+        "T": "Temperature of the water",
+        "t": "Time",
+        "Phi": "All losses at this temperature"
+      }
+    },
+    "checks": {
+      "cases": {
+        "potlid": {
+          "heat_open": {
+            "title": "2.8 litres without a lid: 1189 s to 90 °C",
+            "setting": "Pot 20 cm wide, 2.79 litres, 800 W in the pot.",
+            "reads": "The time until the open pot reaches 90 °C.",
+            "why": "Checks the heating against a measurement. The cooker drew 966 W; 83 % of that is 802 W. The model takes 1228 s, 4 % are allowed."
+          },
+          "heat_lid": {
+            "title": "2.8 litres with a lid: 1050 s to 90 °C",
+            "setting": "The same pot with a lid, 800 W in the pot.",
+            "reads": "The time until the covered pot reaches 90 °C.",
+            "why": "Checks whether the lid saves as much time as measured. The model takes 1056 s, 3 % are allowed."
+          },
+          "keep_open": {
+            "title": "Staying at 90 °C without a lid: 718 W",
+            "setting": "Pot 28 cm wide, half full, 90 °C, after 83 minutes.",
+            "reads": "The heat the open pot needs just now.",
+            "why": "Checks the sum of the losses. The cooker has only a few levels and its efficiency is assumed, so 10 % are allowed.",
+            "step": "The cooker drew 865 W. 0.83 · 865 W = 718 W."
+          },
+          "keep_lid": {
+            "title": "Staying at 90 °C with a lid: 180 W",
+            "setting": "The same pot with a lid.",
+            "reads": "The heat the covered pot needs just now.",
+            "why": "Checks the losses without vapour. The cooker ran at its lowest level and the water still warmed by up to 1 °C, so rather less was needed. 25 % are allowed.",
+            "step": "The cooker drew 217 W. 0.83 · 217 W = 180 W."
+          },
+          "lost": {
+            "title": "Evaporated water: 897 g",
+            "setting": "Pot 28 cm wide, half full, heating up and 45 minutes at 90 °C.",
+            "reads": "The water the open pot has lost.",
+            "why": "Checks the evaporation. The thesis does not say whether the loss while heating up counts; here it does. Without it the model would be 21 % too low. 5 % are allowed."
+          },
+          "vapour": {
+            "title": "The vapour at 90 °C: 311 W",
+            "setting": "Pot 20 cm wide, water at 90 °C.",
+            "reads": "The loss with the vapour.",
+            "why": "Checks the formula for evaporation with values from tables instead of equations. 2 % are allowed.",
+            "step": "Table: 0.4235 kg/m³ of vapour at 90 °C, 0.0087 in the room. Ra = 7.8 · 10⁷, β = 0.0105 m/s, surface 0.0314 m², 2.283 MJ/kg."
+          }
+        }
+      },
+      "symbols": {
+        "potlid_P": "Heat the hob puts into the pot each second",
+        "potlid_PhiV": "Loss with the vapour",
+        "potlid_L": "Heat a kilogram of evaporating water takes with it",
+        "potlid_m": "Mass of the water",
+        "potlid_c": "Heat per kilogram of water and degree, 4184",
+        "potlid_T": "Temperature of the water",
+        "potlid_t": "Time",
+        "potlid_Phi": "All losses at this temperature",
+        "potlid_PhiO": "Loss from the top: water’s surface or lid",
+        "potlid_PhiW": "Loss through the wall",
+        "potlid_mV": "Evaporated water",
+        "potlid_A": "Surface of the water",
+        "potlid_beta": "Speed at which the vapour is carried away",
+        "potlid_rhoS": "Vapour in the air right above the water",
+        "potlid_rhoR": "Vapour in the room’s air"
+      }
+    }
+  }
+}

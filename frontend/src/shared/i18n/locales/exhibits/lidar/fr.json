@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "lidar": {
+      "at": {
+        "robot": "Certains robots aspirateurs portent sur le dessus une petite tourelle ronde. Un laser y tourne. Dans chaque direction, il envoie un bref éclair de lumière et attend le retour de l’écho.",
+        "dots": "Chaque temps devient un point : à cette distance, dans cette direction, il y a quelque chose. Après un tour, les points dessinent les murs, là où la lumière les a atteints."
+      },
+      "view_room": "La pièce vue d’en haut avec le scanner, l’éclair en chemin et les points mesurés",
+      "view_times": "Pour chaque direction, le temps jusqu’au retour de l’écho",
+      "view_trip": "Où se trouvent trois éclairs au fil du temps, en route vers des murs à trois distances et retour",
+      "view_reach": "De quelle distance une surface est encore visible, selon la lumière qu’elle renvoie",
+      "scene": {
+        "scanner": "Le scanner dans la pièce"
+      },
+      "chart": {
+        "time": "Temps aller-retour (ns)",
+        "direction": "Direction (°)",
+        "caption": "Le scanner n’a rien d’autre : un temps pour chaque direction. 0° est à droite dans l’image, 90° en bas. Là où aucun écho n’est venu, il y a un trou.",
+        "away": "Distance de l’éclair au scanner (m)",
+        "since": "Temps depuis l’éclair (ns)",
+        "reach": "Encore visible depuis (m)",
+        "share": "Lumière renvoyée (%)"
+      },
+      "play": {
+        "title": "Regarder autour de soi",
+        "hint": "« Balayer » fait faire un tour au laser. Ici, cela dure 12 s ; un vrai scanner met un dixième de seconde. Placez ensuite le scanner ailleurs et balayez de nouveau : les points des 6 derniers emplacements restent. Trouvez-vous des emplacements d’où tout est connu ? Trois peuvent suffire.",
+        "scan": "Balayer",
+        "wipe": "Effacer les points",
+        "caption": "La pièce vue d’en haut, 8 m sur 5 m, avec deux armoires et une cloison au milieu. Faites glisser le scanner ou touchez un endroit de la pièce. Points : un écho est venu d’ici. Croix : des points là où il n’y a rien. Petits anneaux : emplacements précédents. Si l’erreur de l’horloge est grande, quelques points sortent de l’image.",
+        "walls": "Montrer les murs",
+        "walls_hint": "Désactivé : vous ne voyez que ce que sait le scanner",
+        "pane": "La cloison est",
+        "panes": {
+          "white": "blanche",
+          "black": "noire",
+          "glass": "en verre",
+          "mirror": "un miroir"
+        },
+        "x_m": "Distance du mur de gauche",
+        "x_m_hint": "Où se trouve le scanner",
+        "y_m": "Distance du mur du haut",
+        "y_m_hint": "En haut de l’image",
+        "error_ns": "Erreur de l’horloge",
+        "error_ns_hint": "De combien une mesure se trompe d’ordinaire (écart type)",
+        "reach_m": "Portée sur du blanc",
+        "reach_m_hint": "De cette distance, le scanner voit encore un mur blanc touché de face",
+        "tiles": {
+          "known": "Murs et meubles connus",
+          "dots": "Points d’un tour ici",
+          "lost": "Éclairs sans point",
+          "ghosts": "Points là où il n’y a rien",
+          "error": "Erreur sur la distance",
+          "black": "Noir encore visible depuis"
+        },
+        "status": {
+          "ready": "Encore aucun point. Le scanner ne sait rien de la pièce.",
+          "wall": "Direction {{angle}}° : l’écho est là après {{ns}} ns, donc {{m}} m.",
+          "behind": "Direction {{angle}}°, à travers le verre : l’écho est là après {{ns}} ns, donc {{m}} m.",
+          "ghost": "Direction {{angle}}°, par le miroir : l’écho est là après {{ns}} ns. Le scanner croit à {{m}} m tout droit.",
+          "faint": "Direction {{angle}}° : l’écho est trop faible, il n’y a pas de point.",
+          "known": "Emplacements balayés : {{places}}. Murs et meubles connus à {{share}} %.",
+          "all": "La dernière fois, chaque éclair est revenu.",
+          "lost": "Restés sans point la dernière fois : {{lost}} éclairs sur 360.",
+          "ghosts": "Points de la dernière fois là où il n’y a rien : {{ghosts}}.",
+          "own": "Points de la dernière fois sur le verre lui-même : {{own}}."
+        }
+      },
+      "model": {
+        "time": "L’éclair fait l’aller et le retour, donc deux fois la distance. C’est pourquoi seule la moitié du chemin compte.",
+        "time_numbers": "En une nanoseconde, un milliardième de seconde, la lumière avance de 30 cm. Si l’écho est là après 10 ns, le mur est à 1,5 m ; après 100 ns, à 15 m.",
+        "error": "Si l’horloge se trompe, la distance est fausse aussi, encore une fois de la moitié du chemin.",
+        "error_numbers": "Une erreur de 1 ns fait une erreur de 15 cm. Une fiche technique indique ±3 cm. Pour cela, le temps doit être juste à 0,2 ns, et c’est ainsi que commence la page.",
+        "reach": "Une surface mate diffuse la lumière de tous côtés. À une distance double, il n’en revient que le quart. On en déduit de quelle distance le scanner voit encore une surface. La comparaison se fait avec un mur blanc qui renvoie 90 % et qui est touché de face.",
+        "caption": "Trait plein : touchée de face. Tirets : de biais, à 60°. Les points sont le noir (10 %) et le blanc (90 %), avec la portée que vous avez réglée.",
+        "black": "Le noir renvoie ici 10 %, un neuvième de ce que renvoie le blanc. Il n’est donc visible qu’au tiers de la distance : avec 9 m sur du blanc, depuis 3 m. De l’emplacement de départ, avec une cloison noire, 47 éclairs sur 360 restent sans point. La fiche technique d’un vrai scanner montre le même rapport : blanc jusqu’à 30 m, noir jusqu’à 10 m.",
+        "glass": "Le verre laisse passer l’essentiel de la lumière. Il ne répond lui-même que si l’éclair arrive presque de face : dans une expérience avec un mur derrière, il était visible sur un angle de 2°. Ici, cela fait 2 éclairs sur 360. Les autres mesurent ce qui se trouve derrière le verre, et un robot peut ne pas voir la vitre.",
+        "mirror": "Un miroir renvoie l’éclair ailleurs. Le scanner n’en sait rien et place le point tout droit, derrière le miroir. S’il est à gauche, le mur de gauche apparaît une seconde fois, à 10,1 m du vrai et hors de la pièce.",
+        "places": "De l’emplacement de départ, avec une cloison blanche, 69 % des murs et des meubles reçoivent un point. Le reste est dans l’ombre de la cloison et des armoires. Avec un deuxième emplacement dans l’autre moitié, à 6,5 m de la gauche, on arrive à 94 %.",
+        "slam": "Cette page sait où se trouve le scanner. Un robot ne le sait pas. Avec les mêmes points, il doit dessiner le plan et y trouver en même temps sa place. Cette tâche s’appelle SLAM, d’après l’anglais pour localisation et cartographie simultanées.",
+        "to_bat": "La même chose avec du son au lieu de lumière :",
+        "to_moon": "La même chose sur le plus long chemin :",
+        "to_cable": "Et dans un câble :"
+      },
+      "computed": {
+        "rays": "Pour chacun des 360 éclairs, la page cherche la première surface sur son chemin. Une erreur au hasard s’ajoute au temps, tirée d’une loi normale de la largeur que vous réglez.",
+        "dot": "La distance et la direction donnent le point du plan. x compte vers la droite, y vers le bas de l’image.",
+        "strength": "Cet écho est autant de fois plus fort que le plus faible que remarque le scanner. Au-dessous de 1, il n’y a pas de point.",
+        "pane": "Le verre laisse passer 92 %, une fois à l’aller et une fois au retour. Le miroir renvoie l’éclair sous le même angle. Qu’il ne réponde lui-même que jusqu’à 1° de la face, comme le verre, est une hypothèse de la page.",
+        "known": "Pour la part connue, murs, cloison et armoires sont divisés en morceaux d’environ 25 cm. Un morceau est connu dès qu’un éclair revenu de là donne un point. Ce qui n’a été vu que dans le miroir ne compte pas.",
+        "left_out": "Laissés de côté : le fait que le robot doit trouver sa place lui-même, la largeur du faisceau, les arêtes qui donnent deux échos, la lumière du jour, la durée de l’éclair, le fait que le verre renvoie plus de lumière de biais, et tout ce qui est au-dessus et au-dessous du plan où tourne le laser."
+      },
+      "sweet": {
+        "answer": "Il mesure des temps. Un éclair de lumière part dans chaque direction, et une horloge tourne jusqu’au retour de l’écho. Le temps et la direction donnent ensemble un point, et tous les points ensemble, le plan. Il ne connaît ainsi ni couleurs ni objets, seulement des distances.",
+        "fast": "Le plus dur, c’est l’horloge. Pour 3 m aller-retour, il faut 20 ns à la lumière. Si le mur est 1 cm plus loin, le temps change de 0,07 ns.",
+        "caption": "Trois éclairs partent ensemble. Les barres sont des murs à 1,5 m, 3 m et 4,5 m. Plus le mur est loin, plus l’éclair revient tard à zéro.",
+        "still": "Et pourquoi le laser peut-il tourner pendant ce temps ? Parce que la lumière est si rapide. Un scanner qui fait 32 000 mesures par seconde a 31 microsecondes d’un éclair au suivant. Pour 10 m aller-retour, il faut 67 ns à la lumière, plus de 400 fois moins.",
+        "other": "Tous les robots aspirateurs ne mesurent pas ainsi. Le scanner laser que Neato a présenté en 2008 et placé plus tard sur un robot aspirateur ne mesure aucun temps. Il regarde le point du laser de côté et calcule la distance à partir de l’angle. D’autres robots utilisent des caméras."
+      },
+      "symbols": {
+        "d": "distance de la surface",
+        "c": "vitesse de la lumière, 0,2998 m/ns",
+        "t": "temps de l’éclair à l’écho",
+        "dd": "erreur sur la distance",
+        "dt": "erreur sur le temps",
+        "R": "distance d’où cette surface est encore visible",
+        "Rw": "portée sur du blanc",
+        "rho": "part de la lumière que renvoie la surface",
+        "theta": "de combien l’éclair arrive de biais, 0° est de face",
+        "xy": "lieu du point",
+        "x0": "lieu du scanner",
+        "phi": "direction de l’éclair",
+        "S": "force de l’écho, le plus faible remarqué vaut 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lidar": {
+          "time": {
+            "title": "2,5 m aller-retour : 16,66 ns",
+            "setting": "Un objet à 2,5 m.",
+            "reads": "Wikipedia : un objet à 2,5 m retarde la lumière de 16,66 ns.",
+            "why": "Vérifie le temps dont naît chaque point. La source compte 300 000 km/s et coupe après deux décimales, d’où une marge de 0,15 %."
+          },
+          "black": {
+            "title": "Blanc jusqu’à 30 m, noir jusqu’à 10 m",
+            "setting": "Cloison noire, portée de 30 m sur du blanc.",
+            "reads": "Fiche technique du RPLIDAR S2 : un objet blanc (90 % de réflexion) jusqu’à 30 m, un noir (10 %) jusqu’à 10 m.",
+            "why": "Vérifie comment la portée dépend de la clarté. Les 30 m et les deux clartés sont donnés au départ ; les 10 m en découlent."
+          },
+          "glass": {
+            "title": "Le verre se montre sur 2°",
+            "setting": "Cloison en verre, le scanner à son emplacement de départ.",
+            "reads": "Foster et d’autres : avec un mur à une distance semblable, le verre devrait être visible sur 2°, et il l’était dans l’expérience.",
+            "why": "Vérifie que, pour un éclair par degré, il en revient exactement deux du verre lui-même. La limite de 1° de chaque côté vient de la même source."
+          },
+          "clock": {
+            "title": "Pour 3 cm, l’horloge doit être juste à 0,2 ns",
+            "setting": "Le début de la page.",
+            "reads": "Fiche technique du RPLIDAR S2 : exactitude de ±30 mm.",
+            "why": "Vérifie ce qu’une erreur de l’horloge change à la distance.",
+            "step": "Le chemin est un aller-retour. 3 cm de distance font 6 cm de chemin, et la lumière, à 0,2998 m/ns, les parcourt en 0,2001 ns."
+          },
+          "mirror": {
+            "title": "Le mur dans le miroir : à 10,1 m",
+            "setting": "La cloison est un miroir, l’horloge n’a pas d’erreur.",
+            "reads": "Zhao et d’autres : le capteur ne sait rien du reflet et place le point derrière le verre.",
+            "why": "Vérifie le détour par le miroir. Tous les points du mur de gauche doivent être sur une ligne du plan.",
+            "step": "Une image est aussi loin derrière le miroir que l’objet devant. Le miroir est à 5,05 m du mur de gauche, l’image du mur est donc à deux fois 5,05 m."
+          },
+          "slant": {
+            "title": "De biais, à 60° : 21,2 m au lieu de 30 m",
+            "setting": "Portée de 30 m sur du blanc.",
+            "reads": "Guo : selon la loi de Lambert, l’écho diminue comme le cosinus de l’angle, et avec le carré de la distance.",
+            "why": "Vérifie comment la portée baisse quand le mur est de biais.",
+            "step": "Le cosinus de 60° est un demi. Un demi-écho est aussi fort que l’écho entier si la distance est plus petite de la racine de 2 : 30 m divisés par 1,414."
+          }
+        }
+      },
+      "symbols": {
+        "lidar_t": "temps de l’éclair à l’écho",
+        "lidar_d": "distance",
+        "lidar_c": "vitesse de la lumière, 0,2998 m/ns",
+        "lidar_R": "distance d’où la surface est encore visible",
+        "lidar_Rw": "portée sur du blanc",
+        "lidar_beta": "angle sur lequel le verre répond lui-même",
+        "lidar_dt": "erreur sur le temps",
+        "lidar_dd": "erreur sur la distance",
+        "lidar_x": "lieu du mur reflété, depuis le mur de gauche",
+        "lidar_xm": "lieu du miroir, depuis le mur de gauche"
+      }
+    }
+  }
+}

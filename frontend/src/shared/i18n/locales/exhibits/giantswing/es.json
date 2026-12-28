@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "giantswing": {
+      "at": {
+        "bar": "Un gimnasta gira en torno a la barra fija con los brazos estirados. El roce en las manos y el aire lo frenan en cada vuelta. Si se quedara rígido, pronto ya no llegaría al apoyo invertido.",
+        "you": "Déjelo caer desde el apoyo invertido. Abajo se flexiona un poco, arriba se vuelve a estirar. Cambie cuánto y cuándo lo hace. O flexiónelo y estírelo usted a mano.",
+        "real": "El cuerpo está simplificado: es un péndulo que se acorta y se alarga. Su masa y su inercia se midieron en un gimnasta de élite. La energía que pierde es un valor supuesto."
+      },
+      "view_scene": "La barra fija vista de lado, con el gimnasta y su centro de masa. Los arcos exteriores muestran dónde se flexiona y dónde se estira",
+      "view_energy": "La energía del gimnasta según el ángulo en esta vuelta: baja por el roce y sube al flexionarse",
+      "view_trick": "La ganancia por vuelta según el momento de la flexión, para 5 y para 3 cm: ambas curvas son más altas cerca del punto más bajo",
+      "scene": {
+        "turn": "Vuelta {{n}}",
+        "bend": "flexión",
+        "stretch": "extensión"
+      },
+      "chart": {
+        "axis_energy": "Energía desde el apoyo invertido, J",
+        "axis_angle": "Ángulo desde el apoyo invertido",
+        "caption": "La energía en esta vuelta, comparada con su comienzo. El roce la hace bajar, la flexión la hace subir."
+      },
+      "trick": {
+        "axis_gain": "Ganancia por vuelta, J",
+        "axis_moment": "Mitad de la flexión, 0° es el punto más bajo",
+        "caption": "Dos curvas, para 5 cm y para 3 cm. Se estira justo arriba y la pérdida es de 120 J por vuelta. Por debajo de cero, el gimnasta pierde energía en cada vuelta."
+      },
+      "play": {
+        "title": "Girar hasta dar la vuelta",
+        "hint": "Inicie el balanceo. Por sí solo, el gimnasta se flexiona y se estira en los ángulos fijados. A mano, usted elige el momento.",
+        "caption": "El punto en el cuerpo es el centro de masa, la línea es su rastro. Iría por el círculo discontinuo si el cuerpo siguiera estirado. Solo se dibuja la flexión de la cadera.",
+        "hand": "Flexión y extensión",
+        "hand_auto": "por sí solo",
+        "hand_own": "a mano",
+        "bend": "Flexionar",
+        "stretch": "Estirar",
+        "shorten": "El centro de masa se acerca",
+        "shorten_hint": "Al flexionarse, el centro de masa se acerca a la barra esta distancia.",
+        "bend_at": "Mitad de la flexión",
+        "bend_at_hint": "0° es justo el punto más bajo; los ángulos positivos vienen después. En el modelo la flexión dura 60°.",
+        "stretch_at": "Mitad de la extensión",
+        "stretch_at_hint": "0° es justo el apoyo invertido; los ángulos positivos vienen después.",
+        "loss": "Pérdida por vuelta",
+        "loss_hint": "La energía que quitan el roce y el aire en una vuelta entera. 120 J es un valor supuesto.",
+        "push": "Velocidad en el primer apoyo invertido",
+        "push_hint": "Lo rápido que va el centro de masa cuando empieza el balanceo.",
+        "status": {
+          "start": "El gimnasta está en apoyo invertido y empieza a caer a {{push}} m/s.",
+          "turning": "Vuelta {{n}}: va a {{speed}} m/s, y en sus manos actúa {{weights}} veces su peso.",
+          "short": "Se detiene {{deg}}° antes del apoyo invertido. La energía no ha bastado para la vuelta {{n}}.",
+          "done": "Ha completado las {{turns}} vueltas. Al final va a {{speed}} m/s; al principio iba a {{push}} m/s."
+        },
+        "arm_tile": "De la barra al centro de masa",
+        "force_tile": "Fuerza en las manos",
+        "force_note": "en múltiplos de su peso",
+        "planned": "Con flexión y extensión en sus ángulos (a mano: justo abajo y arriba)",
+        "gain_tile": "Ganancia por vuelta",
+        "gain_note": "{{joules}} J si se flexiona y se estira de golpe, justo abajo y arriba",
+        "needed_tile": "Esto compensa la pérdida",
+        "needed_note": "más cerca de la barra",
+        "needed_none": "Con estos ángulos no bastan ni 12 cm.",
+        "peak_tile": "Mayor fuerza en la primera vuelta",
+        "peak_note": "{{deg}}° después del apoyo invertido",
+        "low_tile": "Velocidad abajo del todo",
+        "time_tile": "Duración de la primera vuelta",
+        "time_none": "No llega a dar la vuelta.",
+        "straight_tile": "Sin flexionarse le faltan",
+        "straight_note": "hasta el primer apoyo invertido",
+        "straight_round": "Una vez da la vuelta incluso rígido."
+      },
+      "sweet": {
+        "trick": "Abajo del todo se flexiona. Allí la gravedad no tiene brazo de palanca para girarlo. Por eso su momento angular no cambia mientras el centro de masa se acerca a la barra. Así gira más deprisa, como una patinadora que recoge los brazos. La energía sale de sus músculos.",
+        "top": "Arriba se vuelve a estirar. Allí va despacio, así que estirarse cuesta poco y sube el centro de masa. En este modelo, 3,5 cm compensan la pérdida supuesta de 120 J. La velocidad con que gira no cambia nada en eso.",
+        "real": "Cinco gimnastas filmados flexionaron la cadera solo después del punto más bajo, en la primera mitad de la subida. En el modelo eso cuesta poco: con la mitad de la flexión 30° más tarde, 5 cm aún le dan 37 en vez de 48 J. Por qué los gimnastas lo hacen así, el modelo no lo explica."
+      },
+      "model": {
+        "intro": "En el modelo el gimnasta es un péndulo cuya longitud cambia. Cuenta a qué distancia de la barra está su centro de masa y cuánto se resiste el cuerpo a girar.",
+        "inertia": "Esta resistencia se llama momento de inercia. Cuanto más cerca de la barra está el centro de masa, menor es.",
+        "body": "En un gimnasta de élite de 65,4 kg se midieron 98,5 kg·m² en torno a la barra y 13,8 kg·m² en torno a su centro de masa. De ahí resultan 1,14 m de la barra al centro de masa.",
+        "momentum": "El momento angular es el momento de inercia por la velocidad de giro. Solo la gravedad y el roce lo cambian. Abajo y arriba del todo, la gravedad no tiene brazo de palanca.",
+        "skater": "Si se flexiona de golpe justo abajo, el momento angular no cambia. Al disminuir el momento de inercia, tiene que girar más deprisa.",
+        "skater_numbers": "Con 5 cm gira un 8 % más deprisa. Su energía cinética también crece un 8 %.",
+        "force": "Para eso las manos tienen que aguantar mucho. Con los valores del principio actúa en ellas en la primera vuelta como máximo 5,1 veces su peso, en la quinta 5,7 veces; sin flexión, 4,4 veces. Extensómetros en la barra dieron de media 3,5 y 3,7 veces en los molinos hacia delante y hacia atrás. Calculadas a partir de filmaciones de tres gimnastas, en un tipo de molino más difícil, fueron de 4,0 a 4,6. Con flexión, el modelo queda, pues, por encima de todos estos valores: su barra no es elástica, y la rapidez de la flexión es supuesta.",
+        "measured": "A los cinco gimnastas filmados les faltaba, justo después de la mitad del tiempo, el 24,3 % de la energía del apoyo invertido. Una parte estaba en la barra doblada. En la primera mitad de la subida la energía volvió casi por completo. Allí trabajaron la cadera y los hombros.",
+        "pumping": "También un péndulo colgado de una cuerda toma impulso así:"
+      },
+      "computed": {
+        "system": "No se calcula de instante en instante, sino de ángulo en ángulo. La flexión está fijada por ángulos, y el efecto de la gravedad solo depende del ángulo y de la distancia.",
+        "angle": "Así cambia el cuadrado del momento angular con el ángulo. Se suma en pasos de un cuarto de grado. Donde llega a cero, el gimnasta se detiene.",
+        "gain": "Lo que da una vuelta si se flexiona de golpe justo abajo y se estira de golpe justo arriba. La velocidad no aparece.",
+        "gain_numbers": "Con 5 cm y una pérdida de 120 J son 51,7 J. Si la flexión y la extensión duran 60° cada una, como en esta página, quedan 48,5 J.",
+        "assumed": "Son supuestos la velocidad inicial, los 60° y la pérdida. 120 J es cerca del 8 % de la energía que da la caída desde el apoyo invertido hasta abajo del todo. En el modelo la pérdida es la misma a cualquier velocidad. En realidad el aire frena más cuanto más deprisa gira.",
+        "left_out": "Falta la elasticidad de la barra, que guarda energía y la devuelve. Tampoco están el giro de las piernas respecto al tronco ni los límites de los músculos. Tras cinco vueltas el cálculo termina."
+      },
+      "symbols": {
+        "I": "momento de inercia en torno a la barra",
+        "m": "masa del gimnasta",
+        "r": "distancia del centro de masa a la barra",
+        "Ic": "momento de inercia en torno al centro de masa",
+        "L": "momento angular en torno a la barra",
+        "omega": "velocidad de giro",
+        "g": "aceleración de la gravedad, 9,80665 m/s²",
+        "theta": "ángulo desde el apoyo invertido",
+        "tau": "momento del roce y del aire",
+        "omega0": "velocidad de giro antes de la flexión",
+        "omega1": "velocidad de giro después de la flexión",
+        "I0": "momento de inercia estirado",
+        "I1": "momento de inercia flexionado",
+        "dE": "energía ganada por vuelta",
+        "r0": "distancia del centro de masa, estirado",
+        "r1": "distancia del centro de masa, flexionado",
+        "W": "pérdida por vuelta",
+        "q": "cociente de los momentos de inercia, flexionado entre estirado"
+      }
+    },
+    "checks": {
+      "cases": {
+        "giantswing": {
+          "speed": {
+            "title": "6,2 m/s abajo",
+            "setting": "Cuerpo rígido, 1,92 m/s en el apoyo invertido, pérdida de 120 J.",
+            "reads": "Tres gimnastas filmados iban de media a 1,92 m/s en el apoyo invertido, y a 6,40, 6,16 y 6,07 m/s abajo del todo.",
+            "why": "Comprueba la velocidad con balanceos reales. Se admite un 5 %, porque los gimnastas tenían otro cuerpo y otro agarre, y la pérdida es supuesta."
+          },
+          "force": {
+            "title": "4,3 veces el peso",
+            "setting": "Cuerpo rígido, 1,92 m/s en el apoyo invertido, pérdida de 120 J.",
+            "reads": "Para los mismos tres gimnastas, en un tipo de molino más difícil (inverted giant swing), la fuerza en la barra se calculó a partir de la filmación, no se midió: como máximo 4,39, 4,02 y 4,63 veces su peso.",
+            "why": "Comprueba la fuerza en las manos. Se admite un 10 %: ya los tres gimnastas difieren más entre sí, y el modelo omite la elasticidad de la barra."
+          },
+          "fall": {
+            "title": "La caída sin roce",
+            "setting": "Cuerpo rígido, sin pérdida, 0,3 m/s en el apoyo invertido.",
+            "reads": "La masa y el momento de inercia del gimnasta están medidos.",
+            "why": "Comprueba la fuerza abajo del todo, sin flexión y sin roce.",
+            "step": "Toda la altura, dos veces la distancia del centro de masa, se convierte en energía de rotación. Abajo las manos llevan el peso y mantienen el centro de masa en su círculo."
+          },
+          "stops": {
+            "title": "Rígido no da la vuelta",
+            "setting": "Cuerpo rígido, 1 m/s en el apoyo invertido, pérdida de 120 J.",
+            "reads": "Para dar la vuelta entera, el gimnasta tiene que compensar la pérdida con trabajo muscular.",
+            "why": "Comprueba dónde termina el balanceo sin flexión.",
+            "step": "Se detiene donde el roce ha gastado toda la energía del comienzo y de la altura. Ese ángulo se halla partiendo por la mitad una y otra vez."
+          },
+          "instant": {
+            "title": "Ganado de golpe",
+            "setting": "Los valores del principio.",
+            "reads": "Si el centro de masa se acerca al eje, el momento de inercia disminuye y la energía cinética aumenta.",
+            "why": "Comprueba la fórmula de la ganancia, calculada paso a paso.",
+            "step": "Se sigue la energía cinética: bajada, flexión abajo, subida, extensión arriba. Con el mismo momento angular, al flexionarse se divide por q y al estirarse se multiplica por q."
+          }
+        }
+      },
+      "symbols": {
+        "giantswing_m": "masa del gimnasta, 65,4 kg",
+        "giantswing_g": "aceleración de la gravedad, 9,80665 m/s²",
+        "giantswing_r0": "distancia del centro de masa a la barra, estirado, 1,138 m",
+        "giantswing_r1": "distancia del centro de masa, flexionado",
+        "giantswing_I0": "momento de inercia en torno a la barra, estirado, 98,5 kg·m²",
+        "giantswing_v0": "velocidad del centro de masa en el apoyo invertido",
+        "giantswing_v": "velocidad del centro de masa abajo del todo",
+        "giantswing_W": "pérdida por vuelta, 120 J",
+        "giantswing_F": "mayor fuerza en las manos",
+        "giantswing_omega": "velocidad de giro abajo del todo",
+        "giantswing_theta": "ángulo desde el apoyo invertido",
+        "giantswing_dE": "energía ganada por vuelta",
+        "giantswing_E0": "energía cinética en el apoyo invertido, 1 m/s",
+        "giantswing_E1": "energía cinética abajo, antes de la flexión",
+        "giantswing_E2": "energía cinética arriba, antes de la extensión",
+        "giantswing_q": "momento de inercia flexionado entre estirado"
+      }
+    }
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "experiments": {
+    "standbypower": {
+      "at": {
+        "light": "Der Fernseher ist aus, aber ein Lämpchen leuchtet: Er wartet auf die Fernbedienung, und dafür braucht er Strom. Das ist wenig, bei manchem Gerät etwa ein Watt. Nur hört es nie auf.",
+        "set": "Jeder rote Punkt ist ein Gerät, das so wartet. Stellen Sie ein, wie viele es sind, und schieben Sie den Tag im Jahr vor: Drei Balken füllen sich, für die Geräte, den Wasserkocher und die Dusche."
+      },
+      "view_year": "Drei Balken füllen sich im Lauf eines Jahres: Standby, Wasserkocher und Dusche",
+      "view_chart": "Leistung und Laufzeit am Tag für Standby, Wasserkocher und Dusche, mit Linien gleicher Energie",
+      "scene": {
+        "day": "Tag {{day}} von 365",
+        "standby": "Standby, {{devices}} × {{power}} W",
+        "kettle": "Kochen, {{litres}} L am Tag",
+        "shower": "Dusche, {{minutes}} min am Tag"
+      },
+      "chart": {
+        "up": "Leistung",
+        "along": "Zeit am Tag",
+        "energy": "kWh im Jahr",
+        "minutes": "{{value}} min",
+        "hours": "{{value}} h",
+        "standby": "Standby",
+        "kettle": "Wasserkocher",
+        "shower": "Dusche"
+      },
+      "play": {
+        "title": "Ein Jahr Standby",
+        "hint": "Schieben Sie den Tag im Jahr vor und zurück. Ändern Sie dann, wie viele Geräte warten und wie viel jedes braucht.",
+        "caption": "Jeder rote Punkt ist ein Gerät auf Standby. Kräftig: bis zu diesem Tag gebraucht. Blass: was bis Ende Jahr noch dazukommt. Alle drei Balken haben denselben Massstab. Bei der Dusche ist es Wärme, nicht unbedingt Strom.",
+        "days": "Tag im Jahr",
+        "devices": "Geräte auf Standby",
+        "devices_hint": "Für Kalifornien schätzten Forscher 2006 im Mittel rund 44 Geräte je Haushalt, die auch dann Strom brauchen, wenn sie nichts tun.",
+        "power": "Leistung je Gerät",
+        "power_hint": "In der EU dürfen viele neue Haushalts- und Bürogeräte im Standby höchstens 0.5 W brauchen, mit einer Anzeige 0.8 W. Ein Lexikon nennt für einen Videorekorder 4 W.",
+        "off": "Ausgesteckt, Stunden am Tag",
+        "kettle": "Wasser gekocht, am Tag",
+        "kettle_hint": "Von 20 auf 100 °C erwärmt. Was der Wasserkocher selbst aufnimmt, ist nicht gezählt.",
+        "shower": "Geduscht, am Tag",
+        "shower_hint": "45 Liter in vier Minuten, von 10 auf 37 °C erwärmt.",
+        "single": "Nur ein Watt",
+        "unplug": "8 h ausstecken",
+        "together": "Standby zusammen",
+        "home": "Anteil an einem typischen Haushalt",
+        "seconds": "So lange könnte man täglich duschen",
+        "status": {
+          "some": "Standby bis Tag {{day}}: {{standby}}. Mit dem Strom eines Tages liesse sich so viel Wasser zum Kochen bringen: {{water}}.",
+          "none": "Nichts wartet: Standby braucht bis Tag {{day}} keinen Strom."
+        }
+      },
+      "model": {
+        "intro": "Watt sagt, wie schnell Energie gebraucht wird, nicht wie viel. Dazu gehört die Zeit.",
+        "energy": "Energie ist Leistung mal Zeit. Eine kleine Leistung, die nie aufhört, kann so viel ausmachen wie eine grosse, die kurz läuft.",
+        "unit": "Auf der Stromrechnung steht die Energie in Kilowattstunden: ein Kilowatt, eine Stunde lang, das sind 3.6 Millionen Joule. Ein Jahr hat 8760 Stunden. Ein Watt gibt darum in einem Jahr 8760 Wattstunden, also 8.76 kWh.",
+        "water": "So viel Wärme braucht Wasser, das wärmer werden soll. Für einen Liter von 20 auf 100 °C sind es 0.093 kWh, für eine Dusche von vier Minuten 1.4 kWh.",
+        "homes": "In wirklichen Haushalten geht es weit auseinander. Für Kalifornien schätzten Forscher 2006 rund 44 Geräte und 112 W je Haushalt, etwa 980 kWh im Jahr oder 13 % des Stroms. Mitgezählt sind dort auch Geräte, die mehr tun als nur warten. Der Kanton Aargau nennt für einen durchschnittlichen Haushalt 10 % und beruft sich auf die Schweizerische Agentur für Energieeffizienz.",
+        "limits": "Seit dem 9. Mai 2025 gilt in der EU eine neue Verordnung für viele Haushalts- und Bürogeräte. Neue Geräte dürfen im Standby höchstens 0.5 W brauchen, mit einer Anzeige 0.8 W. Warten sie auf ein Zeichen aus dem Netzwerk, sind es für die meisten 2 W. Für Fernseher und andere Bildschirme gilt eine eigene Verordnung."
+      },
+      "computed": {
+        "intro": "Gerechnet wird ein einziger Tag, und alle Tage sind gleich. Dann wird er mit der Zahl der Tage malgenommen.",
+        "standby": "Die Geräte brauchen ihre Leistung den ganzen Tag, ausser in den Stunden, in denen sie ausgesteckt sind.",
+        "shower": "So viel Wasser fliesst beim Duschen. In einer Studie der ETH Zürich waren es im Mittel 45 Liter in vier Minuten, 36 bis 38 °C warm. Die Seite nimmt an, dass das Wasser mit 10 °C ins Haus kommt und auf 37 °C erwärmt wird.",
+        "left_out": "Weggelassen ist, was der Wasserkocher selbst aufnimmt und was die Warmwasserheizung verliert. Bei der Dusche ist die Wärme gezählt, nicht der Strom: Eine Wärmepumpe holt einen Teil davon aus der Umgebung, und manches Haus heizt sein Wasser ganz ohne Strom. Wirkliche Geräte brauchen im Standby auch nicht immer gleich viel. Was sie brauchen, wird am Ende Wärme in der Wohnung."
+      },
+      "sweet": {
+        "answer": "Ein einziges Watt, das nie aufhört, gibt in einem Jahr 8.76 kWh. Zehn solche Geräte kommen auf 87.6 kWh. Das sind 4 % der 2190 kWh, die das Bundesamt für Energie für einen typischen Haushalt mit zwei Personen in einer Schweizer Wohnung nennt, ohne elektrische Heizung und elektrisches Warmwasser. Es ist 2.6-mal so viel, wie ein Liter Wasser täglich zum Kochen braucht, und rund ein Sechstel der Wärme für eine tägliche Dusche von vier Minuten.",
+        "caption": "Beide Achsen wachsen in Zehnerschritten. Auf einer gestrichelten Linie ist die Energie überall gleich: Folgen Sie ihr nach rechts, und Sie lesen die Kilowattstunden im Jahr ab. Die Punkte sind Ihre Einstellung; was nicht läuft, fehlt.",
+        "time": "Ein Wasserkocher mit 2000 W läuft für einen Liter nur 2.8 Minuten. Das wartende Gerät braucht ein einziges Watt, aber in allen 1440 Minuten des Tages. Darum liegen die beiden am Ende nah beieinander: Das eine Watt braucht gut ein Viertel von dem, was der tägliche Liter braucht.",
+        "cup": "So viel Wasser könnte ein einziges Watt an jedem Tag zum Kochen bringen: 0.26 Liter, eine grosse Tasse.",
+        "both": "Ob Standby viel ist, hängt also davon ab, wie viele Geräte warten und womit man vergleicht. Verena Tiefenbeck, die Autorin der Duschstudie, sagt: Fürs Energiesparen habe das warme Wasser eine viel grössere Bedeutung als der Standby.",
+        "links": "Wie viel Mühe in einem Watt steckt, wie viel Licht, und wie man mit wenig Strom heizt:"
+      },
+      "symbols": {
+        "E": "die gebrauchte Energie; 3.6 Millionen Joule sind eine Kilowattstunde",
+        "P": "die Leistung eines Geräts",
+        "t": "die Zeit, in der es läuft",
+        "Q": "die Wärme, die das Wasser aufnimmt",
+        "m": "die Masse des Wassers; ein Liter wiegt rund ein Kilogramm",
+        "c": "die Wärme, die ein Kilogramm Wasser für jedes Grad braucht, 4184",
+        "dT": "um wie viel das Wasser wärmer wird",
+        "n": "die Zahl der Geräte",
+        "td": "die Länge eines Tages, 86 400 Sekunden",
+        "tu": "die Zeit am Tag, in der die Geräte ausgesteckt sind",
+        "d": "die Zahl der Tage",
+        "flow": "das Wasser, das pro Sekunde durch die Brause fliesst"
+      }
+    },
+    "checks": {
+      "cases": {
+        "standbypower": {
+          "watt": {
+            "title": "Ein Watt, ein Jahr lang: 8.76 kWh",
+            "setting": "Ein Gerät mit 1 W, nie ausgesteckt, 365 Tage.",
+            "reads": "Die Energie für Standby.",
+            "why": "Prüft die Umrechnung von Watt in Kilowattstunden im Jahr. Die Forscher in Kalifornien rechnen mit derselben Zahl."
+          },
+          "recorder": {
+            "title": "Ein Videorekorder in Bereitschaft: 35 kWh",
+            "setting": "Ein Gerät mit 4 W, nie ausgesteckt, 365 Tage.",
+            "reads": "Die Energie für Standby.",
+            "why": "Vergleicht mit dem Beispiel eines Energie-Lexikons. Es rundet; die Seite rechnet 35.04."
+          },
+          "california": {
+            "title": "Ein Haushalt in Kalifornien: 982 kWh",
+            "setting": "44 Geräte mit zusammen 112 W, im Mittel 2.55 W, 365 Tage.",
+            "reads": "Die Energie für Standby.",
+            "why": "Prüft die Summe über viele Geräte. Die Seite kommt auf 981, weil die 112 W gerundet sind."
+          },
+          "litre": {
+            "title": "Ein Liter im Wasserkocher: 0.1 kWh",
+            "setting": "Ein Liter Wasser an einem Tag.",
+            "reads": "Die Energie für den Wasserkocher.",
+            "why": "Prüft die Wärme des Wassers. Die Quelle sagt «etwa»; die Seite rechnet 0.093, ohne das, was der Wasserkocher selbst aufnimmt."
+          },
+          "shower": {
+            "title": "Zehn Liter weniger geduscht: 0.35 kWh",
+            "setting": "Eine Dusche von vier Minuten mit 45 Litern, verglichen mit 35 Litern.",
+            "reads": "Der Unterschied der beiden Duschen.",
+            "why": "Vergleicht mit der Studie der ETH Zürich. Die Seite rechnet 0.31. Wie kalt das Wasser ins Haus kam, sagt die Quelle nicht; die Seite nimmt 10 °C an."
+          },
+          "cup": {
+            "title": "Was ein Watt an einem Tag kocht: 0.26 Liter",
+            "setting": "Ein Gerät mit 1 W, nie ausgesteckt.",
+            "reads": "Das Wasser, das sich mit dem Strom eines Tages zum Kochen bringen liesse.",
+            "why": "Prüft den Vergleich, den die Seite unter der Zeichnung nennt.",
+            "step": "Ein Watt gibt in 86 400 Sekunden 86 400 J. Ein Kilogramm Wasser von 20 auf 100 °C braucht 4184 · 80 = 334 720 J. 86 400 / 334 720 = 0.258 kg, das sind 0.26 Liter."
+          }
+        }
+      },
+      "symbols": {
+        "standbypower_E": "die gebrauchte Energie; 3.6 Millionen Joule sind eine Kilowattstunde",
+        "standbypower_n": "die Zahl der Geräte",
+        "standbypower_P": "die Leistung eines Geräts",
+        "standbypower_t": "die Zeit, in der es läuft",
+        "standbypower_m": "die Masse des Wassers; ein Liter wiegt rund ein Kilogramm",
+        "standbypower_c": "die Wärme, die ein Kilogramm Wasser für jedes Grad braucht, 4184",
+        "standbypower_dT": "um wie viel das Wasser wärmer wird"
+      }
+    }
+  }
+}

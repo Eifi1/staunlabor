@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "backspinhoop": {
+      "at": {
+        "throw": "Un cerchio da ginnastica di 80 cm di diametro corre via raso terra a 3 m/s. Nel lasciarlo, la mano lo ha fatto girare all’indietro, due volte al secondo. Scivola, rallenta, sta fermo un istante e torna da solo rotolando.",
+        "page": "Lei sceglie quanto veloce è il lancio, quanto in fretta il cerchio gira all’indietro e quanto è ruvido il pavimento."
+      },
+      "view_scene": "Il cerchio sul pavimento visto di lato, con frecce per la sua corsa, la rotazione del bordo e l’attrito",
+      "view_speed": "La velocità della corsa e quella del bordo nel tempo",
+      "view_ways": "La distanza dal punto di lancio nel tempo, a pari velocità con quattro rotazioni diverse",
+      "scene": {
+        "speed": "Corsa",
+        "rim": "Bordo",
+        "friction": "Attrito"
+      },
+      "chart": {
+        "speed": "Velocità (m/s), all’indietro sotto zero",
+        "grips": "da qui rotola",
+        "way": "Distanza dal lancio (m)",
+        "caption": "La corsa e il bordo si vengono incontro. Dove si incontrano finisce lo scivolamento; se si incontrano sotto zero, torna rotolando. Se non si incontrano, è già tornato prima. La linea verticale è l’istante dell’immagine."
+      },
+      "play": {
+        "title": "Lanci Lei",
+        "hint": "Lanci, poi cambi la velocità, la rotazione e il pavimento. Provi anche il disco o la palla con lo stesso lancio.",
+        "throw": "Lanciare",
+        "caption": "Visto di lato, in scala; la linea tratteggiata è il luogo del lancio. Freccia al centro: quanto veloce avanza. Freccia in alto: quanto veloce gira il bordo. Quando puntano dalla stessa parte e sono lunghe uguali, rotola. Freccia sul pavimento: l’attrito, finché scivola. Il meno vuol dire all’indietro. La parte colorata fa vedere la rotazione. Una volta tornato, l’immagine si ferma.",
+        "body": "Che cosa si lancia",
+        "hoop": "Cerchio",
+        "disc": "Disco pieno",
+        "ball": "Palla piena",
+        "speed_m_s": "Velocità in avanti",
+        "speed_m_s_hint": "Quanto veloce il cerchio lascia la mano; a 0 viene solo appoggiato.",
+        "spin_per_s": "Rotazione all’indietro",
+        "spin_per_s_hint": "Giri al secondo, contro il verso in cui girerebbe se rotolasse.",
+        "friction": "Coefficiente di attrito",
+        "friction_hint": "Quanto è ruvido il pavimento; per il PVC sul legno si è misurato circa 0,3.",
+        "needed": "Torna a partire da",
+        "out": "Punto più lontano",
+        "grips": "Scivola per",
+        "roll": "Poi rotola a",
+        "home": "Tornato dopo",
+        "home_speed": "Velocità al ritorno",
+        "status": {
+          "nothing": "Senza velocità e senza rotazione non succede nulla.",
+          "ready": "Pronto: {{v}} m/s in avanti, {{n}} giri al secondo all’indietro.",
+          "ready_down": "Pronto: non lanciato, solo appoggiato, con {{n}} giri al secondo all’indietro.",
+          "out": "Scivola in avanti, ancora a {{v}} m/s. Il bordo gira all’indietro a {{w}} m/s.",
+          "turned": "Scivola in avanti, ancora a {{v}} m/s, senza rotazione all’indietro: il bordo gira in avanti a {{w}} m/s.",
+          "back": "Va già all’indietro, a {{v}} m/s, e scivola ancora: il bordo gira a {{w}} m/s.",
+          "home_slipping": "Dopo {{time}} s è di nuovo nel luogo del lancio, scivola ancora e a {{v}} m/s è veloce come al lancio.",
+          "behind": "Non lanciato, solo appoggiato: rotola via all’indietro a {{v}} m/s.",
+          "stands": "In questo modello resta là: la corsa e la rotazione si esauriscono nello stesso istante.",
+          "on": "Non torna: continua a rotolare in avanti a {{v}} m/s. Tornerebbe a partire da {{n}} giri al secondo.",
+          "slow": "Torna rotolando, ma solo a {{v}} m/s. Nel modello ci mette {{time}} s; l’immagine si ferma prima.",
+          "rolls_back": "Non scivola più: torna rotolando a {{v}} m/s.",
+          "home": "Dopo {{time}} s è di nuovo nel luogo del lancio, dopo essersi allontanato di {{out}} m. Rotola a {{v}} m/s."
+        }
+      },
+      "sweet": {
+        "answer": "Il pavimento spinge solo nel punto più basso. Se il cerchio gira all’indietro, quel punto scivola in avanti, anche quando il cerchio stesso è già fermo. Perciò il pavimento continua a spingere all’indietro, e il cerchio torna. La corsa e la rotazione calano con la stessa rapidità: dopo 1,02 s i 3 m/s della corsa sono esauriti, mentre dei 5,03 m/s di rotazione al bordo ne restano 2,03 m/s. La metà diventa il viaggio di ritorno, 1,01 m/s.",
+        "same": "Quanto lontano arriva non dipende dalla rotazione, purché torni: con questo lancio sempre 1,53 m. La rotazione decide solo dove il cerchio lascia la curva comune e comincia a rotolare.",
+        "caption": "Lo stesso lancio con 0,5, 1,19, 2 e 4 giri al secondo all’indietro. Con 0,5 il cerchio rotola via, con 1,19 nel modello resta là, con 2 torna rotolando. Con 4 è di ritorno prima di smettere di scivolare. Nel modello non torna mai più veloce di come è stato lanciato.",
+        "mass": "Un disco pieno della stessa grandezza, lanciato allo stesso modo, non torna. Gli servono 2,39 giri al secondo, a una palla piena 2,98, al cerchio solo 1,19. La massa del cerchio sta tutta sul bordo; per questo lo stesso pavimento ne consuma la rotazione più lentamente."
+      },
+      "model": {
+        "intro": "Bastano due velocità: v, con cui il cerchio avanza, e w, con cui il suo bordo gira all’indietro. Il punto più basso scivola sul pavimento a v + w, e l’attrito agisce contro: all’indietro.",
+        "floor": "L’attrito frena la corsa e, poiché agisce sul bordo, anche la rotazione. Finché scivola, entrambe calano in modo uniforme, e per il cerchio (k = 1) con la stessa rapidità.",
+        "share": "k dice quanto è lontana dal centro la massa: 1 per il cerchio, 1/2 per il disco pieno, 2/5 per la palla piena. Più piccolo è k, prima finisce la rotazione.",
+        "rolls": "Lo scivolamento finisce quando il punto più basso è fermo. Allora v = −w, e il cerchio rotola.",
+        "roll": "A questa velocità rotola poi; un meno vuol dire all’indietro. Il coefficiente di attrito non compare.",
+        "needed": "Torna se resta ancora rotazione quando la corsa è esaurita. Per il cerchio vuol dire: il bordo deve girare all’indietro più veloce di quanto il cerchio avanzi.",
+        "bodies": "A 3 m/s sono 1,19 giri al secondo per il cerchio, 2,39 per il disco e 2,98 per la palla. Con 2 giri al secondo il disco continua a rotolare a 0,32 m/s, la palla a 0,71 m/s.",
+        "out": "Fin qui arriva, se torna: la distanza su cui l’attrito esaurisce la corsa. Lanciato al doppio della velocità, arriva quattro volte più lontano.",
+        "smooth": "Un pavimento più ruvido accorcia solo la strada e il tempo. Con un coefficiente di attrito di 0,6 invece di 0,3 il cerchio torna indietro dopo 0,76 m invece di 1,53 m e rotola a casa agli stessi 1,01 m/s.",
+        "cueball": "Lo stesso con una palla da biliardo, a cui un urto toglie la corsa di colpo:"
+      },
+      "computed": {
+        "closed": "Finché scivola, nel modello l’attrito è sempre uguale. Perciò tutto sta in formule già pronte, senza passi di tempo.",
+        "grips": "Per questo tempo scivola; da lì in poi rotola a velocità costante.",
+        "values": "Il raggio è di 40 cm; le regole di Special Olympics ammettono per i cerchi da ginnastica un diametro interno da 60 a 90 cm. Il coefficiente di attrito di 0,3 è arrotondato: Akbar, Rizkiyah e Abdullah hanno misurato 0,296 per il PVC sul legno. La velocità e la rotazione le ha scelte questa pagina. Il disco e la palla hanno lo stesso raggio del cerchio.",
+        "left_out": "Restano fuori: la resistenza al rotolamento, che può fermare prima del tempo un cerchio che torna piano; l’aria; il rimbalzo quando tocca terra; il fatto che un cerchio si inclina e rotola in curva; lo spessore del tubo; il fatto che l’attrito può dipendere dalla velocità."
+      },
+      "symbols": {
+        "v": "velocità in avanti",
+        "w": "velocità del bordo, girando all’indietro",
+        "v0": "velocità in avanti al lancio",
+        "w0": "velocità del bordo al lancio, girando all’indietro",
+        "mu": "coefficiente di attrito radente",
+        "g": "accelerazione di gravità",
+        "t": "tempo dal lancio",
+        "k": "quanto è lontana dal centro la massa",
+        "I": "momento d’inerzia",
+        "m": "massa",
+        "R": "raggio",
+        "vr": "velocità quando rotola, negativa all’indietro",
+        "s": "distanza fino al punto di ritorno",
+        "tr": "tempo fino a quando rotola"
+      }
+    },
+    "checks": {
+      "cases": {
+        "backspinhoop": {
+          "wheel": {
+            "title": "Solo appoggiato: 2,51 m/s",
+            "setting": "Il cerchio non viene lanciato; fa 2 giri al secondo e viene appoggiato sul pavimento.",
+            "reads": "Singh: una ruota che gira, con la massa sul bordo, prima scivola e poi rotola a metà della velocità che aveva il suo bordo, qualunque sia l’attrito.",
+            "why": "Verifica la velocità di rotolamento senza lancio."
+          },
+          "grips": {
+            "title": "Finché rotola: 0,854 s",
+            "setting": "Lo stesso cerchio appoggiato, coefficiente di attrito 0,3.",
+            "reads": "Singh: la ruota rotola dopo il tempo ω₀·r/(2·µ·g).",
+            "why": "Verifica per quanto tempo scivola."
+          },
+          "disc": {
+            "title": "Un disco pieno: 1,68 m/s",
+            "setting": "Un disco pieno, non lanciato, appoggiato mentre fa 2 giri al secondo.",
+            "reads": "Singh: per un momento d’inerzia qualsiasi la velocità è ω₀·r diviso per 1 + m·r²/I. Wikipedia: il momento d’inerzia del disco pieno è ½·m·r².",
+            "why": "Verifica come entra la distribuzione della massa."
+          },
+          "ball": {
+            "title": "Una palla che gira all’indietro: 0,707 m/s",
+            "setting": "Una palla piena, lanciata a 3 m/s mentre fa 2 giri al secondo all’indietro.",
+            "reads": "Alciatore, per una palla da biliardo: alla fine rotola a 5/7 della sua velocità più 2/7 di quella del suo bordo; la rotazione all’indietro conta come negativa.",
+            "why": "Verifica lancio e rotazione insieme, su un corpo che non torna."
+          },
+          "out": {
+            "title": "Fino al ritorno: 1,53 m",
+            "setting": "Il cerchio, lanciato a 3 m/s mentre fa 2 giri al secondo all’indietro, coefficiente di attrito 0,3.",
+            "reads": "HyperPhysics, per un’auto con le ruote bloccate: lo spazio di frenata non dipende dalla massa e diventa quattro volte più lungo a velocità doppia.",
+            "why": "Verifica quanto lontano scivola il cerchio: quanto qualcosa che non gira affatto."
+          },
+          "home": {
+            "title": "Verso casa: −1,01 m/s",
+            "setting": "Il cerchio, lanciato a 3 m/s mentre fa 2 giri al secondo all’indietro.",
+            "reads": "Emigh e altri danno proprio questo lancio come esercizio. Singh: il momento angolare rispetto al punto in cui la ruota tocca terra si conserva.",
+            "why": "Verifica la velocità del ritorno.",
+            "step": "Rispetto al punto sul pavimento la corsa conta m·R·v₀ e la rotazione all’indietro −m·R²·ω₀. Quando il cerchio rotola, insieme fanno 2·m·R·v. Uguagliandoli si ottiene (3 − 5,03)/2 = −1,01 m/s."
+          }
+        }
+      },
+      "symbols": {
+        "backspinhoop_v": "velocità quando rotola",
+        "backspinhoop_v0": "velocità al lancio",
+        "backspinhoop_omega0": "velocità angolare all’inizio",
+        "backspinhoop_R": "raggio",
+        "backspinhoop_mu": "coefficiente di attrito radente",
+        "backspinhoop_g": "accelerazione di gravità",
+        "backspinhoop_t": "tempo fino a quando rotola",
+        "backspinhoop_m": "massa",
+        "backspinhoop_I": "momento d’inerzia",
+        "backspinhoop_s": "distanza fino al punto di ritorno"
+      }
+    }
+  }
+}

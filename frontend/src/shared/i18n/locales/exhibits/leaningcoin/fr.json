@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "leaningcoin": {
+      "view_scene": "La pièce vue de derrière et sa trace sur la table vue d’en haut",
+      "view_lean": "L’inclinaison de la pièce au cours du temps, à côté d’une pièce sur un rail",
+      "view_bends": "Le rayon de la courbe selon la vitesse, pour trois inclinaisons",
+      "at": {
+        "coin": "Une pièce roule sur sa tranche à travers la table. On la lâche un peu penchée, en visant tout droit.",
+        "bend": "Elle ne tombe pas et ne va pas tout droit non plus : elle tourne du côté où elle penche. Avec le temps elle ralentit, les courbes se resserrent, et à la fin elle tournoie sur place, presque couchée."
+      },
+      "play": {
+        "title": "La lâcher penchée et regarder",
+        "hint": "Réglez la vitesse et l’inclinaison, puis lâchez la pièce. À gauche vous la voyez de derrière, à droite sa trace d’en haut.",
+        "caption": "À gauche : la pièce de derrière, la verticale en tirets. À droite : la table d’en haut avec la trace du point d’appui. La pièce y est dessinée plus grande qu’à l’échelle quand elle serait trop petite sinon.",
+        "roll": "Lâcher",
+        "time": "Temps",
+        "time_hint": "Secondes depuis le lâcher. Faites glisser pour regarder un endroit du chemin.",
+        "speed_m_s": "Vitesse au lâcher",
+        "speed_m_s_hint": "À quelle vitesse la pièce part tout droit.",
+        "lean_deg": "Inclinaison au lâcher",
+        "lean_deg_hint": "De combien la pièce penche ; 0° serait la verticale.",
+        "slowing_1_s": "Freinage",
+        "slowing_1_s_hint": "La part de sa rotation autour de son propre axe que la pièce perd chaque seconde. À 0, elle garde son énergie. Une hypothèse, pas une mesure.",
+        "diameter_mm": "Diamètre",
+        "diameter_mm_hint": "La pièce suisse de cinq francs mesure 31,45 mm.",
+        "bend": "Rayon de la courbe maintenant",
+        "speed": "Vitesse du centre de la pièce",
+        "grip": "Coefficient de frottement nécessaire",
+        "circle": "Cercle régulier",
+        "upright": "Stable à la verticale dès",
+        "rail": "Sur le rail, tombée après",
+        "status": {
+          "ready": "La pièce penche de {{lean}}° et va partir tout droit à {{speed}} m/s.",
+          "ready_slow": "La pièce penche de {{lean}}° et va partir tout droit à {{speed}} m/s. C’est moins que {{upright}} m/s : si lentement, elle ne roulerait pas de façon stable même à la verticale.",
+          "straight": "Elle penche de {{lean}}° et roule presque tout droit.",
+          "bend": "Elle penche de {{lean}}° et roule dans une courbe de {{radius}} cm de rayon. Tours jusqu’ici : {{turns}}.",
+          "over": "Le calcul s’arrête après {{time}} s. La pièce penche de {{lean}}°, tours : {{turns}}.",
+          "down": "Après {{time}} s, elle est presque à plat : penchée de {{lean}}°, tours : {{turns}}."
+        }
+      },
+      "scene": {
+        "behind": "De derrière",
+        "above": "D’en haut"
+      },
+      "lean": {
+        "lean": "Inclinaison (°)",
+        "time": "Temps (s)",
+        "rail": "sur un rail",
+        "caption": "Le trait plein est la pièce qui roule, les tirets la même pièce qu’un rail empêche de tourner."
+      },
+      "bends": {
+        "speed": "Vitesse (m/s)",
+        "radius": "Rayon (cm)",
+        "caption": "Le cercle régulier pour des inclinaisons de 5, 10 et 20°. En tirets : ici, même un petit choc ferait quitter le cercle à la pièce. La ligne verticale est la vitesse à partir de laquelle elle roule de façon stable à la verticale."
+      },
+      "symbols": {
+        "theta": "inclinaison par rapport à la verticale",
+        "tilt": "vitesse à laquelle la pièce bascule",
+        "Omega": "rotation de la pièce autour de la verticale, donc la vitesse à laquelle elle tourne",
+        "dOmega": "rythme auquel ce virage s’accentue",
+        "omega": "rotation de la pièce autour de son propre axe",
+        "ddtheta": "rythme auquel le basculement s’accélère",
+        "g": "accélération de la pesanteur",
+        "a": "rayon de la pièce",
+        "v": "vitesse du centre de la pièce",
+        "b": "rayon du cercle que parcourt le centre de la pièce",
+        "domega": "rythme auquel change la rotation autour de son axe",
+        "s": "freinage, part par seconde"
+      },
+      "model": {
+        "intro": "Une pièce qui roule est un gyroscope. Quand son poids veut la faire basculer, elle ne cède pas simplement : pendant qu’elle bascule, elle commence à tourner, et cela du côté où elle penche.",
+        "turn": "Tant que la pièce bascule, son virage s’accentue, et d’autant plus qu’elle roule vite.",
+        "hold": "Le premier terme est le poids, qui fait basculer la pièce. Le second est le virage pendant qu’elle roule : il la redresse. Si elle roule assez vite, il équilibre le poids.",
+        "rail": "La courbe n’est donc pas un détour avant la chute, elle l’empêche. Forcez la même pièce à suivre un rail droit, et aucune vitesse ne l’aide : partie de 5° d’inclinaison, elle est tombée au bout de 0,16 s dans le modèle.",
+        "to_gyroscope": "Qu’un gyroscope cède de côté se sent dans la main :",
+        "to_countersteer": "À moto aussi, on se penche pour le virage :",
+        "circle_intro": "Avec la bonne vitesse et la bonne inclinaison, la pièce décrit un cercle sur lequel plus rien ne change.",
+        "circle": "Plus le cercle est rapide et serré, plus la pièce doit pencher. L’essentiel du gyroscope est dans le nombre 3/2 : sans la rotation de la pièce, ce serait 1. La dernière fraction ne compte que dans les cercles très serrés.",
+        "circle_numbers": "À 0,5 m/s et 5°, le cercle a un rayon de 44 cm. Un corps sans masse en rotation décrirait, avec la même inclinaison, un cercle plus serré de 29 cm. Lâchée tout droit, la pièce oscille d’abord autour d’une inclinaison un peu plus grande, à cette vitesse environ sept fois par seconde.",
+        "upright_intro": "Même une pièce presque verticale a besoin de vitesse.",
+        "upright": "Ce n’est qu’au-dessus de cette vitesse qu’une pièce roule de façon stable à la verticale : un petit choc la fait alors seulement osciller. Un disque quatre fois plus grand a besoin du double de vitesse.",
+        "upright_numbers": "Pour la pièce de cinq francs, c’est 0,23 m/s, pour un disque plein de 70 cm de diamètre 1,07 m/s. Avec les réglages de départ de la page, la pièce a ralenti à 0,22 m/s au bout de 3 s. Son inclinaison, de 13° seulement après 2 s, est alors de 24°, et de 36° après 4 s.",
+        "to_disk": "Ce qui vient ensuite, quand le disque tourne sur sa tranche presque à plat :",
+        "left_out": "On laisse de côté le glissement, l’épaisseur de la pièce, sa tranche cannelée, l’air et la souplesse de la table. Une vraie pièce perd sa vitesse de façon plus compliquée qu’ici, et là où la table est lisse, elle dérape. Notre freinage n’agit que sur la rotation autour de l’axe de la pièce. Si l’on calcule au-delà des 6 s de cette page, elle ne se couche donc pas comme une vraie : après 25 s, elle tourne presque sur place, inclinée d’un peu moins de 60°."
+      },
+      "computed": {
+        "loop": "L’ordinateur fait rouler un disque mince et plein sans glisser, par pas d’un demi-millième de seconde, jusqu’à ce que 6 s soient passées ou que la pièce penche de 80°. Elle est alors considérée comme tombée.",
+        "spin": "Aux deux équations ci-dessus s’en ajoute une troisième pour la rotation autour de son propre axe. Son dernier terme, le freinage, est notre hypothèse ; sans lui, l’énergie se conserverait.",
+        "grip": "L’accélération du centre de la pièce donne le coefficient de frottement qu’il faut entre la tranche et la table. Sur le cercle régulier des réglages de départ, c’est 0,06, au cours des 6 s jusqu’à 0,46."
+      },
+      "sweet": {
+        "trick": "Moitié de la vitesse, quart du rayon : à inclinaison égale, le cercle rétrécit presque avec le carré de la vitesse. C’est pourquoi on voit une pièce décrire d’abord de larges courbes puis s’enrouler tout à coup, alors qu’elle ne ralentit que doucement.",
+        "numbers": "À 5° d’inclinaison, le cercle mesure 44 cm à 0,5 m/s et 11 cm à 0,25 m/s. Deux fois plus penchée, à 10° et 0,5 m/s, c’est 22 cm."
+      }
+    },
+    "checks": {
+      "cases": {
+        "leaningcoin": {
+          "upright": {
+            "title": "Stable à la verticale dès 0,23 m/s",
+            "setting": "La pièce de cinq francs, 31,45 mm de diamètre.",
+            "reads": "McDonald et McDonald, équation (52) : tout droit, un disque ne roule de façon stable que si le carré de sa rotation dépasse g/(2(2k + 1)a) ; k vaut 1/4 pour un disque plein.",
+            "why": "Vérifie la vitesse à partir de laquelle la page dit la pièce stable. Admis : 10⁻⁹."
+          },
+          "swing": {
+            "title": "L’inclinaison va et vient en 0,143 s",
+            "setting": "Un demi-degré d’inclinaison, 0,5 m/s, sans freinage.",
+            "reads": "McDonald et McDonald, équation (51) : l’oscillation d’un disque qui roule tout droit et reçoit un petit choc.",
+            "why": "Vérifie le calcul dans le temps : on mesure le temps jusqu’au premier point de retour, fois deux. Admis : 10⁻³, car la formule ne vaut strictement que pour une inclinaison infime."
+          },
+          "circle": {
+            "title": "Un cercle de 20 cm",
+            "setting": "10° d’inclinaison et la vitesse qu’il faut pour 20 cm, 0,48 m/s.",
+            "reads": "McDonald et McDonald, équation (29) : la rotation autour de la verticale sur un cercle de rayon b pour une inclinaison donnée.",
+            "why": "Vérifie le cercle de la page. Elle calcule dans l’autre sens, de la vitesse et de l’inclinaison au rayon. Admis : 10⁻⁹.",
+            "step": "La vitesse est la rotation fois le rayon. L’équation (29) avec b = 20 cm donne 0,48 m/s ; la page doit en retrouver 20 cm. Son rayon est celui de la trace, plus grand de a·sin θ."
+          },
+          "limit": {
+            "title": "Jusqu’à 71,4° avec la table, tout cercle tient",
+            "setting": "18,6° d’inclinaison, soit 71,4° avec la table, et 0,13 m/s.",
+            "reads": "Batista, équation (5) : jusqu’à 71,4° entre le disque et la table, le cercle régulier est stable quel que soit son rayon. Dans le texte de la source, les valeurs de k du disque et de l’anneau sont interverties ; sa formule donne 71,4° pour k = 1/4, le disque plein.",
+            "why": "Vérifie où la page dessine les cercles en tirets. Admis : 7·10⁻⁴, car la source donne une décimale."
+          },
+          "rail": {
+            "title": "Tombée sur le rail en 0,157 s",
+            "setting": "5° d’inclinaison ; la pièce ne peut pas tourner.",
+            "reads": "McDonald et McDonald, équation (24) : l’équation du mouvement de l’inclinaison.",
+            "why": "Vérifie le calcul dans le temps jusqu’à la grande inclinaison de 80°. Admis : 2·10⁻⁶, la précision des deux calculs.",
+            "step": "Sans virage, il ne reste de l’équation (24) que le poids. L’énergie donne la vitesse de basculement à chaque inclinaison, et la somme des temps de 5° à 80° donne 0,157 s."
+          }
+        }
+      },
+      "symbols": {
+        "leaningcoin_g": "accélération de la pesanteur",
+        "leaningcoin_a": "rayon de la pièce",
+        "leaningcoin_k": "forme du disque : 1/4 pour un disque plein et mince",
+        "leaningcoin_omega": "rotation de la pièce autour de son propre axe",
+        "leaningcoin_theta": "inclinaison par rapport à la verticale",
+        "leaningcoin_b": "rayon du cercle du centre de la pièce",
+        "leaningcoin_v0": "plus petite vitesse stable, à la verticale",
+        "leaningcoin_T": "durée d’une oscillation de l’inclinaison",
+        "leaningcoin_v": "vitesse du centre de la pièce",
+        "leaningcoin_alpha": "angle entre la pièce et la table"
+      }
+    }
+  }
+}

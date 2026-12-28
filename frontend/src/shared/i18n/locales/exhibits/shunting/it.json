@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "shunting": {
+      "at": {
+        "hump": "In uno scalo di smistamento si ricompongono i treni merci. Una locomotiva spinge i carri su una collinetta, la sella di lancio, alta circa due metri. In cima vengono sganciati, e ognuno rotola da solo verso il suo binario, dove altri carri sono già fermi.",
+        "brake": "In basso un freno nel binario stringe le ruote. Se lascia andare il carro troppo veloce, questo urta forte il seguente. Se lo lascia andare troppo piano, si ferma per strada. Qui il freno lo regola Lei."
+      },
+      "view_yard": "Un binario di smistamento visto di lato: in alto tutto il percorso con la sella, il freno e il carro fermo; sotto, l’energia nei respingenti e il carro che rotola, da vicino",
+      "view_run": "La velocità del carro lungo il percorso, dalla sella fin dopo il contatto",
+      "view_hit": "L’energia nei respingenti secondo la velocità del contatto, per il carro impostato e per uno vuoto",
+      "view_energy": "Dove va l’energia della sella, a barre",
+      "scene": {
+        "hump": "sella, alta 2 m",
+        "brake": "freno",
+        "standing": "carro fermo",
+        "buffers": "Nei respingenti: {{kj}} kJ",
+        "sure": "sicuro fino a {{kj}} kJ",
+        "speed": "{{speed}} m/s",
+        "mass": "{{mass}} t"
+      },
+      "chart": {
+        "speed_line": "il carro che rotola",
+        "target": "toccare al massimo a {{speed}} m/s",
+        "speed": "velocità, m/s",
+        "way": "percorso dalla cima, m",
+        "caption": "La fascia colorata è il freno. Al contatto la linea salta alla velocità comune. Il punto è l’istante dell’immagine.",
+        "wagon": "carro che rotola, {{mass}} t",
+        "energy": "energia nei respingenti, kJ",
+        "touch": "velocità del contatto, m/s"
+      },
+      "energy": {
+        "hump": "dalla sella: {{kj}} kJ",
+        "brake": "nel freno: {{kj}} kJ",
+        "rolling": "persa rotolando: {{kj}} kJ",
+        "buffers": "nei respingenti: {{kj}} kJ",
+        "motion": "ancora nel movimento: {{kj}} kJ"
+      },
+      "play": {
+        "title": "Lasciar scendere un carro",
+        "hint": "«Lasciar scendere» manda il carro oltre la sella. Il filmato è accelerato. Ogni modifica riporta il carro in cima.",
+        "roll": "Lasciar scendere",
+        "lapse": "Accelerazione del filmato",
+        "lapse_of": "{{times}} volte",
+        "brake_right": "Frenare giusto",
+        "empty": "Carro vuoto",
+        "full": "Carro pieno",
+        "caption": "In alto tutto il percorso, con l’altezza molto ingrandita. In basso l’immagine viaggia con il carro e mostra il binario sempre orizzontale. Il riempimento indica quanto è carico un carro.",
+        "release_m_s": "Il freno lascia andare a",
+        "release_m_s_hint": "La velocità del carro alla fine del freno",
+        "distance_m": "Percorso fino al carro fermo",
+        "distance_m_hint": "Dalla fine del freno ai respingenti",
+        "resistance_permille": "Resistenza al rotolamento",
+        "resistance_permille_hint": "In millesimi del peso: piccola se il carro scorre bene, grande se scorre male",
+        "wagon_t": "Carro che rotola",
+        "wagon_t_hint": "Vuoto circa 22 t, ben carico 80 t e più",
+        "standing_t": "Carro fermo",
+        "standing_t_hint": "Non è frenato e può mettersi a rotolare",
+        "entry": "Arriva al freno a",
+        "right": "Giusto sarebbe lasciarlo a",
+        "touch": "Contatto a",
+        "together": "Poi, tutti e due insieme",
+        "buffers": "Nei respingenti",
+        "most": "Respingenti sicuri fino a",
+        "status": {
+          "ready": "Il carro è in cima alla sella.",
+          "slope": "Il carro scende dalla sella, ora a {{speed}} m/s.",
+          "level": "Arrivato in basso, rotola verso il freno a {{speed}} m/s.",
+          "brake": "Il freno stringe le ruote: {{speed}} m/s.",
+          "track": "Lasciato andare. Continua a {{speed}} m/s, ancora {{gap}} m fino al carro fermo.",
+          "soft": "Contatto dolce, a {{touch}} m/s. Poi tutti e due partono a {{together}} m/s. I respingenti hanno ricevuto {{kj}} kJ.",
+          "hard": "Troppo veloce: contatto a {{touch}} invece di {{target}} m/s al massimo. I respingenti hanno ricevuto {{kj}} kJ, non più dei {{sure}} kJ che assorbono di sicuro.",
+          "over": "Molto troppo veloce: contatto a {{touch}} invece di {{target}} m/s al massimo. Sono {{kj}} kJ, più dei {{sure}} kJ che i respingenti assorbono di sicuro.",
+          "short": "Troppo lento: il carro si è fermato, a {{gap}} m dal seguente."
+        }
+      },
+      "model": {
+        "intro": "In cima alla sella il carro ha energia di altezza. Scendendo, questa diventa movimento. Da lì in poi la resistenza al rotolamento gliene toglie altrettanta a ogni metro.",
+        "run": "La velocità dopo un tratto di percorso. L’altezza aggiunge, il percorso toglie. La massa non compare: in questo modello i carri vuoti e pieni rotolano allo stesso modo, finché la loro resistenza è la stessa parte del peso.",
+        "runners": "In realtà non lo è. In prove svedesi era 1,0 millesimo del peso per i carri pieni e 1,4 per i vuoti. Con il gelo, nello smistamento si contano 0,5 millesimi in più ogni 5 gradi sotto zero. Ci sono carri che scorrono bene e altri che scorrono male.",
+        "release": "A questa velocità il freno deve lasciar andare il carro perché arrivi alla velocità voluta: lo stesso calcolo, all’indietro.",
+        "together": "Lo slancio di un carro si divide tra i due. Nell’istante in cui i respingenti sono più schiacciati, tutti e due rotolano alla stessa velocità.",
+        "buffers": "L’energia di movimento che allora manca è nei respingenti. Cresce con il quadrato della velocità.",
+        "caption": "Dove va l’energia della sella, con le Sue impostazioni. Se il carro si ferma prima, i respingenti non ricevono nulla.",
+        "where": "Con 80 t e il freno regolato bene, la sella dà 1570 kJ. Il freno ne prende 1166, il rotolamento 314. Per i respingenti restano 45 kJ, e altrettanti rimangono movimento.",
+        "sure": "I respingenti comuni, di categoria A, devono poter assorbire almeno 30 kJ ciascuno. Al contatto se ne incontrano quattro, insieme 120 kJ. Se un carro ha subito un urto eccezionale, il contratto europeo dei carri CUU suppone che andasse a più di 12 km/h e chiede una serie di controlli. Nel modello sono più di 222 kJ con due volte 80 t.",
+        "real": "La pagina fa finta che i carri restino uniti. I respingenti veri in parte rimbalzano, e i carri possono separarsi di nuovo. L’energia nell’istante più schiacciato è la stessa. Non sono ancora agganciati: il gancio a vite della maggior parte dei carri in Europa lo mette una persona, a mano.",
+        "to_headon": "Quando due si vengono incontro:",
+        "to_cradle": "Un urto in cui non si perde quasi nulla:",
+        "to_rollingtyre": "Perché le ruote d’acciaio rotolano così lontano:"
+      },
+      "computed": {
+        "pieces": "Il percorso ha quattro tratti: sella, piano, freno, binario. Su ognuno la forza è costante, perciò ci sono formule già pronte e la pagina non deve calcolare passo per passo.",
+        "time": "Il tempo fino al contatto. Con una forza costante la velocità media di un tratto sta a metà tra quella all’inizio e quella alla fine.",
+        "chosen": "Abbiamo scelto noi la sella di 2 m con una pendenza di 40 millesimi, i 100 m fino alla fine del freno, la sua lunghezza di 20 m e l’inizio con 300 m da percorrere. Gli impianti veri hanno spesso più freni uno dopo l’altro, qui uno solo fa tutto. Gli 1,5 m/s sono in una domanda di brevetto sul comando di questi impianti.",
+        "left_out": "Restano fuori gli scambi e le curve, il vento, i binari in pendenza, la forza e la durata dell’urto e altri carri dietro a quello fermo. Anche il fatto che le ruote girano: in un esercizio della TU Dresden questo rende un carro carico il 2 % più lento."
+      },
+      "sweet": {
+        "answer": "Se un carro di 80 t rotola a 1,5 m/s contro uno altrettanto pesante, poi tutti e due rotolano a 0,75 m/s. Metà dell’energia di movimento se n’è andata, nei respingenti: 45 kJ.",
+        "square": "A velocità doppia non è il doppio, ma il quadruplo, 180 kJ. Quello che i respingenti assorbono di sicuro, 120 kJ, si raggiunge già a 2,45 m/s. Se il carro che rotola è vuoto, 22 t, si arriva a 3,73 m/s.",
+        "caption": "Energia nei respingenti secondo la velocità del contatto. Punteggiata orizzontale: 120 kJ. Punteggiata verticale: 1,5 m/s. Il punto è il Suo carro, finché sta nell’immagine.",
+        "brake": "Per questo il freno calcola partendo dalla meta. Per 300 m e una resistenza di un millesimo deve lasciar andare a 2,85 m/s, con due millesimi a 3,74 m/s. Deve quindi sapere quanto bene scorre il carro e quanto è già pieno il binario."
+      },
+      "symbols": {
+        "m1": "massa del carro che rotola",
+        "m2": "massa del carro fermo",
+        "c": "velocità del contatto",
+        "u": "velocità comune dopo",
+        "g": "accelerazione di gravità",
+        "w": "resistenza al rotolamento come parte del peso",
+        "v": "velocità dopo il tratto",
+        "v0": "velocità al suo inizio",
+        "h": "altezza che il carro vi perde",
+        "s": "lunghezza del percorso",
+        "b": "velocità a cui il freno lascia andare",
+        "d": "percorso dal freno al carro fermo",
+        "E": "energia nei respingenti",
+        "t": "tempo fino al contatto",
+        "si": "lunghezza del tratto i",
+        "vi": "velocità al suo inizio e alla sua fine"
+      }
+    },
+    "checks": {
+      "cases": {
+        "shunting": {
+          "together": {
+            "title": "Dopo il contatto: 0,75 m/s",
+            "setting": "Due carri di 80 t, contatto a 1,5 m/s.",
+            "reads": "Wikipedia: se due corpi restano uniti dopo l’urto, la loro velocità è l’impulso totale diviso per la massa totale. La domanda di brevetto dà 1,5 m/s come limite.",
+            "why": "Controlla come lo slancio si divide tra i due carri, letto sulla corsa subito dopo il contatto."
+          },
+          "buffers": {
+            "title": "Nei respingenti: 45 kJ",
+            "setting": "Due carri di 80 t, contatto a 1,5 m/s.",
+            "reads": "Wikipedia: nell’urto si perde in energia di movimento la metà della massa ridotta per il quadrato della velocità relativa.",
+            "why": "Controlla l’energia di cui parla questa pagina."
+          },
+          "foot": {
+            "title": "Al freno: 6,14 m/s",
+            "setting": "Sella di 2 m, resistenza di 1 millesimo, 80 m di percorso.",
+            "reads": "Kache, TU Dresden: sulla sella l’energia di altezza diventa energia di movimento. La resistenza dei carri pieni era circa 0,0010 in prove svedesi.",
+            "why": "Controlla la discesa dalla sella.",
+            "step": "Su 80 m la resistenza si mangia quanto 0,08 m di altezza. Restano 1,92 m. La radice di 2 per 9,81 per 1,92 è 6,14. La rotazione delle ruote, che Kache conta, è lasciata fuori."
+          },
+          "release": {
+            "title": "Lasciar andare a 2,85 m/s",
+            "setting": "300 m di percorso, resistenza di 1 millesimo, meta 1,5 m/s.",
+            "reads": "La domanda di brevetto dà 1,5 m/s come limite, Kache la resistenza dei carri pieni.",
+            "why": "Controlla ciò che il freno deve calcolare. Si cerca l’impostazione con cui il carro arriva a 1,5 m/s nel modello.",
+            "step": "Su 300 m il quadrato della velocità perde 2 per 9,81 per 0,001 per 300, cioè 5,886. Più il quadrato di 1,5, in tutto 8,136. La radice è 2,85."
+          },
+          "full": {
+            "title": "120 kJ a 2,45 m/s",
+            "setting": "Due carri di 80 t.",
+            "reads": "Un documento dell’OTIF: i respingenti di categoria A assorbono almeno 30 kJ, 60 kJ a ogni estremità del carro.",
+            "why": "Controlla fino a quale velocità i respingenti bastano di sicuro.",
+            "step": "Si incontrano due estremità, insieme 120 kJ. La massa ridotta di due carri di 80 t è 40 t. La radice di 2 per 120 diviso 40 è 2,45."
+          },
+          "twelve": {
+            "title": "A 12 km/h: 222 kJ",
+            "setting": "Due carri di 80 t, contatto a 12 km/h.",
+            "reads": "Dopo un urto eccezionale il contratto dei carri CUU suppone più di 12 km/h.",
+            "why": "Controlla che cosa significa questa velocità per i respingenti nel modello: quasi il doppio di ciò che assorbono di sicuro.",
+            "step": "12 km/h sono 3,33 m/s, al quadrato 11,11. Per la metà della massa ridotta, 20 t, dà 222 kJ."
+          }
+        }
+      },
+      "symbols": {
+        "shunting_m1": "massa del carro che rotola",
+        "shunting_m2": "massa del carro fermo",
+        "shunting_c": "velocità del contatto",
+        "shunting_E": "energia nei respingenti",
+        "shunting_g": "accelerazione di gravità",
+        "shunting_w": "resistenza al rotolamento come parte del peso",
+        "shunting_u": "velocità comune dopo",
+        "shunting_v": "velocità al freno",
+        "shunting_h": "altezza della sella",
+        "shunting_s": "percorso dalla cima al freno",
+        "shunting_b": "velocità a cui il freno lascia andare",
+        "shunting_d": "percorso dal freno al carro fermo"
+      }
+    }
+  }
+}

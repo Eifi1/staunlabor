@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "ringingearth": {
+      "at": {
+        "globe": "Davanti a Lei c’è un globo terrestre, poco dopo uno dei terremoti più forti mai misurati. Non trema solo dove è avvenuto il sisma: l’intera sfera si allunga e si schiaccia.",
+        "act": "Scelga un suono e guardi il globo oscillare nella sua forma. Poi lasci passare i giorni, sposti il punto di misura e fermi la rotazione della Terra.",
+        "known": "Oscillazioni simili furono misurate senza dubbi per la prima volta dopo il grande terremoto del Cile del 1960. Dopo quello di Sumatra del 26 dicembre 2004 si è potuto seguire un suono per tre mesi, fino al grande terremoto successivo nella zona."
+      },
+      "view_globe": "Il globo terrestre nella forma del suono scelto",
+      "view_record": "Quanto oscilla il suolo nel punto di misura nei primi 20 giorni",
+      "view_trick": "Quanto resta di ciascuno dei quattro suoni dopo al massimo 60 giorni",
+      "scene": {
+        "quake": "Terremoto",
+        "listener": "Punto di misura",
+        "reach": "Oscillazione nel punto di misura",
+        "days": "Giorni dopo il terremoto",
+        "left": "Quanto resta del suono"
+      },
+      "play": {
+        "title": "Colpire la Terra",
+        "hint": "La Terra è appena stata colpita. Se sposta il tempo a mano, la forma resta ferma al massimo della sua oscillazione.",
+        "caption": "Due colori: dove il suolo è più alto che a riposo e dove è più basso. Tratteggiata: la Terra a riposo. Le oscillazioni sono enormemente esagerate, una intera è disegnata come un quinto del raggio terrestre. I segni vuoti stanno sul lato nascosto. A 6 h al s l’immagine mostra solo i massimi.",
+        "caption_record": "Le singole oscillazioni sono così fitte da riempire una banda. Il 100 % è la prima oscillazione nel luogo del terremoto. Linea e punto: adesso.",
+        "tone": "Suono",
+        "tones": {
+          "football": "Palla da rugby, 54 min",
+          "pear": "Pera, 36 min",
+          "four": "Trottola, 26 min",
+          "breathing": "Respiro, 20 min"
+        },
+        "quake": "Terremoto",
+        "quakes": {
+          "sumatra": "Sumatra 2004",
+          "chile": "Cile 1960"
+        },
+        "earth": "La Terra",
+        "earths": {
+          "turns": "gira",
+          "still": "sta ferma"
+        },
+        "speeds": {
+          "600": "10 min al s",
+          "1800": "30 min al s",
+          "21600": "6 h al s"
+        },
+        "days": "Tempo dopo il terremoto",
+        "days_hint": "sposta il tempo e lo ferma",
+        "days_unit": "giorni",
+        "lat_deg": "Punto di misura: latitudine",
+        "lat_deg_hint": "nord positivo, sud negativo; all’inizio Zurigo",
+        "lon_deg": "Punto di misura: longitudine",
+        "lon_deg_hint": "est positivo, ovest negativo",
+        "period": "Un’oscillazione",
+        "heard": "Un milione di volte più veloce",
+        "half": "A metà dopo",
+        "distance": "Dal terremoto al punto di misura",
+        "sound_hint": "i suoni, un milione di volte più veloci; un giorno dura allora 0,09 s",
+        "ring_one": "Questo suono",
+        "ring_all": "Tutti e quattro",
+        "status": {
+          "here": "Dopo {{d}} giorni: dove il suono è più forte resta il {{left}} % della prima oscillazione, nel punto di misura il {{here}} %.",
+          "still": "Dopo {{d}} giorni: nel punto di misura, per questo suono, il suolo è ora quasi fermo. Dove è più forte resta il {{left}} %.",
+          "everywhere": "Dopo {{d}} giorni: ovunque sulla Terra resta il {{left}} % della prima oscillazione.",
+          "gone": "Dopo {{d}} giorni: di questo suono resta meno dell’1 %."
+        }
+      },
+      "model": {
+        "intro": "Una campana può oscillare solo in certe forme, ognuna con la propria altezza. Per una sfera è lo stesso. Un forte terremoto è il colpo che avvia tutte le forme insieme; poi ciascuna oscilla per conto suo e si spegne.",
+        "tone": "L’oscillazione di un suono, come parte della prima nel luogo del terremoto: lo spegnersi, la forma e l’oscillazione stessa. Q dice quanto lentamente si spegne il suono; l conta le linee su cui il suolo sta fermo.",
+        "names": "Per l = 0 la forma è uguale ovunque: la Terra intera cresce e si restringe, «respira». Per l = 2 si allunga e si schiaccia come una palla da rugby. Anche gli specialisti parlano di modo del respiro e di modo della palla da football; pera e trottola sono nomi nostri per l = 3 e l = 4.",
+        "football": "La forma del suono più lento. Vale 1 nel luogo del terremoto e nel punto opposto, −0,5 sull’anello in mezzo. A 54,7° e a 125,3° è zero: lì il suolo non sale e non scende.",
+        "turning": "Poiché la Terra gira, il suono più lento è in realtà fatto di cinque suoni, vicinissimi, tra 299,98 e 318,47 µHz. Insieme suonano come uno solo, la cui forma si sposta lentamente verso ovest, un po’ come il piano di un pendolo di Foucault nell’emisfero nord.",
+        "round": "Con distanze uguali δ tra i cinque suoni, un giro dura 1/δ. Con 4,62 µHz sono 60 ore. Per questo in uno stesso luogo il suono cresce e cala.",
+        "pole": "A Zurigo l’oscillazione è così, dopo 1,25 giorni, mezzo giro, il 41 % della prima nel luogo del terremoto, ma solo il 3 % dopo 0,85 giorni. Ai poli dello spostamento non si nota nulla, perché lì la forma gira soltanto attorno al punto di misura."
+      },
+      "computed": {
+        "solved": "Qui tutto è una formula già pronta; niente è calcolato passo per passo. La forma che si sposta si ottiene muovendo verso ovest, lungo il parallelo del terremoto, il punto attorno al quale è disposta.",
+        "angle": "L’angolo tra il punto di misura e il punto attorno al quale è disposta la forma. All’inizio questo punto è il luogo del terremoto.",
+        "half": "Il tempo dopo il quale resta solo metà dell’oscillazione: 4,2 giorni per la palla da rugby, 16,7 giorni per il respiro.",
+        "data": "Altezze e Q vengono dal modello terrestre PREM, nella raccolta di Masters e Widmer del 1995. Dopo il terremoto del 2004 per la palla da rugby si misurarono 98 ± 6 ore fino alla metà; nel modello sono 101. Il respiro, secondo le misure, dura un po’ più che nel modello: Q = 5579 ± 140 invece di 5319. I cinque suoni li ha letti H. Weidner nelle registrazioni di gravimetri. Che la forma si sposti lo deduciamo noi dalle loro distanze quasi uguali e dalla rotazione della Terra; lo stesso Weidner ne dubita.",
+        "chosen": "Il colpo l’abbiamo scelto noi: dritto verso il basso, in un solo luogo, e tutti i suoni cominciano con la stessa forza. Un vero terremoto scivola di traverso lungo una faglia estesa e avvia ogni suono in modo diverso.",
+        "left_out": "Mancano migliaia di altri suoni, anche quelli in cui la Terra si torce. Anche altri suoni si dividono; lo mostriamo solo per il più lento. E non diciamo di quanto il suolo si solleva davvero."
+      },
+      "sweet": {
+        "answer": "Sì. Colpita abbastanza forte, tutta la Terra oscilla, solo troppo lentamente per le nostre orecchie. Il più grave dei suoi suoni fa 309 oscillazioni in un milione di secondi. Un milione di volte più veloce sarebbero 309 Hz, in piena estensione di una voce che canta.",
+        "fading": "Come in una campana, i suoni si spengono a ritmi diversi. In questo modello tutti cominciano con la stessa forza. Dopo 30 giorni resta meno dell’1 % della palla da rugby, ma il 29 % del respiro: lì la roccia è quasi solo compressa e poco deformata di taglio, e così si perde poca energia.",
+        "caption": "Quattro suoni che nel modello cominciano con la stessa forza.",
+        "use": "Altezza e durata dipendono da come la Terra è fatta all’interno. Da suoni come questi viene l’indizio più forte che il nucleo interno della Terra è solido.",
+        "churchbell": "Una campana che si sente davvero, e la nota che non ha:",
+        "quake": "Prima che la Terra oscilli tutta intera, la attraversano delle onde:",
+        "foucault": "Anche qui un’oscillazione si sposta perché la Terra gira:"
+      },
+      "symbols": {
+        "u": "oscillazione del suolo, come parte della prima nel luogo del terremoto",
+        "f": "oscillazioni al secondo",
+        "t": "tempo dopo il terremoto",
+        "Q": "fattore di qualità: più è grande, più a lungo dura il suono",
+        "Pl": "forma del suono (polinomio di Legendre)",
+        "l": "numero di linee su cui il suolo sta fermo",
+        "Delta": "angolo, visto dal centro della Terra, tra il punto di misura e il centro della forma",
+        "P2": "forma del suono più lento",
+        "TU": "tempo in cui la forma compie un giro della Terra",
+        "delta": "distanza tra uno dei cinque suoni e il successivo",
+        "place": "latitudine e longitudine del punto di misura",
+        "axis": "latitudine e longitudine del centro della forma",
+        "half": "tempo fino a metà dell’oscillazione"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ringingearth": {
+          "slowest": {
+            "title": "Il suono più lento: 53,9 minuti",
+            "setting": "Palla da rugby, terremoto di Sumatra, punto di misura Zurigo.",
+            "reads": "Okal e Stein danno per questo suono un periodo di 3232 s.",
+            "why": "Controlla l’altezza del modello terrestre con un valore usato dai sismologi per analizzare il terremoto del 2004. Ammesso: 0,1 %."
+          },
+          "breathing": {
+            "title": "Il respiro: 20,5 minuti",
+            "setting": "Respiro, terremoto di Sumatra, punto di misura Zurigo.",
+            "reads": "Okal e Stein danno per questo suono un periodo di 1227 s.",
+            "why": "Controlla il suono in cui tutta la Terra cresce e si restringe. Ammesso: 0,1 %."
+          },
+          "half": {
+            "title": "La palla da rugby si spegne: metà dopo 101 ore",
+            "setting": "Palla da rugby, 4 giorni dopo il terremoto di Sumatra.",
+            "reads": "Da cento singole misure Weidner ha ricavato 98,28 ± 5,60 ore fino a metà dell’oscillazione.",
+            "why": "Controlla lo spegnersi con misure fatte dopo il terremoto del 2004. Ammesso: 5,7 %, l’errore della misura."
+          },
+          "long": {
+            "title": "Il respiro dura di più: metà dopo 16,7 giorni",
+            "setting": "Respiro, 17 giorni dopo il terremoto di Sumatra.",
+            "reads": "Okal e Stein hanno misurato per settimane Q = 5579 ± 140, con un periodo di 1227 s.",
+            "why": "Controlla quanto resta il suono più duraturo; il modello terrestre lo spegne un po’ troppo in fretta. Ammesso: 5 %, il doppio dell’errore di misura."
+          },
+          "turn": {
+            "title": "La forma si sposta: un giro in 60 ore",
+            "setting": "Palla da rugby, 2,5 giorni dopo il terremoto di Sumatra, la Terra gira.",
+            "reads": "Nella registrazione di Strasburgo Weidner vede un disegno che si ripete ogni 60 ± 0,5 ore.",
+            "why": "Controlla la durata di un giro, ricavata dalle distanze tra i cinque suoni, con il ritmo di una registrazione. Che la forma si sposti è una nostra interpretazione; Weidner ne dubita. Ammesso: 0,83 %, l’errore di quel dato."
+          },
+          "five": {
+            "title": "Cinque suoni sommati: −41 % a Zurigo",
+            "setting": "Palla da rugby, 1,25 giorni dopo il terremoto di Sumatra, punto di misura Zurigo, la Terra gira.",
+            "reads": "Weidner dà le cinque altezze, Masters e Widmer lo spegnersi, Wikipedia la regola con cui la forma si compone di cinque parti.",
+            "why": "Controlla se l’unica forma mobile della pagina equivale a cinque suoni fissi affiancati. Ammesso: 10⁻⁹.",
+            "step": "Ognuno dei cinque suoni m = −2 a 2 ha la sua forza nel terremoto e a Zurigo, insieme a = −0,155 per m = 0 e 0,043 e 0,171 per ciascuno di ±1 e ±2. Con distanze uguali di 4,62 µHz si sfasano per 30 ore; sommati e ormai indeboliti danno −0,407."
+          }
+        }
+      },
+      "symbols": {
+        "ringingearth_T": "durata di un’oscillazione",
+        "ringingearth_f": "oscillazioni al secondo",
+        "ringingearth_Q": "fattore di qualità: più è grande, più a lungo dura il suono",
+        "ringingearth_half": "tempo fino a metà dell’oscillazione",
+        "ringingearth_round": "tempo in cui la forma compie un giro della Terra",
+        "ringingearth_delta": "distanza tra uno dei cinque suoni e il successivo",
+        "ringingearth_u": "oscillazione nel punto di misura, come parte della prima nel terremoto",
+        "ringingearth_t": "tempo dopo il terremoto",
+        "ringingearth_m": "numero del suono, da −2 a 2",
+        "ringingearth_a": "forza di questo suono nel punto di misura",
+        "ringingearth_phi": "di quanto questo suono è avanti agli altri, come angolo",
+        "ringingearth_lambda": "differenza di longitudine tra terremoto e punto di misura, come angolo"
+      }
+    }
+  }
+}

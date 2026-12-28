@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "shakerfeed": {
+      "at": {
+        "bowl": "Una tazza piena di viti trema cinquanta volte al secondo, di meno di un quinto di millimetro per lato. Lungo la parete sale una pista a spirale, e su di essa le viti si arrampicano fino a uscire dalla tazza. Nessun nastro le porta e niente le spinge da dietro.",
+        "act": "Tazze così riforniscono di piccoli pezzi le macchine di montaggio. Qui Lei regola in quale direzione, di quanto e con quale ritmo trema la tazza, e quanto è ripida la pista. La lente mostra la stessa cosa cento volte più lenta e cento volte più grande."
+      },
+      "view_bowl": "Una tazza senza parete: le viti avanzano su una pista a spirale",
+      "view_lens": "Un tratto della pista sotto la lente: pezzi sulla pista inclinata che oscilla",
+      "view_shake": "Velocità della pista e del pezzo durante un’oscillazione",
+      "view_direction": "Velocità del pezzo secondo la direzione dello scuotimento",
+      "scene": {
+        "slope": "Pendenza",
+        "press": "Pressione"
+      },
+      "kinds": {
+        "back": "trascinato",
+        "forward": "frenato",
+        "flight": "in volo",
+        "rest": "aderisce"
+      },
+      "chart": {
+        "speed": "Velocità lungo la pista (mm/s)",
+        "time": "un’oscillazione",
+        "part": "Pezzo",
+        "track": "Pista (tratteggiata)",
+        "climb": "Velocità del pezzo (mm/s)",
+        "up": "in salita",
+        "down": "in discesa",
+        "direction": "Direzione dello scuotimento rispetto alla pista",
+        "caption": "Un’oscillazione, così come si ripete di continuo. Finché il pezzo è più lento della pista, l’attrito lo trascina; finché è più veloce, lo frena. La linea verticale è l’istante mostrato dalla lente."
+      },
+      "play": {
+        "title": "La tazza e la lente",
+        "hint": "I pulsanti scelgono uno scuotimento, i cursori lo cambiano. In alto le viti vanno alla loro velocità reale; la lente va cento volte più lenta.",
+        "caption": "La tazza è disegnata senza parete e a velocità reale. Il tremito in sé è troppo piccolo per vederlo qui.",
+        "lens_caption": "Cento volte più grande e cento volte più lento; solo i pezzi non sono nella stessa scala. La pista oscilla lungo la linea tratteggiata. Più lunga è la freccia, più forte il pezzo preme sulla pista; in alto si legge con quante volte il suo peso.",
+        "shakes": {
+          "slide": "Scivolare",
+          "hop": "Saltellare",
+          "along": "Solo lungo la pista"
+        },
+        "shake_deg": "Direzione dello scuotimento",
+        "shake_deg_hint": "misurata rispetto alla pista: 0° è esattamente lungo di essa",
+        "swing_mm": "Ampiezza",
+        "swing_mm_hint": "per ogni lato. Il cursore finisce dove un salto durerebbe più di un’oscillazione",
+        "rate_hz": "Oscillazioni al secondo",
+        "rate_hz_hint": "molti apparecchi in Europa vanno a 50 Hz, quelli piccoli anche a 100 Hz",
+        "slope_deg": "Pendenza della pista",
+        "slope_deg_hint": "senza scuotimento ogni pezzo resta fermo su ognuna di queste piste",
+        "friction": "Coefficiente di attrito",
+        "friction_hint": "tra pezzo e pista; 0,4 è un valore supposto",
+        "speed": "Velocità in salita",
+        "way": "Tragitto per oscillazione",
+        "throw": "Numero di lancio (sopra 1 il pezzo si stacca)",
+        "push": "Massima accelerazione della pista",
+        "flight": "Parte del tempo in aria",
+        "hop": "Salto più alto",
+        "least": "Ampiezza da cui scivola in avanti",
+        "status": {
+          "still": "Il pezzo aderisce: lo scuotimento è troppo debole per spostarlo.",
+          "nowhere": "Il pezzo scivola avanti e indietro e non si sposta.",
+          "down": "Il pezzo scivola in discesa, {{speed}} mm al secondo.",
+          "slide": "Il pezzo scivola in salita, {{speed}} mm al secondo, senza mai staccarsi.",
+          "slide_level": "Il pezzo scivola in avanti sulla pista orizzontale, {{speed}} mm al secondo, senza mai staccarsi.",
+          "hop": "Il pezzo sale a saltelli, {{speed}} mm al secondo.",
+          "hop_level": "Il pezzo avanza a saltelli sulla pista orizzontale, {{speed}} mm al secondo."
+        },
+        "climb": {
+          "none": "Scosso così non salirebbe su nessuna pista.",
+          "to": "Scosso così sale pendenze fino a {{deg}}°.",
+          "all": "Scosso così sale anche la pista più ripida che c’è qui, di 8°."
+        }
+      },
+      "model": {
+        "intro": "Il modello segue Sloot e Kruyt (1996): un solo pezzo, pensato come un punto, su una pista inclinata. La pista oscilla di r per ogni lato, lungo una linea più ripida di lei dell’angolo β. L’attrito trattiene o trascina il pezzo al massimo con μ volte la forza con cui esso preme sulla pista.",
+        "press": "In basso la pista è accelerata verso l’alto e il pezzo vi preme più forte. In alto la pista gli si ritrae da sotto e il pezzo preme di meno.",
+        "throw": "Il numero di lancio confronta la massima accelerazione perpendicolare alla pista con la gravità. Sopra 1 il pezzo si stacca una volta per ogni oscillazione.",
+        "numbers": "All’inizio Γ = 0,91. Il pezzo resta sulla pista, ma preme ora con 1,9 volte il suo peso, ora con meno di un decimo. Con un’ampiezza di 0,5 mm Γ = 2,5 e il pezzo è in aria per l’86 % del tempo.",
+        "starts": "Dall’ampiezza r₊ in poi il pezzo scivola in avanti rispetto alla pista, da r₋ in poi all’indietro. La seconda formula vale finché μ tan β è minore di 1; altrimenti non scivola mai all’indietro finché è appoggiato.",
+        "gentle": "Se r₊ viene prima di r₋, anche lo scuotimento più debole capace di spostare qualcosa porta il pezzo in salita. Servono tutti e due, l’attrito e una direzione obliqua: con β = 0 non funziona mai.",
+        "limit": "Per l’attrito e la direzione iniziali questo vale fino a una pendenza di 5,3°. Scosso più forte, come all’inizio, nel modello il pezzo sale fino a 7,3°.",
+        "rate": "A parità di accelerazione, uno scuotimento lento e ampio è più veloce: 0,1 mm a 50 Hz danno 5,7 mm/s, 0,4 mm a 25 Hz il doppio.",
+        "trials": "Sloot e Kruyt hanno anche misurato. Un singolo blocco di legno che non si staccava andava alla velocità prevista dalla teoria, entro il 20 %. Con i granelli la teoria andava abbastanza bene finché non si staccavano, e di nuovo intorno a Γ = 2,5, ma lì solo in discesa; in salita si scostava di più. Tra 1,5 e 2 sbagliava di molto. Intorno a 2 bastava già mettere nel calcolo un piccolo rimbalzo, che questa pagina tralascia.",
+        "to_washboard": "Anche qui il su e giù diventa qualcosa che viaggia:",
+        "to_spindryer": "Uno scuotimento che nessuno ha chiesto:"
+      },
+      "computed": {
+        "system": "Così cambia la velocità del pezzo rispetto alla pista: per l’oscillazione della pista, per la gravità e per l’attrito R, che agisce sempre contro lo scivolamento. Finché il pezzo riposa sulla pista, R è grande quanto basta per farlo aderire.",
+        "phases": "Finché il pezzo aderisce, scivola o vola, il suo moto è una formula bell’e pronta. Resta da cercare quando finisce ogni tratto, dimezzando più e più volte. Quando ricade il pezzo non rimbalza, e l’urto lo frena con lo stesso coefficiente di attrito.",
+        "steady": "Da un’oscillazione all’altra resta un solo numero: la velocità rispetto alla pista. Le oscillazioni si mettono in fila finché questo numero si ripete. È questo stato stabile che la pagina mostra.",
+        "left_out": "Tralasciati: che una vite si ribalta, rotola, gira e rimbalza, che l’aderenza trattiene un po’ più dello scivolamento, l’aria, i vicini sulla pista, la curvatura della pista e le molle che fanno oscillare la tazza."
+      },
+      "sweet": {
+        "answer": "Perché lo stesso attrito tira in avanti con più forza di quanta ne usi per frenare. Finché la pista è più veloce del pezzo, lo trascina; in quel tempo, con i valori iniziali, il pezzo preme in media con 1,26 volte il suo peso. Quando il pezzo corre avanti, la pista lo frena, ma allora esso preme in media solo con 0,79 volte il suo peso. La differenza la fa l’obliquità: quando la pista è accelerata in avanti, lo è anche verso l’alto e preme contro il pezzo. Quando è accelerata all’indietro, lo è anche verso il basso, e la pressione cala.",
+        "along": "Scuotendo esattamente lungo la pista, il pezzo preme sempre allo stesso modo, e trascinare e frenare si compensano. Allora decide la gravità: il pezzo scivola in discesa a 10,8 mm/s, su una pista dove senza scuotimento resterebbe fermo.",
+        "caption": "Lo scuotimento iniziale su una pista con 3° di pendenza, in varie direzioni; il punto è l’inizio. Sotto circa 13° si va in discesa; a 49° in questo modello si sale più in fretta, a 24 mm/s.",
+        "hops": "Per questo il pezzo non deve saltare. Ma se si stacca va più veloce: con un’ampiezza di 0,5 mm nel modello fa 127 mm/s, perché prosegue in aria mentre la pista sotto di lui torna indietro."
+      },
+      "symbols": {
+        "N": "forza con cui il pezzo preme sulla pista",
+        "m": "massa del pezzo",
+        "g": "accelerazione di gravità",
+        "alpha": "pendenza della pista",
+        "beta": "direzione dello scuotimento rispetto alla pista",
+        "r": "ampiezza per ogni lato",
+        "omega": "pulsazione, 2π per le oscillazioni al secondo",
+        "t": "tempo",
+        "mu": "coefficiente di attrito",
+        "Gamma": "numero di lancio",
+        "rplus": "ampiezza da cui il pezzo scivola in avanti",
+        "rminus": "ampiezza da cui scivola all’indietro",
+        "x": "tragitto del pezzo rispetto alla pista",
+        "R": "forza di attrito"
+      }
+    },
+    "checks": {
+      "cases": {
+        "shakerfeed": {
+          "climbs": {
+            "title": "A saltelli in salita: 0,498",
+            "setting": "Pendenza di 1 su 20, direzione con tan β = 0,25, coefficiente di attrito 0,23, numero di lancio 2; qui a 100 Hz.",
+            "reads": "Sloot e Kruyt, tabella 1: in media il pezzo va 0,498 volte la velocità della pista nel suo istante più veloce.",
+            "why": "Verifica insieme volo, ricaduta e scivolamento con il calcolo della fonte. È la sua teoria, non una misura."
+          },
+          "slips": {
+            "title": "In discesa nonostante lo scuotimento: −0,065",
+            "setting": "La stessa pista, numero di lancio 1,5.",
+            "reads": "Sloot e Kruyt, tabella 1: il valore è negativo, −0,065; il pezzo scivola indietro.",
+            "why": "Verifica che la pagina trovi anche il verso giusto: scosso un po’ meno, sulla stessa pista si va in giù."
+          },
+          "level": {
+            "title": "Su pista orizzontale: 0,210",
+            "setting": "Nessuna pendenza, il resto come prima, numero di lancio 1,5.",
+            "reads": "Sloot e Kruyt, tabella 1: 0,210. Per un blocco di legno che non si staccava la loro teoria era giusta entro il 20 %.",
+            "why": "Verifica la velocità senza pendenza. La pagina ottiene 0,209."
+          },
+          "half": {
+            "title": "Mezza oscillazione in aria",
+            "setting": "Pista orizzontale, 30°, 50 Hz, ampiezza di 0,272 mm; ne risulta un numero di lancio di 1,37.",
+            "reads": "Sloot e Kruyt, equazione 15: quale numero di lancio corrisponde a un volo che dura n oscillazioni. Per n = ½ è 1,3685.",
+            "why": "Verifica quando il pezzo si stacca e quando ricade."
+          },
+          "sideways": {
+            "title": "Scosso solo lungo la pista: in discesa",
+            "setting": "Pendenza di 3°, direzione 0°, 100 Hz, ampiezza di 0,5 mm, coefficiente di attrito 0,3.",
+            "reads": "Sloot e Kruyt, equazione 21: per uno scuotimento fortissimo esattamente lungo la pista, la velocità dipende solo da pendenza e attrito.",
+            "why": "Verifica lo scivolamento nei due versi. La formula vale per uno scuotimento infinitamente forte, qui sono 20 g; perciò è ammesso uno scarto di un millesimo."
+          },
+          "least": {
+            "title": "Da qui scivola in avanti: 0,042 mm",
+            "setting": "L’inizio della pagina: pendenza di 3°, direzione 30°, 50 Hz, coefficiente di attrito 0,4.",
+            "reads": "Sloot e Kruyt, equazioni 7 e 8: lo scivolamento può cominciare quando pista e pezzo hanno la stessa accelerazione.",
+            "why": "Verifica da quale ampiezza il pezzo comincia a muoversi in avanti.",
+            "step": "Scivola più facilmente quando la pista è accelerata al massimo, cioè per sin ωt = 1. Messo nell’equazione 8 e risolto per r, dà la formula; con i valori iniziali sono 0,0421 mm."
+          }
+        }
+      },
+      "symbols": {
+        "shakerfeed_eta": "velocità del pezzo come parte della massima della pista",
+        "shakerfeed_v": "velocità media del pezzo",
+        "shakerfeed_omega": "pulsazione",
+        "shakerfeed_r": "ampiezza per ogni lato",
+        "shakerfeed_beta": "direzione dello scuotimento rispetto alla pista",
+        "shakerfeed_alpha": "pendenza della pista",
+        "shakerfeed_mu": "coefficiente di attrito",
+        "shakerfeed_g": "accelerazione di gravità",
+        "shakerfeed_Gamma": "numero di lancio",
+        "shakerfeed_n": "durata del volo in oscillazioni",
+        "shakerfeed_q": "grandezza ausiliaria",
+        "shakerfeed_rplus": "ampiezza da cui il pezzo scivola in avanti"
+      }
+    }
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "firewalk": {
+      "at": {
+        "beds": "Due letti sono ugualmente caldi, a 500 °C: a sinistra carbone di legna incandescente, a destra un blocco massiccio di acciaio inossidabile. Sopra ognuno è sospeso un piede nudo. I due piedi si posano insieme e restano mezzo secondo, quanto dura al massimo un passo svelto.",
+        "page": "La pagina mostra quest’unico passo al rallentatore e ingrandisce i pochi millimetri che contano. Tutto è calcolato.",
+        "burns": "Anche sulla brace c’è chi si ustiona i piedi, a volte gravemente. La pagina spiega perché il metallo caldo sarebbe ancora peggio. Non è una guida e non dice che la brace sia innocua."
+      },
+      "view_beds": "Due piedi, uno sulla brace, uno su un blocco altrettanto caldo; sotto ciascuno, una sezione di pelle e letto nei colori della loro temperatura",
+      "view_profile": "Grafico: temperatura ai due lati della superficie di contatto, per la brace e per il blocco",
+      "view_heat": "Grafico: calore nella pelle durante il passo; la curva del blocco sale molto più ripida di quella della brace",
+      "play": {
+        "title": "Un passo al rallentatore",
+        "hint": "Avvii il rallentatore e osservi le sezioni sotto i piedi. Poi scelga un altro blocco o un’altra temperatura.",
+        "caption": "In alto i piedi si posano. Sotto, il punto di contatto fortemente ingrandito: sopra la linea bianca la pelle, sotto il letto. I colori sono temperature. Ciò che si muove è calore: avanza nella pelle, e il letto si raffredda a partire dalla linea.",
+        "profile_caption": "Temperatura in °C ai due lati della superficie di contatto (linea verticale). Quanto più ripida una linea scende alla sua sinistra, tanto peggio il letto rifornisce calore.",
+        "block": "Blocco accanto alla brace",
+        "embers": "Brace",
+        "time": "Tempo dall’appoggio",
+        "step_s": "Durata del passo",
+        "step_s_hint": "Secondo il fisico David Willey, un passo svelto dura mezzo secondo o meno.",
+        "bed_c": "Temperatura dei due letti",
+        "bed_c_hint": "Fino a 600 °C: l’alluminio fonde a 660 °C.",
+        "wood_kg_m3": "Densità del legno prima del fuoco",
+        "wood_kg_m3_hint": "450 kg/m³ è una nostra ipotesi. Un legno più pesante dà brace più densa.",
+        "blocks": {
+          "steel": "Acciaio",
+          "granite": "Granito",
+          "aluminium": "Alluminio"
+        },
+        "status": {
+          "start": "I due letti sono a {{bed}} °C e nessun piede li tocca ancora. Quanto calore dà ciascuno alla pelle in un passo?",
+          "now": "Dopo {{ms}} ms. Brace: {{ember}} J/cm². {{block}}: {{other}} J/cm². È {{times}} volte tanto."
+        },
+        "tiles": {
+          "below": "{{name}}: pelle a 0,1 mm",
+          "drawn": "{{name}}: il calore viene da",
+          "same_s": "{{name}}: quanto la brace in",
+          "same_c": "{{name}}: stesso effetto a"
+        }
+      },
+      "scene": {
+        "skin": "Pelle",
+        "surface": "Superficie della pelle",
+        "axis_depth": "Profondità in mm: letto a sin., pelle a des.",
+        "axis_time": "Tempo dall’appoggio, in ms"
+      },
+      "model": {
+        "intro": "Dove due corpi si toccano si stabilisce subito una temperatura compresa tra le loro. È più vicina a quella del corpo che alla superficie prende o rifornisce calore più facilmente. Quanto facilmente, lo dice la sua effusività termica e.",
+        "effusivity": "L’effusività è la radice quadrata del prodotto di conducibilità termica, densità e capacità termica.",
+        "poor": "La brace conduce il calore 163 volte peggio dell’acciaio, e il legno carbonizzato è pieno di pori e perciò 53 volte meno denso. Che un chilogrammo di brace contenga più calore di un chilogrammo d’acciaio non basta a compensare. In W·s½/(m²·K) la brace ha 127, la pelle 1000, l’acciaio 7630.",
+        "touching": "La temperatura alla superficie di contatto è la media delle due, pesata con le effusività. Resta uguale finché i due corpi sono abbastanza spessi.",
+        "numbers": "Per una pelle a 32 °C su letti a 500 °C significa 85 °C sulla brace e 446 °C sull’acciaio. La pelle raffredda la superficie della brace. L’acciaio invece scalda la pelle quasi fino alla propria temperatura.",
+        "heat": "Il calore entrato nella pelle fino al tempo t cresce con la radice quadrata del tempo: in un tempo quadruplo è il doppio.",
+        "share": "In mezzo secondo sono 4,2 J per ogni centimetro quadrato sulla brace e 33,0 J sull’acciaio, 7,9 volte tanto. Se i due letti sono ugualmente caldi, nel modello questo rapporto non dipende né dalla loro temperatura né dal tempo. Il granito dà 6,2 volte il calore della brace, l’alluminio 8,5 volte.",
+        "depth": "La brace dà calore solo dal suo millimetro più esterno; ciò che sta più in fondo in questo tempo arriva appena. Nell’acciaio il calore viene da 2,7 mm di profondità, nell’alluminio da 13 mm."
+      },
+      "computed": {
+        "intro": "Pelle e letto sono considerati così spessi che un passo non cambia nulla sul loro lato lontano. Allora l’equazione del calore ha una soluzione in forma chiusa, e la pagina vi inserisce solo il tempo e il materiale.",
+        "profile": "La temperatura nella pelle alla profondità x. Nel letto vale lo stesso, con la sua temperatura e il suo α.",
+        "reach": "Fin dove è arrivato all’incirca il cambiamento al tempo t.",
+        "ember": "Non abbiamo trovato valori misurati per un letto di brace. Al suo posto c’è il legno carbonizzato a 500 °C come lo indica l’Eurocodice 5 per il legno in un incendio: 0,090 W/(m·K), 1200 J/(kg·K) e il 33 % della densità del legno secco. Che questo pesi 450 kg/m³ è una nostra ipotesi. Con 300 kg/m³ la superficie della pelle arriva a 76 °C e l’acciaio dà 9,4 volte il calore della brace; con 900 kg/m³ sono 103 °C e 5,8 volte. Le proprietà restano uguali a ogni temperatura. Con quelle che la stessa tabella dà per 600 °C, una brace a 500 °C darebbe 102 invece di 85 °C.",
+        "others": "I valori di acciaio, granito e alluminio vengono dalla banca dati dei materiali di Thermtest, quelli della pelle da una tabella di Lasance (Electronics Cooling, 2007). La pelle parte da 32 °C.",
+        "left_out": "Non sono calcolati la cenere sulla brace e i vuoti tra i carboni, per cui poggia solo una parte della pianta; lo spesso strato corneo della pianta, il sudore e il sangue; il fatto che la brace continui a bruciare e possa attaccarsi alla pelle; i passi precedenti. Manca anche l’irraggiamento. Dove la pelle sta solo di fronte a una superficie nera a 500 °C, mezzo secondo porterebbe 1,0 J per centimetro quadrato, circa un quarto di quanto porta il contatto. La pagina non calcola se qualcuno si ustiona.",
+        "tested": "I test della pagina calcolano una seconda volta i primi 50 ms sulla brace, in strati di un centesimo di millimetro, e trovano lo stesso calore entro l’uno per cento. David Willey, dell’Università di Pittsburgh a Johnstown, scrive che la pelle conduce solo circa quattro volte meglio del carbone di legna grosso; qui sono 4,4 volte."
+      },
+      "sweet": {
+        "answer": "La brace è calda, ma alla superficie ha poco calore pronto e lo rifornisce lentamente. Perciò nel modello dà alla pelle solo un ottavo di quanto dà nello stesso tempo un acciaio altrettanto caldo. In altre parole: dopo appena 8 ms l’acciaio ha dato quanto la brace in tutto il mezzo secondo. E un acciaio a soli 92 °C scalderebbe la pelle proprio come la brace a 500 °C.",
+        "caption": "Calore in J su ogni centimetro quadrato di pelle durante il Suo passo. La linea punteggiata è quanto dà la brace in tutto il passo. Il punto mostra quando il blocco ne ha dato altrettanto.",
+        "burns": "Innocuo non è. Nel modello la pelle sulla brace, dopo mezzo secondo, è a 74 °C a un decimo di millimetro di profondità. Il danno comincia a 44 °C secondo un rapporto del National Bureau of Standards statunitense (1981). Quanto diventa grave dipende da quanto la pelle supera quel valore e per quanto tempo; a 44 °C esatti ci vogliono ore. In una cerimonia a Keelung, a Taiwan, dodici persone si ustionarono le piante dei piedi. Otto di loro avevano ustioni almeno di secondo grado su più dell’uno per cento della superficie corporea.",
+        "london": "Ad altri andò meglio. Nel 1935 e nel 1937 un consiglio dell’Università di Londra fece esaminare delle camminate sul fuoco, quella del 1935 su brace di quercia a circa 430 °C. Secondo Willey tre dei camminatori rimasero illesi e gli altri ebbero al peggio piccole vesciche. Il consiglio lo spiegò con la bassa conducibilità termica del legno incandescente e con la brevità del contatto, non con la fede o con poteri soprannaturali. Che sia andata meglio che nel modello si accorda con ciò che esso trascura: cenere, vuoti e strato corneo.",
+        "link_contact": "Lo stesso calcolo a temperatura ambiente spiega perché il metallo sembra freddo:",
+        "link_sauna": "Quanto poco calore dà alla pelle l’aria calda lo mostra"
+      },
+      "symbols": {
+        "e": "effusività termica",
+        "k": "conducibilità termica",
+        "rho": "densità",
+        "c": "capacità termica specifica",
+        "Tm": "temperatura alla superficie di contatto",
+        "T1": "temperatura del letto",
+        "T2": "temperatura della pelle prima del passo",
+        "e1": "effusività del letto",
+        "e2": "effusività della pelle",
+        "Q": "calore entrato nella pelle per unità di superficie",
+        "t": "tempo dall’appoggio",
+        "T": "temperatura alla profondità x",
+        "erfc": "funzione degli errori complementare: scende da 1 alla superficie a 0 in profondità",
+        "x": "profondità sotto la superficie",
+        "alpha": "diffusività termica",
+        "delta": "profondità raggiunta dal cambiamento"
+      }
+    },
+    "checks": {
+      "cases": {
+        "firewalk": {
+          "conducts": {
+            "title": "Pelle contro carbone di legna",
+            "setting": "La pelle della pagina e legno carbonizzato a 500 °C.",
+            "reads": "La pelle o la carne conducono il calore solo circa quattro volte meglio del carbone di legna grosso.",
+            "why": "Verifica la proprietà più importante della brace con una fonte estranea alla tabella: 0,40 diviso 0,090 fa 4,4. La fonte dice «circa», perciò è ammesso uno scarto del 12 %."
+          },
+          "touching": {
+            "title": "La pelle sulla brace",
+            "setting": "Brace a 500 °C da legno di 450 kg/m³, pelle a 32 °C.",
+            "reads": "Due corpi spessi che si toccano si incontrano alla media delle loro temperature, pesata con le effusività.",
+            "why": "Verifica il numero sotto la sezione di sinistra: 84,6 °C. Senza i pesi sarebbero 266 °C."
+          },
+          "drawn": {
+            "title": "Il millimetro più esterno",
+            "setting": "La stessa brace dopo 0,5 s.",
+            "reads": "La profondità di penetrazione è circa 2√(α·t).",
+            "why": "Verifica da quale profondità la brace prende il suo calore: 1,005 mm. Solo perché è molto meno dello spessore di un carbone il calcolo può trattarlo come infinitamente spesso."
+          },
+          "heat": {
+            "title": "Il calore di un passo",
+            "setting": "Pelle a 32 °C, 0,5 s su brace a 500 °C.",
+            "reads": "Se la superficie di un corpo spesso è tenuta a temperatura fissa, il flusso medio di calore che vi entra fino al tempo t₁ è (2/√π)·k·(T₀ − Tᵢ)/√(α·t₁).",
+            "why": "Verifica il calore nella pelle: 41 974 J/m², cioè 4,2 J/cm². La pagina lo calcola dal lato della brace, la fonte qui dal lato della pelle; i due devono coincidere.",
+            "step": "Il contatto tiene la superficie della pelle a Tₘ. Con T₀ = Tₘ, e moltiplicato per il tempo, il flusso medio diventa il calore Q = 2·e₂·(Tₘ − T₂)·√(t/π)."
+          },
+          "below": {
+            "title": "Un decimo di millimetro sotto",
+            "setting": "La stessa pelle dopo 0,5 s, 0,1 mm sotto la superficie.",
+            "reads": "In un corpo spesso con temperatura fissa alla superficie, T = Tᵢ + (T₀ − Tᵢ)·erfc(x/(2√(α·t))).",
+            "why": "Verifica la temperatura nella pelle, 74,2 °C, e con essa i colori e le linee dei disegni.",
+            "step": "T₀ è la temperatura alla superficie di contatto secondo la formula pesata, Tᵢ sono i 32 °C della pelle."
+          },
+          "steel": {
+            "title": "Acciaio contro brace",
+            "setting": "Entrambi a 500 °C, 0,5 s ciascuno.",
+            "reads": "Il calore che entra nella pelle cresce con la distanza tra la temperatura di contatto e quella della pelle.",
+            "why": "Verifica la risposta della pagina: 7,87 volte tanto calore. Confrontare solo le conducibilità darebbe 163.",
+            "step": "Mettendo la temperatura di contatto in Q, il tempo e le temperature si semplificano. Resta un rapporto fra le tre effusività."
+          }
+        }
+      },
+      "symbols": {
+        "firewalk_k1": "conducibilità termica della brace",
+        "firewalk_k2": "conducibilità termica della pelle",
+        "firewalk_Tm": "temperatura alla superficie di contatto",
+        "firewalk_T1": "temperatura del letto",
+        "firewalk_T2": "temperatura della pelle prima del passo",
+        "firewalk_e1": "effusività del letto",
+        "firewalk_e2": "effusività della pelle",
+        "firewalk_delta": "profondità raggiunta dal cambiamento",
+        "firewalk_alpha": "diffusività termica",
+        "firewalk_t": "tempo dall’appoggio",
+        "firewalk_Q": "calore entrato nella pelle per unità di superficie",
+        "firewalk_T": "temperatura alla profondità x",
+        "firewalk_erfc": "funzione degli errori complementare: scende da 1 alla superficie a 0 in profondità",
+        "firewalk_x": "profondità sotto la superficie",
+        "firewalk_alpha2": "diffusività termica della pelle",
+        "firewalk_QS": "calore dall’acciaio",
+        "firewalk_QG": "calore dalla brace",
+        "firewalk_eS": "effusività dell’acciaio",
+        "firewalk_eG": "effusività della brace"
+      }
+    }
+  }
+}

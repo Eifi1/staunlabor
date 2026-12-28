@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "swingingmasses": {
+      "at": {
+        "string": "Un hilo pasa por dos poleas. De un extremo cuelga un peso de 160 g, del otro uno de 100 g. Si se sueltan los dos, el pesado baja y sube al ligero hasta su polea.",
+        "release": "Ahora se aparta el peso ligero hacia un lado y solo entonces se suelta. Oscila de un lado a otro. El pesado, que solo puede subir y bajar, baja un trecho, se detiene, vuelve a subir y baja de nuevo."
+      },
+      "view_scene": "Dos poleas con un hilo: a la izquierda el peso ligero con su trayectoria, a la derecha el pesado y la altura en que empezó",
+      "view_height": "La altura del peso pesado a lo largo del tiempo",
+      "view_pull": "La tensión del hilo a lo largo del tiempo, comparada con los dos pesos",
+      "view_balance": "El peso pesado que queda en equilibrio, para cada ángulo de salida",
+      "chart": {
+        "heavy": "el peso pesado",
+        "hanging": "si el ligero solo colgara quieto",
+        "height": "Altura sobre el inicio (cm)",
+        "time": "Tiempo (s)",
+        "caption": "A qué altura está el peso pesado por encima o por debajo de su inicio (punteado). A trazos, cómo caería si el ligero solo colgara quieto. La línea vertical es el instante de la imagen.",
+        "pull": "tensión del hilo",
+        "heavy_weight": "lo que pesa el pesado",
+        "light_weight": "lo que pesa el ligero",
+        "balance": "en equilibrio con 100 g que oscilan",
+        "grams": "Peso pesado (g)",
+        "angle": "Ángulo al soltar"
+      },
+      "play": {
+        "title": "Soltar",
+        "hint": "«Soltar» libera el peso ligero. Ajuste cuánto pesa el otro, cuánto se aparta el ligero antes de soltarlo y con cuánto hilo; después vuelve a estar sujeto.",
+        "release": "Soltar",
+        "caption": "La línea de color es el camino del peso ligero. La línea a trazos de la derecha es la altura en que empezó el pesado, y el número de al lado, a qué distancia está ahora de ella. Los largos del hilo están a escala; los pesos y las poleas, dibujados más grandes.",
+        "starts": {
+          "side": "Soltar de lado",
+          "hanging": "Colgando quieto",
+          "one_path": "Siempre el mismo camino",
+          "double": "El doble de pesado",
+          "loops": "Bucles"
+        },
+        "heavy_g": "Peso pesado",
+        "heavy_g_hint": "El ligero tiene 100 g",
+        "angle_deg": "Ángulo al soltar",
+        "angle_deg_hint": "0° cuelga recto; 90° es horizontal hacia un lado",
+        "string_m": "Hilo hasta el peso ligero",
+        "string_m_hint": "Más largo: el mismo camino, solo que más grande y más lento",
+        "whole_run": "En todo el recorrido de {{time}} s",
+        "deepest": "El pesado baja respecto a su inicio",
+        "highest": "El pesado sube respecto a su inicio",
+        "mean_pull": "Tensión media: el peso ligero por",
+        "most_pull": "Tensión máxima: el peso ligero por",
+        "balance": "En equilibrio con este ángulo estaría",
+        "hanging": "Colgando quieto, el ligero llegaría a la polea en",
+        "status": {
+          "ready": "El peso ligero está sujeto y los dos están en reposo.",
+          "sinks": "El peso pesado baja a {{speed}} m/s. El hilo tira {{pull}} veces lo que pesa el ligero.",
+          "rises": "El peso pesado sube a {{speed}} m/s. El hilo tira {{pull}} veces lo que pesa el ligero.",
+          "turns": "El peso pesado está ahora casi parado. El hilo tira {{pull}} veces lo que pesa el ligero.",
+          "pulley": "A los {{time}} s el peso ligero está en su polea y el pesado, abajo. Aquí termina el modelo.",
+          "top": "A los {{time}} s el peso pesado está arriba, en su polea. Aquí termina el modelo.",
+          "time": "A los {{time}} s el peso ligero sigue oscilando y el pesado aún no está abajo. La página no calcula más tiempo."
+        }
+      },
+      "sweet": {
+        "answer": "Porque un peso que oscila tira del hilo con más fuerza que uno que cuelga quieto. Abajo es donde va más rápido, y allí el hilo no solo tiene que sostenerlo, sino también obligarlo a seguir su camino curvo. Con la misma fuerza tira hacia arriba del peso pesado en el otro extremo.",
+        "numbers": "Al soltarlo, el hilo tira solo 0,62 veces lo que pesa el ligero: el pesado baja. A los 0,19 s ya son más de 1,6 veces, es decir, más de lo que pesa el pesado, y este se frena. Casi abajo del todo son 3,5 veces. A los 0,32 s el pesado se para, 17 cm más abajo, y luego vuelve a subir. A los 0,67 s está incluso 3 cm por encima de su inicio, y todo empieza de nuevo casi igual.",
+        "caption": "Dos idas y vueltas: donde la tensión está por encima de la línea a trazos superior, tira del peso pesado hacia arriba; donde está por debajo, este cede. Los números de la izquierda son múltiplos del peso ligero.",
+        "wider": "Cuanto más amplia la oscilación, más sostiene. Si se sueltan 100 g a 20°, quedan en equilibrio 103 g; a 45°, 116 g; a 90°, 167 g, y a 120°, 214 g. En equilibrio quiere decir aquí que el peso ligero va y viene siempre por el mismo camino. Si el otro es algo más pesado o más ligero, el camino se desplaza, y a menudo aguanta igualmente.",
+        "balance_caption": "El peso pesado con el que 100 g van y vienen por un único camino, según el ángulo al soltar. El punto es 90°.",
+        "runs_down": "El modelo no conoce pérdidas. En realidad, el aire y las poleas le quitan poco a poco energía a la oscilación. En un experimento construido, con casi el triple de peso al otro lado, el ligero se acercaba cada vez más a su polea. Así que solo sostiene mientras oscila lo suficiente."
+      },
+      "model": {
+        "intro": "El hilo une los dos pesos: lo que baja el pesado le falta al hilo del ligero. Y tira con la misma fuerza en los dos extremos, pues aquí las poleas giran sin rozamiento y no pesan nada.",
+        "hanging": "Si los dos cuelgan quietos, el pesado acelera de manera uniforme. Es la máquina de George Atwood, de 1784. Con 160 g y 100 g son 2,26 m/s², y a los 0,64 s el ligero está en su polea.",
+        "pull": "Así de fuerte tira el hilo en cada instante. Cuentan dos cosas: cuánto está desviado el peso ligero y a qué velocidad gira. Como ninguna de ellas baja la tensión por debajo de cero, el hilo nunca se afloja.",
+        "pull_numbers": "Con 160 g frente a 100 g: si el ligero se suelta a 90°, el hilo tira al primer instante 0,62 veces lo que pesa; si cuelga recto, 1,23 veces. Las dos cosas son poco frente a 1,6. Solo la velocidad da más.",
+        "mean": "Un cuerpo que sube y baja y se detiene una y otra vez recibe entretanto, en promedio, exactamente tanta tensión hacia arriba como peso tiene hacia abajo. El pesado no cae, pues, si el ligero tira en promedio tanto como pesa el pesado.",
+        "small": "Esta regla vale para oscilaciones pequeñas: así de más pesado puede ser el otro peso para que el camino no cambie. A 90° da 162 g; el cálculo completo, 167 g.",
+        "close": "¿Y si el otro es aún más pesado? Entonces acerca el ligero a la polea. En el círculo más pequeño este gira más rápido y tira mucho más fuerte, como quien recoge los brazos en una pirueta. 200 g lo acercan hasta 10 cm; allí la tensión es 14 veces su peso y devuelve al pesado hacia arriba. Con 400 g choca en el modelo con la polea a los 2,3 s.",
+        "paths": "El camino que resulta depende de la relación entre los pesos y de la salida. Con 166,5 g, el ligero, desde 90°, oscila siempre por el mismo camino; con 239,4 g sus bucles se cierran a los 5,8 s. Para algunas relaciones y salidas el movimiento es caótico, según Wikipedia.",
+        "measured": "Olivier Pujol y otras cinco personas construyeron la máquina. En los 8 s que muestran, una bola de latón de 118 g que oscilaba sostuvo un peso de 180 g. Una oscilación duraba allí de 1,1 a 1,2 s; esta página da 1,35 s para la misma salida. No sabemos de dónde viene la diferencia. Las poleas reales, además, vuelven asimétrico el camino.",
+        "to_looping": "Si se quita la polea y el hilo roza sobre un lápiz, sostiene un peso todavía mucho más ligero:",
+        "to_pumping": "Al revés, se puede poner a oscilar un péndulo tirando de su hilo:"
+      },
+      "computed": {
+        "intro": "Bastan dos magnitudes: el largo del hilo entre la polea y el peso ligero, y su ángulo con la vertical. De ahí se deduce dónde está el pesado, pues el hilo no se estira.",
+        "system": "Arriba: lo que alarga y acorta el hilo del peso ligero. Su oscilación y su peso tiran de él hacia fuera, el pesado lo recoge. Abajo: cómo cambia el ángulo. Un punto sobre un signo quiere decir su cambio por segundo; dos puntos, el cambio de ese cambio.",
+        "solved": "La página calcula en pasos de 2 milésimas de segundo como mucho, y más cortos cuando el peso ligero gira deprisa. Termina cuando el ligero está a 4 cm del centro de su polea, cuando el pesado está a 10 cm por debajo de la suya, y como muy tarde a los 15 s. El equilibrio lo encuentra buscando el peso pesado que está parado justo cuando el ligero pasa por primera vez por el punto más bajo.",
+        "left_out": "No se cuentan: el tamaño y la masa de las poleas, el peso del hilo ni ningún rozamiento, en las poleas o con el aire. En el dibujo, el peso ligero pasa por delante del hilo y del pesado."
+      },
+      "symbols": {
+        "M": "masa del peso pesado",
+        "m": "masa del peso ligero",
+        "g": "aceleración de la gravedad",
+        "a": "aceleración del peso pesado hacia abajo",
+        "T": "tensión del hilo",
+        "mean": "tensión media del hilo",
+        "r": "hilo de la polea al peso ligero",
+        "theta": "ángulo de este hilo con la vertical",
+        "theta0": "ángulo al soltar",
+        "spin": "rapidez con que cambia el ángulo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "swingingmasses": {
+          "hanging": {
+            "title": "Colgando quieto: en la polea a los 0,637 s",
+            "setting": "160 g frente a 100 g, los dos cuelgan rectos; 46 cm hasta el final del recorrido.",
+            "reads": "Wikipedia: sin oscilación queda la máquina de Atwood corriente, cuya aceleración es g por la diferencia entre la suma de las masas.",
+            "why": "Comprueba la caída sin la oscilación."
+          },
+          "one_path": {
+            "title": "Siempre el mismo camino: 1,665 veces más pesado",
+            "setting": "166,5 g frente a 100 g, soltado a 90°.",
+            "reads": "Para esta relación y esta salida, Wikipedia muestra un camino como una boca sonriente, por el que el peso va y viene.",
+            "why": "Comprueba el equilibrio de la página: ella misma busca la relación. Está dada con tres decimales; de ahí la pequeña desviación permitida."
+          },
+          "loops": {
+            "title": "Los bucles se cierran: otra vez 0,5 m de hilo",
+            "setting": "239,4 g frente a 100 g, soltado a 90° con 0,5 m de hilo.",
+            "reads": "Wikipedia incluye la relación 2,394 entre los caminos que se repiten: al cabo de un rato, el largo del hilo y el ángulo vuelven a ser los mismos.",
+            "why": "Comprueba el recorrido cuando el peso ligero da varias vueltas a la polea y se le acerca: tras unos 5,8 s tiene que estar otra vez donde empezó."
+          },
+          "taut": {
+            "title": "Colgando quieto, el hilo tira 1,23 veces más",
+            "setting": "160 g frente a 100 g, los dos cuelgan rectos.",
+            "reads": "Wikipedia: sobre cada uno de los dos pesos solo actúan su peso y la tensión del hilo, y los dos aceleran por igual.",
+            "why": "Comprueba que sin oscilar el peso ligero tira demasiado poco: 1,23 es menos que 1,6.",
+            "step": "De las dos ecuaciones de los dos pesos se elimina la aceleración. Queda la tensión: 2 por 160 entre 260, en múltiplos del peso ligero."
+          },
+          "mean": {
+            "title": "Oscilando tira de media 1,6 veces más",
+            "setting": "El inicio de la página: 160 g frente a 100 g, soltado a 90°.",
+            "reads": "Wikipedia da la ecuación con la que cambia el hilo del peso ligero; la tensión del hilo está contenida en ella.",
+            "why": "Es la respuesta de la página, contada: la tensión se suma paso a paso. La última parada solo se alcanza con la precisión de un paso; por eso se permite una milésima.",
+            "step": "Al principio y al final, el peso pesado está parado. Entretanto, la tensión y el peso lo han acelerado por igual, una hacia arriba y el otro hacia abajo. En promedio, pues, la tensión es tan grande como su peso, 160 entre 100."
+          },
+          "small": {
+            "title": "Oscilación pequeña: 1,030 veces más pesado",
+            "setting": "Soltado a 20°. El otro peso se pone en 110 g, el más ligero que admite la página.",
+            "reads": "Wikipedia da la ecuación con la que cambia el hilo del peso ligero.",
+            "why": "Comprueba la regla para oscilaciones pequeñas con la búsqueda completa. La regla omite potencias superiores del ángulo; por eso se permite una milésima.",
+            "step": "Con el hilo siempre igual de largo, el ángulo oscila con regularidad. En promedio, la velocidad añade a la tensión la mitad del cuadrado del ángulo, y el hilo inclinado quita una cuarta parte. Queda una cuarta parte: 0,349 al cuadrado entre 4 es 0,030."
+          }
+        }
+      },
+      "symbols": {
+        "swingingmasses_m": "masa del peso ligero",
+        "swingingmasses_M": "masa del peso pesado",
+        "swingingmasses_g": "aceleración de la gravedad",
+        "swingingmasses_t": "tiempo hasta el final del recorrido",
+        "swingingmasses_s": "camino del peso pesado hacia abajo",
+        "swingingmasses_r": "hilo de la polea al peso ligero",
+        "swingingmasses_tau": "tiempo hasta que el movimiento se repite",
+        "swingingmasses_T": "tensión del hilo",
+        "swingingmasses_mean": "tensión media del hilo",
+        "swingingmasses_theta0": "ángulo al soltar"
+      }
+    }
+  }
+}

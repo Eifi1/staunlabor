@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "slipstream": {
+      "at": {
+        "line": "En una contrarreloj por equipos las bicicletas van en fila, con la rueda delantera a solo unos 15 cm de la trasera de quien precede. Quien va delante tiene que apartar el aire. Los demás van en un aire que ya se mueve en parte con ellos.",
+        "watch": "Al cabo de un rato, el primero se aparta, se deja caer y se coloca al final. Así todos pasan por delante y después pueden recuperarse."
+      },
+      "view_line": "Ciclistas en fila vistos de lado, sobre cada puesto una barra con su resistencia del aire",
+      "view_gap": "La resistencia del aire en el primer, segundo y último puesto según la distancia",
+      "view_group": "La velocidad de un grupo que se releva, según el número de ciclistas",
+      "scene": {
+        "drag": "Resistencia del aire; a trazos: quien va solo, 100 %"
+      },
+      "chart": {
+        "place": "Puesto {{n}}",
+        "gap_axes": "Resistencia del aire según la distancia entre ruedas",
+        "group_axes": "Velocidad (km/h) según el número de ciclistas",
+        "caption": "Quien va solo tiene el 100 %. Los puntos proceden de un cálculo del flujo; las líneas entre ellos son de esta página. La línea vertical es la distancia elegida; el eje de abajo está comprimido, de 5 cm a 5 m."
+      },
+      "play": {
+        "title": "Ir en fila",
+        "hint": "Compare las barras: ¿quién lo tiene más fácil? Aumente luego la distancia o añada más ciclistas.",
+        "caption": "La fila va hacia la izquierda. Distancias y bicicletas están a la misma escala. Las barras son de los puestos, no de los ciclistas: el ciclista de otro color pasa una vez por cada puesto. La zona clara solo insinúa el rebufo. Los relevos son aquí mucho más rápidos que en una carrera, y el suelo pasa diez veces más despacio.",
+        "starts": {
+          "pair": "Dos",
+          "four": "Cuatro",
+          "nine": "Nueve",
+          "wide": "A 5 m"
+        },
+        "riders": "Ciclistas",
+        "riders_hint": "Los que van en una fila",
+        "gap_m": "Distancia entre ruedas",
+        "gap_m_hint": "De la rueda trasera a la siguiente delantera. 15 cm se ven en carreras; más cerca, dicen los investigadores, es peligroso",
+        "speed_km_h": "Velocidad",
+        "speed_km_h_hint": "Las proporciones de la resistencia del aire no cambian aquí; la de los neumáticos sí",
+        "alone_w": "Potencia, solo",
+        "first_w": "Potencia en el puesto 1",
+        "second_w": "Potencia en el puesto 2",
+        "last_w": "Potencia en el último puesto",
+        "easiest": "Puesto con menos resistencia",
+        "air_pct": "Puesto 2: como si el aire llegara solo al",
+        "turns": "Si todos se relevan delante",
+        "mean_pct": "Resistencia media del aire",
+        "mean_w": "Potencia media",
+        "group_km_h": "Velocidad con la potencia de «solo»",
+        "status": {
+          "pair": "El puesto 2 ahorra el {{second}} % de la potencia que se necesitaría en solitario.",
+          "line": "El puesto 2 ahorra el {{second}} % de la potencia que se necesitaría en solitario, el puesto {{place}} el {{last}} %.",
+          "turns": "Si todos pasan el mismo tiempo delante, con la potencia que en solitario da {{alone}} km/h van a {{group}} km/h."
+        }
+      },
+      "sweet": {
+        "answer": "Algo más de un tercio de la resistencia del aire, y algo menos de la potencia. A 15 cm, el segundo de cuatro conserva en el cálculo el 62 % de la resistencia del aire que tendría solo. A 40 km/h necesita 170 W en vez de 247 W, un 31 % menos. Al cuarto le bastan 139 W, un 44 % menos. Los neumáticos no ruedan mejor a rebufo; por eso se ahorra menos potencia que resistencia del aire.",
+        "behind": "Detrás de una bicicleta el aire se mueve en parte con ella. El segundo tiene tanta resistencia como si el aire le llegara solo al 79 % de la velocidad de marcha. Este abrigo llega lejos: incluso a 5 m, al segundo le queda solo el 71 %. Y hasta el primero gana algo, un 2,4 %: si va solo, a su espalda tira una baja presión; el siguiente la rellena en parte.",
+        "turns": "Ir delante es, pues, el puesto más caro, y por eso hay relevos. Quien pasa el mismo tiempo en cada puesto tiene, entre cuatro, el 64 % de la resistencia del aire de media. Con los 247 W que en solitario dan 40 km/h, los cuatro van en el modelo a 45,9 km/h.",
+        "caption": "La velocidad de un grupo si cada uno da de media la potencia de un ciclista solo a 40 km/h. Distancia 15 cm.",
+        "speed": "Entre nueve, la resistencia del aire casi se reduce a la mitad, al 51 %. El grupo no va por ello al doble: va a 49,2 km/h, un 23 % más rápido. Y es que la potencia contra el aire crece con el cubo de la velocidad."
+      },
+      "model": {
+        "intro": "El aire empuja al ciclista por delante y tira de él por detrás. A rebufo ambas cosas son más débiles: el aire llega más despacio y detrás falta menos presión. Cuánto queda lo dice la proporción s; en solitario vale 1.",
+        "drag": "La resistencia del aire crece con el cuadrado de la velocidad. El rebufo la reduce en una proporción fija; que sea la misma a cualquier velocidad lo supone la página.",
+        "front": "No siempre es el último quien tiene la menor s. Hasta cinco ciclistas sí, con las distancias calculadas, porque el abrigo se ensancha y crece hasta más o menos el quinto. En filas más largas suele tenerlo más fácil el penúltimo o el anterior: al último le falta alguien detrás que rellene la baja presión.",
+        "power": "La potencia es fuerza por velocidad. A la resistencia del aire se suma la de rodadura de los neumáticos. Depende del peso y no cambia a rebufo.",
+        "power_numbers": "En solitario a 40 km/h, en el modelo 44 W de 247 W se van en los neumáticos, el 18 %. A 20 km/h es el 46 %. Por eso el rebufo compensa sobre todo cuando se va rápido: el segundo de cuatro ahorra el 21 % de la potencia a 20 km/h y el 35 % a 60 km/h.",
+        "measured": "¿Coincide con ciclistas reales? Con el segundo, más o menos; más atrás, menos. En carretera, a 40 km/h detrás de otro, los ciclistas necesitaron un 27 % menos de oxígeno (± 7 %); en el modelo es un 29 % menos de potencia, que no es exactamente lo mismo. Pero detrás de dos o de cuatro no ahorraron más, y en el modelo sí. Al final de un grupo de ocho, en cambio, fue un 39 % (± 6 %); en el modelo, al final de una fila de ocho, un 48 %. En la pista, el segundo dio a 60 km/h el 70,8 % de la potencia del primero, en el modelo es el 67 %; el cuarto, el 64,0 %, en el modelo el 52 %. La página muestra, pues, más bien lo posible yendo con calma en línea exacta.",
+        "peloton": "Un pelotón denso, con muchos en paralelo y al tresbolillo, ahorra aún más: para 121 ciclistas, el mismo grupo de investigación calculó de media del 21 al 22 % de la resistencia del aire de uno solo.",
+        "to_vformation": "Los gansos no vuelan uno tras otro, sino en diagonal, y ahorran de otra manera:",
+        "to_pedal": "Cuánto tiempo dan las piernas cada potencia:"
+      },
+      "computed": {
+        "table": "Esta página no calcula por sí misma la resistencia del aire. En 2018, Blocken, Toparlar, van Druenen y Andrianne calcularon el flujo alrededor de dos a nueve ciclistas, para cinco distancias de 5 cm a 5 m y a 54 km/h. Entre ellas la página traza líneas rectas sobre el logaritmo de la distancia. En el túnel de viento, el modelo de un ciclista solo, convertido a tamaño real, tuvo 33,43 N de resistencia; calculados fueron 33,60 N. Con cuatro el cálculo se desvió más: en el túnel, el segundo tuvo unos 19 N, leídos en el diagrama, en vez de los 21 N calculados.",
+        "group": "Quien pasa el mismo tiempo en cada puesto tiene de media el promedio de todas las proporciones. Se busca la velocidad a la que esta potencia media iguala la de un ciclista solo a la velocidad elegida.",
+        "solved": "La página la halla por bisección: prueba el punto medio entre demasiado lento y demasiado rápido, sesenta veces seguidas.",
+        "left_out": "Se deja fuera: el viento lateral (entonces se va en diagonal); las cuestas; lo que pierde la cadena; ciclistas de distinto tamaño; el dejarse caer junto a la fila; y que nadie mantiene la distancia exacta. Tampoco en el cálculo de los investigadores se movían las piernas. Se suponen 8 kg para la bicicleta y la resistencia de rodadura; el ciclista pesa 72 kg, como el que se midió para el modelo."
+      },
+      "symbols": {
+        "v": "velocidad de los ciclistas",
+        "n": "número de ciclistas",
+        "mean": "proporción media de todos los puestos",
+        "P0": "potencia yendo solo",
+        "R": "resistencia de rodadura de los neumáticos",
+        "F": "resistencia del aire",
+        "s": "proporción de la resistencia del aire que queda a rebufo",
+        "k": "resistencia del aire de un ciclista solo entre el cuadrado de la velocidad",
+        "rho": "densidad del aire, 1,225 a 15 °C",
+        "cwA": "área de resistencia de ciclista y bicicleta, 0,2426",
+        "P": "potencia en las ruedas",
+        "Cr": "coeficiente de rodadura, 0,005",
+        "m": "masa de ciclista y bicicleta, 80",
+        "g": "aceleración de la gravedad",
+        "sn": "proporción en el último puesto"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "slipstream_v": "velocidad de los ciclistas",
+        "slipstream_n": "número de ciclistas",
+        "slipstream_mean": "proporción media de todos los puestos",
+        "slipstream_P0": "potencia yendo solo",
+        "slipstream_R": "resistencia de rodadura de los neumáticos",
+        "slipstream_si": "proporción de la resistencia del aire en el puesto i",
+        "slipstream_e": "ahorro de potencia en el segundo puesto",
+        "slipstream_q": "potencia del segundo respecto al primero",
+        "slipstream_t": "potencia media en el grupo respecto a ir solo",
+        "slipstream_P1": "potencia en el puesto 1",
+        "slipstream_P2": "potencia en el puesto 2",
+        "slipstream_Pi": "potencia en el puesto i",
+        "slipstream_a": "resistencia media del aire entre el cuadrado de la velocidad"
+      },
+      "cases": {
+        "slipstream": {
+          "nine": {
+            "title": "Nueve en fila: el 51 % de media",
+            "setting": "9 ciclistas, a 15 cm.",
+            "reads": "Blocken y otros: la resistencia media de la fila baja a cerca del 51 % con nueve ciclistas.",
+            "why": "Comprueba que la página ha tomado y promediado bien los valores de cada ciclista."
+          },
+          "wide": {
+            "title": "A 5 m: aún el 71 %",
+            "setting": "5 ciclistas, a 5 m.",
+            "reads": "Blocken y otros: a 5 m, la media de cinco ciclistas es de solo el 71 %.",
+            "why": "Comprueba el otro extremo del control de la distancia."
+          },
+          "oxygen": {
+            "title": "Medido en carretera: un 27 % menos de oxígeno",
+            "setting": "2 ciclistas, a 15 cm, 40 km/h.",
+            "reads": "McCole y otros: detrás de un ciclista a 40 km/h, el consumo de oxígeno bajó un 27 % (± 7 %).",
+            "why": "Comprueba el ahorro del segundo en personas. Se compara potencia con oxígeno; por eso se permite tanto como varía la medida."
+          },
+          "track": {
+            "title": "Medido en la pista: el 70,8 % para el segundo",
+            "setting": "4 ciclistas, a 15 cm, 60 km/h.",
+            "reads": "Broker, Kyle y Burke: 607 W delante, 430 W en el puesto 2, es decir, el 70,8 %.",
+            "why": "Comprueba la potencia en el puesto 2 con un equipo de persecución. El resumen no dice a qué distancia iban; por eso se permite un 8 %."
+          },
+          "team": {
+            "title": "Entre cuatro: cerca del 75 % de la potencia",
+            "setting": "4 ciclistas, a 15 cm, 60 km/h.",
+            "reads": "Broker, Kyle y Burke: un miembro del equipo necesita cerca del 75 % de la energía de un ciclista solo a la misma velocidad.",
+            "why": "Comprueba los relevos. El modelo da el 67 %, porque regala al tercero y al cuarto más de lo medido en la pista; se permite un 12 %."
+          },
+          "speed": {
+            "title": "Cuatro con la potencia de 40 km/h: 45,9 km/h",
+            "setting": "4 ciclistas, a 15 cm, 40 km/h.",
+            "reads": "Blocken y otros: en solitario son 33,43 N en el túnel de viento; las proporciones de los cuatro están en su figura 10.",
+            "why": "Comprueba que la bisección halla la velocidad correcta.",
+            "step": "La media de las cuatro proporciones, 97,6, 61,8, 50,2 y 46,6 %, es 64,05 %. Así, a·v³ + R·v = P₀ es una cúbica sin término cuadrático. La fórmula de Cardano la resuelve exactamente, sin probar; por 3,6 da km/h."
+          }
+        }
+      }
+    }
+  }
+}

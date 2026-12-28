@@ -1,0 +1,152 @@
+{
+  "experiments": {
+    "shortestnet": {
+      "at": {
+        "task": "Vier Orte liegen an den Ecken eines Rechtecks. Man soll von jedem zu jedem fahren können, und es soll möglichst wenig Strasse gebaut werden. Strassen dürfen sich auch im freien Feld kreuzen.",
+        "page": "Hier verschieben Sie zwei Kreuzungen und lesen ab, wie viel Strasse das Netz braucht. Oder Sie lassen das eine Seifenhaut tun: Zwischen zwei Glasplatten mit vier Stiften zieht sie sich von selbst zusammen."
+      },
+      "view_map": "Karte: vier Orte A bis D an den Ecken eines Rechtecks, verbunden über zwei Kreuzungen in der Mitte; gestrichelt drei Seiten des Rechtecks",
+      "view_chart": "Diagramm: die Länge des Netzes für jeden Abstand der beiden Kreuzungen, links übereinander, rechts nebeneinander; eine Kugel zeigt das Netz auf der Karte",
+      "play": {
+        "title": "Die Kreuzungen verschieben",
+        "hint": "Ziehen Sie die Kreuzungen auseinander und achten Sie auf die Länge. Starten Sie dann die Seifenhaut. Versuchen Sie es auch mit einem Rechteck, das nicht ganz quadratisch ist.",
+        "way": "Die zwei Kreuzungen liegen",
+        "ways": {
+          "across": "nebeneinander",
+          "up": "übereinander"
+        },
+        "gap": "Abstand der Kreuzungen",
+        "gap_hint": "Bei 0 km ist es eine einzige Kreuzung in der Mitte, im grössten Abstand liegen die Kreuzungen auf zwei Seiten des Rechtecks.",
+        "width": "Breite des Rechtecks",
+        "height": "Höhe des Rechtecks",
+        "caption": "Dick: das Netz. Gestrichelt: die drei kürzesten Seiten des Rechtecks, sie verbinden die Orte auch. Die Pfeile zeigen, wohin die Seifenhaut die Kreuzungen zieht; in der Ruhelage verschwinden sie.",
+        "chart_caption": "Die Kugel steht für das Netz auf der Karte. In der Mitte ist es eine einzige Kreuzung. Die Seifenhaut rollt immer bergab, ins nächste Tal.",
+        "status": {
+          "cross": "Alle Strassen treffen sich in einer einzigen Kreuzung, das sind {{length}} km. Den drei gestrichelten Seiten entlang wären es {{sides}} km. Geht es kürzer?",
+          "close": "Das Netz ist {{length}} km lang. Zwischen den zwei Strassen, die von einer Kreuzung zu den Orten führen, sind es {{angle}}°, weniger als 120°: Die Kreuzungen liegen zu nah beieinander.",
+          "wide": "Das Netz ist {{length}} km lang. Zwischen den zwei Strassen, die von einer Kreuzung zu den Orten führen, sind es {{angle}}°, mehr als 120°: Die Kreuzungen liegen zu weit auseinander.",
+          "slope": "Das Netz ist {{length}} km lang. Bei diesem Rechteck wird es in dieser Richtung umso kürzer, je näher die Kreuzungen zusammenrücken. Die Seifenhaut zieht sie ganz zusammen und dann andersherum auseinander.",
+          "best": "Kürzer geht es nicht: {{length}} km, das sind {{saved}} km weniger als den drei Seiten entlang. An beiden Kreuzungen stehen die Strassen überall 120° auseinander.",
+          "trap": "Auch hier sind es überall 120°, und jedes kleine Verschieben macht das Netz länger. Trotzdem ist es mit {{length}} km um {{more}} km zu lang: Andersherum wären es {{shortest}} km."
+        },
+        "tiles": {
+          "length": "Länge des Netzes",
+          "sides": "Drei Seiten",
+          "cross": "Mit einer einzigen Kreuzung",
+          "angle": "Winkel zwischen den Strassen zu den Orten"
+        }
+      },
+      "scene": {
+        "angle": "Winkel an den Kreuzungen: {{angle}}°"
+      },
+      "chart": {
+        "axis_y": "Länge des Netzes in km",
+        "sides": "drei Seiten",
+        "up": "übereinander",
+        "across": "nebeneinander",
+        "axis_x": "Abstand der Kreuzungen in km"
+      },
+      "table": {
+        "towns": "Orte",
+        "ways": "mögliche Netze",
+        "caption": "So viele Netze gibt es, wenn man so viele Kreuzungen baut, wie höchstens nützlich sind: zwei weniger als Orte."
+      },
+      "model": {
+        "intro": "Gesucht ist das Netz mit der kleinsten Gesamtlänge. Das Land ist flach und leer, die Strassen sind gerade. Die zwei Kreuzungen liegen auf der Mittellinie des Rechtecks, gleich weit von der Mitte weg.",
+        "length": "So viel Strasse braucht das Netz: das Stück zwischen den Kreuzungen und vier gleich lange Strassen zu den Orten.",
+        "pull": "Rücken die Kreuzungen auseinander, wird das Stück zwischen ihnen länger und die Strassen zu den Orten werden kürzer. Man kann sich vorstellen, dass jede Strasse gleich stark an ihrer Kreuzung zieht, wie ein gespanntes Gummiband, dessen Zug nicht von der Länge abhängt.",
+        "balance": "Die Kreuzung ruht, wenn die zwei Strassen zu den Orten zusammen gleich stark nach aussen ziehen wie die eine nach innen. Das ist bei θ = 60° so, zwischen den beiden Strassen also bei 120°. Dann sind alle drei Winkel an der Kreuzung gleich gross.",
+        "film": "Genau das tut eine Seifenhaut. Zwischen zwei Glasplatten mit Stiften zieht sie jede Wand gleich stark zusammen, und je weniger Wand, desto weniger Energie steckt darin. Von oben gesehen sind die Wände die Strassen.",
+        "two": "Die Seifenhaut sucht aber nicht, sie rutscht nur bergab. Ist die lange Seite weniger als 1.73-mal so lang wie die kurze, gibt es zwei Täler, und das nächste ist nicht immer das tiefere. Bei echten Versuchen mit drei oder vier Stiften fand die Haut meistens das kürzeste Netz, aber nicht immer, und mit mehr Stiften seltener.",
+        "link_film": "Was eine Seifenhaut zwischen zwei Ringen macht, zeigt"
+      },
+      "computed": {
+        "rest": "In diesem Abstand halten sich die Züge die Waage. Ist a kleiner als c/√3, gibt es in dieser Richtung keine Ruhelage: Die Kreuzungen treffen sich in der Mitte und gehen andersherum auseinander.",
+        "shortest": "So lang ist das kürzeste Netz. Die Kreuzungen liegen dabei entlang der längeren Seite. Beim Quadrat sind beide Richtungen gleich gut.",
+        "numbers": "Beim Quadrat mit 100 km Seite brauchen drei Seiten 300 km, eine einzige Kreuzung 282.8 km und das kürzeste Netz 273.2 km, 8.9 % weniger als die drei Seiten. Bei 100 auf 75 km sind es kürzestens 229.9 km; liegen die Kreuzungen entlang der kürzeren Seite, bleibt die Seifenhaut bei 248.2 km stehen.",
+        "pace": "So rasch lässt die Seite die Seifenhaut ziehen, Schritt für Schritt gerechnet: je stärker der Zug, desto schneller. Das Tempo v von 100 km/s ist frei gewählt. In einem Versuch mit echten Häuten dauerte das Nachrutschen manchmal etwa zehn Sekunden.",
+        "many": "Bei vier Orten sind es nur wenige Netze, die man vergleichen muss. Bei n Orten bringen höchstens n − 2 zusätzliche Kreuzungen etwas, und an jeder treffen sich drei Strassen. Die Frage ist, wer mit wem verbunden wird.",
+        "count": "So viele Arten gibt es, n Orte über n − 2 Kreuzungen zu verbinden.",
+        "hard": "Viele davon kann man rasch ausschliessen, und zu jeder einzelnen Art lässt sich die beste Lage der Kreuzungen berechnen. Aber niemand kennt ein Verfahren, das für beliebig viele Orte sicher das kürzeste Netz findet und dessen Aufwand dabei nur mässig wächst. Ein fast so kurzes findet man viel leichter.",
+        "link_salesman": "Ebenso schwer ist die Frage nach dem kürzesten Rundweg:",
+        "left_out": "Nicht gerechnet: andere Lagen der Orte, Berge und Flüsse, Strassen, die es schon gibt, und wie viele Leute wohin wollen. Echte Seifenhäute bleiben auch an dicken Stiften hängen oder schliessen Blasen ein; das kommt hier nicht vor."
+      },
+      "sweet": {
+        "trick": "Man macht das Netz kürzer, indem man etwas hinzufügt: Kreuzungen, die niemand verlangt hat. Dort benutzen zwei Orte dasselbe Stück Strasse, statt je ein eigenes zu brauchen.",
+        "nudge": "Wie viel gemeinsame Strasse gut ist, sagt der Winkel. Bei weniger als 120° laufen zwei Strassen so eng nebeneinander her, dass sich ein gemeinsames Stück lohnt. Bei mehr als 120° ist das gemeinsame Stück zu lang geworden. Darum steht am Ende an jeder Kreuzung derselbe Winkel, gleich wie gross das Rechteck ist.",
+        "price": "Wenig Strasse heisst nicht kurze Wege. Im Quadrat sind es von A nach C auf dem kürzesten Netz 157.7 km, über eine einzige Kreuzung nur 141.4 km.",
+        "most": "Wie viel lässt sich so überhaupt sparen? Bei drei Orten im gleichseitigen Dreieck sind es 13.4 %. Dass es bei keiner Lage der Orte mehr ist, vermuteten Edgar Gilbert und Henry Pollak 1968. Ein Beweis von 1990 hatte eine Lücke, die Frage ist offen.",
+        "link_honeycomb": "Auch in der Bienenwabe treffen sich je drei Wände im Winkel von 120°:"
+      },
+      "symbols": {
+        "L": "Länge des ganzen Netzes",
+        "d": "Abstand der beiden Kreuzungen",
+        "a": "Seite des Rechtecks, entlang der die Kreuzungen liegen",
+        "c": "die andere Seite",
+        "theta": "halber Winkel zwischen den zwei Strassen zu den Orten",
+        "d0": "Abstand der Kreuzungen in der Ruhelage",
+        "L0": "Länge des kürzesten Netzes",
+        "l": "längere Seite des Rechtecks",
+        "k": "kürzere Seite",
+        "t": "Zeit",
+        "v": "Tempo der Seifenhaut auf dieser Seite, 100",
+        "Z": "Zahl der Netze",
+        "n": "Zahl der Orte, mindestens 3"
+      }
+    },
+    "checks": {
+      "cases": {
+        "shortestnet": {
+          "square": {
+            "title": "Vier Orte im Quadrat: 273.2 km",
+            "setting": "100 auf 100 km, Kreuzungen nebeneinander, 42.3 km auseinander.",
+            "reads": "Die Länge des Netzes.",
+            "why": "Prüft die Antwort auf die Frage der Seite. Die Quelle gibt für ein Quadrat mit der Seite 1 die Länge 1 + √3 an."
+          },
+          "sides": {
+            "title": "Drei Seiten des Quadrats: 300 km",
+            "setting": "100 auf 100 km, eine einzige Kreuzung.",
+            "reads": "Die Länge der drei Seiten.",
+            "why": "Prüft, womit die Seite vergleicht: das Netz ohne zusätzliche Kreuzung, in der Quelle 3 bei der Seite 1."
+          },
+          "angle": {
+            "title": "An der Kreuzung sind es 120°",
+            "setting": "140 auf 80 km, Kreuzungen nebeneinander, 93.8 km auseinander.",
+            "reads": "Der Winkel zwischen den zwei Strassen zu den Orten.",
+            "why": "Prüft, dass die Ruhelage auch bei einem Rechteck, das kein Quadrat ist, den Winkel hat, den die Quellen für jede zusätzliche Kreuzung nennen."
+          },
+          "trap": {
+            "title": "Die Seifenhaut bleibt bei 248.2 km stehen",
+            "setting": "100 auf 75 km, Kreuzungen übereinander, am Anfang in der Mitte. Starten Sie die Seifenhaut.",
+            "reads": "Die Länge, bei der sie zur Ruhe kommt.",
+            "why": "Prüft, dass die Seifenhaut in einem Tal stehen bleiben kann, das nicht das tiefste ist. Das kürzeste Netz hat 229.9 km.",
+            "step": "Jeder Ort liegt 50 km neben der Mittellinie, auf der die Kreuzungen sind: vier Strassen zu 50/sin 60° = 57.74 km, dazwischen 75 − 2 · 50/tan 60° = 17.26 km. 230.94 + 17.26 = 248.2 km."
+          },
+          "turn": {
+            "title": "Die Seifenhaut wechselt die Richtung: 236.6 km",
+            "setting": "150 auf 50 km, Kreuzungen übereinander, 50 km auseinander. Starten Sie die Seifenhaut.",
+            "reads": "Die Länge, bei der sie zur Ruhe kommt.",
+            "why": "Prüft das lange, schmale Rechteck: Übereinander gibt es keine Ruhelage, die Kreuzungen treffen sich und gehen nebeneinander auseinander.",
+            "step": "Jeder Ort liegt 25 km neben der Mittellinie, auf der die Kreuzungen sind: vier Strassen zu 25/sin 60° = 28.87 km, dazwischen 150 − 2 · 25/tan 60° = 121.13 km. 115.47 + 121.13 = 236.6 km."
+          },
+          "count": {
+            "title": "Zehn Orte: 2 027 025 mögliche Netze",
+            "setting": "Wie zu Beginn; die Zahl steht in der Tabelle weiter unten.",
+            "reads": "Die Zahl der Netze mit acht Kreuzungen.",
+            "why": "Prüft, wie rasch die Zahl der möglichen Netze wächst. Die Quelle zählt Stammbäume mit zehn Enden, das ist dieselbe Aufgabe."
+          }
+        }
+      },
+      "symbols": {
+        "shortestnet_L": "Länge des Netzes",
+        "shortestnet_l": "längere Seite des Rechtecks",
+        "shortestnet_k": "kürzere Seite",
+        "shortestnet_a": "Seite, entlang der die Kreuzungen liegen",
+        "shortestnet_c": "die andere Seite",
+        "shortestnet_theta": "halber Winkel zwischen den zwei Strassen zu den Orten",
+        "shortestnet_Z": "Zahl der Netze",
+        "shortestnet_n": "Zahl der Orte"
+      }
+    }
+  }
+}

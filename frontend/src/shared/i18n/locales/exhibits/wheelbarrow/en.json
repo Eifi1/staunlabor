@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "wheelbarrow": {
+      "view_scene": "The wheelbarrow from the side with its load, wheel and handles, the forces as arrows",
+      "view_chart": "The force of the hands over the place of the load, for level ground, pushing and pulling",
+      "at": {
+        "barrow": "A wheelbarrow stands ready, the wheel in front, the handles behind, a crate in between. You lift the handles and feel how heavy it is. Then you move the crate and lift again.",
+        "kerb": "In front of the wheel there is a kerb. You can push the barrow up it, or turn round and pull it up backwards."
+      },
+      "play": {
+        "title": "Move the load, lift, get over the kerb",
+        "hint": "Slide the load to the wheel and back again. Then choose the kerb, pushing or pulling.",
+        "caption": "From the side, to scale. The arrows are forces: the weight, the force of the hands and the force that holds the wheel up. Beyond one and a half times the weight an arrow grows no longer.",
+        "to_best": "Load to its best place",
+        "way": "On the way",
+        "ways": {
+          "level": "Level ground",
+          "push": "Push over the kerb",
+          "pull": "Pull over the kerb"
+        },
+        "load_m": "Load behind the axle",
+        "load_m_hint": "How far the centre of gravity of load and barrow together lies from the wheel’s axle. At 0 it is right above it.",
+        "total_kg": "Mass of load and barrow",
+        "total_kg_hint": "Both together. All forces grow in the same proportion.",
+        "kerb_m": "Height of the kerb",
+        "kerb_m_hint": "Counts only when pushing or pulling over the kerb.",
+        "wheel_m": "Radius of the wheel",
+        "wheel_m_hint": "A larger wheel meets the kerb at a flatter angle and gets up it more easily.",
+        "hands_m": "Axle to hands",
+        "hands_m_hint": "The lever arm of the hands. The longer it is, the less they have to lift.",
+        "handle_m": "Height of the handles",
+        "handle_m_hint": "Above the ground. Counts only at the kerb.",
+        "hand": "Force of the hands",
+        "up": "Of it upwards (minus: downwards)",
+        "along": "Of it level",
+        "wheel": "Force on the wheel",
+        "best_place": "Best place behind the axle",
+        "best_force": "Force of the hands there",
+        "status": {
+          "none": "The load lies above the axle or nearly so: the wheel bears practically everything, the hands almost nothing.",
+          "level": "The hands lift with {{hand}} N, which is {{share}} % of the weight. The wheel bears the rest.",
+          "push": "To push the wheel over {{kerb}} cm the hands need {{hand}} N, {{share}} % of the weight.",
+          "pull": "To pull the wheel over {{kerb}} cm the hands need {{hand}} N, {{share}} % of the weight.",
+          "down": "In doing so they must hold the handles down with {{down}} N, or the barrow tips forwards."
+        }
+      },
+      "scene": {
+        "hands": "Hands:",
+        "weight": "Weight:",
+        "wheel": "On the wheel:"
+      },
+      "chart": {
+        "force": "Force of the hands in N",
+        "place": "Load behind the axle in cm",
+        "level": "level ground",
+        "push": "kerb, pushing",
+        "pull": "kerb, pulling",
+        "caption": "The page’s wheelbarrow of 60 kg, at a kerb of 5 cm. The dots show where the hands need least."
+      },
+      "sweet": {
+        "flat": "On level ground the load belongs as near to the wheel as possible. There the ground bears it through the wheel, and little is left for the hands. With the page’s barrow, 60 kg in all, the hands lift 188 N when the load lies 40 cm behind the axle, and only 47 N at 10 cm. SafeWork SA, South Australia’s workplace safety regulator, likewise recommends keeping the bulk of the load over the axle.",
+        "kerb": "At a kerb this turns round: what lies on the wheel has to go up with the wheel. With the load 10 cm behind the axle, pushing over 5 cm takes 685 N in this model, more than the whole weight. Turn round and pull, and it takes 408 N. So turning round helps without moving the load at all: for pulling the best place is further forward, at 34.8 cm, for pushing only at 74.5 cm. At the best place it is 389 N both times. Only with the load far back is pushing easier: at 80 cm it takes 392 N against 448 N for pulling.",
+        "china": "Traditional Chinese wheelbarrows had a large wheel in the middle that carried the whole load. In the drawing that is place 0."
+      },
+      "model": {
+        "intro": "The wheelbarrow is a lever that turns about the wheel’s axle. Load and hands sit on the same side of it, the hands further out. What counts is force times distance from the axle, the torque. The reckoning uses the common centre of gravity of load and barrow.",
+        "lever": "Above: hands and weight turn equally strongly about the axle, in opposite senses. Below: what the hands do not lift, the wheel bears.",
+        "lever_numbers": "The page’s barrow weighs 588 N. Its centre of gravity lies 40 cm behind the axle, the hands hold at 1.25 m. So the hands lift 188 N, 32 % of the weight, and 400 N are left on the wheel. It would be half and half if the centre of gravity lay exactly midway between axle and hands.",
+        "to_forearm": "A lever where it is the other way round and the force becomes far greater than the load:",
+        "to_pulleys": "Less force for more way, with rope and pulleys:",
+        "kerb_intro": "At the kerb the wheel leaves the ground and touches only the corner. Because it turns freely, the corner’s force goes exactly through the axle. This force leans, and the hands have to supply its level part.",
+        "lean": "This is how far the line from the corner to the axle leans. The higher the kerb compared with the wheel, the further. With 5 cm and a radius of 20 cm it is 41.4°.",
+        "kerb": "Above: the forces cancel out. Below: the torques about the axle. Because the handles are higher than the axle, the level force turns the barrow too: plus holds for pushing, which tips it forwards; minus for pulling, which tips it backwards: the hands carry more, the wheel less.",
+        "kerb_numbers": "With the load at 40 cm the hands need 493 N to push, 31 N of it upwards, and 390 N to pull, 276 N of it upwards. At 10 cm they even have to hold the handles down with 166 N while pushing.",
+        "left_out": "Left out: soft ground into which the wheel sinks; the tyre, which gives way at the kerb; the momentum of a run-up; the balance to the sides; a high load, whose centre of gravity shifts as the barrow tips. And the model counts newtons, not strain: whether pulling or pushing is harder on the back it does not say."
+      },
+      "computed": {
+        "system": "No time steps are needed. What is reckoned is the moment when the wheel just leaves the ground: two equations for two unknowns, the hands’ force upwards and the level one.",
+        "solved": "The solution for the upward force; the upper sign holds for pushing, the lower for pulling. On level ground the angle is zero, and the simple lever is left.",
+        "best_intro": "All pairs of the two forces that bring the wheel up lie on a straight line. The shortest force is the one at right angles to the line from the corner to the axle.",
+        "best": "The smallest force depends only on weight, wheel and kerb, not on pushing or pulling. The place of the load that makes it possible does: upper sign for pushing, lower for pulling. If it falls outside the bed of 90 cm, the page takes the bed’s end.",
+        "browser": "The browser reckons this anew each time a slider moves."
+      },
+      "symbols": {
+        "Y": "force of the hands upwards",
+        "L": "distance of the hands from the axle",
+        "m": "mass of load and barrow",
+        "g": "acceleration of free fall, 9.80665 m/s²",
+        "a": "distance of the centre of gravity from the axle",
+        "N": "force with which the ground holds the wheel up",
+        "alpha": "lean of the line from the corner to the axle, from the vertical",
+        "r": "radius of the wheel",
+        "h": "height of the kerb",
+        "X": "level force of the hands",
+        "H": "height of the handles above the axle",
+        "Fmin": "smallest force of the hands",
+        "amin": "place of the load at which it is enough"
+      }
+    },
+    "checks": {
+      "cases": {
+        "wheelbarrow": {
+          "book": {
+            "title": "The textbook’s example: 32.4 N",
+            "setting": "45 kg, the centre of gravity 7.5 cm behind the axle, the hands at 1.02 m, level ground.",
+            "reads": "OpenStax, College Physics 2e, example 9.3: lever arm of the load 7.50 cm, of the hands 1.02 m, together 45.0 kg. The solution: 32.4 N.",
+            "why": "Checks what the hands lift against the printed solution. Allowed are 2.3 per mil: the book uses 9.80 instead of 9.80665 m/s² and rounds to three digits."
+          },
+          "ground": {
+            "title": "What the ground bears: 409 N",
+            "setting": "The same wheelbarrow: 45 kg, 7.5 cm, 1.02 m.",
+            "reads": "OpenStax, College Physics 2e, example 9.3, part b: the wheel presses on the ground with 409 N.",
+            "why": "Checks what is left on the wheel against the printed solution. Allowed are 2 per mil, for the same reasons."
+          },
+          "school": {
+            "title": "A second barrow: 98 N",
+            "setting": "25 kg, the centre of gravity 50 cm behind the axle, the hands at 1.25 m, level ground.",
+            "reads": "schoolphysics: wheelbarrow and load have a mass of 25 kg together, the common centre of gravity lies 0.5 m from the axle, the handles 1.25 m. The solution: 98 N.",
+            "why": "Checks the lever on a barrow whose load lies further back. Allowed are 0.7 per mil: the source uses 9.8 m/s²."
+          },
+          "step": {
+            "title": "A wheel over the step: 519 N",
+            "setting": "60 kg right above the axle, the handles as high as the axle, 20 cm; a kerb of 5 cm, pushing.",
+            "reads": "Understanding Physics, problem 7.2.1: the smallest horizontal force at the axle that raises a wheel of radius R over a step of height h, derived from the torques about the corner of the step.",
+            "why": "Checks the kerb against the textbook’s formula. With handles at the axle’s height the whole push goes through the axle, as in the problem. Allowed are 10⁻⁹."
+          },
+          "handles": {
+            "title": "Pushed at high handles: 493 N",
+            "setting": "The page’s barrow: 60 kg, load at 40 cm, hands at 1.25 m and 60 cm up, a kerb of 5 cm, pushing.",
+            "reads": "OpenStax, 9.2: in equilibrium the net external torque is zero, about any point. Understanding Physics: at the moment of lifting off, the torque about the corner is zero.",
+            "why": "Checks the force of the hands by a second route, through the torques about the corner. Allowed are 10⁻⁹.",
+            "step": "The axle is 13.2 cm from the corner on the level and 15 cm higher. The torques about the corner and about the axle give two equations: 492 N level, 31 N upwards, 493 N together."
+          },
+          "least": {
+            "title": "The smallest force: 389 N",
+            "setting": "The same barrow pulled backwards over the same kerb, the load at its best place, 34.8 cm behind the axle.",
+            "reads": "Understanding Physics: at the moment of lifting off, the torque about the corner is zero. OpenStax, 9.2: in equilibrium the net external torque is zero.",
+            "why": "Checks the best place: the force there must be the smallest that equilibrium allows. Allowed are 10⁻⁹.",
+            "step": "Between the corner’s force and the weight, the force of the hands is smallest when it is at right angles to the corner’s force: weight times the sine of the lean, 588 N times 0.661."
+          }
+        }
+      },
+      "symbols": {
+        "wheelbarrow_Y": "force of the hands upwards",
+        "wheelbarrow_X": "level force of the hands",
+        "wheelbarrow_m": "mass of load and barrow",
+        "wheelbarrow_g": "acceleration of free fall",
+        "wheelbarrow_a": "distance of the centre of gravity from the axle",
+        "wheelbarrow_L": "distance of the hands from the axle",
+        "wheelbarrow_r": "radius of the wheel",
+        "wheelbarrow_h": "height of the kerb",
+        "wheelbarrow_alpha": "lean of the line from the corner to the axle, from the vertical",
+        "wheelbarrow_N": "force of the wheel on the ground",
+        "wheelbarrow_H": "height of the handles above the axle",
+        "wheelbarrow_d": "level distance of the axle from the corner, √(2rh − h²)",
+        "wheelbarrow_F": "force of the hands together",
+        "wheelbarrow_Fmin": "smallest force of the hands"
+      }
+    }
+  }
+}

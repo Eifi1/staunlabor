@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "freereturn": {
+      "at": {
+        "apollo": "In April 1970, on the way to the Moon, an oxygen tank of Apollo 13 failed. Landing was out of the question. But the ship was already on course for a landing, and from there no way leads home by itself. Five and a half hours later the crew fired the lander’s engine for 34 seconds.",
+        "picture": "Here you fly that way. The picture turns with the Moon, so Earth and Moon stand still in it and the path looks like a figure of eight. At first the ship misses the Earth. Can you find the push that brings it home?"
+      },
+      "view_scene": "The ship’s way from the Earth round the Moon and back, with Earth and Moon close up below",
+      "view_chart": "Distance at which the ship arrives at the Earth, by the push",
+      "view_mirror": "The free return with the line from Earth to Moon as a mirror, and dashed the landing course",
+      "scene": {
+        "earth": "Earth",
+        "moon": "Moon",
+        "turn": "Landing course",
+        "push": "Push",
+        "hour": "{{hour}} h after the start",
+        "moon_struck": "Moon: crash",
+        "moon_height": "Moon: {{height}} km up",
+        "earth_never": "Earth: never",
+        "earth_height": "Earth: {{height}} km up",
+        "earth_angle": "Earth: angle {{angle}}°",
+        "out": "out",
+        "back": "back",
+        "caption": "Above, the whole way, with Earth and Moon drawn larger than they are. Below, both ends close up, to scale. The clock runs slower near the Earth and the Moon."
+      },
+      "chart": {
+        "height": "Height over the Earth, 1000 km",
+        "push": "Push, m/s",
+        "caption": "How high the ship arrives at the Earth. The upright line marks the push that brings it home, the dot yours. Below the dashed line it aims into the ground. Where the curve is missing, the ship strikes the Moon."
+      },
+      "play": {
+        "title": "Bring the ship home",
+        "hint": "Let the ship fly and set the push. A few centimetres a second decide it.",
+        "home": "Steer it home",
+        "course": "Course",
+        "courses": {
+          "landing": "Landing",
+          "free": "Free return"
+        },
+        "push": "Push along the path",
+        "push_hint": "Below zero the push brakes.",
+        "push_at": "Hour of the push",
+        "push_at_hint": "For Apollo 13 it was 58.8 h after the start of the reckoning.",
+        "distance": "Distance of the Moon",
+        "distance_hint": "On average 384,400 km, for Apollo 13 about 404,400 km.",
+        "aim": "Free return’s height over the Moon",
+        "aim_hint": "The landing course branches off this way.",
+        "needed_tile": "Push needed",
+        "needed_none": "no push on this scale",
+        "window_tile": "Room for error",
+        "flight_tile": "Time of flight",
+        "alone_tile": "Without the Moon, back after",
+        "launch_tile": "Speed at the start",
+        "status": {
+          "home": "Home: after {{hours}} h the ship meets the air at {{angle}}°, within the safe range.",
+          "steep": "Too steep: after {{hours}} h the ship meets the air at {{angle}}°. It would be braked too hard.",
+          "shallow": "Too shallow: after {{hours}} h the ship grazes the air at {{angle}}°. It may not be held.",
+          "miss": "Missed: after {{hours}} h the ship flies past {{height}} km above the Earth.",
+          "moon": "Crash: after {{hours}} h the ship strikes the Moon."
+        }
+      },
+      "model": {
+        "intro": "With the engine off only Earth and Moon pull at the ship. The page reckons in a picture that turns with the two. In that picture two apparent forces are added, the centrifugal and the Coriolis force.",
+        "forces": "The ship’s acceleration: first the Coriolis and the centrifugal force, then the pull of the Earth and that of the Moon.",
+        "mirror_intro": "These equations have a symmetry. Mirror a way at the line from the Earth to the Moon and let time run backwards, and the result is again a possible way. In 1963 A. J. Schwaniger of NASA built his tables of free returns on this.",
+        "mirror": "To every way belongs its mirror image, flown backwards.",
+        "air_intro": "Near the Earth its pull is almost all that counts. The lowest point of the way tells how steeply and how fast the ship meets the air, 122 km up.",
+        "air": "Angular momentum and energy are kept: they tie the lowest point to the edge of the air.",
+        "corridor": "Safe on this page is an angle from 5.25° to 7.34°, the range of a NASA report on Apollo 11. Any shallower and the ship may fly out of the air again; any steeper and it is braked at more than twelve times the Earth’s gravity.",
+        "alone_intro": "Without the Moon the ship would fly a long ellipse round the Earth.",
+        "alone": "The speed at the start gives half the long axis, and that the time of one round, here 386 h: 16 days instead of 6.4.",
+        "real": "In this model the ship needs 12.1 m/s; Apollo 13 needed 11.5 m/s. The two cannot agree exactly, for the real way did not lie in one plane. The distance of the Moon matters, too: at its mean distance the model would ask for 15.3 m/s.",
+        "to_lagrange": "In the same kind of picture, turning with two bodies, there are also places to stand still:",
+        "to_moonlanding": "What the lander’s engine was really built for:"
+      },
+      "computed": {
+        "steps": "The path is built step by step after Runge and Kutta. The steps are short near the Earth and the Moon and long between. The start lies 6555 km from the Earth’s centre. After 28 h a small push turns the ship onto the landing course, which passes 117 km over the Moon.",
+        "newton": "Newton’s method finds the push needed. It flies the way to its end, measures how far the arrival is off 6.5°, and improves the push.",
+        "left_out": "Left out are the Sun, the flattening of the Earth and the ellipse of the Moon’s orbit. Everything lies in one plane, and every push acts in an instant along the path. Apollo 13 fired once more beyond the Moon and so arrived about nine hours earlier."
+      },
+      "sweet": {
+        "mirror": "The trick is a mirror. A ship that crosses the line from the Earth through the Moon at a right angle, behind the Moon, flies back on the mirror image of its way out, all the way to the Earth. To meet the air and not pass just above it, the free return crosses it less than 0.1° askew. The landing course crosses it only 3° askew, and that is enough to miss the Earth by 14,500 km.",
+        "caption": "The free return, mirrored at the line from the Earth to the Moon. Dashed, the landing course.",
+        "early": "A small push is enough because days are left for it to tell. The longer one waits, the more it costs: in this model 5 m/s after 28 h, 12 m/s after 58.8 h and 47 m/s after 76 h, just before the Moon. The push after 58.8 h has to be right to within 7 cm/s.",
+        "moon": "The Moon does not hold the ship, it only turns it round. Without the Moon the ship would come back, too, but only after 16 days."
+      },
+      "symbols": {
+        "place": "the ship’s place from the common centre, the Moon to the right",
+        "omega": "angular speed at which Earth and Moon go round",
+        "mu": "gravitational constant times mass, of Earth and Moon",
+        "mu_earth": "gravitational constant times the Earth’s mass",
+        "bodies": "places of Earth and Moon on the line",
+        "r": "distance of the ship from Earth and Moon",
+        "t": "time, counted from the crossing of the line",
+        "gamma": "angle at which the ship meets the air, from the horizontal",
+        "air": "distance from the Earth’s centre and speed at the edge of the air",
+        "lowest": "distance from the Earth’s centre and speed at the lowest point",
+        "a": "half the long axis of the ellipse",
+        "start": "distance from the Earth’s centre and speed at the start",
+        "T": "time of one round of the ellipse",
+        "push": "push, before and after one improvement",
+        "off": "how far the arrival is off its aim, as angular momentum per mass"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "freereturn_flight": "time of flight from the Earth back to the Earth",
+        "freereturn_start_speed": "speed at the start of the reckoning",
+        "freereturn_burnt_speed": "Apollo 13’s speed at the end of the burn for the Moon",
+        "freereturn_burnt_far": "distance from the Earth’s centre at the end of the burn",
+        "freereturn_start_far": "distance from the Earth’s centre at the start of the reckoning, 6555 km",
+        "freereturn_mu": "gravitational constant times the Earth’s mass",
+        "freereturn_push": "push that brings the ship home",
+        "freereturn_air_speed": "speed at the edge of the air, 122 km up",
+        "freereturn_half": "half the long axis of the ellipse",
+        "freereturn_alone": "time of one round without the Moon"
+      },
+      "cases": {
+        "freereturn": {
+          "transit": {
+            "title": "Free return: about 139 h",
+            "setting": "Free return 200 km over the Moon, Moon at 384,400 km.",
+            "reads": "Schwaniger: if the way passes within a few hundred kilometres of the Moon, the flight takes about 138 to 140 hours.",
+            "why": "Tests the whole way against the reckoning that made the free return known. Allowed is the source’s own range."
+          },
+          "start_speed": {
+            "title": "Speed at the start: 10.97 km/s",
+            "setting": "Landing course without another push, Moon at 404,400 km.",
+            "reads": "NASA’s table: at the end of the burn for the Moon Apollo 13 was 182.445 nautical miles up and flew at 35,538.4 ft/s.",
+            "why": "Tests whether the ship sets out with the right swing. The page gets 10.96 km/s.",
+            "step": "At the end of the burn Apollo 13 was already higher than the start of the reckoning. The conservation of energy carries its speed back to 6555 km from the Earth’s centre."
+          },
+          "rescue": {
+            "title": "The push home: 11.5 m/s",
+            "setting": "Landing course without another push, Moon at 404,400 km.",
+            "reads": "NASA’s report: 61 hours and 29 minutes after lift-off the lander’s engine returned the ship to a free return with 38 ft/s. The table has 37.8 ft/s.",
+            "why": "Tests the heart of the page. The model asks for 12.05 m/s, 5% more. Allowed are 6%, for the real push also turned the way out of the plane. How close the two come depends on the distance of the Moon."
+          },
+          "coast_home": {
+            "title": "Back after 149 h",
+            "setting": "Landing course, a push of 12.05 m/s after 58.8 h.",
+            "reads": "NASA’s report: with this push alone the ship would have landed in the Indian Ocean at about 152 hours. That time runs from lift-off; the burn for the Moon ended after 2 h 41 min 47 s.",
+            "why": "Tests the whole way home. The model takes 154.5 h, 3% longer: it passes higher over the Moon, whose orbit in the model is a circle. Allowed are 5%."
+          },
+          "air_speed": {
+            "title": "At the edge of the air: 11.04 km/s",
+            "setting": "Landing course, a push of 12.05 m/s after 58.8 h.",
+            "reads": "NASA’s table: the capsule entered the air at 400,000 feet with 36,210.6 ft/s.",
+            "why": "Tests the end of the way. The page gets 11.01 km/s. Allowed is half a per cent, for Apollo 13 had been sped up once more beyond the Moon."
+          },
+          "no_moon": {
+            "title": "By hand: 16 days without the Moon",
+            "setting": "Landing course without another push, Moon at 404,400 km.",
+            "reads": "Two formulas: v² = GM (2/r − 1/a) for the ellipse and T = 2π √(a³/GM) for its time.",
+            "why": "Tests the time without the Moon: 386.1 h. That is how long the ship would otherwise be under way with the same swing.",
+            "step": "From the page’s speed at the start, 6555 km from the Earth’s centre, follows half the long axis, 269,200 km, and from that the time."
+          }
+        }
+      }
+    }
+  }
+}

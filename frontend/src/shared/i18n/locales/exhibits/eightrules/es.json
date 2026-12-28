@@ -1,0 +1,138 @@
+{
+  "experiments": {
+    "eightrules": {
+      "view_pattern": "Filas de celdas negras y blancas, una debajo de otra, con la columna central marcada",
+      "view_surplus": "Celdas negras menos blancas de la columna central, junto a la zona de una moneda lanzada",
+      "at": {
+        "row": "Aquí hay celdas en una fila, negras o blancas. Debajo nace la fila siguiente: cada celda nueva depende de las tres que tiene encima, izquierda, centro y derecha. Con tres celdas hay ocho casos y, por tanto, ocho pequeñas reglas.",
+        "number": "Usted decide para cada caso si la celda de abajo se vuelve negra. Así hay 256 juegos de ocho reglas, numerados del 0 al 255. Todo empieza con una sola celda negra."
+      },
+      "pattern": {
+        "caption": "La fila de arriba es el comienzo y cada una de las demás resulta de la anterior. Las dos flechas señalan la columna central, coloreada. Si la primera fila se sortea, la imagen muestra solo el centro de las filas, salvo con 128 filas."
+      },
+      "surplus": {
+        "column": "columna central: negras menos blancas",
+        "coin": "zona donde suele quedarse una moneda",
+        "axis": "celdas de la columna central, desde arriba",
+        "caption": "La columna central sigue por debajo de la imagen, aquí hasta la celda 1000. En la moneda, cara cuenta como negro y cruz como blanco. En cada punto por separado queda en la zona coloreada en unos 95 de cada 100 intentos. Lo que pasa de 100 o baja de −100 está cortado."
+      },
+      "rules": {
+        "title": "Las ocho reglas",
+        "case": "Arriba: {{left}}, {{here}}, {{right}}. Abajo: {{below}}.",
+        "black": "negra",
+        "white": "blanca"
+      },
+      "play": {
+        "title": "Ajustar las ocho reglas",
+        "hint": "Pulse una regla y su respuesta se invierte. ¿Qué números parecen azar?",
+        "again": "Sortear otra primera fila",
+        "known": "Números conocidos",
+        "start": "Primera fila",
+        "start_one": "Una celda negra",
+        "start_lot": "Por sorteo",
+        "rule": "Número",
+        "rule_hint": "Las cifras bajo las respuestas negras suman el número.",
+        "rows": "Filas en la imagen",
+        "rows_hint": "Solo cambia cuánto se ve del dibujo.",
+        "last_tile": "Celdas negras en la última fila de la imagen",
+        "all_tile": "Celdas negras en toda la imagen",
+        "middle_tile": "Negras entre las primeras {{cells}} celdas de la columna central",
+        "status": {
+          "so": "Número {{rule}}: en la columna central son negras {{black}} de {{cells}} celdas.",
+          "still": "En su mitad inferior ya no cambia de color.",
+          "repeats": "En su mitad inferior se repite cada {{steps}} filas.",
+          "never": "No aparece en ella ninguna repetición, aunque nada se ha sorteado.",
+          "never_lot": "No aparece en ella ninguna repetición. Pero aquí ya se sorteó la primera fila."
+        }
+      },
+      "sweet": {
+        "answer": "Azar de verdad no crean: las mismas ocho reglas y la misma primera fila dan siempre la misma imagen. Pero la columna central de la número 30 apenas se distingue del azar. A partir de una sola celda negra, en ella salen negras 481 de las primeras 1000 celdas, y esta página no encuentra ninguna repetición. En el borde izquierdo, en cambio, el dibujo sigue a rayas regulares.",
+        "tests": "Stephen Wolfram, autor de la numeración, siguió contando. Entre los primeros mil millones de celdas de la columna central hay {{black}} negras, y allí no se repite. Su programa Mathematica sacaba antes números aleatorios de la número 30. Moshe Sipper y Marco Tomassini tomaron todas las columnas a la vez. Así, la número 30 salió mal parada en una de sus pruebas.",
+        "open": "Hay poco demostrado. Nadie sabe si la columna central acaba repitiéndose en algún momento, ni si a la larga ambos colores salen igual de a menudo. En 2019 Wolfram ofreció en total {{prize}} dólares por tres preguntas así. También cuenta lo que Erica Jen demostró en 1986: no puede haber dos columnas que acaben repitiéndose las dos.",
+        "few": "La mayoría de los números son mansos. Partiendo de una celda negra, esta página no encuentra repetición en la columna central en solo 13 de los 256 números. En cinco de ellos la columna es casi toda de un color. Quedan ocho: el 30 y el 45, y ambos reflejados, con los colores cambiados y con las dos cosas. Ser mitad negra no basta. Con el número 50, la columna central cambia de color en cada fila.",
+        "shell": "La concha del caracol cono Conus textile lleva un dibujo parecido al de la número 30. Eso no demuestra que el caracol coloree según reglas así."
+      },
+      "model": {
+        "intro": "Todas las celdas de una fila cambian a la vez, y cada una ve solo a sí misma y a sus dos vecinas. Stephen Wolfram describió y numeró estos juegos de reglas en 1983. Se llaman autómatas celulares elementales.",
+        "number": "Cada uno de los ocho casos tiene un índice del 0 al 7. Si su respuesta es negra, cuenta 2 elevado a ese índice. La suma es el número. En el número 30 son 16 + 8 + 4 + 2.",
+        "thirty": "La número 30 en una frase: la celda nueva es negra si lo es la de la izquierda o al menos una de las otras dos, pero no ambas cosas a la vez.",
+        "ninety": "La número 90 prescinde del centro: la celda se vuelve negra si exactamente una de sus dos vecinas es negra. De ahí sale el encaje. Cuántas celdas negras hay en la fila n lo dice n en binario: 2 elevado a su cantidad de unos. La fila del comienzo es la fila 0.",
+        "others": "Desde una celda negra, la número 110 crece solo hacia la izquierda. En 2004 Matthew Cook publicó la demostración de que puede calcular todo lo que calcula un ordenador si la primera fila se prepara para ello. La número 184 es tráfico sencillo. Sortee para ella la primera fila: las celdas negras son coches y cada uno avanza a la derecha si hay sitio.",
+        "left_out": "El modelo solo tiene dos colores, dos vecinas y una fila. Con más de todo ello hay muchísimos más juegos de reglas.",
+        "conway_link": "Reglas para todo un plano, con ocho vecinas en lugar de dos:",
+        "jam_link": "El tráfico de la número 184, con más velocidad y conductores que se despistan:",
+        "runs_link": "En qué se reconocen los lanzamientos reales de una moneda:"
+      },
+      "computed": {
+        "starts": "Con una celda negra al comienzo, la fila no tiene fin. Se calcula con la anchura que puede haber alcanzado el dibujo, y todo lo de fuera tiene un solo color. Una fila sorteada tiene 255 celdas, cada una negra o blanca con igual probabilidad. Es un anillo: tras la última celda viene otra vez la primera. No se redondea en ningún sitio.",
+        "coin": "Es la zona coloreada de la segunda imagen. Tras n lanzamientos, el exceso de caras sobre cruces queda por debajo del doble de la raíz de n en unos 95 de cada 100 intentos. Con 1000 lanzamientos son 63. Quedarse dentro no demuestra que haya azar. Solo se delata lo que se va muy lejos.",
+        "repeats": "La página busca una repetición en las celdas 501 a 1000 de la columna central, y encuentra cualquiera que vuelva en 300 filas como máximo. Una más larga o más tardía no la notaría.",
+        "sources": "Fuentes: Wikipedia, «Elementary cellular automaton», «Rule 30», «Rule 90», «Rule 110» y «Rule 184»; Stephen Wolfram, «Announcing the Rule 30 Prizes» (2019). La zona de la moneda es la aproximación habitual."
+      },
+      "symbols": {
+        "N": "número del juego de reglas, de 0 a 255",
+        "k": "índice del caso, de 0 a 7",
+        "s": "respuesta en el caso k: 1 si es negra, 0 si es blanca",
+        "lmr": "celdas de arriba, izquierda, centro y derecha: 1 si es negra, 0 si es blanca",
+        "below": "celda nueva de abajo",
+        "xor": "una cosa o la otra, no ambas",
+        "or": "una cosa, la otra o ambas",
+        "B": "celdas negras en la fila n con la número 90",
+        "n": "fila; el comienzo es 0",
+        "e": "unos en la escritura binaria de n",
+        "U": "caras menos cruces tras n lanzamientos",
+        "tosses": "cantidad de lanzamientos"
+      }
+    },
+    "checks": {
+      "cases": {
+        "eightrules": {
+          "thousand": {
+            "title": "481 de 1000",
+            "setting": "Número 30, una celda negra al comienzo.",
+            "reads": "Entre las primeras 1000 celdas de la columna central hay 481 negras.",
+            "why": "Comprueba la columna central con el recuento de Wolfram. Un solo error en 1000 filas se propagaría."
+          },
+          "ten_thousand": {
+            "title": "5032 de 10 000",
+            "setting": "Número 30, diez veces más lejos que en la página.",
+            "reads": "Entre las primeras 10 000 celdas de la columna central hay 5032 negras.",
+            "why": "Comprueba lo mismo en un tramo mucho más largo, donde se vería un error poco frecuente."
+          },
+          "grown": {
+            "title": "19 celdas negras en la fila 17",
+            "setting": "Número 30, 18 filas en la imagen.",
+            "reads": "En la fila 17 hay 19 celdas negras.",
+            "why": "Comprueba una fila entera y no solo el centro. La fila del comienzo cuenta como fila 0."
+          },
+          "powers": {
+            "title": "Encaje: 64 en la fila 63",
+            "setting": "Número 90, 64 filas en la imagen.",
+            "reads": "63 tiene seis unos en binario. 2 elevado a 6 es 64.",
+            "why": "Comprueba la regla de los unos donde una de cada dos celdas es negra."
+          },
+          "universal": {
+            "title": "La número 110 leída como cifra",
+            "setting": "Número 110, 10 filas en la imagen.",
+            "reads": "La fila 9, con negro como 1 y blanco como 0, es 396 800 en binario.",
+            "why": "Comprueba cada celda de una fila en su sitio, no solo cuántas hay."
+          },
+          "lace": {
+            "title": "Encaje: 729 en toda la imagen",
+            "setting": "Número 90, 64 filas en la imagen.",
+            "reads": "La suma de todas las filas de la 0 a la 63 es 3 elevado a 6, es decir, 729.",
+            "why": "Comprueba las 64 filas de una vez.",
+            "step": "Las filas de la 0 a la 63 son todos los números binarios de seis cifras. Un 0 deja la cantidad igual y un 1 la duplica. Cada cifra aporta, pues, 1 + 2 = 3, y seis cifras dan 3 elevado a 6 = 729."
+          }
+        }
+      },
+      "symbols": {
+        "eightrules_B": "celdas negras en la fila n",
+        "eightrules_n": "fila; el comienzo es 0",
+        "eightrules_M": "negras entre las primeras c celdas de la columna central",
+        "eightrules_c": "cantidad de celdas, desde arriba",
+        "eightrules_Z": "la fila n leída como número binario"
+      }
+    }
+  }
+}

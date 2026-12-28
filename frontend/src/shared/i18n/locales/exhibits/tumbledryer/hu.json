@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "tumbledryer": {
+      "at": {
+        "wash": "Öt kiló ruha csöpögve kerül ki az öblítésből, csaknem hét liter vízzel. A gép először centrifugál: a víz cseppekben kirepül. Ami ezután még a szálak között marad, annak el kell párolognia, a szárítógépben vagy a kötélen.",
+        "set": "A bal oldali kancsó a kicentrifugált vizet fogja fel, a jobb oldali a gőzt jelöli. Alattuk két sáv nő: az egyikhez és a másikhoz kellő áram. Válassza ki, mivel szárad a ruha, és állítsa be a centrifuga fordulatszámát."
+      },
+      "view_scene": "Egy adag ruha elveszti a vizét, előbb centrifugáláskor, majd száradáskor; két sáv mutatja a hozzá kellő áramot",
+      "view_chart": "Áram egy liter vízre: centrifugálás, hőszivattyús, légkivezetéses és kondenzációs szárítógép",
+      "scene": {
+        "wet": "Csöpög",
+        "spin": "Centrifugálás",
+        "dry": "Szárítás",
+        "done": "Száraz",
+        "left": "A ruhában: {{water}}",
+        "liquid": "folyadék",
+        "vapour": "gőzként",
+        "heat": "szaggatott: hő a párolgáshoz, {{energy}}"
+      },
+      "ways": {
+        "spin": "Centrifugálás",
+        "condenser": "Kondenzációs szárítógép",
+        "vented": "Légkivezetéses szárítógép",
+        "heatpump": "Hőszivattyús szárítógép",
+        "line": "Ruhaszárító kötél"
+      },
+      "dryers": {
+        "condenser": "Kondenzációs",
+        "vented": "Légkivezetéses",
+        "heatpump": "Hőszivattyús",
+        "line": "Kötél"
+      },
+      "play": {
+        "title": "Előbb centrifugálás, aztán szárítás",
+        "hint": "Hagyja megszáradni a ruhát, és hasonlítsa össze a két kancsót a két sávval. Aztán váltson másik szárítóra.",
+        "caption": "A kancsók azt mutatják, hová megy a víz. A szaggatott a gőzt jelöli, mintha újra víz volna. A sávok az áramot mutatják, mindkettő azonos léptékben. Az idő rövidített, és itt a víz egyenletesen távozik.",
+        "rpm": "A centrifuga fordulatszáma",
+        "rpm_unit": "ford./perc",
+        "rpm_hint": "1000 ford./perc után a maradék víz a száraz ruha súlyának 60 %-a, 1400 után 50 %-a, 1600 után még 45 %-a. Az adatok a német Wikipédiából valók. Közöttük az oldal egyenesekkel számol.",
+        "load": "Száraz ruha",
+        "dryer": "Ezzel szárad",
+        "spin_litre": "Áram literenként, centrifugálás",
+        "dry_litre": "Áram literenként, szárítás",
+        "less": "Ennyivel kevesebb víz marad, mint 1000 ford./perc után",
+        "saved": "Megtakarított áram 1000 ford./perchez képest",
+        "status": {
+          "wet": "Csöpög: {{load}} kg ruhában {{wet}} víz van.",
+          "spin": "Centrifugálás: kint van {{spun}}, ehhez {{spin}} áram kellett.",
+          "dry": "Szárítás: elpárolgott {{dried}}, ehhez {{dry}} áram kellett.",
+          "dry_line": "A kötélen: elpárolgott {{dried}}, áram nélkül. A levegő {{heat}} hőt adott.",
+          "done": "Száraz. Centrifugálás: {{spun}}, {{spin}}. Szárítás: {{dried}}, {{dry}}; literenként {{times}}× annyi áram.",
+          "done_line": "Száraz. Centrifugálás: {{spun}}, {{spin}}. A kötél: {{dried}} áram nélkül, {{heat}} hővel a levegőből."
+        }
+      },
+      "model": {
+        "intro": "Centrifugáláskor a víz folyékony marad. Csak kinyomódik a szövetből, és elrepül. Száradáskor gőzzé válik, és ehhez minden részecskének el kell szakadnia a szomszédaitól. Ez hőbe kerül, akkor is, ha a víz sohasem forr.",
+        "vapour": "Ennyi hő kell a víznek, hogy elpárologjon. 25 °C-on ez literenként 0,68 kWh.",
+        "fling": "Ennyi mozgási energiát visz magával minden kilogramm víz, amely a dob pereméről elrepül. 1400 ford./percnél és 50 cm-es dobnál ez 37 m/s, és csak 0,19 Wh, kevesebb, mint a párolgási hő háromezred része.",
+        "motor": "Egy igazi gépnek ennél sokkal több kell a centrifugáláshoz: a motor felpörgeti a dobot és a ruhát, majd percekig forgatja őket a súrlódás és a levegő ellenében. Egy 1981-es amerikai tanulmány 50 Wh-val számol valamivel több mint két literre. Ez literenként 22 Wh, és még mindig kevés.",
+        "dryers": "A légkivezetéses szárítógép levegőt melegít, átfújja a ruhán, majd ki a szabadba. A kondenzációs lehűti a nedves levegőt, míg a víz újra folyékony nem lesz, aztán ismét felmelegíti. Mindkettőnek a párolgási hő nagyjából másfélszerese kell, mert hő is elvész.",
+        "pump": "Amikor a gőz újra vízzé válik, visszaadja az egész hőt. A hőszivattyú ezt a hideg oldalán felfogja, és a meleg oldalán a levegőt fűti vele. Ezért kevesebb árammal beéri, mint amennyi hő a párolgáshoz kell: 48 %-ával. A legjobb készüléknek ehhez 76 helyett 134 perc kellett. Az EU-ban 2025. július 1. óta új szárítógépként már csak hőszivattyús kerülhet piacra."
+      },
+      "computed": {
+        "water": "Az 1981-es tanulmányban a csöpögő ruha száraz súlyának 1,36-szorosát tartja vízben. Ez félig pamut, félig poliészter volt. A tiszta pamut többet tart meg; ha centrifugálás után ugyanannyi maradna benne, a kiszedett rész nagyobb lenne. Ezen az oldalon egy kilogramm víz egy liternek számít.",
+        "left": "Ennyi víz marad a centrifugálás után. 1400 ford./percnél fele annyit nyom, mint a száraz ruha.",
+        "spin": "A centrifugálásra minden fordulatszámon ugyanaz az érték áll: literenként 22 Wh. Egy 525 ford./perces gépről származik, és az 50 Wh-t maga a tanulmány is csak becsülte, a gép áramának ötödeként. Egy mai gyors gépnek több is, kevesebb is kellhet. Az összevetésen ez keveset változtat: még az ötszörös érték is csak a kilencede volna annak, ami egy légkivezetéses szárítógépnek kell.",
+        "cycle": "A szárítógépeknél az oldal a legjobb, 7 kg-os készülékeket veszi egy 2023-as EU-rendelet mellékletéből. Fogyasztásuk a teljes és a fél töltet átlaga. Elosztva a közben eltűnő vízzel, ez adja a kilogrammonkénti áramot.",
+        "heat": "A párolgási hő ezt a képletet követi, amelyet mért értékekhez illesztettek. Minél melegebb a víz, annál kevesebb kell. Az oldal 25 °C-kal számol.",
+        "left_out": "Kimaradt magának a mosásnak az árama, amely főleg vizet melegít. A kis töltetek, a régi készülékek és az utolsó cseppek, amelyeket a szálak erősebben tartanak, literenként szintén többet kérnek. Hogy mindez meddig tart, azt az oldal nem számolja, legkevésbé a kötélen: ott a szél, a nap és a páratartalom dönt."
+      },
+      "sweet": {
+        "answer": "A centrifugálás kidobja a vizet, a szárítás gőzzé alakítja. Kidobni itt literenként 22 Wh, fűtőszállal elpárologtatni nagyjából 1000 Wh. Az öt kiló ruhában lévő csaknem hét literből a centrifugálás 63 %-ot kiszed, és 95 Wh kell hozzá. A maradék két és fél literhez a kondenzációs szárítógépnek 2,62 kWh kell.",
+        "caption": "Áram egy liter vízre. A szaggatott vonal az a hő, amelyet a párolgás kér. Csak a hőszivattyú marad alatta, mert ezt a hőt visszaszerzi.",
+        "half": "Ezért éri meg a fél liter: 1000 helyett 1400 ford./perccel öt kiló ruhában fél literrel kevesebb víz marad. A kondenzációs szárítógép ezzel 513 Wh-t takarít meg, a hőszivattyús 152 Wh-t. A többlet centrifugálás ebből már le van vonva.",
+        "saved": "A megtakarítás az a víz, amelyet a szárítónak már nem kell elpárologtatnia, szorozva a két út különbségével.",
+        "line": "És a kötél? Ott is 1,70 kWh hő kell a maradéknak, annyi, mint bármelyik szárítógépben. Csakhogy a levegőből és a naptól jön, nem a konnektorból. Ezért érezzük hidegnek a vizes ruhát a szélben.",
+        "links": "Mi rángatja a gépet centrifugáláskor, hogyan folyik a hő hegynek fel, és hogyan hűt a párolgás:"
+      },
+      "symbols": {
+        "Q": "a párolgáshoz kellő hő",
+        "m": "a víz, amely centrifugálás után még a ruhában van",
+        "h": "a hő, amely egy kilogramm víz elpárolgásához kell",
+        "Ek": "a víz mozgási energiája",
+        "m_out": "a víz, amely kirepül",
+        "v": "a sebesség a dob peremén",
+        "w": "a maradék víz a száraz ruha arányában",
+        "M": "a száraz ruha",
+        "e": "az áram egy kilogramm vízre",
+        "E": "egy szárítási ciklus árama, átlagosan",
+        "w_cycle": "a víz kezdetben, a száraz ruha arányában, 0,6",
+        "M_rated": "a teljes töltet, 7 kg",
+        "g1": "a teljes töltet súlya az átlagban, 0,24",
+        "g2": "a fél töltet súlya az átlagban, 0,76",
+        "mu": "a víz moláris tömege, 18,02",
+        "tau": "az abszolút hőmérséklet ezer kelvinben, itt 0,298",
+        "dE": "a megtakarított áram",
+        "dm": "a víz, amelyet a szárítónak már nem kell elpárologtatnia",
+        "ed": "a szárító árama kilogrammonként",
+        "es": "a centrifugálás árama kilogrammonként"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tumbledryer": {
+          "vapour": {
+            "title": "Egy kilogramm víz elpárologtatása: 678 Wh",
+            "setting": "25 °C-os víz.",
+            "reads": "A párolgási hő kilogrammonként.",
+            "why": "A képletet a mellette álló táblázattal veti össze: 2441 kJ. Az oldal 2443 kJ-t számol, vagyis 679 Wh-t."
+          },
+          "old": {
+            "title": "Egy 1981-es szárítógép: 970 Wh kilogrammonként",
+            "setting": "Légkivezetéses szárítógép. A tanulmányban: 7 font ruha, egyszer 77 %, egyszer 40 % vízzel szárítva.",
+            "reads": "A légkivezetéses szárítógép árama egy kilogramm vízre.",
+            "why": "A mai értéket egy több mint negyven évvel korábbi méréssel veti össze. Az oldal 991-et számol, valamivel több mint 2 %-kal többet. Két különböző készülékről van szó, és a tanulmány pamut és poliészter keverékét szárította, csak körülbelül 5 % vízig. Ma pamutot szárítanak 0 %-ig. A jó egyezés tehát részben véletlen."
+          },
+          "condenser": {
+            "title": "A kondenzációs szárítógép: 1048 Wh kilogrammonként",
+            "setting": "A legjobb 7 kg-os készülék az EU-rendelet szerint.",
+            "reads": "A szárítógép árama egy kilogramm vízre.",
+            "why": "Azt ellenőrzi, hogyan lesz egy ciklus fogyasztásából a kilogrammonkénti áram.",
+            "step": "Teljes töltet: 7 kg 60 %-a 4,2 kg víz; fél töltet: 2,1 kg. Az átlag 0,24 · 4,2 + 0,76 · 2,1 = 2,604 kg. 2730 Wh / 2,604 kg = 1048 Wh kilogrammonként."
+          },
+          "spin": {
+            "title": "Centrifugálás: 22 Wh kilogrammonként",
+            "setting": "Az 1981-es tanulmány gépe.",
+            "reads": "A centrifugálás árama egy kilogramm vízre.",
+            "why": "Azt az értéket ellenőrzi, amellyel az oldal a centrifugálást számolja. A tanulmány szövege mind a 9,5 font vízzel oszt, azzal is, amely a ruhában marad; az 1. ábrája mutatja, hogy csak 4,95 megy ki.",
+            "step": "4,95 font 2,245 kg. 50 Wh / 2,245 kg = 22,3 Wh kilogrammonként."
+          },
+          "half": {
+            "title": "A fél liter: 0,5 kg-mal kevesebb víz",
+            "setting": "5 kg ruha, 1000 helyett 1400 ford./perc.",
+            "reads": "A víz, amelytől a szárító megmenekül.",
+            "why": "Azt a példát ellenőrzi, amelyről az oldal a nevét kapta.",
+            "step": "1000 ford./percnél 5 kg 60 %-a marad, vagyis 3 kg; 1400-nál még 50 %, vagyis 2,5 kg. A különbség 0,5 kg."
+          },
+          "heatpump": {
+            "title": "Hőszivattyúval: 0,82 kWh a maradékra",
+            "setting": "5 kg ruha, 1400 ford./perccel centrifugálva, hőszivattyús szárítógép.",
+            "reads": "A szárítás árama.",
+            "why": "Az EU-rendelet fogyasztásától a rajz sávjáig vezető utat ellenőrzi.",
+            "step": "Egy ciklushoz átlagosan 0,85 kWh kell 2,604 kg vízre. A ruhában még 2,5 kg van: 2,5 · 0,85 / 2,604 = 0,816 kWh."
+          }
+        }
+      },
+      "symbols": {
+        "tumbledryer_e": "az áram egy kilogramm vízre",
+        "tumbledryer_E": "egy ciklus árama",
+        "tumbledryer_m": "a víz",
+        "tumbledryer_M": "a száraz ruha; a szárítógépeknél a teljes töltet, 7 kg",
+        "tumbledryer_w": "a víz kezdetben, a száraz ruha arányában, 0,6",
+        "tumbledryer_g1": "a teljes töltet súlya az átlagban, 0,24",
+        "tumbledryer_g2": "a fél töltet súlya az átlagban, 0,76",
+        "tumbledryer_h": "a hő, amely egy gramm víz elpárolgásához kell",
+        "tumbledryer_mu": "a víz moláris tömege, 18,02",
+        "tumbledryer_tau": "az abszolút hőmérséklet ezer kelvinben, itt 0,298",
+        "tumbledryer_E12": "a nedvesebb és a szárazabb töltet árama",
+        "tumbledryer_w12": "a víz kezdetben, a száraz ruha arányában, a két esetben",
+        "tumbledryer_dm": "a víz, amelytől a szárító megmenekül",
+        "tumbledryer_Q": "a szárítás árama"
+      }
+    }
+  }
+}

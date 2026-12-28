@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "hairraiser": {
+      "at": {
+        "ball": "Ein Motor treibt ein breites Gummiband an. Es läuft in einer Säule hinauf in eine hohle Metallkugel und wieder hinunter. Auf der Kugel sitzt ein Haarschopf. Nach kurzer Zeit richten sich die Haare auf, als wollten sie alle voneinander weg.",
+        "belt": "Das Gummi reibt nicht an den Haaren. Es ist ein Förderband: Unten wird es geladen, oben in der Kugel nimmt ihm ein Metallkamm die Ladung wieder ab. So kommt Stück um Stück Ladung auf die Kugel. Hier stellen Sie Band, Kugel, Luft und Haare ein.",
+        "first": "Robert Van de Graaff baute 1929 sein erstes Modell aus einer Blechdose, einem Seidenband und einem kleinen Motor. Es brachte 80 000 Volt."
+      },
+      "view_machine": "Eine Metallkugel mit Haaren auf einer Säule, darin ein Band, das Ladung hinaufträgt",
+      "view_chart": "Spannung der Kugel über der Zeit",
+      "view_inside": "Ladung wird von aussen weggestossen und geht im Inneren an die Wand",
+      "scene": {
+        "belt": "Band",
+        "leak": "Leck",
+        "outside": "Von aussen:",
+        "outside_then": "Die Kugel stösst sie weg.",
+        "inside": "Im Inneren:",
+        "inside_then": "Nichts stösst sie zurück."
+      },
+      "chart": {
+        "voltage": "Spannung der Kugel (kV)",
+        "time": "Zeit seit der leeren Kugel",
+        "leak": "Ende durch Leck: {{kv}} kV",
+        "spark": "Funke bei {{kv}} kV",
+        "caption": "So lädt sich die leere Kugel auf, in der Zeit der Maschine. Der Punkt ist die Kugel jetzt. Was über das Bild hinausgeht, steht oben mit einem Pfeil."
+      },
+      "play": {
+        "title": "Band, Kugel und Haare",
+        "hint": "Die Knöpfe wählen die Luft, die Regler alles Übrige. Die Uhr läuft fünfmal langsamer als in Wirklichkeit.",
+        "caption": "Die farbigen Punkte sind Ladung: rechts am Band fährt sie hinauf, auf der Kugel sammelt sie sich, und die gestrichelte Linie links zeigt, was abfliesst. Ist der Rand der Kugel voller Punkte, gibt die Luft nach, und ein Funke springt zur geerdeten kleinen Kugel. Jedes gezeichnete Haar steht für viele. Das Band ist noch langsamer gezeichnet als die Uhr.",
+        "full": "Voll laden",
+        "charge_uc": "Ladung auf dem Band",
+        "charge_uc_hint": "auf jedem Quadratmeter; mehr als etwa 26.6 lässt die Luft auf einer Seite nicht zu",
+        "speed_m_s": "Tempo des Bandes",
+        "speed_m_s_hint": "das Band ist hier 5 cm breit",
+        "leak_gohm": "Widerstand des Lecks",
+        "leak_gohm_hint": "je grösser, desto weniger fliesst ab. Die Werte für feuchte und trockene Luft sind angenommen",
+        "radius_cm": "Radius der Kugel",
+        "radius_cm_hint": "eine grössere Kugel verträgt mehr Spannung",
+        "hairs_cm2": "Haare je Quadratzentimeter",
+        "hairs_cm2_hint": "auf einem Kopf sind es im Mittel mehr als 200",
+        "hair_cm": "Länge der Haare",
+        "hair_cm_hint": "ein Haar ist hier 0.07 mm dick",
+        "current": "Das Band bringt",
+        "leak": "Ende durch das Leck",
+        "spark": "Funke bei",
+        "hair_from": "Haar steht ab",
+        "lift": "Zug am Haar, in Haargewichten",
+        "ball_charge": "Ladung der Kugel",
+        "energy": "Energie der Kugel",
+        "drag": "Die Kugel bremst das Band mit",
+        "drag_note": "der Motor gibt dafür {{w}} W",
+        "airs": {
+          "start": "Luft vom Start",
+          "damp": "Feuchte Luft",
+          "dry": "Trockene Luft"
+        },
+        "status": {
+          "empty": "Die Kugel ist leer.",
+          "climb": "{{kv}} kV, und es steigt: Das Band bringt mehr, als abfliesst. Bei {{end}} kV ist Schluss.",
+          "steady": "{{kv}} kV, und dabei bleibt es: Es fliesst so viel ab, wie das Band bringt.",
+          "falls": "{{kv}} kV, und es sinkt auf {{end}} kV: Es fliesst mehr ab, als das Band bringt.",
+          "to_spark": "{{kv}} kV. Bei {{end}} kV gibt die Luft nach, und ein Funke leert die Kugel.",
+          "spark": "{{kv}} kV: Mehr hält die Luft nicht. Läuft das Band weiter, springt der Funke."
+        },
+        "hair": {
+          "up": "Das Haar auf dem Scheitel steht.",
+          "down": "Das Haar auf dem Scheitel liegt."
+        }
+      },
+      "model": {
+        "intro": "Drei Dinge bestimmen die Spannung: was das Band bringt, wie viel Platz die Kugel für Ladung hat und was wieder abfliesst.",
+        "belt": "Das Band bringt in jeder Sekunde die Ladung, die auf dem vorbeigelaufenen Stück sitzt. Wie viel schon auf der Kugel ist, kommt in der Formel nicht vor.",
+        "ball": "Die Spannung ist die Ladung geteilt durch die Kapazität, und die Kapazität einer frei stehenden Kugel wächst mit ihrem Radius.",
+        "numbers": "Mit den Anfangswerten der Seite sind das 5 µA, ein winziger Strom. Aber die Kugel mit 15 cm Radius fasst auch nur 16.7 pF. Jeder Zentimeter Band bringt 0.01 µC und hebt sie um 0.6 kV. Ginge nichts verloren, wären 167 solche Portionen schon hunderttausend Volt.",
+        "leak": "Ein Teil fliesst über Band, Säule und Luft ab, im Modell umso mehr, je höher die Spannung ist. Sie steigt, bis das Leck gleich viel nimmt, wie das Band bringt: bei U = R·I, mit den Anfangswerten 100 kV.",
+        "spark": "Ist das Leck klein, setzt die Luft die Grenze. Bei etwa 30 kV auf jeden Zentimeter leitet sie. Eine glatte Kugel mit 15 cm Radius käme so auf höchstens 450 kV; Loch, Säule und Haare bringen den Funken in Wirklichkeit früher.",
+        "motor": "Das Band trägt seine Ladung gegen die Abstossung der Kugel hinauf. Dafür arbeitet der Motor: mit den Anfangswerten und bei 100 kV mit 0.5 W, und das Band läuft dann um 0.1 N schwerer als leer.",
+        "hair_intro": "Die Ladung wandert bis in die Haarspitzen. Gleiche Ladung stösst sich ab, und so zieht es an jedem Quadratmeter der Oberfläche nach aussen. Diesen Zug teilen sich die Haare.",
+        "hair": "Ein Haar auf dem Scheitel steht, sobald sein Anteil am Zug grösser ist als sein Gewicht. Mit den Anfangswerten ist das ab 50 kV so, und bei 100 kV ist der Zug viermal so gross wie das Gewicht.",
+        "head": "Mit den Anfangswerten trägt die Kugel 5 Haare je Quadratzentimeter. So dicht wie auf einem Kopf, mit 200, stünden 20 cm lange Haare in diesem Modell erst ab 318 kV. Stehen wenige Haare für sich, bekommt jedes mehr Zug. Das Modell rechnet mit einem Schopf auf der Kugel, nicht mit einem Menschen, der sie berührt.",
+        "to_kelvin": "Auch fallende Tropfen können Ladung in ein Gefäss tragen, bis es funkt:",
+        "to_doorhandle": "Was ein Funke auf einen Menschen überträgt:"
+      },
+      "computed": {
+        "climb": "So geht die Spannung von einem Wert U₀ auf R·I zu. Mit den Anfangswerten ist τ = 0.33 s; eine Sekunde nach der leeren Kugel sind 95 kV erreicht. Erreicht sie vorher die Grenze der Luft, setzt die Seite sie auf null, und es beginnt von vorn.",
+        "assumed": "Angenommen sind Breite, Tempo und Ladung des Bandes und das Leck. Der Anfangswert des Lecks, 20 GΩ, ist so gewählt, dass 100 kV herauskommen. Eine Lehrmaschine der Case Western Reserve University bringt an einem trockenen Tag etwa 5 µA und 150 kV; dazu gehören 30 GΩ.",
+        "left_out": "Weggelassen sind: wie das Band unten zu seiner Ladung kommt, die Ladung, die auf der anderen Seite hinunterläuft, dass Staub, Spitzen und die Haare selbst bei hoher Spannung viel mehr abfliessen lassen, die Steifheit und Trägheit der Haare und der stärkere Zug am Rand des Schopfs."
+      },
+      "sweet": {
+        "answer": "Weil das Band die Ladung im Inneren der Kugel abgibt. Von aussen würde die geladene Kugel jede weitere Ladung wegstossen. In einer hohlen Metallkugel aber spürt man von ihrer Ladung nichts. Dort geht jede Portion vom Band an die Wand und wandert sofort nach aussen, egal, wie voll die Kugel schon ist. So wächst die Spannung Portion um Portion.",
+        "caption": "Links kommt Ladung von aussen und wird weggestossen. Rechts ist sie in der hohlen Kugel, wo kein Feld ist, und geht an die Wand.",
+        "motor": "Das Gummi macht die Spannung also nicht, es trägt nur. Die Energie kommt vom Motor: Auf dem Weg hinauf stösst die Kugel das Band zurück, umso stärker, je voller sie ist."
+      },
+      "symbols": {
+        "I": "Strom, den das Band bringt",
+        "sigma": "Ladung auf jedem Quadratmeter Band",
+        "w": "Breite des Bandes",
+        "v": "Tempo des Bandes",
+        "U": "Spannung der Kugel",
+        "Q": "Ladung der Kugel",
+        "C": "Kapazität der Kugel",
+        "eps": "elektrische Feldkonstante",
+        "r": "Radius der Kugel",
+        "t": "Zeit",
+        "R": "Widerstand des Lecks",
+        "Umax": "höchste Spannung in Luft",
+        "Emax": "Feldstärke, bei der Luft leitet",
+        "P": "Leistung des Motors für die Ladung",
+        "F": "Kraft, mit der die Kugel das Band bremst",
+        "n": "Haare auf jedem Quadratmeter",
+        "m": "Masse eines Haars",
+        "g": "Fallbeschleunigung",
+        "U0": "Spannung am Anfang",
+        "tau": "Zeitkonstante"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hairraiser": {
+          "ball": {
+            "title": "Kugel von 30 cm: 450 kV",
+            "setting": "Radius 15 cm, Luft leitet bei 30 kV/cm.",
+            "reads": "Wikipedia: Eine polierte Kugel von 30 cm Durchmesser käme auf etwa 450 kV.",
+            "why": "Prüft die Grenze, die die Luft setzt."
+          },
+          "capacity": {
+            "title": "Kapazität bei 20 cm Radius: 22.24 pF",
+            "setting": "Die Kugel vom Start, aber mit 20 cm Radius.",
+            "reads": "Wikipedia nennt für die Kugel eines Bandgenerators mit 20 cm Radius 22.24 pF.",
+            "why": "Prüft, wie viel Ladung für ein Volt nötig ist. Die Seite rechnet 22.25 pF; die letzte Ziffer der Quelle ist etwas zu klein."
+          },
+          "belt": {
+            "title": "Mehr trägt das Band nicht: 6.64 µA",
+            "setting": "Band 5 cm breit, 5 m/s, so viel Ladung, wie die Luft auf einer Seite zulässt.",
+            "reads": "De Queiroz: Der Strom ist die höchste Ladung je Fläche mal die Fläche, die das Band in der Sekunde bewegt.",
+            "why": "Prüft den Strom des Bandes. Die Quelle rundet auf 26.55 µC/m²; darum ist ein Tausendstel Abweichung erlaubt."
+          },
+          "dryday": {
+            "title": "Ein trockener Tag: 150 kV",
+            "setting": "Band vom Start mit 5 µA, Leck 30 GΩ.",
+            "reads": "Die Lehrmaschine der Case Western Reserve University bringt etwa 5 µA und lädt ihre Kugel auf etwa 150 kV.",
+            "why": "Prüft, wo das Leck den Anstieg beendet.",
+            "step": "Am Ende fliesst so viel ab, wie das Band bringt. 150 kV geteilt durch 5 µA sind 30 GΩ; mit diesem Leck muss die Seite wieder 150 kV geben."
+          },
+          "climb": {
+            "title": "Nach einer Zeitkonstante: 63.2 kV",
+            "setting": "Die Maschine mit den Anfangswerten, 0.33 s nach der leeren Kugel.",
+            "reads": "Wikipedia: Nach der Zeit R·C hat ein Kondensator etwa 63.2 % der Endspannung.",
+            "why": "Prüft den Anstieg in der Zeit.",
+            "step": "Ein fester Strom neben einem Widerstand lädt wie eine feste Spannung R·I durch denselben Widerstand. 63.2 % von 100 kV sind 63.2 kV."
+          },
+          "stands": {
+            "title": "Ab hier steht das Haar: 50.3 kV",
+            "setting": "5 Haare je Quadratzentimeter, 20 cm lang, 0.07 mm dick, auf der Kugel vom Start.",
+            "reads": "Wikipedia: Auf die Oberfläche eines Leiters wirkt der Zug ε₀E²/2. Dicke und Dichte des Haars sind gemessen.",
+            "why": "Prüft, ab welcher Spannung ein Haar steht.",
+            "step": "Der Zug auf einen Quadratmeter wird auf n Haare verteilt und gleich dem Gewicht eines Haars gesetzt. Mit E = U/r und nach U aufgelöst ergibt das die Formel."
+          }
+        }
+      },
+      "symbols": {
+        "hairraiser_U": "Spannung der Kugel",
+        "hairraiser_r": "Radius der Kugel",
+        "hairraiser_E": "Feldstärke, bei der Luft leitet",
+        "hairraiser_eps": "elektrische Feldkonstante",
+        "hairraiser_C": "Kapazität der Kugel",
+        "hairraiser_I": "Strom, den das Band bringt",
+        "hairraiser_w": "Breite des Bandes",
+        "hairraiser_v": "Tempo des Bandes",
+        "hairraiser_R": "Widerstand des Lecks",
+        "hairraiser_t": "Zeit",
+        "hairraiser_n": "Haare auf jedem Quadratmeter",
+        "hairraiser_m": "Masse eines Haars",
+        "hairraiser_g": "Fallbeschleunigung"
+      }
+    }
+  }
+}

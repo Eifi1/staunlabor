@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "hollowwire": {
+      "at": {
+        "bar": "In una grossa barra di rame scorre corrente alternata. Cambia verso di continuo; nella rete elettrica va e viene cinquanta volte al secondo. Accanto c’è la stessa barra, ma con il centro forato.",
+        "page": "Lei decide quanto è largo il foro e quanto rapidamente cambia la corrente. Sotto legge quanto metallo resta e quanto vale la resistenza della barra cava rispetto a quella piena."
+      },
+      "view_bars": "Due sezioni: a sinistra la barra piena, a destra quella cava, colorate secondo la corrente in ogni istante",
+      "view_chart": "Grafico: resistenza della barra cava rispetto a quella piena secondo la larghezza del foro, alla sua frequenza e con corrente continua",
+      "scene": {
+        "solid": "Barra piena",
+        "hollow": "Barra cava",
+        "resistance": "Resistenza {{value}}",
+        "metal": "Metallo {{value}}"
+      },
+      "chart": {
+        "now": "Alla sua frequenza",
+        "steady": "Con corrente continua",
+        "axis": "Foro, in % del diametro"
+      },
+      "play": {
+        "title": "Piena o cava",
+        "hint": "Fori la barra e osservi la sua resistenza. Poi cambi la frequenza.",
+        "presets": {
+          "mains": "Rete elettrica, 50 Hz",
+          "hob": "Piano a induzione, 25 kHz",
+          "radio": "Radio, 1 MHz"
+        },
+        "hole_pct": "Foro, parte del diametro",
+        "frequency_hz": "Frequenza",
+        "frequency_hz_hint": "Quante volte al secondo la corrente va e viene. A 1 Hz si comporta qui quasi come corrente continua.",
+        "diameter_mm": "Spessore della barra",
+        "metals": {
+          "copper": "Rame",
+          "aluminium": "Alluminio"
+        },
+        "caption": "La corrente nella sezione, un colore all’andata, l’altro al ritorno; più è intenso, più è densa, ogni barra misurata sulla propria corrente massima al bordo. Qui un ciclo dura sempre 4 secondi. La linea tratteggiata sta a una profondità di penetrazione sotto la superficie. Le due barre sono sempre disegnate della stessa grandezza.",
+        "chart_caption": "La resistenza della barra cava; 100 % è la barra piena alla stessa frequenza. Il punto è la sua barra; un triangolo sul bordo superiore significa: più alta di quanto arrivi il grafico.",
+        "status": {
+          "solid_even": "Ancora nessun foro. Al centro la corrente è quasi densa come al bordo, con il {{middle}} % della densità di lì. Qui serve tutto il metallo.",
+          "solid_less": "Ancora nessun foro. Al centro la densità di corrente è solo il {{middle}} % di quella al bordo. Fori il centro.",
+          "solid_empty": "Ancora nessun foro. Al centro la densità di corrente è meno dell’1 % di quella al bordo. Fori il centro.",
+          "same": "Il foro toglie il {{saved}} % del metallo, e la resistenza cambia di meno di mezzo per cento.",
+          "falls": "Il foro toglie il {{saved}} % del metallo, e la resistenza addirittura scende, del {{change}} %.",
+          "cheap": "Il foro toglie il {{saved}} % del metallo, e la resistenza sale del {{change}} %. Con corrente continua sarebbe il {{steady}} %.",
+          "dear": "Il foro toglie il {{saved}} % del metallo, e la resistenza sale del {{change}} %, con corrente continua del {{steady}} %. Alla corrente quel metallo serviva."
+        },
+        "tiles": {
+          "skin": "Profondità di penetrazione",
+          "wall": "Parete della barra cava",
+          "middle": "Densità di corrente al centro della piena, rispetto al bordo",
+          "times": "Barra piena: resistenza rispetto alla corrente continua"
+        }
+      },
+      "model": {
+        "intro": "Una corrente ha un campo magnetico, intorno al conduttore e al suo interno. Se la corrente cambia, cambia il campo, e questo crea nel metallo una tensione che frena la corrente. Al centro è massima, perciò la corrente si sposta verso l’esterno. Fin dove arriva ancora lo dice la profondità di penetrazione.",
+        "skin": "La profondità di penetrazione: in una barra spessa, a questa profondità sotto la superficie la densità di corrente è scesa a poco più di un terzo.",
+        "sizes": "Nel rame sono 9,2 mm a 50 Hz, 0,41 mm a 25 kHz e 0,065 mm a 1 MHz. Quattro volte più veloce significa metà profondità.",
+        "layer": "Una barra molto più spessa della profondità di penetrazione ha circa la resistenza che avrebbe con corrente continua un tubo con la parete di quello spessore. Con 5 cm e 25 kHz nel modello vale entro l’1 %.",
+        "strands": "Un tubo si piega male. Nelle bobine si usano perciò molti fili sottili, ciascuno isolato e intrecciati in modo che ognuno stia ora fuori, ora dentro: il filo Litz. Un singolo filo di 0,1 mm a 25 kHz è pieno di corrente fino al centro. Nel fascio i fili si disturbano a vicenda e non conducono bene come da soli. Il modello calcola solo la barra."
+      },
+      "computed": {
+        "intro": "Si calcola in profondità di penetrazione: x è la distanza dall’asse divisa per quella profondità. Così nelle equazioni non restano né il metallo né la frequenza. La densità di corrente è un numero complesso; la sua seconda parte dice quanto lì la corrente è in ritardo.",
+        "system": "Verso l’esterno la densità di corrente cresce tanto più quanta più corrente scorre più all’interno: Q rappresenta questa corrente. Sull’asse, o al bordo del foro, Q è zero.",
+        "steps": "Da lì il calcolo procede fino alla superficie a passi di al massimo un quarantesimo della profondità di penetrazione, con il metodo di Runge e Kutta. Oltre 30 profondità di penetrazione il metallo si considera vuoto.",
+        "ratio": "La resistenza, rispetto alla barra piena con corrente continua. Conta la parte della tensione in fase con la corrente totale; l’altra non produce calore.",
+        "compared": "I numeri concordano con tabelle stampate, che però sono anch’esse calcolate. Non abbiamo confrontato una misura. Wikipedia cita un manuale che dà per un conduttore di rame di 10 cm² a 60 Hz una resistenza del 23 % più alta che con corrente continua. Il modello dà il 32 % a 20 °C e il 23 % a 75 °C, perché il rame caldo conduce peggio. Non sappiamo per quale temperatura e per quale struttura del conduttore valga il manuale.",
+        "left_out": "Tralasciati: il conduttore in cui la corrente ritorna e ogni altro vicino, perché spingono la corrente da un lato; il riscaldamento della barra; i metalli magnetici come il ferro, in cui la pelle è molto più sottile."
+      },
+      "sweet": {
+        "answer": "La corrente alternata frena sé stessa, soprattutto al centro. In una barra di rame spessa 5 cm, a 50 Hz la densità di corrente al centro è ancora il 32 % di quella al bordo. A 25 kHz il centro resta vuoto nel modello, e la barra piena ha 31 volte la resistenza che ha con corrente continua. Un tubo con una parete di 2,5 mm, il 19 % del metallo, conduce allora altrettanto bene.",
+        "lag": "Quello che a 50 Hz scorre ancora al centro arriva tardi: un quarto di ciclo dopo la corrente totale. Quando questa è massima, al centro non scorre quasi nulla. Il centro scalda il metallo e non aggiunge quasi niente alla corrente. Nel modello va persino meglio senza: un foro di 2 cm toglie il 16 % del rame, e la resistenza scende del 4 %. È minima con una parete di circa 15 mm, poco più di una volta e mezza la profondità di penetrazione. Con una parete molto più sottile sale ripidamente.",
+        "used": "Per questo nelle stazioni elettriche si usano tubi invece di barre piene per correnti molto grandi. Nel cavo di casa non conviene: in un filo di rame di 1,4 mm, a 50 Hz la corrente è densa al centro quanto al bordo.",
+        "link_line": "Le linee aeree hanno spesso un’anima d’acciaio. È lei a reggere il cavo; la corrente la porta quasi tutta l’alluminio, che conduce molto meglio. Quanto si perde per strada:",
+        "link_hob": "Nel piano a induzione la corrente scalda nella pelle sottile del fondo della pentola:",
+        "link_cellar": "Con la stessa legge l’estate e l’inverno penetrano nel terreno, più deboli e più tardi quanto più in profondità:"
+      },
+      "symbols": {
+        "delta": "profondità di penetrazione",
+        "rho": "resistività del metallo",
+        "f": "frequenza della corrente",
+        "mu": "costante magnetica",
+        "D": "diametro della barra",
+        "R": "resistenza con corrente alternata",
+        "i": "unità immaginaria, un quarto di ciclo di anticipo",
+        "l": "lunghezza della barra",
+        "J": "densità di corrente, complessa",
+        "Q": "misura della corrente che scorre più all’interno, complessa",
+        "x": "distanza dall’asse, in profondità di penetrazione",
+        "x0": "dove inizia il metallo: sull’asse o al bordo del foro",
+        "X": "raggio della barra, in profondità di penetrazione",
+        "R0": "resistenza della barra piena con corrente continua"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "hollowwire_delta": "profondità di penetrazione",
+        "hollowwire_rho": "resistività del metallo",
+        "hollowwire_f": "frequenza della corrente",
+        "hollowwire_mu": "costante magnetica",
+        "hollowwire_D": "diametro della barra",
+        "hollowwire_R": "resistenza con corrente alternata",
+        "hollowwire_i": "unità immaginaria, un quarto di ciclo di anticipo",
+        "hollowwire_R0": "resistenza dello stesso conduttore con corrente continua",
+        "hollowwire_g": "valore della tabella in x",
+        "hollowwire_x": "argomento della tabella, qui 4,2",
+        "hollowwire_z": "raggio complesso della barra, in profondità di penetrazione",
+        "hollowwire_J01": "funzioni di Bessel di ordine zero e uno",
+        "hollowwire_beta": "spessore della parete, in profondità di penetrazione",
+        "hollowwire_tau": "spessore della parete del tubo",
+        "hollowwire_Rinf": "resistenza con una parete molto spessa",
+        "hollowwire_RV": "resistenza della barra piena",
+        "hollowwire_h": "diametro del foro diviso per quello della barra"
+      },
+      "cases": {
+        "hollowwire": {
+          "depth": {
+            "title": "La pelle a 1 MHz: 65,2 µm",
+            "setting": "Barra di rame spessa 10 mm, 1 MHz, piena.",
+            "reads": "La profondità di penetrazione nel rame.",
+            "why": "Verifica la profondità di penetrazione su una tabella."
+          },
+          "solid": {
+            "title": "La barra piena a 60 Hz: 1,752 volte",
+            "setting": "Barra di rame spessa 50 mm, 60 Hz, piena.",
+            "reads": "Quanto è maggiore la resistenza con corrente alternata che con continua.",
+            "why": "Verifica la resistenza della barra piena su una tabella del Bureau of Standards americano del 1924. L’argomento qui è 4,198, la tabella ha 4,2."
+          },
+          "bessel": {
+            "title": "La stessa barra a 50 Hz: 1,615 volte",
+            "setting": "Barra di rame spessa 50 mm, 50 Hz, piena.",
+            "reads": "Quanto è maggiore la resistenza con corrente alternata che con continua.",
+            "why": "Verifica il calcolo passo per passo sulla formula chiusa con funzioni di Bessel, sommata qui a mano come serie."
+          },
+          "thin_tube": {
+            "title": "Un tubo sottile: 1,898 volte",
+            "setting": "Barra di rame spessa 60 mm, 7565 Hz, foro del 95 % del diametro.",
+            "reads": "Quanto è maggiore la resistenza con corrente alternata che con continua.",
+            "why": "Verifica il tubo sulla tabella per una parete piana di due profondità di penetrazione. Il modello dà 1,875, perché il suo tubo è rotondo; è ammesso il 2 %."
+          },
+          "best_wall": {
+            "title": "La parete migliore: 0,917 volte la barra piena",
+            "setting": "Barra di rame spessa 60 mm, 4667 Hz, foro del 95 % del diametro.",
+            "reads": "La resistenza del tubo divisa per quella della barra piena.",
+            "why": "Verifica che un tubo può condurre meglio della barra piena. Il modello dà 0,919, perché il suo tubo è rotondo; è ammesso mezzo per cento.",
+            "step": "La formula della parete piana divisa per lo spessore dà la resistenza rispetto a una parete molto spessa. È minima a π/2 profondità di penetrazione: sinh π diviso (cosh π + 1) dà 0,917. La tabella mostra lo stesso: 1,468 a 1,6, diviso 1,6."
+          },
+          "slow": {
+            "title": "Una corrente lenta: 1,333 volte",
+            "setting": "Barra di rame spessa 10 mm, 1 Hz, foro del 50 % del diametro.",
+            "reads": "La resistenza della barra cava divisa per quella della piena.",
+            "why": "Verifica che con una corrente lenta conta solo il metallo rimasto.",
+            "step": "A 1 Hz la profondità di penetrazione è 65 mm, molto più dello spessore della barra. Un foro largo la metà toglie un quarto dell’area, ne restano tre quarti: 1 diviso 0,75 dà 1,333."
+          }
+        }
+      }
+    }
+  }
+}

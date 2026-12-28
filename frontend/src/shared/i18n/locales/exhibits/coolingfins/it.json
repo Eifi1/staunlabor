@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "coolingfins": {
+      "at": {
+        "chip": "Il chip di un processore è grande più o meno come l’unghia del pollice. Tutta l’elettricità che consuma diventa calore, qui 65 W. Per questo sul chip poggia una piastra di alluminio di 5 per 5 cm con alette sottili, e una piccola ventola soffia aria fra di esse.",
+        "page": "Lei decide quante sono le alette, quanto alte e quanto spesse. Sotto legge quanto si scalda la piastra e quanta aria passa ancora."
+      },
+      "view_comb": "Il dissipatore, a sinistra di fronte con alette, piastra e chip, a destra dall’alto con l’aria nelle fessure",
+      "view_chart": "Grafico: riscaldamento della piastra secondo il numero di alette. Con la ventola scende fino a un numero ottimale e poi risale, con vento costante scende quasi ovunque.",
+      "play": {
+        "title": "Il pettine sul chip",
+        "hint": "Metta più alette sul chip finché la piastra non diventa più fredda. Poi confronti con il vento costante.",
+        "winds": {
+          "fan": "Piccola ventola",
+          "steady": "Vento costante, 2 m/s"
+        },
+        "fins": "Numero di alette",
+        "height_mm": "Altezza delle alette",
+        "thick_mm": "Spessore di un’aletta",
+        "power_w": "Calore del chip",
+        "power_w_hint": "Nel modello il doppio del calore scalda la piastra il doppio rispetto all’aria.",
+        "caption": "In scala; più è rosso, più è caldo. In basso a sinistra la temperatura della piastra, a destra l’aria che passa. I trattini sono l’aria, rallentata duecento volte. I processori veri rallentano quando si scaldano troppo, il modello no.",
+        "chart_caption": "Di quanti gradi la piastra supera l’aria. Il punto è il suo dissipatore; un triangolo sul bordo superiore significa: più caldo di quanto arrivi il grafico.",
+        "status": {
+          "few": "{{fins}} alette: la piastra arriva a {{plate}} °C. Ogni secondo passano {{flow}} L d’aria, ma trovano troppo poca superficie. Più alette raffredderebbero meglio.",
+          "good": "{{fins}} alette: la piastra arriva a {{plate}} °C. Con questa ventola e alette di questa altezza e spessore non si scende molto di più.",
+          "many": "{{fins}} alette: la piastra arriva a {{plate}} °C. Le fessure sono larghe solo {{gap}} mm e la ventola vi fa passare {{flow}} L d’aria al secondo. Meno alette raffredderebbero meglio.",
+          "steady": "{{fins}} alette nel vento costante: la piastra arriva a {{plate}} °C. Per spingere l’aria nelle fessure servono {{drop}} Pa; la piccola ventola ne darebbe al massimo {{most}} Pa.",
+          "steady_strong": "{{fins}} alette nel vento costante: la piastra arriva a {{plate}} °C. Serve una pressione di {{drop}} Pa. La piccola ventola non ci arriva mai: dà al massimo {{most}} Pa."
+        },
+        "tiles": {
+          "plates": "Superficie delle alette rispetto alla piastra",
+          "bare": "Quanto cederebbe la piastra altrettanto calda senza alette",
+          "gap": "Fessura fra due alette",
+          "drop": "Pressione che serve all’aria",
+          "tip": "Punta delle alette",
+          "efficiency": "Efficienza delle alette"
+        }
+      },
+      "scene": {
+        "front": "di fronte",
+        "above": "dall’alto",
+        "chip": "chip: {{value}} W",
+        "speed": "fessura: {{value}} m/s"
+      },
+      "chart": {
+        "fan": "con la piccola ventola",
+        "steady": "nel vento costante di 2 m/s",
+        "axis": "numero di alette (verticale: °C sopra l’aria)"
+      },
+      "model": {
+        "intro": "L’aria assorbe male il calore. Con venti alette, ogni metro quadrato di questo dissipatore cede all’aria solo circa 23 W per grado di differenza. Perché basti una piccola differenza serve molta superficie.",
+        "warming": "Di tanto il dissipatore supera l’aria alla base delle alette. Molta superficie aiuta finché anche h resta grande.",
+        "surface": "Venti alette alte 5 cm hanno quaranta volte la superficie della piastra.",
+        "choke": "Ma ogni aletta restringe le fessure. L’aria sfrega contro le pareti e la ventola fatica a vincere questa resistenza. In fessure molto strette la poca aria è presto calda come le alette e non assorbe più nulla.",
+        "fin": "L’efficienza dice quanto cede un’aletta rispetto a una che fosse calda in punta come alla base.",
+        "thin": "Le alette sottili lasciano più spazio all’aria, ma conducono peggio il calore verso l’alto. Venti alette da 0,2 mm hanno un’efficienza del 55 %: le punte sono a soli 43 °C e la piastra arriva a 75 °C. Con 1 mm sono 84 % e 58 °C. Una buona via di mezzo nel modello sono 26 alette da 0,5 mm: 59 °C con un terzo di metallo in meno nelle alette."
+      },
+      "computed": {
+        "intro": "Tutto è in equilibrio: il dissipatore cede quanto fornisce il chip. Quanto calore passa all’aria lo dice una formula che Teertstra e colleghi hanno stabilito nel 1999 per l’aria fra due piastre:",
+        "nusselt": "La formula unisce due casi limite: fessure strette, in cui l’aria diventa calda come le alette, e larghe, in cui si scalda solo uno strato sottile lungo la parete.",
+        "fan": "Culham e Muzychka hanno messo insieme il resto nel 2001: la pressione che l’aria perde nel pettine e ciò che riesce ancora a fare una ventola da 4 cm. Più aria muove, meno pressione le resta. L’aria si stabilisce dove le due pressioni sono uguali; la pagina cerca quel punto per bisezione.",
+        "pressure": "Questa è la pressione che il pettine costa all’aria: attrito alle pareti, più lo stringersi all’ingresso e l’allargarsi all’uscita.",
+        "measured": "Teertstra e colleghi hanno misurato un dissipatore con 15 alette. La loro formula, con l’efficienza, ha sbagliato in media del 2,1 % e al massimo del 6 %. In una prova successiva dello stesso laboratorio la sorgente scaldava solo il 5 % della piastra. Questa divenne molto più calda al centro che al bordo, e la formula sbagliò fino al 19 %.",
+        "assumed": "Si assumono aria a 25 °C con i valori di tabella per quella temperatura e alluminio che conduce 200 W per metro e grado. Con alette alte 5 cm e spesse 1 mm la formula di Teertstra vale con la ventola da 7 a 39 alette; con meno è usata oltre il suo campo.",
+        "left_out": "Non sono inclusi: il fatto che il chip è molto più piccolo della piastra e la pasta fra i due, per cui il chip stesso è più caldo della piastra; la radiazione termica; i vortici; l’aria che passa accanto al pettine."
+      },
+      "sweet": {
+        "answer": "Molte alette danno molta superficie. Con venti la piastra arriva a 58 °C; senza alette a quella temperatura cederebbe solo 1,5 invece di 65 W. Ma possono essere troppe: con quaranta le fessure sono larghe 0,26 mm, passano solo 0,5 invece di 2,1 L d’aria al secondo e la piastra arriva a 144 °C. Per questa ventola e alette da 1 mm, nel modello venti sono l’ideale. E perché sottili? Le alette sottili lasciano più spazio all’aria e richiedono meno metallo. Se però sono troppo sottili, conducono male il calore fino alle punte.",
+        "steady": "Se soffiasse costantemente a 2 m/s, l’ideale sarebbero quaranta, con 38 °C. Servirebbero circa 420 Pa, e la piccola ventola arriva al massimo a 44.",
+        "hob": "Quanto è: se prendiamo 1,5 cm² per il chip, ogni centimetro quadrato cede 43 W. Per una piastra da cucina di 18 cm con 1500 W sono 6 W, quindi a parità di superficie il chip scalda circa sette volte di più.",
+        "link_pipe": "Dove non c’è posto per le alette, un tubo porta prima via il calore:",
+        "link_lung": "Anche il corpo ha bisogno di molta superficie in poco spazio:"
+      },
+      "symbols": {
+        "dT": "Riscaldamento rispetto all’aria",
+        "P": "Calore del chip al secondo",
+        "h": "Calore ceduto all’aria per superficie e grado",
+        "eta": "Efficienza delle alette",
+        "AR": "Superficie di tutte le alette",
+        "AG": "Superficie della piastra fra le alette",
+        "m": "Rapidità con cui l’aletta si raffredda verso l’alto",
+        "lambda": "Conducibilità termica dell’alluminio, 200",
+        "L": "Lunghezza delle alette nel verso dell’aria",
+        "nu": "Viscosità cinematica dell’aria",
+        "Pr": "Numero di Prandtl dell’aria, 0,73",
+        "v": "Velocità dell’aria nella fessura",
+        "lambdaL": "Conducibilità termica dell’aria",
+        "pV": "Pressione che l’aria perde nel pettine",
+        "Q": "Aria al secondo",
+        "rho": "Densità dell’aria",
+        "f": "Fattore di attrito, maggiore nelle fessure strette",
+        "AW": "Superficie delle pareti su cui l’aria sfrega",
+        "F": "Sezione davanti al pettine",
+        "K": "Perdita all’ingresso e all’uscita",
+        "H": "Altezza delle alette",
+        "t": "Spessore di un’aletta",
+        "b": "Larghezza della fessura",
+        "N1": "Caso limite di fessure strette",
+        "N2": "Caso limite di fessure larghe",
+        "R": "Numero di Reynolds della fessura, per larghezza su lunghezza"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "coolingfins_dT": "Riscaldamento rispetto all’aria",
+        "coolingfins_P": "Calore del chip al secondo",
+        "coolingfins_h": "Calore ceduto all’aria per superficie e grado",
+        "coolingfins_eta": "Efficienza delle alette",
+        "coolingfins_AR": "Superficie di tutte le alette",
+        "coolingfins_AG": "Superficie della piastra fra le alette",
+        "coolingfins_m": "Rapidità con cui l’aletta si raffredda verso l’alto",
+        "coolingfins_lambda": "Conducibilità termica dell’alluminio, 200",
+        "coolingfins_L": "Lunghezza delle alette nel verso dell’aria",
+        "coolingfins_nu": "Viscosità cinematica dell’aria",
+        "coolingfins_Pr": "Numero di Prandtl dell’aria, 0,73",
+        "coolingfins_v": "Velocità dell’aria nella fessura",
+        "coolingfins_lambdaL": "Conducibilità termica dell’aria",
+        "coolingfins_pV": "Pressione che l’aria perde nel pettine",
+        "coolingfins_Q": "Aria al secondo",
+        "coolingfins_rho": "Densità dell’aria",
+        "coolingfins_f": "Fattore di attrito, maggiore nelle fessure strette",
+        "coolingfins_AW": "Superficie delle pareti su cui l’aria sfrega",
+        "coolingfins_F": "Sezione davanti al pettine",
+        "coolingfins_K": "Perdita all’ingresso e all’uscita",
+        "coolingfins_d": "Spessore della piastra",
+        "coolingfins_A": "Superficie della piastra",
+        "coolingfins_pL": "Pressione che la ventola dà ancora",
+        "coolingfins_Theta": "Riscaldamento dell’aletta rispetto all’aria, all’altezza y",
+        "coolingfins_y": "Altezza sopra la base dell’aletta",
+        "coolingfins_P0": "Calore ceduto dalla piastra senza alette",
+        "coolingfins_h0": "Calore ceduto dalla piastra liscia per superficie e grado",
+        "coolingfins_V": "Velocità del vento davanti al dissipatore"
+      },
+      "cases": {
+        "coolingfins": {
+          "ten_fins": {
+            "title": "Dieci alette nel vento costante: 36,2 K",
+            "setting": "10 alette alte 25 mm e spesse 1 mm, 30 W, vento costante di 2 m/s.",
+            "reads": "Di quanto la piastra supera la temperatura dell’aria.",
+            "why": "Verifica lo scambio di calore e l’efficienza su un esempio calcolato da Culham e Muzychka. Non indicano i loro valori per l’aria; il modello dà 35,8 K, è ammesso il 2 %."
+          },
+          "pressure": {
+            "title": "25 alette nel vento costante: 33,4 Pa",
+            "setting": "25 alette alte 25 mm e spesse 1 mm, 30 W, vento costante di 2 m/s.",
+            "reads": "La pressione che serve all’aria.",
+            "why": "Verifica la resistenza del pettine sullo stesso lavoro, che dà 3,41 mm di colonna d’acqua. Il modello dà 32,7 Pa, è ammesso il 3 %."
+          },
+          "fan_flow": {
+            "title": "Ventola e 20 alette: 2,09 L d’aria al secondo",
+            "setting": "20 alette alte 50 mm e spesse 1 mm, 30 W, piccola ventola.",
+            "reads": "L’aria che attraversa il pettine.",
+            "why": "Verifica dove ventola e pettine si equilibrano. Il lavoro dà per questo una curva fra i suoi punti: 0,835 m/s su 25 cm². Il modello dà 2,11 L/s, è ammesso il 2 %."
+          },
+          "fan_warm": {
+            "title": "Ventola e 15 alette: 17,96 K",
+            "setting": "15 alette alte 50 mm e spesse 1 mm, 30 W, piccola ventola.",
+            "reads": "Di quanto la piastra supera la temperatura dell’aria.",
+            "why": "Verifica tutto insieme: ventola, resistenza e calore. Il modello dà 17,75 K, è ammesso il 2 %."
+          },
+          "tip": {
+            "title": "La punta dell’aletta: 57,3 °C",
+            "setting": "10 alette alte 25 mm e spesse 1 mm, 30 W, vento costante di 2 m/s.",
+            "reads": "La temperatura in punta alle alette.",
+            "why": "Verifica la formula chiusa dell’aletta con un calcolo a fette.",
+            "step": "L’aletta è tagliata in 2000 fette e calcolata dalla punta, da cui non esce calore. Poi si scala in modo che dieci basi e la piastra fra di esse portino insieme 30 W."
+          },
+          "bare": {
+            "title": "La stessa piastra senza alette: 2,18 W",
+            "setting": "10 alette alte 25 mm e spesse 1 mm, 30 W, vento costante di 2 m/s.",
+            "reads": "Il calore che cederebbe la piastra senza alette, altrettanto calda.",
+            "why": "Verifica il confronto con la piastra liscia, calcolato a mano.",
+            "step": "A 2 m/s su 5 cm, h₀ = 24,4 W/(m²·K). Per 25 cm² e 35,7 K dà 2,18 W."
+          }
+        }
+      }
+    }
+  }
+}

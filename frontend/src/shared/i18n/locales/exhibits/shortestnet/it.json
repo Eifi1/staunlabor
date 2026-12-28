@@ -1,0 +1,152 @@
+{
+  "experiments": {
+    "shortestnet": {
+      "at": {
+        "task": "Quattro città si trovano agli angoli di un rettangolo. Da ognuna si deve poter andare in tutte le altre, costruendo meno strada possibile. Le strade possono incrociarsi anche in aperta campagna.",
+        "page": "Qui Lei sposta due incroci e legge quanta strada serve alla rete. Oppure lascia fare a una lamina di sapone: tra due lastre di vetro con quattro perni si contrae da sola."
+      },
+      "view_map": "Carta: quattro città da A a D agli angoli di un rettangolo, collegate da due incroci al centro; tratteggiati tre lati del rettangolo",
+      "view_chart": "Grafico: la lunghezza della rete per ogni distanza tra i due incroci, a sinistra uno sopra l’altro, a destra uno accanto all’altro; una pallina mostra la rete sulla carta",
+      "play": {
+        "title": "Spostare gli incroci",
+        "hint": "Allontani gli incroci e osservi la lunghezza. Poi avvii la lamina di sapone. Provi anche con un rettangolo non del tutto quadrato.",
+        "way": "I due incroci stanno",
+        "ways": {
+          "across": "uno accanto all’altro",
+          "up": "uno sopra l’altro"
+        },
+        "gap": "Distanza tra gli incroci",
+        "gap_hint": "A 0 km è un solo incrocio al centro; alla distanza massima gli incroci stanno su due lati del rettangolo.",
+        "width": "Larghezza del rettangolo",
+        "height": "Altezza del rettangolo",
+        "caption": "Linea spessa: la rete. Tratteggio: i tre lati più corti del rettangolo, che collegano anch’essi le città. Le frecce mostrano dove la lamina di sapone tira gli incroci; a riposo scompaiono.",
+        "chart_caption": "La pallina rappresenta la rete sulla carta. Al centro è un solo incrocio. La lamina di sapone rotola sempre in discesa, nella valle più vicina.",
+        "status": {
+          "cross": "Tutte le strade s’incontrano in un solo incrocio: sono {{length}} km. Lungo i tre lati tratteggiati sarebbero {{sides}} km. Si può accorciare?",
+          "close": "La rete è lunga {{length}} km. Tra le due strade che vanno da un incrocio alle città ci sono {{angle}}°, meno di 120°: gli incroci sono troppo vicini.",
+          "wide": "La rete è lunga {{length}} km. Tra le due strade che vanno da un incrocio alle città ci sono {{angle}}°, più di 120°: gli incroci sono troppo lontani.",
+          "slope": "La rete è lunga {{length}} km. Con questo rettangolo e in questa direzione si accorcia quanto più gli incroci si avvicinano. La lamina di sapone li unisce del tutto e poi li separa nell’altra direzione.",
+          "best": "Più corta non può essere: {{length}} km, cioè {{saved}} km in meno che lungo i tre lati. In entrambi gli incroci le strade formano ovunque angoli di 120°.",
+          "trap": "Anche qui ci sono ovunque 120°, e ogni piccolo spostamento allunga la rete. Eppure con {{length}} km è troppo lunga di {{more}} km: nell’altra direzione sarebbero {{shortest}} km."
+        },
+        "tiles": {
+          "length": "Lunghezza della rete",
+          "sides": "Tre lati",
+          "cross": "Con un solo incrocio",
+          "angle": "Angolo tra le strade verso le città"
+        }
+      },
+      "scene": {
+        "angle": "Angolo agli incroci: {{angle}}°"
+      },
+      "chart": {
+        "axis_y": "Lunghezza della rete in km",
+        "sides": "tre lati",
+        "up": "uno sopra l’altro",
+        "across": "uno accanto all’altro",
+        "axis_x": "Distanza tra gli incroci in km"
+      },
+      "table": {
+        "towns": "Città",
+        "ways": "reti possibili",
+        "caption": "Tante reti ci sono se si costruiscono tanti incroci quanti possono essere utili al massimo: due in meno delle città."
+      },
+      "model": {
+        "intro": "Si cerca la rete con la lunghezza totale più piccola. Il paese è piatto e vuoto, le strade sono diritte. I due incroci stanno sulla linea mediana del rettangolo, alla stessa distanza dal centro.",
+        "length": "Tanta strada serve alla rete: il tratto tra gli incroci e quattro strade di uguale lunghezza verso le città.",
+        "pull": "Se gli incroci si allontanano, il tratto tra loro si allunga e le strade verso le città si accorciano. Si può immaginare che ogni strada tiri il suo incrocio con la stessa forza, come un elastico teso la cui trazione non dipende dalla lunghezza.",
+        "balance": "L’incrocio è a riposo quando le due strade verso le città insieme tirano verso l’esterno quanto l’altra verso l’interno. Succede con θ = 60°, quindi con 120° tra le due strade. Allora i tre angoli dell’incrocio sono uguali.",
+        "film": "È proprio ciò che fa una lamina di sapone. Tra due lastre di vetro con perni contrae ogni parete con la stessa forza, e meno parete c’è, meno energia contiene. Viste dall’alto, le pareti sono le strade.",
+        "two": "Ma la lamina di sapone non cerca, scivola soltanto in discesa. Se il lato lungo è meno di 1,73 volte quello corto, ci sono due valli, e la più vicina non è sempre la più profonda. In prove reali con tre o quattro perni la lamina ha trovato per lo più la rete più corta, ma non sempre, e con più perni meno spesso.",
+        "link_film": "Che cosa fa una lamina di sapone tra due anelli lo mostra"
+      },
+      "computed": {
+        "rest": "A questa distanza le trazioni si equilibrano. Se a è minore di c/√3, in questa direzione non c’è posizione di riposo: gli incroci s’incontrano al centro e si separano nell’altra direzione.",
+        "shortest": "Tanto è lunga la rete più corta. I suoi incroci stanno lungo il lato più lungo. Nel quadrato le due direzioni sono ugualmente buone.",
+        "numbers": "Nel quadrato di 100 km di lato, tre lati richiedono 300 km, un solo incrocio 282,8 km e la rete più corta 273,2 km, l’8,9 % in meno dei tre lati. Con 100 per 75 km la più corta misura 229,9 km; se gli incroci stanno lungo il lato corto, la lamina di sapone si ferma a 248,2 km.",
+        "pace": "Così in fretta la pagina lascia tirare la lamina di sapone, calcolando passo dopo passo: più forte è la trazione, più è veloce. Il ritmo v di 100 km/s è scelto liberamente. In una prova con lamine vere lo scivolamento è durato a volte una decina di secondi.",
+        "many": "Con quattro città ci sono solo poche reti da confrontare. Con n città servono al massimo n − 2 incroci in più, e in ognuno s’incontrano tre strade. La domanda è chi si collega con chi.",
+        "count": "Tanti modi ci sono di collegare n città con n − 2 incroci.",
+        "hard": "Molte si possono escludere in fretta, e per ognuna si sa calcolare la posizione migliore degli incroci. Ma nessuno conosce un metodo che trovi con certezza la rete più corta per un numero qualsiasi di città e il cui sforzo cresca solo moderatamente. Una quasi altrettanto corta si trova molto più facilmente.",
+        "link_salesman": "Altrettanto difficile è la domanda sul giro più corto:",
+        "left_out": "Non calcolato: altre posizioni delle città, monti e fiumi, strade che esistono già, e quanta gente vuole andare dove. Le vere lamine di sapone restano anche attaccate a perni spessi o racchiudono bolle; qui non succede."
+      },
+      "sweet": {
+        "trick": "Si accorcia la rete aggiungendo qualcosa: incroci che nessuno ha chiesto. Lì due città usano lo stesso tratto di strada, invece di averne bisogno di uno ciascuna.",
+        "nudge": "Quanta strada in comune convenga lo dice l’angolo. Con meno di 120° due strade corrono così vicine che un tratto comune conviene. Con più di 120° il tratto comune è diventato troppo lungo. Perciò alla fine ogni incrocio ha lo stesso angolo, qualunque sia la grandezza del rettangolo.",
+        "price": "Poca strada non vuol dire tragitti corti. Nel quadrato da A a C ci sono 157,7 km sulla rete più corta, ma solo 141,4 km passando per un unico incrocio.",
+        "most": "Quanto si può risparmiare così al massimo? Con tre città in un triangolo equilatero è il 13,4 %. Che nessuna disposizione delle città dia di più lo congetturarono Edgar Gilbert e Henry Pollak nel 1968. Una dimostrazione del 1990 aveva una lacuna, la domanda è aperta.",
+        "link_honeycomb": "Anche nel favo s’incontrano sempre tre pareti ad angoli di 120°:"
+      },
+      "symbols": {
+        "L": "lunghezza di tutta la rete",
+        "d": "distanza tra i due incroci",
+        "a": "lato del rettangolo lungo il quale stanno gli incroci",
+        "c": "l’altro lato",
+        "theta": "metà dell’angolo tra le due strade verso le città",
+        "d0": "distanza tra gli incroci a riposo",
+        "L0": "lunghezza della rete più corta",
+        "l": "lato più lungo del rettangolo",
+        "k": "lato più corto",
+        "t": "tempo",
+        "v": "ritmo della lamina di sapone in questa pagina, 100",
+        "Z": "numero di reti",
+        "n": "numero di città, almeno 3"
+      }
+    },
+    "checks": {
+      "cases": {
+        "shortestnet": {
+          "square": {
+            "title": "Quattro città in un quadrato: 273,2 km",
+            "setting": "100 per 100 km, incroci uno accanto all’altro, a 42,3 km.",
+            "reads": "La lunghezza della rete.",
+            "why": "Verifica la risposta alla domanda della pagina. Per un quadrato di lato 1 la fonte dà la lunghezza 1 + √3."
+          },
+          "sides": {
+            "title": "Tre lati del quadrato: 300 km",
+            "setting": "100 per 100 km, un solo incrocio.",
+            "reads": "La lunghezza dei tre lati.",
+            "why": "Verifica con che cosa confronta la pagina: la rete senza incroci in più, nella fonte 3 per il lato 1."
+          },
+          "angle": {
+            "title": "All’incrocio ci sono 120°",
+            "setting": "140 per 80 km, incroci uno accanto all’altro, a 93,8 km.",
+            "reads": "L’angolo tra le due strade verso le città.",
+            "why": "Verifica che anche in un rettangolo che non è un quadrato la posizione di riposo abbia l’angolo che le fonti indicano per ogni incrocio in più."
+          },
+          "trap": {
+            "title": "La lamina di sapone si ferma a 248,2 km",
+            "setting": "100 per 75 km, incroci uno sopra l’altro, all’inizio al centro. Avvii la lamina di sapone.",
+            "reads": "La lunghezza alla quale si ferma.",
+            "why": "Verifica che la lamina possa fermarsi in una valle che non è la più profonda. La rete più corta misura 229,9 km.",
+            "step": "Ogni città dista 50 km dalla linea mediana su cui stanno gli incroci: quattro strade di 50/sen 60° = 57,74 km, tra gli incroci 75 − 2 · 50/tan 60° = 17,26 km. 230,94 + 17,26 = 248,2 km."
+          },
+          "turn": {
+            "title": "La lamina di sapone cambia direzione: 236,6 km",
+            "setting": "150 per 50 km, incroci uno sopra l’altro, a 50 km. Avvii la lamina di sapone.",
+            "reads": "La lunghezza alla quale si ferma.",
+            "why": "Verifica il rettangolo lungo e stretto: uno sopra l’altro non c’è riposo; gli incroci s’incontrano e si separano uno accanto all’altro.",
+            "step": "Ogni città dista 25 km dalla linea mediana su cui stanno gli incroci: quattro strade di 25/sen 60° = 28,87 km, tra gli incroci 150 − 2 · 25/tan 60° = 121,13 km. 115,47 + 121,13 = 236,6 km."
+          },
+          "count": {
+            "title": "Dieci città: 2 027 025 reti possibili",
+            "setting": "Come all’inizio; il numero sta nella tabella più in basso.",
+            "reads": "Il numero di reti con otto incroci.",
+            "why": "Verifica quanto in fretta cresce il numero di reti possibili. La fonte conta alberi genealogici con dieci estremità, che è lo stesso problema."
+          }
+        }
+      },
+      "symbols": {
+        "shortestnet_L": "lunghezza della rete",
+        "shortestnet_l": "lato più lungo del rettangolo",
+        "shortestnet_k": "lato più corto",
+        "shortestnet_a": "lato lungo il quale stanno gli incroci",
+        "shortestnet_c": "l’altro lato",
+        "shortestnet_theta": "metà dell’angolo tra le due strade verso le città",
+        "shortestnet_Z": "numero di reti",
+        "shortestnet_n": "numero di città"
+      }
+    }
+  }
+}

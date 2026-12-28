@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "contrail": {
+      "at": {
+        "sky": "Un avión traza una raya blanca en el cielo; el siguiente, a la misma altura, ninguna. La raya es hielo. Se forma primero del agua del combustible quemado, que se congela detrás del motor.",
+        "page": "Aquí vuelan dos aviones uno junto al otro, A y B. B convierte en empuje una parte mayor del calor de su combustible. Usted elige la altura, la humedad y el calor del aire y ve quién traza una raya, dónde empieza y cuánto dura."
+      },
+      "view_sky": "Dos aviones vistos desde abajo ante un cielo azul, uno junto al otro, hacia la derecha; detrás de cada uno, la raya que traza en este aire, o ninguna",
+      "view_humidity": "Gráfico: humedad en los gases de los dos aviones según el tiempo desde el motor; sube, alcanza su máximo tras una fracción de segundo y baja hasta la humedad del aire",
+      "view_mixing": "Gráfico: presión de vapor según la temperatura; las rectas de mezcla de los dos aviones bajan hacia el aire frío, la de B es más empinada y alcanza la curva de saturación antes que la de A",
+      "play": {
+        "title": "Dos aviones uno junto al otro",
+        "hint": "Cambie la altura poco a poco: en una franja estrecha solo uno de los dos traza una raya. Después haga el aire más húmedo.",
+        "height_km": "Altura",
+        "humidity_pct": "Humedad del aire",
+        "humidity_pct_hint": "Medida respecto al agua líquida, como en el parte meteorológico. Un aire tan frío rara vez llega a ser tan húmedo: casi siempre se forman antes nubes de hielo por sí solas.",
+        "warmer_k": "Más cálido de lo normal",
+        "warmer_k_hint": "0 es la atmósfera estándar: 15 °C al nivel del mar y 6,5 °C menos con cada kilómetro, hasta 11 km.",
+        "a_pct": "Rendimiento A",
+        "a_pct_hint": "La parte del calor del combustible que hace avanzar el avión. En crucero era de cerca del 20 % en los años cincuenta y de alrededor del 30 % de media en 1992.",
+        "b_pct": "Rendimiento B",
+        "seconds": "Tiempo",
+        "caption": "Vistos desde abajo; los dos vuelan a la misma altura, a 240 m/s. La longitud de las rayas está a escala; su anchura y los aviones, no.",
+        "chart_caption": "Humedad en los gases en % de la saturación sobre agua. Donde pasa del 100 %, se forman gotitas y se congelan. Donde luego cae por debajo de la curva punteada, la raya desaparece.",
+        "status": {
+          "none": "A {{height}} km ninguno de los dos traza una raya. Los gases de A alcanzan como mucho {{peak_a}} % de humedad; los de B, {{peak_b}} %. Hace falta más del 100 %.",
+          "only_a_fades": "Solo A traza una raya. Empieza {{gap_a}} m detrás del avión y desaparece tras {{gone_a}}. Los gases de B alcanzan como mucho {{peak_b}} % de humedad.",
+          "only_a_stays": "Solo A traza una raya. Empieza {{gap_a}} m detrás del avión y se queda: el aire está saturado sobre hielo. Los gases de B alcanzan como mucho {{peak_b}} % de humedad.",
+          "only_b_fades": "Solo B traza una raya. Empieza {{gap_b}} m detrás del avión y desaparece tras {{gone_b}}. Los gases de A alcanzan como mucho {{peak_a}} % de humedad.",
+          "only_b_stays": "Solo B traza una raya. Empieza {{gap_b}} m detrás del avión y se queda: el aire está saturado sobre hielo. Los gases de A alcanzan como mucho {{peak_a}} % de humedad.",
+          "both_fades": "Los dos trazan una raya, {{gap_a}} m detrás de A y {{gap_b}} m detrás de B. El aire no está saturado sobre hielo: la de A desaparece tras {{gone_a}}; la de B, tras {{gone_b}}.",
+          "both_stays": "Los dos trazan una raya, {{gap_a}} m detrás de A y {{gap_b}} m detrás de B. Las dos se quedan: el aire está saturado sobre hielo."
+        },
+        "tiles": {
+          "air": "Aire a esta altura",
+          "ice": "Su humedad sobre hielo",
+          "limit_a": "A: raya si hace más frío que",
+          "limit_b": "B: raya si hace más frío que",
+          "from_a": "A: altura mínima con raya",
+          "from_b": "B: altura mínima con raya"
+        },
+        "status_more": {
+          "beyond": "más de {{time}}",
+          "beyond_note": "La medición de la dilución no llega más lejos.",
+          "thin_note": "Donde falta la raya, el aire ya está demasiado enrarecido; más abajo la habría."
+        }
+      },
+      "scene": {
+        "jet": "{{which}}: rendimiento {{n}} %"
+      },
+      "chart": {
+        "axis_time": "segundos detrás del motor",
+        "axis_air": "temperatura de la mezcla en °C",
+        "water": "saturado: agua",
+        "ice": "saturado: hielo"
+      },
+      "model": {
+        "intro": "El queroseno contiene hidrógeno. Al arder, este se une al oxígeno del aire, y de 1 kg de combustible salen 1,22 kg de agua, en forma de vapor caliente. Detrás del motor los gases se mezclan con aire frío y pierden calor y vapor en la misma proporción.",
+        "mixing": "A cada grado que la mezcla tiene aún de más que el aire le corresponde la misma cantidad de vapor adicional. En el gráfico es una recta.",
+        "slope": "Así de empinada es la recta: mucho con mucha agua, presión alta y poco calor en los gases.",
+        "efficiency": "Aquí se distinguen los dos aviones. Lo que hace avanzar el avión falta como calor en los gases; el agua es la misma. Al principio, G vale 1,58 Pa/K para A y 1,76 Pa/K para B.",
+        "curve": "El aire frío puede contener mucho menos vapor que el cálido, y ese límite es una curva. La recta puede sobrepasarla por el camino, aunque ni los gases calientes ni el aire frío estén saturados. Entonces se forman gotitas, como con el aliento en un día de invierno.",
+        "touch": "En el aire más cálido en el que apenas basta, la recta toca la curva en un punto. Es el criterio de Schmidt y Appleman.",
+        "limit": "Al principio el aire está a −49,7 °C. A necesitaría −50,2 °C o menos; a B le bastan −49,1 °C.",
+        "ice": "Las gotitas se congelan pronto. Sobre hielo el aire se satura antes que sobre agua: aquí, con un 61 % de humedad. Si es más seco, el hielo vuelve a evaporarse. Si es más húmedo, la raya se queda, y su hielo crece con el vapor de agua del aire de alrededor."
+      },
+      "computed": {
+        "intro": "Lo deprisa que se diluyen los gases se midió en más de 70 encuentros con estelas de gases: al cabo de un segundo, los gases de 1 kg de combustible se han mezclado con 7000 kg de aire; al cabo de diez, con 44 000 kg.",
+        "thinning": "Tanto más cálida que el aire es la mezcla tras el tiempo t. Al cabo de un segundo son todavía 4,7 °C en A.",
+        "crossings": "Dónde cruza la recta las dos curvas de saturación se halla partiendo un intervalo por la mitad una y otra vez. Las curvas siguen fórmulas de Sonntag. Para agua líquida tan fría son inseguras: a −60 °C las fórmulas usuales quedan entre un 6 % por debajo y un 3 % por encima de una más antigua que sirve de comparación, la de Goff y Gratch.",
+        "measured": "Schumann, Busen y Plohr hicieron volar dos cuatrimotores a reacción ala con ala, con rendimientos del 23 y el 31 %. A lo largo de 80 m de altura solo el más ahorrador trazaba una raya. Allí el aire se enfriaba 12 °C por kilómetro; para la atmósfera estándar dan 200 m. El modelo da unos 100 m y 212 m.",
+        "left_out": "No se incluyen el tiempo que gotitas y hielo tardan en crecer y evaporarse, el descenso de los torbellinos, el calor que se libera al congelarse ni que los gases son más húmedos en el centro que en el borde. Por eso el principio y el final de la raya son estimaciones, y el final llega más bien demasiado pronto: en aire seco se observan de segundos a minutos, entre uno y varias decenas de kilómetros detrás del avión."
+      },
+      "sweet": {
+        "answer": "Un avión traza una raya cuando el aire es bastante frío, y el más ahorrador la traza primero. Del calor del combustible queda en los gases el 69 % en B y el 77 % en A, con la misma agua. Por eso la recta de B es más empinada y sobrepasa el límite bajo el que A todavía se queda.",
+        "caption": "Presión de vapor en Pa. Los gases bajan por su recta desde arriba a la derecha hasta el punto, el aire a esta altura. Por encima de la curva se forman gotitas.",
+        "height": "Más arriba hace más frío, por eso la raya aparece solo desde cierta altura: al principio, desde 9,84 km en B y desde 10,05 km en A. Aún más arriba vuelve a cesar. Desde 11 km el aire ya no se enfría, solo se enrarece, y la recta se aplana: en aire estándar del todo seco la franja va de 10,2 a 13,8 km con un rendimiento del 30 %.",
+        "frugal": "Así, los motores más ahorradores trazan rayas más a menudo. Si el rendimiento sube del 30 al 50 %, en el modelo empiezan 670 m más abajo.",
+        "weather": "La raya también dice algo del aire: si desaparece pronto, es seco. Si se queda, está saturado sobre hielo. Los aviones de línea pasan cerca del 15 % de su tiempo de vuelo en un aire así.",
+        "link_mirror": "El mismo límite, en un cristal frío:",
+        "link_engine": "Cómo el calor del motor se convierte en empuje:"
+      },
+      "symbols": {
+        "e": "Presión de vapor en la mezcla",
+        "eL": "Presión de vapor en el aire",
+        "G": "Presión de vapor que llega con cada grado",
+        "T": "Temperatura de la mezcla",
+        "TL": "Temperatura del aire",
+        "E": "Agua de un kilogramo de combustible, 1,223",
+        "p": "Presión del aire",
+        "cp": "Calor para calentar 1 kg de aire 1 °C, 1004",
+        "eps": "Masa de una molécula de agua frente a la media del aire, 0,622",
+        "Q": "Calor de un kilogramo de combustible, 43,2 millones",
+        "eta": "Rendimiento: parte del calor que hace avanzar el avión",
+        "eW": "Presión de vapor con la que el aire está saturado sobre agua",
+        "TB": "Temperatura en la que la recta toca la curva",
+        "N": "Aire mezclado con los gases de un kilogramo de combustible",
+        "t": "Tiempo desde el motor"
+      }
+    },
+    "checks": {
+      "cases": {
+        "contrail": {
+          "low_wet": {
+            "title": "Rayas en aire saturado: desde 8,2 km",
+            "setting": "Atmósfera estándar, 100 % de humedad, A con un rendimiento del 30 %.",
+            "reads": "La altura desde la que A traza una raya.",
+            "why": "Comprueba el límite en el aire más húmedo. La fuente indica 8,2 km, el modelo da 8,24 km, se permite el 1 %."
+          },
+          "low_dry": {
+            "title": "Rayas en aire del todo seco: desde 10,2 km",
+            "setting": "Atmósfera estándar, 0 % de humedad, A con un rendimiento del 30 %.",
+            "reads": "La altura desde la que A traza una raya.",
+            "why": "Comprueba el mismo límite en el otro extremo. El modelo da 10,19 km, se permite el 0,5 %."
+          },
+          "apart": {
+            "title": "Rendimientos del 23 y el 31 %: 200 m",
+            "setting": "Atmósfera estándar, 40 % de humedad.",
+            "reads": "Cuánto más abajo empieza B que A.",
+            "why": "Comprueba el efecto del rendimiento. El valor de la fuente está redondeado y no indica la humedad. El modelo da 212 m, se permite el 8 %."
+          },
+          "future": {
+            "title": "Rendimientos del 30 y el 50 %: 700 m",
+            "setting": "Atmósfera estándar, 40 % de humedad.",
+            "reads": "Cuánto más abajo empieza B que A.",
+            "why": "Comprueba un gran paso en el rendimiento. La fuente dice «unos 700 m», el modelo da 670 m, se permite el 8 %."
+          },
+          "slope": {
+            "title": "La recta a 11 km: 1,477 Pa/K",
+            "setting": "Altura de 11 km, A con un rendimiento del 30 %.",
+            "reads": "Lo empinada que es la recta de A. De ella depende cuánto frío hace falta.",
+            "why": "Comprueba la pendiente a mano, con la presión del aire de la tabla.",
+            "step": "1,223 · 22 632 · 1004 / (0,622 · 43 200 000 · 0,7) = 1,477."
+          },
+          "gone": {
+            "title": "Desaparecida tras 4,1 s en aire seco",
+            "setting": "Altura de 11 km, −56,5 °C, 0 % de humedad, A con un rendimiento del 30 %.",
+            "reads": "Cuándo ha desaparecido la raya de A.",
+            "why": "Comprueba el final de la raya con otra fórmula para la presión de vapor sobre hielo, la de Murphy y Koop. Se permite el 1 %.",
+            "step": "Sin vapor en el aire la raya acaba donde G · ΔT iguala la presión de vapor sobre hielo. Ese ΔT por tanteo; el tiempo, con la dilución medida: 4,07 s."
+          }
+        }
+      },
+      "symbols": {
+        "contrail_z": "Altura",
+        "contrail_TG": "Aire más cálido en el que se forma una raya",
+        "contrail_U": "Humedad del aire sobre agua",
+        "contrail_dz": "Cuánto más abajo empieza el más ahorrador",
+        "contrail_etas": "Rendimientos de los dos",
+        "contrail_eE": "Presión de vapor con la que el aire está saturado sobre hielo",
+        "contrail_dT": "Cuánto más cálida que el aire es aún la mezcla",
+        "contrail_G": "Presión de vapor que llega con cada grado",
+        "contrail_TL": "Temperatura del aire",
+        "contrail_Q": "Calor de un kilogramo de combustible, 43,2 millones",
+        "contrail_cp": "Calor para calentar 1 kg de aire 1 °C, 1004",
+        "contrail_eta": "Rendimiento: parte del calor que hace avanzar el avión",
+        "contrail_E": "Agua de un kilogramo de combustible, 1,223",
+        "contrail_p": "Presión del aire",
+        "contrail_eps": "Masa de una molécula de agua frente a la media del aire, 0,622",
+        "contrail_t": "Tiempo desde el motor"
+      }
+    }
+  }
+}

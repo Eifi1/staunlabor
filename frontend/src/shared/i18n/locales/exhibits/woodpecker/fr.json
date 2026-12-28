@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "woodpecker": {
+      "at": {
+        "bird": "Un pic noir frappe un tronc. Sa tête arrive à 3,8 m/s, le bec entre de 9 mm dans le bois et, après 3,7 ms, la tête est arrêtée. Vous voyez un de ces coups de côté, mille fois ralenti.",
+        "brains": "Dessous, deux cerveaux dans le même coup : celui de l’oiseau et un cerveau humain. La couleur montre de combien la pression y monte et y descend. Et vous pouvez donner au pic ce qu’on lui prête souvent : un amortisseur entre le bec et le cerveau."
+      },
+      "view_peck": "La tête d’un pic vue de côté, le bec dans le tronc coupé",
+      "view_brains": "Deux cerveaux à la même échelle, celui de l’oiseau et un cerveau humain, colorés selon la pression",
+      "view_slowing": "Le freinage de la tête au cours du temps, avec le seuil humain",
+      "view_length": "Le freinage qu’un cerveau supporte selon sa longueur, avec les coups les plus durs de trois espèces de pics",
+      "scene": {
+        "hole": "Trou",
+        "bird": "Oiseau",
+        "human": "Humain",
+        "of_threshold": "du seuil",
+        "major": "Pic épeiche",
+        "pileatus": "Grand pic",
+        "martius": "Pic noir"
+      },
+      "chart": {
+        "time": "Temps",
+        "slowing": "Freinage (g)",
+        "length": "Longueur du cerveau (mm)",
+        "caption": "Le freinage jusqu’à l’arrêt de la tête ; le point est l’instant du dessin. La ligne horizontale est le seuil humain de commotion cérébrale. Avec un amortisseur, la ligne en tirets montre le même coup avec une tête rigide."
+      },
+      "play": {
+        "title": "Un coup, mille fois ralenti",
+        "hint": "« Frapper » lance la tête contre le tronc. Les boutons lui donnent un crâne rigide ou un amortisseur, les curseurs changent la vitesse, le bois et le cerveau. Au repos, le dessin montre le point le plus profond.",
+        "strike": "Frapper",
+        "caption": "Le tronc est coupé. En haut : la profondeur du trou, le freinage et le temps depuis le contact. Le ressort en zigzag est l’amortisseur. La tête et le bec sont toujours dessinés de la même taille, quelle que soit la longueur choisie pour le cerveau.",
+        "brains_caption": "Les deux cerveaux à la même échelle et dans le même coup. Le coup vient de la gauche : là, la pression monte ; à droite, elle descend d’autant. Plus la couleur est forte, plus le seuil est proche ; au-delà de 100 %, elle n’augmente plus.",
+        "heads": {
+          "stiff": "Tête rigide",
+          "cushion": "Avec amortisseur",
+          "as_deep": "Amorti, même trou"
+        },
+        "speed_ms": "Vitesse à l’impact",
+        "speed_ms_hint": "moyenne des pics noirs filmés : 3,8 m/s",
+        "give_mm": "L’amortisseur cède",
+        "give_mm_hint": "zéro, c’est une tête rigide",
+        "give_unit": "mm pour 100 N",
+        "brain_mm": "Longueur du cerveau de l’oiseau",
+        "brain_mm_hint": "pic épeiche 23 mm, grand pic 28 mm, pic noir 33 mm, humain 151 mm ; ne change que la pression, pas la tête",
+        "wood_kn_m": "Raideur du bois",
+        "wood_kn_m_hint": "13 kN/m : chaque millimètre de plus demande 13 N de plus",
+        "slowing": "Freinage maximal",
+        "force": "Force maximale",
+        "depth": "Profondeur du trou",
+        "squeeze": "Amortisseur comprimé de",
+        "wood_share": "Énergie qui va dans le bois",
+        "pressure": "Pression dans le cerveau de l’oiseau, plus et moins",
+        "longest": "Longueur de cerveau qui atteint le seuil",
+        "status": {
+          "stiff": "La tête s’arrête en {{stop}} ms, freinée jusqu’à {{slowing}} g. Dans le cerveau de {{brain}} mm, la pression monte à {{share}} % du seuil ; dans un cerveau humain, ce serait {{human}} %. Le trou a {{depth}} mm de profondeur.",
+          "cushion": "La tête s’arrête en {{stop}} ms, freinée jusqu’à {{slowing}} g. Dans le cerveau de {{brain}} mm, la pression monte à {{share}} % du seuil ; dans un cerveau humain, ce serait {{human}} %. Le trou a {{depth}} mm de profondeur ; à cette vitesse, une tête rigide irait à {{stiff}} mm."
+        }
+      },
+      "model": {
+        "intro": "Dans le modèle, la tête est une seule masse de 72 g. Le bois résiste d’autant plus que le bec est enfoncé : 13 N de plus à chaque millimètre. C’est la valeur que l’étude de Van Wassenbergh et d’autres (2022) donne pour son pic noir, et cette page suit cette étude.",
+        "stop": "Le freinage maximal croît avec la vitesse et avec la racine de la raideur du bois. La durée de l’arrêt ne dépend pas de la vitesse.",
+        "hole": "Au point le plus profond, seule la force du bois retient la tête. Plus le trou est profond, plus le freinage est donc fort.",
+        "numbers": "À 3,8 m/s, cela donne 3,7 ms, 1615 m/s² ou 165 g, 116 N et un trou de 8,9 mm. La simulation plus détaillée de l’étude donne 1700 m/s² et 9,05 mm. Deux fois plus vite, ou dans un bois quatre fois plus raide : deux fois plus de freinage.",
+        "pressure": "Le cerveau est ici de l’eau dans une boîte fermée. Du côté du coup, la pression monte de p ; du côté opposé, elle descend d’autant. Elle croît avec le freinage et avec la longueur dans le sens du coup.",
+        "threshold": "Pour un cerveau humain, l’étude calcule à 1350 m/s² une pression de 103 kPa devant et de −101 kPa derrière. C’est son seuil de commotion cérébrale, pour un coup d’environ 4 ms. La longueur de 151 mm du modèle en découle, et de même les données de l’étude donnent 23, 28 et 33 mm pour les trois espèces de pics. Le seuil est une estimation, et un cerveau supporte mieux les coups brefs que les coups longs.",
+        "cushion": "Un amortisseur cède de C à chaque newton. Le bois et l’amortisseur, l’un derrière l’autre, agissent comme un seul ressort plus souple, de raideur K ; dans la première formule, il prend la place de k.",
+        "faster": "Voici la vitesse qu’il faut à une tête avec amortisseur pour que le trou soit aussi profond.",
+        "same": "Alors les deux effets s’annulent : le freinage redevient le même que sans amortisseur. Seul le travail de l’oiseau a augmenté, de 65 % avec 5 mm pour 100 N ; le surplus reste dans l’amortisseur.",
+        "to_hammernail": "Le même calcul avec un marteau et un clou :",
+        "to_airbag": "Là où une longue distance de freinage aide vraiment :"
+      },
+      "computed": {
+        "closed": "Jusqu’au point le plus profond, la tête bouge comme une masse au bout d’un ressort, pendant un quart d’oscillation. La solution est une sinusoïde, donnée par une formule ; la page n’a pas besoin de pas de temps.",
+        "system": "Plus la tête a avancé depuis le contact, plus elle est freinée.",
+        "fitted": "Un nombre est ajusté : les 72 g, pour que l’arrêt dure 3,7 ms comme dans l’étude. La profondeur du trou, le freinage et la vitesse avec amortisseur en découlent d’eux-mêmes et s’écartent de 1 à 5 % de ceux de l’étude.",
+        "left_out": "Laissés de côté : le cou, qui continue de pousser et tourne ; la masse propre du bec ; la rotation et le mouvement latéral du cerveau ; de nombreux coups à la suite ; et la façon dont le bec ressort. C’est pourquoi l’horloge s’arrête au point le plus profond."
+      },
+      "sweet": {
+        "answer": "Parce que son cerveau est court, dit l’étude que suit cette page. Quand la tête s’arrête, le cerveau appuie sur sa propre extrémité avant, et plus il est long, plus il y a de masse qui appuie là. Dans le modèle, un cerveau humain atteint le seuil de commotion cérébrale à 138 g. Un cerveau de 33 mm n’a la même pression qu’à 630 g. Le coup le plus dur filmé d’un pic noir était de 377 g.",
+        "caption": "La courbe montre à quel freinage un cerveau de cette longueur atteint la pression du seuil humain. Les coups les plus durs filmés sont tous dessous : pic épeiche 452 g, grand pic 294 g, pic noir 377 g. C’est 50, 39 et 60 % de la pression.",
+        "cushion": "On a longtemps pris l’os spongieux derrière le bec pour un amortisseur. Mais dans les films, l’œil, placé juste devant le cerveau, était freiné pratiquement aussi fort que le bec, chez certains oiseaux même plus fort. Dans ce modèle, un amortisseur n’apporterait rien non plus : s’il cède de 5 mm pour 100 N, le freinage passe de 165 à 128 g, mais le trou de 8,9 à 7,0 mm. Pour le même trou, l’oiseau doit frapper à 4,9 m/s, et retrouve ses 165 g.",
+        "open": "Cela ne montre pas que le martèlement ne laisse aucune trace. On compare avec un seuil pour un seul coup chez l’humain. Une autre étude (Farah et d’autres, 2018) a trouvé dans des cerveaux de pics des dépôts de la protéine tau ; sont-ils pathologiques ? Selon elle, on ne le sait pas.",
+        "to_scaling": "Ce que la taille change encore chez les animaux :"
+      },
+      "symbols": {
+        "a": "freinage maximal",
+        "v": "vitesse à l’impact",
+        "m": "masse de la tête",
+        "k": "raideur du bois",
+        "K": "raideur du bois et de l’amortisseur ensemble",
+        "C": "souplesse de l’amortisseur",
+        "t": "durée jusqu’à l’arrêt",
+        "d": "profondeur du trou",
+        "vC": "vitesse avec amortisseur pour le même trou",
+        "p": "pression au bout du cerveau",
+        "rho": "masse volumique de l’eau",
+        "L": "longueur du cerveau dans le sens du coup",
+        "x": "chemin de la tête depuis le contact",
+        "time": "temps"
+      }
+    },
+    "checks": {
+      "cases": {
+        "woodpecker": {
+          "hole": {
+            "title": "Trou : 9 mm",
+            "setting": "Pic noir, 3,8 m/s, bois de 13 kN/m, tête rigide.",
+            "reads": "Van Wassenbergh et d’autres : dans leur simulation, le bec entre de 9,05 mm.",
+            "why": "Vérifie la profondeur du trou avec la simulation plus détaillée de l’étude. Celle-ci a en plus un cou qui tourne et continue de pousser."
+          },
+          "slowing": {
+            "title": "Freinage : 1700 m/s²",
+            "setting": "Pic noir, 3,8 m/s, bois de 13 kN/m, tête rigide.",
+            "reads": "Van Wassenbergh et d’autres : avec 13 000 N/m, leur modèle atteint un freinage maximal de 1,7·10³ m/s² et une durée de 3,7 ms.",
+            "why": "Vérifie le freinage maximal. La masse n’est ajustée qu’à la durée, pas au freinage."
+          },
+          "cushion": {
+            "title": "Amorti, même trou : 4,83 m/s",
+            "setting": "Amortisseur de 5 mm pour 100 N, soit 20 000 N/m ; bois de 13 kN/m.",
+            "reads": "Van Wassenbergh et d’autres : avec un ressort de 20 000 N/m, il faut à la tête 4,83 au lieu de 3,80 m/s pour un trou aussi profond.",
+            "why": "Vérifie de combien une tête avec amortisseur doit être plus rapide."
+          },
+          "hardest": {
+            "title": "Coup le plus dur : 60 % du seuil",
+            "setting": "8,7 m/s, ce qui donne 3697 m/s² dans le modèle ; cerveau de 33 mm.",
+            "reads": "Van Wassenbergh et d’autres : au coup le plus dur du pic noir, 3697 m/s², ce serait 60 % de la pression humaine.",
+            "why": "Vérifie la pression dans le cerveau. Les 33 mm se lisent aussi avec la barre d’échelle de la figure 4 de l’étude."
+          },
+          "seventh": {
+            "title": "Sept fois plus court : environ 1000 g",
+            "setting": "Cerveau de 21,6 mm, un septième de 151 mm.",
+            "reads": "Van Wassenbergh et Mielke : le cerveau du pic est environ sept fois moins long que celui de l’humain ; son seuil serait de 7 × 135 g, soit environ 1000 g.",
+            "why": "Vérifie combien de freinage en plus supporte un cerveau plus court. La source arrondit 945 à 1000."
+          },
+          "same": {
+            "title": "Même trou, même freinage",
+            "setting": "Amortisseur de 5 mm pour 100 N, 4,88 m/s, bois de 13 kN/m.",
+            "reads": "Van Wassenbergh et d’autres : si des têtes amorties frappent assez vite pour que le trou soit aussi profond, le cerveau n’est pas mieux protégé.",
+            "why": "Vérifie que l’amortisseur n’apporte rien au cerveau si le trou doit être aussi profond.",
+            "step": "L’amortisseur rend le ressort 1 + 13/20 = 1,65 fois plus souple et demande une vitesse √1,65 fois plus grande. Dans le freinage, les deux s’annulent : 3,8 · √(13 000/0,072) = 1615 m/s²."
+          }
+        }
+      },
+      "symbols": {
+        "woodpecker_v": "vitesse à l’impact",
+        "woodpecker_m": "masse de la tête",
+        "woodpecker_k": "raideur du bois",
+        "woodpecker_a": "freinage maximal",
+        "woodpecker_C": "souplesse de l’amortisseur",
+        "woodpecker_L": "longueur du cerveau dans le sens du coup",
+        "woodpecker_d": "profondeur du trou",
+        "woodpecker_vC": "vitesse avec amortisseur pour le même trou",
+        "woodpecker_p": "pression au bout du cerveau",
+        "woodpecker_aH": "seuil humain",
+        "woodpecker_LH": "longueur du cerveau humain",
+        "woodpecker_aL": "seuil pour un cerveau de longueur L",
+        "woodpecker_pH": "pression dans le cerveau humain à son seuil"
+      }
+    }
+  }
+}

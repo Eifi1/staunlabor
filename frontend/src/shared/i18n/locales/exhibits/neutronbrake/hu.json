@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "neutronbrake": {
+      "at": {
+        "neutron": "Egy neutron, az atommagok elektromos töltés nélküli építőköve, átrepül egy anyagon, és egyik atommagnak ütközik a másik után. Frissen, egy maghasadásból kilépve mintegy 20 000 km/s-mal száguld.",
+        "page": "Itt Ön választja ki az atommagot, és ütközésről ütközésre figyelheti, mi történik. Az ólomról a neutron majdnem olyan gyorsan pattan vissza, ahogy jött. A közönséges hidrogén magja szinte pontosan olyan nehéz, mint a neutron: ha az középen találja el, a neutron megáll, és a mag repül tovább helyette."
+      },
+      "view_hit": "Egy neutron atommagnak ütközik",
+      "view_journey": "A neutron energiája minden ütközés után",
+      "view_transfer": "Az átadott energia aránya a mag tömege szerint",
+      "play": {
+        "title": "Ütközésről ütközésre",
+        "hint": "Ütköztesse a neutront hidrogénnel, aztán ólommal. Utána célozzon Ön: pontosan a közepébe.",
+        "again": "Új neutron",
+        "end": "A végére",
+        "nucleus": "Atommag (tömeg, neutron = 1)",
+        "nuclei": {
+          "hydrogen": "Hidrogén (1)",
+          "deuterium": "Nehézhidrogén (2)",
+          "carbon": "Szén (12)",
+          "oxygen": "Oxigén (16)",
+          "lead": "Ólom (207)"
+        },
+        "way": "Hogyan talál a neutron",
+        "way_chance": "Véletlenül",
+        "way_aimed": "Célozva",
+        "offset": "Távolság a középtől",
+        "offset_hint": "A 0 pontosan a közepét találja el; 1-nél a két golyó már csak súrolná egymást. Célozva minden ütközés egyforma, amire a valóságban senki sem képes.",
+        "hits": "Ütközések eddig",
+        "hits_hint": "Húzza el, ha ütközéseket akar átugrani.",
+        "loss_tile": "Veszteség ütközésenként, átlagosan",
+        "loss_aimed_tile": "Veszteség ütközésenként",
+        "total_tile": "E neutron ütközései a végéig",
+        "mean_tile": "Ütközések sok neutron átlagában",
+        "status": {
+          "start": "Még nem volt ütközés: {{energy}}, {{speed}} km/s. Ennyi ütközés kell még e neutronnak a végéig: {{total}}.",
+          "flying": "{{hits}}. ütközés után a(z) {{total}} közül: {{energy}}, {{speed}} km/s. Ez a kezdeti sebesség {{share}} %-a.",
+          "thermal": "A(z) {{hits}}., utolsó ütközés után: {{energy}}, {{speed}} km/s. A neutron most már lefékezettnek számít: nincs több energiája, mint ami egy szoba melegéhez illik.",
+          "stopped": "Egyetlen ütközés, és a neutron megáll. Minden energiája most az ugyanolyan nehéz magé."
+        }
+      },
+      "scene": {
+        "before": "Előtte",
+        "after": "Utána",
+        "neutron": "Neutron",
+        "nucleus": "Atommag:",
+        "caption": "Szaggatott a neutron útja az ütközés előtt, folytonosak az utána következő utak, mind ugyanannyi időn át: minél rövidebb a nyom, annál lassabb a mozgás. Minden ütközés előtt a neutron újra ugyanolyan gyorsnak látszik, akármilyen lassú már. Minél nehezebb a mag, annál nagyobb a golyó; az atommagok nem így néznek ki."
+      },
+      "journey": {
+        "hits": "Ütközések",
+        "warm": "Szobameleg: 0,025 eV",
+        "caption": "E neutron energiája minden ütközés után; felfelé minden vonal ezerszer több. Halvány, ami még hátravan. Szaggatott: hogyan csökken sok neutron átlagában. A skála 0,001 eV-nál véget ér; ami az alatt van, az alján áll.",
+        "caption_aimed": "E neutron energiája minden ütközés után; felfelé minden vonal ezerszer több. Halvány, ami még hátravan. Célozva minden ütközés ugyanakkora részt vesz el. A skála 0,001 eV-nál véget ér; az álló neutron is ott látszik."
+      },
+      "transfer": {
+        "lost": "Egy ütközésben átadott energia",
+        "mass": "Az atommag tömege (neutron = 1)",
+        "caption": "Folytonos: középen eltalálva. Szaggatott: átlagosan, ha a véletlen talál. H hidrogén, D nehézhidrogén, C szén, O oxigén, Pb ólom. A hidrogénénél könnyebb atommag nincs; a bal oldali rész golyókra érvényes."
+      },
+      "sweet": {
+        "equal": "Nem az számít, hogy a mag nehéz legyen, hanem hogy ugyanolyan nehéz. Csak akkor vehet el egy ütközés mindent a neutrontól. Egy százszor nehezebb partner ugyanolyan keveset vesz el tőle, mint egy százszor könnyebb, legfeljebb 4 %-ot.",
+        "why": "A nagyon nehéz mag alig mozdul; a neutron úgy pattan le róla, mint labda a falról. A nagyon könnyű partner elszökken, és csak keveset vihet magával. Ha egyforma nehezek, szerepet cserélnek, mint két biliárdgolyó: az egyik megáll, a másik továbbgurul.",
+        "count": "Ebben a modellben átlagosan ennyi ütközés kell egy neutronnak, amíg lefékeződik: hidrogénen 19, nehézhidrogénen 26, szénen 116, oxigénen 152, ólmon 1890."
+      },
+      "model": {
+        "push": "Rugalmas ütközésnél a kettő együttes lendülete és mozgási energiája változatlan marad. Hogy ebből mennyit ad át a neutron, csak két dologtól függ: milyen nehéz a mag, és milyen közel a közepéhez találja el.",
+        "kept": "Energiájának ekkora részét tartja meg a neutron: a legkevesebbet, ha középen talál (b = 0), az egészet, ha csak súrol (b = 1). Egyenlő tömegnél α nulla, ólomnál 0,98.",
+        "chance": "Egy anyagban senki sem céloz. A neutron a mag korongjának minden pontját egyforma eséllyel találja el, így nulla és a lehető legnagyobb között minden veszteség egyformán valószínű.",
+        "mean": "Átlagosan a lehető legnagyobb veszteség fele megy el: hidrogénen az energia 50 %-a, szénen 14 %-a, ólmon alig 1 %-a.",
+        "water": "A víz tehát a hidrogénje miatt fékez: háromból két atomja az. Az oxigénmagok ütközésenként átlagosan csak 11 %-ot vesznek el a neutrontól. A paraffinban és sok műanyagban is sok a hidrogén.",
+        "real": "A valóságban egy nehéz mag nem ennyire tehetetlen. A gyors neutron gerjesztheti, és így jóval több energiát veszíthet, mint puszta visszapattanással. Ha ehhez már túl lassú, csak a visszapattanás marad.",
+        "caught": "A lefékezett nem azt jelenti, hogy eltűnt: a lassú neutron is tovább repül, amíg egy mag be nem fogja. És ez az oldal ütközéseket számol, nem centimétereket; hogy kettő között mennyit repül, anyagonként más.",
+        "to_cradle": "Egyforma nehéz golyók, amelyek mindent továbbadnak:",
+        "to_reactor": "Mit csinálnak a neutronok egy reaktorban:",
+        "to_shielding": "Másfajta sugárzás ellen az ólom igenis segít:"
+      },
+      "computed": {
+        "system": "Itt nincs differenciálegyenlet, csak egyik számítás a másik után: minden ütközés a megmaradó résszel szorozza az energiát. A b² értékét a véletlen egyenletesen húzza 0 és 1 között. A számolás 2 MeV-tól legfeljebb 0,025 eV-ig tart, a nyolcvanmilliomod részéig.",
+        "decrement": "Mivel a részek szorzódnak, logaritmussal számolunk: ξ az, amennyivel az energia logaritmusa ütközésenként átlagosan csökken. Hidrogénre (α = 0) ξ = 1, ólomra 0,0096.",
+        "count": "N a szokásos képlet; hidrogénre 18,2-t ad. Átlagosan kicsit több kell, mert az utolsó ütközés többnyire túllő a célon: 19,2. A többlet itt sosem több egy ütközésnél.",
+        "halving": "Egy csapda: hidrogénen egy ütközés átlagosan felezi az energiát, és mintegy 26 felezés elég volna. Mégis átlagosan 19 ütközés is elég, mert néhány telitalálat szinte mindent elvesz, és sok másikat megtakarít.",
+        "drawn": "A sima golyó csak kép. Valódi magoknál a legnagyobbig minden veszteség addig egyformán valószínű, amíg a neutron a közös tömegközéppontból nézve minden irányba egyforma gyakran pattan. Az oldal ezt minden energián felteszi. A tömegek egész neutrontömegre vannak kerekítve.",
+        "left_out": "Kimaradt: hogy a neutron gerjeszthet nehéz magokat és befogódhat, hogy a magok maguk is mozognak, ami az út végén számít, és hogy a víz hidrogénje molekulákban kötött."
+      },
+      "symbols": {
+        "energies": "a neutron energiája az ütközés előtt és után",
+        "E": "a neutron energiája az ütközés előtt",
+        "b": "távolság a középtől, 0-tól 1-ig (1: súrolás)",
+        "alpha": "az energia legkisebb része, ami megmaradhat",
+        "A": "a mag tömege neutrontömegben",
+        "loss": "ütközésenként átlagosan elvesztett energia",
+        "xi": "ln E átlagos csökkenése ütközésenként",
+        "N": "az ütközések száma a szokásos képlet szerint",
+        "mean": "az ütközések száma sok neutron átlagában",
+        "ends": "energia az induláskor és a célnál"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "neutronbrake_E": "a neutron energiája az ütközés előtt",
+        "neutronbrake_A": "a mag tömege neutrontömegben",
+        "neutronbrake_loss": "ütközésenként átlagosan elvesztett energia",
+        "neutronbrake_xi": "ln E átlagos csökkenése ütközésenként",
+        "neutronbrake_N": "az ütközések száma a szokásos képlet szerint",
+        "neutronbrake_mean": "az ütközések száma sok neutron átlagában",
+        "neutronbrake_ends": "energia az induláskor és a célnál",
+        "neutronbrake_v": "a neutron sebessége az ütközés előtt és után",
+        "neutronbrake_speed": "a neutron sebessége",
+        "neutronbrake_joule": "a neutron energiája (0,025 eV = 4,0·10⁻²¹ J)",
+        "neutronbrake_m": "a neutron tömege"
+      },
+      "cases": {
+        "neutronbrake": {
+          "kick": {
+            "title": "Vissza az ólomról",
+            "setting": "Ólom, középre célozva, egy ütközés.",
+            "reads": "A mag 207-szer olyan nehéz. A neutron megtartja sebessége 206/208 részét, 99 %-át, és visszarepül.",
+            "why": "Az ütközést a két, középen találkozó golyó képletén ellenőrzi. Csak a nagyságot: a neutron visszafordul."
+          },
+          "half": {
+            "title": "A fele a hidrogénen",
+            "setting": "Hidrogén, véletlenül eltalálva.",
+            "reads": "A neutron átlagosan energiája felét veszíti el.",
+            "why": "Az átlagos veszteséget az MIT előadásán ellenőrzi, amely az egyenletes eloszlásból kapja."
+          },
+          "hydrogen": {
+            "title": "18 ütközés hidrogénen",
+            "setting": "Hidrogén, véletlenül eltalálva; a szokásos képlet.",
+            "reads": "2 MeV-tól 0,025 eV-ig: ln 80 000 000 = 18,2, osztva ξ = 1-gyel.",
+            "why": "A szokásos ütközésszámot a Wikipédia táblázatán ellenőrzi, amely egész ütközéseket ad."
+          },
+          "carbon": {
+            "title": "114 ütközés szénen",
+            "setting": "Szén, véletlenül eltalálva; a szokásos képlet.",
+            "reads": "A = 12 esetén ξ = 0,158, és 18,2 osztva 0,158-cal 115,3.",
+            "why": "A ξ képletét ellenőrzi. A táblázat ξ = 0,1589-cel számol, ezért jó egy ütközéssel kevesebbet kap."
+          },
+          "slow": {
+            "title": "A cél sebességként",
+            "setting": "Pontosan 0,025 eV-os neutron. Nincs mit beállítani.",
+            "reads": "Az energiából és a tömegből adódik a sebesség: 2,19 km/s.",
+            "why": "Az energia átszámítását ellenőrzi sebességre, ahogy az állapotsorban áll."
+          },
+          "mean": {
+            "title": "Eggyel több a szokásosnál",
+            "setting": "Hidrogén, véletlenül eltalálva, sok neutron átlagában.",
+            "reads": "Az ln 80 000 000 = 18,2-höz pontosan egy ütközés adódik: 19,2.",
+            "why": "A szokásos képlethez járó többletet ott ellenőrzi, ahol kézzel is kiszámítható.",
+            "step": "Egyenlő tömegnél E′/E egyenletesen oszlik el 0 és 1 között. Ekkor az ütközések, sorban az ln E tengelyre jelölve, véletlen eseményekként hullanak, egységenként átlagosan egy. A cél felett tehát átlagosan 18,2 van, és ehhez jön az az ütközés, amely alá visz."
+          }
+        }
+      }
+    }
+  }
+}

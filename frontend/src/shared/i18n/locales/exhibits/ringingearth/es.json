@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "ringingearth": {
+      "at": {
+        "globe": "Tiene delante un globo terráqueo, poco después de uno de los terremotos más fuertes jamás medidos. No tiembla solo donde se produjo: la esfera entera se estira y se comprime.",
+        "act": "Elija un tono y observe cómo oscila el globo con su forma. Después deje pasar los días, cambie el lugar de medida y detenga la rotación de la Tierra.",
+        "known": "Estas oscilaciones se midieron sin lugar a dudas por primera vez tras el gran terremoto de Chile de 1960. Tras el de Sumatra del 26 de diciembre de 2004 se pudo seguir un tono durante tres meses, hasta el siguiente gran terremoto en la zona."
+      },
+      "view_globe": "El globo terráqueo con la forma del tono elegido",
+      "view_record": "Con qué fuerza oscila el suelo en el lugar de medida durante los primeros 20 días",
+      "view_trick": "Cuánto queda de cada uno de los cuatro tonos al cabo de hasta 60 días",
+      "scene": {
+        "quake": "Terremoto",
+        "listener": "Lugar de medida",
+        "reach": "Oscilación en el lugar de medida",
+        "days": "Días tras el terremoto",
+        "left": "Lo que queda del tono"
+      },
+      "play": {
+        "title": "Golpear la Tierra",
+        "hint": "La Tierra acaba de recibir el golpe. Si mueve el tiempo a mano, la forma se queda quieta en el máximo de su oscilación.",
+        "caption": "Dos colores: dónde el suelo está más alto que en reposo y dónde más bajo. Línea discontinua: la Tierra en reposo. Las oscilaciones están exageradísimas: una completa se dibuja como un quinto del radio terrestre. Los signos huecos están en la cara oculta. A 6 h por s la imagen muestra solo los máximos.",
+        "caption_record": "Las oscilaciones están tan juntas que llenan una banda. El 100 % es la primera oscilación en el lugar del terremoto. Línea y punto: ahora.",
+        "tone": "Tono",
+        "tones": {
+          "football": "Balón de rugby, 54 min",
+          "pear": "Pera, 36 min",
+          "four": "Peonza, 26 min",
+          "breathing": "Respiración, 20 min"
+        },
+        "quake": "Terremoto",
+        "quakes": {
+          "sumatra": "Sumatra 2004",
+          "chile": "Chile 1960"
+        },
+        "earth": "La Tierra",
+        "earths": {
+          "turns": "gira",
+          "still": "está quieta"
+        },
+        "speeds": {
+          "600": "10 min por s",
+          "1800": "30 min por s",
+          "21600": "6 h por s"
+        },
+        "days": "Tiempo tras el terremoto",
+        "days_hint": "mueve el tiempo y lo detiene",
+        "days_unit": "días",
+        "lat_deg": "Lugar de medida: latitud",
+        "lat_deg_hint": "norte positivo, sur negativo; al principio, Zúrich",
+        "lon_deg": "Lugar de medida: longitud",
+        "lon_deg_hint": "este positivo, oeste negativo",
+        "period": "Una oscilación",
+        "heard": "Un millón de veces más rápido",
+        "half": "A la mitad tras",
+        "distance": "Del terremoto al lugar de medida",
+        "sound_hint": "los tonos, un millón de veces más rápidos; un día dura entonces 0,09 s",
+        "ring_one": "Este tono",
+        "ring_all": "Los cuatro",
+        "status": {
+          "here": "Tras {{d}} días: donde el tono es más fuerte queda el {{left}} % de la primera oscilación; en el lugar de medida, el {{here}} %.",
+          "still": "Tras {{d}} días: en el lugar de medida, el suelo está ahora casi quieto para este tono. Donde es más fuerte queda el {{left}} %.",
+          "everywhere": "Tras {{d}} días: en toda la Tierra queda el {{left}} % de la primera oscilación.",
+          "gone": "Tras {{d}} días: queda menos del 1 % de este tono."
+        }
+      },
+      "model": {
+        "intro": "Una campana solo puede oscilar con ciertas formas, cada una con su propia altura. A una esfera le pasa lo mismo. Un terremoto fuerte es el golpe que pone en marcha todas las formas a la vez; después, cada una oscila por su cuenta y se apaga.",
+        "tone": "La oscilación de un tono, como parte de la primera en el lugar del terremoto: el apagarse, la forma y la oscilación misma. Q dice con qué lentitud se apaga el tono; l cuenta las líneas en las que el suelo está quieto.",
+        "names": "Para l = 0 la forma es igual en todas partes: la Tierra entera crece y mengua, «respira». Para l = 2 se estira y se comprime como un balón de rugby. Los especialistas también hablan del modo de respiración y del modo del balón; pera y peonza son nombres nuestros para l = 3 y l = 4.",
+        "football": "La forma del tono más lento. Vale 1 en el lugar del terremoto y en el punto opuesto, y −0,5 en el anillo intermedio. A 54,7° y 125,3° vale cero: allí el suelo no sube ni baja.",
+        "turning": "Como la Tierra gira, el tono más lento son en realidad cinco tonos, muy juntos, entre 299,98 y 318,47 µHz. Juntos suenan como uno solo cuya forma se desplaza despacio hacia el oeste, de modo parecido al plano de un péndulo de Foucault en el hemisferio norte.",
+        "round": "Con separaciones iguales δ entre los cinco tonos, una vuelta dura 1/δ. Con 4,62 µHz son 60 horas. Por eso el tono crece y mengua en un mismo lugar.",
+        "pole": "En Zúrich la oscilación es así, tras 1,25 días, media vuelta, el 41 % de la primera en el lugar del terremoto, pero solo el 3 % tras 0,85 días. En los polos no se nota nada del desplazamiento, porque allí la forma solo gira alrededor del lugar de medida."
+      },
+      "computed": {
+        "solved": "Aquí todo son fórmulas cerradas; nada se calcula paso a paso. La forma que se desplaza se obtiene moviendo hacia el oeste, por el paralelo del terremoto, el punto alrededor del cual está dispuesta.",
+        "angle": "El ángulo entre el lugar de medida y el punto alrededor del cual está dispuesta la forma. Al principio ese punto es el lugar del terremoto.",
+        "half": "El tiempo hasta que solo queda la mitad de la oscilación: 4,2 días para el balón de rugby, 16,7 días para la respiración.",
+        "data": "Las alturas y Q vienen del modelo terrestre PREM, según la recopilación de Masters y Widmer de 1995. Tras el terremoto de 2004 se midieron para el balón de rugby 98 ± 6 horas hasta la mitad; en el modelo son 101. La respiración dura en las medidas algo más que en el modelo: Q = 5579 ± 140 en lugar de 5319. Los cinco tonos los leyó H. Weidner en registros de gravímetros. Que la forma se desplaza lo deducimos nosotros de sus separaciones casi iguales y del giro de la Tierra; el propio Weidner lo pone en duda.",
+        "chosen": "El golpe lo hemos elegido nosotros: recto hacia abajo, en un solo lugar, y todos los tonos empiezan con la misma fuerza. Un terremoto real se desliza en oblicuo a lo largo de una falla larga e impulsa cada tono de forma distinta.",
+        "left_out": "No aparecen miles de tonos más, entre ellos los que retuercen la Tierra. También otros tonos se dividen; lo mostramos solo en el más lento. Y no decimos cuánto se eleva el suelo en realidad."
+      },
+      "sweet": {
+        "answer": "Sí. Con un golpe bastante fuerte oscila la Tierra entera, solo que demasiado despacio para nuestros oídos. El más grave de sus tonos hace 309 oscilaciones en un millón de segundos. Un millón de veces más rápido serían 309 Hz, en plena voz de canto.",
+        "fading": "Como en una campana, los tonos se apagan a ritmos distintos. En este modelo todos empiezan con la misma fuerza. Tras 30 días queda menos del 1 % del balón de rugby, pero el 29 % de la respiración: en ella la roca casi solo se comprime y se cizalla poco, y así se pierde poca energía.",
+        "caption": "Cuatro tonos que en el modelo empiezan con la misma fuerza.",
+        "use": "La altura y el apagarse dependen de qué está hecha la Tierra por dentro. De tonos como estos procede el indicio más fuerte de que el núcleo interno de la Tierra es sólido.",
+        "churchbell": "Una campana que se oye de verdad, y la nota que no tiene:",
+        "quake": "Antes de que la Tierra oscile entera, la atraviesan ondas:",
+        "foucault": "También aquí se desplaza una oscilación porque la Tierra gira:"
+      },
+      "symbols": {
+        "u": "oscilación del suelo, como parte de la primera en el lugar del terremoto",
+        "f": "oscilaciones por segundo",
+        "t": "tiempo tras el terremoto",
+        "Q": "factor de calidad: cuanto mayor, más dura el tono",
+        "Pl": "forma del tono (polinomio de Legendre)",
+        "l": "número de líneas en las que el suelo está quieto",
+        "Delta": "ángulo, visto desde el centro de la Tierra, entre el lugar de medida y el centro de la forma",
+        "P2": "forma del tono más lento",
+        "TU": "tiempo en que la forma da una vuelta a la Tierra",
+        "delta": "separación entre uno de los cinco tonos y el siguiente",
+        "place": "latitud y longitud del lugar de medida",
+        "axis": "latitud y longitud del centro de la forma",
+        "half": "tiempo hasta que queda la mitad de la oscilación"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ringingearth": {
+          "slowest": {
+            "title": "El tono más lento: 53,9 minutos",
+            "setting": "Balón de rugby, terremoto de Sumatra, lugar de medida Zúrich.",
+            "reads": "Okal y Stein dan para este tono un periodo de 3232 s.",
+            "why": "Comprueba la altura del modelo terrestre con un valor que usaron los sismólogos para analizar el terremoto de 2004. Permitido: 0,1 %."
+          },
+          "breathing": {
+            "title": "La respiración: 20,5 minutos",
+            "setting": "Respiración, terremoto de Sumatra, lugar de medida Zúrich.",
+            "reads": "Okal y Stein dan para este tono un periodo de 1227 s.",
+            "why": "Comprueba el tono en el que la Tierra entera crece y mengua. Permitido: 0,1 %."
+          },
+          "half": {
+            "title": "El balón de rugby se apaga: la mitad tras 101 horas",
+            "setting": "Balón de rugby, 4 días después del terremoto de Sumatra.",
+            "reads": "Con cien medidas individuales, Weidner obtuvo 98,28 ± 5,60 horas hasta la mitad de la oscilación.",
+            "why": "Comprueba el apagarse con medidas posteriores al terremoto de 2004. Permitido: 5,7 %, el error de la medida."
+          },
+          "long": {
+            "title": "La respiración dura más: la mitad tras 16,7 días",
+            "setting": "Respiración, 17 días después del terremoto de Sumatra.",
+            "reads": "Okal y Stein midieron durante semanas Q = 5579 ± 140, con un periodo de 1227 s.",
+            "why": "Comprueba cuánto dura el tono más persistente; el modelo terrestre lo apaga algo demasiado deprisa. Permitido: 5 %, el doble del error de medida."
+          },
+          "turn": {
+            "title": "La forma se desplaza: una vuelta en 60 horas",
+            "setting": "Balón de rugby, 2,5 días después del terremoto de Sumatra, la Tierra gira.",
+            "reads": "En el registro de Estrasburgo, Weidner ve un patrón que se repite cada 60 ± 0,5 horas.",
+            "why": "Comprueba la duración de una vuelta, que resulta de las separaciones entre los cinco tonos, con el ritmo de un registro. Que la forma se desplace es nuestra interpretación; Weidner lo pone en duda. Permitido: 0,83 %, el error de ese dato."
+          },
+          "five": {
+            "title": "Cinco tonos sumados: −41 % en Zúrich",
+            "setting": "Balón de rugby, 1,25 días después del terremoto de Sumatra, lugar de medida Zúrich, la Tierra gira.",
+            "reads": "Weidner da las cinco alturas; Masters y Widmer, el apagarse; Wikipedia, la regla con la que la forma se compone de cinco partes.",
+            "why": "Comprueba si la única forma que se desplaza en la página equivale a cinco tonos fijos juntos. Permitido: 10⁻⁹.",
+            "step": "Cada uno de los cinco tonos m = −2 a 2 tiene su fuerza en el terremoto y en Zúrich, en total a = −0,155 para m = 0 y 0,043 y 0,171 para cada ±1 y ±2. Con separaciones iguales de 4,62 µHz se van desfasando durante 30 horas; sumados y ya debilitados dan −0,407."
+          }
+        }
+      },
+      "symbols": {
+        "ringingearth_T": "duración de una oscilación",
+        "ringingearth_f": "oscilaciones por segundo",
+        "ringingearth_Q": "factor de calidad: cuanto mayor, más dura el tono",
+        "ringingearth_half": "tiempo hasta que queda la mitad de la oscilación",
+        "ringingearth_round": "tiempo en que la forma da una vuelta a la Tierra",
+        "ringingearth_delta": "separación entre uno de los cinco tonos y el siguiente",
+        "ringingearth_u": "oscilación en el lugar de medida, como parte de la primera en el terremoto",
+        "ringingearth_t": "tiempo tras el terremoto",
+        "ringingearth_m": "número del tono, de −2 a 2",
+        "ringingearth_a": "fuerza de este tono en el lugar de medida",
+        "ringingearth_phi": "cuánto se adelanta este tono a los demás, como ángulo",
+        "ringingearth_lambda": "diferencia de longitud entre el terremoto y el lugar de medida, como ángulo"
+      }
+    }
+  }
+}

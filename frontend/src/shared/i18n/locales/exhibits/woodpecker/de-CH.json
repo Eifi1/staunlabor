@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "woodpecker": {
+      "at": {
+        "bird": "Ein Schwarzspecht hackt in einen Stamm. Sein Kopf kommt mit 3.8 m/s an, der Schnabel dringt 9 mm ins Holz, und nach 3.7 ms steht der Kopf still. Sie sehen einen solchen Schlag von der Seite, tausendmal verlangsamt.",
+        "brains": "Darunter liegen zwei Gehirne im selben Schlag: das des Vogels und ein menschliches. Die Farbe zeigt, wie weit der Druck darin steigt und sinkt. Und Sie können dem Specht einbauen, was man ihm oft nachsagt: ein Polster zwischen Schnabel und Gehirn."
+      },
+      "view_peck": "Ein Spechtkopf von der Seite, der Schnabel im aufgeschnittenen Stamm",
+      "view_brains": "Zwei Gehirne im selben Massstab, das des Vogels und ein menschliches, gefärbt nach dem Druck",
+      "view_slowing": "Die Bremsung des Kopfes über der Zeit, mit der Schwelle des Menschen",
+      "view_length": "Welche Bremsung ein Gehirn aushält, nach seiner Länge, mit den härtesten Schlägen von drei Spechtarten",
+      "scene": {
+        "hole": "Loch",
+        "bird": "Vogel",
+        "human": "Mensch",
+        "of_threshold": "der Schwelle",
+        "major": "Buntspecht",
+        "pileatus": "Helmspecht",
+        "martius": "Schwarzspecht"
+      },
+      "chart": {
+        "time": "Zeit",
+        "slowing": "Bremsung (g)",
+        "length": "Länge des Gehirns (mm)",
+        "caption": "Die Bremsung, bis der Kopf steht; der Punkt ist der Augenblick im Bild. Die waagrechte Linie ist die Schwelle des Menschen für eine Gehirnerschütterung. Mit Polster zeigt die gestrichelte Linie denselben Schlag mit steifem Kopf."
+      },
+      "play": {
+        "title": "Ein Schlag, tausendmal verlangsamt",
+        "hint": "«Hacken» lässt den Kopf gegen den Stamm fliegen. Die Knöpfe geben ihm einen steifen Schädel oder ein Polster, die Regler ändern Tempo, Holz und Gehirn. In Ruhe zeigt das Bild den tiefsten Punkt.",
+        "strike": "Hacken",
+        "caption": "Der Stamm ist aufgeschnitten. Oben stehen die Tiefe des Lochs, die Bremsung und die Zeit seit der Berührung. Die Zickzackfeder ist das Polster. Kopf und Schnabel sind immer gleich gross gezeichnet, wie lang das Gehirn auch eingestellt ist.",
+        "brains_caption": "Beide Gehirne im selben Massstab und im selben Schlag. Der Schlag kommt von links: Dort steigt der Druck, rechts sinkt er um gleich viel. Je kräftiger die Farbe, desto näher an der Schwelle; über 100 % wird sie nicht kräftiger.",
+        "heads": {
+          "stiff": "Steifer Kopf",
+          "cushion": "Mit Polster",
+          "as_deep": "Polster, gleiches Loch"
+        },
+        "speed_ms": "Tempo beim Aufprall",
+        "speed_ms_hint": "der gefilmte Schwarzspecht im Mittel: 3.8 m/s",
+        "give_mm": "Polster gibt nach",
+        "give_mm_hint": "null ist ein steifer Kopf",
+        "give_unit": "mm pro 100 N",
+        "brain_mm": "Länge des Vogelgehirns",
+        "brain_mm_hint": "Buntspecht 23 mm, Helmspecht 28 mm, Schwarzspecht 33 mm, Mensch 151 mm; ändert nur den Druck, nicht den Kopf",
+        "wood_kn_m": "Steifigkeit des Holzes",
+        "wood_kn_m_hint": "13 kN/m: jeder Millimeter tiefer braucht 13 N mehr",
+        "slowing": "Grösste Bremsung",
+        "force": "Grösste Kraft",
+        "depth": "Tiefe des Lochs",
+        "squeeze": "Polster zusammengedrückt um",
+        "wood_share": "Energie, die ins Holz geht",
+        "pressure": "Druck im Vogelgehirn, plus und minus",
+        "longest": "Gehirnlänge, die die Schwelle erreicht",
+        "status": {
+          "stiff": "Der Kopf steht nach {{stop}} ms, gebremst mit bis zu {{slowing}} g. Im Gehirn von {{brain}} mm steigt der Druck auf {{share}} % der Schwelle, in einem menschlichen wären es {{human}} %. Das Loch ist {{depth}} mm tief.",
+          "cushion": "Der Kopf steht nach {{stop}} ms, gebremst mit bis zu {{slowing}} g. Im Gehirn von {{brain}} mm steigt der Druck auf {{share}} % der Schwelle, in einem menschlichen wären es {{human}} %. Das Loch ist {{depth}} mm tief; ein steifer Kopf käme bei diesem Tempo auf {{stiff}} mm."
+        }
+      },
+      "model": {
+        "intro": "Im Modell ist der Kopf eine einzige Masse von 72 g. Das Holz hält umso stärker dagegen, je tiefer der Schnabel steckt: 13 N mehr mit jedem Millimeter. Diesen Wert hat die Studie von Van Wassenbergh und anderen (2022) für ihren Schwarzspecht, und ihr folgt diese Seite.",
+        "stop": "Die grösste Bremsung wächst mit dem Tempo und mit der Wurzel aus der Steifigkeit des Holzes. Wie lange das Anhalten dauert, hängt vom Tempo nicht ab.",
+        "hole": "Am tiefsten Punkt hält allein die Kraft des Holzes den Kopf auf. Je tiefer das Loch, desto stärker also die Bremsung.",
+        "numbers": "Mit 3.8 m/s sind das 3.7 ms, 1615 m/s² oder 165 g, 116 N und ein Loch von 8.9 mm. Die ausführlichere Simulation der Studie hat 1700 m/s² und 9.05 mm. Doppelt so schnell oder in viermal so steifes Holz: doppelte Bremsung.",
+        "pressure": "Das Gehirn ist hier Wasser in einem geschlossenen Kasten. Auf der Seite des Schlags steigt der Druck um p, gegenüber sinkt er um gleich viel. Er wächst mit der Bremsung und mit der Länge in Schlagrichtung.",
+        "threshold": "Für ein menschliches Gehirn rechnet die Studie bei 1350 m/s² mit 103 kPa vorn und −101 kPa hinten. Das ist ihre Schwelle für eine Gehirnerschütterung, bei einem Schlag von rund 4 ms. Daraus folgt im Modell die Länge von 151 mm, und ebenso folgen aus den Angaben der Studie 23, 28 und 33 mm für die drei Spechtarten. Die Schwelle ist eine Schätzung, und kürzere Schläge erträgt ein Gehirn besser als längere.",
+        "cushion": "Ein Polster gibt mit jedem Newton um C nach. Holz und Polster hintereinander wirken wie eine einzige, weichere Feder der Steifigkeit K; sie tritt in der ersten Formel an die Stelle von k.",
+        "faster": "So schnell muss ein Kopf mit Polster sein, damit das Loch gleich tief wird.",
+        "same": "Dann hebt sich beides auf: Die Bremsung ist wieder dieselbe wie ohne Polster. Mehr geworden ist nur die Arbeit des Vogels, bei 5 mm pro 100 N um 65 %; der Überschuss bleibt im Polster.",
+        "to_hammernail": "Dieselbe Rechnung mit Hammer und Nagel:",
+        "to_airbag": "Wo ein langer Bremsweg wirklich hilft:"
+      },
+      "computed": {
+        "closed": "Bis zum tiefsten Punkt bewegt sich der Kopf wie eine Masse an einer Feder, eine Viertelschwingung lang. Die Lösung ist eine Sinuskurve in geschlossener Form; die Seite braucht keine Zeitschritte.",
+        "system": "Je weiter der Kopf seit der Berührung gekommen ist, desto stärker wird er gebremst.",
+        "fitted": "Eine Zahl ist angepasst: die 72 g, und zwar so, dass das Anhalten 3.7 ms dauert wie in der Studie. Die Tiefe des Lochs, die Bremsung und das Tempo mit Polster ergeben sich dann von selbst und liegen 1 bis 5 % neben denen der Studie.",
+        "left_out": "Weggelassen: der Hals, der weiter schiebt und sich dreht; die eigene Masse des Schnabels; Drehung und seitliche Bewegung des Gehirns; viele Schläge nacheinander; und wie der Schnabel wieder herauskommt. Die Uhr hält darum am tiefsten Punkt an."
+      },
+      "sweet": {
+        "answer": "Weil sein Gehirn kurz ist, sagt die Studie, der diese Seite folgt. Hält der Kopf an, drückt das Gehirn auf sein eigenes vorderes Ende, und je länger es ist, desto mehr Masse drückt dort. Ein menschliches Gehirn erreicht die Schwelle für eine Gehirnerschütterung im Modell bei 138 g. Eines von 33 mm hat denselben Druck erst bei 630 g. Der härteste gefilmte Schlag eines Schwarzspechts hatte 377 g.",
+        "caption": "Die Kurve zeigt, bei welcher Bremsung ein Gehirn dieser Länge den Druck der menschlichen Schwelle erreicht. Die härtesten gefilmten Schläge liegen alle darunter: Buntspecht 452 g, Helmspecht 294 g, Schwarzspecht 377 g. Das sind 50, 39 und 60 % des Drucks.",
+        "cushion": "Den schwammigen Knochen hinter dem Schnabel hielt man lange für einen Stossdämpfer. In den Filmen wurde das Auge, das dicht vor dem Gehirn sitzt, aber praktisch gleich stark gebremst wie der Schnabel, bei einigen Vögeln sogar stärker. Ein Polster brächte in diesem Modell auch nichts: Gibt es pro 100 N um 5 mm nach, sinkt die Bremsung von 165 auf 128 g, das Loch aber von 8.9 auf 7.0 mm. Für das gleiche Loch muss der Vogel mit 4.9 m/s zuschlagen und hat seine 165 g wieder.",
+        "open": "Dass das Hämmern gar keine Spuren hinterlässt, ist damit nicht gezeigt. Verglichen wird mit einer Schwelle für einen einzelnen Schlag beim Menschen. Eine andere Studie (Farah und andere, 2018) fand in Spechtgehirnen Ablagerungen des Proteins Tau; ob sie krankhaft sind, ist nach ihr nicht bekannt.",
+        "to_scaling": "Was die Grösse bei Tieren sonst noch ändert:"
+      },
+      "symbols": {
+        "a": "grösste Bremsung",
+        "v": "Tempo beim Aufprall",
+        "m": "Masse des Kopfes",
+        "k": "Steifigkeit des Holzes",
+        "K": "Steifigkeit von Holz und Polster zusammen",
+        "C": "Nachgiebigkeit des Polsters",
+        "t": "Zeit bis zum Stillstand",
+        "d": "Tiefe des Lochs",
+        "vC": "Tempo mit Polster für dasselbe Loch",
+        "p": "Druck am Ende des Gehirns",
+        "rho": "Dichte von Wasser",
+        "L": "Länge des Gehirns in Schlagrichtung",
+        "x": "Weg des Kopfes seit der Berührung",
+        "time": "Zeit"
+      }
+    },
+    "checks": {
+      "cases": {
+        "woodpecker": {
+          "hole": {
+            "title": "Loch: 9 mm",
+            "setting": "Schwarzspecht, 3.8 m/s, Holz mit 13 kN/m, steifer Kopf.",
+            "reads": "Van Wassenbergh und andere: In ihrer Simulation dringt der Schnabel 9.05 mm ein.",
+            "why": "Prüft die Tiefe des Lochs gegen die ausführlichere Simulation der Studie. Sie hat dazu einen Hals, der sich dreht und weiter schiebt."
+          },
+          "slowing": {
+            "title": "Bremsung: 1700 m/s²",
+            "setting": "Schwarzspecht, 3.8 m/s, Holz mit 13 kN/m, steifer Kopf.",
+            "reads": "Van Wassenbergh und andere: Mit 13 000 N/m erreicht ihr Modell eine grösste Bremsung von 1.7·10³ m/s² und eine Dauer von 3.7 ms.",
+            "why": "Prüft die grösste Bremsung. Die Masse ist nur an die Dauer angepasst, nicht an die Bremsung."
+          },
+          "cushion": {
+            "title": "Polster, gleiches Loch: 4.83 m/s",
+            "setting": "Polster von 5 mm pro 100 N, das sind 20 000 N/m; Holz mit 13 kN/m.",
+            "reads": "Van Wassenbergh und andere: Mit einer Feder von 20 000 N/m braucht der Kopf 4.83 statt 3.80 m/s für ein gleich tiefes Loch.",
+            "why": "Prüft, wie viel schneller ein Kopf mit Polster sein muss."
+          },
+          "hardest": {
+            "title": "Härtester Schlag: 60 % der Schwelle",
+            "setting": "8.7 m/s, das gibt im Modell 3697 m/s²; Gehirn 33 mm.",
+            "reads": "Van Wassenbergh und andere: Beim härtesten Schlag des Schwarzspechts, 3697 m/s², wären es 60 % des Drucks beim Menschen.",
+            "why": "Prüft den Druck im Gehirn. Die 33 mm lassen sich auch am Massstab in Abbildung 4 der Studie ablesen."
+          },
+          "seventh": {
+            "title": "Siebenmal kürzer: rund 1000 g",
+            "setting": "Gehirn von 21.6 mm, ein Siebtel von 151 mm.",
+            "reads": "Van Wassenbergh und Mielke: Das Spechtgehirn ist rund ein Siebtel so lang wie das des Menschen; seine Schwelle läge bei 7 × 135 g oder rund 1000 g.",
+            "why": "Prüft, wie viel mehr Bremsung ein kürzeres Gehirn erträgt. Die Quelle rundet von 945 auf 1000."
+          },
+          "same": {
+            "title": "Gleiches Loch, gleiche Bremsung",
+            "setting": "Polster von 5 mm pro 100 N, 4.88 m/s, Holz mit 13 kN/m.",
+            "reads": "Van Wassenbergh und andere: Schlagen gepolsterte Köpfe so schnell zu, dass das Loch gleich tief wird, ist das Gehirn nicht besser geschützt.",
+            "why": "Prüft, dass das Polster dem Gehirn nichts bringt, wenn das Loch gleich tief werden soll.",
+            "step": "Das Polster macht die Feder 1 + 13/20 = 1.65-mal weicher und verlangt ein um √1.65 höheres Tempo. In der Bremsung kürzt sich beides: 3.8 · √(13 000/0.072) = 1615 m/s²."
+          }
+        }
+      },
+      "symbols": {
+        "woodpecker_v": "Tempo beim Aufprall",
+        "woodpecker_m": "Masse des Kopfes",
+        "woodpecker_k": "Steifigkeit des Holzes",
+        "woodpecker_a": "grösste Bremsung",
+        "woodpecker_C": "Nachgiebigkeit des Polsters",
+        "woodpecker_L": "Länge des Gehirns in Schlagrichtung",
+        "woodpecker_d": "Tiefe des Lochs",
+        "woodpecker_vC": "Tempo mit Polster für dasselbe Loch",
+        "woodpecker_p": "Druck am Ende des Gehirns",
+        "woodpecker_aH": "Schwelle des Menschen",
+        "woodpecker_LH": "Länge des menschlichen Gehirns",
+        "woodpecker_aL": "Schwelle für ein Gehirn der Länge L",
+        "woodpecker_pH": "Druck im menschlichen Gehirn an seiner Schwelle"
+      }
+    }
+  }
+}

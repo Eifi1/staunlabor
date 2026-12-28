@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "lavalamp": {
+      "at": {
+        "lamp": "En un vaso lleno de agua hay un trozo de cera, y debajo arde una bombilla. Al cabo de un rato, una bola se desprende del fondo y sube. Arriba se queda un tiempo y luego vuelve a hundirse. Así sigue mientras la lámpara está encendida.",
+        "page": "Aquí son tres bolas de cera: una pequeña, una mediana y una grande. El agua está caliente abajo y más fresca arriba. Usted ajusta ambas cosas y también lo pesada que es la cera."
+      },
+      "view_lamp": "Lámpara de lava con tres bolas de cera de distinto tamaño en el agua; una flecha en cada bola muestra si es más ligera o más pesada que el agua de al lado",
+      "view_chart": "Gráfico: la densidad de la cera y del agua entre 28 y 68 °C; la línea de la cera baja con más pendiente y cruza la del agua",
+      "play": {
+        "title": "Ajustar la lámpara",
+        "hint": "Espere a que suba la bola pequeña. Después haga que la lámpara esté demasiado fría o demasiado caliente.",
+        "caption": "La flecha de cada bola muestra hacia dónde tira de ella la fuerza. En el fondo y arriba del todo, la bola se queda hasta que la flecha se da la vuelta. En la línea discontinua el agua está justo tan caliente que la cera a esa misma temperatura pesaría lo mismo.",
+        "chart_caption": "El punto lleno es la bola mediana; el anillo, el agua de al lado. Si el punto está más bajo que el anillo, la bola sube. La franja gris va de la temperatura de arriba a la de abajo en la lámpara.",
+        "speeds": {
+          "x1": "Tiempo real",
+          "x20": "20 veces más rápido",
+          "x60": "60 veces más rápido"
+        },
+        "lamps": {
+          "right": "Lámpara que funciona",
+          "cool": "Demasiado fría",
+          "hot": "Demasiado caliente"
+        },
+        "foot_c": "Agua abajo",
+        "drop_k": "Más fresca arriba en",
+        "heavy_pct": "Líquido pesado en la cera",
+        "heavy_hint": "Su parte del peso. Sin él, la cera siempre flota arriba.",
+        "tiles": {
+          "even": "Pesan lo mismo a",
+          "at_foot": "Cera menos agua, abajo",
+          "at_top": "Cera menos agua, arriba",
+          "small": "Una vuelta, bola pequeña",
+          "middle": "Una vuelta, bola mediana",
+          "large": "Una vuelta, bola grande"
+        },
+        "no_round": {
+          "lies": "se queda abajo",
+          "floats": "se queda arriba",
+          "goes": "se vuelve a mitad de camino"
+        },
+        "status": {
+          "warms": "La bola mediana está en el fondo y se calienta: {{t}} °C. A {{go}} °C sube.",
+          "rises": "La bola mediana sube, a {{t}} °C.",
+          "cools": "La bola mediana está arriba y se enfría: {{t}} °C. A {{go}} °C se hunde.",
+          "sinks": "La bola mediana se hunde, a {{t}} °C.",
+          "turns": "La bola mediana está a {{t}} °C. En esta lámpara se da la vuelta antes de llegar al otro extremo.",
+          "lies": "Ni siquiera abajo, donde el agua está más caliente, llega esta cera a ser más ligera que el agua: se hunde y se queda en el fondo.",
+          "floats": "Ni siquiera arriba, donde el agua está más fresca, llega esta cera a ser más pesada que el agua: sube y se queda arriba."
+        }
+      },
+      "scene": {
+        "even": "{{t}} °C: pesan igual",
+        "top": "arriba {{t}} °C",
+        "foot": "abajo {{t}} °C",
+        "lighter": "más ligera que el agua de al lado",
+        "heavier": "más pesada que el agua de al lado"
+      },
+      "chart": {
+        "wax": "cera con líquido pesado",
+        "water": "agua",
+        "axis": "Temperatura en °C; a la izquierda, g por litro"
+      },
+      "model": {
+        "expands": "Lo que se calienta se dilata: un litro pesa menos. Vale para la cera y para el agua, pero la cera se dilata más o menos el doble. Por eso, al calentarse, se aligera más deprisa que el agua.",
+        "even": "De ahí que haya una temperatura a la que ambas pesan lo mismo: 49,3 °C en esta lámpara. Más fría, la cera se hunde en agua que esté igual de caliente; más caliente, flota. Nunca es mucho: un grado de diferencia supone medio gramo en un litro que pesa cerca de un kilogramo.",
+        "push": "Con esta fuerza se ve empujada una bola hacia arriba. Lo que cuenta es el agua que tiene justo al lado. Si la cera es más densa que esa agua, F es negativa y la bola se hunde.",
+        "round": "Abajo el agua está a más de 49,3 °C; arriba, a menos. Una bola que está en el fondo se calienta, se vuelve más ligera que el agua y sube. Arriba cede su calor, se vuelve más pesada que el agua y se hunde. Abajo todo vuelve a empezar.",
+        "warms": "La bola se acerca a la temperatura del agua, primero deprisa y luego cada vez más despacio. En el tiempo τ la diferencia se reduce a algo más de un tercio.",
+        "waits": "Una vuelta es casi toda espera. En el modelo, la bola mediana tarda 6,2 minutos, y el 93 % de ese tiempo está en el fondo o arriba; la subida dura 13 segundos. La bola grande es el doble de ancha que la pequeña y tarda 3,6 veces más, porque el calor tiene un camino más largo y más cera que calentar."
+      },
+      "computed": {
+        "stuff": "La parafina líquida pura pesa solo 769 g por litro a 40 °C y siempre flota. Se calcula con octadecano, una parafina de propiedades bien medidas, y con tetracloruro de carbono. Es el líquido pesado de la patente de la lámpara, de 1968, cerca de un 60 % más denso que el agua. Es tóxico; las lámparas para Estados Unidos no lo contienen desde 1970. De qué está hecha hoy la cera es un secreto de los fabricantes.",
+        "mix": "La densidad de la mezcla: los dos volúmenes se suman. La densidad del agua sigue una fórmula de Kell de 1975.",
+        "lag": "Este es el tiempo que tarda una bola en calentarse. El calor tiene que atravesar la fina capa de agua que rodea la bola y la propia cera. Para el agua vale una fórmula de Ranz y Marshall: si la bola se mueve, va más deprisa.",
+        "moves": "El movimiento de la bola. Con ella se mueve algo de agua, la mitad de la que desplaza. La resistencia la da la fórmula de Schiller y Naumann.",
+        "numbers": "En el modelo, la bola mediana deja el fondo a 52,6 °C y la parte de arriba a 45,7 °C. Una vuelta dura 3,2 minutos para la bola pequeña y 11,8 para la grande. Se calcula en pasos de una vigésima de segundo.",
+        "left_out": "En una lámpara real la cera del fondo forma una sola masa, se estira en columnas y se estrangula; el tamaño de las gotas lo decide la tensión superficial, y una espiral de alambre en el fondo ayuda a que vuelvan a unirse. Aquí son bolas que no se influyen entre sí. Su tamaño, los 20 cm de recorrido y el enfriamiento uniforme del agua hacia arriba los hemos elegido nosotros, igual que la parte de líquido pesado, 45,4 %. No se calculan las corrientes del agua, las del interior de las bolas ni el calentamiento de la lámpara. Alrededor de una bola en reposo, el agua está aquí del todo quieta. En realidad se pone en movimiento junto a ella y trae o se lleva el calor más deprisa: según una fórmula habitual para ello, las esperas serían algo más de un 40 % más cortas. El octadecano puro se funde ya a 28 °C, y la mezcla de esta página, aún antes; la cera de una lámpara real es sólida o muy espesa a temperatura ambiente."
+      },
+      "sweet": {
+        "difference": "Lo que mueve la lámpara no es el calor, sino la diferencia. Si el agua está demasiado caliente en todas partes, la cera flota arriba y ahí se queda. Si está demasiado fría en todas partes, se queda en el fondo. La lámpara solo funciona cuando la temperatura a la que ambas pesan lo mismo está entre la de abajo y la de arriba. El calor tiene que entrar por abajo y salir por arriba.",
+        "recipe": "Para ello la cera debe pesar casi exactamente lo mismo que el agua. Una décima de punto más de líquido pesado desplaza la temperatura 1,3 grados; un punto entero, 14 grados: entonces la cera se quedaría en el fondo de esta lámpara.",
+        "over": "A 49,3 °C una bola todavía no sube. También el agua de abajo está caliente y por eso es ligera; la bola tiene que llegar a 52,6 °C para ser aún más ligera. Arriba, al revés, tiene que enfriarse hasta 45,7 °C. Una vez en camino, el agua que la rodea es más fresca y más pesada a cada centímetro, y eso la sigue empujando hacia arriba.",
+        "wait": "Este es el tiempo que una bola espera en un extremo de la lámpara hasta que pasa de la temperatura T₁ a T₂. Cuanto más cerca está T₂ de la temperatura del agua, más dura la espera.",
+        "real": "En 2009 Balázs Gyüre e Imre Jánosi, de Budapest, describieron una lámpara de agua salada y aceite de silicona, calentada por abajo y enfriada por arriba. También allí subían burbujas calientes, se quedaban un rato arriba y volvían a hundirse frías, según una noticia sobre ella durante dos semanas, como un reloj. En una lámpara comprada todo es menos regular.",
+        "link_convection": "También sin cera se mueve un líquido que se calienta por abajo:",
+        "link_lake": "Por debajo de cuatro grados el agua hace lo contrario y se aligera al enfriarse:"
+      },
+      "symbols": {
+        "F": "fuerza hacia arriba sobre la bola",
+        "rhoW": "densidad del agua junto a la bola",
+        "rho": "densidad de la cera",
+        "V": "volumen de la bola",
+        "g": "aceleración de la gravedad",
+        "T": "temperatura de la bola",
+        "Tw": "temperatura del agua de al lado",
+        "t": "tiempo",
+        "tau": "tiempo en que la diferencia se reduce a algo más de un tercio",
+        "h": "parte del líquido pesado en el peso",
+        "rhoL": "densidad de la cera pura",
+        "rhoS": "densidad del líquido pesado",
+        "c": "calor que calienta un kilogramo en un grado",
+        "R": "radio de la bola",
+        "alpha": "paso del calor por el agua junto a la bola",
+        "lambda": "conductividad térmica de la cera",
+        "v": "velocidad hacia arriba",
+        "W": "resistencia del agua",
+        "tWait": "tiempo de espera",
+        "T1": "temperatura de la bola al principio",
+        "T2": "temperatura a la que se desprende"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "lavalamp_T": "temperatura",
+        "lavalamp_T0": "temperatura a la que ambas pesan lo mismo",
+        "lavalamp_rho": "densidad de la cera",
+        "lavalamp_rhoW": "densidad del agua",
+        "lavalamp_rhoL": "densidad de la cera pura",
+        "lavalamp_rhoS": "densidad del líquido pesado",
+        "lavalamp_h": "parte del líquido pesado en el peso",
+        "lavalamp_beta": "dilatación del agua",
+        "lavalamp_t": "tiempo",
+        "lavalamp_Tw": "temperatura del agua",
+        "lavalamp_tau": "tiempo que tarda la bola en calentarse",
+        "lavalamp_V": "volumen de la bola",
+        "lavalamp_v": "velocidad",
+        "lavalamp_F": "fuerza hacia arriba",
+        "lavalamp_W": "resistencia del agua"
+      },
+      "cases": {
+        "lavalamp": {
+          "works": {
+            "title": "La lámpara funciona entre 45 y 50 °C",
+            "setting": "La lámpara de la página.",
+            "reads": "La temperatura a la que la cera y el agua pesan lo mismo.",
+            "why": "Comprueba si el modelo cambia de signo donde, según la patente, funciona la lámpara. Para ello elegimos la parte de líquido pesado; se admite todo el margen de la patente, 2,5 grados arriba y abajo."
+          },
+          "water": {
+            "title": "A 50 °C el agua se dilata un 0,45 por mil por grado",
+            "setting": "Agua a 50 °C en todas partes.",
+            "reads": "Cuánto se aligera el agua de 49 a 51 °C, por grado.",
+            "why": "Comprueba la fórmula de la densidad del agua con una tabla. Sus valores están redondeados; se admite un 2 %."
+          },
+          "heavy": {
+            "title": "El líquido pesado es un 60 % más denso que el agua",
+            "setting": "La lámpara de la página.",
+            "reads": "La densidad del tetracloruro de carbono entre la del agua, ambas a 20 °C.",
+            "why": "Comprueba el líquido que hace pesada la cera. La fuente dice «cerca de un 60 %»; se admite un 1 %."
+          },
+          "even": {
+            "title": "El mismo peso a 49,3 °C, a mano",
+            "setting": "La lámpara de la página.",
+            "reads": "La temperatura a la que la cera y el agua pesan lo mismo.",
+            "why": "Comprueba dónde se cruzan las dos líneas, con las densidades del agua del NIST, el instituto de normas de Estados Unidos. Se admite un uno por mil.",
+            "step": "A 45 °C un litro de cera pesa 2,24 g más que el agua; a 50 °C, 0,38 g menos. Unidos por una recta: 45 + 5 · 2,24/(2,24 + 0,38) = 49,28 °C."
+          },
+          "lighter": {
+            "title": "Abajo la cera es 2,8 g más ligera",
+            "setting": "Agua abajo a 55 °C.",
+            "reads": "Cuánto menos pesa un litro de cera a 55 °C que un litro de agua.",
+            "why": "Comprueba la pequeña diferencia que mueve la lámpara. Se admite un 2 por mil.",
+            "step": "Cera: 1/(0,546/758,7 + 0,454/1524,9) = 982,9 g. Agua: 985,7 g. Diferencia: 2,8 g."
+          },
+          "round": {
+            "title": "Una vuelta de la bola mediana: 6,2 minutos",
+            "setting": "La lámpara de la página.",
+            "reads": "Una vuelta de la bola mediana, de fondo a fondo.",
+            "why": "Comprueba juntos el calentamiento, la subida, el enfriamiento y la bajada, con un segundo método de cálculo. Se admite un 3 por mil.",
+            "step": "Las mismas ecuaciones de temperatura y movimiento, paso a paso según Heun, 50 pasos por segundo, de una salida a la siguiente: 6,21 minutos."
+          }
+        }
+      }
+    }
+  }
+}

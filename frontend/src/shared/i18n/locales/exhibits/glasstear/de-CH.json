@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "glasstear": {
+      "at": {
+        "drop": "Lässt man geschmolzenes Glas in kaltes Wasser tropfen, erstarrt es zu einem Tropfen mit langem, dünnem Schwanz. Auf seinen Kopf kann man mit einem kleinen Hammer schlagen, und er bleibt ganz. Knipst man aber den Schwanz nahe am Kopf ab, zerspringt alles auf einmal zu Krümeln und Staub.",
+        "page": "Hier liegt so ein Tropfen, der Kopf ist aufgeschnitten. Die untere Hälfte zeigt, wo das Glas zusammengedrückt (blau) und wo es auseinandergezogen (orange) ist, die obere, wie warm es ist. Schlagen Sie zu, oder lassen Sie einen neuen Tropfen abkühlen."
+      },
+      "view_drop": "Glastropfen mit aufgeschnittenem Kopf und Schwanz: oben die Temperatur, unten Druck und Zug im Glas",
+      "view_chart": "Diagramm: Spannung im Kopf von der Oberfläche bis zur Mitte; im kalten Tropfen aussen Druck, innen Zug",
+      "view_skin": "Diagramm: Die gedrückte Haut ist rund ein Siebtel der Glasdicke; derselbe Riss liegt am Kopf in ihr, am Schwanz unter ihr",
+      "play": {
+        "title": "Schlagen, ritzen, abkühlen",
+        "hint": "Schlagen Sie auf den Kopf, dann ritzen Sie den Schwanz an, beides mit gleich tiefem Riss. Verschieben Sie danach die Tiefe und die Dicken.",
+        "strike_head": "Auf den Kopf schlagen",
+        "nick_tail": "Schwanz anritzen",
+        "depth": "Tiefe des Risses",
+        "depth_hint": "So tief geht der Riss, den der Schlag oder die Klinge hinterlässt. Wie tief ein bestimmter Schlag geht, rechnet die Seite nicht.",
+        "head": "Dicke des Kopfs",
+        "tail": "Dicke des Schwanzes",
+        "tail_hint": "Dort, wo er angeritzt wird. Echte Tropfen haben 0.5 bis 3 mm dicke Schwänze. Das dünne Ende ist fast frei von Spannung: In einer Studie zersprangen die Tropfen nur, wenn der Schwanz nahe am Kopf durchtrennt wurde.",
+        "cooling": "Kühlung",
+        "cooling_hint": "So viel Wärme nimmt das Wasser je Quadratmeter und Grad mit. Typisch sind für Wasser 500 bis 10 000, für Luft 10 bis 100. Der Wert für diesen Tropfen ist angenommen.",
+        "caption": "Kopf, Schwanz und Riss sind gleich stark vergrössert, der Schwanz ist aber viel zu kurz gezeichnet: Ganze Tropfen sind rund 10 cm lang. Am Schwanz ist nur die Dicke der gedrückten Haut gerechnet, nicht seine Spannung. Der Bruch läuft hier gut 30 000-mal langsamer als in Wirklichkeit; Zahl und Grösse der Stücke sind frei gezeichnet.",
+        "chart_caption": "Die Spannung im Kopf: über der Mittellinie zieht es, darunter drückt es. Der dicke Strich ist ein Riss der eingestellten Tiefe im Kopf, der Punkt zeigt, was an seiner Spitze herrscht.",
+        "status": {
+          "hot": "Die Schmelze trifft mit {{hot}} °C aufs Wasser. Noch spannt nichts.",
+          "runny": "Nach {{seconds}} s: aussen {{outer}} °C, innen {{inner}} °C. Das Glas ist überall noch zäh, nichts spannt.",
+          "shell": "Nach {{seconds}} s: Die Haut ist fest, die Mitte mit {{inner}} °C noch zäh. An der Oberfläche drückt es mit {{squeeze}} MPa.",
+          "frozen": "Nach {{seconds}} s: Alles ist fest. Der Kern schrumpft weiter und zieht die Haut zusammen, mit jetzt {{squeeze}} MPa.",
+          "cold": "Der Tropfen ist kalt. An der Oberfläche drückt es mit {{squeeze}} MPa, in der Mitte zieht es mit {{pull}} MPa. Schlagen Sie zu!",
+          "head_holds": "Der Kopf hält. Der Riss ist {{depth}} mm tief und endet in der gedrückten Haut, die {{skin}} mm dick ist und ihn zuhält.",
+          "head_bursts": "Der Tropfen zerspringt. Der Riss im Kopf ist {{depth}} mm tief, die gedrückte Haut nur {{skin}} mm: Er ist im gezogenen Kern und läuft in rund {{micro}} Millionstelsekunden durch alles hindurch.",
+          "tail_holds": "Der Schwanz hält. Der Riss ist {{depth}} mm tief und endet in der gedrückten Haut, die hier {{skin}} mm dick ist.",
+          "tail_bursts": "Der Tropfen zerspringt. Der Riss im Schwanz ist {{depth}} mm tief, die gedrückte Haut nur {{skin}} mm: Er ist im gezogenen Kern und läuft in rund {{micro}} Millionstelsekunden durch alles hindurch.",
+          "pulled": "Nach {{seconds}} s: Die Haut ist fest und will schrumpfen, doch die heisse Mitte ({{inner}} °C) hält sie weit. Kurz zieht es an der Oberfläche mit {{skin_pull}} MPa."
+        },
+        "tiles": {
+          "squeeze": "Druck an der Oberfläche",
+          "pull": "Zug in der Mitte",
+          "head_skin": "Gedrückte Haut am Kopf",
+          "tail_skin": "Gedrückte Haut am Schwanz",
+          "bears": "Zug, den die Haut aushält",
+          "frozen": "Mitte fest nach"
+        }
+      },
+      "scene": {
+        "above": "Oben: aussen {{outer}} °C, innen {{inner}} °C",
+        "below": "Unten: aussen {{outer}} MPa, innen {{inner}} MPa",
+        "squeezed": "gedrückt",
+        "pulled": "gezogen"
+      },
+      "chart": {
+        "axis_y": "Spannung in MPa",
+        "pulled": "gezogen",
+        "squeezed": "gedrückt",
+        "axis_x": "Tiefe unter der Oberfläche in mm"
+      },
+      "skin": {
+        "axis_y": "Tiefe in mm",
+        "bursts": "zerspringt",
+        "holds": "hält",
+        "tail": "Schwanz",
+        "head": "Kopf",
+        "axis_x": "Dicke des Glases in mm",
+        "caption": "Derselbe Riss von 0.3 mm in einem 1 mm dicken Schwanz und in einem 10 mm dicken Kopf. Blau ist die gedrückte Haut."
+      },
+      "model": {
+        "outside_in": "Die Schmelze fällt ins Wasser, und ihre Haut wird zuerst fest. Innen ist das Glas dann noch heiss und zäh. Im Modell ist die Haut nach gut einer Sekunde fest, die Mitte erst nach 8.7 s.",
+        "core": "Der Kern will beim Abkühlen weiter schrumpfen, doch er hängt an der Haut, die schon fest ist. Er zieht sie zusammen und wird dabei selbst auseinandergezogen. Im kalten Tropfen drückt es so an der Oberfläche mit 642 MPa, und in der Mitte zieht es mit 556 MPa.",
+        "flaws": "Glas bricht meist von einem feinen Riss an der Oberfläche aus, den ein Zug öffnet. In der gedrückten Haut wird der Riss zugehalten: Ein Zug von aussen muss zuerst den Druck aufheben, bevor er etwas öffnen kann.",
+        "bears": "So viel Zug von aussen hält die Haut im Modell aus: die 45 MPa, die gewöhnliches Glas beim Biegen aushält, und dazu der Druck, der schon da ist. Zusammen sind das 687 MPa, gut das Fünfzehnfache.",
+        "burst": "Im Kern ist es umgekehrt. Dort zieht es schon, ohne dass jemand etwas tut. Ein Riss, der bis dorthin kommt, wird aufgerissen, läuft von selbst weiter, verzweigt sich und zerlegt den ganzen Tropfen.",
+        "time": "Gemessen wurden an Tropfen aus gewöhnlichem Glas 2084 m/s, auf 107 m/s genau. Für 10 cm, die Länge des ganzen Tropfens, braucht der Bruch damit rund 48 Millionstelsekunden.",
+        "panes": "Gehärtete Glasscheiben, etwa die Seitenfenster vieler Autos, funktionieren ebenso. Sie werden mit Luft gekühlt, und ihre Spannung ist viel kleiner. Eine 5 mm dicke Scheibe, in der es innen mit 50 MPa zieht, zerfällt in Krümel von ungefähr ihrer eigenen Dicke.",
+        "link_glassbreak": "Wie ein Ton ein Glas zerbrechen kann, zeigt"
+      },
+      "computed": {
+        "ball": "Der Kopf ist im Modell eine Kugel aus 60 Schalen. Sie kommt mit 1000 °C in Wasser von 20 °C, und in 600 Zeitschritten wird gerechnet, wie die Wärme nach aussen wandert.",
+        "heat": "Eine Schale wird kälter, wenn mehr Wärme hinausfliesst als herein. An der Oberfläche nimmt das Wasser umso mehr mit, je heisser sie noch ist.",
+        "freeze": "Bei 564 °C wird das Glas im Modell auf einen Schlag fest. Darüber fliesst es, darunter ist es elastisch. Als Schmelze schrumpft es je Grad dreimal so stark wie fest. In jedem Schritt müssen die feste Schale und der zähe Kern weiter zusammenpassen, und was es dafür braucht, kommt zur Spannung hinzu. Würde die Schmelze nur so stark schrumpfen wie das feste Glas, bliebe an der Oberfläche ein Drittel des Drucks, 214 MPa.",
+        "slow": "Bei langsamer Kühlung lässt sich der Druck an der Oberfläche von Hand ausrechnen. Die 3 kommt von der Schmelze, die 2/5 von der Kugelform. Bei rascher Kühlung gibt die Formel zu viel: für den Tropfen der Seite 900 statt 642 MPa.",
+        "numbers": "Am 10 mm dicken Kopf bleiben mit einer Kühlung von 100 W/(m²·K), dem oberen Ende für Luft, 135 MPa. Mit 1000 sind es 734, mit 3000 sind es 904 MPa.",
+        "measured": "An echten Köpfen wurden 400 bis 700 MPa gemessen. Dass die 642 MPa dazwischen liegen, hängt an der angenommenen Kühlung von 700 W/(m²·K). Die gedrückte Haut echter Köpfe ist dünner als im Modell: gemessen etwa 10 % der Dicke, gerechnet 14 %.",
+        "left_out": "Nicht gerechnet: dass Glas um 564 °C noch langsam nachgibt; die Hohlräume, die sich in echten Tropfen bilden; der Dampf um das heisse Glas; die wahre Form des Tropfens; wie tief ein Schlag geht und in wie viele Stücke der Tropfen zerfällt."
+      },
+      "sweet": {
+        "trick": "Kopf und Schwanz sind aus demselben Glas. Den Unterschied macht die Dicke: Die gedrückte Haut nimmt überall ungefähr denselben Anteil ein, rund ein Siebtel. Am 10 mm dicken Kopf sind das 1.4 mm, am 1 mm dicken Schwanz nur 0.15 mm. Ein Riss von 0.3 mm bleibt am Kopf in der Haut stecken. Am Schwanz ist er schon im Kern.",
+        "share": "So dick ist die gedrückte Haut, wenn die Temperatur beim Erstarren von der Mitte nach aussen wie eine Parabel abfällt. Für die Kugel stimmt das bei langsamer Kühlung; mit den Reglern der Seite sind es am Kopf 14.0 bis 14.4 % der Dicke. Für den Schwanz ist es eine Näherung.",
+        "hammer": "Am Kopf hilft noch etwas, das hier nicht gerechnet ist: Risse von einem Schlag laufen dort eher der Oberfläche entlang als in die Tiefe. Zwischen zwei Hartmetallplatten hielten gemessene Köpfe rund 15 000 N aus."
+      },
+      "symbols": {
+        "max": "Zug von aussen, den die Haut aushält",
+        "zero": "Zug, den gewöhnliches Glas beim Biegen aushält, 45",
+        "s": "Druck an der Oberfläche",
+        "tb": "Dauer des Bruchs",
+        "L": "Weg vom Schwanzende bis zum Kopf, 0.1",
+        "v": "Tempo des Bruchs, 2084",
+        "T": "Temperatur",
+        "t": "Zeit seit dem Eintauchen",
+        "r": "Abstand von der Mitte",
+        "kappa": "Temperaturleitfähigkeit von Glas, 5.6 · 10⁻⁷",
+        "k": "Wärmeleitfähigkeit von Glas, 1",
+        "h": "Kühlung durch das Wasser",
+        "Tw": "Temperatur des Wassers, 20",
+        "R": "Radius des Kopfs",
+        "alpha": "Ausdehnung des festen Glases, 9 · 10⁻⁶",
+        "E": "Elastizitätsmodul, 70 000",
+        "nu": "Querdehnungszahl, 0.2",
+        "dT": "Temperaturunterschied von der Mitte zur Oberfläche, wenn diese fest wird",
+        "Tg": "Temperatur, bei der das Glas fest wird, 564",
+        "d": "Dicke der gedrückten Haut",
+        "D": "Dicke des Glases"
+      }
+    },
+    "checks": {
+      "cases": {
+        "glasstear": {
+          "squeeze": {
+            "title": "Gemessen: 400 bis 700 MPa Druck an der Oberfläche",
+            "setting": "Kopf 10 mm, Kühlung 700 W/(m²·K).",
+            "reads": "Der Druck an der Oberfläche des Kopfs.",
+            "why": "Prüft den Druck am kalten Kopf gegen die Messung mit polarisiertem Licht. Verglichen wird mit der Mitte des Bereichs, 550 MPa; erlaubt ist der ganze Bereich. Die Kühlung ist angenommen."
+          },
+          "skin": {
+            "title": "Gemessen: gedrückte Haut von rund 10 % der Dicke",
+            "setting": "Kopf 10 mm, Kühlung 700 W/(m²·K).",
+            "reads": "Die Dicke der gedrückten Haut am Kopf.",
+            "why": "Prüft, wie tief der Druck reicht. Das Modell gibt 1.41 statt rund 1.0 mm, also zwei Fünftel zu viel; erlaubt sind 45 %. Am Ergebnis der Seite ändert das nichts: Auch in 1.0 mm bleibt ein Riss von 0.3 mm stecken."
+          },
+          "slow": {
+            "title": "Langsam gekühlt: 64.3 MPa",
+            "setting": "Kopf 5 mm, Kühlung 100 W/(m²·K).",
+            "reads": "Der Druck an der Oberfläche des Kopfs.",
+            "why": "Prüft die ganze Rechnung der Spannung an einem Fall, der sich von Hand ausrechnen lässt. Die Formel gilt für immer langsamere Kühlung; erlaubt ist 1 %.",
+            "step": "Beim Erstarren fällt die Temperatur zur Oberfläche hin wie eine Parabel um ΔT = 100 · 0.0025 / 2 · 544 = 68 K. In die Formel der Kugel eingesetzt gibt das 2/5 · 0.7875 · 68 = 21.4 MPa. Die Schmelze schrumpft dreimal so stark: 64.3 MPa."
+          },
+          "freezes": {
+            "title": "Die Mitte wird nach 8.7 s fest",
+            "setting": "Kopf 10 mm, Kühlung 700 W/(m²·K).",
+            "reads": "Die Zeit, bis die Mitte 564 °C hat.",
+            "why": "Prüft, wie die Wärme aus der Kugel wandert, gegen die exakte Reihe. Die Schalen und Zeitschritte der Seite machen gut ein Promille aus; erlaubt sind 5 Promille.",
+            "step": "hR/k = 3.5 gibt die ζ aus der zweiten Zeile. Die Summe muss auf (564 − 20)/(1000 − 20) = 0.555 fallen. Das tut sie bei κt/R² = 0.193, also nach 8.68 s."
+          },
+          "tail": {
+            "title": "Ein 3 mm dicker Schwanz: 0.44 mm gedrückte Haut",
+            "setting": "Schwanz 3 mm.",
+            "reads": "Die Dicke der gedrückten Haut am Schwanz.",
+            "why": "Prüft den Anteil der Haut an der Dicke eines Stabs, auf dem die Antwort der Seite beruht.",
+            "step": "Die Spannung längs des Stabs ist dort null, wo die Temperatur beim Erstarren gerade ihr Mittel hat. Eine Parabel 1 − x² hat im runden Querschnitt das Mittel 1/2, also bei x = 0.7071. Von 1.5 mm Radius bleiben 0.2929 · 1.5 = 0.44 mm."
+          },
+          "burst": {
+            "title": "10 cm in 48 Millionstelsekunden",
+            "setting": "Tropfen von 10 cm Länge.",
+            "reads": "Die Dauer des Bruchs.",
+            "why": "Prüft nur die Division; dass echte Tropfen so rasch zerspringen, prüft es nicht. Das Tempo ist auf 5 % genau, die Länge ist die ungefähre eines ganzen Tropfens.",
+            "step": "Der ganze Tropfen ist rund 0.1 m lang, der Bruch läuft mit 2084 m/s: 0.1 / 2084 = 0.000048 s."
+          }
+        }
+      },
+      "symbols": {
+        "glasstear_s": "Druck an der Oberfläche",
+        "glasstear_d": "Dicke der gedrückten Haut",
+        "glasstear_D": "Dicke des Glases",
+        "glasstear_h": "Kühlung durch das Wasser",
+        "glasstear_R": "Radius des Kopfs",
+        "glasstear_k": "Wärmeleitfähigkeit von Glas, 1",
+        "glasstear_Tg": "Temperatur, bei der das Glas fest wird, 564",
+        "glasstear_Tw": "Temperatur des Wassers, 20",
+        "glasstear_alpha": "Ausdehnung des festen Glases, 9 · 10⁻⁶",
+        "glasstear_E": "Elastizitätsmodul, 70 000",
+        "glasstear_nu": "Querdehnungszahl, 0.2",
+        "glasstear_dT": "Temperaturunterschied von der Mitte zur Oberfläche, wenn diese fest wird",
+        "glasstear_kappa": "Temperaturleitfähigkeit von Glas, 5.6 · 10⁻⁷",
+        "glasstear_tb": "Dauer des Bruchs",
+        "glasstear_L": "Weg vom Schwanzende bis zum Kopf, 0.1",
+        "glasstear_v": "Tempo des Bruchs, 2084",
+        "glasstear_tg": "Zeit, bis die Mitte fest ist",
+        "glasstear_zeta": "Lösungen der zweiten Zeile, eine je Glied der Summe",
+        "glasstear_Cn": "Gewicht jedes Glieds",
+        "glasstear_T0": "Temperatur der Schmelze, 1000"
+      }
+    }
+  }
+}

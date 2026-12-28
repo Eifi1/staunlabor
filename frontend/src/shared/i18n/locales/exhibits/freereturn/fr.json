@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "freereturn": {
+      "at": {
+        "apollo": "En avril 1970, en route vers la Lune, un réservoir d’oxygène d’Apollo 13 lâche. Plus question d’alunir. Mais le vaisseau suit déjà la route d’alunissage, et de là aucun chemin ne ramène tout seul à la maison. Cinq heures et demie plus tard, l’équipage allume le moteur du module lunaire pendant 34 secondes.",
+        "picture": "Ici, vous volez sur ce chemin. L’image tourne avec la Lune : la Terre et la Lune y restent donc immobiles et la trajectoire ressemble à un huit. Au début, le vaisseau manque la Terre. Trouverez-vous la poussée qui le ramène ?"
+      },
+      "view_scene": "Le chemin du vaisseau de la Terre autour de la Lune et retour, avec la Terre et la Lune de près en dessous",
+      "view_chart": "Distance à laquelle le vaisseau arrive à la Terre, selon la poussée",
+      "view_mirror": "Le retour libre avec la ligne Terre-Lune comme miroir et, en tirets, la route d’alunissage",
+      "scene": {
+        "earth": "Terre",
+        "moon": "Lune",
+        "turn": "Route d’alunissage",
+        "push": "Poussée",
+        "hour": "{{hour}} h après le départ",
+        "moon_struck": "Lune : impact",
+        "moon_height": "Lune : à {{height}} km",
+        "earth_never": "Terre : jamais",
+        "earth_height": "Terre : à {{height}} km",
+        "earth_angle": "Terre : angle {{angle}}°",
+        "out": "aller",
+        "back": "retour",
+        "caption": "En haut, tout le chemin, la Terre et la Lune dessinées plus grandes qu’elles ne sont. En bas, les deux bouts de près, à l’échelle. L’horloge ralentit près de la Terre et de la Lune."
+      },
+      "chart": {
+        "height": "Hauteur au-dessus de la Terre, 1000 km",
+        "push": "Poussée, m/s",
+        "caption": "À quelle hauteur le vaisseau arrive à la Terre. La ligne verticale marque la poussée qui le ramène, le point la vôtre. Sous la ligne en tirets, il vise le sol. Là où la courbe manque, le vaisseau percute la Lune."
+      },
+      "play": {
+        "title": "Ramenez le vaisseau à la maison",
+        "hint": "Laissez voler le vaisseau et réglez la poussée. Quelques centimètres par seconde décident de tout.",
+        "home": "Mettre le cap sur la maison",
+        "course": "Route",
+        "courses": {
+          "landing": "Alunissage",
+          "free": "Retour libre"
+        },
+        "push": "Poussée vers l’avant",
+        "push_hint": "Sous zéro, la poussée freine.",
+        "push_at": "Heure de la poussée",
+        "push_at_hint": "Pour Apollo 13, c’était 58,8 h après le début du calcul.",
+        "distance": "Distance de la Lune",
+        "distance_hint": "En moyenne 384 400 km, pour Apollo 13 environ 404 400 km.",
+        "aim": "Hauteur du retour libre au-dessus de la Lune",
+        "aim_hint": "La route d’alunissage part de ce chemin.",
+        "needed_tile": "Poussée nécessaire",
+        "needed_none": "aucune poussée sur cette échelle",
+        "window_tile": "Marge",
+        "flight_tile": "Durée du vol",
+        "alone_tile": "Sans la Lune, de retour après",
+        "launch_tile": "Vitesse au départ",
+        "status": {
+          "home": "À la maison : après {{hours}} h, le vaisseau entre dans l’air sous {{angle}}°, dans la marge sûre.",
+          "steep": "Trop raide : après {{hours}} h, le vaisseau entre dans l’air sous {{angle}}°. Il serait freiné trop fort.",
+          "shallow": "Trop plat : après {{hours}} h, le vaisseau effleure l’air sous {{angle}}°. L’air ne le retiendra peut-être pas.",
+          "miss": "Manqué : après {{hours}} h, le vaisseau passe à {{height}} km au-dessus de la Terre.",
+          "moon": "Impact : après {{hours}} h, le vaisseau percute la Lune."
+        }
+      },
+      "model": {
+        "intro": "Moteur éteint, seules la Terre et la Lune attirent le vaisseau. La page calcule dans une image qui tourne avec elles. Deux forces apparentes s’y ajoutent, la force centrifuge et la force de Coriolis.",
+        "forces": "L’accélération du vaisseau : d’abord les forces de Coriolis et centrifuge, puis l’attraction de la Terre et celle de la Lune.",
+        "mirror_intro": "Ces équations ont une symétrie. Si l’on reflète un chemin sur la ligne Terre-Lune et qu’on inverse le temps, on obtient encore un chemin possible. En 1963, A. J. Schwaniger, de la NASA, a fondé là-dessus ses tables de retours libres.",
+        "mirror": "À chaque chemin correspond son reflet, parcouru à l’envers.",
+        "air_intro": "Près de la Terre, son attraction est presque seule à compter. Le point le plus bas du chemin dit sous quel angle et à quelle vitesse le vaisseau rencontre l’air, à 122 km d’altitude.",
+        "air": "Le moment cinétique et l’énergie se conservent : ils relient le point le plus bas au bord de l’air.",
+        "corridor": "Sur cette page, un angle de 5,25° à 7,34° est sûr, la marge d’un rapport de la NASA sur Apollo 11. Plus plat, le vaisseau risque de ressortir de l’air ; plus raide, il est freiné à plus de douze fois la pesanteur terrestre.",
+        "alone_intro": "Sans la Lune, le vaisseau suivrait une longue ellipse autour de la Terre.",
+        "alone": "La vitesse au départ donne le demi-grand axe, et celui-ci la période, ici 386 h, soit 16 jours au lieu de 6,4.",
+        "real": "Dans ce modèle, il faut 12,1 m/s au vaisseau ; il en a fallu 11,5 m/s à Apollo 13. Les deux ne peuvent coïncider tout à fait, car le vrai chemin n’était pas dans un plan. La distance de la Lune compte aussi : à sa distance moyenne, le modèle demanderait 15,3 m/s.",
+        "to_lagrange": "Dans une telle image, qui tourne avec deux corps, il y a aussi des places où rester immobile :",
+        "to_moonlanding": "Ce pour quoi le moteur du module lunaire était vraiment construit :"
+      },
+      "computed": {
+        "steps": "La trajectoire se construit pas à pas selon Runge et Kutta. Les pas sont courts près de la Terre et de la Lune, longs entre les deux. Le départ se situe à 6555 km du centre de la Terre. Après 28 h, une petite poussée met le vaisseau sur la route d’alunissage, qui passe à 117 km au-dessus de la Lune.",
+        "newton": "La méthode de Newton trouve la poussée nécessaire. Elle parcourt le chemin jusqu’au bout, mesure l’écart de l’arrivée à 6,5° et corrige la poussée.",
+        "left_out": "Sont laissés de côté le Soleil, l’aplatissement de la Terre et l’ellipse de l’orbite lunaire. Tout est dans un plan, et chaque poussée agit en un instant dans la direction du vol. Apollo 13 a rallumé son moteur après la Lune et est ainsi arrivée environ neuf heures plus tôt."
+      },
+      "sweet": {
+        "mirror": "L’astuce est un miroir. Qui coupe à angle droit, derrière la Lune, la ligne venant de la Terre, rentre par le reflet du chemin de l’aller, jusqu’à la Terre. Pour toucher l’air et ne pas passer juste au-dessus, le retour libre la coupe de travers de moins de 0,1°. La route d’alunissage la coupe de travers de 3° seulement, et passe déjà à 14 500 km de la Terre.",
+        "caption": "Le retour libre, reflété sur la ligne Terre-Lune. En tirets, la route d’alunissage.",
+        "early": "Une petite poussée suffit, car il reste des jours pour qu’elle fasse effet. Plus on attend, plus elle coûte : dans ce modèle, 5 m/s après 28 h, 12 m/s après 58,8 h et 47 m/s après 76 h, juste avant la Lune. La poussée après 58,8 h doit être juste à 7 cm/s près.",
+        "moon": "La Lune ne retient pas le vaisseau, elle ne fait que le dévier. Sans elle, il reviendrait aussi, mais seulement au bout de 16 jours."
+      },
+      "symbols": {
+        "place": "position du vaisseau depuis le centre commun, la Lune à droite",
+        "omega": "vitesse angulaire à laquelle tournent la Terre et la Lune",
+        "mu": "constante de gravitation fois masse, de la Terre et de la Lune",
+        "mu_earth": "constante de gravitation fois la masse de la Terre",
+        "bodies": "positions de la Terre et de la Lune sur la ligne",
+        "r": "distance du vaisseau à la Terre et à la Lune",
+        "t": "temps, compté depuis le passage de la ligne",
+        "gamma": "angle sous lequel le vaisseau rencontre l’air, par rapport à l’horizontale",
+        "air": "distance au centre de la Terre et vitesse au bord de l’air",
+        "lowest": "distance au centre de la Terre et vitesse au point le plus bas",
+        "a": "demi-grand axe de l’ellipse",
+        "start": "distance au centre de la Terre et vitesse au départ",
+        "T": "période sur l’ellipse",
+        "push": "poussée, avant et après une correction",
+        "off": "écart de l’arrivée au but, en moment cinétique par masse"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "freereturn_flight": "durée du vol de la Terre à la Terre",
+        "freereturn_start_speed": "vitesse au début du calcul",
+        "freereturn_burnt_speed": "vitesse d’Apollo 13 à la fin de l’allumage vers la Lune",
+        "freereturn_burnt_far": "distance au centre de la Terre à la fin de l’allumage",
+        "freereturn_start_far": "distance au centre de la Terre au début du calcul, 6555 km",
+        "freereturn_mu": "constante de gravitation fois la masse de la Terre",
+        "freereturn_push": "poussée qui ramène le vaisseau",
+        "freereturn_air_speed": "vitesse au bord de l’air, à 122 km d’altitude",
+        "freereturn_half": "demi-grand axe de l’ellipse",
+        "freereturn_alone": "période sans la Lune"
+      },
+      "cases": {
+        "freereturn": {
+          "transit": {
+            "title": "Retour libre : environ 139 h",
+            "setting": "Retour libre à 200 km au-dessus de la Lune, Lune à 384 400 km.",
+            "reads": "Schwaniger : si le chemin passe à quelques centaines de kilomètres de la Lune, le vol dure environ 138 à 140 heures.",
+            "why": "Vérifie tout le chemin avec le calcul qui a fait connaître le retour libre. L’écart admis est celui de la source."
+          },
+          "start_speed": {
+            "title": "Vitesse au départ : 10,97 km/s",
+            "setting": "Route d’alunissage sans autre poussée, Lune à 404 400 km.",
+            "reads": "Table de la NASA : à la fin de l’allumage vers la Lune, Apollo 13 volait à 182,445 milles marins d’altitude et à 35 538,4 ft/s.",
+            "why": "Vérifie que le vaisseau part avec le bon élan. La page trouve 10,96 km/s.",
+            "step": "À la fin de l’allumage, Apollo 13 était déjà plus haut que le début du calcul. La conservation de l’énergie ramène sa vitesse à 6555 km du centre de la Terre."
+          },
+          "rescue": {
+            "title": "La poussée du retour : 11,5 m/s",
+            "setting": "Route d’alunissage sans autre poussée, Lune à 404 400 km.",
+            "reads": "Rapport de la NASA : 61 heures et 29 minutes après le décollage, le moteur du module lunaire remit le vaisseau en retour libre avec 38 ft/s. La table indique 37,8 ft/s.",
+            "why": "Vérifie le cœur de la page. Le modèle demande 12,05 m/s, 5 % de plus. On admet 6 %, car la vraie poussée a aussi fait sortir le chemin du plan. L’accord dépend de la distance de la Lune."
+          },
+          "coast_home": {
+            "title": "De retour après 149 h",
+            "setting": "Route d’alunissage, poussée de 12,05 m/s après 58,8 h.",
+            "reads": "Rapport de la NASA : avec cette seule poussée, le vaisseau se serait posé dans l’océan Indien vers 152 heures. Ce temps compte depuis le décollage ; l’allumage vers la Lune s’est achevé après 2 h 41 min 47 s.",
+            "why": "Vérifie tout le chemin du retour. Le modèle met 154,5 h, 3 % de plus : il passe plus haut au-dessus de la Lune, dont l’orbite y est un cercle. On admet 5 %."
+          },
+          "air_speed": {
+            "title": "Au bord de l’air : 11,04 km/s",
+            "setting": "Route d’alunissage, poussée de 12,05 m/s après 58,8 h.",
+            "reads": "Table de la NASA : la capsule est entrée dans l’air à 400 000 pieds d’altitude, à 36 210,6 ft/s.",
+            "why": "Vérifie la fin du chemin. La page trouve 11,01 km/s. On admet un demi pour cent, car Apollo 13 avait encore accéléré après la Lune."
+          },
+          "no_moon": {
+            "title": "À la main : 16 jours sans la Lune",
+            "setting": "Route d’alunissage sans autre poussée, Lune à 404 400 km.",
+            "reads": "Deux formules : v² = GM (2/r − 1/a) pour l’ellipse et T = 2π √(a³/GM) pour sa période.",
+            "why": "Vérifie le temps sans la Lune : 386,1 h. C’est ce que mettrait autrement le vaisseau avec le même élan.",
+            "step": "De la vitesse de départ de la page, à 6555 km du centre de la Terre, on tire le demi-axe de 269 200 km, puis la période."
+          }
+        }
+      }
+    }
+  }
+}

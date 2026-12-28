@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "numbersound": {
+      "at": {
+        "plug": "1987 kam ein Stecker auf den Markt, der einen PC über den Druckeranschluss zum Klingen brachte. Darin sassen im Wesentlichen ein paar Widerstände, angeordnet wie eine Leiter. Bald löteten sich viele den Stecker selbst.",
+        "page": "Hier steht so eine Leiter. Acht Schalter stellen eine Zahl ein, jeder liegt an 5 V oder an 0 V. Aus der Zahl wird eine Spannung, und die Spannung schiebt die Membran eines Lautsprechers. Folgen die Zahlen rasch genug aufeinander, wird daraus ein Ton."
+      },
+      "view_ladder": "Die Leiter aus Widerständen mit einem Schalter für jede Binärziffer, links der Lautsprecher",
+      "view_tone": "Die Spannung am Ausgang über die Zeit: der Ton in Stufen und der glatte Ton",
+      "view_worth": "Der oberste von vier Schaltern neben den drei anderen: 8 gegen 4 + 2 + 1",
+      "scene": {
+        "number": "Zahl {{number}}"
+      },
+      "chart": {
+        "axis_volts": "Spannung (V)",
+        "axis_time": "{{numbers}} Zahlen in {{ms}} ms",
+        "caption": "Ein Ton von 440 Hz, wie er aus der Leiter kommt: Jede Spannung bleibt stehen, bis die nächste Zahl kommt. Gestrichelt der glatte Ton. Der Punkt ist die Zahl auf den Schaltern; eine von Hand eingestellte Zahl ist ein waagrechter Strich."
+      },
+      "trick": {
+        "alone": "Der oberste von vier Schaltern",
+        "others": "Die drei anderen zusammen",
+        "caption": "Vier Schalter: Der oberste zählt 8, die drei anderen zusammen 7. Es fehlt genau eine Stufe."
+      },
+      "play": {
+        "title": "Eine Zahl auf die Leiter legen",
+        "hint": "Stellen Sie mit den Schaltern eine Zahl ein, oder lassen Sie mit ▶ die Zahlen eines Tons durchlaufen, stark verlangsamt. Mit eingeschaltetem Ton hören Sie ihn in voller Geschwindigkeit.",
+        "caption": "Links der Lautsprecher, daneben die Leiter. Jeder Schalter liegt links an der Spannung einer 1 oder rechts an 0 V. Unter ihm steht seine Ziffer und was sie zählt. Wie weit die Membran ausschlägt, ist nur angedeutet.",
+        "switches": "Schalter",
+        "switch": "Schalter {{worth}}",
+        "sound_hint": "«Glatt» ist der reine Ton von 440 Hz, «Stufen» derselbe Ton aus Ihrer Leiter, «Melodie» ein Kanon aus Ihrer Leiter.",
+        "sounds": {
+          "smooth": "Glatt",
+          "steps": "Stufen",
+          "tune": "Melodie"
+        },
+        "number": "Zahl",
+        "number_hint": "Was die Schalter zusammen ergeben.",
+        "bits": "Binärziffern",
+        "bits_hint": "So viele Schalter hat die Leiter. Jeder weitere verdoppelt die Zahl der Stufen.",
+        "off": "Oberster Widerstand falsch um",
+        "off_hint": "Um so viel weicht der Widerstand am obersten Schalter, dem ganz links, von 2R ab. Alle anderen stimmen.",
+        "reference": "Spannung einer 1",
+        "reference_hint": "Liegt am Schalter an, wenn seine Ziffer 1 ist.",
+        "voltage": "Am Ausgang",
+        "levels": "Mögliche Werte",
+        "step": "Eine Stufe, alle Widerstände richtig",
+        "jump": "Schritt zur obersten Ziffer",
+        "lead": "Ton über dem Rest",
+        "status": {
+          "output": "Zahl {{number}}, binär {{binary}}: Am Ausgang liegen {{volts}} V.",
+          "even": "Eine Stufe ist {{step}} mV.",
+          "rises": "Von {{below}} auf {{half}} steigt die Spannung um {{jump}} mV statt um {{step}} mV.",
+          "falls": "Von {{below}} auf {{half}} fällt die Spannung um {{jump}} mV, statt um {{step}} mV zu steigen."
+        }
+      },
+      "model": {
+        "intro": "Eine Zahl im Computer ist eine Reihe von Nullen und Einsen. Jede dieser Ziffern ist hier ein Schalter: Für eine 1 legt er 5 V an, für eine 0 nur 0 V. Die Widerstände geben jeder Ziffer das Gewicht, das sie in der Zahl hat.",
+        "voltage": "Die Spannung am Ausgang wächst mit der Zahl D im gleichen Mass. Eine Stufe ist die Spannung U einer 1, geteilt durch die Anzahl möglicher Werte. D zählt die Schalter zusammen, die auf 1 stehen, jeden mit seiner Zweierpotenz.",
+        "numbers": "Die Zahl 200 ist 128 + 64 + 8, binär 11001000. Am Ausgang liegen dann 3.906 V. Mit acht Ziffern gibt es 256 Werte, jeder 19.5 mV über dem vorigen.",
+        "rounding": "Ein Ton ist eine Schwingung. Für einen Ton von 440 Hz stellt die Seite 11 025-mal in der Sekunde fest, wie hoch die Schwingung gerade steht, und schreibt die Stufe auf, in die der Wert fällt. Was feiner ist als eine Stufe, geht verloren. Diesen Rundungsfehler hört man als Rauschen oder Schnarren.",
+        "rule": "Eine Näherung für einen Ton, der alle Stufen ausnützt: Jede Ziffer mehr hebt ihn um rund 6 dB weiter über seinen Rundungsfehler.",
+        "decibels": "Ausgerechnet sind es bei acht Ziffern 49.8 dB, bei vier 25.6 dB und bei einer einzigen 6.3 dB. Mit einer Ziffer springt die Spannung nur noch zwischen zwei Werten hin und her.",
+        "crossing": "Um so viel ändert sich die Spannung, wenn die oberste Ziffer alle anderen ablöst, bei acht Ziffern von 127 auf 128. Unter null heisst: Sie fällt. ε ist der Fehler des obersten Widerstands, 0.01 für ein Prozent zu viel.",
+        "off": "Ist im Modell der oberste Widerstand 1 % zu gross, fällt die Spannung von 127 auf 128 um 5.2 mV, statt um 19.5 mV zu steigen. Die Grenze liegt knapp unter 0.8 %. Bei 5 % zu viel steht der Ton nur noch 36.3 dB über dem Rest, weniger als mit sechs Ziffern und richtigen Widerständen (37.7 dB).",
+        "covox": "Der Stecker von 1987 hiess Covox Speech Thing. Sein Patent nennt acht Widerstände zu 200 und sieben zu 100 kΩ, dazu einen Kondensator, der die Stufen glättet, und meint, Präzisionswiderstände brauche es nicht. Seine Leiter ist etwas anders abgeschlossen als die hier gerechnete. Im Modell hier stimmt die Reihenfolge der Stufen nur, solange der oberste nicht zu gross ist. Heute sitzen solche Wandler fast immer in einem Chip, und viele sind anders gebaut."
+      },
+      "computed": {
+        "folded": "Die Seite rechnet nicht mit der Formel von oben, damit auch ein falscher Widerstand in der Leiter stehen darf. Sie beginnt am fernen Ende: Alles hinter einem Knoten lässt sich durch eine einzige Spannung v hinter einem einzigen Widerstand r ersetzen, das ist der Satz von Thévenin. Dann kommt der nächste Schalter dazu, und so fort bis zum Ausgang.",
+        "fold": "Ein Schritt: Zu v und r kommt der Schalter mit seinem Widerstand s, danach das R bis zum nächsten Knoten. Nach dem obersten Schalter entfällt dieses R.",
+        "tone": "Für die Dezibel nimmt die Seite 2205 Zahlen, genau 88 Schwingungen; danach wiederholt sich alles. Sie zieht den reinen Ton aus den Spannungen heraus und vergleicht seine Leistung mit der von allem, was übrig bleibt. Der gleichbleibende Anteil der Spannung zählt nicht mit.",
+        "sound": "Zum Hören hält die Seite jede Spannung, bis die nächste Zahl kommt, wie die Leiter. Das Halten bringt einen Nebenton bei 10 585 Hz mit, auch wenn jede Stufe stimmt. Ein Filter dämpft ihn, wie hinter einem wirklichen Wandler; in den Dezibel der Seite steckt er nicht. Die Melodie ist der Anfang von «Frère Jacques».",
+        "left_out": "Weggelassen: kurze Spannungsspitzen beim Umschalten, der Widerstand der Schalter selbst, Fehler in den anderen Widerständen, Verstärker und Lautsprecher. Der Verstärker zieht im Modell keinen Strom aus der Leiter."
+      },
+      "sweet": {
+        "answer": "Eine Zahl wird zu einer Spannung, die Spannung bewegt eine Membran, und viele Zahlen rasch hintereinander sind ein Ton. Der Kniff steckt im ersten Schritt: Jede Ziffer muss halb so viel beitragen wie die links von ihr. Dafür genügen zwei Sorten Widerstände, denn von jedem Knoten aus gesehen hat der Rest der Leiter denselben Widerstand 2R, wie viele Sprossen auch noch folgen.",
+        "same": "Zwei gleiche Widerstände 2R nebeneinander, der am Schalter und der ganze Rest dahinter, wirken wie ein R. Mit dem R bis zum nächsten Knoten sind es wieder 2R.",
+        "halves": "Darum halbiert sich der Beitrag eines Schalters an jedem weiteren Knoten auf dem Weg zum Ausgang. Bei 5 V bringt der oberste 2.5 V, der nächste 1.25 V, der dritte 0.625 V.",
+        "worth": "Der oberste Schalter muss genau eine Stufe mehr bringen als alle anderen zusammen. Bei acht Ziffern ist das 128 gegen 127, weniger als ein Prozent Unterschied. So genau muss der oberste Widerstand sein; beim untersten macht 1 % fast nichts aus.",
+        "links": "Wie oft man messen muss, wie aus Strom Schall wird und wie Schalter rechnen:"
+      },
+      "symbols": {
+        "V": "Spannung am Ausgang",
+        "U": "Spannung einer 1",
+        "n": "Anzahl Binärziffern",
+        "D": "die eingestellte Zahl",
+        "b": "Ziffer k: 0 oder 1",
+        "k": "Nummer der Ziffer, die unterste ist 0",
+        "L": "Abstand des Tons zu seinem Rundungsfehler",
+        "jump": "Schritt der Spannung zur obersten Ziffer",
+        "off": "Fehler des obersten Widerstands, als Anteil",
+        "v": "Ersatzspannung vor und nach dem Schritt",
+        "r": "Ersatzwiderstand vor und nach dem Schritt",
+        "s": "Widerstand am Schalter, 2R",
+        "b1": "Ziffer dieses Schalters: 0 oder 1",
+        "R": "der kleinere der beiden Widerstände"
+      }
+    },
+    "checks": {
+      "cases": {
+        "numbersound": {
+          "highest": {
+            "title": "Die höchste von fünf Ziffern: 3.197 V",
+            "setting": "Fünf Ziffern, alle auf 1, also die Zahl 31; eine 1 hat 3.3 V.",
+            "reads": "Wikipedia: Mit fünf Ziffern und 3.3 V liegt die Spannung zwischen 0 und 3.3 · 31/32 = 3.196875 V.",
+            "why": "Prüft die ganze Leiter, wenn jeder Schalter auf 1 steht. Die Seite rechnet Knoten für Knoten, nicht mit der Formel. Erlaubt sind 10⁻⁹."
+          },
+          "step": {
+            "title": "Eine Stufe: 0.103 V",
+            "setting": "Fünf Ziffern, nur die unterste auf 1; eine 1 hat 3.3 V.",
+            "reads": "Wikipedia: Die Stufe bei fünf Ziffern und 3.3 V ist 3.3 · 1/32 = 0.103125 V.",
+            "why": "Prüft den Schalter am fernen Ende, dessen Beitrag an jedem Knoten halbiert wird. Erlaubt sind 10⁻⁹."
+          },
+          "rule": {
+            "title": "Acht Ziffern: 49.8 dB gegen 49.9",
+            "setting": "Acht Ziffern, alle Widerstände richtig, wie am Anfang.",
+            "reads": "Wikipedia: Für einen Sinuston in voller Stärke liegt der Rundungsfehler rund 1.761 + 6.02 · Q dB tiefer, Q die Anzahl Ziffern. Für 8 sind das 49.92 dB.",
+            "why": "Prüft den Abstand des Tons zum Rest gegen die Näherung. Erlaubt sind 0.4 %: Sie nimmt an, der Fehler verteile sich gleichmässig über die Stufe, die Seite zählt die wirklichen Fehler zusammen."
+          },
+          "per_digit": {
+            "title": "Eine Ziffer mehr: 6.05 dB gegen 6.02",
+            "setting": "Sieben Ziffern und dann acht; eingestellt werden sieben.",
+            "reads": "Wikipedia: Eine Ziffer mehr ändert das Verhältnis der Leistungen auf das Vierfache, also um 10 · log₁₀ 4, ungefähr 6 dB.",
+            "why": "Prüft den Gewinn von der siebten zur achten Ziffer. Erlaubt ist 1 %, denn die Quelle sagt ungefähr."
+          },
+          "one_digit": {
+            "title": "Eine einzige Ziffer: 6.31 dB",
+            "setting": "Nur ein Schalter, auf 1.",
+            "reads": "Wikipedia: Bei einer Rechteckschwingung haben alle Obertöne zusammen das √(π²/8 − 1)-Fache des Grundtons, 48.3 %. Verglichen wird die Leistung eines Sinustons mit der von allem, was übrig bleibt.",
+            "why": "Prüft, wie die Seite den Ton vom Rest trennt, an einer Schwingung, deren Rest man kennt. Erlaubt sind 10⁻⁵, denn sie nimmt 2205 Zahlen und nicht alle Augenblicke.",
+            "step": "Mit einer Ziffer gibt es nur zwei Spannungen, der Ton wird zum Rechteck. Das Verhältnis der Leistungen ist das Quadrat von 1/0.483, also 1/(π²/8 − 1); zehnmal der Zehnerlogarithmus davon sind 6.31 dB."
+          },
+          "crossing": {
+            "title": "Ein Prozent zu viel: 128 liegt unter 127",
+            "setting": "Acht Ziffern, 5 V, der oberste Widerstand 1 % zu gross, die Zahl 128.",
+            "reads": "Wikipedia: Kleine Fehler der Widerstände an den obersten Ziffern können den Beitrag der untersten ganz überdecken. Dann kann die Spannung an den grossen Übergängen fallen statt steigen, etwa von 01111 auf 10000.",
+            "why": "Prüft den Schritt von 127 auf 128 bei einem falschen Widerstand: −5.247 mV. Erlaubt sind 10⁻⁹.",
+            "step": "Ohne den obersten Schalter ist der Rest der Leiter eine Spannung hinter 2R: null bei 128 und 127/128 von 5 V bei 127. Der oberste kommt über 2.02R dazu, mit 5 V bei 128 und null bei 127. Die beiden Teiler ergeben 5 · 2/4.02 und 5 · 127/128 · 2.02/4.02 V."
+          }
+        }
+      },
+      "symbols": {
+        "numbersound_U": "Spannung einer 1",
+        "numbersound_n": "Anzahl Binärziffern",
+        "numbersound_V": "Spannung am Ausgang",
+        "numbersound_D": "die eingestellte Zahl",
+        "numbersound_L": "Abstand des Tons zum Rest",
+        "numbersound_dV": "eine Stufe der Spannung",
+        "numbersound_Ln": "Abstand des Tons zum Rest bei n Ziffern",
+        "numbersound_jump": "Schritt der Spannung von 127 auf 128"
+      }
+    }
+  }
+}

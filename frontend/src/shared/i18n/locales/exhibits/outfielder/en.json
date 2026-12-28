@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "outfielder": {
+      "at": {
+        "ball": "A ball flies high towards a runner who stands 45 m away. Will it come down in front of him, at him or behind him? In the first half second the three flights look almost the same.",
+        "rule": "Have it thrown and watch. The runner knows neither the ball’s speed nor the place where it comes down. He minds only one thing: how fast the ball climbs before his eyes. He keeps that rate the same by running forwards or back.",
+        "others": "Then give the same ball to the others: one who holds his angle of gaze, one who works out the path without air, and one who stays where he is."
+      },
+      "view_scene": "Ball and runner from the side",
+      "view_image": "How high the runner sees the ball, over time",
+      "view_trick": "What three onlookers standing still see",
+      "play": {
+        "title": "Throw and let him run",
+        "hint": "At first the runner only looks, then he sets off. Any change puts the ball back with the thrower.",
+        "throw": "Throw",
+        "caption": "From the side, to scale: the thrower on the left, the runner on the right. The dots show the ball every quarter of a second, the fine lines the runner’s gaze every half second. The mark on the ground is where he started, the cross where the ball arrives at eye level. Numbers on the ground: metres from the thrower.",
+        "which": "Which ball",
+        "balls": {
+          "short": "Short ball",
+          "right": "Straight to him",
+          "over": "Long ball"
+        },
+        "act": "What the runner goes by",
+        "runners": {
+          "rule": "Let it climb evenly",
+          "angle": "Hold the angle",
+          "parabola": "Reckon without air",
+          "stand": "Stand still"
+        },
+        "speed_m_s": "Speed of the ball",
+        "speed_m_s_hint": "as it is thrown",
+        "angle_deg": "Steepness of the throw",
+        "angle_deg_hint": "angle above the ground",
+        "drag_per_m": "Braking by the air",
+        "drag_per_m_hint": "0: no air; 0.007: a cricket ball",
+        "top_m_s": "The runner manages at most",
+        "top_m_s_hint": "forwards and backwards alike",
+        "wait_s": "He looks first for",
+        "wait_s_hint": "until he sets off",
+        "land": "Ball comes down after",
+        "vacuum": "Without air it would be",
+        "most": "Fastest running",
+        "rate_start": "Image climbs as he sets off",
+        "rate_end": "Image climbs just before the end",
+        "status": {
+          "ready": "The ball is still with the thrower. The runner stands 45 m away.",
+          "look": "{{t}} s: The runner only looks.",
+          "forward": "{{t}} s: He runs forwards at {{v}} m/s.",
+          "back": "{{t}} s: He runs backwards at {{v}} m/s.",
+          "still": "{{t}} s: He stands.",
+          "caught_forward": "Caught after {{t}} s. He is still running forwards at {{v}} m/s.",
+          "caught_back": "Caught after {{t}} s. He is still running backwards at {{v}} m/s.",
+          "caught_still": "Caught after {{t}} s, standing.",
+          "front": "Not caught: after {{t}} s the ball comes down {{miss}} m in front of him.",
+          "behind": "Not caught: after {{t}} s the ball comes down {{miss}} m behind him."
+        }
+      },
+      "image": {
+        "axis": "Image of the ball, cm above the horizon",
+        "seconds": "seconds",
+        "runner": "what the runner sees",
+        "standing": "what he would see standing",
+        "caption": "Measured on an imagined pane of glass 1 m in front of the eyes. A straight line means that the image climbs evenly. A line that runs out at the top or breaks off: the ball is overhead or behind."
+      },
+      "trick": {
+        "short": "comes down in front of him",
+        "right": "comes to him",
+        "over": "comes down behind him",
+        "caption": "Three balls, at 22.3, 24.0 and 25.7 m/s, seen by someone who stays put. If the image slows and sinks, he has to go forwards; if it gets clearly faster, back. With air it quickens a little even for the middle ball, which comes to him."
+      },
+      "model": {
+        "intro": "Imagine a pane of glass 1 m in front of the runner’s eyes. On it the ball’s image climbs up from the horizon. How high it stands depends on how high the ball is and how far away.",
+        "image": "The height of the image on the pane, in metres: the ball’s height above the eyes, divided by its distance along the ground. It is the tangent of the angle of gaze.",
+        "chapman": "Seville Chapman showed in 1968: if the ball flies without air, its image climbs evenly exactly where it will come down. Height and distance reach naught at the same moment, as the ball lands; one divided by the other leaves a value that grows evenly with time.",
+        "rule": "This makes a rule for every other place: run so that the image gets neither faster nor slower.",
+        "why": "Why that leads to the ball: to the very end the image then stands somewhere between the horizon and straight overhead. So as the ball sinks to eye level, the distance has to go to naught too. If the ball came down short, the image would be on the horizon; if it flew over, the image would climb without end.",
+        "numbers": "This page’s short ball flies for 3.0 s and comes down 40.1 m from the thrower, 4.9 m in front of the starting place. As he sets off, its image climbs by 33 cm a second, and so it stays. In this model the runner is there to the centimetre and still running at 2.6 m/s. Where the ball lands he never knew.",
+        "air": "He need not know about the air. Someone who works out the path without air half a second after the throw takes the short ball for one that comes straight to him, hardly moves and misses it by 4.9 m. With the middle ball he runs 6.6 m too far back. Set the braking by the air to 0, and he is right.",
+        "studies": "Peter McLeod and Zoltan Dienes filmed skilled catchers (study of 1996). They ran so that the image climbed almost evenly, and were mostly still moving as they caught, instead of waiting on the spot. In 2009 a team around Philip Fink had balls in a virtual world change course in mid-flight: those who got the ball had adapted their running. That speaks against a forecast made from the throw."
+      },
+      "computed": {
+        "ball": "The ball is worked out in steps of a 240th of a second, with gravity and air. The air brakes with the square of the speed.",
+        "drag": "The ball’s acceleration: gravity downwards and the braking of the air against the direction of flight. For a cricket ball k is 0.007 per metre.",
+        "wanted": "This is how the runner has to accelerate for the image’s rate to stay the same. It follows from differentiating y/r twice with respect to time and setting the result to naught.",
+        "legs": "His legs manage no more than 4 m/s², and never more than the speed set. We chose both, they are not measured. If that is not enough, he then holds the rate of the image he sees at that moment. Caught means: the ball comes down no more than 1 m from his eyes.",
+        "left_out": "Left out: the way to the side; here the ball comes straight at the runner. How people choose their path there is less clear. The model’s runner also sees without error and without delay; a real eye tells only roughly whether something is speeding up. Spin, wind and the last grasp of the hand are missing too."
+      },
+      "sweet": {
+        "answer": "One does not know, and need not. One runs so that the ball climbs evenly before one’s eyes. Whoever keeps that up and is fast enough meets the ball just as it comes down.",
+        "see": "Even to someone standing the image gives the direction away: if it slows, the ball comes down in front of you; if it gets clearly faster, behind you. With air it quickens a little even when the ball comes straight to you: with this page’s middle ball from 38 to 46 cm a second.",
+        "angle": "The rule is often given as holding the angle of gaze. Held from the start, it first sends you the wrong way: with the short ball in this model 7.0 m backwards, though it comes down in front. The angle must be free to grow, only ever more slowly.",
+        "rulerdrop": "How long it takes the hand to answer the eye you can measure here:",
+        "golfball": "And why the air brakes a ball so strongly:"
+      },
+      "symbols": {
+        "alpha": "angle of gaze to the ball above the horizon",
+        "y": "height of the ball above the eyes",
+        "r": "distance of the ball in front of the runner, along the ground",
+        "t": "time since the throw",
+        "g": "acceleration of free fall, 9.81 m/s²",
+        "vx": "speed of the ball over the ground",
+        "a": "acceleration of the ball",
+        "k": "braking by the air",
+        "v": "velocity of the ball",
+        "u": "acceleration of the runner, away from the thrower positive",
+        "ax": "acceleration of the ball over the ground",
+        "ay": "acceleration of the ball upwards",
+        "vy": "speed of the ball upwards",
+        "rdot": "rate at which the distance grows"
+      }
+    },
+    "checks": {
+      "cases": {
+        "outfielder": {
+          "front": {
+            "title": "The short ball: 40 m",
+            "setting": "22.3 m/s, 45°, air as for a cricket ball.",
+            "reads": "McLeod and Dienes: this ball comes down 5 m in front of a fielder who stands 45 m away.",
+            "why": "Checks the flight and the braking by the air. The source gives whole metres; half a one is allowed."
+          },
+          "behind": {
+            "title": "The long ball: 50 m",
+            "setting": "25.7 m/s, 45°, the same air.",
+            "reads": "McLeod and Dienes: this ball comes down 5 m behind the fielder.",
+            "why": "Checks that the flight grows rightly with the speed. Half a metre is allowed."
+          },
+          "steep": {
+            "title": "The steep ball: 36 m",
+            "setting": "24 m/s, 64°, the same air.",
+            "reads": "McLeod and Dienes: in the second experiment this ball travelled 36 m.",
+            "why": "Checks against a real flight. The calculation comes to 34.9 m, 3 % less; how strongly the air braked this very ball is not stated there. Allowed: 4 %."
+          },
+          "no_air": {
+            "title": "The same without air: 46 m",
+            "setting": "24 m/s, 64°, no air.",
+            "reads": "McLeod and Dienes: on a parabola it would have been about 46 m.",
+            "why": "Checks the flight without the braking. Half a metre is allowed."
+          },
+          "even": {
+            "title": "The image climbs evenly: 33 cm a second",
+            "setting": "21.0 m/s, 45°, no air; the ball lands exactly at the runner, who stands still.",
+            "reads": "Chapman, as McLeod and Dienes report him: the image gets neither faster nor slower exactly when the fielder stands where the ball will land.",
+            "why": "Checks just before the catch that the image still climbs as fast as at the start. Allowed: 10⁻⁹.",
+            "step": "The ball is in the air for a time T. Its height is g·t·(T − t)/2, its distance from the landing place v·cos α·(T − t). In the quotient T − t cancels, and g·t/(2·v·cos α) is left."
+          },
+          "meets": {
+            "title": "The rule leads to the ball: 0 m off",
+            "setting": "The long ball, the runner by the rule.",
+            "reads": "McLeod and Dienes: whoever runs like this passes through the place at the moment the ball arrives, however strongly the air brakes.",
+            "why": "Checks how far the runner is from the ball at the moment it lands. Allowed: 1 cm."
+          }
+        }
+      },
+      "symbols": {
+        "outfielder_x": "place where the ball comes down",
+        "outfielder_a": "acceleration of the ball",
+        "outfielder_v": "speed of the ball",
+        "outfielder_alpha": "steepness of the throw",
+        "outfielder_g": "acceleration of free fall",
+        "outfielder_k": "braking by the air",
+        "outfielder_beta": "angle of gaze to the ball",
+        "outfielder_t": "time"
+      }
+    }
+  }
+}

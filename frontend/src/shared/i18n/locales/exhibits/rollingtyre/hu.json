@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "rollingtyre": {
+      "at": {
+        "let_go": "Egy autó és egy vonat egymás mellett halad sík, egyenes pályán, mindkettő 50 km/h-val. Aztán az autót üresbe teszik, a vonat kikapcsolja az áramot, és senki sem fékez.",
+        "roll": "Az autó hamar lassul, és ebben a modellben úgy 800 m után megáll. A vonat tovább gurul: valamivel több mint tíz kilométert, majdnem fél órán át.",
+        "swap": "Itt az is megy, ami odakint nincs: állítsa az autót acélkerékre és sínre, vagy a vonatot gumiabroncsra és útra."
+      },
+      "view_scene": "Fent egy autó, lent egy vonat, egyszerre magára hagyva, alattuk a megtett út",
+      "view_chart": "Mekkora út után mennyi az autó és a vonat sebessége",
+      "view_ways": "Négy sáv: milyen messzire gurul az autó és a vonat gumiabroncson és acélkeréken",
+      "scene": {
+        "car_tyres": "Autó gumiabroncson",
+        "car_steel": "Autó acélkeréken",
+        "train_tyres": "Vonat gumiabroncson",
+        "train_steel": "Vonat acélkeréken",
+        "stands": "áll",
+        "way": "út az elengedés óta"
+      },
+      "chart": {
+        "speed": "Sebesség (km/h)",
+        "caption": "Ennyi a kettő sebessége ekkora út után. A pontok mutatják, hol tartanak most."
+      },
+      "play": {
+        "title": "Hagyjuk gurulni",
+        "hint": "Az «Elengedés» egyszerre hagyja gurulni a kettőt. Utána cserélje ki a kerekeket, és engedje el őket újra. Minden változtatás visszaállítja mindkettőt a kezdethez.",
+        "let_go": "Elengedés",
+        "caption": "Az autó és a vonat a pályához képest sokkal nagyobbra van rajzolva, a vonatnak csak két kocsija látszik. Az orruk számít: a kezdetkor a szaggatott vonalon áll. Az óra gyorsítva jár.",
+        "car_wheels": "Az autó kerekei",
+        "train_wheels": "A vonat kerekei",
+        "wheels": {
+          "tyres": "Gumi",
+          "steel": "Acél"
+        },
+        "lapse": "Gyorsítás",
+        "speed_km_h": "Sebesség az elengedéskor",
+        "speed_km_h_hint": "Mindkettőnek ugyanannyi",
+        "tyres_permille": "A gumiabroncsok gördülési ellenállása",
+        "tyres_permille_hint": "A súly ezredrészében. Mért autógumik: 6,2 és 15 között",
+        "steel_permille": "Az acélkerekek gördülési ellenállása",
+        "steel_permille_hint": "A súly ezredrészében. Az oldal vonatánál 0,65, a Wikipédián 1,0–2,4, tiszta gördülésre 0,3–0,4",
+        "car_way": "Az autó gurul",
+        "train_way": "A vonat gurul",
+        "car_energy": "Autó: tonnánként és kilométerenként",
+        "train_energy": "Vonat: tonnánként és kilométerenként",
+        "car_slope": "Ez a lejtő tartaná mozgásban az autót",
+        "train_slope": "Ez a lejtő tartaná mozgásban a vonatot",
+        "status": {
+          "ready": "Mindkettő sebessége {{speed}} km/h, és még nincsenek elengedve.",
+          "both": "{{min}} min után mindkettő gurul: az autó sebessége {{car}} km/h, a vonaté {{train}} km/h.",
+          "car_stands": "Az autó áll, az útja {{car}}. {{min}} min után a vonat még gurul, a sebessége {{train}} km/h, az útja {{way}}.",
+          "train_stands": "A vonat áll, az útja {{train}}. {{min}} min után az autó még gurul, a sebessége {{car}} km/h, az útja {{way}}.",
+          "done": "Mindkettő áll. Az autó útja {{car}}, ideje {{car_min}} min, a vonat útja {{train}}, ideje {{train_min}} min."
+        }
+      },
+      "model": {
+        "intro": "Ami gurul, azt két dolog fékezi: a kerekek, amelyek a teher alatt engednek, és a levegő. Egyenletes sebességnél, sík pályán a kerekekhez érkező összes munka erre megy el.",
+        "force": "A kerekek a súly állandó részével fékeznek, bármekkora is a sebesség. Ezt a részt gördülési ellenállási tényezőnek hívják. Az utolsó tag a levegő, amelyet félre kell tolni: a sebesség négyzetével nő. A középső itt csak a vonaté, és főleg az a levegő, amelyet hűtéshez és szellőzéshez szív be.",
+        "force_numbers": "50 km/h-nál az 1,8 t tömegű autót a gumijai 177 N, a levegő 75 N erővel fékezi. A 366 t tömegű vonatnál ez a kerekeknél 2334 N, a levegőtől 2044 N. A vonat 203-szor olyan nehéz, az erő mégis csak 17-szer akkora.",
+        "energy": "Amibe egy tonna egy kilométeren kerül, az az erre a tonnára jutó erő: egy newton egy kilométeren egy kilojoule.",
+        "energy_numbers": "50 km/h-nál az autó minden tonnájára 140 N, a vonat minden tonnájára 12 N jut, vagyis kilométerenként 39 Wh és 3,3 Wh: a vonatnál körülbelül a tizenketted része. 160 km/h-nál egy tonna vonatnak 52 N kell, és ez még mindig sokkal kevesebb, mint egy tonna autónak 50 km/h-nál.",
+        "slope": "Ha az erőt elosztjuk a súllyal, azt a lejtést kapjuk, amelyen a sebesség éppen megmaradna. Ez enyhe lejtőkre igaz.",
+        "slope_numbers": "50 km/h-nál a vonatnak elég 1,2 m szintkülönbség egy kilométeren, az autónak 14,3 m kell.",
+        "person": "Egy tonna vonat még nem utas. Az oldal vonatán 310 ülőhely van. A jelentés, amelyből az értékei származnak, 55 % foglalt hellyel számol. Így egy személyre 2,1 t vonat jut, több, mint egy 1,8 t tömegű autó, amelyben egy ember ül. Mégis 50 km/h-nál a vonaton egy személyre 26 N, az autóban ülőre 252 N jut.",
+        "freight": "Az üzemben az indulás, a fékezés, az emelkedők és az erőmű is számít. A német környezetvédelmi hivatal 2024-re az áruszállításban egy tonna árura és egy kilométerre vasúton 0,22 MJ, teherautóval 1,64 MJ energiát ad meg, az áram és az üzemanyag előállítását is beleszámítva.",
+        "to_cruising": "Mibe kerül a levegő egy autónak 100 km-en:",
+        "to_railwheel": "Hogyan marad az acélkerék a sínen:",
+        "to_tyrepressure": "Mekkora az a folt, ahol a gumiabroncs belapul:"
+      },
+      "computed": {
+        "motion": "Az elengedés után csak a fékező erő marad. Lassítja a járművet, és minél lassabb az, annál kisebb az erő.",
+        "time": "Ha az elengedéstől a megállásig minden kis időt összeadunk, ez az idő jön ki.",
+        "way": "Ugyanígy az út. Az autónál b nulla, és a második rész elmarad.",
+        "solved": "Mindkettő kész képlet, semmit sem közelítünk lépésenként. Megfordítva minden pillanatra megadják a sebességet és a helyet a képen.",
+        "sources": "A vonat a svéd X 2000 hat kocsival. A tömege és az ellenállása a stockholmi KTH műszaki egyetem egyik jelentésében áll: 2350 N a kerekeknél, ez a súly 0,65 ezreléke, továbbá 43 N·s/m és 7,5 N·s²/m². A 2350 N a teljes állandó ellenállás, a kerékcsapágyak súrlódásával együtt; az oldal az egészet a gördüléshez számítja. Az autó feltételezett: 1,8 t, 10 ezrelékes gumik, 0,65 m² légellenállási felület.",
+        "left_out": "Kimaradt: az emelkedők, a kanyarok, a szél, a hideg gumi, a súrlódó fék és a sebességváltó. A forgó kerekek lendülete is hiányzik; vele mindkettő kicsit messzebb gurulna."
+      },
+      "sweet": {
+        "answer": "Mert az acélkerék az acélsínen gurulás közben szinte semmit sem veszít, és mert egyetlen orr mögött nagyon sok tonna utazik.",
+        "wheels": "A gumiabroncs alul belapul, aztán visszarugózik. A gumi nem ad vissza mindent, amibe az összenyomás került; a többi hővé válik. Az acél sokkal kevésbé alakul át. Ezen az oldalon a gumik a súly 10 ezrelékébe kerülnek, az acélkerekek 0,65 ezrelékébe, körülbelül tizenötször kevesebbe.",
+        "caption": "Ilyen messzire gurul a kettő 50 km/h-ról gumiabroncson (fent) és acélkeréken (lent).",
+        "swap": "A kerekekkel szinte az egész előny eltűnik: gumiabroncson a vonat csak 954 m, az autó 819 m messzire jut. Acélkeréken az autó mégis eljut 4,66 km messzire, a vonat viszont 10,50 km messzire. Ez a második különbség a levegő: 50 km/h-nál az autó minden tonnáját 42 N, a vonat minden tonnáját 5,6 N erővel nyomja.",
+        "real": "Az igazi vonatok nagyon különböző messzire gurulnak. Lengyelországban egy 2903 t tömegű, megrakott tehervonatot 60 km/h-nál hagytak gurulni; 5,05 km után állt meg. Az oldal vonata a modellben 60 km/h-ról 13,8 km messzire jutna. A Wikipédia a sínen futó acélkerekekre 1,0–2,4 ezreléket ad meg, magára a tiszta gördülésre 0,3–0,4 ezreléket; az oldal értéke a kettő közé esik. 2 ezrelékkel 50 km/h-ról még 4,3 km messzire gurulna, így is ötször olyan messzire, mint az autó."
+      },
+      "symbols": {
+        "F": "fékező erő",
+        "c": "gördülési ellenállási tényező, a súlynak az a része, amellyel a kerekek fékeznek",
+        "m": "a jármű tömege",
+        "g": "nehézségi gyorsulás",
+        "b": "a sebességgel egyenletesen növő rész (csak a vonatnál)",
+        "k": "a levegőnek a sebesség négyzetével növő része",
+        "v": "sebesség",
+        "s": "út a megállásig",
+        "E": "energia a kerekeknél",
+        "driven": "megtett út",
+        "i": "lejtés, magasság osztva az úttal",
+        "t": "idő",
+        "T": "idő a megállásig",
+        "v0": "sebesség az elengedéskor",
+        "phi": "segédszög a v sebességhez",
+        "r": "a harmadik sorban álló gyök rövidítése",
+        "F0": "fékező erő az elengedéskor"
+      }
+    },
+    "checks": {
+      "cases": {
+        "rollingtyre": {
+          "report": {
+            "title": "A vonat 50 km/h-nál: 4394 N",
+            "setting": "Vonat acélkeréken, 50 km/h.",
+            "reads": "Lukaszewicz és Andersson: a menetellenállás egy állandó szám, egy a sebességgel és egy a négyzetével növő rész; a hatkocsis X 2000-re 2350, 43 és 7,5.",
+            "why": "A vonatra ható teljes erőt ellenőrzi. Az oldal az első értéket a súly 0,65 ezrelékére kerekíti, ezért 0,5 % az eltérés megengedett mértéke."
+          },
+          "tyres": {
+            "title": "Az autó gumijai: 177 N",
+            "setting": "Autó 10 ezrelékes gumiabroncson.",
+            "reads": "Wikipédia: egy 1000 kg tömegű autónak aszfalton a guruláshoz körülbelül 100 N, pontosan 98,1 N kell.",
+            "why": "A gördülési ellenállást ellenőrzi: 1800 kg esetén 1,8-szer akkora."
+          },
+          "slow": {
+            "title": "Szinte levegő nélkül: 39 m",
+            "setting": "Autó gumiabroncson, 10 km/h.",
+            "reads": "Wikipédia: a kerekek a súly századrészével fékeznek.",
+            "why": "Az utat ott ellenőrzi, ahol a levegő alig számít. Még így is elvesz belőle 0,8 %-ot, ezért 1 % az eltérés megengedett mértéke.",
+            "step": "Levegő nélkül mindig ugyanaz az erő fékez. A mozgási energia, a tömeg fele szorozva a sebesség négyzetével, az s út után fogy el: energia osztva az erővel. A tömeg kiesik."
+          },
+          "way": {
+            "title": "Az autó 819 m után áll",
+            "setting": "Autó gumiabroncson, 50 km/h.",
+            "reads": "Wikipédia: a gumik ereje és a levegő sűrűsége.",
+            "why": "Az utat ellenőrzi a levegővel együtt.",
+            "step": "Minden kis úton a sebesség annyival csökken, amennyi az erő szorozva az úttal, osztva a tömeg és a sebesség szorzatával. 50 km/h-tól nulláig összeadva ez a logaritmust adja."
+          },
+          "time": {
+            "title": "Az autó 125 s után áll",
+            "setting": "Autó gumiabroncson, 50 km/h.",
+            "reads": "Wikipédia: a gumik ereje és a levegő sűrűsége.",
+            "why": "A kép óráját ellenőrzi.",
+            "step": "Minden kis idő alatt a sebesség annyival csökken, amennyi az erő szorozva az idővel, osztva a tömeggel. 50 km/h-tól nulláig összeadva ez az arkusz tangenst adja."
+          },
+          "train": {
+            "title": "A vonat 10,5 km után áll",
+            "setting": "Vonat acélkeréken, 50 km/h.",
+            "reads": "Lukaszewicz és Andersson: a menetellenállás három része. Wikipédia: a kigurulási kísérletben kikapcsolják a hajtást, és az ellenállás állítja meg a járművet.",
+            "why": "A vonat útját ellenőrzi a sebességgel egyenletesen növő résszel együtt.",
+            "step": "Ahogy az autónál, az összeadás logaritmust ad. Az egyenletesen növő rész ebből b-szer az időt veszi el, osztva 2k-val, a T idő pedig az arkusz tangensből jön."
+          }
+        }
+      },
+      "symbols": {
+        "rollingtyre_c": "gördülési ellenállási tényező",
+        "rollingtyre_m": "tömeg",
+        "rollingtyre_g": "nehézségi gyorsulás",
+        "rollingtyre_v": "sebesség az elengedéskor",
+        "rollingtyre_s": "út a megállásig",
+        "rollingtyre_k": "a sebesség négyzetével növő rész",
+        "rollingtyre_b": "a sebességgel egyenletesen növő rész",
+        "rollingtyre_T": "idő a megállásig",
+        "rollingtyre_F": "fékező erő",
+        "rollingtyre_A": "állandó rész, a kerekektől",
+        "rollingtyre_FR": "az erő, amellyel a gumik fékeznek"
+      }
+    }
+  }
+}

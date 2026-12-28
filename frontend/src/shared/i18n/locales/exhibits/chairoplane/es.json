@@ -1,0 +1,144 @@
+{
+  "experiments": {
+    "chairoplane": {
+      "view_scene": "El carrusel de sillas voladoras visto un poco desde arriba: un niño y una persona adulta enfrentados, con las cadenas igual de inclinadas",
+      "view_forces": "Peso y tirón hacia dentro de ambas personas: dos puntos en la misma recta desde el origen",
+      "view_chart": "La inclinación de las cadenas según las vueltas por minuto",
+      "at": {
+        "ride": "En la feria, unas sillas cuelgan de un aro con largas cadenas. En cuanto gira, salen hacia fuera, y cuanto más rápido gira, más lejos.",
+        "riders": "En una silla va un niño y en la de enfrente, una persona adulta. Adivine primero: ¿quién vuela más hacia fuera?"
+      },
+      "play": {
+        "title": "Girar, cambiar el enganche, cambiar el peso",
+        "hint": "Haga girar el carrusel y aumente el peso de una de las dos personas. Después cambie lo que sí cuenta: el ritmo de giro y el enganche.",
+        "caption": "A escala, visto un poco desde arriba, con ocho sillas. En color, el niño y la persona adulta; en gris, las sillas vacías. A trazos: las cadenas prolongadas hacia arriba hasta que se cortan en el eje o salen del dibujo.",
+        "turns_min": "Vueltas por minuto",
+        "turns_min_hint": "Cuántas vueltas da el aro en un minuto. Se muestra siempre el estado ya estable.",
+        "arm_m": "Enganche desde el eje",
+        "arm_m_hint": "A qué distancia del eje se enganchan las cadenas. Con 0, todas cuelgan del mismo punto.",
+        "chain_m": "Longitud de las cadenas",
+        "chain_m_hint": "Del gancho a la silla.",
+        "child_kg": "Niño con silla",
+        "child_kg_hint": "La masa que cuelga de la cadena en este lado.",
+        "adult_kg": "Persona adulta con silla",
+        "adult_kg_hint": "La masa que cuelga de la cadena en el otro lado.",
+        "angle": "Inclinación de las cadenas",
+        "turn": "Tiempo de una vuelta",
+        "speed": "Velocidad de las sillas",
+        "felt": "Peso que se siente",
+        "child_pull": "Tirón de la cadena, niño",
+        "adult_pull": "Tirón de la cadena, persona adulta",
+        "status": {
+          "still": "El carrusel está parado: ambos cuelgan en vertical.",
+          "straight": "A este ritmo, ambos cuelgan prácticamente en vertical.",
+          "lean": "Las dos cadenas se inclinan {{angle}}°: la del niño, con {{child}} kg, igual que la de la persona adulta, con {{adult}} kg."
+        }
+      },
+      "scene": {
+        "child": "Niño",
+        "adult": "Persona adulta"
+      },
+      "forces": {
+        "weight": "Peso en N",
+        "inward": "Tirón de la cadena hacia dentro en N",
+        "caption": "El punto mayor es el de la persona más pesada. Los dos puntos están en la misma recta, y la cadena se inclina como ella. Más peso desplaza el punto hacia fuera sobre la recta, pero no la gira."
+      },
+      "chart": {
+        "lean": "Inclinación de las cadenas",
+        "turns": "Vueltas por minuto",
+        "caption": "El carrusel con el que empieza la página. Hay una sola curva, porque la masa no aparece en el cálculo."
+      },
+      "sweet": {
+        "trick": "No. Una persona más pesada tira más hacia abajo, y eso pondría la cadena más vertical. Pero también necesita, en la misma medida, más tirón hacia dentro para seguir en el círculo, y eso la pondría más horizontal. Ambas cosas crecen exactamente igual con la masa y se compensan.",
+        "numbers": "A 11 vueltas por minuto, en el modelo las dos cadenas se inclinan 51,5°. El niño de 30 kg pesa 294 N y necesita 370 N hacia dentro; la persona adulta de 90 kg pesa 883 N y necesita 1111 N. La proporción es 1,26 en ambos casos. El enganche sí cuenta: 1 m más cerca del eje son solo 47,5°.",
+        "seen": "Dos investigadoras de Gotemburgo hicieron adivinar a grupos en un parque de atracciones antes de empezar. La mayoría eligió las sillas más cargadas, y luego vio que todas las que están a la misma distancia del eje cuelgan con el mismo ángulo."
+      },
+      "model": {
+        "intro": "Aquí cada persona con su silla es un punto en una cadena sin peso. Solo actúan dos fuerzas sobre él: su peso y el tirón de la cadena. El punto recorre un círculo horizontal, y para eso algo debe tirar de él hacia dentro sin parar.",
+        "forces": "El tirón de la cadena tiene dos partes. La vertical sostiene el peso; la horizontal mantiene a la persona en el círculo. La masa aparece en los dos lados derechos.",
+        "angle": "La segunda ecuación dividida por la primera: la masa se cancela. Quedan la velocidad, el círculo y la gravedad.",
+        "to_bankedcurve": "Una carretera necesita la misma inclinación para que un coche tome la curva sin rozamiento lateral:",
+        "turn_intro": "Cuando la silla sale hacia fuera, su círculo crece. Así, a cada inclinación le corresponde un único tiempo de vuelta.",
+        "turn": "El círculo se compone del tramo hasta el gancho y de lo que añade la cadena inclinada. De la velocidad y el círculo sale el tiempo de una vuelta.",
+        "turn_numbers": "En el carrusel con el que empieza la página, a 28,7° de inclinación le corresponden 7,5 s por vuelta, a 51,5° son 5,5 s y a 65,5°, 4,3 s.",
+        "meet_intro": "Prolongadas hacia arriba, las cadenas inclinadas se cortan en el eje. Tampoco ese punto pregunta por el peso.",
+        "meet": "La altura del punto de corte sobre las sillas depende solo del giro, no de la cadena ni del enganche.",
+        "meet_numbers": "A 11 vueltas por minuto está 7,4 m por encima de las sillas; a 8 son 14,0 m. Al doble de rapidez, baja a un cuarto de la altura.",
+        "to_governor": "Dos bolas que se abren del mismo modo y así regulan una máquina de vapor:",
+        "left_out": "Falta sobre todo el aire. El viento perturba más las sillas vacías que las ocupadas, por lo que pueden balancearse de otra forma a simple vista. También faltan el peso de las cadenas, el vaivén tras el arranque, el techo inclinado de muchos carruseles, que sube y baja las sillas, y que el centro de masa de una persona alta queda algo más arriba de la silla."
+      },
+      "computed": {
+        "intro": "Se da el giro y se busca la inclinación. Está en los dos lados, porque el propio círculo depende de ella; no hay una fórmula corta.",
+        "root": "A la izquierda está lo que aún empuja la silla hacia fuera, menos lo que la devuelve. En la inclinación buscada, la diferencia es cero.",
+        "solved": "Para ello, el navegador parte por la mitad 60 veces el intervalo entre la vertical y la horizontal, y cada vez se queda con la mitad en la que cambia el signo. Las dos masas entran solo después, en las fuerzas."
+      },
+      "symbols": {
+        "S": "tirón de la cadena",
+        "theta": "inclinación de la cadena respecto a la vertical",
+        "m": "masa de la persona con la silla",
+        "g": "aceleración de la gravedad",
+        "v": "velocidad de la silla",
+        "r": "radio del círculo que recorre la silla",
+        "T": "tiempo de una vuelta",
+        "R": "distancia del gancho al eje",
+        "L": "longitud de la cadena",
+        "h": "altura del punto de corte sobre las sillas",
+        "omega": "velocidad angular"
+      }
+    },
+    "checks": {
+      "cases": {
+        "chairoplane": {
+          "pendulum": {
+            "title": "Todo desde un punto: 45°",
+            "setting": "8 m de cadena, enganchada en el propio eje, 12,57 vueltas por minuto.",
+            "reads": "Wikipedia, «Conical pendulum»: el tiempo de una vuelta es 2π por la raíz de L·cos θ entre g.",
+            "why": "Comprueba la inclinación con el péndulo cónico simple. De 45° sale un tiempo de 4,77 s; con él, la página debe volver a hallar 45°. Se admite 10⁻⁹."
+          },
+          "copenhagen": {
+            "title": "El Himmelskibet de Copenhague: 53°",
+            "setting": "Ganchos a 7 m del eje, 8 m de cadena, una vuelta en 6,3 s.",
+            "reads": "Pendrill, tabla 1: diámetro en reposo 14 m, cadena 8 m, carga medida 1,67; de ahí, 53° y 6,3 s.",
+            "why": "Comprueba la inclinación en un carrusel real. La autora calculó el ángulo y el tiempo a partir de la carga medida. Se admite un 2 %, porque la tabla está redondeada."
+          },
+          "gothenburg": {
+            "title": "La Slänggungan de Gotemburgo: 50°",
+            "setting": "Ganchos a 5 m del eje, 5,5 m de cadena, una vuelta en 5,6 s.",
+            "reads": "Pendrill, tabla 1: diámetro en reposo 10 m, cadena 5,5 m, carga medida 1,54; de ahí, 50° y 5,6 s.",
+            "why": "Comprueba lo mismo en un carrusel más pequeño. Se admite un 2 %, porque la tabla está redondeada."
+          },
+          "timed": {
+            "title": "Cronometrado a mano: 1,54 veces el peso",
+            "setting": "Las medidas del carrusel de Gotemburgo, con 5,5 s cronometrados desde el suelo. El artículo no dice en qué carrusel de este tipo.",
+            "reads": "Pendrill: desde el suelo se midieron 5,5 s por vuelta; el acelerómetro que llevaba la persona marcó 1,54 de media.",
+            "why": "Comprueba el peso que se siente con dos mediciones separadas. La página obtiene 1,59, un 3 % más. Se admite un 4 %."
+          },
+          "turn": {
+            "title": "Una vuelta en 6,19 s: 30°",
+            "setting": "Ganchos a 3 m del eje, 5 m de cadena.",
+            "reads": "Pendrill, ecuación 2: el tiempo de una vuelta es 2π por la raíz del radio del círculo entre g·tan θ.",
+            "why": "Comprueba que la página vuelve del tiempo a la inclinación. Se admite 10⁻⁹.",
+            "step": "A 30° la cadena añade 2,5 m, el círculo tiene 5,5 m de radio y tan 30° es 1 entre √3. Eso da 6,19 s."
+          },
+          "riders": {
+            "title": "Cinco veces más masa: cinco veces el tirón",
+            "setting": "El carrusel de la página, 20 kg frente a 100 kg.",
+            "reads": "Bagge y Pendrill: todas las sillas al mismo radio cuelgan con el mismo ángulo, sea cual sea la carga. Wikipedia: la parte vertical del tirón sostiene el peso.",
+            "why": "Comprueba que con la masa solo cambia el tirón. Se admite 10⁻⁹.",
+            "step": "Con la misma inclinación, el tirón es el peso dividido por el mismo coseno. La proporción es, pues, la de las masas, 100 entre 20."
+          }
+        }
+      },
+      "symbols": {
+        "chairoplane_theta": "inclinación de la cadena respecto a la vertical",
+        "chairoplane_T": "tiempo de una vuelta",
+        "chairoplane_R": "distancia del gancho al eje",
+        "chairoplane_L": "longitud de la cadena",
+        "chairoplane_g": "aceleración de la gravedad",
+        "chairoplane_n": "peso que se siente, como múltiplo del real",
+        "chairoplane_S": "tirón de la cadena de la persona más ligera y de la más pesada",
+        "chairoplane_m": "masa de la persona más ligera y de la más pesada, con la silla"
+      }
+    }
+  }
+}

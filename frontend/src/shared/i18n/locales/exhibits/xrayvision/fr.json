@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "xrayvision": {
+      "at": {
+        "film": "Des rayons X viennent d’en haut, traversent une partie du corps et tombent dessous sur un film. Chaque rayon qui arrive noircit le film. Vous voyez le film d’en haut : l’air sur les bords est noir, la chair gris foncé, les os plus clairs.",
+        "bones": "À gauche, il y a un os dans la chair, de 1 cm d’épaisseur. À droite, c’est le même os, mais chaque gramme de calcium y est remplacé par un gramme d’oxygène. Un tel os n’existe pas. Il montre ce que fait le calcium.",
+        "you": "Vous réglez l’énergie de chaque rayon, l’épaisseur de la partie du corps et le nombre de rayons envoyés sur chaque pixel. Rien ne se déroule tout seul : chaque réglage donne une nouvelle image."
+      },
+      "view_film": "Le film vu d’en haut : de la chair sombre avec deux os plus clairs, à gauche avec calcium et à droite sans, avec le grain des rayons comptés",
+      "view_atoms": "Barres pour le calcium, le phosphore, l’oxygène et les autres éléments de l’os : leur part du poids et des rayons arrêtés",
+      "view_trick": "Combien de rayons manquent derrière l’os, avec et sans calcium, selon leur énergie. Les deux courbes se rapprochent pour les rayons durs",
+      "percent": "{{share}} %",
+      "film": {
+        "bone": "Os",
+        "swapped": "sans calcium",
+        "fewer": "{{share}} % de moins",
+        "caption": "Chaque petit carré est un pixel : plus il compte de rayons, plus il est sombre. Le film est exposé de façon que la chair soit toujours aussi sombre, tant qu’il y arrive en moyenne au moins un rayon par pixel. Sous l’image, on lit combien il en arrive de moins, en moyenne, qu’à côté des os."
+      },
+      "atoms": {
+        "weight": "Part du poids de l’os",
+        "stopped": "Part des rayons qu’il arrête",
+        "Ca": "Calcium",
+        "P": "Phosphore",
+        "O": "Oxygène",
+        "rest": "Les autres",
+        "caption": "Quels atomes de l’os de gauche arrêtent les rayons, à l’énergie réglée. Les autres sont surtout du carbone, de l’azote et de l’hydrogène."
+      },
+      "play": {
+        "title": "Radiographiez un os",
+        "hint": "Faites passer l’énergie de 40 à 100 keV. Lequel des deux os s’efface le plus ?",
+        "best": "Énergie la plus nette",
+        "again": "Exposer à nouveau",
+        "energy": "Énergie d’un rayon",
+        "energy_hint": "Ici, tous les rayons ont la même énergie. Les rayons mous en ont peu, les durs beaucoup.",
+        "limb": "Épaisseur de la partie du corps",
+        "limb_hint": "Avec l’os dedans, toujours épais de 1 cm. 5 et 20 cm sont marqués.",
+        "rays": "Rayons par pixel",
+        "rays_hint": "Autant sont envoyés en moyenne sur chaque pixel. Avec quatre fois plus, le grain est en proportion deux fois plus faible. Le corps en reçoit alors aussi quatre fois plus.",
+        "status": {
+          "missing": "Derrière l’os, il arrive en moyenne {{bone}} % de rayons de moins qu’à côté ; derrière celui sans calcium, {{swapped}} % de moins.",
+          "clear": "Entre un pixel derrière l’os et un pixel à côté, la différence vaut {{times}} fois le grain, le bruit du hasard.",
+          "grainy": "Entre un pixel derrière l’os et un pixel à côté, la différence est plus petite que le grain, le bruit du hasard. Seuls beaucoup de pixels ensemble la montrent.",
+          "empty": "À côté des os, il arrive en moyenne moins d’un rayon par pixel. Dans le corps, le film ne montre que des points épars, ou rien."
+        },
+        "tiles": {
+          "atoms": "Atome de calcium contre atome d’oxygène, rayons avalés",
+          "power": "Exposant n du nombre de protons",
+          "bone_stops": "1 cm d’os arrête",
+          "flesh_stops": "1 cm de chair arrête",
+          "bone_swallowed": "Dont avalés, dans l’os",
+          "flesh_swallowed": "Dont avalés, dans la chair",
+          "beside": "Rayons par pixel à côté des os",
+          "behind": "Rayons par pixel derrière l’os",
+          "behind_swapped": "Rayons par pixel derrière celui sans calcium",
+          "clarity": "Différence face au grain, os",
+          "clarity_swapped": "Différence face au grain, sans calcium",
+          "best": "Énergie la plus nette à cette épaisseur"
+        }
+      },
+      "model": {
+        "intro": "Un rayon X passe entre les atomes jusqu’à ce que l’un d’eux l’ôte de son chemin. Cela arrive de deux façons : l’atome avale le rayon et donne son énergie à un électron, ou il le dévie. Dans ce modèle, les deux manquent sur le film.",
+        "power": "La facilité avec laquelle un atome avale un rayon croît très vite avec son nombre de protons et diminue avec le cube de l’énergie. C’est une approximation grossière : n se situe entre 4 et 5.",
+        "power_numbers": "Le calcium a 20 protons et autant d’électrons, l’oxygène 8. D’après les tables de l’institut américain NIST, à 30 keV un atome de calcium avale 57 fois plus de rayons qu’un atome d’oxygène. Cela correspond à n = 4,4. Pour la déviation, le rapport n’est que de 4,1.",
+        "mixture": "Une matière arrête ce que ses atomes arrêtent ensemble : chaque élément selon sa part du poids, le tout multiplié par la masse volumique.",
+        "mixture_numbers": "Le calcium fait 22,5 % du poids de l’os. Pourtant, à 40 keV, 62 % des rayons que l’os arrête sont à son compte. De plus, l’os est plus dense : un centimètre cube pèse 1,92 g, contre 1,06 g pour la chair.",
+        "through": "Sur chaque bout de chemin, la même part disparaît. À côté de l’os, il n’y a que de la chair sur le chemin ; sinon, un centimètre en est de l’os.",
+        "missing": "Ce qui manque derrière l’os ne dépend que de l’os et de l’énergie. L’épaisseur de la partie du corps se simplifie.",
+        "missing_numbers": "À 40 keV, il manque 63 %. Si l’os contenait autant d’oxygène à la place du calcium, ce serait 27 %. Ce reste vient de la masse volumique et du phosphore.",
+        "grain": "Les rayons arrivent au hasard. S’il en arrive N en moyenne, le nombre varie d’environ la racine de N. Dans la différence de deux pixels, les deux varient.",
+        "grain_numbers": "Au départ, sur 300 rayons, il en arrive en moyenne 72 à côté des os et 27 derrière celui de gauche. La différence vaut 4,6 fois sa variation ; pour l’os sans calcium, seulement 1,7 fois.",
+        "real": "En réalité, l’image est moins contrastée : beaucoup de rayons déviés touchent quand même le film, au mauvais endroit. Et un vrai os est souvent creux ou spongieux à l’intérieur. Il arrête moins qu’un os aussi épais et tout à fait plein."
+      },
+      "computed": {
+        "system": "Ici, rien ne se déroule dans le temps. Derrière le calcul se trouve une équation différentielle du premier ordre : sur chaque bout de chemin, la même part disparaît. Sa solution est une fonction exponentielle. Pour onze éléments, la base de données XCOM du NIST dit ce qu’un gramme avale et ce qu’il dévie.",
+        "between": "Entre deux énergies de la table, la page lit sur une droite, les deux échelles étant logarithmiques. Il en va de même pour la déviation.",
+        "film": "Pour chaque pixel, on tire au sort combien de rayons il compte, avec les probabilités de Poisson. Le symbole aux flèches croisées tire une nouvelle image.",
+        "left_out": "On laisse de côté le mélange d’énergies que donne un tube, les rayons déviés qui touchent quand même le film, la structure d’un vrai os et les particularités d’un vrai film. Aucune dose n’est calculée. L’énergie la plus nette n’est donc pas un conseil pour une radiographie."
+      },
+      "sweet": {
+        "answer": "L’os arrête plus que la chair pour deux raisons. Chaque centimètre cube contient plus de matière. Et une bonne part en est du calcium, qui avale les rayons mous bien plus fortement que les atomes légers de la chair.",
+        "hard": "À 30 keV, 88 % des rayons manquent derrière l’os, sans calcium 43 %. À 100 keV, ce sont 16 et 12 %. Les rayons durs sont le plus souvent seulement déviés, et là compte surtout la quantité de matière sur le chemin. À 150 keV, un gramme de chair arrête même un rien de plus qu’un gramme d’os.",
+        "between": "Alors pourquoi pas des rayons très mous ? Parce que presque rien ne traverse alors la chair non plus. Dans ce modèle, avec 5 cm d’épaisseur, l’os ressort le plus nettement du grain à 32 keV, avec 20 cm à 45 keV. On compare toujours pour le même nombre de rayons envoyés sur le corps.",
+        "xraytube": "D’où viennent les rayons et quelles énergies un tube mélange :",
+        "shielding": "Ce qui arrête d’autres rayonnements :",
+        "poissonrain": "Pourquoi le hasard ne répartit pas également :"
+      },
+      "trick": {
+        "bone": "derrière l’os",
+        "swapped": "derrière l’os sans calcium",
+        "axis": "Énergie d’un rayon, keV",
+        "caption": "Combien de rayons de moins arrivent qu’à côté de l’os. La surface entre les courbes est ce que le calcium fait de plus que le même poids d’oxygène."
+      },
+      "symbols": {
+        "sigma": "facilité avec laquelle un atome avale un rayon, comme la surface qu’il lui oppose",
+        "Z": "nombre de protons du noyau",
+        "n": "exposant, entre 4 et 5",
+        "E": "énergie d’un rayon",
+        "mu": "vitesse à laquelle la matière arrête les rayons, par longueur",
+        "rho": "masse volumique",
+        "w": "part de l’élément i dans le poids",
+        "a": "ce qu’un gramme en avale",
+        "s": "ce qu’un gramme en dévie",
+        "N": "rayons par pixel à côté de l’os, en moyenne",
+        "NK": "rayons par pixel derrière l’os, en moyenne",
+        "N0": "rayons envoyés sur un pixel",
+        "mus": "vitesse à laquelle la chair et l’os arrêtent les rayons, par longueur",
+        "D": "épaisseur de la partie du corps avec l’os",
+        "d": "épaisseur de l’os, 1 cm",
+        "C": "part qui manque derrière l’os",
+        "k": "combien de fois la différence dépasse son bruit",
+        "between": "ce qu’un gramme d’un élément avale à l’énergie intermédiaire",
+        "rows": "de même aux deux énergies voisines de la table",
+        "energies": "ces deux énergies",
+        "q": "pente entre les deux"
+      }
+    },
+    "checks": {
+      "cases": {
+        "xrayvision": {
+          "bone": {
+            "title": "1 cm d’os à 60 keV : 45,4 % arrêtés",
+            "setting": "Rayons de 60 keV, l’épaisseur et le nombre de rayons du départ.",
+            "reads": "NIST : l’os affaiblit les rayons de 60 keV avec 0,3148 cm² par gramme, sa masse volumique est de 1,92 g/cm³. Un faisceau étroit décroît de façon exponentielle.",
+            "why": "Vérifie l’os que la page additionne à partir de neuf éléments avec la table de l’os entier. Un millième est permis, c’est l’arrondi des tables."
+          },
+          "power": {
+            "title": "À quel point cela croît avec les protons : n = 4,4",
+            "setting": "Rayons de 30 keV.",
+            "reads": "Wikipédia : n est un nombre qui varie entre 4 et 5.",
+            "why": "Vérifie l’exposant entre l’oxygène et le calcium avec le milieu de cet intervalle, 4,5. La moitié de sa largeur est permise, soit 0,5."
+          },
+          "crossing": {
+            "title": "La chair à 26 keV : moitié avalés, moitié déviés",
+            "setting": "Rayons de 26 keV.",
+            "reads": "Wikipédia : dans les tissus mous, l’absorption domine jusqu’à environ 26 keV, puis la diffusion Compton, une déviation avec perte d’énergie.",
+            "why": "Vérifie que les deux s’y équilibrent : une part d’une moitié. 3 % sont permis, environ un demi-keV de plus ou de moins. La page compte aussi la déviation sans perte d’énergie ; face à la seule diffusion Compton, l’équilibre serait entre 28 et 29 keV."
+          },
+          "missing": {
+            "title": "Derrière l’os à 30 keV : 88,4 % de moins",
+            "setting": "Rayons de 30 keV.",
+            "reads": "NIST : 1,331 cm² par gramme pour l’os et 0,379 pour les tissus mous, avec des masses volumiques de 1,92 et 1,06 g/cm³.",
+            "why": "Vérifie combien il manque derrière l’os. Un millième est permis, c’est l’arrondi des tables.",
+            "step": "Les deux chemins traversent la même chair, sauf sur un centimètre. Là, 1,331 · 1,92 s’oppose à 0,379 · 1,06. La différence entre dans la fonction exponentielle."
+          },
+          "swapped": {
+            "title": "L’os sans calcium à 40 keV : 26,9 % de moins",
+            "setting": "Rayons de 40 keV.",
+            "reads": "NIST : à 40 keV, l’os affaiblit avec 0,6655 cm² par gramme, le calcium avec 1,830, l’oxygène avec 0,2585, les tissus mous avec 0,2688. Le calcium fait 22,5 % du poids de l’os.",
+            "why": "Vérifie l’os de droite, qui n’existe pas. Deux millièmes sont permis, car la soustraction donne plus de poids à l’arrondi des tables.",
+            "step": "On retire à l’os entier son calcium et on ajoute autant d’oxygène : 0,6655 − 0,225 · (1,830 − 0,2585) = 0,3119. Ensuite, on continue comme pour l’os."
+          },
+          "grain": {
+            "title": "L’os face au grain : 4,57 fois plus grand",
+            "setting": "Le départ de la page : 40 keV, 5 cm, 300 rayons par pixel.",
+            "reads": "Wikipédia : l’écart type d’un comptage au hasard est la racine de sa moyenne. Le rapport contraste sur bruit est la différence de deux signaux divisée par le bruit.",
+            "why": "Vérifie avec quelle netteté un seul pixel montre l’os. Un millième est permis, c’est l’arrondi des tables.",
+            "step": "À côté de l’os, il arrive 72,2 rayons, derrière 26,7. Les deux nombres varient indépendamment, donc les carrés des écarts s’additionnent : 45,4 divisé par la racine de 98,9."
+          }
+        }
+      },
+      "symbols": {
+        "xrayvision_P": "part des rayons que 1 cm d’os arrête",
+        "xrayvision_mK": "ce qu’un gramme d’os arrête",
+        "xrayvision_rhoK": "masse volumique de l’os",
+        "xrayvision_d": "épaisseur de l’os, 1 cm",
+        "xrayvision_n": "exposant du nombre de protons",
+        "xrayvision_sigmaCa": "facilité avec laquelle un atome de calcium avale un rayon",
+        "xrayvision_sigmaO": "de même pour un atome d’oxygène",
+        "xrayvision_a": "ce qu’un gramme de chair avale",
+        "xrayvision_s": "ce qu’un gramme de chair dévie",
+        "xrayvision_C": "part qui manque derrière l’os",
+        "xrayvision_mF": "ce qu’un gramme de chair arrête",
+        "xrayvision_rhoF": "masse volumique de la chair",
+        "xrayvision_Cs": "part qui manque derrière l’os sans calcium",
+        "xrayvision_ms": "ce qu’un gramme d’os sans calcium arrête",
+        "xrayvision_w": "part du calcium dans le poids de l’os",
+        "xrayvision_mCaO": "ce qu’un gramme de calcium et un gramme d’oxygène arrêtent",
+        "xrayvision_k": "combien de fois la différence dépasse son bruit",
+        "xrayvision_N": "rayons par pixel à côté de l’os",
+        "xrayvision_NK": "rayons par pixel derrière l’os"
+      }
+    }
+  }
+}

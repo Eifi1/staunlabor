@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "spamfilter": {
+      "view_balance": "Eine Balkenwaage mit den Wörtern der Mail, darunter alle Wörter mit ihrem Gewicht und die Summe",
+      "view_all": "Wie oft gute Post und Spam welche Summe erreichen, mit der Grenze dazwischen",
+      "at": {
+        "balance": "Auf der Waage liegen die Wörter einer Mail. Jedes hat ein Gewicht, das der Filter aus alter Post gelernt hat: Wörter aus Spam liegen rechts, Wörter aus guter Post links. Kippt die Waage weit genug nach rechts, landet die Mail im Spamordner.",
+        "try": "Nehmen Sie Wörter dazu oder weg. Schicken Sie dann dieselbe Mail an ein Postfach in einer Bank. Dort steht «Konto» in vielen guten Mails."
+      },
+      "words": {
+        "prize": "Gewinn",
+        "free": "gratis",
+        "click": "klicken",
+        "now": "jetzt",
+        "account": "Konto",
+        "invoice": "Rechnung",
+        "regards": "Grüsse",
+        "photos": "Fotos",
+        "meeting": "Termin",
+        "lunch": "Mittagessen"
+      },
+      "view": {
+        "good": "gute Post",
+        "spam": "Spam",
+        "sum": "Summe",
+        "limit": "Grenze {{limit}} %",
+        "chance": "Spam: {{chance}} %",
+        "spam_folder": "Spamordner",
+        "inbox": "Posteingang",
+        "caption": "Gefüllte Balken gehören zu Wörtern dieser Mail. Die Zahl daneben sagt, wievielmal so oft das Wort in Spam steht wie in guter Post; unter 1 heisst: seltener. Bei grossem Übergewicht steht die Waage am Anschlag, die Summe zählt weiter."
+      },
+      "all": {
+        "arrives": "kommt an",
+        "sorted_out": "aussortiert",
+        "axis": "Summe der Gewichte",
+        "caption": "Alle Mails, die in diesem Modell vorkommen: oben Spam, unten gute Post, je höher der Balken, desto häufiger. Der Punkt ist Ihre Mail. Gute Post rechts der gestrichelten Linie geht verloren, Spam links davon kommt durch."
+      },
+      "play": {
+        "title": "Eine Mail auf der Waage",
+        "hint": "Welche Wörter machen aus einer Spammail eine unverdächtige? Und was ändert ein anderes Postfach?",
+        "words": "Wörter in der Mail",
+        "mailbox": "Postfach",
+        "mailbox_private": "privat",
+        "mailbox_bank": "in der Bank",
+        "learned": "Der Filter hat gelernt aus",
+        "learned_own": "diesem Postfach",
+        "learned_other": "dem anderen",
+        "limit": "Aussortieren, wenn Spam wahrscheinlicher ist als",
+        "lost_tile": "gute Post, die verloren geht",
+        "missed_tile": "Spam, der durchkommt",
+        "status": {
+          "nothing": "Kein bekanntes Wort: Die Waage steht gerade, und die Mail kommt an.",
+          "spam": "Nach diesen Wörtern ist die Mail zu {{chance}} % Spam. Das ist mehr als die Grenze von {{limit}} %, also wird sie aussortiert.",
+          "good": "Nach diesen Wörtern ist die Mail zu {{chance}} % Spam. Das ist nicht mehr als die Grenze von {{limit}} %, also kommt sie an."
+        }
+      },
+      "sweet": {
+        "answer": "An der Mischung der Wörter. Kein einzelnes Wort verrät Spam sicher, aber jedes verschiebt die Chancen ein wenig. Der Filter hat alte Post gelesen und gezählt, wie oft ein Wort in Spam und wie oft es in guter Post steht. Diese Verhältnisse nimmt er miteinander mal.",
+        "odds": "Für die erste Mail der Seite: «klicken», «jetzt» und «Konto» sprechen für Spam, «Grüsse» spricht dagegen. Zusammen steht es rund 19 zu 1 für Spam, das sind 95.0 %.",
+        "own": "Dieselben vier Wörter sind im Postfach der Bank kein Spam: 66.3 % reichen nicht für die Grenze von 90 %. Denn dort steht «Konto» in 65 von 100 guten Mails, privat nur in 6. Darum soll ein Filter aus der Post lernen, die er sortiert. Sortiert der private Filter die Post der Bank, verliert er in diesem Modell eine von 14 guten Mails, der eigene nur eine von 154.",
+        "limit": "Fehler macht jeder Filter, und die Grenze entscheidet, welche. Privat gehen bei 50 % fast 20 % der guten Post verloren, bei 99 % nur noch 0.09 %. Dafür kommen dann 67.4 % des Spams durch statt 7.6 %. Weil eine verlorene gute Mail meist schlimmer ist als eine Spammail im Posteingang, liegt die Grenze hoch.",
+        "naive": "Der Filter heisst naiv, weil er so tut, als hätten die Wörter nichts miteinander zu tun. Zwei Wörter, die immer zusammen vorkommen, sagen aber nicht mehr als eines. Steht jedes zehnmal so oft in Spam wie in guter Post, wären 90.9 % richtig. Der Filter zählt beide und kommt auf 99.0 %. Er ist sich also oft zu sicher."
+      },
+      "model": {
+        "intro": "Zuerst lernt der Filter. Hier hat er je 100 Mails von beiden Sorten gelesen und gezählt, in wie vielen ein Wort steht.",
+        "share": "Der Anteil der Mails mit diesem Wort. Die 1 und die 2 verhindern, dass ein Wort alles allein entscheidet: «Gewinn» stand privat in keiner guten Mail und in 40 Spammails. Ohne sie wäre jede Mail damit sicher Spam, mit ihnen wiegt das Wort 41 zu 1.",
+        "sum": "Das Gewicht eines Wortes ist der Logarithmus seines Verhältnisses. So wird aus dem Malnehmen ein Zusammenzählen, wie auf einer Waage. Ein Wort, das in beiden Sorten gleich oft steht, wiegt nichts.",
+        "chance": "Aus der Summe wird die Wahrscheinlichkeit für Spam. Bei null ist sie 50 %: Der Filter nimmt vorher an, dass es gleich viel Spam wie gute Post gibt.",
+        "history": "Solche Filter gab es schon 1996. Seinen eigenen beschrieb Paul Graham 2002: Er kannte je rund 4000 Mails, liess weniger als 5 von 1000 Spammails durch und sortierte keine gute aus. Das galt für seine eigene Post.",
+        "bayestest_link": "Was ein Alarm wert ist, wenn Spam selten ist, zeigt:",
+        "perceptron_link": "Gewichte lernen kann auch eine künstliche Nervenzelle:"
+      },
+      "computed": {
+        "counts": "Die Zählungen sind erfunden, damit sie zu einem privaten Postfach und zu einem in einer Bank passen könnten. Niemandes Post wurde dafür gelesen. Was Sie einstellen, bleibt in Ihrem Browser.",
+        "errors": "Wie oft der Filter irrt, ist nicht ausprobiert, sondern abgezählt. Mit zehn Wörtern gibt es 1024 verschiedene Mails. Für jede rechnet die Seite aus, wie oft sie vorkommt und ob sie über der Grenze liegt. Dabei kommt jedes Wort unabhängig von den anderen vor. Echte Post hält sich nicht daran, und echte Filter kennen viel mehr Wörter.",
+        "left_out": "Weggelassen ist, was ein Wort bedeutet, wenn es fehlt, wie oft es in einer Mail steht, wer sie schickt und wohin ihre Links führen. Auch ändert sich Spam: Wer ihn verschickt, kann harmlose Wörter daruntermischen.",
+        "table": {
+          "word": "Wort",
+          "spam": "Spam",
+          "private": "gute Post, privat",
+          "bank": "gute Post, Bank",
+          "caption": "In so vielen von je 100 Mails stand das Wort. Erfundene Zahlen."
+        }
+      },
+      "symbols": {
+        "share": "Anteil der Mails mit diesem Wort",
+        "n": "gelesene Mails, in denen es stand",
+        "N": "gelesene Mails dieser Sorte, hier 100",
+        "W": "Summe der Gewichte",
+        "pS": "Anteil der Spammails mit dem Wort i",
+        "pG": "Anteil der guten Mails mit dem Wort i",
+        "P": "Wahrscheinlichkeit, dass die Mail Spam ist",
+        "e": "Eulersche Zahl, 2.718",
+        "i": "Nummer eines Wortes, das in der Mail steht"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spamfilter": {
+          "fifteen": {
+            "title": "Fünfzehn Wörter ergeben 90.27 %",
+            "setting": "Nichts einzustellen: Es sind Paul Grahams Wörter, nicht die der Seite.",
+            "reads": "Alle Wahrscheinlichkeiten mal genommen, geteilt durch dasselbe plus das Produkt der Gegenteile.",
+            "why": "Prüft das Zusammenzählen an einer echten Spammail. Gute und schlechte Wörter mischen sich darin, und das Ergebnis liegt knapp über 90 %."
+          },
+          "two": {
+            "title": "Zwei verdächtige Wörter: 99.97 %",
+            "setting": "Nichts einzustellen: Es sind Paul Grahams Wörter, nicht die der Seite.",
+            "reads": "Dieselbe Formel mit 0.97 und 0.99.",
+            "why": "Prüft, wie sich zwei starke Hinweise verstärken."
+          },
+          "unseen": {
+            "title": "Nie in guter Post: 41 zu 1",
+            "setting": "Nur «Gewinn», privates Postfach.",
+            "reads": "40 Spammails und keine gute Mail, je um 1 erhöht.",
+            "why": "Prüft, was ein Wort wiegt, das in keiner guten Mail stand.",
+            "step": "Die Quelle gibt den Anteil als (s + 1)/(n + 2). Bei je 100 Mails kürzt sich die 102 weg: 41/1 = 41."
+          },
+          "private": {
+            "title": "Die erste Mail, privat: 95.0 %",
+            "setting": "«klicken», «jetzt», «Konto» und «Grüsse», privates Postfach.",
+            "reads": "Vier Verhältnisse mal genommen, dann in eine Wahrscheinlichkeit umgerechnet.",
+            "why": "Prüft die ganze Rechnung an der ersten Mail.",
+            "step": "Von Hand: 51/13 · 56/26 · 36/7 · 31/71 = 18.97, und 18.97/19.97 = 95.0 %."
+          },
+          "bank": {
+            "title": "Dieselbe Mail in der Bank: 66.3 %",
+            "setting": "Dieselben vier Wörter, Postfach in der Bank.",
+            "reads": "Dieselbe Rechnung mit den Zählungen der Bank.",
+            "why": "Prüft, dass andere Post andere Gewichte ergibt.",
+            "step": "Von Hand: 51/11 · 56/26 · 36/66 · 31/86 = 1.96, und 1.96/2.96 = 66.3 %."
+          },
+          "lost": {
+            "title": "Verlorene gute Post: 1.87 %",
+            "setting": "Privates Postfach, Grenze 90 %.",
+            "reads": "Alle Mails, deren Verhältnis über 9 zu 1 liegt, mit ihrer Häufigkeit in guter Post.",
+            "why": "Prüft das Abzählen aller 1024 Mails.",
+            "step": "Die Quelle nimmt die Anteile der Wörter mal. Das wird hier für alle 1024 Mails mit Brüchen statt mit gerundeten Logarithmen gerechnet."
+          }
+        }
+      },
+      "symbols": {
+        "spamfilter_P": "Wahrscheinlichkeit, dass die Mail Spam ist",
+        "spamfilter_p": "Spamwahrscheinlichkeit eines einzelnen Wortes",
+        "spamfilter_F": "so viel öfter steht das Wort in Spam",
+        "spamfilter_pS": "Anteil der Spammails mit dem Wort",
+        "spamfilter_pG": "Anteil der guten Mails mit dem Wort",
+        "spamfilter_R": "Spam zu guter Post, als Verhältnis",
+        "spamfilter_nS": "Spammails mit dem Wort, von 100",
+        "spamfilter_nG": "gute Mails mit dem Wort, von 100",
+        "spamfilter_L": "Anteil der guten Post, der verloren geht",
+        "spamfilter_W": "Summe der Gewichte einer Mail",
+        "spamfilter_q": "Anteil des Wortes; fehlt es, der Rest bis 1"
+      }
+    }
+  }
+}

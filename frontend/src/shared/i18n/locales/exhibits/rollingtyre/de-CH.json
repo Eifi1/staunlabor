@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "rollingtyre": {
+      "at": {
+        "let_go": "Ein Auto und ein Zug fahren nebeneinander auf ebener, gerader Strecke, beide mit 50 km/h. Dann nimmt das Auto den Gang heraus, der Zug stellt den Strom ab, und niemand bremst.",
+        "roll": "Das Auto wird rasch langsamer und steht in diesem Modell nach gut 800 m. Der Zug rollt weiter: gut zehn Kilometer weit, fast eine halbe Stunde lang.",
+        "swap": "Hier geht auch, was es draussen nicht gibt: Stellen Sie das Auto auf Stahlräder und Schienen oder den Zug auf Reifen und Strasse."
+      },
+      "view_scene": "Oben ein Auto, unten ein Zug, nebeneinander losgelassen, darunter die Strecke, die sie gerollt sind",
+      "view_chart": "Wie schnell Auto und Zug nach welchem Weg noch sind",
+      "view_ways": "Vier Balken: wie weit Auto und Zug auf Reifen und auf Stahlrädern rollen",
+      "scene": {
+        "car_tyres": "Auto auf Reifen",
+        "car_steel": "Auto auf Stahlrädern",
+        "train_tyres": "Zug auf Reifen",
+        "train_steel": "Zug auf Stahlrädern",
+        "stands": "steht",
+        "way": "Weg seit dem Loslassen"
+      },
+      "chart": {
+        "speed": "Geschwindigkeit (km/h)",
+        "caption": "So schnell sind die beiden nach diesem Weg noch. Die Punkte zeigen, wo sie gerade sind."
+      },
+      "play": {
+        "title": "Ausrollen lassen",
+        "hint": "«Loslassen» lässt beide im selben Moment rollen. Tauschen Sie dann die Räder und lassen Sie noch einmal los. Jede Änderung stellt beide an den Anfang zurück.",
+        "let_go": "Loslassen",
+        "caption": "Auto und Zug sind viel grösser gezeichnet als die Strecke, vom Zug nur zwei seiner Wagen. Es zählt die Spitze: Sie steht am Anfang auf der gestrichelten Linie. Die Uhr läuft im Zeitraffer.",
+        "car_wheels": "Räder des Autos",
+        "train_wheels": "Räder des Zugs",
+        "wheels": {
+          "tyres": "Reifen",
+          "steel": "Stahl"
+        },
+        "lapse": "Zeitraffer",
+        "speed_km_h": "Geschwindigkeit beim Loslassen",
+        "speed_km_h_hint": "Für beide gleich",
+        "tyres_permille": "Rollwiderstand der Reifen",
+        "tyres_permille_hint": "In Tausendsteln des Gewichts. Gemessene Autoreifen: 6.2 bis 15",
+        "steel_permille": "Rollwiderstand der Stahlräder",
+        "steel_permille_hint": "In Tausendsteln des Gewichts. 0.65 beim Zug dieser Seite, bei Wikipedia 1.0 bis 2.4, für reines Rollen 0.3 bis 0.4",
+        "car_way": "Das Auto rollt",
+        "train_way": "Der Zug rollt",
+        "car_energy": "Auto: je Tonne und Kilometer",
+        "train_energy": "Zug: je Tonne und Kilometer",
+        "car_slope": "Dieses Gefälle hielte das Auto in Fahrt",
+        "train_slope": "Dieses Gefälle hielte den Zug in Fahrt",
+        "status": {
+          "ready": "Beide fahren mit {{speed}} km/h und sind noch nicht losgelassen.",
+          "both": "Nach {{min}} min rollen beide: das Auto mit {{car}} km/h, der Zug mit {{train}} km/h.",
+          "car_stands": "Das Auto steht nach {{car}}. Der Zug rollt nach {{min}} min noch mit {{train}} km/h und ist {{way}} weit.",
+          "train_stands": "Der Zug steht nach {{train}}. Das Auto rollt nach {{min}} min noch mit {{car}} km/h und ist {{way}} weit.",
+          "done": "Beide stehen: das Auto nach {{car}} und {{car_min}} min, der Zug nach {{train}} und {{train_min}} min."
+        }
+      },
+      "model": {
+        "intro": "Wer rollt, wird von zwei Dingen gebremst: von den Rädern, die unter der Last nachgeben, und von der Luft. Alle Arbeit, die bei gleichmässiger Fahrt auf der Ebene an den Rädern ankommt, geht dafür drauf.",
+        "force": "Die Räder bremsen mit einem festen Teil des Gewichts, gleich bei welcher Geschwindigkeit. Dieser Teil heisst Rollwiderstandsbeiwert. Der letzte Teil ist die Luft, die zur Seite muss: Er wächst mit dem Quadrat der Geschwindigkeit. Der mittlere Teil gehört hier nur zum Zug und ist vor allem die Luft, die er zum Kühlen und Lüften ansaugt.",
+        "force_numbers": "Bei 50 km/h bremsen das Auto von 1.8 t seine Reifen mit 177 N und die Luft mit 75 N. Beim Zug von 366 t sind es 2334 N an den Rädern und 2044 N von der Luft. Er ist 203-mal so schwer, und die Kraft ist nur 17-mal so gross.",
+        "energy": "Was eine Tonne auf einem Kilometer kostet, ist die Kraft auf diese Tonne: Ein Newton über einen Kilometer ist ein Kilojoule.",
+        "energy_numbers": "Bei 50 km/h sind es 140 N auf jede Tonne Auto und 12 N auf jede Tonne Zug, also 39 Wh und 3.3 Wh für einen Kilometer: beim Zug rund ein Zwölftel. Bei 160 km/h braucht eine Tonne Zug mit 52 N immer noch viel weniger als eine Tonne Auto bei 50 km/h.",
+        "slope": "Teilt man die Kraft durch das Gewicht, erhält man das Gefälle, auf dem die Geschwindigkeit gerade gehalten würde. Das gilt für flache Hänge.",
+        "slope_numbers": "Dem Zug genügen bei 50 km/h 1.2 m Höhe auf einem Kilometer, das Auto braucht 14.3 m.",
+        "person": "Eine Tonne Zug ist noch kein Mensch. Der Zug dieser Seite hat 310 Plätze. Der Bericht, aus dem seine Werte stammen, rechnet mit 55 % besetzten Plätzen. Dann kommen 2.1 t Zug auf jede Person, mehr als ein Auto von 1.8 t, in dem eine allein sitzt. Trotzdem sind es bei 50 km/h 26 N für jede Person im Zug und 252 N für die im Auto.",
+        "freight": "Im Betrieb zählen auch Anfahren, Bremsen, Steigungen und das Kraftwerk. Das deutsche Umweltbundesamt gibt für 2024 im Güterverkehr 0.22 MJ für eine Tonne Fracht und einen Kilometer auf der Schiene an und 1.64 MJ mit dem Lastwagen, die Bereitstellung von Strom und Treibstoff mitgezählt.",
+        "to_cruising": "Was die Luft ein Auto über 100 km kostet:",
+        "to_railwheel": "Wie ein Stahlrad auf der Schiene bleibt:",
+        "to_tyrepressure": "Wie gross die Stelle ist, an der ein Reifen platt gedrückt wird:"
+      },
+      "computed": {
+        "motion": "Nach dem Loslassen gibt es nur noch die bremsende Kraft. Sie macht das Fahrzeug langsamer, und je langsamer es ist, desto kleiner wird sie.",
+        "time": "Zählt man alle kleinen Zeitstücke vom Loslassen bis zum Stillstand zusammen, kommt diese Zeit heraus.",
+        "way": "Ebenso der Weg. Für das Auto ist b null, und der zweite Teil fällt weg.",
+        "solved": "Beides sind fertige Formeln, nichts wird schrittweise angenähert. Umgekehrt geben sie für jeden Moment die Geschwindigkeit und den Ort im Bild.",
+        "sources": "Der Zug ist der schwedische X 2000 mit sechs Wagen. Masse und Widerstand stehen in einem Bericht der Technischen Hochschule KTH in Stockholm: 2350 N an den Rädern, das sind 0.65 Tausendstel des Gewichts, dazu 43 N·s/m und 7.5 N·s²/m². In den 2350 N steckt der ganze feste Widerstand, auch die Reibung in den Radlagern; die Seite zählt alles zum Rollen. Das Auto ist angenommen: 1.8 t, Reifen mit 10 Tausendsteln, 0.65 m² Luftwiderstandsfläche.",
+        "left_out": "Weggelassen: Steigungen, Kurven, Wind, kalte Reifen, schleifende Bremsen und das Getriebe. Auch der Schwung der drehenden Räder fehlt; mit ihm rollten beide etwas weiter."
+      },
+      "sweet": {
+        "answer": "Weil ein Stahlrad auf einer Stahlschiene beim Rollen fast nichts verliert, und weil hinter einer einzigen Nase sehr viele Tonnen fahren.",
+        "wheels": "Ein Reifen wird unten platt gedrückt und federt wieder zurück. Der Gummi gibt dabei nicht alles her, was das Zusammendrücken gekostet hat; der Rest wird Wärme. Stahl verformt sich viel weniger. Auf dieser Seite kosten die Reifen 10 Tausendstel des Gewichts, die Stahlräder 0.65 Tausendstel, rund fünfzehnmal weniger.",
+        "caption": "So weit rollen beide aus 50 km/h, auf Reifen (oben) und auf Stahlrädern (unten).",
+        "swap": "Mit den Rädern verschwindet fast der ganze Vorsprung: Auf Reifen kommt der Zug nur 954 m weit, das Auto 819 m. Auf Stahlrädern kommt das Auto immerhin 4.66 km weit, der Zug aber 10.50 km. Dieser zweite Unterschied ist die Luft: Bei 50 km/h drückt sie auf jede Tonne Auto mit 42 N, auf jede Tonne Zug mit 5.6 N.",
+        "real": "Echte Züge rollen sehr verschieden weit. In Polen liess man einen beladenen Güterzug von 2903 t bei 60 km/h rollen; er stand nach 5.05 km. Der Zug dieser Seite käme aus 60 km/h im Modell 13.8 km weit. Wikipedia nennt für Stahlräder auf Schienen 1.0 bis 2.4 Tausendstel und für das reine Rollen allein 0.3 bis 0.4; der Wert dieser Seite liegt dazwischen. Mit 2 Tausendsteln rollte er aus 50 km/h noch 4.3 km weit, immer noch fünfmal so weit wie das Auto."
+      },
+      "symbols": {
+        "F": "Kraft, die bremst",
+        "c": "Rollwiderstandsbeiwert, der Teil des Gewichts, mit dem die Räder bremsen",
+        "m": "Masse des Fahrzeugs",
+        "g": "Fallbeschleunigung",
+        "b": "Teil, der gleichmässig mit der Geschwindigkeit wächst (nur beim Zug)",
+        "k": "Teil der Luft, der mit dem Quadrat der Geschwindigkeit wächst",
+        "v": "Geschwindigkeit",
+        "s": "Weg bis zum Stillstand",
+        "E": "Energie an den Rädern",
+        "driven": "gefahrener Weg",
+        "i": "Gefälle, Höhe durch Weg",
+        "t": "Zeit",
+        "T": "Zeit bis zum Stillstand",
+        "v0": "Geschwindigkeit beim Loslassen",
+        "phi": "Hilfswinkel zur Geschwindigkeit v",
+        "r": "Abkürzung für die Wurzel in der dritten Zeile",
+        "F0": "bremsende Kraft beim Loslassen"
+      }
+    },
+    "checks": {
+      "cases": {
+        "rollingtyre": {
+          "report": {
+            "title": "Der Zug bei 50 km/h: 4394 N",
+            "setting": "Zug auf Stahlrädern, 50 km/h.",
+            "reads": "Lukaszewicz und Andersson: Der Fahrwiderstand ist eine feste Zahl, ein Teil mit der Geschwindigkeit und einer mit ihrem Quadrat; für den X 2000 mit sechs Wagen 2350, 43 und 7.5.",
+            "why": "Prüft die ganze Kraft am Zug. Die Seite rundet den ersten Wert auf 0.65 Tausendstel des Gewichts, daher 0.5 % Spielraum."
+          },
+          "tyres": {
+            "title": "Die Reifen des Autos: 177 N",
+            "setting": "Auto auf Reifen mit 10 Tausendsteln.",
+            "reads": "Wikipedia: Ein Auto von 1000 kg braucht auf Asphalt zum Rollen rund 100 N, genau 98.1 N.",
+            "why": "Prüft den Rollwiderstand: Bei 1800 kg ist er 1.8-mal so gross."
+          },
+          "slow": {
+            "title": "Fast ohne Luft: 39 m",
+            "setting": "Auto auf Reifen, 10 km/h.",
+            "reads": "Wikipedia: Die Räder bremsen mit einem Hundertstel des Gewichts.",
+            "why": "Prüft den Weg dort, wo die Luft kaum zählt. Sie nimmt noch 0.8 % davon weg, daher 1 % Spielraum.",
+            "step": "Ohne Luft bremst immer dieselbe Kraft. Die Bewegungsenergie, halbe Masse mal Geschwindigkeit im Quadrat, ist nach dem Weg s aufgebraucht: Energie durch Kraft. Die Masse kürzt sich weg."
+          },
+          "way": {
+            "title": "Das Auto steht nach 819 m",
+            "setting": "Auto auf Reifen, 50 km/h.",
+            "reads": "Wikipedia: die Kraft der Reifen und die Dichte der Luft.",
+            "why": "Prüft den Weg mit der Luft.",
+            "step": "Auf jedem kleinen Stück Weg sinkt die Geschwindigkeit um Kraft mal Weg durch Masse mal Geschwindigkeit. Zusammengezählt von 50 km/h bis null, gibt das den Logarithmus."
+          },
+          "time": {
+            "title": "Das Auto steht nach 125 s",
+            "setting": "Auto auf Reifen, 50 km/h.",
+            "reads": "Wikipedia: die Kraft der Reifen und die Dichte der Luft.",
+            "why": "Prüft die Uhr im Bild.",
+            "step": "In jeder kleinen Zeit sinkt die Geschwindigkeit um Kraft mal Zeit durch Masse. Zusammengezählt von 50 km/h bis null, gibt das den Arcustangens."
+          },
+          "train": {
+            "title": "Der Zug steht nach 10.5 km",
+            "setting": "Zug auf Stahlrädern, 50 km/h.",
+            "reads": "Lukaszewicz und Andersson: die drei Teile des Fahrwiderstands. Wikipedia: Beim Ausrollversuch wird der Antrieb abgestellt, und der Widerstand bringt das Fahrzeug zum Stehen.",
+            "why": "Prüft den Weg des Zugs samt dem Teil, der gleichmässig mit der Geschwindigkeit wächst.",
+            "step": "Wie beim Auto gibt das Zusammenzählen einen Logarithmus. Der gleichmässig wachsende Teil nimmt davon b mal die Zeit durch 2k weg, und die Zeit T kommt aus dem Arcustangens."
+          }
+        }
+      },
+      "symbols": {
+        "rollingtyre_c": "Rollwiderstandsbeiwert",
+        "rollingtyre_m": "Masse",
+        "rollingtyre_g": "Fallbeschleunigung",
+        "rollingtyre_v": "Geschwindigkeit beim Loslassen",
+        "rollingtyre_s": "Weg bis zum Stillstand",
+        "rollingtyre_k": "Teil, der mit dem Quadrat der Geschwindigkeit wächst",
+        "rollingtyre_b": "Teil, der gleichmässig mit der Geschwindigkeit wächst",
+        "rollingtyre_T": "Zeit bis zum Stillstand",
+        "rollingtyre_F": "Kraft, die bremst",
+        "rollingtyre_A": "fester Teil, von den Rädern",
+        "rollingtyre_FR": "Kraft, mit der die Reifen bremsen"
+      }
+    }
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "experiments": {
+    "standbypower": {
+      "at": {
+        "light": "Il televisore è spento, ma una spia è accesa: aspetta il telecomando, e per questo gli serve corrente. È poca, circa un watt per alcuni apparecchi. Solo che non smette mai.",
+        "set": "Ogni punto rosso è un apparecchio che aspetta così. Scelga quanti sono e faccia avanzare il giorno dell’anno: si riempiono tre barre, per gli apparecchi, il bollitore e la doccia."
+      },
+      "view_year": "Tre barre che si riempiono nel corso di un anno: standby, bollitore e doccia",
+      "view_chart": "Potenza e durata al giorno per standby, bollitore e doccia, con linee di uguale energia",
+      "scene": {
+        "day": "Giorno {{day}} di 365",
+        "standby": "Standby, {{devices}} × {{power}} W",
+        "kettle": "Bollire, {{litres}} L al giorno",
+        "shower": "Doccia, {{minutes}} min al giorno"
+      },
+      "chart": {
+        "up": "Potenza",
+        "along": "Tempo al giorno",
+        "energy": "kWh all’anno",
+        "minutes": "{{value}} min",
+        "hours": "{{value}} h",
+        "standby": "Standby",
+        "kettle": "Bollitore",
+        "shower": "Doccia"
+      },
+      "play": {
+        "title": "Un anno di standby",
+        "hint": "Sposti il giorno dell’anno avanti e indietro. Cambi poi quanti apparecchi aspettano e quanto consuma ciascuno.",
+        "caption": "Ogni punto rosso è un apparecchio in standby. Colore pieno: consumato fino a quel giorno. Colore pallido: quello che manca fino a fine anno. Le tre barre hanno la stessa scala. Per la doccia si tratta di calore, non per forza di elettricità.",
+        "days": "Giorno dell’anno",
+        "devices": "Apparecchi in standby",
+        "devices_hint": "Per la California, alcuni ricercatori stimarono nel 2006 una media di circa 44 apparecchi per casa che consumano corrente anche quando non fanno niente.",
+        "power": "Potenza per apparecchio",
+        "power_hint": "Nell’UE molti apparecchi nuovi per la casa e l’ufficio possono consumare in standby al massimo 0,5 W, con un display 0,8 W. Un’enciclopedia indica 4 W per un videoregistratore.",
+        "off": "Staccati, ore al giorno",
+        "kettle": "Acqua bollita, al giorno",
+        "kettle_hint": "Scaldata da 20 a 100 °C. Quello che assorbe il bollitore stesso non è contato.",
+        "shower": "Doccia, al giorno",
+        "shower_hint": "45 litri in quattro minuti, scaldati da 10 a 37 °C.",
+        "single": "Un solo watt",
+        "unplug": "Staccare per 8 h",
+        "together": "Standby in tutto",
+        "home": "Quota del consumo di un’economia domestica tipica",
+        "seconds": "Doccia quotidiana possibile",
+        "status": {
+          "some": "Standby fino al giorno {{day}}: {{standby}}. Con l’elettricità di un giorno si potrebbe portare a ebollizione questa quantità d’acqua: {{water}}.",
+          "none": "Niente aspetta: lo standby non consuma elettricità fino al giorno {{day}}."
+        }
+      },
+      "model": {
+        "intro": "I watt dicono quanto in fretta si consuma l’energia, non quanta. Per quello serve il tempo.",
+        "energy": "L’energia è la potenza per il tempo. Una potenza piccola che non smette mai può contare quanto una grande che dura poco.",
+        "unit": "Sulla bolletta l’energia è indicata in kilowattora: un kilowatt per un’ora, cioè 3,6 milioni di joule. Un anno ha 8760 ore. Un watt dà quindi in un anno 8760 wattora, ossia 8,76 kWh.",
+        "water": "Questo è il calore che serve per scaldare l’acqua. Per un litro da 20 a 100 °C sono 0,093 kWh, per una doccia di quattro minuti 1,4 kWh.",
+        "homes": "Nelle case vere varia molto. Per la California alcuni ricercatori stimarono nel 2006 circa 44 apparecchi e 112 W per casa, circa 980 kWh all’anno o il 13 % dell’elettricità. Lì sono contati anche apparecchi che fanno più che aspettare. Il Canton Argovia indica il 10 % per un’economia domestica media, citando l’Agenzia svizzera per l’efficienza energetica.",
+        "limits": "Dal 9 maggio 2025 nell’UE si applica un nuovo regolamento a molti apparecchi per la casa e l’ufficio. Gli apparecchi nuovi possono consumare in standby al massimo 0,5 W, con un display 0,8 W. Se aspettano un segnale da una rete, per la maggior parte sono 2 W. Per i televisori e gli altri schermi vale un regolamento a parte."
+      },
+      "computed": {
+        "intro": "Si calcola un solo giorno, e tutti i giorni sono uguali. Poi lo si moltiplica per il numero dei giorni.",
+        "standby": "Gli apparecchi consumano la loro potenza tutto il giorno, tranne nelle ore in cui sono staccati.",
+        "shower": "Questa è l’acqua che scorre durante una doccia. In uno studio del Politecnico di Zurigo erano in media 45 litri in quattro minuti, a 36–38 °C. La pagina suppone che l’acqua entri in casa a 10 °C e venga scaldata a 37 °C.",
+        "left_out": "Si trascura quello che assorbe il bollitore stesso e quello che perde lo scaldacqua. Per la doccia si conta il calore, non l’elettricità: una pompa di calore ne prende una parte dall’ambiente, e certe case scaldano l’acqua senza elettricità. Gli apparecchi veri, poi, in standby non consumano sempre lo stesso. Quello che consumano diventa alla fine calore nell’abitazione."
+      },
+      "sweet": {
+        "answer": "Un solo watt che non smette mai dà 8,76 kWh in un anno. Dieci apparecchi così arrivano a 87,6 kWh. È il 4 % dei 2190 kWh che l’Ufficio federale dell’energia svizzero indica per un’economia domestica tipica di due persone in un appartamento, senza riscaldamento elettrico né acqua calda elettrica. È 2,6 volte quello che serve per bollire un litro d’acqua ogni giorno, e circa un sesto del calore per una doccia quotidiana di quattro minuti.",
+        "caption": "Entrambi gli assi crescono di dieci volte in dieci volte. Lungo una linea tratteggiata l’energia è ovunque la stessa: la segua verso destra e leggerà i kilowattora all’anno. I punti sono le Sue impostazioni; quello che non funziona non compare.",
+        "time": "Un bollitore da 2000 W funziona solo 2,8 minuti per un litro. L’apparecchio che aspetta consuma un solo watt, ma in tutti i 1440 minuti del giorno. Per questo i due finiscono vicini: quel watt consuma poco più di un quarto di quello che consuma il litro quotidiano.",
+        "cup": "Questa è l’acqua che un solo watt potrebbe portare a ebollizione ogni giorno: 0,26 litri, una tazza grande.",
+        "both": "Se lo standby sia tanto dipende dunque da quanti apparecchi aspettano e da che cosa si usa come confronto. Verena Tiefenbeck, autrice dello studio sulla doccia, dice che per risparmiare energia l’acqua calda conta molto più dello standby.",
+        "links": "Quanta fatica c’è in un watt, quanta luce, e come si scalda con poca corrente:"
+      },
+      "symbols": {
+        "E": "l’energia consumata; 3,6 milioni di joule sono un kilowattora",
+        "P": "la potenza di un apparecchio",
+        "t": "il tempo in cui funziona",
+        "Q": "il calore che l’acqua assorbe",
+        "m": "la massa dell’acqua; un litro pesa circa un chilogrammo",
+        "c": "il calore che serve a un chilogrammo d’acqua per ogni grado, 4184",
+        "dT": "di quanto si scalda l’acqua",
+        "n": "il numero degli apparecchi",
+        "td": "la durata di un giorno, 86 400 secondi",
+        "tu": "il tempo al giorno in cui gli apparecchi sono staccati",
+        "d": "il numero dei giorni",
+        "flow": "l’acqua che esce dalla doccia ogni secondo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "standbypower": {
+          "watt": {
+            "title": "Un watt per un anno: 8,76 kWh",
+            "setting": "Un apparecchio da 1 W, mai staccato, 365 giorni.",
+            "reads": "L’energia per lo standby.",
+            "why": "Verifica la conversione da watt a kilowattora all’anno. I ricercatori in California usano lo stesso numero."
+          },
+          "recorder": {
+            "title": "Un videoregistratore in standby: 35 kWh",
+            "setting": "Un apparecchio da 4 W, mai staccato, 365 giorni.",
+            "reads": "L’energia per lo standby.",
+            "why": "Confronta con l’esempio di un’enciclopedia dell’energia. Questa arrotonda; la pagina dà 35,04."
+          },
+          "california": {
+            "title": "Una casa in California: 982 kWh",
+            "setting": "44 apparecchi con 112 W in tutto, 2,55 W in media, 365 giorni.",
+            "reads": "L’energia per lo standby.",
+            "why": "Verifica la somma su molti apparecchi. La pagina arriva a 981 perché i 112 W sono arrotondati."
+          },
+          "litre": {
+            "title": "Un litro nel bollitore: 0,1 kWh",
+            "setting": "Un litro d’acqua in un giorno.",
+            "reads": "L’energia per il bollitore.",
+            "why": "Verifica il calore dell’acqua. La fonte dice «circa»; la pagina dà 0,093, senza quello che assorbe il bollitore stesso."
+          },
+          "shower": {
+            "title": "Dieci litri di doccia in meno: 0,35 kWh",
+            "setting": "Una doccia di quattro minuti con 45 litri, confrontata con 35 litri.",
+            "reads": "La differenza tra le due docce.",
+            "why": "Confronta con lo studio del Politecnico di Zurigo. La pagina dà 0,31. La fonte non dice a che temperatura l’acqua entrava in casa; la pagina suppone 10 °C."
+          },
+          "cup": {
+            "title": "Che cosa bolle un watt in un giorno: 0,26 litri",
+            "setting": "Un apparecchio da 1 W, mai staccato.",
+            "reads": "L’acqua che si potrebbe portare a ebollizione con l’elettricità di un giorno.",
+            "why": "Verifica il confronto che la pagina dà accanto al disegno.",
+            "step": "In 86 400 secondi un watt dà 86 400 J. Un chilogrammo d’acqua da 20 a 100 °C richiede 4184 · 80 = 334 720 J. 86 400 / 334 720 = 0,258 kg, cioè 0,26 litri."
+          }
+        }
+      },
+      "symbols": {
+        "standbypower_E": "l’energia consumata; 3,6 milioni di joule sono un kilowattora",
+        "standbypower_n": "il numero degli apparecchi",
+        "standbypower_P": "la potenza di un apparecchio",
+        "standbypower_t": "il tempo in cui funziona",
+        "standbypower_m": "la massa dell’acqua; un litro pesa circa un chilogrammo",
+        "standbypower_c": "il calore che serve a un chilogrammo d’acqua per ogni grado, 4184",
+        "standbypower_dT": "di quanto si scalda l’acqua"
+      }
+    }
+  }
+}

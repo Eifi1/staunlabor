@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "contrail": {
+      "at": {
+        "sky": "Un aereo traccia una riga bianca nel cielo, il successivo, alla stessa quota, nessuna. La riga è ghiaccio. Nasce dapprima dall’acqua del carburante bruciato, che gela dietro il motore.",
+        "page": "Qui due aerei volano fianco a fianco, A e B. B trasforma in spinta una parte maggiore del calore del suo carburante. Lei sceglie quota, umidità e calore dell’aria e vede chi traccia una riga, dove comincia e quanto dura."
+      },
+      "view_sky": "Due aerei visti dal basso contro un cielo azzurro, fianco a fianco verso destra; dietro ciascuno la riga che traccia in quest’aria, o nessuna",
+      "view_humidity": "Grafico: umidità nei gas dei due aerei secondo il tempo dal motore; sale, tocca il massimo dopo una frazione di secondo e scende fino all’umidità dell’aria",
+      "view_mixing": "Grafico: pressione di vapore secondo la temperatura; le rette di miscela dei due aerei scendono verso l’aria fredda, quella di B è più ripida e raggiunge la curva di saturazione prima di quella di A",
+      "play": {
+        "title": "Due aerei fianco a fianco",
+        "hint": "Cambi la quota a piccoli passi: in una fascia stretta solo uno dei due traccia una riga. Poi renda l’aria più umida.",
+        "height_km": "Quota",
+        "humidity_pct": "Umidità dell’aria",
+        "humidity_pct_hint": "Misurata rispetto all’acqua liquida, come nel bollettino meteo. Un’aria così fredda è di rado tanto umida: di solito prima si formano da sé nubi di ghiaccio.",
+        "warmer_k": "Più calda del normale",
+        "warmer_k_hint": "0 è l’atmosfera standard: 15 °C al livello del mare e 6,5 °C in meno a ogni chilometro, fino a 11 km.",
+        "a_pct": "Rendimento A",
+        "a_pct_hint": "La parte del calore del carburante che fa avanzare l’aereo. In crociera era vicina al 20 % negli anni Cinquanta e in media intorno al 30 % nel 1992.",
+        "b_pct": "Rendimento B",
+        "seconds": "Tempo",
+        "caption": "Visti dal basso; entrambi volano alla stessa quota, a 240 m/s. La lunghezza delle righe è in scala, la loro larghezza e gli aerei no.",
+        "chart_caption": "Umidità nei gas in % della saturazione sull’acqua. Dove supera il 100 %, si formano goccioline che gelano. Dove poi scende sotto la curva punteggiata, la riga sparisce.",
+        "status": {
+          "none": "A {{height}} km nessuno dei due traccia una riga. I gas di A arrivano al massimo al {{peak_a}} % di umidità, quelli di B al {{peak_b}} %. Serve più del 100 %.",
+          "only_a_fades": "Solo A traccia una riga. Comincia {{gap_a}} m dietro l’aereo e sparisce dopo {{gone_a}}. I gas di B arrivano al massimo al {{peak_b}} % di umidità.",
+          "only_a_stays": "Solo A traccia una riga. Comincia {{gap_a}} m dietro l’aereo e resta: l’aria è satura sul ghiaccio. I gas di B arrivano al massimo al {{peak_b}} % di umidità.",
+          "only_b_fades": "Solo B traccia una riga. Comincia {{gap_b}} m dietro l’aereo e sparisce dopo {{gone_b}}. I gas di A arrivano al massimo al {{peak_a}} % di umidità.",
+          "only_b_stays": "Solo B traccia una riga. Comincia {{gap_b}} m dietro l’aereo e resta: l’aria è satura sul ghiaccio. I gas di A arrivano al massimo al {{peak_a}} % di umidità.",
+          "both_fades": "Entrambi tracciano una riga, {{gap_a}} m dietro A e {{gap_b}} m dietro B. L’aria non è satura sul ghiaccio: quella di A sparisce dopo {{gone_a}}, quella di B dopo {{gone_b}}.",
+          "both_stays": "Entrambi tracciano una riga, {{gap_a}} m dietro A e {{gap_b}} m dietro B. Le due righe restano: l’aria è satura sul ghiaccio."
+        },
+        "tiles": {
+          "air": "Aria a questa quota",
+          "ice": "La sua umidità sul ghiaccio",
+          "limit_a": "A: riga se più fredda di",
+          "limit_b": "B: riga se più fredda di",
+          "from_a": "A: quota minima con riga",
+          "from_b": "B: quota minima con riga"
+        },
+        "status_more": {
+          "beyond": "più di {{time}}",
+          "beyond_note": "La misura della diluizione non arriva oltre.",
+          "thin_note": "Dove la riga manca, l’aria è già troppo rarefatta; più in basso ci sarebbe."
+        }
+      },
+      "scene": {
+        "jet": "{{which}}: rendimento {{n}} %"
+      },
+      "chart": {
+        "axis_time": "secondi dietro il motore",
+        "axis_air": "temperatura della miscela in °C",
+        "water": "satura sull’acqua",
+        "ice": "satura sul ghiaccio"
+      },
+      "model": {
+        "intro": "Il cherosene contiene idrogeno. Bruciando, questo si unisce all’ossigeno dell’aria, e da 1 kg di carburante vengono 1,22 kg d’acqua, come vapore caldo. Dietro il motore i gas si mescolano con l’aria fredda e perdono calore e vapore nella stessa proporzione.",
+        "mixing": "A ogni grado che la miscela ha ancora in più dell’aria corrisponde la stessa quantità di vapore in più. Nel grafico è una retta.",
+        "slope": "Ecco quanto è ripida la retta: molto, con tanta acqua, pressione alta e poco calore nei gas.",
+        "efficiency": "Qui i due aerei si distinguono. Ciò che fa avanzare l’aereo manca come calore nei gas; l’acqua resta la stessa. All’inizio G vale 1,58 Pa/K per A e 1,76 Pa/K per B.",
+        "curve": "L’aria fredda può contenere molto meno vapore di quella calda, e questo limite è una curva. La retta può superarla lungo la via, anche se né i gas caldi né l’aria fredda sono saturi. Allora si formano goccioline, come con il fiato in un giorno d’inverno.",
+        "touch": "Nell’aria più calda in cui basta appena, la retta tocca la curva in un punto. È il criterio di Schmidt e Appleman.",
+        "limit": "All’inizio l’aria è a −49,7 °C. Ad A servirebbero −50,2 °C o meno, a B bastano −49,1 °C.",
+        "ice": "Le goccioline gelano presto. Sul ghiaccio l’aria è satura prima che sull’acqua: qui già al 61 % di umidità. Se è più secca, il ghiaccio evapora di nuovo. Se è più umida, la riga resta, e il suo ghiaccio cresce con il vapore acqueo dell’aria intorno."
+      },
+      "computed": {
+        "intro": "Quanto in fretta i gas si diluiscono è stato misurato in più di 70 incontri con scie di gas: dopo un secondo i gas di 1 kg di carburante si sono mescolati con 7000 kg d’aria, dopo dieci con 44 000 kg.",
+        "thinning": "Di tanto la miscela è più calda dell’aria dopo il tempo t. Dopo un secondo sono ancora 4,7 °C per A.",
+        "crossings": "Dove la retta incrocia le due curve di saturazione si trova dimezzando più volte un intervallo. Le curve seguono formule di Sonntag. Per acqua liquida così fredda sono incerte: a −60 °C le formule in uso stanno tra il 6 % sotto e il 3 % sopra una formula più vecchia presa come confronto, quella di Goff e Gratch.",
+        "measured": "Schumann, Busen e Plohr hanno fatto volare due quadrigetti ala contro ala, con rendimenti del 23 e del 31 %. Per 80 m di quota solo il più parco tracciava una riga. Lì l’aria si raffreddava di 12 °C a ogni chilometro; per l’atmosfera standard indicano 200 m. Il modello dà circa 100 m e 212 m.",
+        "left_out": "Non sono compresi il tempo che goccioline e ghiaccio impiegano a crescere e a evaporare, la discesa dei vortici, il calore liberato dal gelo e il fatto che la scia di gas è più umida al centro che al bordo. Inizio e fine della riga sono perciò stime, e la fine arriva piuttosto troppo presto: nell’aria secca si osservano da secondi a minuti, da uno a diverse decine di chilometri dietro l’aereo."
+      },
+      "sweet": {
+        "answer": "Un aereo traccia una riga quando l’aria è abbastanza fredda, e il più parco la traccia per primo. Del calore del carburante resta nei gas il 69 % per B e il 77 % per A, con la stessa acqua. Perciò la retta di B è più ripida e supera il limite sotto il quale A ancora rimane.",
+        "caption": "Pressione di vapore in Pa. I gas scendono lungo la loro retta da destra in alto fino al punto, l’aria a questa quota. Sopra la curva si formano goccioline.",
+        "height": "Più in alto fa più freddo, perciò la riga compare solo da una certa quota: all’inizio da 9,84 km per B e da 10,05 km per A. Ancora più in alto cessa di nuovo. Da 11 km l’aria non si raffredda più, diventa solo più rarefatta, e la retta si appiattisce: in aria standard del tutto secca la fascia va da 10,2 a 13,8 km con un rendimento del 30 %.",
+        "frugal": "Motori più parchi tracciano quindi righe più spesso. Se il rendimento sale dal 30 al 50 %, nel modello cominciano 670 m più in basso.",
+        "weather": "La riga dice qualcosa anche dell’aria: se sparisce in fretta, è secca. Se resta, è satura sul ghiaccio. Gli aerei di linea passano circa il 15 % del tempo di volo in un’aria simile.",
+        "link_mirror": "Lo stesso limite, su un vetro freddo:",
+        "link_engine": "Come il calore nel motore diventa spinta:"
+      },
+      "symbols": {
+        "e": "Pressione di vapore nella miscela",
+        "eL": "Pressione di vapore nell’aria",
+        "G": "Pressione di vapore che arriva con ogni grado",
+        "T": "Temperatura della miscela",
+        "TL": "Temperatura dell’aria",
+        "E": "Acqua da un chilogrammo di carburante, 1,223",
+        "p": "Pressione dell’aria",
+        "cp": "Calore per scaldare 1 kg d’aria di 1 °C, 1004",
+        "eps": "Massa di una molecola d’acqua rispetto alla media dell’aria, 0,622",
+        "Q": "Calore da un chilogrammo di carburante, 43,2 milioni",
+        "eta": "Rendimento: parte del calore che fa avanzare l’aereo",
+        "eW": "Pressione di vapore a cui l’aria è satura sull’acqua",
+        "TB": "Temperatura a cui la retta tocca la curva",
+        "N": "Aria mescolata ai gas di un chilogrammo di carburante",
+        "t": "Tempo dal motore"
+      }
+    },
+    "checks": {
+      "cases": {
+        "contrail": {
+          "low_wet": {
+            "title": "Righe in aria satura: da 8,2 km",
+            "setting": "Atmosfera standard, 100 % di umidità, A con un rendimento del 30 %.",
+            "reads": "La quota da cui A traccia una riga.",
+            "why": "Verifica il limite nell’aria più umida. La fonte indica 8,2 km, il modello dà 8,24 km, è ammesso l’1 %."
+          },
+          "low_dry": {
+            "title": "Righe in aria del tutto secca: da 10,2 km",
+            "setting": "Atmosfera standard, 0 % di umidità, A con un rendimento del 30 %.",
+            "reads": "La quota da cui A traccia una riga.",
+            "why": "Verifica lo stesso limite all’altro estremo. Il modello dà 10,19 km, è ammesso lo 0,5 %."
+          },
+          "apart": {
+            "title": "Rendimenti del 23 e del 31 %: 200 m",
+            "setting": "Atmosfera standard, 40 % di umidità.",
+            "reads": "Di quanto B comincia più in basso di A.",
+            "why": "Verifica l’effetto del rendimento. Il valore della fonte è arrotondato e non indica l’umidità. Il modello dà 212 m, è ammesso l’8 %."
+          },
+          "future": {
+            "title": "Rendimenti del 30 e del 50 %: 700 m",
+            "setting": "Atmosfera standard, 40 % di umidità.",
+            "reads": "Di quanto B comincia più in basso di A.",
+            "why": "Verifica un grande passo nel rendimento. La fonte dice «circa 700 m», il modello dà 670 m, è ammesso l’8 %."
+          },
+          "slope": {
+            "title": "La retta a 11 km: 1,477 Pa/K",
+            "setting": "Quota di 11 km, A con un rendimento del 30 %.",
+            "reads": "Quanto è ripida la retta di A. Da questa dipende quanto freddo serve.",
+            "why": "Verifica la pendenza a mano, con la pressione dell’aria della tabella.",
+            "step": "1,223 · 22 632 · 1004 / (0,622 · 43 200 000 · 0,7) = 1,477."
+          },
+          "gone": {
+            "title": "Sparita dopo 4,1 s in aria secca",
+            "setting": "Quota di 11 km, −56,5 °C, 0 % di umidità, A con un rendimento del 30 %.",
+            "reads": "Quando la riga di A è sparita.",
+            "why": "Verifica la fine della riga con un’altra formula per la pressione di vapore sul ghiaccio, quella di Murphy e Koop. È ammesso l’1 %.",
+            "step": "Senza vapore nell’aria la riga finisce dove G · ΔT è pari alla pressione di vapore sul ghiaccio. Quel ΔT per tentativi, il tempo dalla diluizione misurata: 4,07 s."
+          }
+        }
+      },
+      "symbols": {
+        "contrail_z": "Quota",
+        "contrail_TG": "Aria più calda in cui si forma una riga",
+        "contrail_U": "Umidità dell’aria sull’acqua",
+        "contrail_dz": "Di quanto più in basso comincia il più parco",
+        "contrail_etas": "Rendimenti dei due",
+        "contrail_eE": "Pressione di vapore a cui l’aria è satura sul ghiaccio",
+        "contrail_dT": "Di quanto la miscela è ancora più calda dell’aria",
+        "contrail_G": "Pressione di vapore che arriva con ogni grado",
+        "contrail_TL": "Temperatura dell’aria",
+        "contrail_Q": "Calore da un chilogrammo di carburante, 43,2 milioni",
+        "contrail_cp": "Calore per scaldare 1 kg d’aria di 1 °C, 1004",
+        "contrail_eta": "Rendimento: parte del calore che fa avanzare l’aereo",
+        "contrail_E": "Acqua da un chilogrammo di carburante, 1,223",
+        "contrail_p": "Pressione dell’aria",
+        "contrail_eps": "Massa di una molecola d’acqua rispetto alla media dell’aria, 0,622",
+        "contrail_t": "Tempo dal motore"
+      }
+    }
+  }
+}

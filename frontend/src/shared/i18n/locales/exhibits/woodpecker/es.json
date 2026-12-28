@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "woodpecker": {
+      "at": {
+        "bird": "Un picamaderos negro golpea un tronco. Su cabeza llega a 3,8 m/s, el pico entra 9 mm en la madera y, a los 3,7 ms, la cabeza está parada. Usted ve uno de esos golpes de lado, mil veces más lento.",
+        "brains": "Debajo hay dos cerebros en el mismo golpe: el del pájaro y uno humano. El color muestra cuánto sube y baja en ellos la presión. Y puede ponerle al pájaro lo que a menudo se le atribuye: un amortiguador entre el pico y el cerebro."
+      },
+      "view_peck": "La cabeza de un pájaro carpintero de lado, con el pico en el tronco cortado",
+      "view_brains": "Dos cerebros a la misma escala, el del pájaro y uno humano, coloreados según la presión",
+      "view_slowing": "La frenada de la cabeza a lo largo del tiempo, con el umbral humano",
+      "view_length": "Qué frenada soporta un cerebro según su longitud, con los golpes más duros de tres especies",
+      "scene": {
+        "hole": "Agujero",
+        "bird": "Pájaro",
+        "human": "Humano",
+        "of_threshold": "del umbral",
+        "major": "Pico picapinos",
+        "pileatus": "Picamaderos norteamericano",
+        "martius": "Picamaderos negro"
+      },
+      "chart": {
+        "time": "Tiempo",
+        "slowing": "Frenada (g)",
+        "length": "Longitud del cerebro (mm)",
+        "caption": "La frenada hasta que la cabeza se para; el punto es el momento del dibujo. La línea horizontal es el umbral humano de conmoción cerebral. Con amortiguador, la línea a trazos muestra el mismo golpe con la cabeza rígida."
+      },
+      "play": {
+        "title": "Un golpe, mil veces más lento",
+        "hint": "«Picar» lanza la cabeza contra el tronco. Los botones le dan un cráneo rígido o un amortiguador; los controles cambian la velocidad, la madera y el cerebro. En reposo, el dibujo muestra el punto más profundo.",
+        "strike": "Picar",
+        "caption": "El tronco está cortado. Arriba figuran la profundidad del agujero, la frenada y el tiempo desde el contacto. El muelle en zigzag es el amortiguador. La cabeza y el pico se dibujan siempre del mismo tamaño, sea cual sea la longitud elegida del cerebro.",
+        "brains_caption": "Los dos cerebros a la misma escala y en el mismo golpe. El golpe viene de la izquierda: allí la presión sube, a la derecha baja otro tanto. Cuanto más intenso el color, más cerca del umbral; por encima del 100 % ya no se intensifica.",
+        "heads": {
+          "stiff": "Cabeza rígida",
+          "cushion": "Con amortiguador",
+          "as_deep": "Con él, igual agujero"
+        },
+        "speed_ms": "Velocidad al chocar",
+        "speed_ms_hint": "media de los picamaderos negros filmados: 3,8 m/s",
+        "give_mm": "El amortiguador cede",
+        "give_mm_hint": "cero es una cabeza rígida",
+        "give_unit": "mm por 100 N",
+        "brain_mm": "Longitud del cerebro del pájaro",
+        "brain_mm_hint": "pico picapinos 23 mm, picamaderos norteamericano 28 mm, picamaderos negro 33 mm, humano 151 mm; solo cambia la presión, no la cabeza",
+        "wood_kn_m": "Rigidez de la madera",
+        "wood_kn_m_hint": "13 kN/m: cada milímetro más pide 13 N más",
+        "slowing": "Frenada máxima",
+        "force": "Fuerza máxima",
+        "depth": "Profundidad del agujero",
+        "squeeze": "El amortiguador se comprime",
+        "wood_share": "Energía que va a la madera",
+        "pressure": "Presión en el cerebro del pájaro, más y menos",
+        "longest": "Longitud de cerebro que alcanza el umbral",
+        "status": {
+          "stiff": "La cabeza se para en {{stop}} ms, frenada con hasta {{slowing}} g. En el cerebro de {{brain}} mm la presión llega al {{share}} % del umbral; en uno humano sería el {{human}} %. El agujero tiene {{depth}} mm.",
+          "cushion": "La cabeza se para en {{stop}} ms, frenada con hasta {{slowing}} g. En el cerebro de {{brain}} mm la presión llega al {{share}} % del umbral; en uno humano sería el {{human}} %. El agujero tiene {{depth}} mm; a esta velocidad, una cabeza rígida llegaría a {{stiff}} mm."
+        }
+      },
+      "model": {
+        "intro": "En el modelo la cabeza es una sola masa de 72 g. La madera resiste tanto más cuanto más hondo está el pico: 13 N más con cada milímetro. Es el valor que da para su picamaderos negro el estudio de Van Wassenbergh y otros (2022), que esta página sigue.",
+        "stop": "La frenada máxima crece con la velocidad y con la raíz de la rigidez de la madera. Lo que tarda en pararse no depende de la velocidad.",
+        "hole": "En el punto más profundo solo la fuerza de la madera retiene la cabeza. Por eso, cuanto más hondo el agujero, más fuerte la frenada.",
+        "numbers": "A 3,8 m/s resultan 3,7 ms, 1615 m/s² o 165 g, 116 N y un agujero de 8,9 mm. La simulación del estudio, más detallada, da 1700 m/s² y 9,05 mm. El doble de rápido, o en madera cuatro veces más rígida: el doble de frenada.",
+        "pressure": "El cerebro es aquí agua en una caja cerrada. En el lado del golpe la presión sube p; en el opuesto baja otro tanto. Crece con la frenada y con la longitud en la dirección del golpe.",
+        "threshold": "Para un cerebro humano, el estudio calcula a 1350 m/s² una presión de 103 kPa delante y −101 kPa detrás. Es su umbral de conmoción cerebral, para un golpe de unos 4 ms. De ahí sale la longitud de 151 mm del modelo, y del mismo modo salen de los datos del estudio 23, 28 y 33 mm para las tres especies. El umbral es una estimación, y un cerebro soporta mejor los golpes más cortos que los más largos.",
+        "cushion": "Un amortiguador cede C con cada newton. La madera y el amortiguador, uno tras otro, actúan como un solo muelle más blando de rigidez K; en la primera fórmula ocupa el lugar de k.",
+        "faster": "Así de rápida tiene que ir una cabeza con amortiguador para que el agujero sea igual de hondo.",
+        "same": "Entonces lo uno anula lo otro: la frenada vuelve a ser la misma que sin amortiguador. Solo ha crecido el trabajo del pájaro, un 65 % con 5 mm por 100 N; lo que sobra se queda en el amortiguador.",
+        "to_hammernail": "La misma cuenta con martillo y clavo:",
+        "to_airbag": "Donde un recorrido largo de frenado sí ayuda:"
+      },
+      "computed": {
+        "closed": "Hasta el punto más profundo la cabeza se mueve como una masa en un muelle, durante un cuarto de oscilación. La solución es una curva seno en forma cerrada; la página no necesita pasos de tiempo.",
+        "system": "Cuanto más ha avanzado la cabeza desde el contacto, más fuerte se frena.",
+        "fitted": "Un número está ajustado: los 72 g, para que la parada dure 3,7 ms como en el estudio. La profundidad del agujero, la frenada y la velocidad con amortiguador salen entonces solas y difieren de las del estudio entre un 1 y un 5 %.",
+        "left_out": "Se deja fuera: el cuello, que sigue empujando y gira; la masa propia del pico; el giro y el movimiento lateral del cerebro; muchos golpes seguidos; y cómo vuelve a salir el pico. Por eso el reloj se para en el punto más profundo."
+      },
+      "sweet": {
+        "answer": "Porque su cerebro es corto, dice el estudio que sigue esta página. Cuando la cabeza se para, el cerebro aprieta contra su propio extremo delantero, y cuanto más largo es, más masa aprieta allí. En el modelo, un cerebro humano alcanza el umbral de conmoción cerebral a 138 g. Uno de 33 mm no tiene esa presión hasta los 630 g. El golpe más duro filmado de un picamaderos negro tuvo 377 g.",
+        "caption": "La curva muestra con qué frenada un cerebro de esa longitud alcanza la presión del umbral humano. Los golpes más duros filmados quedan todos por debajo: pico picapinos 452 g, picamaderos norteamericano 294 g, picamaderos negro 377 g. Son el 50, el 39 y el 60 % de la presión.",
+        "cushion": "El hueso esponjoso detrás del pico se tuvo mucho tiempo por un amortiguador. Pero en las filmaciones el ojo, que está justo delante del cerebro, se frenaba prácticamente igual que el pico, en algunas aves incluso más. En este modelo un amortiguador tampoco serviría: si cede 5 mm por 100 N, la frenada baja de 165 a 128 g, pero el agujero de 8,9 a 7,0 mm. Para el mismo agujero el pájaro tiene que golpear a 4,9 m/s, y vuelve a tener sus 165 g.",
+        "open": "Esto no demuestra que martillear no deje huella alguna. Se compara con un umbral para un solo golpe en humanos. Otro estudio (Farah y otros, 2018) halló en cerebros de pájaros carpinteros depósitos de la proteína tau; si son patológicos, según ese estudio, no se sabe.",
+        "to_scaling": "Qué más cambia el tamaño en los animales:"
+      },
+      "symbols": {
+        "a": "frenada máxima",
+        "v": "velocidad al chocar",
+        "m": "masa de la cabeza",
+        "k": "rigidez de la madera",
+        "K": "rigidez de madera y amortiguador juntos",
+        "C": "lo que cede el amortiguador por newton",
+        "t": "tiempo hasta pararse",
+        "d": "profundidad del agujero",
+        "vC": "velocidad con amortiguador para el mismo agujero",
+        "p": "presión en el extremo del cerebro",
+        "rho": "densidad del agua",
+        "L": "longitud del cerebro en la dirección del golpe",
+        "x": "recorrido de la cabeza desde el contacto",
+        "time": "tiempo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "woodpecker": {
+          "hole": {
+            "title": "Agujero: 9 mm",
+            "setting": "Picamaderos negro, 3,8 m/s, madera de 13 kN/m, cabeza rígida.",
+            "reads": "Van Wassenbergh y otros: en su simulación el pico entra 9,05 mm.",
+            "why": "Comprueba la profundidad del agujero con la simulación más detallada del estudio. Esta tiene además un cuello que gira y sigue empujando."
+          },
+          "slowing": {
+            "title": "Frenada: 1700 m/s²",
+            "setting": "Picamaderos negro, 3,8 m/s, madera de 13 kN/m, cabeza rígida.",
+            "reads": "Van Wassenbergh y otros: con 13 000 N/m su modelo alcanza una frenada máxima de 1,7·10³ m/s² y una duración de 3,7 ms.",
+            "why": "Comprueba la frenada máxima. La masa solo está ajustada a la duración, no a la frenada."
+          },
+          "cushion": {
+            "title": "Amortiguador, igual agujero: 4,83 m/s",
+            "setting": "Amortiguador de 5 mm por 100 N, es decir, 20 000 N/m; madera de 13 kN/m.",
+            "reads": "Van Wassenbergh y otros: con un muelle de 20 000 N/m la cabeza necesita 4,83 en vez de 3,80 m/s para un agujero igual de hondo.",
+            "why": "Comprueba cuánto más rápida tiene que ir una cabeza con amortiguador."
+          },
+          "hardest": {
+            "title": "Golpe más duro: 60 % del umbral",
+            "setting": "8,7 m/s, que en el modelo dan 3697 m/s²; cerebro de 33 mm.",
+            "reads": "Van Wassenbergh y otros: en el golpe más duro del picamaderos negro, 3697 m/s², sería el 60 % de la presión humana.",
+            "why": "Comprueba la presión en el cerebro. Los 33 mm también se leen con la barra de escala de la figura 4 del estudio."
+          },
+          "seventh": {
+            "title": "Siete veces más corto: unos 1000 g",
+            "setting": "Cerebro de 21,6 mm, un séptimo de 151 mm.",
+            "reads": "Van Wassenbergh y Mielke: el cerebro del pájaro carpintero mide más o menos un séptimo del humano; su umbral estaría en 7 × 135 g, o unos 1000 g.",
+            "why": "Comprueba cuánta más frenada soporta un cerebro más corto. La fuente redondea 945 a 1000."
+          },
+          "same": {
+            "title": "Mismo agujero, misma frenada",
+            "setting": "Amortiguador de 5 mm por 100 N, 4,88 m/s, madera de 13 kN/m.",
+            "reads": "Van Wassenbergh y otros: si las cabezas con amortiguador golpean tan rápido que el agujero queda igual de hondo, el cerebro no está mejor protegido.",
+            "why": "Comprueba que el amortiguador no le sirve al cerebro si el agujero ha de ser igual de hondo.",
+            "step": "El amortiguador hace el muelle 1 + 13/20 = 1,65 veces más blando y pide una velocidad √1,65 veces mayor. En la frenada lo uno anula lo otro: 3,8 · √(13 000/0,072) = 1615 m/s²."
+          }
+        }
+      },
+      "symbols": {
+        "woodpecker_v": "velocidad al chocar",
+        "woodpecker_m": "masa de la cabeza",
+        "woodpecker_k": "rigidez de la madera",
+        "woodpecker_a": "frenada máxima",
+        "woodpecker_C": "lo que cede el amortiguador por newton",
+        "woodpecker_L": "longitud del cerebro en la dirección del golpe",
+        "woodpecker_d": "profundidad del agujero",
+        "woodpecker_vC": "velocidad con amortiguador para el mismo agujero",
+        "woodpecker_p": "presión en el extremo del cerebro",
+        "woodpecker_aH": "umbral humano",
+        "woodpecker_LH": "longitud del cerebro humano",
+        "woodpecker_aL": "umbral para un cerebro de longitud L",
+        "woodpecker_pH": "presión en el cerebro humano en su umbral"
+      }
+    }
+  }
+}

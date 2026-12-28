@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "spidersilk": {
+      "at": {
+        "web": "Un insetto vola in pieno in una ragnatela a raggiera. A sinistra vede la tela di fronte, a destra di lato. A colori il filo che colpisce: uno di quelli che vanno dal centro al bordo come i raggi di una ruota.",
+        "thread": "Il filo radiale si allunga finché l’insetto si ferma, poi lo tira indietro. La barra in basso mostra dove sta l’energia: nel movimento, nel filo allungato o nel calore.",
+        "real": "Renda l’insetto più pesante o più veloce finché il filo si strappa. Una vera ragnatela offre più di questo solo filo: i fili vicini, un telaio che cede, la spirale di cattura appiccicosa e l’aria."
+      },
+      "view_scene": "Ragnatela di fronte e di lato; un insetto allunga il filo radiale colpito; sotto, una barra con l’energia",
+      "view_chart": "Tensione nel filo secondo il suo allungamento, all’andata e al ritorno",
+      "view_trick": "Oscillazione dell’insetto nel tempo, nella seta di ragno e in un filo che molleggia come la gomma",
+      "scene": {
+        "motion": "movimento",
+        "stretch": "allungamento",
+        "heat": "calore"
+      },
+      "chart": {
+        "up": "tensione (MPa)",
+        "across": "allungamento (%)",
+        "caption": "Il punto è il filo. Linea continua: l’andata fino allo strappo (croce); tratteggiata: il ritorno del primo tiro. L’area compresa resta nel filo come calore; se si strappa, è tutta l’area."
+      },
+      "trick": {
+        "up": "fuori dalla tela (cm)",
+        "across": "tempo (s)",
+        "silk": "seta di ragno",
+        "rubber": "molleggia come gomma",
+        "caption": "Lo stesso insetto in due fili che all’andata tirano con la stessa forza. Uno trattiene come calore metà dell’energia di ogni tiro, l’altro solo il 5 %."
+      },
+      "play": {
+        "title": "Un insetto vola nella tela",
+        "hint": "«Vola» manda l’insetto nella tela, al rallentatore. Poi cambi massa, velocità o filo, e lo rimandi.",
+        "fly": "Vola",
+        "caption": "A sinistra la tela di fronte, con meno giri di spirale che nella realtà. A destra il filo radiale colpito, di lato e in scala, il telaio in alto e il centro in basso; l’insetto è disegnato più grande.",
+        "places": {
+          "start": "Come all’inizio",
+          "heavy": "Insetto pesante",
+          "two": "Pesante, due fili",
+          "rubber": "Come la gomma"
+        },
+        "mass_mg": "Massa dell’insetto",
+        "mass_mg_hint": "gli insetti catturati da ricercatori vicino alle ragnatele pesavano in media 91 mg",
+        "speed_m_s": "Velocità",
+        "speed_m_s_hint": "quegli insetti volavano in media a 1,3 m/s",
+        "threads": "Fili radiali colpiti",
+        "threads_hint": "un insetto grande, o uno vicino al centro, ne colpisce diversi",
+        "diameter_um": "Spessore del filo",
+        "diameter_um_hint": "un micrometro è un millesimo di millimetro",
+        "loss_pct": "Quota che diventa calore",
+        "loss_pct_hint": "la seta di ragno fino al 70 %, la gomma meno del 5 % per tiro",
+        "energy": "Energia dell’insetto",
+        "capacity": "Si strappa solo a",
+        "needed": "Fili che servono",
+        "reach": "Quanto cede la tela",
+        "strain": "Allungamento del filo",
+        "stop": "Tempo fino all’arresto",
+        "stop_torn": "Tempo fino allo strappo",
+        "force": "Forza massima sull’insetto",
+        "weights": "Questa forza, in volte il suo peso",
+        "after": "Velocità al ritorno",
+        "after_torn": "Velocità dopo lo strappo",
+        "status": {
+          "ready": "L’insetto porta {{energy}} µJ. Per strappare servono {{capacity}} µJ.",
+          "coming": "L’insetto vola verso la tela a {{v}} m/s.",
+          "out": "{{cm}} cm, {{v}} m/s: il filo si allunga e frena l’insetto.",
+          "back": "{{cm}} cm, {{v}} m/s: il filo tira indietro l’insetto, ma non restituisce tutto. Calore finora: {{heat}} %.",
+          "through": "{{cm}} cm, {{v}} m/s: l’insetto è incollato, passa oltre e allunga di nuovo il filo. Calore finora: {{heat}} %.",
+          "torn": "Strappato dopo {{most}} cm. L’insetto prosegue a {{v}} m/s. Fili necessari per fermarlo: {{needed}}.",
+          "caught": "Preso. Dopo {{pulls}} tiri resta al massimo un centesimo dell’energia. La tela ha ceduto al massimo di {{most}} cm."
+        }
+      },
+      "model": {
+        "intro": "Nel modello l’insetto colpisce un filo radiale nel mezzo, perpendicolarmente alla tela. Il filo è fissato al centro e al telaio. L’insetto lo tira a forma di V, e più va lontano, più forte il filo tira indietro.",
+        "energy": "L’insetto si ferma quando il filo ha assorbito tutta la sua energia di movimento. Quanta ne assorbe lo dice l’area sotto la sua curva nel grafico.",
+        "strain": "Ecco quanto è allungato il filo quando l’insetto lo ha tirato fuori dalla tela di y. Già nella tela a riposo è leggermente teso.",
+        "force": "Entrambe le metà del filo tirano indietro l’insetto, ognuna di sbieco. All’inizio tirano quasi solo di lato e frenano appena; quando l’insetto si allontana, la forza cresce in fretta.",
+        "numbers": "All’inizio un insetto di 91 mg a 2 m/s porta un’energia di 182 µJ. Il filo si allunga del 19,4 % e cede di 5,9 cm. Dopo 38 ms l’insetto è fermo. La forza resta piccola: al massimo 13,7 mN, circa 15 volte il suo peso.",
+        "silk": "Poi il filo tira indietro l’insetto. Una molla o un elastico restituirebbe quasi tutto, e l’insetto uscirebbe quasi alla velocità con cui è arrivato. La seta di ragno ne trattiene una gran parte come calore.",
+        "back": "A questa velocità l’insetto torna indietro attraverso la tela. Se il filo trattiene metà, sono 1,41 invece di 2 m/s.",
+        "glue": "Indietro ci va dunque, ma con meno forza. Al resto pensa la colla: tiene l’insetto sulla tela, e ogni altro tiro costa di nuovo metà. Dopo 7 tiri resta al massimo un centesimo; con un filo che trattiene solo il 5 % ne servono 90.",
+        "tear": "Un insetto di 300 mg porta 600 µJ; nel modello il filo ne regge solo 371 µJ. Si strappa quando la tela ha ceduto di 7,1 cm, e l’insetto prosegue a 1,24 m/s. Due fili insieme lo fermano.",
+        "whole": "Il resto della tela rimane intero. In un calcolo con una ragnatela completa, il danno restava limitato al filo tirato, e prove sulla tela di un ragno crociato lo hanno confermato. Anche mancando fino a un decimo dei fili, la tela reggeva quasi uguale."
+      },
+      "computed": {
+        "curve": "La curva della seta in tre pezzi: rigida fino a un allungamento del 2 %, poi morbida e sempre più rigida fino al 17 %, poi ripida fino allo strappo al 27 %. Alcuni ricercatori l’hanno adattata a prove di trazione sulla seta del ragno crociato.",
+        "motion": "Sopra l’andata, sotto il ritorno: lì il filo tira meno a parità di allungamento, esattamente della quota che diventa calore.",
+        "steps": "Il punto più lontano segue dalla sola energia, cercato per dimezzamenti. Il tempo si somma da 48 pezzi per ogni tiro; al ritorno passa più lentamente, perché la forza è minore.",
+        "chosen": "La tela è composta da due specie: la curva della seta è del ragno crociato, la lunghezza del filo (18,3 cm) e la sua tensione a riposo sono di un altro ragno tessitore, Argiope radon. Il 50 % di calore è quanto alcuni ricercatori hanno supposto per tutte le tele nel loro calcolo; si è misurato fino al 70 %.",
+        "left_out": "Tralasciati: i fili vicini, che aiutano, e il cedere di telaio e centro; la spirale di cattura e l’aria, che secondo le misure contribuiscono di rado per più del 30 % e del 10 %; che un filo molto allungato resta più lungo e più morbido; il peso e il dibattersi dell’insetto. Qui la colla tiene sempre."
+      },
+      "sweet": {
+        "answer": "Perché la seta restituisce solo una parte dell’energia. Si allunga molto, frena l’insetto per parecchi centimetri e, nel modello, a ogni tiro trasforma in calore metà della sua energia. Così ogni volta torna indietro con meno forza, e intanto la colla lo trattiene nella tela.",
+        "why": "Forte e insieme estensibile: solo le due qualità unite inghiottono molta energia. Un filo forte ma rigido sarebbe sotto grande forza dopo un breve tratto; uno morbido opporrebbe troppo poca resistenza.",
+        "one": "Il lavoro lo fanno i fili radiali, non la spirale appiccicosa. Se uno si strappa, alla tela manca solo quel filo, e continua a catturare.",
+        "eggcatch": "Anche qui una lunga frenata aiuta contro una grande forza:",
+        "shockabsorber": "Anche a un’auto serve qualcosa che trasformi l’oscillazione in calore:",
+        "rubber": "Il filo che restituisce quasi tutto:"
+      },
+      "symbols": {
+        "m": "massa dell’insetto",
+        "v": "velocità all’urto",
+        "n": "numero di fili colpiti",
+        "V": "volume di un filo",
+        "w": "lavoro per metro cubo di seta fino a questo allungamento",
+        "epsilon": "allungamento del filo, come quota della sua lunghezza",
+        "epsilon0": "allungamento nella tela a riposo",
+        "y": "distanza dell’insetto dalla tela",
+        "a": "metà della lunghezza del filo",
+        "F": "forza sull’insetto",
+        "A": "sezione di un filo",
+        "sigma": "tensione nel filo",
+        "v1": "velocità al ritorno",
+        "H": "quota che diventa calore",
+        "sigma_n": "tensione nel primo, secondo e terzo pezzo",
+        "x": "allungamento oltre 0,02",
+        "z": "allungamento oltre 0,17"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spidersilk": {
+          "strength": {
+            "title": "Il filo si strappa a 1200 MPa",
+            "setting": "La seta dell’inizio, allungata fino allo strappo al 27 %.",
+            "reads": "Cranford e altri danno per la seta del ragno crociato una tensione di rottura di 1200 MPa, e tutti i valori della curva.",
+            "why": "Verifica che i tre pezzi della curva combacino e finiscano nel punto giusto. È ammesso un decimillesimo, perché i valori stampati sono arrotondati."
+          },
+          "toughness": {
+            "title": "Fino allo strappo la seta assorbe 168 MJ/m³",
+            "setting": "La seta dell’inizio, allungata fino allo strappo al 27 %.",
+            "reads": "Agnarsson e altri indicano circa 150 MJ/m³ per questo tipo di seta di ragno, più dell’acciaio e del kevlar.",
+            "why": "Verifica l’area sotto la curva, da cui segue tutto il resto. Il valore di confronto è arrotondato e vale per i ragni in generale, non per questa seta; è ammesso il 15 %."
+          },
+          "impact": {
+            "title": "Un insetto pesante porta 1500 µJ",
+            "setting": "750 mg a 2 m/s, l’insetto più grande nel calcolo dei ricercatori.",
+            "reads": "Harmer e altri: masse da 50 a 750 mg a 2 m/s corrispondono a energie da 100 a 1500 µJ.",
+            "why": "Verifica l’energia e le sue unità, dai milligrammi ai microjoule. È ammesso 10⁻⁹."
+          },
+          "reach": {
+            "title": "Il filo cede di 5,9 cm",
+            "setting": "I valori dell’inizio: 91 mg, 2 m/s, un filo.",
+            "reads": "Cranford e altri: la curva della seta. Harmer e altri: i fili radiali assorbono la maggior parte dell’energia.",
+            "why": "Verifica per una seconda via la ricerca del punto più lontano, dalla forza invece che dall’area. È ammesso un milionesimo, l’errore dei piccoli passi.",
+            "step": "La forza delle due metà del filo è ricalcolata ogni centesimo di millimetro e moltiplicata per il passo. L’insetto si ferma dove la somma raggiunge i suoi 182 µJ: a 5,9 cm."
+          },
+          "back": {
+            "title": "Indietro a 1,41 invece di 2 m/s",
+            "setting": "I valori dell’inizio; la seta trattiene metà dell’energia.",
+            "reads": "Sensenig e altri hanno calcolato per tutte le tele con una quota di 0,5 persa nel filo.",
+            "why": "Verifica che della velocità resti più che dell’energia. È ammesso 10⁻⁹.",
+            "step": "Resta metà dell’energia. Essa cresce con il quadrato della velocità, quindi della velocità resta la radice di un mezzo: 2 · √0,5 = 1,41 m/s."
+          },
+          "rubber": {
+            "title": "Come la gomma: 90 tiri invece di 7",
+            "setting": "Lo stesso insetto; il filo trattiene solo il 5 % di ogni tiro.",
+            "reads": "Sensenig e altri: la gomma perde meno del 5 % dell’energia per ciclo.",
+            "why": "Verifica che ogni tiro costi la stessa quota. Si confronta un numero intero.",
+            "step": "Dopo k tiri resta la quota 0,95 elevato a k. Scende sotto un centesimo quando k supera ln 0,01 / ln 0,95 = 89,8, dunque dopo 90 tiri."
+          }
+        }
+      },
+      "symbols": {
+        "spidersilk_epsilon": "allungamento del filo, come quota della sua lunghezza",
+        "spidersilk_m": "massa dell’insetto",
+        "spidersilk_v": "velocità all’urto",
+        "spidersilk_H": "quota che diventa calore",
+        "spidersilk_sigma": "tensione nel filo",
+        "spidersilk_w": "lavoro per metro cubo di seta fino allo strappo",
+        "spidersilk_E": "energia di movimento dell’insetto",
+        "spidersilk_y": "tratto fino all’arresto",
+        "spidersilk_y1": "posizione all’andata, da 0 a y",
+        "spidersilk_F": "forza dei fili allungati sull’insetto",
+        "spidersilk_v1": "velocità al ritorno",
+        "spidersilk_k": "numero di tiri finché resta un centesimo"
+      }
+    }
+  }
+}
