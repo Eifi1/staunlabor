@@ -2,6 +2,12 @@
 
 All notable changes to Staunlabor are documented in this file, generated from the commit messages by commit-and-tag-version at each release.
 
+## [0.1.39](https://github.com/Eifi1/staunlabor/compare/v0.1.38...v0.1.39) (2026-12-28)
+
+### Fixed
+
+* **exhibits:** corrections to the coming experiments of the day, status lines that keep still ([#35](https://github.com/Eifi1/staunlabor/issues/35)) ([53078ca](https://github.com/Eifi1/staunlabor/commit/53078ca4ac16a0415b6af1677f8a7a0d768e84a3))
+
 ## [0.1.38](https://github.com/Eifi1/staunlabor/compare/v0.1.37...v0.1.38) (2026-12-27)
 
 ## [0.1.37](https://github.com/Eifi1/staunlabor/compare/v0.1.36...v0.1.37) (2026-12-27)
