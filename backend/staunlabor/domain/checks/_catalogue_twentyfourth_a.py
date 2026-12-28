@@ -7,107 +7,107 @@ from __future__ import annotations
 
 from staunlabor.domain.checks import (
     Case,
+    applause,
+    atomhop,
+    backspinhoop,
+    baton,
+    blocktower,
+    bubblecolours,
+    buckywave,
+    buttress,
+    carpet,
+    chairoplane,
+    collider,
+    contrail,
+    coolingfins,
+    craneload,
+    deadball,
+    diabolo,
+    didgeridoo,
+    dropjet,
+    eightrules,
+    emptyforce,
+    exitcrowd,
+    fallingapple,
+    fallinglight,
+    faradaywaves,
+    fermisea,
+    firewalk,
+    fishbladder,
+    freereturn,
+    freethrow,
+    giantatom,
+    giantswing,
+    glassmaking,
+    glasstear,
+    graphene,
+    greystrip,
+    hairraiser,
+    hollowwire,
+    jumpoff,
+    lavalamp,
+    leaningcoin,
+    lidar,
+    liftsafety,
+    lightstring,
+    loopingpendulum,
+    magicnuclei,
+    magnetpendulum,
+    microscopelimit,
+    moonface,
+    motojump,
+    neutronbrake,
+    nuclearbattery,
+    numbersound,
+    nylonrope,
+    ollie,
+    oneminute,
+    outfielder,
+    pairmaking,
+    papersize,
+    patina,
+    poissonrain,
+    polevault,
+    potlid,
+    propeller,
+    protonmass,
+    randomparking,
+    ringingearth,
+    risingland,
+    rollingtyre,
+    roundabout,
+    rowingboat,
+    sauna,
+    seasalt,
+    shakerfeed,
+    shortestnet,
+    shunting,
+    silentchain,
+    skijump,
+    slipperyice,
+    slipstream,
+    spacegyros,
+    spamfilter,
+    spidersilk,
+    spinningplate,
+    spinup,
+    stackedballs,
+    stallcurrent,
+    standbypower,
+    superheavy,
+    swingingmasses,
+    tanker,
+    tiredbattery,
+    trickroping,
+    tumbledryer,
+    wedge,
+    wheelbarrow,
+    winterrange,
+    woodpecker,
+    writingdoll,
+    wrongpresent,
+    xrayvision,
 )
-from staunlabor.domain.checks import atomhop
-from staunlabor.domain.checks import applause
-from staunlabor.domain.checks import backspinhoop
-from staunlabor.domain.checks import baton
-from staunlabor.domain.checks import blocktower
-from staunlabor.domain.checks import bubblecolours
-from staunlabor.domain.checks import buckywave
-from staunlabor.domain.checks import buttress
-from staunlabor.domain.checks import carpet
-from staunlabor.domain.checks import chairoplane
-from staunlabor.domain.checks import collider
-from staunlabor.domain.checks import contrail
-from staunlabor.domain.checks import coolingfins
-from staunlabor.domain.checks import craneload
-from staunlabor.domain.checks import deadball
-from staunlabor.domain.checks import diabolo
-from staunlabor.domain.checks import didgeridoo
-from staunlabor.domain.checks import dropjet
-from staunlabor.domain.checks import eightrules
-from staunlabor.domain.checks import emptyforce
-from staunlabor.domain.checks import exitcrowd
-from staunlabor.domain.checks import fallingapple
-from staunlabor.domain.checks import fallinglight
-from staunlabor.domain.checks import faradaywaves
-from staunlabor.domain.checks import fermisea
-from staunlabor.domain.checks import firewalk
-from staunlabor.domain.checks import fishbladder
-from staunlabor.domain.checks import freereturn
-from staunlabor.domain.checks import freethrow
-from staunlabor.domain.checks import giantatom
-from staunlabor.domain.checks import giantswing
-from staunlabor.domain.checks import glassmaking
-from staunlabor.domain.checks import glasstear
-from staunlabor.domain.checks import graphene
-from staunlabor.domain.checks import greystrip
-from staunlabor.domain.checks import hairraiser
-from staunlabor.domain.checks import hollowwire
-from staunlabor.domain.checks import jumpoff
-from staunlabor.domain.checks import lavalamp
-from staunlabor.domain.checks import leaningcoin
-from staunlabor.domain.checks import lidar
-from staunlabor.domain.checks import liftsafety
-from staunlabor.domain.checks import lightstring
-from staunlabor.domain.checks import loopingpendulum
-from staunlabor.domain.checks import magicnuclei
-from staunlabor.domain.checks import magnetpendulum
-from staunlabor.domain.checks import microscopelimit
-from staunlabor.domain.checks import moonface
-from staunlabor.domain.checks import motojump
-from staunlabor.domain.checks import neutronbrake
-from staunlabor.domain.checks import nylonrope
-from staunlabor.domain.checks import ollie
-from staunlabor.domain.checks import nuclearbattery
-from staunlabor.domain.checks import numbersound
-from staunlabor.domain.checks import oneminute
-from staunlabor.domain.checks import outfielder
-from staunlabor.domain.checks import pairmaking
-from staunlabor.domain.checks import papersize
-from staunlabor.domain.checks import patina
-from staunlabor.domain.checks import poissonrain
-from staunlabor.domain.checks import polevault
-from staunlabor.domain.checks import potlid
-from staunlabor.domain.checks import propeller
-from staunlabor.domain.checks import protonmass
-from staunlabor.domain.checks import randomparking
-from staunlabor.domain.checks import ringingearth
-from staunlabor.domain.checks import risingland
-from staunlabor.domain.checks import rollingtyre
-from staunlabor.domain.checks import roundabout
-from staunlabor.domain.checks import rowingboat
-from staunlabor.domain.checks import sauna
-from staunlabor.domain.checks import seasalt
-from staunlabor.domain.checks import shakerfeed
-from staunlabor.domain.checks import shortestnet
-from staunlabor.domain.checks import shunting
-from staunlabor.domain.checks import silentchain
-from staunlabor.domain.checks import skijump
-from staunlabor.domain.checks import slipperyice
-from staunlabor.domain.checks import slipstream
-from staunlabor.domain.checks import spacegyros
-from staunlabor.domain.checks import spamfilter
-from staunlabor.domain.checks import spidersilk
-from staunlabor.domain.checks import spinningplate
-from staunlabor.domain.checks import spinup
-from staunlabor.domain.checks import stackedballs
-from staunlabor.domain.checks import stallcurrent
-from staunlabor.domain.checks import standbypower
-from staunlabor.domain.checks import superheavy
-from staunlabor.domain.checks import swingingmasses
-from staunlabor.domain.checks import tanker
-from staunlabor.domain.checks import tiredbattery
-from staunlabor.domain.checks import trickroping
-from staunlabor.domain.checks import tumbledryer
-from staunlabor.domain.checks import wedge
-from staunlabor.domain.checks import wheelbarrow
-from staunlabor.domain.checks import winterrange
-from staunlabor.domain.checks import woodpecker
-from staunlabor.domain.checks import writingdoll
-from staunlabor.domain.checks import wrongpresent
-from staunlabor.domain.checks import xrayvision
 
 TWENTYFOURTH_A_CASES: dict[str, tuple[Case, ...]] = {
     "writingdoll": writingdoll.CASES,

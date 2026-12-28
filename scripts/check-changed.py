@@ -1,6 +1,6 @@
 """The tests of what the branch changes: the pre-push hook's half of the suite.
 
-The whole suite is 46,000 tests, near two hours on a laptop with 1045 exhibits, and
+The whole suite is 46,000 tests, near two hours on a laptop with 1245 exhibits, and
 GitHub runs all of it on every pull request. Before a push this runs
 
 * every test of an exhibit the branch touches: its page, its port, its engine, its

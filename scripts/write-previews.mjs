@@ -2624,30 +2624,42 @@ const SETTLE = {
  *  large picture, which a PNG of the same card is not. */
 const QUALITY = 85;
 
-await withPreviewServer(PORTS.previews, process.argv.slice(2), async ({ cards, origin }) => {
-  await mkdir(OUT, { recursive: true });
-  const browser = await chromium.launch();
-  try {
-    const page = await browser.newPage({
-      viewport: { width: 1200, height: 630 },
-      colorScheme: "light",
-      reducedMotion: "no-preference",
-      locale: "de-CH",
-    });
-    page.on("pageerror", (error) => console.error(`  page error: ${error.message}`));
-    for (const card of cards) {
-      await page.goto(`${origin}/preview-card.html?card=${card}`);
-      await page.waitForFunction(() => document.documentElement.dataset.loaded === "true", null, {
-        timeout: 60_000,
+await withPreviewServer(
+  PORTS.previews,
+  process.argv.slice(2),
+  async ({ cards, origin }) => {
+    await mkdir(OUT, { recursive: true });
+    const browser = await chromium.launch();
+    try {
+      const page = await browser.newPage({
+        viewport: { width: 1200, height: 630 },
+        colorScheme: "light",
+        reducedMotion: "no-preference",
+        locale: "de-CH",
       });
-      await page.waitForTimeout(SETTLE[card] ?? SETTLE_DEFAULT);
-      await page.evaluate(() => window.holdStill());
-      await page.waitForFunction(() => document.documentElement.dataset.held === "true");
-      const file = path.join(OUT, `${card}.jpg`);
-      await page.screenshot({ path: file, type: "jpeg", quality: QUALITY });
-      console.log(`${card} → ${path.relative(process.cwd(), file)}`);
+      page.on("pageerror", (error) =>
+        console.error(`  page error: ${error.message}`),
+      );
+      for (const card of cards) {
+        await page.goto(`${origin}/preview-card.html?card=${card}`);
+        await page.waitForFunction(
+          () => document.documentElement.dataset.loaded === "true",
+          null,
+          {
+            timeout: 60_000,
+          },
+        );
+        await page.waitForTimeout(SETTLE[card] ?? SETTLE_DEFAULT);
+        await page.evaluate(() => window.holdStill());
+        await page.waitForFunction(
+          () => document.documentElement.dataset.held === "true",
+        );
+        const file = path.join(OUT, `${card}.jpg`);
+        await page.screenshot({ path: file, type: "jpeg", quality: QUALITY });
+        console.log(`${card} → ${path.relative(process.cwd(), file)}`);
+      }
+    } finally {
+      await browser.close();
     }
-  } finally {
-    await browser.close();
-  }
-});
+  },
+);

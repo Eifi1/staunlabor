@@ -9,206 +9,210 @@ from __future__ import annotations
 
 from dataclasses import asdict
 
-from staunlabor.domain.experiments import abbe_limit
-from staunlabor.domain.experiments import backspin_hoop
-from staunlabor.domain.experiments import a4_ratio
-from staunlabor.domain.experiments import basketball_arc
-from staunlabor.domain.experiments import battery_internal_resistance
-from staunlabor.domain.experiments import bubble_colours
-from staunlabor.domain.experiments import cam_writer
-from staunlabor.domain.experiments import car_parking_problem
-from staunlabor.domain.experiments import casimir_force
-from staunlabor.domain.experiments import catching_fly_ball
-from staunlabor.domain.experiments import circumlunar_flight
-from staunlabor.domain.experiments import clapping_rhythm
-from staunlabor.domain.experiments import clothes_drying
-from staunlabor.domain.experiments import collision_energy
-from staunlabor.domain.experiments import contrail_formation
-from staunlabor.domain.experiments import control_moment_gyros
-from staunlabor.domain.experiments import cooling_fins
-from staunlabor.domain.experiments import copper_patina
-from staunlabor.domain.experiments import crowd_flow
-from staunlabor.domain.experiments import derangement
-from staunlabor.domain.experiments import diabolo_spin
-from staunlabor.domain.experiments import didgeridoo_tube
-from staunlabor.domain.experiments import disc_coupling
-from staunlabor.domain.experiments import drafting
-from staunlabor.domain.experiments import earth_free_oscillations
-from staunlabor.domain.experiments import elementary_automaton
-from staunlabor.domain.experiments import ember_contact
-from staunlabor.domain.experiments import escape_velocity
-from staunlabor.domain.experiments import ev_winter_range
-from staunlabor.domain.experiments import falling_target
-from staunlabor.domain.experiments import faraday_wave
-from staunlabor.domain.experiments import fermi_sea
-from staunlabor.domain.experiments import flat_loop_lasso
-from staunlabor.domain.experiments import flying_buttress
-from staunlabor.domain.experiments import galilean_cannon
-from staunlabor.domain.experiments import glass_network
-from staunlabor.domain.experiments import graphene_sheet
-from staunlabor.domain.experiments import gravitational_redshift
-from staunlabor.domain.experiments import gravity_battery
-from staunlabor.domain.experiments import happy_sad_ball
-from staunlabor.domain.experiments import high_bar_giant
-from staunlabor.domain.experiments import ice_friction
-from staunlabor.domain.experiments import input_shaping
-from staunlabor.domain.experiments import interval_sense
-from staunlabor.domain.experiments import jump_on_roundabout
-from staunlabor.domain.experiments import lava_lamp
-from staunlabor.domain.experiments import looping_pendulum
-from staunlabor.domain.experiments import magnet_pendulum
-from staunlabor.domain.experiments import molecule_interference
-from staunlabor.domain.experiments import motor_back_emf
-from staunlabor.domain.experiments import naive_bayes
-from staunlabor.domain.experiments import neutron_moderation
-from staunlabor.domain.experiments import nuclear_shells
-from staunlabor.domain.experiments import nylon_drawing
-from staunlabor.domain.experiments import ocean_salt
-from staunlabor.domain.experiments import orb_web
-from staunlabor.domain.experiments import pair_production
-from staunlabor.domain.experiments import phonon_gap
-from staunlabor.domain.experiments import plate_spinning
-from staunlabor.domain.experiments import poisson_process
-from staunlabor.domain.experiments import pole_vault
-from staunlabor.domain.experiments import postglacial_rebound
-from staunlabor.domain.experiments import prince_rupert
-from staunlabor.domain.experiments import propeller_disc
-from staunlabor.domain.experiments import quark_masses
-from staunlabor.domain.experiments import radioisotope_battery
-from staunlabor.domain.experiments import railway_shunting
-from staunlabor.domain.experiments import resistor_ladder
-from staunlabor.domain.experiments import rolling_disc_turn
-from staunlabor.domain.experiments import rolling_resistance
-from staunlabor.domain.experiments import rowing_surge
-from staunlabor.domain.experiments import rydberg_giant
-from staunlabor.domain.experiments import sauna_air
-from staunlabor.domain.experiments import safety_brake
-from staunlabor.domain.experiments import series_parallel
-from staunlabor.domain.experiments import simultaneous_colour
-from staunlabor.domain.experiments import skateboard_ollie
-from staunlabor.domain.experiments import ski_jump_landing
-from staunlabor.domain.experiments import skin_effect
-from staunlabor.domain.experiments import standby
-from staunlabor.domain.experiments import steiner_tree
-from staunlabor.domain.experiments import stovetop_efficiency
-from staunlabor.domain.experiments import superheavy_elements
-from staunlabor.domain.experiments import swim_bladder
-from staunlabor.domain.experiments import swing_ride
-from staunlabor.domain.experiments import swinging_atwood
-from staunlabor.domain.experiments import tank_sloshing
-from staunlabor.domain.experiments import throttle_in_air
-from staunlabor.domain.experiments import thrown_baton
-from staunlabor.domain.experiments import tidal_locking
-from staunlabor.domain.experiments import time_of_flight
-from staunlabor.domain.experiments import unrolling_carpet
-from staunlabor.domain.experiments import vacancy_diffusion
-from staunlabor.domain.experiments import van_de_graaff
-from staunlabor.domain.experiments import vibratory_feeder
-from staunlabor.domain.experiments import wedge_split
-from staunlabor.domain.experiments import wheelbarrow_lever
-from staunlabor.domain.experiments import woodpecker_head
-from staunlabor.domain.experiments import worthington_jet
-from staunlabor.domain.experiments import xray_contrast
-from staunlabor.domain.schemas.experiments import ApplauseIn
-from staunlabor.domain.schemas.experiments import AtomhopIn
-from staunlabor.domain.schemas.experiments import BackspinhoopIn
-from staunlabor.domain.schemas.experiments import BatonIn
-from staunlabor.domain.schemas.experiments import BlocktowerIn
-from staunlabor.domain.schemas.experiments import BubblecoloursIn
-from staunlabor.domain.schemas.experiments import BuckywaveIn
-from staunlabor.domain.schemas.experiments import ButtressIn
-from staunlabor.domain.schemas.experiments import CarpetIn
-from staunlabor.domain.schemas.experiments import ChairoplaneIn
-from staunlabor.domain.schemas.experiments import ColliderIn
-from staunlabor.domain.schemas.experiments import ContrailIn
-from staunlabor.domain.schemas.experiments import CoolingfinsIn
-from staunlabor.domain.schemas.experiments import CraneloadIn
-from staunlabor.domain.schemas.experiments import DeadballIn
-from staunlabor.domain.schemas.experiments import DiaboloIn
-from staunlabor.domain.schemas.experiments import DidgeridooIn
-from staunlabor.domain.schemas.experiments import DropjetIn
-from staunlabor.domain.schemas.experiments import EightrulesIn
-from staunlabor.domain.schemas.experiments import EmptyforceIn
-from staunlabor.domain.schemas.experiments import ExitcrowdIn
-from staunlabor.domain.schemas.experiments import FallingappleIn
-from staunlabor.domain.schemas.experiments import FallinglightIn
-from staunlabor.domain.schemas.experiments import FaradaywavesIn
-from staunlabor.domain.schemas.experiments import FermiseaIn
-from staunlabor.domain.schemas.experiments import FirewalkIn
-from staunlabor.domain.schemas.experiments import FishbladderIn
-from staunlabor.domain.schemas.experiments import FreereturnIn
-from staunlabor.domain.schemas.experiments import FreethrowIn
-from staunlabor.domain.schemas.experiments import GiantatomIn
-from staunlabor.domain.schemas.experiments import GiantswingIn
-from staunlabor.domain.schemas.experiments import GlassmakingIn
-from staunlabor.domain.schemas.experiments import GlasstearIn
-from staunlabor.domain.schemas.experiments import GrapheneIn
-from staunlabor.domain.schemas.experiments import GreystripIn
-from staunlabor.domain.schemas.experiments import HairraiserIn
-from staunlabor.domain.schemas.experiments import HollowwireIn
-from staunlabor.domain.schemas.experiments import JumpoffIn
-from staunlabor.domain.schemas.experiments import LavalampIn
-from staunlabor.domain.schemas.experiments import LeaningcoinIn
-from staunlabor.domain.schemas.experiments import LidarIn
-from staunlabor.domain.schemas.experiments import LiftsafetyIn
-from staunlabor.domain.schemas.experiments import LightstringIn
-from staunlabor.domain.schemas.experiments import LoopingpendulumIn
-from staunlabor.domain.schemas.experiments import MagicnucleiIn
-from staunlabor.domain.schemas.experiments import MagnetpendulumIn
-from staunlabor.domain.schemas.experiments import MicroscopelimitIn
-from staunlabor.domain.schemas.experiments import MoonfaceIn
-from staunlabor.domain.schemas.experiments import MotojumpIn
-from staunlabor.domain.schemas.experiments import NeutronbrakeIn
-from staunlabor.domain.schemas.experiments import NumbersoundIn
-from staunlabor.domain.schemas.experiments import NylonropeIn
-from staunlabor.domain.schemas.experiments import OllieIn
-from staunlabor.domain.schemas.experiments import NuclearbatteryIn
-from staunlabor.domain.schemas.experiments import OneminuteIn
-from staunlabor.domain.schemas.experiments import OutfielderIn
-from staunlabor.domain.schemas.experiments import PairmakingIn
-from staunlabor.domain.schemas.experiments import PapersizeIn
-from staunlabor.domain.schemas.experiments import PatinaIn
-from staunlabor.domain.schemas.experiments import PoissonrainIn
-from staunlabor.domain.schemas.experiments import PolevaultIn
-from staunlabor.domain.schemas.experiments import PotlidIn
-from staunlabor.domain.schemas.experiments import PropellerIn
-from staunlabor.domain.schemas.experiments import ProtonmassIn
-from staunlabor.domain.schemas.experiments import RandomparkingIn
-from staunlabor.domain.schemas.experiments import RingingearthIn
-from staunlabor.domain.schemas.experiments import RisinglandIn
-from staunlabor.domain.schemas.experiments import RollingtyreIn
-from staunlabor.domain.schemas.experiments import RoundaboutIn
-from staunlabor.domain.schemas.experiments import RowingboatIn
-from staunlabor.domain.schemas.experiments import SaunaIn
-from staunlabor.domain.schemas.experiments import SeasaltIn
-from staunlabor.domain.schemas.experiments import ShakerfeedIn
-from staunlabor.domain.schemas.experiments import ShortestnetIn
-from staunlabor.domain.schemas.experiments import ShuntingIn
-from staunlabor.domain.schemas.experiments import SilentchainIn
-from staunlabor.domain.schemas.experiments import SkijumpIn
-from staunlabor.domain.schemas.experiments import SlipperyiceIn
-from staunlabor.domain.schemas.experiments import SlipstreamIn
-from staunlabor.domain.schemas.experiments import SpacegyrosIn
-from staunlabor.domain.schemas.experiments import SpamfilterIn
-from staunlabor.domain.schemas.experiments import SpidersilkIn
-from staunlabor.domain.schemas.experiments import SpinningplateIn
-from staunlabor.domain.schemas.experiments import SpinupIn
-from staunlabor.domain.schemas.experiments import StackedballsIn
-from staunlabor.domain.schemas.experiments import StallcurrentIn
-from staunlabor.domain.schemas.experiments import StandbypowerIn
-from staunlabor.domain.schemas.experiments import SuperheavyIn
-from staunlabor.domain.schemas.experiments import SwingingmassesIn
-from staunlabor.domain.schemas.experiments import TankerIn
-from staunlabor.domain.schemas.experiments import TiredbatteryIn
-from staunlabor.domain.schemas.experiments import TrickropingIn
-from staunlabor.domain.schemas.experiments import TumbledryerIn
-from staunlabor.domain.schemas.experiments import WedgeIn
-from staunlabor.domain.schemas.experiments import WheelbarrowIn
-from staunlabor.domain.schemas.experiments import WinterrangeIn
-from staunlabor.domain.schemas.experiments import WoodpeckerIn
-from staunlabor.domain.schemas.experiments import WritingdollIn
-from staunlabor.domain.schemas.experiments import WrongpresentIn
-from staunlabor.domain.schemas.experiments import XrayvisionIn
+from staunlabor.domain.experiments import (
+    a4_ratio,
+    abbe_limit,
+    backspin_hoop,
+    basketball_arc,
+    battery_internal_resistance,
+    bubble_colours,
+    cam_writer,
+    car_parking_problem,
+    casimir_force,
+    catching_fly_ball,
+    circumlunar_flight,
+    clapping_rhythm,
+    clothes_drying,
+    collision_energy,
+    contrail_formation,
+    control_moment_gyros,
+    cooling_fins,
+    copper_patina,
+    crowd_flow,
+    derangement,
+    diabolo_spin,
+    didgeridoo_tube,
+    disc_coupling,
+    drafting,
+    earth_free_oscillations,
+    elementary_automaton,
+    ember_contact,
+    escape_velocity,
+    ev_winter_range,
+    falling_target,
+    faraday_wave,
+    fermi_sea,
+    flat_loop_lasso,
+    flying_buttress,
+    galilean_cannon,
+    glass_network,
+    graphene_sheet,
+    gravitational_redshift,
+    gravity_battery,
+    happy_sad_ball,
+    high_bar_giant,
+    ice_friction,
+    input_shaping,
+    interval_sense,
+    jump_on_roundabout,
+    lava_lamp,
+    looping_pendulum,
+    magnet_pendulum,
+    molecule_interference,
+    motor_back_emf,
+    naive_bayes,
+    neutron_moderation,
+    nuclear_shells,
+    nylon_drawing,
+    ocean_salt,
+    orb_web,
+    pair_production,
+    phonon_gap,
+    plate_spinning,
+    poisson_process,
+    pole_vault,
+    postglacial_rebound,
+    prince_rupert,
+    propeller_disc,
+    quark_masses,
+    radioisotope_battery,
+    railway_shunting,
+    resistor_ladder,
+    rolling_disc_turn,
+    rolling_resistance,
+    rowing_surge,
+    rydberg_giant,
+    safety_brake,
+    sauna_air,
+    series_parallel,
+    simultaneous_colour,
+    skateboard_ollie,
+    ski_jump_landing,
+    skin_effect,
+    standby,
+    steiner_tree,
+    stovetop_efficiency,
+    superheavy_elements,
+    swim_bladder,
+    swing_ride,
+    swinging_atwood,
+    tank_sloshing,
+    throttle_in_air,
+    thrown_baton,
+    tidal_locking,
+    time_of_flight,
+    unrolling_carpet,
+    vacancy_diffusion,
+    van_de_graaff,
+    vibratory_feeder,
+    wedge_split,
+    wheelbarrow_lever,
+    woodpecker_head,
+    worthington_jet,
+    xray_contrast,
+)
+from staunlabor.domain.schemas.experiments import (
+    ApplauseIn,
+    AtomhopIn,
+    BackspinhoopIn,
+    BatonIn,
+    BlocktowerIn,
+    BubblecoloursIn,
+    BuckywaveIn,
+    ButtressIn,
+    CarpetIn,
+    ChairoplaneIn,
+    ColliderIn,
+    ContrailIn,
+    CoolingfinsIn,
+    CraneloadIn,
+    DeadballIn,
+    DiaboloIn,
+    DidgeridooIn,
+    DropjetIn,
+    EightrulesIn,
+    EmptyforceIn,
+    ExitcrowdIn,
+    FallingappleIn,
+    FallinglightIn,
+    FaradaywavesIn,
+    FermiseaIn,
+    FirewalkIn,
+    FishbladderIn,
+    FreereturnIn,
+    FreethrowIn,
+    GiantatomIn,
+    GiantswingIn,
+    GlassmakingIn,
+    GlasstearIn,
+    GrapheneIn,
+    GreystripIn,
+    HairraiserIn,
+    HollowwireIn,
+    JumpoffIn,
+    LavalampIn,
+    LeaningcoinIn,
+    LidarIn,
+    LiftsafetyIn,
+    LightstringIn,
+    LoopingpendulumIn,
+    MagicnucleiIn,
+    MagnetpendulumIn,
+    MicroscopelimitIn,
+    MoonfaceIn,
+    MotojumpIn,
+    NeutronbrakeIn,
+    NuclearbatteryIn,
+    NumbersoundIn,
+    NylonropeIn,
+    OllieIn,
+    OneminuteIn,
+    OutfielderIn,
+    PairmakingIn,
+    PapersizeIn,
+    PatinaIn,
+    PoissonrainIn,
+    PolevaultIn,
+    PotlidIn,
+    PropellerIn,
+    ProtonmassIn,
+    RandomparkingIn,
+    RingingearthIn,
+    RisinglandIn,
+    RollingtyreIn,
+    RoundaboutIn,
+    RowingboatIn,
+    SaunaIn,
+    SeasaltIn,
+    ShakerfeedIn,
+    ShortestnetIn,
+    ShuntingIn,
+    SilentchainIn,
+    SkijumpIn,
+    SlipperyiceIn,
+    SlipstreamIn,
+    SpacegyrosIn,
+    SpamfilterIn,
+    SpidersilkIn,
+    SpinningplateIn,
+    SpinupIn,
+    StackedballsIn,
+    StallcurrentIn,
+    StandbypowerIn,
+    SuperheavyIn,
+    SwingingmassesIn,
+    TankerIn,
+    TiredbatteryIn,
+    TrickropingIn,
+    TumbledryerIn,
+    WedgeIn,
+    WheelbarrowIn,
+    WinterrangeIn,
+    WoodpeckerIn,
+    WritingdollIn,
+    WrongpresentIn,
+    XrayvisionIn,
+)
 
 TWENTYFOURTH_A_DEFAULTS: dict[str, object] = {
     "writingdoll": WritingdollIn.model_validate(asdict(cam_writer.Setup())),

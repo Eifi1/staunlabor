@@ -2349,7 +2349,15 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
     assert body["lasercooling"] == {"atom": "rubidium", "detuning": 0.0, "power": 0.1}
     swings = {"turns_min": 11.0, "arm_m": 5.0, "chain_m": 5.5, "child_kg": 30.0, "adult_kg": 90.0}
     assert body["chairoplane"] == swings
-    wheel = {"rockets": 2, "thrust_n": 0.3, "burn_s": 8.0, "radius_m": 0.3, "bar_mm": 10.0, "friction_mnm": 5.0, "air_kg_m3": 1.2}
+    wheel = {
+        "rockets": 2,
+        "thrust_n": 0.3,
+        "burn_s": 8.0,
+        "radius_m": 0.3,
+        "bar_mm": 10.0,
+        "friction_mnm": 5.0,
+        "air_kg_m3": 1.2,
+    }
     assert body["firewheel"] == wheel
     train = {"speed_km_h": 100.0, "ride": "steady", "change_m_s2": 1.15, "height_m": 1.5}
     assert body["movingtrain"] == train
@@ -3056,8 +3064,8 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
     assert body["antimatter"] == {"power": 0.0, "kind": "positrons", "turned_pct": 33.0}
     couple = {"mother": "AO", "father": "BO", "receiver": "O", "product": "cells"}
     assert body["bloodtype"] == {**couple, "a_pct": 28.8, "b_pct": 7.3}
-    draw = {"kind": "all", "length": 8, "words": 5}
-    assert body["password"] == {**draw, "digits": 1, "rate": 21_975_500_000.0}
+    drawn = {"kind": "all", "length": 8, "words": 5}
+    assert body["password"] == {**drawn, "digits": 1, "rate": 21_975_500_000.0}
     lake = {"fish": 1000, "marked": 100, "caught": 100}
     assert body["capturefish"] == {**lake, "ready": 1.0, "lost_pct": 0.0, "seed": 22}
     steps = {"first_ms": 1000.0, "next_ms": 1000.0}
@@ -3167,7 +3175,14 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
     assert body["herdimmunity"] == {"r0": 15.0, "vaccinated": 0.8, "clustered": 0.0, "meet": "neighbours"}
     assert body["warmcity"] == {"walls": 1.0, "stone": 2000.0, "green": 0.0, "wind_m_s": 1.0, "sun_w_m2": 850.0}
     grid = {"grid": "country", "rule": "even", "use": 1.0, "reserve": 0.2}
-    duet = {"way": "duet", "open": "both", "left_hz": 1500.0, "left_glide": 5.0, "right_hz": 3000.0, "right_glide": -4.0}
+    duet = {
+        "way": "duet",
+        "open": "both",
+        "left_hz": 1500.0,
+        "left_glide": 5.0,
+        "right_hz": 3000.0,
+        "right_glide": -4.0,
+    }
     assert body["birdduet"] == {**duet, "high_hz": 7000.0, "low_hz": 2000.0, "switch_hz": 3750.0}
     assert body["blackout"] == {**grid, "cut": 0, "acts": False}
     assert body["chemgarden"] == {"flow_ml_h": 7.0, "copper_mol_l": 0.05}
@@ -3697,7 +3712,13 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
     assert body["atomhop"] == {"way": "lead", "celsius": 18.0, "years": 4.0, "seed": 1896}
     block = {"width_cm": 4.0, "block_g": 300.0}
     assert body["deadball"] == {**block, "drop_cm": 10.0, "ball_g": 30.0, "live": 0.8, "dead": 0.17}
-    assert body["freereturn"] == {"course": "landing", "distance_km": 404400.0, "aim_km": 770.0, "push_m_s": 0.0, "push_h": 58.8}
+    assert body["freereturn"] == {
+        "course": "landing",
+        "distance_km": 404400.0,
+        "aim_km": 770.0,
+        "push_m_s": 0.0,
+        "push_h": 58.8,
+    }
     assert body["stackedballs"] == {"drop_m": 1.5, "lower_g": 600.0, "upper_g": 58.0, "floor_e": 0.77, "ball_e": 0.75}
     from_here = {"height_m": 2.0, "distance_m": 4.2, "angle_deg": 45.0, "speed_m_s": 7.45}
     assert body["freethrow"] == {**from_here, "angle_error_deg": 1.0, "speed_error_pct": 1.0}

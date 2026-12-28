@@ -3994,6 +3994,9 @@ from staunlabor.domain.experiments.braking_distance import figures as brakes_fig
 from staunlabor.domain.experiments.branching_lung import figures as lung_figures
 from staunlabor.domain.experiments.bread_crust import bake as crust_bake
 from staunlabor.domain.experiments.bridge_flutter import figures as flutter_figures
+from staunlabor.domain.experiments.brilliant_cut import figures as cutdiamond_figures
+from staunlabor.domain.experiments.brilliant_cut import marked as cutdiamond_marked
+from staunlabor.domain.experiments.brilliant_cut import mean_front as cutdiamond_mean_front
 from staunlabor.domain.experiments.brownian import normals as brownian_normals
 from staunlabor.domain.experiments.brownian import relaxation_s as brownian_relaxation_s
 from staunlabor.domain.experiments.brownian import spread_um as brownian_spread_um
@@ -4197,8 +4200,8 @@ from staunlabor.domain.experiments.consonance_beats import figures as consonance
 from staunlabor.domain.experiments.contact import flux_w_m2 as contact_flux_w_m2
 from staunlabor.domain.experiments.contact import melted_share as contact_melted_share
 from staunlabor.domain.experiments.continuity_illusion import figures as tonethroughnoise_figures
-from staunlabor.domain.experiments.contrast_sensitivity import both_hills as contrastchart_both_hills
 from staunlabor.domain.experiments.contrail_formation import figures as contrail_figures
+from staunlabor.domain.experiments.contrast_sensitivity import both_hills as contrastchart_both_hills
 from staunlabor.domain.experiments.contrast_sensitivity import figures as contrastchart_figures
 from staunlabor.domain.experiments.contrast_sensitivity import level_at as contrastchart_level_at
 from staunlabor.domain.experiments.contrast_sensitivity import outline as contrastchart_outline
@@ -4207,10 +4210,10 @@ from staunlabor.domain.experiments.convection import shape as convection_shape
 from staunlabor.domain.experiments.convolution_filter import figures as edgedetect_figures
 from staunlabor.domain.experiments.convolution_filter import filtered as edgedetect_filtered
 from staunlabor.domain.experiments.convolution_filter import picture as edgedetect_picture
-from staunlabor.domain.experiments.copper_patina import figures as patina_figures
 from staunlabor.domain.experiments.cooling_fins import best_fins as coolingfins_best_fins
 from staunlabor.domain.experiments.cooling_fins import curve as coolingfins_curve
 from staunlabor.domain.experiments.cooling_fins import figures as coolingfins_figures
+from staunlabor.domain.experiments.copper_patina import figures as patina_figures
 from staunlabor.domain.experiments.coriolis import Body as ThrownBody
 from staunlabor.domain.experiments.coriolis import Carousel, Throw, lead_deg, miss_deg, outside, turning
 from staunlabor.domain.experiments.coriolis import leaves_s as coriolis_leaves_s
@@ -4455,9 +4458,6 @@ from staunlabor.domain.experiments.feel_current import figures as feel_figures
 from staunlabor.domain.experiments.fence_pulse import figures as electricfence_figures
 from staunlabor.domain.experiments.fermi_pasta_ulam import figures as fpu_figures
 from staunlabor.domain.experiments.fermi_pasta_ulam import run as fpu_run
-from staunlabor.domain.experiments.brilliant_cut import figures as cutdiamond_figures
-from staunlabor.domain.experiments.brilliant_cut import marked as cutdiamond_marked
-from staunlabor.domain.experiments.brilliant_cut import mean_front as cutdiamond_mean_front
 from staunlabor.domain.experiments.fibre_loss import figures as glassfibre_figures
 from staunlabor.domain.experiments.fibre_loss import moment as glassfibre_moment
 from staunlabor.domain.experiments.filament_inrush import figures as inrush_figures
@@ -4946,7 +4946,6 @@ from staunlabor.domain.experiments.moon_walk import stride as moon_stride
 from staunlabor.domain.experiments.moseley_law import drift as moseley_drift
 from staunlabor.domain.experiments.moseley_law import figures as moseley_figures
 from staunlabor.domain.experiments.moseley_law import strides as moseley_strides
-from staunlabor.domain.experiments.mountain_height_limit import figures as highestmountain_figures
 from staunlabor.domain.experiments.motion_aftereffect import figures as waterfall_figures
 from staunlabor.domain.experiments.motion_blind import figures as vanishingdots_figures
 from staunlabor.domain.experiments.motion_blind import minute as vanishingdots_minute
@@ -4962,6 +4961,7 @@ from staunlabor.domain.experiments.motor_back_emf import outlook as stallcurrent
 from staunlabor.domain.experiments.motor_back_emf import run as stallcurrent_run
 from staunlabor.domain.experiments.motorbike_lean import figures as countersteer_figures
 from staunlabor.domain.experiments.motorbike_wheelie import figures as wheelie_figures
+from staunlabor.domain.experiments.mountain_height_limit import figures as highestmountain_figures
 from staunlabor.domain.experiments.moving_sofa import figures as sofa_figures
 from staunlabor.domain.experiments.moving_sofa import outline as sofa_outline
 from staunlabor.domain.experiments.moving_sofa import pose as sofa_pose
@@ -6553,6 +6553,7 @@ __all__ = [
     "fingerprint_scores",
     "fireflame_figures",
     "firefly_figures",
+    "firewalk_figures",
     "firstgirl_children",
     "firstgirl_expected",
     "firstgirl_village",
@@ -6927,8 +6928,8 @@ __all__ = [
     "length_for",
     "lengths_m",
     "lensing_figures",
-    "levitation_hover",
     "levers_figures",
+    "levitation_hover",
     "libration_figures",
     "liftweight_figures",
     "lightmill_figures",
@@ -6943,9 +6944,9 @@ __all__ = [
     "limescale_saturated",
     "linkage_figures",
     "liquefaction_figures",
+    "liquefaction_profile",
     "liquidnitrogen_course",
     "liquidnitrogen_figures",
-    "liquefaction_profile",
     "lithium_figures",
     "locate_figures",
     "lock_by_pins",
@@ -7135,6 +7136,7 @@ __all__ = [
     "parallax_figures",
     "parallax_star",
     "parrondo_figures",
+    "password_figures",
     "patina_figures",
     "peas_chances",
     "peas_children",
@@ -7186,11 +7188,11 @@ __all__ = [
     "photometer_figures",
     "photonkey_figures",
     "pi_dates_found",
-    "piezolighter_across_v",
     "pianoanswers_answers",
     "pianoanswers_beside_db",
     "pianoanswers_figures",
     "pianoanswers_voice_levels",
+    "piezolighter_across_v",
     "piezolighter_figures",
     "pipes_cents",
     "pipes_motion_share",
@@ -7377,10 +7379,10 @@ __all__ = [
     "roast_figures",
     "roast_run",
     "roche_figures",
-    "rod_hz",
-    "rod_steady_m",
     "rocketequation_figures",
     "rocketequation_slices",
+    "rod_hz",
+    "rod_steady_m",
     "roemer_figures",
     "roll",
     "roll_figures",
@@ -7748,7 +7750,6 @@ __all__ = [
     "tidalpower_compare",
     "tidalpower_course",
     "tidalpower_figures",
-    "tiredbattery_figures",
     "tides_figures",
     "tiles_offset_path_deg",
     "tiles_tilt_path_deg",
@@ -7758,6 +7759,7 @@ __all__ = [
     "timing_curve",
     "timpani_figures",
     "tippe_figures",
+    "tiredbattery_figures",
     "titration_figures",
     "titration_ph_after",
     "titration_share",
@@ -7967,6 +7969,4 @@ __all__ = [
     "zipper_place",
     "zipper_teeth",
     "zircon_figures",
-    "firewalk_figures",
-    "password_figures",
 ]

@@ -16191,7 +16191,6 @@ class LiftsafetyIn(_In):
     load_kg: float = Field(ge=0, le=800, default=800.0)
 
 
-
 # ── the web that swallows an impact ──────────────────────────────────────────
 # No route: the page asks the port (``simulate/spidersilk.ts``).
 
@@ -16205,6 +16204,7 @@ class SpidersilkIn(_In):
     threads: int = Field(ge=1, le=4, default=1)
     diameter_um: float = Field(ge=1, le=6, default=3.93)
     loss_pct: float = Field(ge=5, le=70, default=50.0)
+
 
 # ── the thrown baton ─────────────────────────────────────────────────────────
 # No route: the page asks the port (``simulate/baton.ts``).
@@ -16424,6 +16424,7 @@ class LightstringIn(_In):
     failed: int = Field(ge=0, le=10, default=1)
     lamp_w: float = Field(ge=0.2, le=7, default=1.0)
     bridge: float = Field(ge=0, le=1, default=0.0)
+
 
 # ── steps that turn into music ────────────────────────────────────────────────
 # No route: the page asks the port (``simulate/numbersound.ts``).
