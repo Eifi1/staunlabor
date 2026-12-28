@@ -4,6 +4,7 @@ import { KeyRound, Lock } from "lucide-react";
 import { Button, prefersReducedMotion, ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
 import type { PadlockRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -190,9 +191,9 @@ function LockCard({ start }: { start: PadlockRequest }) {
         </div>
         <div className={SIDE.column}>
           <LockSliders setup={setup} n={shown.n} onChange={change} />
-          <p className="text-sm font-medium text-primary" role="status">
+          <StatusLine>
             {w(`status.${statusKey(setup, shown, clock)}`, { m, c: shown.c, n: shown.n, d: shown.d, e: E, result })}
-          </p>
+          </StatusLine>
           <Figures
             tiles={[
               { key: "n", label: w("n_tile"), value: shown.n, digits: 0 },

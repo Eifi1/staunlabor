@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { WhirlRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -203,9 +204,7 @@ function WhirlControls({
         hint={p("link_hint")}
         onChange={(v) => onSetup({ ...setup, link_m: clamp(v, LINK_M.lowest, LINK_M.highest) })}
       />
-      <p className="text-sm font-medium text-primary" role="status">
-        {statusOf(t, shown, locale)}
-      </p>
+      <StatusLine>{statusOf(t, shown, locale)}</StatusLine>
       <Figures
         tiles={[
           ...critical.map((c, k) => ({

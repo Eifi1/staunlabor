@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { SoapRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -18,6 +19,15 @@ import { SoapComputed, SoapModel, SoapTrick } from "./soap-sections";
 import { SceneView, SplitView } from "./soap-views";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.soap.play.status",
+  widest: {
+    forming: { share: "0.0" },
+    balls: { inside: "000.0" },
+  },
+};
 
 /** The sliders' ends: the tail, carbons; the soap, mmol/L. */
 const TAIL = { lowest: 10, highest: 14 } as const;
@@ -128,9 +138,7 @@ function SoapControls({ bath, onBath, shown }: { bath: Bath; onBath: (next: Bath
         hint={p("tail_hint")}
         onChange={(v) => onBath({ ...bath, tail: Math.round(clamp(v, TAIL.lowest, TAIL.highest)) })}
       />
-      <p className="text-sm font-medium text-primary" role="status">
-        {statusOf((key, o) => p(`status.${key}`, o), bath, shown, locale)}
-      </p>
+      <StatusLine room={ROOM}>{statusOf((key, o) => p(`status.${key}`, o), bath, shown, locale)}</StatusLine>
       <Figures
         tiles={[
           { key: "singles", label: p("singles_tile"), value: shown.singles_mmol, digits: 1, unit: "mmol/L" },

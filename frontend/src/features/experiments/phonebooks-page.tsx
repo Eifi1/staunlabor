@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Button, ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
 import type { PhonebooksRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -274,9 +275,7 @@ function PhonebooksPlay({ start, setup, onSetup }: PlayProps) {
           </figure>
         </div>
         <div className={SIDE.column} onFocusCapture={() => setRunning(false)}>
-          <p className="text-sm font-medium text-primary" role="status">
-            {status}
-          </p>
+          <StatusLine>{status}</StatusLine>
           <BookSliders setup={setup} onSetup={set} />
           <BookTiles f={f} />
         </div>

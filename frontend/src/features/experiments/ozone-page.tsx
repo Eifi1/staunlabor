@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { OzoneRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -199,9 +200,7 @@ function OzoneControls({
         hint={p("sun_hint")}
         onChange={(v) => onSky({ sun_deg: clamp(v, SUN_DEG) })}
       />
-      <p className="text-sm font-medium text-primary" role="status">
-        {status}
-      </p>
+      <StatusLine>{status}</StatusLine>
       <Figures tiles={useTiles(shown)} />
     </>
   );

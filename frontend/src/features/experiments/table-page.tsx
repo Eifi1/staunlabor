@@ -6,6 +6,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { TableRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -227,9 +228,7 @@ function TableControls({
           onChange={(v) => withGround({ offset_m: clamp(v, 0, MOST_OFFSET_M * 100) / 100 })}
         />
       )}
-      <p className="text-sm font-medium text-primary" role="status">
-        {statusOf(t, shown, locale)}
-      </p>
+      <StatusLine>{statusOf(t, shown, locale)}</StatusLine>
       <TableFigureTiles shown={shown} table={setup.table} />
     </>
   );

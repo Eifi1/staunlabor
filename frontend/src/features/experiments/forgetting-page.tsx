@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { ForgettingRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -188,9 +189,7 @@ function RepeatCard({
           </figure>
         </div>
         <div className={SIDE.column}>
-          <p className="text-sm font-medium text-primary" role="status">
-            {useStatus(plan, passed)}
-          </p>
+          <StatusLine>{useStatus(plan, passed)}</StatusLine>
           <SliderField
             label={p("gap")}
             unit="d"

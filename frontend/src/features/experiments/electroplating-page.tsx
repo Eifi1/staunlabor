@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatSig } from "@/shared/lib/format";
 import type { ElectroplatingRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -18,6 +19,14 @@ import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-m
 import { figures, MOST_MIN, type Bath, type ElectroplatingFigures, type Metal } from "./simulate/electroplating";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.electroplating.play.status",
+  widest: {
+    coat: { um: "0.0000", deep: "000'000" },
+  },
+};
 
 const METAL_KEYS: readonly Metal[] = ["silver", "copper", "gold1", "gold3"];
 /** The sliders' ends: the current in A, the spoon's surface in cm². */
@@ -138,9 +147,7 @@ function ElectroplatingControls({
         hint={p("area_hint")}
         onChange={(v) => onBath({ ...bath, area_cm2: clamp(v, AREA.lowest, AREA.highest) })}
       />
-      <p className="text-sm font-medium text-primary" role="status">
-        {shown.grade === "none" ? called : `${coat} ${called}`}
-      </p>
+      <StatusLine room={ROOM}>{shown.grade === "none" ? called : `${coat} ${called}`}</StatusLine>
       <Figures
         tiles={[
           { key: "mass", label: p("mass_tile"), value: shown.mass_mg, digits: 0, unit: "mg", note: p("mass_note") },

@@ -6,6 +6,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { ZebraRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -371,9 +372,7 @@ function ZebraPlay({
         </div>
         <div className={SIDE.column}>
           <ZebraControls setup={setup} onSetup={change} />
-          <p className="text-sm font-medium text-primary" role="status">
-            {statusOf(say, shown, shot.seen, time, locale)}
-          </p>
+          <StatusLine>{statusOf(say, shown, shot.seen, time, locale)}</StatusLine>
           <ZebraFigureTiles shown={shown} seen={shot.seen} time={time} ringPeaks={shot.peaks} />
         </div>
       </div>

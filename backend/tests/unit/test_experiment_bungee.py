@@ -173,6 +173,16 @@ def test_the_pull_follows_from_the_stretch_alone_4_at_200_3_at_300_and_3_39_at_r
     assert f"{bungee.pull_weights_at(610 / 249.9, 0.0):.2f}" == "3.39"
 
 
+def test_the_head_hangs_1_8_m_below_the_feet_and_meets_the_water_first():
+    page, heavy, single = bungee_figures(PAGE), _f(jumper_kg=100.0), _f(cords=1)
+    assert bungee.HEAD_M == 1.8
+    assert f"{page.head_m:.1f} {page.head_clearance_m:.1f}" == "41.1 8.9"
+    assert f"{heavy.head_m:.1f} {single.head_m:.1f}" == "45.0 73.1"
+    # A bridge the feet clear by a metre is too low for the head.
+    low = _f(height_m=page.lowest_m + 1)
+    assert low.clearance_m > 0 > low.head_clearance_m
+
+
 def test_one_cord_pulls_2_79_weights_but_reaches_71_3_m():
     f = _f(cords=1)
     assert f"{f.pull_weights:.2f}" == "2.79" and f"{f.lowest_m:.1f}" == "71.3"

@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { HomopolarRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -29,6 +30,14 @@ import {
 } from "./simulate/homopolar";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.homopolar.play.status",
+  widest: {
+    spins: { rpm: "0'000" },
+  },
+};
 
 /** The sliders: the magnet in mm, the ring in mm, a leg's press in mN, the cell in Ω. */
 const SLIDERS = {
@@ -221,9 +230,9 @@ function HomopolarControls({
         marks={[CELL_OHM]}
         onChange={set("cell_ohm")}
       />
-      <p className="text-sm font-medium text-primary" role="status">
+      <StatusLine room={ROOM}>
         {statusOf((key, o) => t(`experiments.homopolar.play.status.${key}`, o), shown, omega, locale)}
-      </p>
+      </StatusLine>
       <Figures
         tiles={[
           { key: "current", label: p("current_tile"), value: shown.start_current_a, digits: 2, unit: "A" },

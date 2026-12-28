@@ -107,6 +107,14 @@ def test_the_fringe_is_092_hz_by_the_formula_and_091_with_the_flashes_length():
     assert a.width_hz(PAGE) / a.CAESIUM_HZ == pytest.approx(1e-10, rel=0.02)
 
 
+def test_the_hints_three_places_all_almost_none_and_almost_all_again():
+    # What the hint above the play promises at 36.5 cm, and that one flash hardly tells them apart.
+    assert a.share(PAGE, 0) == pytest.approx(1)
+    assert a.share(PAGE, 0.9) < 0.01 and a.share(PAGE, 1.8) > 0.99
+    assert f"{1.8 * a.waiting_s(PAGE.height_cm):.2f}" == "0.98"  # about one turn of lead
+    assert all(a.share(ONE, hz) > 0.99 for hz in (0, 0.9, 1.8))
+
+
 def test_one_flash_is_88_times_as_wide_and_16_times_even_if_it_lasted_the_whole_wait():
     assert f"{a.width_hz(ONE):.0f}" == "80"
     assert f"{a.width_hz(ONE) / a.width_hz(PAGE):.0f}" == "88"

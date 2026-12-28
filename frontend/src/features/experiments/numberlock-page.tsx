@@ -6,6 +6,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { NumberlockRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -336,9 +337,7 @@ function NumberlockPlay({ start }: { start: NumberlockRequest }) {
       <div className={`${SIDE.grid} ${SIDE.cap.xl}`}>
         <div className={`${SIDE.top} space-y-3`}>
           <Wheels state={state} />
-          <p className="text-sm font-medium text-primary" role="status">
-            {statusOf(p, state, count)}
-          </p>
+          <StatusLine>{statusOf(p, state, count)}</StatusLine>
         </div>
         <div className={`${SIDE.views} mx-auto w-full max-w-xl`}>
           <figure className="space-y-2">

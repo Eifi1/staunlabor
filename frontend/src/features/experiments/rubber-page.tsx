@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { RubberRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -140,9 +141,7 @@ function StretchControls({ band, onBand, status }: { band: Band; onBand: (next: 
         hint={p("room_hint")}
         onChange={(v) => onBand({ ...band, room_c: clamp(v, ROOM.lowest, ROOM.highest) })}
       />
-      <p className="text-sm font-medium text-primary" role="status">
-        {status}
-      </p>
+      <StatusLine>{status}</StatusLine>
       <Figures
         tiles={[
           { key: "warm", label: p("warm_tile"), value: shown.warm_k, digits: 3, unit: "K" },
@@ -343,9 +342,9 @@ function RubberWeight({
             hint={p("lamp_hint")}
             onChange={(v) => onBand({ ...band, lamp_c: clamp(v, LAMP.lowest, LAMP.highest) })}
           />
-          <p className="text-sm font-medium text-primary" role="status">
+          <StatusLine>
             {weightStatus((key, o) => t(`experiments.rubber.weight.status.${key}`, o), band, lit, locale)}
-          </p>
+          </StatusLine>
           <Figures
             tiles={[
               { key: "rise", label: p("rise_tile"), value: 1000 * shown.rise_m, digits: 2, unit: "mm" },

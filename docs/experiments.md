@@ -2018,6 +2018,9 @@ rippling brake at every depth the same fall time to a thousandth; the
 thickness, the width, finer slots and brass; the currents never crossing a
 slot or an edge, and none in plastic; the refusals.
 
+**The plate up close is chosen in the row of buttons** (Marcel, 2026-12-27), which stays under the drawings on a phone: the close-up docked
+there is of that plate, and its choice had scrolled away.
+
 ## The bouncing ball (`experiments.bounce`)
 
 **The exhibit** (2026-11-16, the second of stage 4, local feedback entry #22;
@@ -23367,12 +23370,21 @@ its 60 s run thinned and twelve moments, the rope slack at six depths, the pull 
 states, steps split at the rope's end and at a turning point, and the stretch rule at six points. The page adds
 seven equations (six in the mathematical background, one in how it is computed), twelve with the checks'. No
 sound. The preview runs the page's jump in real time; its picture at 3.3 s, the jumper at the lowest point.
+The rope is drawn from one fixed point on the bridge throughout, its loop round the jumper closing as it
+straightens (`bungee-rope.ts`): it used to hang a little to the left while slack and jumped (Marcel, 2026-12-27).
+
+**Feet and head** (Marcel, 2026-12-27: the lowest point was the jumper's feet, "wo es eigentlich der Kopf vom Springer sein
+sollte"). The model's depth is the rope's end, so the feet's; the head hangs 1.8 m lower (`HEAD_M`, assumed) and is what comes near
+the water. The dashed lowest point, its tile, the water's clearance and "into the water" are the head's (41.1 m and 8.9 m for the
+page's jump, 45.0 m for 100 kg, 73.1 m on one cord), the feet's 39.3 m a tile of its own; MIT's 41.48 m and all other depths stay the
+feet's, as the caption says. The jumper is drawn some three times too large, so the head is put at its depth and the excess reaches up
+the rope.
 
 **Left out, and said:** the air's drag; the rope's mass once it is straight, and its fold after the first fall;
 rubber's real curve and its loss with speed and temperature; the jump off, the jumper's size and swing, the
 harness.
 
-**Checked by** `tests/unit/test_experiment_bungee.py` (26 tests): the page's jump, the cords' 800 N and
+**Checked by** `tests/unit/test_experiment_bungee.py` (27 tests): the page's jump, the cords' 800 N and
 0.208 kg/m, ζ and c; 2.002 against 2.020 s, 17.5 ms, 20.3 and 19.8 m/s, 1.117 g, the rope's drop as the
 jumper's extra energy, faster than g all the way down; eq. 10 against eq. 9 and eq. 7, the run's speed on
 eq. 10; eq. 12's two limits, 0.847 summed by hand; 39.3 m, 196 %, 10.7 m, 3.08 kN, 4.19 weights, the energy
@@ -24367,8 +24379,8 @@ the tone of every pair at its moment, its second harmonic lighter, the two limit
 views the speed (a twentieth, real time) and the sound switch, off until switched on, with no stored setting; sliders
 for the steps (2–120, mark 92), the tread (20–60 cm, marks 26.2 and 45.9), the riser (10–30 cm, mark 26.4), the
 distance (3–50 m, mark 10) and the ear (0.5–2 m, mark 1.8). A status (ready, the clap on its way, step `k` answering
-with its gap and tone, all answered) and seven figures. **The sound**: one buffer, a 4 ms crack of noise from a fixed
-seed for the clap and a copy at 0.3 of it at every arrival the port gives, played in real time (`stairs-sound.ts`):
+with its gap and tone, all answered) and seven figures. **The sound** (since 2026-12-27 in step with the picture and a softer clap, see the picket fence): one buffer, a clap of noise from a fixed
+seed for the clap and a copy at 0.3 of it at every arrival the port gives (`stairs-sound.ts`):
 nothing tuned, the tone is the spacing alone. **Nothing is held**: the page's question asks why, and the figures give
 nothing away that the clap does not (the rule of 2026-12-15). For a reader who asked for reduced motion a clap goes
 straight to its end. "The trick": the tone of two steps over the angle they are seen at, the projected step as a
@@ -33460,7 +33472,9 @@ one flash; 10⁻¹⁵ is a good seven minutes since the Big Bang.
 toss; the fringes over ±5 Hz with a dot for each toss; with the clock in charge a third drawing, the
 mean's error over the tosses against chance. "Ask everywhere" sweeps the window with 101 tosses,
 "+1000 tosses" runs the clock on; where it settles on an outer fringe and asks past the window, an
-arrow in the margin says so. A status line, four figures. **Nothing is held.** "The trick" lays
+arrow in the margin says so. "At the exhibit" explains the two passes by two wristwatches set alike and
+compared later, one lap ahead looking right again; the hint names three places to try, 0, 0.9 and 1.8 Hz
+(Marcel could not judge the page without them, 2026-12-27). A status line, four figures. **Nothing is held.** "The trick" lays
 one flash's curve over two flashes'. Topics atoms and quanta, technique; no lesson. **No route**: the
 defaults carry the start and the seed, the port (`simulate/atomclock.ts`) is held to the engine by
 `simulate/cases/`.
@@ -58725,7 +58739,9 @@ nucleus", "Human genome", "Compact disc", "Circle packing", "Hair", "Neptune", "
 
 **What it shows.** 2.07 m of thread are 6.5 µm³, 5.7 % of a nucleus of 6 µm: it fits because it is thin. Ten times as thick it would not. As a football the
 nucleus holds 76 km of thread 0.073 mm thick, a hair. All threads of a human end to end: 6.2·10⁹ km, 41 times to the Sun, beyond Neptune. The fern's 105 m
-need a nucleus of 8.9 µm; its real width was not found, and the page says so.
+need a nucleus of 8.9 µm; no measurement of its real width was found, and the page says so. The button "Fern" takes 23 µm, an estimate (2026-12-27): the
+fern's pairs as dense as in *Fritillaria camtschatcensis* (99.6·10⁹ pairs in 2022 µm³, Fujimoto and others 2005, table 1). That paper's "at most 3 %" is not
+used: it reckons 0.34 nm³ a pair, a third of this page's cylinder. A nucleus too narrow has a broken red rim and says so in the drawing.
 
 **The page.** The nucleus with a tangle that runs out past a disc, which fills as the thread is read (one disc for the whole reading, so that nothing flashes; the caption says it stands for all);
 under it a ruler from the nucleus to Neptune. Two buttons (human, fern), a choice of real sizes or the football's, two sliders. "The trick": the filled share
@@ -63181,9 +63197,17 @@ Run/Pause, and the two places, in front of the fence and in its line; sliders fo
 (`useClapEcho` in `stairs-sound.ts`, which has no words): a crack of noise and a copy at every arrival, off until switched on. **Nothing is held**: the page asks why, and a button
 sets each place. For reduced motion a clap goes straight to its end. The trick's chart lays the tone over the place along the fence for 1, 3 and 10 m. Five equations, eleven with
 the checks'. No lesson (closed forms). The preview claps every 5.5 s at a fiftieth of real time.
+The status line's running numbers have the width of their widest from the first echo on (`StatusLine`'s `widest`, `docs/page.md`) and
+three lines are kept free, so neither its line breaks nor the figures below move; `stairs` has the same (Marcel, 2026-12-27).
 
 **Left out, and said:** how loud each echo is (Oppel heard the tone fade; seen along the fence the near pickets hide the far ones, so a real fence answers much more weakly
 there), the pickets' width and rails, ground, wind and temperature, the clap's own sound, how the ear makes a pitch of a few unevenly spaced echoes.
+
+**The sound keeps step with the picture** (Marcel, 2026-12-27: in slow motion it was over while the drawing still moved, and it was no
+clapping). In slow motion every copy comes twenty times later, as the picture shows its echo, itself not stretched: a rattle, 57 a second at
+the fence's far end, and only in real time a tone. A stretched tone would be a sound no fence makes. Pausing stops it, going on takes it up
+there. The clap is noise through a band-pass round 1.5 kHz, dying away in 2 ms (our choice, no hand was measured); the staircase has the
+same. A third button sets Oppel's railing, whose tone lasts 0.93 s, long enough to follow by ear.
 
 **Its checks** (six, `domain/checks/picketfence.py`). Sourced: `floor`, 1056 Hz against Oppel's 1024 (3.5 % allowed, his speed of sound); `ways`, 0.37933 spacings between two ways he works
 out; `octave`, 2 at twice the distance; `lasted`, 0.93 s against "a little less than a second" (read as 1 s, 10 % allowed; at which distance he does not say, 19.9 m is the nearest

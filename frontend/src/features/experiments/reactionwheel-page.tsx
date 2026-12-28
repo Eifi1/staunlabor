@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { ReactionwheelRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -384,9 +385,7 @@ function ReactionwheelPlay({
             onRods={(rods) => change({ rods, start_rpm: clamp(now.wheel_rpm, SPEED_RPM) })}
           />
           <BuildSliders setup={setup} onSetup={change} />
-          <p className="text-sm font-medium text-primary" role="status">
-            {statusOf(t, setup, shown, now, clock.t, locale)}
-          </p>
+          <StatusLine>{statusOf(t, setup, shown, now, clock.t, locale)}</StatusLine>
           <Tiles setup={setup} shown={shown} />
         </div>
       </div>

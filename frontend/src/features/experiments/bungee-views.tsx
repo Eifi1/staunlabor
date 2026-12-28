@@ -14,8 +14,10 @@ import { useTranslation } from "react-i18next";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
+import { ropePath } from "./bungee-rope";
 import {
   CORD_KG_M,
+  HEAD_M,
   LB_KG,
   figures,
   pullWeightsAt,
@@ -45,6 +47,16 @@ function depthTicks(deepest: number): number[] {
   return Array.from({ length: Math.floor(deepest / step) + 1 }, (_, i) => i * step);
 }
 
+/** From the feet to the crown of the drawn jumper: some three times their size on the scale beside them, or they could not be seen. */
+const DRAWN = 26.6;
+
+/**
+ * Where the drawn feet are, with the real ones `depth` down. The head is what must be at its depth, since it is what comes near the
+ * water (Marcel, 2026-12-27), so the figure's excess reaches up along the rope; at the bridge there is no room for it yet.
+ */
+const feetAt = (depth: number, yOf: (m: number) => number) =>
+  Math.max(SCENE.top, yOf(Math.max(depth, 0) + HEAD_M) - DRAWN);
+
 /** The jumper head down, feet at (x, y). */
 function Jumper({ x, y, color }: { x: number; y: number; color: string }) {
   return (
@@ -58,14 +70,10 @@ function Jumper({ x, y, color }: { x: number; y: number; color: string }) {
   );
 }
 
-/** The rope: folded beside the jumper while slack (its free side to the bend at `(L + y)/2`), straight once taut. */
+/** The rope: a loop round the jumper while slack, its bend half the slack below the feet, straight once taut. */
 function Rope({ jump, depth, yOf, color }: { jump: Jump; depth: number; yOf: (m: number) => number; color: string }) {
-  const x = SCENE.anchor;
-  if (depth >= jump.rope_m) {
-    return <line x1={x} y1={SCENE.top} x2={x} y2={yOf(depth)} stroke={color} strokeWidth={2} />;
-  }
-  const bend = yOf((jump.rope_m + Math.max(depth, 0)) / 2);
-  const path = `M${x - 4},${SCENE.top} L${x - 4},${bend} Q${x},${bend + 7} ${x + 1},${bend} L${x + 1},${yOf(depth)}`;
+  const drop = yOf((jump.rope_m - Math.max(depth, 0)) / 2) - yOf(0);
+  const path = ropePath(SCENE.anchor, SCENE.top, feetAt(depth, yOf), drop);
   return <path d={path} fill="none" stroke={color} strokeWidth={2} />;
 }
 
@@ -84,12 +92,13 @@ function Column({
   const { t } = useTranslation();
   const locale = useLocale();
   const hue = useChartHue();
-  const deepest = Math.max(jump.height_m, shown.lowest_m) * 1.04;
+  const deepest = Math.max(jump.height_m, shown.head_m) * 1.04;
   const yOf = (m: number) => SCENE.top + (m / deepest) * (SCENE.foot - SCENE.top);
   const water = yOf(jump.height_m);
+  // The lowest point's words under its line: above it hangs the jumper.
   const guides = [
-    { m: jump.rope_m, label: t("experiments.bungee.scene.rope"), color: "currentColor" },
-    { m: shown.lowest_m, label: t("experiments.bungee.scene.lowest"), color: hue(PULL_HUE) },
+    { m: jump.rope_m, label: t("experiments.bungee.scene.rope"), color: "currentColor", dy: -3 },
+    { m: shown.head_m, label: t("experiments.bungee.scene.lowest"), color: hue(PULL_HUE), dy: 10 },
   ];
   return (
     <g>
@@ -104,7 +113,7 @@ function Column({
       {guides.map((g) => (
         <g key={g.label}>
           <line x1={30} y1={yOf(g.m)} x2={178} y2={yOf(g.m)} stroke={g.color} strokeDasharray="3 3" />
-          <text x={178} y={yOf(g.m) - 3} fontSize={9} textAnchor="end" fill={g.color}>
+          <text x={178} y={yOf(g.m) + g.dy} fontSize={9} textAnchor="end" fill={g.color}>
             {`${g.label} ${formatNumber(g.m, 1, locale)} m`}
           </text>
         </g>
@@ -118,7 +127,7 @@ function Column({
         </g>
       )}
       <Rope jump={jump} depth={now.depth_m} yOf={yOf} color={hue(ROPE_HUE)} />
-      <Jumper x={SCENE.anchor} y={yOf(Math.max(now.depth_m, 0))} color={hue(SPEED_HUE)} />
+      <Jumper x={SCENE.anchor} y={feetAt(now.depth_m, yOf)} color={hue(SPEED_HUE)} />
       <text x={30} y={SCENE.height - 6} fontSize={9} className="fill-current">
         {t("experiments.bungee.scene.depth")}
       </text>

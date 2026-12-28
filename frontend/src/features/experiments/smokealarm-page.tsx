@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatSig } from "@/shared/lib/format";
 import type { SmokealarmRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -149,7 +150,7 @@ function Readout({ shown }: { shown: SmokeFigures }) {
   const [number, lost] = [many ? shown.per_cm3 / 1e6 : shown.per_cm3, 100 * shown.lost_1m];
   return (
     <>
-      <p className="text-sm font-medium text-primary" role="status">
+      <StatusLine>
         {p(`status.${stageOf(shown)}`, {
           left: n(100 * shown.current_left),
           // Not yet sounding is not yet 100 %, however it rounds.
@@ -157,7 +158,7 @@ function Readout({ shown }: { shown: SmokeFigures }) {
           ion: n(shown.ion_alarm_mg),
           light: n(shown.light_alarm_mg),
         })}
-      </p>
+      </StatusLine>
       <Figures
         tiles={[
           mass("ion_alarm", shown.ion_alarm_mg),

@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { PredatorRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -322,9 +323,9 @@ function PredatorPlay({
         <div className={SIDE.column}>
           <RateSliders woods={woods} onWoods={onWoods} />
           <StartSliders woods={woods} onWoods={onWoods} />
-          <p className="text-sm font-medium text-primary" role="status">
+          <StatusLine>
             {statusOf((key, o) => t(`experiments.predator.play.status.${key}`, o), woods, r, now, locale)}
-          </p>
+          </StatusLine>
           <Figures tiles={tilesOf(p, (key) => t(`experiments.predator.units.${key}`), f)} />
         </div>
       </div>

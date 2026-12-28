@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { ImpossibleRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -134,9 +135,7 @@ function ImpossibleControls({ view, onView }: { view: View; onView: SetView }) {
       {slider("tilt_deg", "°", [-TILT_MOST_DEG, TILT_MOST_DEG], 0.5, 0)}
       {slider("distance_m", "m", DISTANCE_M, 1)}
       {slider("thick_cm", "cm", THICK_CM, 1)}
-      <p className="text-sm font-medium text-primary" role="status">
-        {statusOf(t, locale, view, f)}
-      </p>
+      <StatusLine>{statusOf(t, locale, view, f)}</StatusLine>
       <Figures
         tiles={[
           { key: "gap", label: p("gap"), value: 100 * f.gap_m, digits: 1, unit: "cm" },

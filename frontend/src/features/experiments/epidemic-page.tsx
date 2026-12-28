@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { EpidemicRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -31,6 +32,15 @@ import {
 } from "./simulate/epidemic";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.epidemic.play.status",
+  widest: {
+    growing: { i: "000" },
+    falling: { day: "00.0", i: "000", s: "000" },
+  },
+};
 
 /** The sliders' ends: R₀, the days a boy is infectious, the vaccinated in %. */
 const R0 = { lowest: 0.5, highest: 10 } as const;
@@ -172,9 +182,7 @@ function EpidemicControls({
         hint={p("vaccinated_hint")}
         onChange={(v) => onOutbreak({ ...outbreak, vaccinated: clamp(v, VACCINATED.lowest, VACCINATED.highest) / 100 })}
       />
-      <p className="text-sm font-medium text-primary" role="status">
-        {status}
-      </p>
+      <StatusLine room={ROOM}>{status}</StatusLine>
       <Figures
         tiles={[
           { key: "peak", label: p("peak_tile"), value: shown.peak.ill, digits: 0 },

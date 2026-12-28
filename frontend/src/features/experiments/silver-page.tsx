@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { SilverRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -150,9 +151,7 @@ function SilverControls({
         hint={p("minutes_hint")}
         onChange={(v) => onSpoon({ ...spoon, minutes: clamp(v, MINUTES.lowest, MINUTES.highest) })}
       />
-      <p className="text-sm font-medium text-primary" role="status">
-        {statusOf(t, spoon.way, shown, locale)}
-      </p>
+      <StatusLine>{statusOf(t, spoon.way, shown, locale)}</StatusLine>
       <Figures
         tiles={[
           { key: "left", label: p("left_tile"), value: shown.left_nm, digits: 0, unit: "nm" },

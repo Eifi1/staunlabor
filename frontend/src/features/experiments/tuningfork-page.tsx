@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { TuningForkRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -36,6 +37,15 @@ import { SIDE } from "./stage";
 import { TuningForkComputed, TuningForkModel, TuningForkTrick } from "./tuningfork-sections";
 import { AT_LOWEST, FieldView, ForkView, SpectrumView } from "./tuningfork-views";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.tuningfork.play.status",
+  widest: {
+    ringing: { clang: "−00.0", third: "−000.0" },
+    pure: { t: "00.0" },
+  },
+};
 
 type Mallet = "hard" | "soft";
 
@@ -235,9 +245,7 @@ function TuningForkControls({
         hint={p("turn_hint")}
         onChange={(v) => onSetup({ ...setup, ear: { ...ear, turn_deg: clamp(v, TURN.lowest, TURN.highest) } })}
       />
-      <p className="text-sm font-medium text-primary" role="status">
-        {status}
-      </p>
+      <StatusLine room={ROOM}>{status}</StatusLine>
       <Figures
         tiles={[
           { key: "fundamental", label: p("fundamental"), value: shown.frequencies_hz[0], digits: 1, unit: "Hz" },

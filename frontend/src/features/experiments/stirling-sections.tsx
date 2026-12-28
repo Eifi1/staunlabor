@@ -12,6 +12,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { cycle, deadM3, figures, steadySpeedRadS, sweptM3, type StirlingEngine } from "./simulate/stirling";
 import { Equation } from "@eifi1/ui-kit/math";
@@ -128,14 +129,14 @@ export function StirlingBuild({
           },
         ]}
       />
-      <p className="text-sm text-secondary" role="status">
+      <StatusLine className="text-sm text-secondary">
         {f.start_below_c === null && f.start_above_c === null
           ? none
           : t("experiments.stirling.change.starts", {
               below: f.start_below_c === null ? "–" : formatNumber(f.start_below_c, 1, locale),
               above: f.start_above_c === null ? "–" : formatNumber(f.start_above_c, 1, locale),
             })}
-      </p>
+      </StatusLine>
     </WidgetCard>
   );
 }

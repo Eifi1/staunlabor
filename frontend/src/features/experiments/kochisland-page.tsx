@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatSig } from "@/shared/lib/format";
 import type { KochislandRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -19,6 +20,17 @@ import { PreviewPending, type PreviewProps } from "./preview-mode";
 import { BEND_DEG, figures, STEPS, ZOOM, type KochislandFigures, type Setup } from "./simulate/kochisland";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.kochisland",
+  widest: {
+    "scene.step": { n: "00" },
+    "play.status.drawn": { edge: "00.0" },
+    "play.status.fine": { n: "00", edge: "0.00", piece: "0.000" },
+    "play.status.atom": { edge: "000'000", piece: "0.00000" },
+  },
+};
 
 /** Steps a second: slow as long as the new bumps can be seen, then quick. */
 const PACE = { seen: 0.8, unseen: 6 } as const;
@@ -113,9 +125,7 @@ function Controls({
   };
   return (
     <>
-      <p className="text-sm font-medium text-primary" role="status">
-        {t(`experiments.kochisland.play.status.${statusKey(setup, shown)}`, values)}
-      </p>
+      <StatusLine room={ROOM}>{t(`experiments.kochisland.play.status.${statusKey(setup, shown)}`, values)}</StatusLine>
       <SliderField
         label={p("steps")}
         unit=""

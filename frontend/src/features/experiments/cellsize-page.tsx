@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Button, ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
 import type { CellsizeRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { CellsizeComputed, CellsizeModel, CellsizeTrick } from "./cellsize-sections";
@@ -16,6 +17,15 @@ import { PreviewPending, type PreviewProps } from "./preview-mode";
 import { DIAMETER_UM, figures, OUTSIDE_MMHG, USE, type Cell, type CellFigures, type Shape } from "./simulate/cellsize";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.cellsize.play.status",
+  widest: {
+    fed: { way: "000" },
+    starved_ball: { way: "000", share: "0.00" },
+  },
+};
 
 const SHAPES: readonly Shape[] = ["ball", "thread", "sheet"];
 /** The growing cell gets this many times wider in a second: from a bacterium to a football in some nine. */
@@ -168,9 +178,7 @@ function CellControls({ cell, onCell, onHold, f }: ControlsProps) {
         hint={p("outside_hint")}
         onChange={(v) => onCell({ outside_mmhg: clamp(v, OUTSIDE_MMHG) })}
       />
-      <p className="text-sm font-medium text-primary" role="status">
-        {status}
-      </p>
+      <StatusLine room={ROOM}>{status}</StatusLine>
       <Figures
         tiles={[
           { key: "widest", label: p("widest_tile"), value: f.widest_um, digits: 0, unit: "µm" },

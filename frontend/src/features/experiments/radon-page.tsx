@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { RadonRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -146,9 +147,7 @@ function RadonControls({
         hint={p("air_hint")}
         onChange={(v) => onCellar({ ...cellar, air_per_h: v <= 0 ? 0 : clamp(v, AIR.lowest, AIR.highest) })}
       />
-      <p className="text-sm font-medium text-primary" role="status">
-        {statusOf((key, o) => p(`status.${key}`, o), cellar, course, shown, locale)}
-      </p>
+      <StatusLine>{statusOf((key, o) => p(`status.${key}`, o), cellar, course, shown, locale)}</StatusLine>
       <Figures
         tiles={[
           { key: "radon", label: p("radon_tile"), value: shown.radon, digits: digitsOf(shown.radon), unit: "Bq/m³" },

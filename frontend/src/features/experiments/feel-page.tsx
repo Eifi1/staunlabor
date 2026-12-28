@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { FeelRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -147,9 +148,7 @@ function FeelControls({ setup, onSetup, shown }: { setup: Setup; onSetup: (next:
         hint={p("volts_hint")}
         onChange={(v) => onSetup({ ...setup, volts: clamp(v) })}
       />
-      <p className="text-sm font-medium text-primary" role="status">
-        {statusOf(t, shown, locale)}
-      </p>
+      <StatusLine>{statusOf(t, shown, locale)}</StatusLine>
       <Figures
         tiles={[
           { key: "low", label: p("low"), value: shown.low_ma, digits: 3, unit: "mA" },

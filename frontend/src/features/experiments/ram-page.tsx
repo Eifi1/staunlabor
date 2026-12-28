@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { RamRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -166,9 +167,9 @@ function RamControls({
         marks={[1.2]}
         onChange={(v) => onRam({ ...ram, closing_m_s: clamp(v, CLOSING.lowest, CLOSING.highest) })}
       />
-      <p className="text-sm font-medium text-primary" role="status">
+      <StatusLine>
         {statusOf((key, o) => t(`experiments.ram.play.status.${key}`, o), ram, shown, now, started, locale)}
-      </p>
+      </StatusLine>
       <Figures
         tiles={[
           { key: "beats", label: p("beats_tile"), value: shown.per_minute, digits: 1, unit: p("per_minute_unit") },

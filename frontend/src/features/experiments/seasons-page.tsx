@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { SeasonsRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -215,9 +216,10 @@ function SeasonsControls({
         hint={p("tilt_hint")}
         onChange={(v) => onPlace({ ...place, tilt_deg: clamp(v, 0, MOST_TILT_DEG) })}
       />
-      <p className="text-sm font-medium text-primary" role="status">
+      {/* Each month is a sentence of its own: room from its 1st for a day of two digits. */}
+      <StatusLine widest={[statusOf(t, shown, date(place.day + 9), locale)]}>
         {statusOf(t, shown, date(place.day), locale)}
-      </p>
+      </StatusLine>
       <Figures
         tiles={[
           { key: "noon", label: p("noon_tile"), value: shown.noon_altitude_deg, digits: 1, unit: "°" },

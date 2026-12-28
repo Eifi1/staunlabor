@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber, formatSig } from "@/shared/lib/format";
 import type { TransitRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -392,9 +393,7 @@ function TransitPlay({
         </div>
         <div className={SIDE.column}>
           <TransitSliders setup={setup} onSetup={choose} shown={shown} clock={clock} onClock={byHand} />
-          <p className="text-sm font-medium text-primary" role="status">
-            {statusOf(t, trial, shown, hours, clock.transits, locale)}
-          </p>
+          <StatusLine>{statusOf(t, trial, shown, hours, clock.transits, locale)}</StatusLine>
           <TransitFigureTiles shown={shown} />
         </div>
       </div>

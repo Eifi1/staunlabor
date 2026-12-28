@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { IondriveRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -35,6 +36,16 @@ import {
 } from "./simulate/iondrive";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.iondrive.play.status",
+  widest: {
+    behind: { lead: "00.0" },
+    faster: { lead: "00.0" },
+    ahead: { lead: "000.0", v: "00.00" },
+  },
+};
 
 type Say = (key: string, o?: Record<string, string>) => string;
 type Show = (value: number, digits: number) => string;
@@ -297,9 +308,7 @@ function IondrivePlay({
           </figure>
         </div>
         <div className={SIDE.column}>
-          <p className="text-sm font-medium text-primary" role="status">
-            {statusOf(p, n, craft, shown, day)}
-          </p>
+          <StatusLine room={ROOM}>{statusOf(p, n, craft, shown, day)}</StatusLine>
           <IondriveSliders
             craft={craft}
             days={day}

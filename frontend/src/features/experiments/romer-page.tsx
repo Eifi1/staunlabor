@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { RomerRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -26,6 +27,15 @@ import {
 } from "./simulate/romer";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.romer",
+  widest: {
+    "scene.late": { late: "000" },
+    "play.status.seen": { day: "000", n: "000", late: "00.0" },
+  },
+};
 
 /** How many days pass in a second. */
 const DAYS_A_SECOND = 25;
@@ -233,9 +243,7 @@ function RomerPlay({ start, preview = false, paused = false }: { start: RomerReq
           </figure>
         </div>
         <div className={SIDE.column}>
-          <p className="text-sm font-medium text-primary" role="status">
-            {status}
-          </p>
+          <StatusLine room={ROOM}>{status}</StatusLine>
           <RomerSliders setup={setup} onChange={change} onHold={() => setRunning(false)} />
           <RomerTiles shown={shown} />
         </div>

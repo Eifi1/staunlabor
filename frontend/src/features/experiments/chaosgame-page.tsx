@@ -6,6 +6,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { ChaosgameRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { ChaosgameComputed, ChaosgameModel, ChaosgameTrick } from "./chaosgame-sections";
@@ -29,6 +30,15 @@ import {
 } from "./simulate/chaosgame";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.chaosgame.play.status",
+  widest: {
+    few: { n: "00", left: "00.00" },
+    touch: { n: "00'000" },
+  },
+};
 
 /** Jumps a second: the first ones one by one, then more and more, all ten thousand after some ten seconds. */
 const PACE = { first: 1.5, growth: 0.9 } as const;
@@ -125,9 +135,7 @@ function Controls({
   };
   return (
     <>
-      <p className="text-sm font-medium text-primary" role="status">
-        {t(`experiments.chaosgame.play.status.${statusKey(setup, shown)}`, values)}
-      </p>
+      <StatusLine room={ROOM}>{t(`experiments.chaosgame.play.status.${statusKey(setup, shown)}`, values)}</StatusLine>
       {/* The jumping stops as soon as their number is taken in hand, or its next frame would write over a number being typed. */}
       <div onFocus={onHold}>
         <SliderField

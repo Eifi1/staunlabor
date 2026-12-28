@@ -6,6 +6,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { AtommilkRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { AtommilkComputed, AtommilkModel, AtommilkTrick } from "./atommilk-sections";
 import { CowView, WeekView } from "./atommilk-views";
@@ -212,9 +213,7 @@ function AtommilkPlay({ start, preview = false, paused = false }: { start: Cow }
           <div className="space-y-4" onFocusCapture={() => setRunning(false)}>
             <CowSliders cow={cow} onEvery={setEvery} onHours={setHours} />
           </div>
-          <p className="text-sm font-medium text-primary" role="status">
-            {status}
-          </p>
+          <StatusLine>{status}</StatusLine>
           <CowTiles shown={shown} />
         </div>
       </div>

@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { CountersteerRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -396,9 +397,7 @@ function CountersteerPlay({
         </div>
         <div className={SIDE.column}>
           <CountersteerSliders setup={setup} onSetup={onSetup} clock={clock} onClock={setClock} />
-          <p className="text-sm font-medium text-primary" role="status">
-            {statusOf(t, setup, ride.shown, locale)}
-          </p>
+          <StatusLine>{statusOf(t, setup, ride.shown, locale)}</StatusLine>
           <CountersteerTiles setup={setup} />
         </div>
       </div>

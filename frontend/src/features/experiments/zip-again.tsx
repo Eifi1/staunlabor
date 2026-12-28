@@ -8,10 +8,20 @@ import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { WidgetCard } from "@/shared/ui/widget";
 import { passes, rarity } from "./simulate/zip";
 import { SIDE } from "./stage";
 import { Bars } from "./zip-views";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.zip.play.status",
+  widest: {
+    letter: { i: "00" },
+    pointer: { back: "00", length: "00" },
+  },
+};
 
 /** A whole power as raised figures: 36 as "³⁶". */
 const raised = (power: number) => [...String(power)].map((d) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[Number(d)]).join("");
@@ -49,7 +59,7 @@ export function AgainCard({ data, back }: { data: readonly number[]; back: numbe
           </figure>
         </div>
         <div className={SIDE.column}>
-          <p className="text-sm font-medium text-primary" role="status">
+          <StatusLine room={ROOM}>
             {a(outcome(sizes), {
               raw: n(sizes[0]),
               once: n(sizes[1]),
@@ -58,7 +68,7 @@ export function AgainCard({ data, back }: { data: readonly number[]; back: numbe
               least: n(least),
               k: n(sizes.indexOf(least, 1)),
             })}
-          </p>
+          </StatusLine>
           <p className="text-sm text-secondary">
             {saved > 0
               ? a("rare", { raw: n(sizes[0]), saved: n(saved), power: raised(Math.floor(rarity(saved))) })

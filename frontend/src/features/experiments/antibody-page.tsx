@@ -6,6 +6,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { AntibodyRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { AntibodyComputed, AntibodyModel, AntibodyTrick } from "./antibody-sections";
 import { GrowthChart, SceneView } from "./antibody-views";
@@ -34,6 +35,15 @@ import {
 } from "./simulate/antibody";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.antibody.play.status",
+  widest: {
+    search: { cells: "00'000", share: "00.0" },
+    growing: { copies: "000'000" },
+  },
+};
 
 /** All the keys there are, drawn in this many seconds; the clone's days a second; how often the drawing takes a new cell. */
 const KEYS_S = 5;
@@ -328,9 +338,7 @@ function AntibodyPlay({ start, preview = false, paused = false }: { start: Antib
           </figure>
         </div>
         <div className={SIDE.column}>
-          <p className="text-sm font-medium text-primary" role="status">
-            {status}
-          </p>
+          <StatusLine room={ROOM}>{status}</StatusLine>
           <SliderField
             label={p("days")}
             unit="d"

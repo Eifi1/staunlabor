@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { RiverstonesRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -184,9 +185,9 @@ function Status({
     largest: figure(carried(km, setup.depth_m)),
   };
   return (
-    <p className="text-sm font-medium text-primary" role="status" aria-live={moving ? "off" : "polite"}>
+    <StatusLine aria-live={moving ? "off" : "polite"}>
       {t(`experiments.riverstones.status.${stateOf(setup, way, km, stone)}`, values)}
-    </p>
+    </StatusLine>
   );
 }
 

@@ -15,6 +15,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { PerceptronRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures } from "@/shared/ui/widget";
 import {
   FRESH,
@@ -195,9 +196,7 @@ export function PerceptronColumn({ setup, onSetup, onStep, reveal, onReveal, onT
           onChange={(v) => onStep(Math.min(2, Math.max(0.1, v)))}
         />
       )}
-      <p className="text-sm font-medium text-primary" role="status">
-        {statusOf((key, o) => p(`status.${key}`, o), taught, locale)}
-      </p>
+      <StatusLine>{statusOf((key, o) => p(`status.${key}`, o), taught, locale)}</StatusLine>
       {!two && <PerceptronFigures {...taught} />}
     </>
   );

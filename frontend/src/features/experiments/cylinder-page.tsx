@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { CylinderRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -26,6 +27,14 @@ import {
 } from "./simulate/cylinder";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.cylinder",
+  widest: {
+    "play.neither": { front: "00.0", back: "00.0" },
+  },
+};
 
 /** The sliders' ends: the widths in cm, the eye points in m, how far up in degrees. */
 const WIDTH_CM = { lowest: 10, highest: 40 } as const;
@@ -231,9 +240,7 @@ function CylinderControls({
         hint={p("width_hint")}
         onChange={width("back_m")}
       />
-      <p className="text-sm font-medium text-primary" role="status">
-        {statusOf(t, locale, seen)}
-      </p>
+      <StatusLine room={ROOM}>{statusOf(t, locale, seen)}</StatusLine>
       <Figures
         tiles={[
           { key: "depth", label: p("depth"), value: 100 * shape.depth_m, digits: 1, unit: "cm" },

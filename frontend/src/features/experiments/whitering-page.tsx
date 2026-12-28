@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { WhiteringRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -30,6 +31,15 @@ import { useExperimentsDefaults } from "./use-experiments";
 import { WhiteringComputed, WhiteringModel, WhiteringTrick } from "./whitering-sections";
 import { useRingTime } from "./whitering-time";
 import { RingChart, TubeView } from "./whitering-views";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.whitering.play.status",
+  widest: {
+    before: { time: "000" },
+    to_hcl: { time: "000.0" },
+  },
+};
 
 /** The film: how long it takes to the first ring, s, how long it rests there, so that the ring's appearing can
  *  be read, and by how much the tube's clock then grows a second. */
@@ -255,13 +265,13 @@ function WhiteringPlay({ start, preview = false, paused = false }: { start: Whit
           </figure>
         </div>
         <div className={SIDE.column}>
-          <p className="text-sm font-medium text-primary" role="status">
+          <StatusLine room={ROOM}>
             {p(`status.${stateOf(course, seconds, shown.first_s, done)}`, {
               time: time(seconds),
               cm: cm(picture.share),
               other: cm(1 - picture.share),
             })}
-          </p>
+          </StatusLine>
           <WhiteringSliders tube={tube} onChange={(next) => setTube({ ...tube, ...next })} />
           <WhiteringTiles tube={tube} shown={shown} />
         </div>

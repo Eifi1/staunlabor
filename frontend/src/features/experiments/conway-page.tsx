@@ -6,6 +6,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { ConwayRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -32,6 +33,14 @@ import {
 } from "./simulate/conway";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.conway.play.status",
+  widest: {
+    changing: { g: "0'000", n: "000" },
+  },
+};
 
 /** What the reader starts from: the engine's setup, or the cells drawn into the field. */
 interface Start {
@@ -263,9 +272,9 @@ function Controls({ first, onStart, shot }: { first: Start; onStart: (next: Star
           onChange={(v) => onStart({ ...first, setup: { ...first.setup, density: Math.round(v) / 100 } })}
         />
       )}
-      <p className="text-sm font-medium text-primary" role="status">
+      <StatusLine room={ROOM}>
         {statusOf((key, o) => t(`experiments.conway.play.status.${key}`, o), shot, locale)}
-      </p>
+      </StatusLine>
       <Figures
         tiles={[
           { key: "generation", label: p("generation"), value: s.generation, digits: 0 },

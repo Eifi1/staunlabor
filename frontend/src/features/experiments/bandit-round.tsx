@@ -11,6 +11,7 @@ import { Shuffle } from "lucide-react";
 import { Button, ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
+import { StatusLine } from "@/shared/ui/status-line";
 import { WidgetCard } from "@/shared/ui/widget";
 import { MachinesView, type Coin } from "./bandit-views";
 import { startsRunning, useRunning } from "./play";
@@ -176,9 +177,7 @@ export function BanditRound({ seed: first }: { seed: number }) {
           </figure>
         </div>
         <div className={SIDE.column}>
-          <p className="text-sm font-medium text-primary" role="status">
-            {status}
-          </p>
+          <StatusLine>{status}</StatusLine>
           <ToggleGroup
             label={r("rule")}
             labelPlacement="above"

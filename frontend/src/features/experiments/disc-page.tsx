@@ -6,6 +6,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { DiscRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -277,7 +278,7 @@ function DiscPlay({ start }: { start: DiscRequest }) {
           </figure>
         </div>
         <div className={SIDE.column}>
-          <p className="text-sm font-medium text-primary" role="status">
+          <StatusLine>
             {p(`status.${stateOf(shown, done)}`, {
               all: n(CLUMPS, 0),
               share: n(setup.share_pct, 0),
@@ -286,7 +287,7 @@ function DiscPlay({ start }: { start: DiscRequest }) {
               same: n(100 * (shown.same_way ?? 0), 0),
               angle: n(shown.angle_deg ?? 0, 0),
             })}
-          </p>
+          </StatusLine>
           <DiscSliders setup={setup} onChange={(next) => setCourse(begin({ ...setup, ...next }))} />
           <DiscTiles shown={shown} />
         </div>

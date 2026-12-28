@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { MaglevRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -202,7 +203,7 @@ function MaglevReadout({ setup, speed, shown }: { setup: Setup; speed: number; s
   const n = (v: number, digits: number) => formatNumber(v, digits, locale);
   return (
     <>
-      <p className="text-sm font-medium text-primary" role="status">
+      <StatusLine>
         {p(`status.${stateOf(speed, shown)}`, {
           wheels: n(100 * (1 - shown.carried), 0),
           liftoff: n(shown.liftoff_kmh ?? 0, 1),
@@ -211,7 +212,7 @@ function MaglevReadout({ setup, speed, shown }: { setup: Setup; speed: number; s
           gap: n(shown.gap_cm, 1),
           drag: n(shown.drag_n / 1000, 1),
         })}
-      </p>
+      </StatusLine>
       <Figures
         tiles={[
           { key: "carried", label: p("carried_tile"), value: 100 * shown.carried, digits: 0, unit: "%" },

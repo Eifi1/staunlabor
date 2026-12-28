@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatSig } from "@/shared/lib/format";
 import type { GlowstickRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -172,9 +173,9 @@ function GlowstickControls({
         hint={p("energy_kj_hint")}
         onChange={(v) => onSticks({ ...sticks, energy_kj: Math.round(10 * clamp(v, LEAST_KJ, MOST_KJ)) / 10 })}
       />
-      <p className="text-sm font-medium text-primary" role="status">
+      <StatusLine>
         {p(`status.${key}`, { times: formatSig(ratio, locale, 2), light: percentOf(light, locale) })}
-      </p>
+      </StatusLine>
       <Figures
         tiles={[
           { key: "fresh", label: p("fresh_tile"), value: fresh, digits: fresh < 10 ? 1 : 0, note: p("fresh_note") },

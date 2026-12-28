@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { BrowningRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BrowningComputed, BrowningModel, BrowningTrick } from "./browning-sections";
 import { BowlsView, ShadeChart } from "./browning-views";
@@ -243,9 +244,7 @@ function BrowningPlay({ start, preview = false, paused = false }: { start: Brown
           </figure>
         </div>
         <div className={SIDE.column}>
-          <p className="text-sm font-medium text-primary" role="status">
-            {status}
-          </p>
+          <StatusLine>{status}</StatusLine>
           <BrowningControls setup={setup} onChange={change} />
           <BrowningTiles shown={shown} />
         </div>

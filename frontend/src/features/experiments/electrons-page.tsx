@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { ElectronsRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -31,6 +32,14 @@ import {
 } from "./simulate/electrons";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.electrons.play.status",
+  widest: {
+    many: { n: "00'000" },
+  },
+};
 
 /** The film is full with the last of the pictures of 1989. */
 const FULL = EXPOSURES[EXPOSURES.length - 1];
@@ -254,9 +263,9 @@ function ElectronsControls({
         // Tens: at 5 % the contrast, 99.9 %, would be told as all of it.
         onChange={(v) => onSetup({ ...setup, known: Math.round(clamp(v, 0, 100) / 10) / 10 })}
       />
-      <p className="text-sm font-medium text-primary" role="status">
+      <StatusLine room={ROOM}>
         {statusOf((key, o) => p(`status.${key}`, o), setup, shown, run.count, locale)}
-      </p>
+      </StatusLine>
       <Figures
         tiles={[
           {

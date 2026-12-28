@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { VulcaniseRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -28,6 +29,16 @@ import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
 import { VulcaniseComputed, VulcaniseModel, VulcaniseTrick } from "./vulcanise-sections";
 import { RubberView, ShareChart } from "./vulcanise-views";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.vulcanise",
+  widest: {
+    "bars.each": { bridges: "0.00" },
+    "play.status.loose": { share: "00" },
+    "play.status.holds": { share: "000", times: "00.00" },
+  },
+};
 
 /** The most bridges a chain the picture holds, how long they take to come one by one, and how long the preview then
  *  shows them all, s. */
@@ -222,9 +233,9 @@ function VulcanisePlay({ start }: { start: Rubber }) {
               </Button>
             ))}
           </div>
-          <p className="min-h-16 text-sm font-medium text-primary" role="status">
+          <StatusLine room={ROOM} className="min-h-16 text-sm font-medium text-primary">
             {statusOf(p, rubber, shown, locale)}
-          </p>
+          </StatusLine>
         </div>
         <div className={`${SIDE.views} mx-auto w-full max-w-2xl`}>
           <figure className="space-y-2">

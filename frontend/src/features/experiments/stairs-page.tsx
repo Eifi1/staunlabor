@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { StairsRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -84,6 +85,23 @@ function statusOf(
   });
 }
 
+/** A step's answer with the widest numbers of this clap, so that the line breaks stay from the first echo on. */
+function widestOf(
+  t: (key: string, o?: Record<string, string>) => string,
+  shown: StairsFigures,
+  k: number,
+  locale: string,
+) {
+  const n = (v: number, digits: number) => formatNumber(v, digits, locale);
+  const hz = n(Math.max(shown.first_hz, shown.last_hz), 0);
+  return t("experiments.stairs.play.status.step", {
+    k: String(k),
+    t: n(1000 * shown.last_s, 1),
+    gap: n(1000 * shown.mean_gap_s, 2),
+    hz,
+  });
+}
+
 /**
  * The echo that chirps (`experiments.stairs`): a clap in front of a staircase
  * and every step's echo, from the browser port (`simulate/stairs.ts`, held to
@@ -140,6 +158,7 @@ function StairsControls({
   shown: StairsFigures;
 }) {
   const { t } = useTranslation();
+  const locale = useLocale();
   const p = (key: string) => t(`experiments.stairs.play.${key}`);
   const slider = (key: keyof Stairs, unit: string, range: { lowest: number; highest: number }, by: number) => ({
     label: p(key),
@@ -163,9 +182,13 @@ function StairsControls({
       <SliderField {...slider("riser_m", "cm", RISER_CM, 100)} step={0.1} digits={1} marks={[26.4]} />
       <SliderField {...slider("distance_m", "m", DISTANCE_M, 1)} step={0.1} digits={1} marks={[10]} />
       <SliderField {...slider("ear_m", "m", EAR_M, 1)} step={0.01} digits={2} marks={[1.8]} />
-      <p className="text-sm font-medium text-primary" role="status">
+      {/* Three lines kept free: the sentences on the way are shorter, and the figures below would jump. */}
+      <StatusLine
+        className="min-h-[3lh] text-sm font-medium text-primary"
+        widest={[widestOf(t, shown, setup.steps, locale)]}
+      >
         {status}
-      </p>
+      </StatusLine>
       <Figures
         tiles={[
           { key: "first", label: p("first"), value: 1000 * shown.first_s, digits: 1, unit: "ms" },
@@ -210,18 +233,31 @@ function StairsPlay({
 
   /** A clap: the clock from naught, the sound if it is on; for a reader who asked for reduced motion, every echo back at once. */
   const clap = () => {
-    sound.play(arrivals);
     if (startsRunning()) {
+      sound.play(arrivals, speed);
       setClock(0);
       setRunning(true);
-    } else setClock(end);
+    } else {
+      sound.play(arrivals);
+      setClock(end);
+    }
   };
   const run = (next: boolean) => {
     if (next && (clock === null || clock >= end)) clap();
-    else setRunning(next);
+    else {
+      if (next) sound.play(arrivals, speed, clock ?? 0);
+      else sound.stop();
+      setRunning(next);
+    }
+  };
+  /** Another speed on the way: the sound goes on with the picture. */
+  const changeSpeed = (next: Speed) => {
+    setSpeed(next);
+    if (running) sound.play(arrivals, next, clock ?? 0);
   };
   /** Any change to the stairs: nothing clapped yet. */
   const change = (next: Stairs) => {
+    sound.stop();
     setRunning(false);
     setClock(null);
     onSetup?.(fitted(next));
@@ -253,7 +289,7 @@ function StairsPlay({
     >
       <div className={`${SIDE.grid} ${SIDE.cap["3xl"]}`}>
         <div className={`${SIDE.top} flex flex-wrap items-end gap-3`}>
-          <SpeedToggle speeds={SPEEDS} value={speed} onChange={setSpeed} />
+          <SpeedToggle speeds={SPEEDS} value={speed} onChange={changeSpeed} />
           <SoundSwitch checked={soundOn} onChange={setSound} available={sound.available} hint={p("sound_hint")} />
         </div>
         <div className={`${SIDE.views} mx-auto w-full max-w-3xl`}>

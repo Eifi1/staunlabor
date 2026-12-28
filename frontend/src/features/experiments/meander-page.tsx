@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { MeanderRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -38,6 +39,15 @@ import {
 } from "./simulate/meander";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.meander.play.status",
+  widest: {
+    straight: { years: "00" },
+    meandering: { years: "000" },
+  },
+};
 
 /** The drawing's clock: years in a second; and how far the button leaps, years. */
 const YEARS_A_SECOND = 10;
@@ -202,9 +212,7 @@ function MeanderControls({
         hint={p("depth_hint")}
         onChange={(v) => onSetup({ ...setup, depth_m: clamp(v, SHALLOWEST_M, DEEPEST_M) })}
       />
-      <p className="text-sm font-medium text-primary" role="status">
-        {statusOf(t, shown, locale)}
-      </p>
+      <StatusLine room={ROOM}>{statusOf(t, shown, locale)}</StatusLine>
       <Figures
         tiles={[
           { key: "sinuosity", label: p("sinuosity"), value: shown.sinuosity, digits: 2 },

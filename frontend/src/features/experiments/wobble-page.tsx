@@ -6,6 +6,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber, formatSig } from "@/shared/lib/format";
 import type { WobbleRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -436,9 +437,7 @@ function WobblePlay({
         </div>
         <div className={SIDE.column}>
           <NightSliders setup={setup} onSetup={choose} shown={shown} nights={nights} onNights={byHand} />
-          <p className="text-sm font-medium text-primary" role="status">
-            {statusOf(t, pair, wave, nights, locale)}
-          </p>
+          <StatusLine>{statusOf(t, pair, wave, nights, locale)}</StatusLine>
           <PlanetSliders setup={setup} onSetup={choose} />
           <WobbleTiles shown={shown} />
         </div>

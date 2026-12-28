@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { ConsonanceRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -199,9 +200,7 @@ function ConsonanceControls({
         hint={p("lower_hint")}
         onChange={(v) => onChange({ lower_hz: clamp(v, LOWER_HZ[0], LOWER_HZ[1]) })}
       />
-      <p className="text-sm font-medium text-primary" role="status">
-        {status}
-      </p>
+      <StatusLine>{status}</StatusLine>
       <Figures
         tiles={[
           { key: "share", label: p("share"), value: 100 * shown.share, digits: 1, unit: "%" },

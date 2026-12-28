@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { FlashmemoryRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -190,7 +191,7 @@ function Readout({ cell, shown, act, done, held }: CellState) {
   const tile = (key: string, seconds: number) => ({ key, label: p(key), ...timeParts(seconds, t) });
   return (
     <>
-      <p className="text-sm font-medium text-primary" role="status">
+      <StatusLine>
         {p(`status.${statusKey(act, done, held, level === top, shown.electrons)}`, {
           time: act ? time(clockS(act)) : "",
           held: whole(held),
@@ -198,7 +199,7 @@ function Readout({ cell, shown, act, done, held }: CellState) {
           level: whole(level),
           top: whole(top),
         })}
-      </p>
+      </StatusLine>
       <Figures
         tiles={[
           { key: "electrons", label: p("electrons"), value: shown.electrons, digits: 0 },

@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { ToastRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -122,7 +123,7 @@ function Status({ toast, fallen, at, now }: { toast: Toast; fallen: Fall; at: Mo
   const locale = useLocale();
   const n = (v: number, digits: number) => formatNumber(v, digits, locale);
   return (
-    <p className="text-sm font-medium text-primary" role="status">
+    <StatusLine>
       {t(`experiments.toast.play.status.${statusKind(toast, fallen, at, now)}`, {
         out: n(toast.overhang_cm, 1),
         push: n(toast.push_m_s, 2),
@@ -130,7 +131,7 @@ function Status({ toast, fallen, at, now }: { toast: Toast; fallen: Fall; at: Mo
         turn: n(degrees(fallen.turn), 0),
         s: n(landsAt(fallen), 2),
       })}
-    </p>
+    </StatusLine>
   );
 }
 

@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { NeutronstarRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -26,6 +27,15 @@ import {
 } from "./simulate/neutronstar";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.neutronstar.play.status",
+  widest: {
+    thin: { spoon: "000'000" },
+    dense: { spoon: "0.00" },
+  },
+};
 
 const STAR_NAMES = ["sun", "sirius", "typical", "heavy"] as const;
 /** Where the squeezing ends, km, and how long it takes from the sun's size, s: every second the same share of the radius. */
@@ -248,9 +258,7 @@ function NeutronstarPlay({ start }: { start: Star }) {
           </figure>
         </div>
         <div className={SIDE.column}>
-          <p className="text-sm font-medium text-primary" role="status">
-            {says}
-          </p>
+          <StatusLine room={ROOM}>{says}</StatusLine>
           <NeutronstarSliders star={star} onChange={change} />
           <NeutronstarTiles shown={shown} />
         </div>

@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { StepForward } from "lucide-react";
 import { Button, Switch, ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
 import type { AdderRequest } from "@/shared/types/experiments";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { PlaceView } from "./adder-place";
 import { AdderComputed, AdderModel, AdderTrick } from "./adder-sections";
@@ -351,9 +352,7 @@ function AdderControls({
           {p("clear")}
         </Button>
       </div>
-      <p className="text-sm font-medium text-primary" role="status">
-        {status}
-      </p>
+      <StatusLine>{status}</StatusLine>
       <Switch
         label={p("signed")}
         description={p("signed_hint")}

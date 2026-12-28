@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { sameBuild, settingNumber, useCheckSetting, useTakeCheckRequest, type CheckSetting } from "./check-setting";
@@ -290,9 +291,7 @@ function DancePlay({
               <span className="block">{t("experiments.dance.play.caption", { seconds: TRACE_S })}</span>
             </figcaption>
           </figure>
-          <p className="text-sm text-secondary" role="status">
-            {status}
-          </p>
+          <StatusLine className="text-sm text-secondary">{status}</StatusLine>
         </div>
         <div className={SIDE.column}>
           <SliderField

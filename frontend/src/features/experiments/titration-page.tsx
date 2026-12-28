@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { TitrationRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -28,6 +29,14 @@ import { SIDE } from "./stage";
 import { TitrationComputed, TitrationModel, TitrationTrick } from "./titration-sections";
 import { SceneView } from "./titration-views";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.titration.play.status",
+  widest: {
+    waiting: { n: "000" },
+  },
+};
 
 /** The slider's ends, mL; the strengths to choose from, mol/L, a tenth of the one before each. */
 const ACID_ML = { lowest: 10, highest: 40 } as const;
@@ -204,9 +213,7 @@ function TitrationControls({
         onChange={(v: string) => onFlask({ ...flask, strength_mol_l: Number(v) })}
         options={STRENGTHS.map((c, i) => ({ value: String(c), label: p(`strengths.${i}`) }))}
       />
-      <p className="text-sm font-medium text-primary" role="status">
-        {statusOf((key, o) => p(`status.${key}`, o), flask, shown, locale)}
-      </p>
+      <StatusLine room={ROOM}>{statusOf((key, o) => p(`status.${key}`, o), flask, shown, locale)}</StatusLine>
       <Figures
         tiles={[
           { key: "ph", label: p("ph_tile"), value: shown.ph, digits: 2 },

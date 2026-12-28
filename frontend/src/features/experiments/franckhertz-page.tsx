@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { FranckhertzRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -169,9 +170,7 @@ function FranckhertzControls({
           onChange={(v) => onTube({ way_mm: clamp(v, SHORTEST_MM, LONGEST_MM) })}
         />
       )}
-      <p className="text-sm font-medium text-primary" role="status">
-        {statusOf(t, tube, shown, locale)}
-      </p>
+      <StatusLine>{statusOf(t, tube, shown, locale)}</StatusLine>
       <Figures
         tiles={[
           { key: "share", label: p("share"), value: 100 * shown.share, digits: 1, unit: "%" },

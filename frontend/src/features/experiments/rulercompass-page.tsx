@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { RulercompassRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -146,10 +147,10 @@ function Controls({
   const status = way === "halve" ? "halve" : `${way}_${shown.fits ? "fits" : "misses"}`;
   return (
     <>
-      <p className="text-sm font-medium text-primary" role="status">
+      <StatusLine>
         {t(`experiments.rulercompass.play.status.${status}`, says)}{" "}
         {t(`experiments.rulercompass.play.status.${shown.exact ? "can" : "cannot"}`, says)}
-      </p>
+      </StatusLine>
       <SliderField
         label={p("angle")}
         unit="°"

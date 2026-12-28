@@ -5,6 +5,7 @@ import type { ButterflyeffectRequest } from "@/shared/types/experiments";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { ButterflyeffectComputed, ButterflyeffectModel, ButterflyeffectTrick } from "./butterflyeffect-sections";
@@ -105,14 +106,10 @@ function statusOf(setup: Setup, shown: WingFigures): string {
   return shown.gap < ALIKE ? "alike" : "opening";
 }
 
-function StatusLine({ setup, shown }: { setup: Setup; shown: WingFigures }) {
+function Says({ setup, shown }: { setup: Setup; shown: WingFigures }) {
   const { p, n, gap } = useWords();
   const values = { t: n(setup.t, 2), gap: gap(shown.gap), parted: n(shown.parted ?? 0, 2) };
-  return (
-    <p className="text-sm font-medium text-primary" role="status">
-      {p(`status.${statusOf(setup, shown)}`, values)}
-    </p>
-  );
+  return <StatusLine>{p(`status.${statusOf(setup, shown)}`, values)}</StatusLine>;
 }
 
 type Change = (change: Partial<Setup>) => void;
@@ -270,7 +267,7 @@ function ButterflyeffectPlay({ start }: { start: Setup }) {
           </figure>
         </div>
         <div className={SIDE.column}>
-          <StatusLine setup={setup} shown={shown} />
+          <Says setup={setup} shown={shown} />
           {/* A time typed while the weathers run would be overwritten by the next frame. */}
           <div className="space-y-4" onFocusCapture={() => setRunning(false)}>
             <Sliders

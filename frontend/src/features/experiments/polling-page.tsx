@@ -6,6 +6,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { PollingRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { useCheckSetting } from "./check-setting";
@@ -19,6 +20,14 @@ import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-m
 import { ASKED, EAGER, PEOPLE, SHARE, gather, margin, outlook, poll } from "./simulate/polling";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.polling.status",
+  widest: {
+    hits: { hits: "0'000", polls: "00'000" },
+  },
+};
 
 type Setup = PollingRequest;
 
@@ -214,11 +223,7 @@ function Status({ play: { setup, round, polls, hits } }: { play: Play }) {
           s(last.hit ? "hit" : "miss"),
           s("hits", { hits: formatNumber(hits, 0, locale), polls: formatNumber(polls, 0, locale) }),
         ];
-  return (
-    <p className="text-sm font-medium text-primary" role="status">
-      {lines.join(" ")}
-    </p>
-  );
+  return <StatusLine room={ROOM}>{lines.join(" ")}</StatusLine>;
 }
 
 /** The country and the poll: how many live there, how many are asked, how many would say yes, and who answers more readily. */

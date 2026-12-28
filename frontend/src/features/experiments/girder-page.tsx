@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { GirderRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -18,6 +19,14 @@ import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-m
 import { figures, MATERIALS, SECTIONS, type GirderFigures, type Material, type Plank } from "./simulate/girder";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.girder.play.status",
+  widest: {
+    holds_wood: { share: "00.0" },
+  },
+};
 
 /** The sliders' ends: the load in kg (a log track with a stop at naught), the span in m, the plank in mm. */
 const LOAD_KG = { lowest: 1, highest: 5000 } as const;
@@ -265,9 +274,7 @@ function GirderReadout({ plank, shown }: { plank: Plank; shown: GirderFigures })
   ];
   return (
     <>
-      <p className="text-sm font-medium text-primary" role="status">
-        {statusOf(t, plank, shown, locale)}
-      </p>
+      <StatusLine room={ROOM}>{statusOf(t, plank, shown, locale)}</StatusLine>
       {plank.section !== "flat" && (
         <p className="text-sm text-muted">
           {p("compare", {

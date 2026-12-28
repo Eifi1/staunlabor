@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { PicketfenceRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -29,10 +30,12 @@ const DISTANCE_M = { lowest: 0, highest: 30 } as const;
 const BESIDE_M = { lowest: 0, highest: 20 } as const;
 /** The first picket is never nearer than this, m: the engine's bound. */
 const NEAREST_M = 0.5;
-/** The two buttons: straight in front of the first picket, and in the fence's own line. */
+/** The buttons: straight in front of the first picket, in the fence's own line, and Oppel's railing, whose tone is long enough to
+ *  follow by ear in real time. */
 const PLACES = [
   ["front", { distance_m: 3, beside_m: 0 }],
   ["line", { distance_m: 0, beside_m: 3 }],
+  ["oppel", { spacing_m: 0.151, pickets: 1177, distance_m: 19.9, beside_m: 0 }],
 ] as const;
 /** How long the clock runs on past the last echo, as a share of its time. */
 const AFTER = 0.06;
@@ -85,6 +88,18 @@ function statusOf(
   if (from === to) return say("done_steady", { pickets, to });
   const fallen = { pickets, to, span: ms(shown.span_s) };
   return shown.unheard > 0 ? say("done_high", fallen) : say("done", { ...fallen, from });
+}
+
+/** A picket's answer with the widest numbers of this clap, so that the line breaks stay from the first echo on. */
+function widestOf(
+  t: (key: string, o?: Record<string, string>) => string,
+  shown: FenceFigures,
+  k: number,
+  locale: string,
+) {
+  const n = (v: number, digits: number) => formatNumber(v, digits, locale);
+  const answer = { k: n(k, 0), t: n(1000 * shown.last_s, 1), hz: n(Math.min(shown.first_hz, HEARING_HZ), 0) };
+  return ["answer", "answer_high"].map((key) => t(`experiments.picketfence.play.status.${key}`, answer));
 }
 
 /**
@@ -142,6 +157,7 @@ function PicketfenceControls({
   shown: FenceFigures;
 }) {
   const { t } = useTranslation();
+  const locale = useLocale();
   const p = (key: string) => t(`experiments.picketfence.play.${key}`);
   const slider = (key: keyof Fence, unit: string, range: { lowest: number; highest: number }, by: number) => ({
     label: p(key),
@@ -165,9 +181,13 @@ function PicketfenceControls({
       />
       <SliderField {...slider("distance_m", "m", DISTANCE_M, 1)} step={0.1} digits={1} marks={[3]} />
       <SliderField {...slider("beside_m", "m", BESIDE_M, 1)} step={0.1} digits={1} />
-      <p className="text-sm font-medium text-primary" role="status">
+      {/* Three lines kept free: the sentences on the way are shorter, and the figures below would jump. */}
+      <StatusLine
+        className="min-h-[3lh] text-sm font-medium text-primary"
+        widest={widestOf(t, shown, fence.pickets, locale)}
+      >
         {status}
-      </p>
+      </StatusLine>
       <Figures
         tiles={[
           { key: "floor", label: p("floor"), value: shown.floor_hz, digits: 0, unit: "Hz" },
@@ -210,18 +230,31 @@ function PicketfencePlay({
 
   /** A clap: the clock from naught, the sound if it is on; for a reader who asked for reduced motion, every echo back at once. */
   const clap = () => {
-    sound.play(arrivals);
     if (startsRunning()) {
+      sound.play(arrivals, speed);
       setClock(0);
       setRunning(true);
-    } else setClock(end);
+    } else {
+      sound.play(arrivals);
+      setClock(end);
+    }
   };
   const run = (next: boolean) => {
     if (next && (clock === null || clock >= end)) clap();
-    else setRunning(next);
+    else {
+      if (next) sound.play(arrivals, speed, clock ?? 0);
+      else sound.stop();
+      setRunning(next);
+    }
+  };
+  /** Another speed on the way: the sound goes on with the picture. */
+  const changeSpeed = (next: Speed) => {
+    setSpeed(next);
+    if (running) sound.play(arrivals, next, clock ?? 0);
   };
   /** Any change to the fence or the place: nothing clapped yet. */
   const change = (next: Fence) => {
+    sound.stop();
     setRunning(false);
     setClock(null);
     onFence?.(fitted(next));
@@ -253,7 +286,7 @@ function PicketfencePlay({
     >
       <div className={`${SIDE.grid} ${SIDE.cap["3xl"]}`}>
         <div className={`${SIDE.top} flex flex-wrap items-end gap-3`}>
-          <SpeedToggle speeds={SPEEDS} value={speed} onChange={setSpeed} />
+          <SpeedToggle speeds={SPEEDS} value={speed} onChange={changeSpeed} />
           <SoundSwitch checked={soundOn} onChange={setSound} available={sound.available} hint={p("sound_hint")} />
           <div className="flex flex-wrap gap-2">
             {PLACES.map(([key, place]) => (

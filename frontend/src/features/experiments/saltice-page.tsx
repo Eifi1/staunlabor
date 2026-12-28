@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { SalticeRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -140,9 +141,7 @@ function SalticeControls({ mix, onMix, shown }: { mix: Mix; onMix: (next: Mix) =
         hint={p("heat_hint")}
         onChange={(v) => onMix({ ...mix, heat_kj: heat(v) })}
       />
-      <p className="text-sm font-medium text-primary" role="status">
-        {statusOf((key, o) => p(`status.${key}`, o), mix, shown, locale)}
-      </p>
+      <StatusLine>{statusOf((key, o) => p(`status.${key}`, o), mix, shown, locale)}</StatusLine>
       <Figures
         tiles={[
           { key: "celsius", label: p("celsius_tile"), value: shown.celsius, digits: 1, unit: "°C" },

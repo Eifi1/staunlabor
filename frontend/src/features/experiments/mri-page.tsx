@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { MriRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -31,6 +32,15 @@ import {
 } from "./simulate/mri";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.mri.play.status",
+  widest: {
+    fan: { ms: "00", signal: "0.0" },
+    gather: { signal: "0.0" },
+  },
+};
 
 /** Milliseconds of the model in a second of the page. */
 const PACE = 20;
@@ -355,9 +365,7 @@ function MriPlay({ start, preview = false, paused = false }: { start: MriRequest
               setTime(ms);
             }}
           />
-          <p className="text-sm font-medium text-primary" role="status">
-            {status}
-          </p>
+          <StatusLine room={ROOM}>{status}</StatusLine>
           <p className="text-sm text-muted">{line}</p>
           <MriFigureTiles shown={shown} />
         </div>

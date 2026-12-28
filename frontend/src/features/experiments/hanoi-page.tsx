@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber, formatSig } from "@/shared/lib/format";
 import type { HanoiRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -191,9 +192,7 @@ function HanoiControls({
         hint={p("tempo_hint")}
         onChange={(v) => onTempo(Math.round(Math.min(TEMPO.highest, Math.max(TEMPO.lowest, v))))}
       />
-      <p className="text-sm font-medium text-primary" role="status">
-        {status}
-      </p>
+      <StatusLine>{status}</StatusLine>
       <Figures
         tiles={[
           { key: "made", label: p("made_tile"), value: setup.made, digits: 0 },
@@ -386,9 +385,7 @@ function CountCard({ discs, onDiscs }: { discs: number; onDiscs: (n: number) => 
             hint={q("discs_hint")}
             onChange={(v) => onDiscs(Math.round(Math.min(MOST_DISCS, Math.max(1, v))))}
           />
-          <p className="text-sm font-medium text-primary" role="status">
-            {said + beyond}
-          </p>
+          <StatusLine>{said + beyond}</StatusLine>
         </div>
       </div>
     </WidgetCard>

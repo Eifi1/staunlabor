@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { BraggRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { raysOut, STRONG, TURN, type Exposure } from "./bragg-paint";
 import { BraggComputed, BraggModel, BraggTrick } from "./bragg-sections";
@@ -39,6 +40,14 @@ import {
 } from "./simulate/bragg";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.bragg.play.status",
+  widest: {
+    ray: { deg: "000.0", pm: "000" },
+  },
+};
 
 const ARRANGEMENTS: readonly Arrangement[] = ["salt", "graphite", "quasi", "glass"];
 /** Degrees a second while the film is being recorded: a full turn in twelve seconds. */
@@ -220,9 +229,7 @@ function BraggControls({
         hint={p("turn_hint")}
         onChange={(v) => onTurn(clamp(v, 0, TURN))}
       />
-      <p className="text-sm font-medium text-primary" role="status">
-        {statusOf((key, o) => p(`status.${key}`, o), setup, shown, spot, locale)}
-      </p>
+      <StatusLine room={ROOM}>{statusOf((key, o) => p(`status.${key}`, o), setup, shown, spot, locale)}</StatusLine>
       <Figures
         tiles={[
           {

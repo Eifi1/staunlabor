@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { ElectrolysisRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -27,6 +28,14 @@ import {
 } from "./simulate/electrolysis";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const NUMBER_ROOM: Room = {
+  at: "experiments.electrolysis.play.status",
+  widest: {
+    going: { hydrogen: "00.0", oxygen: "00.0" },
+  },
+};
 
 /** The sliders' ends: the current in amperes, the voltage, the room in °C. */
 const CURRENT = { lowest: 0.05, highest: 2 } as const;
@@ -170,9 +179,9 @@ function ElectrolysisControls({
         hint={p("room_hint")}
         onChange={(v) => onCell({ ...cell, room_c: clamp(v, ROOM.lowest, ROOM.highest) })}
       />
-      <p className="text-sm font-medium text-primary" role="status">
+      <StatusLine room={NUMBER_ROOM}>
         {statusOf((key, o) => p(`status.${key}`, o), cell, run, shown, locale)}
-      </p>
+      </StatusLine>
       <Figures
         tiles={[
           {

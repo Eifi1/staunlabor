@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { TippeRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -199,9 +200,7 @@ function TippeControls({
         hint={p("tilt_hint")}
         onChange={(v) => onTop({ ...top, tilt_rad: (clamp(v, TILT_DEG.lowest, TILT_DEG.highest) * Math.PI) / 180 })}
       />
-      <p className="text-sm font-medium text-primary" role="status">
-        {statusOf(t, r, i, locale)}
-      </p>
+      <StatusLine>{statusOf(t, r, i, locale)}</StatusLine>
       <p className="text-sm text-muted">{p(`kind.${shown.kind}`)}</p>
       <Figures
         tiles={[

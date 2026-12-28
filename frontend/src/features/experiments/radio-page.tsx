@@ -6,6 +6,7 @@ import { formatNumber, formatSig } from "@/shared/lib/format";
 import { useTones } from "@/shared/lib/use-tones";
 import type { RadioRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -28,6 +29,16 @@ import {
 } from "./simulate/radio";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.radio.play.status",
+  widest: {
+    none: { dial: "0'000", first: "0'000", share: "0.0" },
+    two: { share: "000" },
+    one: { first: "0'000", share: "000" },
+  },
+};
 
 /** How fast the knob turns by itself, kHz a second: between the stations, and where one begins to swing (from this
  *  share of its full swing on it is at the slow pace). */
@@ -271,9 +282,7 @@ function RadioPlay({ start }: { start: Setup }) {
         </div>
         <RadioViews setup={setup} shown={shown} />
         <div className={SIDE.column}>
-          <p className="text-sm font-medium text-primary" role="status">
-            {status}
-          </p>
+          <StatusLine room={ROOM}>{status}</StatusLine>
           <RadioSliders setup={setup} onSetup={change} />
           <RadioTiles shown={shown} />
         </div>

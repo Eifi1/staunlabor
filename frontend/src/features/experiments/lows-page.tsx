@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { LowsRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -31,6 +32,14 @@ import {
 } from "./simulate/lows";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.lows.play.status",
+  widest: {
+    moving: { h: "00", v: "00" },
+  },
+};
 
 /** Our latitude, which a button sets, and its mirror image in the south. */
 const HERE_DEG = 47.5;
@@ -194,9 +203,7 @@ function LowsControls({
         hint={p("start_hint")}
         onChange={(v) => onWeather({ ...weather, start_km: clamp(v, NEAREST_START_KM, FARTHEST_START_KM) })}
       />
-      <p className="text-sm font-medium text-primary" role="status">
-        {status}
-      </p>
+      <StatusLine room={ROOM}>{status}</StatusLine>
       <Figures tiles={tilesOf(p, f)} />
     </>
   );

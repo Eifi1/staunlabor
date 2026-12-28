@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { HurricaneRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -143,9 +144,7 @@ function HurricaneControls({
       {row("low_hpa", "low", "hPa", LOW_RANGE, 1)}
       {row("start_km", "start", "km", START_RANGE, 10)}
       {row("sea_c", "sea", "°C", SEA_RANGE, 0.5)}
-      <p className="text-sm font-medium text-primary" role="status">
-        {status}
-      </p>
+      <StatusLine>{status}</StatusLine>
       <Figures
         tiles={[
           { key: "eye", label: p("eye_tile"), value: f.eye_km, digits: 0, unit: "km", note: none },

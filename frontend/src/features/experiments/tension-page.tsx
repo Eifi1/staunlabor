@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { TensionRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -180,9 +181,9 @@ function TensionControls({
         hint={p("wire_hint")}
         onChange={(v) => onRing({ ...ring, wire_m: clamp(v, WIRE_MM.lowest, WIRE_MM.highest) / 1000 })}
       />
-      <p className="text-sm font-medium text-primary" role="status">
+      <StatusLine>
         {statusOf((key, o) => t(`experiments.tension.play.status.${key}`, o), lift, pull, shown, top, locale)}
-      </p>
+      </StatusLine>
       <Figures
         tiles={[
           { key: "pull", label: p("pull_tile"), value: lift.torn ? 0 : mn(pull), digits: 2, unit: "mN" },

@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber, formatSig } from "@/shared/lib/format";
 import type { DramRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -18,6 +19,14 @@ import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-m
 import { figures, INTERVAL_S, TEMPERATURE_C, type DramFigures, type Memory } from "./simulate/dram";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.dram.play.status",
+  widest: {
+    on_keeps: { time: "00.0" },
+  },
+};
 
 /** A run goes on for so many holding times of the middle cell, or so many refreshes where those take longer. */
 const RUN = { middles: 5, refreshes: 2.5 } as const;
@@ -101,7 +110,7 @@ function Status({ memory, shown, now }: { memory: Memory; shown: DramFigures; no
   const { t } = useTranslation();
   const locale = useLocale();
   return (
-    <p className="text-sm font-medium text-primary" role="status">
+    <StatusLine room={ROOM}>
       {t(`experiments.dram.play.status.${statusKind(memory, shown, now)}`, {
         time: duration(now, locale),
         full: formatNumber(shown.full, 0, locale),
@@ -109,7 +118,7 @@ function Status({ memory, shown, now }: { memory: Memory; shown: DramFigures; no
         weakest: duration(shown.weakest_s, locale),
         interval: duration(memory.interval_s, locale),
       })}
-    </p>
+    </StatusLine>
   );
 }
 

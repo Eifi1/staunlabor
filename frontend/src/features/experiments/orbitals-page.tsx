@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { OrbitalsRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -18,6 +19,14 @@ import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-m
 import { figures, look, MOST_LOOKS, MOST_N, type OrbitalFigures, type State } from "./simulate/orbitals";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.orbitals.play.status",
+  widest: {
+    many: { n: "00'000" },
+  },
+};
 
 /** The page opens with so many looks: that they lie anywhere is the first thing to see. */
 const FEW = 10;
@@ -277,9 +286,9 @@ function OrbitalsControls({
         hint={p("tilt_hint")}
         onChange={(v) => onView({ ...view, tilt: Math.round(clamp(v, 0, 90)) })}
       />
-      <p className="text-sm font-medium text-primary" role="status">
+      <StatusLine room={ROOM}>
         {statusOf((key, o) => p(`status.${key}`, o), state, shown, run.count, view, locale)}
-      </p>
+      </StatusLine>
       <Figures
         tiles={[
           {

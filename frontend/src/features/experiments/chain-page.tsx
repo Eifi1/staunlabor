@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { ChainFountainRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { ChainComputed, ChainModel, ChainTrick } from "./chain-sections";
@@ -269,9 +270,7 @@ function ChainControls({
         hint={p("length_hint")}
         onChange={(v) => set({ chain_m: v })}
       />
-      <p className="text-sm font-medium text-primary" role="status">
-        {status}
-      </p>
+      <StatusLine>{status}</StatusLine>
       <Figures
         tiles={[
           { key: "height_now", label: p("height_now"), value: now.height_m * 100, digits: 1, unit: "cm" },

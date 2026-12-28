@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { DaylengthRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -74,13 +75,13 @@ export function DaylengthPreview({ paused }: PreviewProps) {
   return start ? <DaylengthPlay start={start} preview paused={paused} /> : <PreviewPending />;
 }
 
-/** What the reader is told: how much longer or shorter the day is, and how far a place on the equator is behind. */
-function useStatus(setup: Setup, shown: DaylengthFigures): string {
+/** What the reader is told: how much longer or shorter the day is, and how far a place on the equator is behind, on `day`. */
+function useStatus(setup: Setup, shown: DaylengthFigures, day = setup.day): string {
   const { t } = useTranslation();
   const locale = useLocale();
   const s = (key: string) =>
     t(`experiments.daylength.play.status.${key}`, {
-      date: dateText(setup.day, locale),
+      date: dateText(day, locale),
       ms: formatNumber(Math.abs(shown.longer_ms), 2, locale),
       cm: formatNumber(100 * Math.abs(shown.behind_m), 0, locale),
     });
@@ -147,6 +148,8 @@ function DaylengthPlay({ start, preview = false, paused = false }: { start: Dayl
   }));
   const shown = useMemo(() => figures(now), [now]);
   const status = useStatus(now, shown);
+  // Each month is a sentence of its own: room from its 1st for a day of two digits.
+  const later = useStatus(now, shown, now.day + 9);
 
   useFrameLoop(running, (dt) => {
     const day = now.day + DAYS_A_SECOND * dt;
@@ -215,9 +218,7 @@ function DaylengthPlay({ start, preview = false, paused = false }: { start: Dayl
         </div>
         <div className={SIDE.column}>
           <DaylengthSliders now={now} onChange={set} />
-          <p className="text-sm font-medium text-primary" role="status">
-            {status}
-          </p>
+          <StatusLine widest={[later]}>{status}</StatusLine>
           <DaylengthTiles shown={shown} />
         </div>
       </div>

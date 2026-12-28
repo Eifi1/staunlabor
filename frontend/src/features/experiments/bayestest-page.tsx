@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { BayestestRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BayestestComputed, BayestestModel, BayestestTrick } from "./bayestest-sections";
 import { CrowdKey, CrowdView, CurveView, sorted } from "./bayestest-views";
@@ -30,6 +31,14 @@ import {
 } from "./simulate/bayestest";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.bayestest.status",
+  widest: {
+    running: { n: "000", alarms: "00" },
+  },
+};
 
 /** People tested a second, and how long the preview shows them all before it begins anew. */
 const RATE = 125;
@@ -280,9 +289,7 @@ function TestCard({ start }: { start: Setup }) {
         </div>
         <div className={SIDE.column}>
           <Sliders setup={setup} onChange={change} />
-          <p className="text-sm font-medium text-primary" role="status">
-            {statusOf(t, setup, shown, people, tested, locale)}
-          </p>
+          <StatusLine room={ROOM}>{statusOf(t, setup, shown, people, tested, locale)}</StatusLine>
           <Tiles kind={setup.kind} shown={shown} />
         </div>
       </div>

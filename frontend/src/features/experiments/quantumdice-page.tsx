@@ -6,6 +6,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { QuantumdiceRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -318,9 +319,7 @@ function BetsCard({ setup, onSetup }: CardProps) {
         </div>
         <div className={SIDE.column}>
           <BetsControls setup={setup} bits={bits} onChange={change} onBits={hold} />
-          <p className="text-sm font-medium text-primary" role="status">
-            {statusOf(t, setup, shown, bits, locale)}
-          </p>
+          <StatusLine>{statusOf(t, setup, shown, bits, locale)}</StatusLine>
           <BetsTiles shown={shown} bits={bits} />
         </div>
       </div>

@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { SolderRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -18,6 +19,15 @@ import { SolderComputed, SolderModel, SolderTrick } from "./solder-sections";
 import { CurveView, SceneView } from "./solder-views";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.solder.play.status",
+  widest: {
+    paste_lead: { crystals: "00.0" },
+    halt: { melt: "00.0" },
+  },
+};
 
 /** Seconds of the crucible's clock to a second of the reader's. */
 const PACE = 30;
@@ -139,9 +149,7 @@ function SolderControls({
         hint={p("minutes_hint")}
         onChange={(v) => onAlloy({ ...alloy, seconds: clamp(v, 0, longest) * 60 })}
       />
-      <p className="text-sm font-medium text-primary" role="status">
-        {statusOf((key, o) => p(`status.${key}`, o), shown, locale)}
-      </p>
+      <StatusLine room={ROOM}>{statusOf((key, o) => p(`status.${key}`, o), shown, locale)}</StatusLine>
       <Figures
         tiles={[
           { key: "begins", label: p("begins_tile"), value: shown.begins_c, digits: 1, unit: "°C" },

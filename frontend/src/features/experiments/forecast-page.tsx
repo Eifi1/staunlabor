@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
 import type { ForecastRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -253,9 +254,7 @@ function ForecastPlay({
         </div>
         <div className={SIDE.column}>
           <OutlookSliders outlook={outlook} onOutlook={onOutlook} day={day} onDay={setDay} />
-          <p className="text-sm font-medium text-primary" role="status">
-            {statusOf(p, shown)}
-          </p>
+          <StatusLine>{statusOf(p, shown)}</StatusLine>
           <OutlookFigures shown={shown} />
         </div>
       </div>

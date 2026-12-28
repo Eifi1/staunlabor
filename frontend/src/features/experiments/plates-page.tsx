@@ -360,37 +360,39 @@ function PlatesPlay({
       title={t("experiments.plates.play.title")}
       hint={t("experiments.plates.play.hint")}
       actions={
-        dropped ? (
-          <>
-            {time < slowest && <RunPauseButton running={on} onRunningChange={setRunning} />}
-            <RestartButton onClick={reset} labels={{ restart: t("experiments.plates.play.top") }} />
-          </>
-        ) : (
-          <Button
-            size="sm"
-            onClick={() => {
-              setDropped(true);
-              setRunning(true);
-            }}
-          >
-            <ArrowDown className="size-4" aria-hidden />
-            {t("experiments.plates.play.drop")}
-          </Button>
-        )
-      }
-    >
-      <div className={`${SIDE.grid} ${SIDE.cap["2xl"]}`}>
-        <div className={`${SIDE.top} flex flex-wrap gap-4`}>
-          <SpeedToggle speeds={SPEEDS} value={speedHere} onChange={setSpeed} />
+        <>
+          {dropped ? (
+            <>
+              {time < slowest && <RunPauseButton running={on} onRunningChange={setRunning} />}
+              <RestartButton onClick={reset} labels={{ restart: t("experiments.plates.play.top") }} />
+            </>
+          ) : (
+            <Button
+              size="sm"
+              onClick={() => {
+                setDropped(true);
+                setRunning(true);
+              }}
+            >
+              <ArrowDown className="size-4" aria-hidden />
+              {t("experiments.plates.play.drop")}
+            </Button>
+          )}
+          {/* In the row under the drawings, which stays in sight on a phone: the close-up beside them is of this plate. */}
           <ToggleGroup
             label={t("experiments.plates.play.look")}
-            labelPlacement="above"
             size="sm"
             overflow="wrap"
             value={look}
             onChange={(v: string) => setLook(v as Kind)}
             options={KINDS.map((k) => ({ value: k, label: t(`experiments.plates.short.${k}`) }))}
           />
+        </>
+      }
+    >
+      <div className={`${SIDE.grid} ${SIDE.cap["2xl"]}`}>
+        <div className={`${SIDE.top} flex flex-wrap gap-4`}>
+          <SpeedToggle speeds={SPEEDS} value={speedHere} onChange={setSpeed} />
         </div>
         <div className={`${SIDE.views} mx-auto w-full max-w-2xl`}>
           <div className="view-group grid grid-cols-1 gap-4 sm:grid-cols-2">

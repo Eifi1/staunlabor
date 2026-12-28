@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { SoftenerRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -29,6 +30,14 @@ import { SoftenerComputed, SoftenerModel, SoftenerTrick } from "./softener-secti
 import { ColumnView, RunChart, type Phase } from "./softener-views";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.softener.play.status",
+  widest: {
+    soft: { amount: "000", held: "00" },
+  },
+};
 
 type Say = (key: string, o?: Record<string, string>) => string;
 
@@ -318,9 +327,7 @@ function SoftenerPlay({
           </figure>
         </div>
         <div className={SIDE.column}>
-          <p className="text-sm font-medium text-primary" role="status">
-            {statusOf(p, n, softener, play.phase, shown)}
-          </p>
+          <StatusLine room={ROOM}>{statusOf(p, n, softener, play.phase, shown)}</StatusLine>
           <SoftenerSliders
             softener={softener}
             play={play}

@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { HawaiiRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -31,6 +32,14 @@ import {
 } from "./simulate/hawaii";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.hawaii.play.status",
+  widest: {
+    past: { t: "00.0", n: "00" },
+  },
+};
 
 /** Whatever the stretch, its whole past takes this long, s. */
 const RUN_S = 10;
@@ -274,9 +283,7 @@ function HawaiiPlay({
           </figure>
         </div>
         <div className={SIDE.column}>
-          <p className="text-sm font-medium text-primary" role="status">
-            {status}
-          </p>
+          <StatusLine room={ROOM}>{status}</StatusLine>
           <Sliders slide={slide} onSlide={onSlide} clock={{ now, set: stopAt }} />
           <Tiles slide={slide} />
         </div>

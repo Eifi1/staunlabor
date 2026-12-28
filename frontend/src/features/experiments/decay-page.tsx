@@ -7,6 +7,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -416,11 +417,7 @@ function DecayStatus({
             stay: formatNumber(stay ?? 0, 2, locale),
           })
         : t("experiments.decay.play.status", { throw: thrown, out: out ?? 0, left });
-  return (
-    <p className="text-sm font-medium text-primary" role="status">
-      {status}
-    </p>
-  );
+  return <StatusLine>{status}</StatusLine>;
 }
 
 /** The dice left after each throw as dots; once the answer is out, the

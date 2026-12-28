@@ -197,6 +197,9 @@ def _backend(plan: Plan) -> None:
     writers = {name if name in WRITERS else WRITERS[0] for name in plan.exhibits}
     held = "tests/unit/test_experiments_browser.py::test_the_browser_s_cases_are_what_the_engine_answers"
     plan.pytest += [f"{held}[{name}]" for name in sorted(writers)]
+    # File by file: pytest collects a file anew each time the list comes back to it, and 269
+    # exhibits' lists, dealt by exhibit, took 4 GB a worker before the first test ran.
+    plan.pytest.sort(key=lambda chosen: chosen.split("::")[0])
 
 
 def planned(paths: set[str]) -> Plan:

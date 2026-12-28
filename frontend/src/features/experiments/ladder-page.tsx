@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { LadderRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -94,14 +95,14 @@ function Status({ setup, place, at }: { setup: Setup; place: number; at: LadderF
   const locale = useLocale();
   const n = (v: number, digits: number) => formatNumber(v, digits, locale);
   return (
-    <p className="text-sm font-medium text-primary" role="status">
+    <StatusLine>
       {t(`experiments.ladder.play.status.${statusKind(setup, place, at)}`, {
         need: n(at.needed, 3),
         floor: n(setup.friction, 3),
         empty: n(at.empty, 3),
         limit: n(100 * (at.furthest ?? 0), 0),
       })}
-    </p>
+    </StatusLine>
   );
 }
 

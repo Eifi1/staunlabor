@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { HalfmoonRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -18,6 +19,16 @@ import { PreviewPending, type PreviewProps } from "./preview-mode";
 import { MOST_DAY, figures, type HalfmoonFigures, type Night } from "./simulate/halfmoon";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.halfmoon.play.status",
+  widest: {
+    before: { lit: "000", moon: "0.0" },
+    surge: { extra: "00" },
+    after: { days: "00.0", lit: "000", moon: "0.0" },
+  },
+};
 
 /** How many days pass in a second while the month runs. */
 const DAYS_A_SECOND = 1.5;
@@ -198,9 +209,7 @@ function HalfmoonPlay({ start }: { start: Night }) {
           </figure>
         </div>
         <div className={SIDE.column}>
-          <p className="text-sm font-medium text-primary" role="status">
-            {status}
-          </p>
+          <StatusLine room={ROOM}>{status}</StatusLine>
           <div onFocusCapture={() => setRunning(false)}>
             <SliderField
               label={p("day")}

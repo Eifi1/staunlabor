@@ -6,6 +6,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { SortingRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -32,6 +33,15 @@ import { SortingComputed, SortingModel, SortingTrick } from "./sorting-sections"
 import { powerOfTen, RaceView, type Lane } from "./sorting-views";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.sorting.play.status",
+  widest: {
+    none: { k: "00" },
+    some: { k: "000" },
+  },
+};
 
 /** Everything the reader sets: the deck raced, and the many cards with their speed. */
 interface Setup {
@@ -229,9 +239,7 @@ function Controls({
         hint={p("cards_hint")}
         onChange={(v) => onDeck({ ...deck, cards: Math.round(clamp(v, CARDS.fewest, CARDS.most)) })}
       />
-      <p className="text-sm font-medium text-primary" role="status">
-        {status}
-      </p>
+      <StatusLine room={ROOM}>{status}</StatusLine>
       <Figures
         tiles={[
           { key: "bits", label: p("bits"), value: shown.bits, digits: 1, note: p("orders_note", { orders }) },

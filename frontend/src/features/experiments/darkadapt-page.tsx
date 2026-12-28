@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { DarkadaptRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -31,6 +32,14 @@ import {
 } from "./simulate/darkadapt";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.darkadapt.play.status",
+  widest: {
+    rods: { min: "00.0" },
+  },
+};
 
 /** Minutes of the night to a second of the clock. */
 const PACE = 2;
@@ -96,14 +105,14 @@ function Status({ minute, at }: { minute: number; at: Moment }) {
   const locale = useLocale();
   const kind = at.lit ? "lit" : at.by_rods ? "rods" : "cones";
   return (
-    <p className="text-sm font-medium text-primary" role="status">
+    <StatusLine room={ROOM}>
       {t(`experiments.darkadapt.play.status.${kind}`, {
         min: formatNumber(minute, 1, locale),
         seen: String(at.seen),
         all: String(CATS_CD_M2.length),
         coloured: String(at.coloured),
       })}
-    </p>
+    </StatusLine>
   );
 }
 

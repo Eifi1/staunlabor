@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { PenguinsRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -93,7 +94,7 @@ function Status({ huddle, moving, shown }: { huddle: Huddle; moving: boolean; sh
   const { t } = useTranslation();
   const locale = useLocale();
   return (
-    <p className="text-sm font-medium text-primary" role="status">
+    <StatusLine>
       {t(`experiments.penguins.play.status.${statusKind(huddle, moving, shown)}`, {
         turn: String(huddle.turn),
         birds: String(huddle.setup.birds),
@@ -103,7 +104,7 @@ function Status({ huddle, moving, shown }: { huddle: Huddle; moving: boolean; sh
         most: String(shown.most),
         cold: formatNumber(shown.coldest, 1, locale),
       })}
-    </p>
+    </StatusLine>
   );
 }
 

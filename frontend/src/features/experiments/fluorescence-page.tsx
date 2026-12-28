@@ -4,6 +4,7 @@ import { ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -121,9 +122,7 @@ function FluorescenceReadings({ setup, shown }: { setup: Setup; shown: Fluoresce
   const note = shown.glows ? undefined : p("dark_note");
   return (
     <>
-      <p className="text-sm font-medium text-primary" role="status">
-        {statusOf(p, setup, shown, locale)}
-      </p>
+      <StatusLine>{statusOf(p, setup, shown, locale)}</StatusLine>
       <Figures
         tiles={[
           { key: "taken", label: p("taken"), value: 100 * shown.swallowed, digits: 0, unit: "%" },

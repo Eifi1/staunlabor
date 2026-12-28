@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { ChandlerRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { ChandlerComputed, ChandlerModel, ChandlerTrick } from "./chandler-sections";
@@ -103,7 +104,7 @@ function Status({ setup, shown, year }: { setup: Setup; shown: ChandlerFigures; 
   const month = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric", timeZone: "UTC" });
   const metres = (value: number) => formatNumber(value, 1, locale);
   return (
-    <p className="text-sm font-medium text-primary" role="status">
+    <StatusLine>
       {s("place", { month: month.format(dateOf(year)), distance: metres(pole(setup, year).distance_m) })}{" "}
       {s(roundsOf(setup, shown), {
         days: formatNumber(shown.period_d, 0, locale),
@@ -112,7 +113,7 @@ function Status({ setup, shown, year }: { setup: Setup; shown: ChandlerFigures; 
         narrowest: metres(shown.narrowest_m),
       })}{" "}
       {s("miss", { miss: metres(shown.miss_m) })}
-    </p>
+    </StatusLine>
   );
 }
 

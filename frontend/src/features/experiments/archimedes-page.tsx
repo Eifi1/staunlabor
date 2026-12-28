@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatSig } from "@/shared/lib/format";
 import type { ArchimedesRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { ArchimedesComputed, ArchimedesModel, ArchimedesTrick } from "./archimedes-sections";
 import { DiscsView, LeverView, SideView, SolidsView } from "./archimedes-views";
@@ -101,10 +102,10 @@ function Controls({
   };
   return (
     <>
-      <p className="text-sm font-medium text-primary" role="status">
+      <StatusLine>
         {t(`experiments.archimedes.play.status.${way}`, says)}
         {stretch_pct !== 100 && ` ${p(stretch_pct < 100 ? "status.flat" : "status.tall")}`}
-      </p>
+      </StatusLine>
       <SliderField
         label={p("cut")}
         unit="%"

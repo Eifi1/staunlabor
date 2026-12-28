@@ -6,6 +6,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { DriftRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -33,6 +34,15 @@ import {
 } from "./simulate/drift";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.drift",
+  widest: {
+    "shelf.generation": { g: "000" },
+    "play.status.running": { g: "000", lost: "00", taken: "00", both: "000" },
+  },
+};
 
 /** Generations a second. */
 const SPEEDS = [2, 10, 50] as const;
@@ -160,9 +170,7 @@ function DriftControls({
         hint={p("share_hint")}
         onChange={(v) => onSetup({ ...setup, share: Math.min(99, Math.max(1, v)) / 100 })}
       />
-      <p className="text-sm font-medium text-primary" role="status">
-        {status()}
-      </p>
+      <StatusLine room={ROOM}>{status()}</StatusLine>
       <Figures
         tiles={[
           { key: "takes_over", label: p("takes_over_tile"), value: 100 * shown.takes_over, digits: 1, unit: "%" },

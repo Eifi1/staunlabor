@@ -66,6 +66,8 @@ const KBITS = 6000;
 /** Played before the first frame: past the very first instant, where some
  *  previews have not drawn their motion yet. The smoke ring needs its push. */
 const PREROLL_DEFAULT_MS = 500;
+/** The fake clock's `requestAnimationFrame` comes every 16 ms. */
+const ANIMATION_FRAME_MS = 16;
 const PREROLL_MS = { smoke: 2500 };
 
 function options(argv) {
@@ -115,8 +117,14 @@ async function frames(page, origin, card, lang, seconds, pace) {
   for (let i = 0; i < seconds * FPS; i++) {
     // Whole milliseconds, 33, 33, 34, …: the clock rounds a step of 33.3 up,
     // which made each second 1.02.
-    await page.clock.runFor(Math.round(((i + 1) * 1000 * pace) / FPS) - Math.round((i * 1000 * pace) / FPS));
-    await settle(page);
+    let left = Math.round(((i + 1) * 1000 * pace) / FPS) - Math.round((i * 1000 * pace) / FPS);
+    // One animation frame at a time, React's render after each, as a browser has it:
+    // two in one step both counted from the same state, and a preview that keeps its
+    // time in state ran at half its pace (parallax, 2026-12-27).
+    for (; left > 0; left -= ANIMATION_FRAME_MS) {
+      await page.clock.runFor(Math.min(left, ANIMATION_FRAME_MS));
+      await settle(page);
+    }
     shots.push(await page.screenshot({ type: "jpeg", quality: 92 }));
   }
   // The page's time over the frames is the clip's, or the clip plays at the

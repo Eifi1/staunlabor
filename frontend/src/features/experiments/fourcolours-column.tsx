@@ -12,6 +12,7 @@ import { formatPowerOfTen, Select, Switch } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures } from "@/shared/ui/widget";
 import { usePot, type Names } from "./fourcolours-map";
 import { atEnd, mapped, potted, WAYS, type Setup, type Way } from "./fourcolours-state";
@@ -105,9 +106,7 @@ export function FourColoursColumn({
   const status = useStatus(setup, sheet, names);
   return (
     <>
-      <p className="text-sm font-medium text-primary" role="status">
-        {status}
-      </p>
+      <StatusLine>{status}</StatusLine>
       <Select
         label={say("way")}
         value={setup.way}

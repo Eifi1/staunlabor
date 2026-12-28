@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { PhotonkeyRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -298,9 +299,7 @@ function PhotonkeyPlay({ start, preview = false, paused = false }: { start: Phot
         </div>
         <div className={SIDE.column}>
           <HandButtons onRead={read} disabled={over} />
-          <p className="text-sm font-medium text-primary" role="status">
-            {status}
-          </p>
+          <StatusLine>{status}</StatusLine>
           <PhotonkeyControls setup={setup} onSetup={change} />
           <PhotonkeyTiles shown={shown} />
         </div>

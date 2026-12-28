@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { SpinnerRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -336,9 +337,7 @@ function SpinnerPlay({ start }: { start: SpinnerRequest }) {
           </figure>
         </div>
         <div className={SIDE.column}>
-          <p className="text-sm font-medium text-primary" role="status">
-            {statusOf(shown, radS, clock, grams, turning)}
-          </p>
+          <StatusLine>{statusOf(shown, radS, clock, grams, turning)}</StatusLine>
           <SpinnerSliders setup={setup} onChange={(next) => change({ ...setup, ...next })} />
           <SpinnerTiles shown={shown} />
         </div>

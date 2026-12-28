@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Button, useFrameLoop } from "@eifi1/ui-kit";
 import type { LookbackRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -219,9 +220,7 @@ function LookbackPlay({ start }: { start: Look }) {
           </figure>
         </div>
         <div className={SIDE.column}>
-          <p className="text-sm font-medium text-primary" role="status">
-            {says}
-          </p>
+          <StatusLine>{says}</StatusLine>
           <div className="flex flex-wrap gap-2">
             {PRESETS.map((name) => (
               <Button key={name} size="sm" variant="secondary" onClick={() => lookAt(placeOf(name))}>

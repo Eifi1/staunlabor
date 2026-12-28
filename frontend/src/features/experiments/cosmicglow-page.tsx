@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { CosmicglowRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -18,6 +19,15 @@ import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-m
 import { figures, LEAST_GUESS, MOST_GUESS, TODAY, type CosmicFigures, type Look } from "./simulate/cosmicglow";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.cosmicglow.play.status",
+  widest: {
+    glowing: { temperature: "0'000" },
+    infrared: { temperature: "00.0" },
+  },
+};
 
 /** The run from the clearing to today, s: every second space grows by the same factor; the overview's rests at the end. */
 const FILM_S = 14;
@@ -217,9 +227,9 @@ function CosmicglowPlay({ start }: { start: Look }) {
             </figure>
           </div>
           <div className={SIDE.column}>
-            <p className="text-sm font-medium text-primary" role="status">
+            <StatusLine room={ROOM}>
               {p(`status.${shown.era}`, { temperature: n(shown.temperature_k, kelvinDigits(shown.temperature_k)) })}
-            </p>
+            </StatusLine>
             <SliderField
               label={p("stretch")}
               unit="×"

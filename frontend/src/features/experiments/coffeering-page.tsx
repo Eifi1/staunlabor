@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { CoffeeringRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -18,6 +19,14 @@ import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-m
 import { ANGLE_DEG, figures, HUMIDITY, RADIUS_MM, type CoffeeringFigures, type Drop } from "./simulate/coffeering";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.coffeering.play.status",
+  widest: {
+    moves: { time: "000", gone: "000", ring: "000" },
+  },
+};
 
 /** Every drop dries on the screen in so many seconds, whatever it takes in earnest. */
 const DRIES_IN_S = 14;
@@ -149,9 +158,7 @@ function Readout({ drop, done, shown }: { drop: Drop; done: number; shown: Coffe
   };
   return (
     <>
-      <p className="text-sm font-medium text-primary" role="status">
-        {p(`status.${statusKey(drop, done)}`, values)}
-      </p>
+      <StatusLine room={ROOM}>{p(`status.${statusKey(drop, done)}`, values)}</StatusLine>
       <Figures
         tiles={[
           { key: "ring", label: p("ring_tile"), value: 100 * shown.ring, digits: 0, unit: "%" },

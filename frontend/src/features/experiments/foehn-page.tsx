@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { FoehnRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -18,6 +19,16 @@ import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-m
 import { airAt, figures, HUMIDITY_RANGE, type Air, type Crossing, type FoehnFigures } from "./simulate/foehn";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.foehn.play.status",
+  widest: {
+    rising: { z: "000" },
+    cloud: { z: "0'000", t: "−0.0" },
+    sinking: { z: "0'000", t: "00.0" },
+  },
+};
 
 /** The sliders' ends, within the engine's: a mountain the scene can hold, a valley and an air one meets. */
 const CREST = [1000, 4000] as const;
@@ -191,9 +202,7 @@ function FoehnControls({
           onCrossing({ ...c, crest_m, source_m });
         }}
       />
-      <p className="text-sm font-medium text-primary" role="status">
-        {status}
-      </p>
+      <StatusLine room={ROOM}>{status}</StatusLine>
       <Figures
         tiles={[
           { key: "lee", label: p("lee_tile"), value: f.lee_c, digits: 1, unit: "°C" },

@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { SparkRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -225,9 +226,7 @@ function SparkControls({ tube, onTube, shown }: { tube: Tube; onTube: (next: Tub
         hint={p("gamma_hint")}
         onChange={(v) => onTube({ ...tube, gamma: clamp(v, GAMMA.lowest, GAMMA.highest) })}
       />
-      <p className="text-sm font-medium text-primary" role="status">
-        {statusOf(t, tube, shown, locale)}
-      </p>
+      <StatusLine>{statusOf(t, tube, shown, locale)}</StatusLine>
       <SparkFigureTiles shown={shown} />
     </>
   );

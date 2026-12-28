@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { BatRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BatComputed, BatModel, BatTrick } from "./bat-sections";
 import { useBatSound, type PlayTone } from "./bat-sound";
@@ -294,9 +295,7 @@ function BatPlay({ start, preview = false, paused = false }: { start: BatRequest
           </figure>
         </div>
         <div className={SIDE.column}>
-          <p className="text-sm font-medium text-primary" role="status">
-            {statusOf(p, locale, chase, clock, call.distance_m, shown)}
-          </p>
+          <StatusLine>{statusOf(p, locale, chase, clock, call.distance_m, shown)}</StatusLine>
           <HuntSliders hunt={hunt} onHunt={change} />
           <EchoTiles shown={shown} />
         </div>

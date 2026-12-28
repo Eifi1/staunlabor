@@ -8,6 +8,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber, formatSig } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -291,11 +292,7 @@ function InkStatus({ play }: { play: Play }) {
       : play.phase === "growing"
         ? t("experiments.ink.play.growing", { count: play.count })
         : t("experiments.ink.play.grown", { count: play.count, walkers: play.walkers, killed: play.killed });
-  return (
-    <p className="text-sm font-medium text-primary" role="status">
-      {text}
-    </p>
-  );
+  return <StatusLine>{text}</StatusLine>;
 }
 
 /** The particles of a run and its sticking probability. */

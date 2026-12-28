@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { SquidRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -27,6 +28,14 @@ import { SquidComputed, SquidModel, SquidTrick } from "./squid-sections";
 import { RingScene, VoltageChart, WavesView } from "./squid-views";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.squid.play.status",
+  widest: {
+    volts: { volts: "00.00", most: "00.0" },
+  },
+};
 
 /** How fast the field grows and shrinks while it runs, nT a second: on the page, and in the overview. */
 const PACE = { page: 0.15, preview: 0.3 } as const;
@@ -230,9 +239,7 @@ function SquidPlay({ start, preview = false, paused = false }: { start: SquidReq
           </figure>
         </div>
         <div className={SIDE.column}>
-          <p className="text-sm font-medium text-primary" role="status">
-            {status}
-          </p>
+          <StatusLine room={ROOM}>{status}</StatusLine>
           <RingSliders
             ring={ring}
             onField={toField}

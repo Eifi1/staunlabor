@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { SiphonRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -255,9 +256,7 @@ function SiphonPlay({ hose, onHose }: { hose: Hose; onHose: (next: Hose) => void
         </div>
         <div className={SIDE.column}>
           <SiphonSliders hose={hose} onChange={change} />
-          <p className="text-sm font-medium text-primary" role="status">
-            {status}
-          </p>
+          <StatusLine>{status}</StatusLine>
           <SiphonTiles hose={hose} run={run} />
         </div>
       </div>

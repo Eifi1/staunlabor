@@ -15,6 +15,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { settingNumber, useCheckSetting } from "./check-setting";
 import { raised } from "./keys-views";
@@ -110,9 +111,7 @@ export function RaceCard({ digits: start }: { digits: number }) {
               setClock(0);
             }}
           />
-          <p className="text-sm font-medium text-primary" role="status">
-            {status}
-          </p>
+          <StatusLine>{status}</StatusLine>
           <Figures
             tiles={[
               { key: "divisions", label: p("divisions"), value: done, digits: 0 },
@@ -213,10 +212,10 @@ export function LongCard({ length: start }: { length: number }) {
             hint={p("length_hint")}
             onChange={(v) => setLength(within(v, LEAST_LENGTH, MOST_LENGTH))}
           />
-          <p className="text-sm font-medium text-primary" role="status">
+          <StatusLine>
             {p("status", { time })}{" "}
             {broken ? p("broken", { digits: String(broken[0]), year: String(broken[1]) }) : p("whole")}
-          </p>
+          </StatusLine>
           <Figures
             tiles={[
               { key: "owner", label: p("owner_most"), value: work.most_steps, digits: 0 },

@@ -6,6 +6,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { SecretaryRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -30,6 +31,15 @@ import {
 } from "./simulate/secretary";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.secretary.play.status",
+  widest: {
+    best_so_far: { k: "00" },
+    place: { k: "00", x: "00" },
+  },
+};
 
 /** Everything the reader sets: the rule, what counts as a win, the round's seed, the rounds run. */
 export interface Setup {
@@ -270,9 +280,7 @@ function Controls({
           onChange={(v) => withRule({ look_two: Math.round(clamp(v, rule.look, n)) })}
         />
       )}
-      <p className="text-sm font-medium text-primary" role="status">
-        {status}
-      </p>
+      <StatusLine room={ROOM}>{status}</StatusLine>
       <Figures
         tiles={[
           { key: "looked", label: p("looked"), value: 100 * shown.looked_share, digits: 1, unit: "%" },

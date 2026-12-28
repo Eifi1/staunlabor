@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber, formatSig } from "@/shared/lib/format";
 import type { DecaychainRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -18,6 +19,15 @@ import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-m
 import { CHAIN, END, SECONDS, course, figures, type Sample, type SampleFigures } from "./simulate/decaychain";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.decaychain.play.status",
+  widest: {
+    untouched: { name: "000'000" },
+    left: { p: "00.00" },
+  },
+};
 
 /** The stations a sample can be made of on this page: uranium-238, radium-226, radon-222, lead-210. */
 const BEGINNINGS = [0, 5, 6, 11] as const;
@@ -225,9 +235,7 @@ function DecaychainPlay({ start, preview = false, paused = false }: { start: Sam
               setSample({ first, seconds: within(next) });
             }}
           />
-          <p className="text-sm font-medium text-primary" role="status">
-            {status}
-          </p>
+          <StatusLine room={ROOM}>{status}</StatusLine>
           <SampleTiles first={first} shown={shown} />
         </div>
       </div>

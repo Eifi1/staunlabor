@@ -6,6 +6,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { PolymerRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -200,9 +201,7 @@ function PolymerControls({
         hint={p("branched_hint")}
         onChange={(v) => onBatch({ branched: clamp(v / 100, 0, 1) })}
       />
-      <p className="text-sm font-medium text-primary" role="status">
-        {useStatus(shown)}
-      </p>
+      <StatusLine>{useStatus(shown)}</StatusLine>
       <Figures tiles={tiles} />
     </>
   );

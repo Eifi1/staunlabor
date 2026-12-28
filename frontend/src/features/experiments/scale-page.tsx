@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { ScaleRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -28,6 +29,14 @@ import {
 } from "./simulate/scale";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.scale.play.status",
+  widest: {
+    falling: { pile: "00", reading: "000" },
+  },
+};
 
 /** The sliders' ends: the chain's length in m, its mass in g. */
 const LENGTH_M = { lowest: 0.2, highest: 3 } as const;
@@ -166,9 +175,7 @@ function ScaleControls({
         hint={p("mass_hint")}
         onChange={(v) => onRequest({ ...request, mass_kg: clamp(v, MASS_G.lowest, MASS_G.highest) / 1000 })}
       />
-      <p className="text-sm font-medium text-primary" role="status">
-        {status}
-      </p>
+      <StatusLine room={ROOM}>{status}</StatusLine>
       <Figures
         tiles={[
           { key: "fall", label: p("fall_tile"), value: shown.fall_s, digits: 3, unit: "s" },
